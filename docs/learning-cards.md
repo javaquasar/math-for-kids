@@ -10,6 +10,8 @@ A child should be able to study a picture, try a fresh question, ask for a clue 
 
 ## Working C04 card
 
+The [W06 audit](quality-assurance.md#first-lesson-audit) compares the working sequence with the [paired study](#repair-a-common-mistake). The study demonstrates the pattern. The questions use different quantities so the teaching picture cannot give away the answer.
+
 From [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) choose **Try one**. Study S has 14 oranges. The first question uses 17 so a child has to reason about a different arrangement. Each choice combines a decision with a reason. Only **Check** submits it.
 
 | Action | What the child sees | Evidence in this tab |
@@ -23,7 +25,7 @@ From [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-
 
 ![A selected choice and a hint on a 360 pixel screen](assets/w05/hint.png)
 
-The total stays at 17 as four loose oranges move, one to each plate. The highlighted number counts oranges outside at each step. Only the second drawing shows a finished distribution.
+The total stays at 17 as four loose oranges move, one to each plate. The highlighted number counts oranges outside at each step. Only the second drawing shows a finished distribution. W06 explains why sharing stops. One orange cannot fill four plates again ($1 < 4$). In B no orange remains ($0 < 3$). **Show why** uses a teaching cue. A success tick requires a checked correct choice. Leaving during **Replay** preserves the first frame until **Show next step**.
 
 ![Assisted result with the 17 oranges before and after the round](assets/w05/assisted.png)
 

@@ -1,7 +1,7 @@
 {
-  "releaseId": "sharing-en-v1",
+  "releaseId": "sharing-en-v2",
   "locale": "en",
-  "packageSha256": "c32414daaf5a2d9174abee0260943fd12c1f6cccd92860a3f32f62c990251da6",
+  "packageSha256": "17d2f3b7d64ace8a610f2317d0b9088140cfcacaa8c0d93bb7ac8000a6e54c69",
   "media": {
     "media/s.svg": "6baf5a410e4e42c75da3f2151747f1226a809bdba415a2b40b57d76f6f5eb490",
     "media/a.svg": "b1566579ee373e592651f3b1028b92ac4e04deb87a16d636849e2432a040ed28",
@@ -13,7 +13,7 @@
   "published": [
     {
       "scope": "interactive-development",
-      "releaseId": "sharing-en-v1",
+      "releaseId": "sharing-en-v2",
       "locale": "en",
       "topicId": "divisibility",
       "lessonId": "sharing",

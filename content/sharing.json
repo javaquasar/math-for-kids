@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "sharing-en-v1",
+  "releaseId": "sharing-en-v2",
   "guide": {
     "locale": "en",
-    "revision": 1,
+    "revision": 2,
+    "stoppingReason": "We can stop now. There are fewer loose oranges than plates.",
     "goal": "Can everyone get the same amount? Explore how many oranges are left over.",
     "prerequisite": "It helps to know how to count in equal groups.",
     "question": "Can we give everyone one more?",

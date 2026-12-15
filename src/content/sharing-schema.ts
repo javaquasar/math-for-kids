@@ -38,7 +38,7 @@ const asset = z.strictObject({
 export const sharingSchema = z.strictObject({
   schemaVersion: z.literal(1), releaseId: id,
   guide: z.strictObject({
-    locale: z.literal("en"), revision, goal: text, prerequisite: text, question: text, ruleTitle: text, review: text,
+    locale: z.literal("en"), revision, stoppingReason: text, goal: text, prerequisite: text, question: text, ruleTitle: text, review: text,
   }),
   topic: z.strictObject({ ...record, conceptIds: z.array(id), lessonIds: z.array(id) }),
   concepts: z.array(z.strictObject({ ...record, prerequisiteIds: z.array(id), ruleIds: z.array(id) })),

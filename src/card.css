@@ -123,3 +123,40 @@
     width: 100%;
   }
 }
+
+.card-bound {
+  display: inline-block;
+  padding: 0.125em 0.5em;
+  border-radius: 0.5em;
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+  white-space: nowrap;
+  font-weight: 900;
+}
+
+/* At high text zoom, spend the available width on the words. */
+@container (max-width: 13rem) {
+  .card-choices label {
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .card-choices input {
+    width: 28px;
+    height: 28px;
+  }
+
+  .study-copy .wb-feedback {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .card-frame p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.25em;
+  }
+}

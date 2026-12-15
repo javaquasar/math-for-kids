@@ -1,7 +1,7 @@
 import { Card, Pause } from "../card";
 import { useCard } from "../card-session";
 import { Picture } from "../picture";
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import type { Workbook } from "../content/publication";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
@@ -152,6 +152,11 @@ function Review() {
 }
 
 function Rule() {
+  const { started, dispatch } = useCard();
+  useLayoutEffect(() => {
+    // Forward can revisit an old rule entry after the learner has moved to a fresh case.
+    if (started.current) dispatch({ type: "rule" });
+  }, [started, dispatch]);
   return (
     <>
       <Title marker="Sharing · Rule">The remainder rule</Title>

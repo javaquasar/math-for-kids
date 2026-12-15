@@ -18,6 +18,10 @@
   color: var(--workbook-action);
 }
 
+.journey :is(a, button, input, label, summary, h1) {
+  scroll-margin-block: 8px;
+}
+
 .journey a:focus-visible,
 .journey summary:focus-visible,
 .journey h1:focus-visible {
@@ -387,5 +391,17 @@ details.study-note {
   .journey-action,
   .cover-actions .explore-link {
     width: 100%;
+  }
+}
+
+/* Leave space for the label when large text makes the header wrap. */
+@media (max-width: 24rem) {
+  .journey-paper {
+    padding-inline: min(1rem, 5vw);
+  }
+
+  .journey-header nav {
+    flex: none;
+    row-gap: 0.25rem;
   }
 }
