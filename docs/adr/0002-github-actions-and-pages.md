@@ -18,7 +18,7 @@ Use GitHub Actions for continuous integration and GitHub Pages for continuous de
 - Test the final client directory under the project prefix. Upload and deploy those same bytes through the `github-pages` environment. A second build during deployment would invalidate the browser evidence.
 - Keep the existing clean URL design. Generate an entry from the SPA shell for each published route and concrete content ID. Use a separate recovery page for unknown addresses. Keep resources as ordinary files.
 - Treat delivery as complete only after checking the hosted revision and routes. Recover through a reviewed revert or forward fix using the same pipeline. A deployment never rolls back browser storage.
-- Keep the repository private. Confirm plan eligibility, intended audience and permission to publish the artifact before activation. A private repository can serve a public site. If the audience or account cannot support this, keep CI running and record the deployment blocker.
+- **W01 owner amendment, 2026-12-15.** The owner explicitly approved making both the repository and pilot public. This supersedes the earlier requirement to keep the repository private. Publish only the verified client. Reassess access and hosting before including any non-public material.
 
 ## Alternatives considered
 

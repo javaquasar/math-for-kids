@@ -1,12 +1,12 @@
 # Math for Kids
 
-Math for Kids is a planned learning site for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
+Math for Kids is a learning site in development for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
 
 The first pilot will cover **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
 
 ## Start here
 
-Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. Use the [milestone status and design backlog](docs/implementation-plan.md#delivery-status) to distinguish documented work from implemented features. The repository is in the documentation phase.
+Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. Use the [milestone status and design backlog](docs/implementation-plan.md#delivery-status) to distinguish documented work from implemented features. W01 provides the workbook cover, a topic preview and a static delivery pipeline. Lessons, scoring and learner storage are still planned.
 
 | When you need to… | Read |
 | --- | --- |
@@ -20,7 +20,22 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
-GitHub Actions and GitHub Pages are selected for the pilot. The [release path](docs/deployment.md#release-path) starts with W01 once development is requested. Workflows and Pages activation are pending. After activation pull requests run checks and passing current pushes to `main` deploy the tested static client automatically.
+[Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
+
+The public pilot starts with an English cover and a working topic preview. It contains no collection exercises. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
+
+## Run locally
+
+Use Node 24.6.0 and npm 11.6.1. From a clean checkout run the following commands.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run verify
+npm run preview
+```
+
+Open `http://127.0.0.1:4173/math-for-kids/`. For live development run `npm run dev` and follow the Vite URL with the project prefix. See [local commands](docs/deployment.md#local-commands) for the individual checks and Linux setup.
 
 ## Diagrams
 

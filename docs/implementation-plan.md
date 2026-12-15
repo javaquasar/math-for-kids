@@ -4,9 +4,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–8 have detailed design specifications and static studies. Application implementation, editorial review, live verification and observation with children are pending. CI/CD is specified. Workflow implementation and Pages activation are pending. Stage 9 remains a separate owner decision.
+**W01 implemented.** The responsive cover and topic disclosure are the only application features in scope. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. Editorial review, lessons and learner observation are pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The next scoped item is W02.
 
 ## Design backlog
 
@@ -42,7 +42,7 @@ Use the [verification matrix](quality-assurance.md#verification-matrix) for conc
 
 ### Continuous delivery across milestones
 
-Implement the [release path](deployment.md#release-path) in W01. A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
+W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
 
 ## Pilot scope
 
@@ -209,7 +209,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Reviewed starting locale, C04 case sequence and equivalence groups | W03, before the first lesson is assembled |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
-| Compatible tool versions, package manager, and lockfile | W01, first application code |
+| Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |
 | Final route names and shell navigation on narrow and wide layouts | W04, before publishing links |
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
@@ -218,8 +218,8 @@ Start only after a separate owner request identifies the collection and scope. A
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
-| Pages eligibility for the private repository, intended audience, publication approval and environment owner | W01 before [first activation](deployment.md#first-activation). Keep CI available if publishing is blocked. |
-| Runner and action revisions, project prefix, output directory and required merge checks | W01 before the first workflow run |
+| Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |
+| Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 for migration checks and W14 for the hosted rehearsal |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

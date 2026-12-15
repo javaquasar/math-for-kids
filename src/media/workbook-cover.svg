@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse" x="10" y="10">
+      <path d="M25 0H0V25" stroke="#cbc5ef" stroke-opacity=".72"/>
+    </pattern>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h520v520H0z"/>
+
+  <!-- Stickers around the workbook's guide -->
+  <path d="M59 252c-18 17-17 42-1 52 15 9 30-6 21-15-9-10-31 6-29 31 1 11 6 22 17 31" stroke="#8e86c8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <path d="M409 184c24-13 47 7 41 25-4 12-17 11-21 1-4-10 9-27 31-20" stroke="#8e86c8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+
+  <g transform="translate(78 119) rotate(-13 36 36)">
+    <rect x="2" y="5" width="72" height="72" rx="18" fill="#cfa657"/>
+    <rect width="72" height="72" rx="18" fill="#ffdd86" stroke="#8a672d" stroke-width="2"/>
+    <path d="M22 36h28M36 22v28" stroke="#6b4c23" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(378 103) rotate(12 30 30)">
+    <rect x="2" y="5" width="61" height="61" rx="16" fill="#a49acb"/>
+    <rect width="61" height="61" rx="16" fill="#d9d0ff" stroke="#7769ac" stroke-width="2"/>
+    <path d="m22 22 17 17m0-17L22 39" stroke="#504582" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <path d="M174 103l4-13m8 20 12-7m-26 8-11-3" stroke="#9688cc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M345 68c1 10 5 15 15 16-10 1-14 5-15 15-1-10-5-14-15-15 10-1 14-6 15-16Z" fill="#fffdf5" stroke="#a398d4" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M107 225c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#fbf8ff" stroke="#a398d4" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M391 255c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#fff5c8" stroke="#ac8b54" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="210" cy="113" r="3" fill="#cb8eaf"/>
+  <circle cx="457" cy="148" r="3" fill="#cb8eaf"/>
+  <circle cx="370" cy="218" r="3" fill="#a497d5"/>
+  <circle cx="89" cy="209" r="3" fill="#a497d5"/>
+
+  <!-- Paper toys on the floor -->
+  <ellipse cx="264" cy="434" rx="187" ry="31" fill="#ddd7f3"/>
+  <path d="M92 427a34 34 0 0 1 65-10l-65 10Z" fill="#a7dbc8" stroke="#517b6f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M99 415c3-8 9-13 16-16" stroke="#e9fff0" stroke-width="3" stroke-linecap="round"/>
+  <path d="m402 431 27-43 38 42-65 1Z" fill="#f3a292" stroke="#a25557" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m423 412 9-13 12 13" stroke="#fdd9ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pip's feet and flippers -->
+  <path d="M213 394c-12 2-36 11-37 25-1 10 14 13 30 12 17-1 38-9 37-19l-30-18Z" fill="#ffc76e" stroke="#243753" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M277 397c12 0 38 6 42 21 3 12-14 15-29 14-19 0-40-7-40-18l27-17Z" fill="#ffc76e" stroke="#243753" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M195 422c2-3 5-5 9-7m81 1c5 1 9 3 12 6" stroke="#b87746" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M177 261c-13 7-30 4-45-14-13-14-23-18-29-12-11 12 3 46 27 62 12 8 28 11 40 6l7-42Z" fill="#263954" stroke="#1b2b49" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M303 257c17 3 32 23 43 40 12 18 19 39 13 46-9 11-32-3-50-24l-6-62Z" fill="#263954" stroke="#1b2b49" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Pip -->
+  <path d="M223 157c-3-7-9-12-16-16 13-1 22 4 28 11 2-9 7-15 15-20-4 8-4 14-2 22 50 0 80 38 83 92 3 35-1 80-8 111-8 35-25 57-75 62-47 4-78-11-89-51-9-30-10-81-6-117 4-44 25-81 70-94Z" fill="#263954" stroke="#1b2b49" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M162 249c5-39 23-63 49-73" stroke="#486180" stroke-width="4" stroke-linecap="round"/>
+  <path d="M176 300c3-23 4-51 9-76 6-30 35-44 53-18 19-28 55-16 63 17 6 24 6 49 10 73 5 30 2 62-12 81-13 18-31 23-56 24-27 1-50-9-60-29-9-17-10-44-7-72Z" fill="#fff7df"/>
+  <path d="M190 351c10 22 28 32 55 31 24 0 41-8 52-26-8 30-31 44-56 45-25 1-46-11-54-29-4-9-6-21-6-35 3 4 6 9 9 14Z" fill="#f5e7cc"/>
+  <path d="M208 229c4-5 9-6 13-3m43-1c4-4 9-4 13 0" stroke="#354464" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="216" cy="244" rx="5" ry="7" fill="#22364f"/>
+  <ellipse cx="269" cy="243" rx="5" ry="7" fill="#22364f"/>
+  <circle cx="218" cy="242" r="1.5" fill="#fffefb"/>
+  <circle cx="271" cy="241" r="1.5" fill="#fffefb"/>
+  <ellipse cx="200" cy="258" rx="8" ry="4" fill="#efb4a0"/>
+  <ellipse cx="286" cy="257" rx="8" ry="4" fill="#efb4a0"/>
+  <path d="M230 256c3-5 8-8 13-8 6 0 11 2 14 7-3 5-8 10-14 10-5 0-10-4-13-9Z" fill="#ffc46f" stroke="#a2663d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M232 256c7 2 15 2 23-1" stroke="#a2663d" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Pencil in Pip's raised flipper -->
+  <g transform="translate(123 181) rotate(-19)">
+    <path d="M-9 11h18v107l-9 24-9-24V11Z" fill="#ffcf71" stroke="#775235" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-9 11V2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v9H-9Z" fill="#ef9b98" stroke="#775235" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-9 10H9v11H-9z" fill="#fff1d2" stroke="#775235" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 22v96" stroke="#d89546" stroke-width="2"/>
+    <path d="M-9 118H9l-9 24-9-24Z" fill="#fff0d4" stroke="#775235" stroke-width="2" stroke-linejoin="round"/>
+    <path d="m-2.5 135 2.5 7 2.5-7h-5Z" fill="#775235"/>
+  </g>
+  <path d="M124 262c6 7 19 18 29 21" stroke="#1b2b49" stroke-width="14" stroke-linecap="round"/>
+  <path d="M124 261c6 7 20 17 29 19" stroke="#263954" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Loose corner of grid paper -->
+  <g transform="translate(327 329) rotate(12)">
+    <rect x="3" y="5" width="79" height="68" rx="9" fill="#bcb1df"/>
+    <rect width="79" height="68" rx="9" fill="#fff9e9" stroke="#897ca9" stroke-width="2"/>
+    <path d="M12 17h55M12 29h55M12 41h55M12 53h55M17 13v43M29 13v43M41 13v43M53 13v43M65 13v43" stroke="#d4cde2"/>
+    <rect x="17" y="17" width="36" height="24" rx="3" fill="#bce6ce" stroke="#668f80" stroke-width="1.5"/>
+    <path d="M29 18v22m12-22v22M18 29h34" stroke="#668f80" stroke-width="1.2"/>
+    <rect x="25" y="-5" width="28" height="11" rx="2" fill="#f7db83" opacity=".8" transform="rotate(-5 39 0)"/>
+  </g>
+</svg>

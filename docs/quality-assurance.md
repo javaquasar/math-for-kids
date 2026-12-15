@@ -1,6 +1,6 @@
 # Quality assurance
 
-This plan defines future verification for the pilot. The repository currently contains documentation and static visual studies. Use the [roadmap](implementation-roadmap.md) to identify when each scenario becomes executable.
+W01 includes [automated verification](deployment.md#local-commands) for the documentation, cover, keyboard and touch disclosure, static assets, revision and 404 handling. The remaining pilot scenarios apply as the features arrive. Use the [roadmap](implementation-roadmap.md) to identify when each scenario becomes executable.
 
 ## Verification matrix
 

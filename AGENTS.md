@@ -46,10 +46,14 @@ Do not silently substitute models or claim a specialist ran without evidence. Ro
 - Preserve published semantic IDs across revisions, translations and collection positions. Keep the attempted locale on every attempt. Deduplicate delivery retries by event ID. Follow the [data model](docs/data-model.md) for revisions, drafts and writes.
 - Derive progress and achievements from confirmed evidence. Preserve the assessment method and language scope. Keep recall answers out of progress labels, links, illustrations and speech. Do not claim a child understood a skill from a completion count.
 
+## Local verification
+
+Use Node from `.nvmrc` and the npm lockfile. Run `npm ci`, `npx playwright install chromium --only-shell` and `npm run verify`. This checks documentation, ESLint, TypeScript, unit tests and the packaged client in Chromium. See [local commands](docs/deployment.md#local-commands) for individual steps. Keep generated output outside Git.
+
 ## Continuous delivery
 
 - Follow [delivery responsibilities](docs/implementation-agents.md#delivery-responsibilities). The architect maintains rollout decisions, the developer owns the authorized workflow and packaging, the tester verifies the artifact and served SHA, and the reviewer independently checks release evidence.
-- GitHub Actions and GitHub Pages are the accepted delivery path. Documentation work does not enable Pages or add executable workflows. Keep the repository private. Confirm the intended site audience and eligibility before initial publication.
+- GitHub Actions and GitHub Pages are the accepted delivery path. Documentation work does not enable Pages or add executable workflows. The owner explicitly approved a public repository and public pilot on GitHub Pages. Keep all commits and artifacts suitable for public access. Never publish collection material or learner data.
 - Once activated, pull requests verify only. A passing current push to `main` automatically deploys the same tested client. Treat main pushes as publication actions. Keep project-prefixed route entries separate from media and never package collection sources or learner data.
 - Report verification, deployment and hosted smoke checks separately. A failed hosted check needs recovery evidence. Never erase local progress to recover a deployment.
 
