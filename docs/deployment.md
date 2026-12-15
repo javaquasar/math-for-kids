@@ -1,6 +1,25 @@
 # Deployment
 
-[ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages. **Design accepted, implementation pending.** The 15 December 2026 baseline is a private repository on `main` with Pages disabled and no Actions workflows. This document describes the future system. It does not activate publication.
+[ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages. W01 implements the [delivery workflow](../.github/workflows/delivery.yml). The owner approved public access to the repository and the preview on 15 December 2026. A specific release is verified only when its [Actions run](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml) confirms the served revision.
+
+## Local commands
+
+Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubuntu 24.04. W01 selects React 19.3.1, React Router 7.18.7 in Framework Mode, Vite 8.4.4, TypeScript 6.0.3, Vitest 5.1.2 and Playwright 1.66.0 with its matching Chromium headless shell. Restore the exact dependency tree with the committed lockfile.
+
+| Command from the repository root | Result |
+| --- | --- |
+| `npm ci` | Install the locked dependencies. |
+| `npx playwright install chromium --only-shell` | Install the browser. Add `--with-deps` on a fresh Linux runner. |
+| `npm run dev` | Run React Router locally under `/math-for-kids/`. |
+| `npm run check:docs` | Resolve tracked links, validate agent records and card coverage, render Mermaid diagrams and decode the PNG studies. Stage new linked files before running this check. |
+| `npm run lint`, `npm run typecheck`, `npm test` | Run ESLint, generate route types, check TypeScript and run Vitest. |
+| `npm run build` | Build the root SPA, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
+| `npm run check:artifact`, `npm run test:e2e` | Inspect an existing build and run Playwright against the prefixed production directory on port 4173. |
+| `npm run verify` | Run all checks, build once and compare directory digests across browser tests. Stop the local preview first. |
+| `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
+| `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
+
+The W01 client publishes only the cover. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
 
 ## Release path
 
@@ -35,9 +54,9 @@ The diagram summarizes the normal path. An error in any required step stops the 
 
 ## First activation
 
-At W01, after implementation is requested, record the repository, default branch, resolved Pages URL, expected audience and environment owner. Separate the ability to run CI from permission to publish a site.
+The repository is `javaquasar/math-for-kids`. The project owner `javaquasar` controls the public site [Math for Kids](https://javaquasar.github.io/math-for-kids/). Pages uses the Actions source and the `github-pages` environment restricts deployments to the `main` branch. The stable CI check is `Verify W01`. The pinned action commits and runner are recorded in the workflow. The production queue retains pending deployments. Immediately before publication, a superseded candidate exits without deploying.
 
-1. Confirm [Pages eligibility](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) for the private repository and the desired audience. Review [site visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) with the owner. Assume published files are public unless verified otherwise. Keep the repository private. Do not change visibility or purchase a plan to unblock delivery.
+1. The owner changed the original private-repository decision during W01. Keep the public audience explicit and review [site visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before any hosting change. Never include a child's records or unapproved materials.
 2. With publication authorized, select GitHub Actions as the Pages source. Restrict the `github-pages` environment to `main`. Use a stable required CI result for merges where repository rules permit it. Document any missing enforcement. Routine passing main pushes deploy automatically once enabled.
 3. Choose compatible runner, Node, package manager, browser and action versions with the W01 lockfile. Record exact local commands and production output path. Review and pin action revisions. Give verification read access to repository contents only. Keep the deployment job separate from verification and dependent on the verified upload. Grant only that job `pages: write` and `id-token: write`. Use GitHub's [custom Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and its reported deployment URL.
 4. Demonstrate a pull request run with no release, a failing check that prevents publication and a successful main deployment with hosted evidence. If activation is unavailable, exercise the production files locally, report CI and CD separately and keep the live check open. Never label that state deployed.
@@ -62,7 +81,7 @@ Serve that exact directory locally under the project prefix without a catch-all 
 
 ## Paths and direct visits
 
-The expected project URL is `https://javaquasar.github.io/math-for-kids/`. Treat it as a planned address until the real Pages URL is verified. Use the same project prefix for Vite's public base and React Router's basename. Resolve runtime JSON, media and fonts against that base exactly once. Use stable logical IDs throughout the content and progress models.
+The configured project URL is `https://javaquasar.github.io/math-for-kids/`. Verify the URL returned by the deployment action. Use the same project prefix for Vite's public base and React Router's basename. Resolve runtime JSON, media and fonts against that base exactly once. Use stable logical IDs throughout the content and progress models.
 
 | Logical address | Example hosted path | Required result |
 | --- | --- | --- |

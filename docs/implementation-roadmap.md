@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Use this sequence once the owner requests implementation. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. All application work is pending.
+Use this sequence for authorized implementation work. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. W01 includes the cover, static client, tests and [delivery workflow](../.github/workflows/delivery.yml). Consult the corresponding Actions run for CI, deployment and hosted evidence. W02–W15 remain pending.
 
 Use [project roles](implementation-agents.md) for a team assignment and the [readiness review](implementation-readiness.md) for design decisions and remaining gates.
 

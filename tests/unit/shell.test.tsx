@@ -1,0 +1,20 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import Home from "../../src/routes/home";
+
+test("the shell renders a single main heading and an initially closed topic preview", () => {
+  const html = renderToStaticMarkup(<Home />);
+
+  expect(html.match(/<main\b/g)).toHaveLength(1);
+  expect(html.match(/<h1\b/g)).toHaveLength(1);
+  const mainContent = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  const heading = mainContent?.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1];
+  expect(heading?.replace(/<[^>]+>/g, "")).toBe("Math for Kids");
+
+  const previewButton = html.match(/<button\b[^>]*aria-expanded="false"[^>]*>/)?.[0];
+  const panelId = previewButton?.match(/\baria-controls="([^"]+)"/)?.[1];
+  expect(panelId).toBeTruthy();
+
+  const panel = html.match(/<[\w-]+\b[^>]*>/g)?.find((tag) => tag.includes(`id="${panelId}"`));
+  expect(panel).toMatch(/\shidden(?=[\s=>])/);
+});
