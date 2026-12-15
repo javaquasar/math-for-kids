@@ -1,6 +1,6 @@
 # Interactive models
 
-**Stage 4 · Design specification**
+**Stage 4 · Working division model and design specification**
 
 An interactive model lets a child change one quantity, predict the effect and use the picture to explain a rule. The pilot has three models. Each uses the same mathematical relationships in Learn, free exploration and a fresh card. The amount of information shown depends on what the child is trying to learn.
 
@@ -13,6 +13,28 @@ The seven illustrations are original static studies. They show proposed controls
 | [DivisibilityModel](#divisibility-model) | Can changing one digit change the result? | One chosen digit | All other place values |
 
 [Modes](#learning-modes) · [Card visibility](#card-visibility) · [Component responsibilities](#component-responsibilities) · [Accessible interaction](#accessible-interaction) · [Acceptance checks](#acceptance-checks)
+
+## Working Sharing lab
+
+W08 adds an English [Sharing lab](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) to the lesson. The images here show the packaged client. The design studies below remain references for later work.
+
+| Choose | Try | Notice |
+| --- | --- | --- |
+| Explore | Add an orange to 14 on three plates. Use **Compare**, then **Replay**. | The two loose oranges and the new one complete a round. Each plate now holds five. No orange remains outside. |
+| Guided steps | Start at 12. Predict the loose count before each increase through 16. | The sequence is 0, 1, 2, 0, 1. Nothing advances until the learner acts. |
+| Share by hand | Choose a loose orange, then a numbered plate. Use the minus button to move one back. | **Check arrangement** asks about unequal groups first. With equal groups it checks whether another round fits. |
+
+![Fifteen oranges shared among three plates with a comparison to fourteen](assets/w08/round.png)
+
+In Explore the green counts tell how many oranges each plate holds. In manual mode the purple labels identify the plates. Tap the loose group and then a plate, or use **Select a loose orange** and the named plate controls. Escape cancels the selection. **Give one to each** is available in the lesson when a full round can be made from equal groups.
+
+![Manual sharing with unequal plates and thirteen oranges still to share](assets/w08/manual.png)
+
+**Try a fresh card** opens [C05](https://javaquasar.github.io/math-for-kids/review/C05/) with a different example if the current session has already shown the first answer. Once both examples have been shown, the lab offers **Practise with help**. An open card keeps its case, draft and working arrangement. Returning to the lesson restores the lab.
+
+On C05 the child can move oranges and undo a move. The learner supplies the number. The card has no automatic round, arrangement verdict or completed equation until the explanation. Reset clears the working picture while preserving the field and the help already used. See the [division audit](quality-assurance.md#division-audit).
+
+![Independent C05 with empty numbered plates and a blank answer](assets/w08/check.png)
 
 ## Division model
 
@@ -297,7 +319,7 @@ These are proposed checks for implementation and pilot review. The static studie
 | Inspect 0, 407 and 999 | Digit sums 0, 11 and 27. Division by three leaves 0, 2 and 0 respectively. |
 | Change 112 to 12 | Removing one hundred preserves the tens and ones. The sum falls from 4 to 3. |
 
-For the proposed ranges, future Vitest checks can enumerate all 150 sharing combinations, all 666 tile-supply and row-count combinations and all 1,000 numerals. Check conservation, the remainder bounds, reversal of a complete array after two turns and equivalence of the two divisibility tests. Keep proposed-frame verification separate from row arrangement.
+W08 tests all 150 sharing combinations. W09 should enumerate all 666 tile-supply and row-count combinations and all 1,000 numerals. Check conservation, the remainder bounds, reversal of a complete array after two turns and equivalence of the two divisibility tests. Keep proposed-frame verification separate from row arrangement.
 
 ### Interaction and learning checks
 
@@ -312,4 +334,4 @@ For the proposed ranges, future Vitest checks can enumerate all 150 sharing comb
 | Explore, replay, then submit a fresh case | Exploration generates no attempt. The completed check changes only the relevant skill history. | 6 |
 | Ask a child to predict a new case | The child can explain why a new round fits, why an array fails or how the digit sum changes the decision. Record any hesitation and retest after revision. | 8 |
 
-**Handoff** — Begin implementation with the 14-to-15 sharing transition, a still equivalent and the independent C05 view. This small sequence exercises conservation, visibility and interruption. Reuse those boundaries for the tile and digit models. Confirm the proposed ranges, dense layouts and animation timing during review before expanding the pilot.
+**Handoff** — W08 implements the 14-to-15 sharing transition, a still equivalent and the independent C05 view. This sequence exercises conservation, visibility and interruption. Reuse those boundaries for the tile and digit models. Confirm the proposed ranges, dense layouts and animation timing during review before expanding the pilot.

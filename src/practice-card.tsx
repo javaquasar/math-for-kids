@@ -1,3 +1,8 @@
+import { useLocation } from "react-router";
+import { copy, useDivision } from "./division-session";
+import { DivisionEquation } from "./division-lab";
+import { DivisionBoard, ManualControls } from "./ui/division-board";
+import { distribute, emptyBoard } from "./math/division";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { readStep } from "./content/read-step";
@@ -12,9 +17,13 @@ type Props = { card: CardInfo; lesson: LessonInfo };
 
 export function PracticeCard({ card, lesson }: Props) {
   const { runs } = usePractice();
-  const item = card.cases[runs[card.id]?.index ?? 0];
+  const { lab } = useDivision();
+  const fresh = useLocation().state?.fresh === true;
+  const eligible = fresh ? card.cases.findIndex(c => c.distribution && !lab.seen.has(c.distribution)) : 0;
+  const index = runs[card.id]?.index ?? Math.max(0, eligible);
+  const item = card.cases[index];
   return <Step<Prompt> file={item.prompt}>{prompt =>
-    <Question key={item.equivalenceId} card={card} lesson={lesson} prompt={prompt} />
+    <Question key={item.equivalenceId} start={index} card={card} lesson={lesson} prompt={prompt} />
   }</Step>;
 }
 
@@ -26,9 +35,10 @@ const titles = {
   miss: "Let’s look together",
 };
 
-function Question({ card, lesson, prompt }: Props & { prompt: Prompt }) {
+function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; start: number }) {
+  const { lab } = useDivision();
   const { runs, dispatch } = usePractice();
-  const run = runs[card.id] ?? initialRun;
+  const run = runs[card.id] ?? { ...initialRun, index: start };
   const { phase, index, draft, solution, replay, clueOpen } = run;
   const item = card.cases[index];
   const event = { card, index };
@@ -106,6 +116,7 @@ function Question({ card, lesson, prompt }: Props & { prompt: Prompt }) {
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else dispatch({ ...event, action: {
           type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
+          explored: !!item.distribution && lab.seen.has(item.distribution),
         } });
       }
     } catch {
@@ -127,6 +138,11 @@ function Question({ card, lesson, prompt }: Props & { prompt: Prompt }) {
 
   const solved = run.outcome && run.outcome !== "miss";
   const scenes = result?.scenes ?? prompt.scenes;
+  const [given] = prompt.scenes;
+  const initial = card.id === "C05" && given.kind === "sharing"
+    ? { board: emptyBoard(given.outside, given.plates), selected: false } : null;
+  const work = run.work ?? initial;
+  const solvedBoard = initial && result ? distribute(initial.board.total, initial.board.plates) : null;
   const mainTitle = miss ? "Not quite yet" : result ? titles[run.outcome ?? "miss"] : prompt.question;
   const shared = { disabled: busy, "aria-describedby": description };
   const choiceId = (id: string) => prompt.choices[0]?.id === id ? "choice" : "option-" + id;
@@ -140,7 +156,27 @@ function Question({ card, lesson, prompt }: Props & { prompt: Prompt }) {
     </div>
     <div className="journey-split practice-layout">
       <div className="practice-figures">
-        {scenes.map((scene, i) => <div key={i}>
+        {initial && work ? (
+          <section aria-label="Sharing work" className="division-work">
+            <div className="card-diagram">
+              <DivisionBoard board={solvedBoard ?? (replay ? initial : work).board}
+                act={phase === "prompt" && !busy
+                  ? change => dispatch({ ...event, action: { type: "work", initial, change } }) : undefined}
+                badges={!!solvedBoard} selected={!explaining && work.selected} />
+            </div>
+            {solvedBoard && <DivisionEquation board={solvedBoard} />}
+            {phase === "prompt" && <>
+              <p>{copy.working}</p>
+              <span className="division-counts" role="status" aria-atomic="true">
+                {work.selected ? copy.selected : work.board.loose + " loose. On plates: " + work.board.counts.join(", ") + "."}
+              </span>
+              <ManualControls work={work} disabled={busy}
+                act={change => dispatch({ ...event, action: { type: "work", initial, change } })} />
+              <Button variant="secondary" disabled={busy} onClick={() =>
+                dispatch({ ...event, action: { type: "work", initial, change: { type: "reset" } } })}>Reset</Button>
+            </>}
+          </section>
+        ) : scenes.map((scene, i) => <div key={i}>
           {card.id === "C02" && <h2>Picture {i === 0 ? "A" : "B"}</h2>}
           <CardFigure scene={scene} regions={card.id === "C01" ? {
             selected: typeof result?.answer === "string" ? result.answer : draft.choice, disabled: busy || phase !== "prompt",
@@ -149,7 +185,7 @@ function Question({ card, lesson, prompt }: Props & { prompt: Prompt }) {
         </div>)}
         {card.id === "C03" && !result && scenes[0].kind === "sharing" &&
           <p className="practice-equation">? = {scenes[0].plates} × {scenes[0].each} + {scenes[0].outside}</p>}
-        {result?.equation && <p className="practice-equation">{result.equation}</p>}
+        {!solvedBoard && result?.equation && <p className="practice-equation">{result.equation}</p>}
       </div>
       <div className="study-copy">
         {explaining ? <>

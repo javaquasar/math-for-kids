@@ -92,6 +92,23 @@ The layout pass checked all 14 new prompts, Review and the two new lessons for h
 
 These results cover static diagrams in the English development preview. Physical keyboards on mobile devices, assistive technology sessions and observations with children remain open. Interactive models and QA06 C follow in W08 and W09.
 
+## Division audit
+
+W08 implements the division portion of QA07 in the [Sharing lab](interactive-models.md#working-sharing-lab) and the independent C05 view. Run `npm run verify` for the packaged client. The [browser checks](../tests/e2e/division.spec.ts) exercise the existing project-prefixed lesson and review entries.
+
+| Area | Evidence and expected behavior |
+| --- | --- |
+| Domain and ownership | [Math tests](../tests/unit/division.test.ts) enumerate all 150 total and plate combinations and reject invalid or inconsistent arrangements. [Publication tests](../tests/unit/division-content.test.ts) check the review record, C05 givens, deferred solutions and agreement with the Math Engine. |
+| Guided and free exploration | Move through 12–16 with three plates. Check both directions across 14 and 15. Two rapid additions from 14 settle at 16. Check 0, fewer oranges than plates, 23 and 24 on six plates and [24 on one plate](assets/w08/dense.png). |
+| Interruption | Pause the browser clock during 14 to 15. Final badges, accessible plate counts, equation and result must wait for the full round. Reset immediately and advance the clock. Only the original 14 may remain. Reduced motion presents a still comparison. |
+| Manual work | Give and remove a single orange, test unequal plates, then give full rounds. In a separate frame inspection, placing fruit on plate 2 and then plate 1 kept the fruit already on plate 2 stationary. |
+| C05 | Use taps or the keyboard. Escape cancels a pending choice. Preserve the field, working picture and hint through a lesson visit. Reset the picture without erasing help. Only Check grades the field. |
+| Freshness | After 11 on four plates, the same response from Review is assisted. The lab offers 12 on four plates as a fresh case. After both distributions have been shown, Reset still offers guided practice. |
+
+The local Chromium layout check covered 320, 360, 768 and 944 CSS px at normal and double text size for the lesson and C05. The captures show the [starting view](assets/w08/start.png), [complete round](assets/w08/round.png), [hand-built arrangement](assets/w08/manual.png) and [independent card](assets/w08/check.png). These checks do not establish comprehension or real screen reader behavior. Physical device and child walkthroughs remain open. W09 covers the other model families and QA06 C.
+
+![Sharing lab at 360 CSS pixels](assets/w08/phone.png)
+
 ## Delivery checks
 
 Use the [deployment contract](deployment.md) across work items. Record the tested SHA, run and evidence for each applicable check. Keep these delivery results separate from the QA01–QA14 learning and import scenarios.

@@ -1,3 +1,4 @@
+import { DivisionLab } from "../division-lab";
 import { PracticeCard } from "../practice-card";
 import { usePractice, type LessonInfo } from "../practice-session";
 import type { Notes } from "../content/inventory-schema";
@@ -113,6 +114,7 @@ function Lesson() {
   return (
     <>
       <Title marker="Learn · Equal groups and patterns">Sharing</Title>
+      <DivisionLab card={inventory.cards.find(card => card.id === __WORKBOOK__.division.card)!} />
       <p className="study-intro">{study.intro}</p>
       <div className="journey-split">
         <Picture picture={study.picture} />
@@ -284,7 +286,7 @@ export default function WorkbookPage() {
           <PageLink id="back" className="journey-back" to={screen.parent} back>
             <Icon name="back" />Back to {screen.label}
           </PageLink>
-          {activeCard && <Pause />}
+          {(activeCard || path === paths.lesson) && <Pause />}
         </div>
         {screen.page}
       </main>
