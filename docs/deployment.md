@@ -1,0 +1,94 @@
+# Deployment
+
+[ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages. **Design accepted, implementation pending.** The 15 December 2026 baseline is a private repository on `main` with Pages disabled and no Actions workflows. This document describes the future system. It does not activate publication.
+
+## Release path
+
+```mermaid
+flowchart TD
+    PR[Pull request to main] --> Verify[Verify the checked out revision]
+    Main[Push to main] --> Verify
+    Verify --> Check[Lint, type, unit and content checks]
+    Check --> Pack[Build and prepare static entries]
+    Pack --> Browser[Playwright against final files]
+    Browser --> Gate{All required checks passed?}
+    Gate -->|No| Stop[Report failure and keep current site]
+    Gate -->|Yes| Source{Current main push?}
+    Source -->|No| Report[Report checks only]
+    Source -->|Yes| Ready{Pages activated?}
+    Ready -->|No| Hold[Record deployment pending]
+    Ready -->|Yes| Upload[Upload tested Pages artifact]
+    Upload --> Deploy[Serialized deployment]
+    Deploy --> Live{Hosted revision and smoke checks pass?}
+    Live -->|Yes| Record[Record verified release]
+    Live -->|No| Recover[Investigate and recover]
+```
+
+The diagram summarizes the normal path. An error in any required step stops the dependent jobs. A deploy error or timeout requires checking what is actually live. Never assume a failed run left the previous release intact.
+
+| Event | Required outcome |
+| --- | --- |
+| Pull request targeting `main`, including an update | Validate the proposed merge result, report the tested SHA and checks on the pull request. No Pages deployment or deployment permissions. |
+| Push to `main`, including merges and reverts | Verify the actual push SHA afresh. After activation, publish the current passing revision automatically and verify the hosted result. Include documentation changes. |
+| Other branch push or tag alone | No production deployment. A pull request from the branch still receives CI. |
+| Rerun or overlapping push | Allow obsolete verification to stop. Serialize production deployment and hosted checks together. Recheck the branch tip immediately before deployment. An older rerun cannot replace a newer release. |
+
+## First activation
+
+At W01, after implementation is requested, record the repository, default branch, resolved Pages URL, expected audience and environment owner. Separate the ability to run CI from permission to publish a site.
+
+1. Confirm [Pages eligibility](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) for the private repository and the desired audience. Review [site visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) with the owner. Assume published files are public unless verified otherwise. Keep the repository private. Do not change visibility or purchase a plan to unblock delivery.
+2. With publication authorized, select GitHub Actions as the Pages source. Restrict the `github-pages` environment to `main`. Use a stable required CI result for merges where repository rules permit it. Document any missing enforcement. Routine passing main pushes deploy automatically once enabled.
+3. Choose compatible runner, Node, package manager, browser and action versions with the W01 lockfile. Record exact local commands and production output path. Review and pin action revisions. Give verification read access to repository contents only. Keep the deployment job separate from verification and dependent on the verified upload. Grant only that job `pages: write` and `id-token: write`. Use GitHub's [custom Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and its reported deployment URL.
+4. Demonstrate a pull request run with no release, a failing check that prevents publication and a successful main deployment with hosted evidence. If activation is unavailable, exercise the production files locally, report CI and CD separately and keep the live check open. Never label that state deployed.
+
+## Verification and packaging
+
+Run from a clean checkout with a frozen dependency install. The same documented commands should reproduce each check locally. Introduce suites with the corresponding [roadmap items](implementation-roadmap.md). A required suite that should exist but runs no tests is a failure.
+
+| First required | Gate and acceptance evidence |
+| --- | --- |
+| W01 | Run documentation integrity checks, ESLint, TypeScript checks, a meaningful Vitest shell check, production build and Playwright startup check under the actual project prefix. Record tool versions and the tested revision. |
+| W03 | Validate reviewed packages, IDs, cycles, answer sets, exact locale coverage for the published scope, figure ownership, order, path case and asset availability. Reject a missing second required figure. |
+| W04–W09 | Verify the route inventory, direct links and refresh. Exercise C04 help and return, missing media, keyboard access, reduced motion and exact-fill cases as each feature lands. |
+| W10–W11 | Verify three complete editions, 45 card variants, six switch directions, isolated terminology, persistence, duplicate delivery and migration from the preceding supported store. |
+| W12–W14 | Add P01 picture recovery, challenge entry, self-assessment and progress regressions. Keep real learner observations and the pilot release decision separate from automated checks. |
+
+Apply all applicable gates cumulatively. A W01 shell does not need unpublished lessons. Before W10 publish only explicitly reviewed editions. Never treat a missing required file in a published edition as an optional language. At W14 require the full [quality plan](quality-assurance.md#pilot-review) before pilot sign-off. Publication of a development build alone cannot certify educational readiness.
+
+Build once per tested revision. Stage the complete client, including route entries, required chunks, fonts, locale bundles, reviewed content, illustrations, a recovery page and a revision marker carrying the commit SHA. Inspect the final file list before upload. Exclude source documents, design studies, extracted collections, repository configuration, test artifacts, learner records, local databases, secrets and environment files. Use synthetic data for test evidence. Keep reports outside the public directory.
+
+Serve that exact directory locally under the project prefix without a catch-all rewrite. Run Playwright against it. Record the artifact digest and verify that the directory is unchanged before upload. For eligible main pushes use `actions/configure-pages` for site metadata, `actions/upload-pages-artifact` for the tested directory and `actions/deploy-pages` for the same run's artifact. Resolve site metadata before building if it affects the base path. Pull request checks use the declared project base without requiring Pages privileges. Never publish an artifact from a pull request or rebuild inside the deploy job.
+
+## Paths and direct visits
+
+The expected project URL is `https://javaquasar.github.io/math-for-kids/`. Treat it as a planned address until the real Pages URL is verified. Use the same project prefix for Vite's public base and React Router's basename. Resolve runtime JSON, media and fonts against that base exactly once. Use stable logical IDs throughout the content and progress models.
+
+| Logical address | Example hosted path | Required result |
+| --- | --- | --- |
+| `/` | `/math-for-kids/` | Root entry, then the current landing screen or language choice |
+| `/review/C04` | `/math-for-kids/review/C04/` | A direct visit and refresh reach the same card after any required chooser |
+| `/learn/sharing/:stepId` | `/math-for-kids/learn/sharing/<published-step>/` | Replace the placeholder with a real reviewed step ID and preserve it on return |
+| Unknown ID | `/math-for-kids/review/unknown/` | A direct request returns HTTP 404 with a safe way back. In-app navigation offers the corresponding recovery screen. |
+| Missing picture | `/math-for-kids/media/missing.png` | HTTP 404. The affected activity preserves the draft and blocks grading for missing required media. |
+
+At build time enumerate [published routes](information-architecture.md#screen-contracts) and expand every dynamic segment from reviewed public IDs. Include the union of available editions. Generate a static `index.html` entry from the same locale-neutral React Router SPA shell in each published route directory. Keep the prefix at the host mount point. Do not add a second `math-for-kids` directory inside the artifact. Verify exact case, collisions, slash normalization, root entry and direct visits to every generated path. A redirect to a trailing slash may precede the final HTTP 200.
+
+Resolve the chosen language and any saved draft in the browser. Preserve the requested destination through language choice. A missing edition follows [language recovery](language-selection.md) without translating or swapping content. Keep learner text, hidden terms and answers out of URLs and generated HTML. Use a separate [custom 404 page](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site) with a base-aware return to the application. Do not mask a missing resource with a successful HTML response.
+
+## Hosted checks and recovery
+
+After deployment, check the URL reported by Pages with a fresh browser profile. Allow a bounded propagation window, initially five attempts 30 seconds apart. Verify the served revision against the expected SHA before accepting a successful page load.
+
+1. Open the root and confirm the application starts, styles and scripts load and no deployment path is doubled.
+2. From W04 open and refresh a concrete Sharing step and C04 directly. Follow the language chooser when present. Verify a real required picture decodes and an absent resource returns 404. Do not submit a learner answer.
+3. Record run URL, event, SHA, artifact digest, environment, site URL, actual served SHA, smoke results and time. Retain the last verified revision separately from the last attempted deployment. A passing build alone does not complete this record.
+
+| Failure | Response |
+| --- | --- |
+| Verification or upload fails | Stop before deployment. Report the first failing check and preserve the previous verified release. |
+| Deployment fails or the served SHA stays stale | Mark delivery failed. Check the actual site, environment and run. Retry the same revision only if it is still the current main tip. |
+| A regression is live | Identify the last verified SHA. Check browser database compatibility first. Prepare a reviewed revert of the faulty change or a forward fix and run all checks on the new main SHA. Verify the recovered site and record both revisions. |
+| A previous client cannot read migrated progress | Use a compatible forward fix. Never clear a child's browser data to make a rollback appear successful. Rehearse this case with synthetic progress from W11. |
+
+If no previous verified release exists, keep delivery marked failed and correct the initial release through the same pipeline. The coordinator records the recovery decision and obtains any required authorization for publishing a corrective change. Do not force-push history or deploy an arbitrary old run. Rehearse recovery before the W14 pilot and repeat the [delivery checks](quality-assurance.md#delivery-checks) on the candidate.

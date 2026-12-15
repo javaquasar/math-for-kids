@@ -1,6 +1,6 @@
 # ADR 0001 — Technology stack for the learning pilot
 
-**Status** Accepted
+**Status** Accepted. [ADR 0002](0002-github-actions-and-pages.md) supersedes the host fallback requirement below and defines static delivery.
 
 **Date** 2026-12-15
 
@@ -32,7 +32,7 @@ Adopt the [technology stack](../technology-stack.md) for the pilot.
 
 ## Consequences
 
-- A static host must support a fallback for application routes. Browser-only resources must be opened on the client because the build pre-renders the root route.
+- [ADR 0002](0002-github-actions-and-pages.md) replaces the original host fallback assumption with generated static entries for published routes. Browser-only resources must be opened on the client because the build pre-renders the root route.
 - Learner history belongs to one browser profile and origin. Clearing site data can remove it. Moving between devices requires a future transfer or synchronization design.
 - Published content can be inspected by the browser. The pilot supports practice and self-assessment. A competition requiring confidential answers would need separate delivery and grading decisions.
 - The UI and storage adapters can change independently of the learning rules. This boundary requires explicit tests for engine behavior, persistence, and transitions between screens.

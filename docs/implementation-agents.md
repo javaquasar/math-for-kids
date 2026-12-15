@@ -41,6 +41,19 @@ flowchart TD
 3. **Evidence.** Hand over the exact revision or scoped diff, file list, commands, results, recordings or screenshots, locale and device coverage, open risks and skipped checks. A changed diff invalidates affected results. Recheck fixes before review.
 4. **Disposition.** Report blockers first. Missing evidence remains open. The coordinator handles any requested commit and push. W14 requires actual observation. W15 requires separately authorized sources.
 
+## Delivery responsibilities
+
+Use [ADR 0002](adr/0002-github-actions-and-pages.md), the [deployment contract](deployment.md) and [delivery checks](quality-assurance.md#delivery-checks). Keep work within the requested phase. No specialist changes repository visibility, enables Pages, publishes manually or pushes a correction independently.
+
+| Role | Before release | When delivery fails |
+| --- | --- | --- |
+| math-architect | Maintain the branch, base path, generated route inventory, activation decisions and rollout gates in the plan. | Distinguish an unsupported hosting assumption from an implementation defect. Assess data compatibility before recommending recovery. |
+| math-developer | When implementation is authorized, build the Actions pipeline and static package. Keep PR verification separate from main deployment and publish the tested bytes only. | Reproduce the failing stage. Prepare a scoped repair, compatible revert or forward fix for the coordinator. |
+| math-tester | Verify the final artifact under the project prefix, negative cases, hosted routes, image decoding and the served revision. | Provide the run, SHA, URL, expected and actual responses and a regression check. Repeat on the recovered revision. |
+| math-reviewer | Independently compare the diff, permitted files, checks, artifact identity and release evidence. | Flag unintended publication, stale deployment, hidden media errors and risks to prior progress. Return a release recommendation and open evidence. |
+
+The coordinator confirms the audience and authorization before activation, records CI, deployment and hosted checks separately, and coordinates any approved recovery. After activation a push to main can publish the site automatically. Report this effect in the handoff.
+
 ## Example briefs
 
 - **Plan only.** “Use math-architect to reconcile the W05 help flow with QA06 and math-reviewer to inspect the resulting documents. No application changes.”

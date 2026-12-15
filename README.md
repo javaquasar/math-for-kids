@@ -13,9 +13,14 @@ Read [project instructions](AGENTS.md) and the [product vision](docs/product-vis
 | Find a screen, entry point or return path | [Information architecture](docs/information-architecture.md) |
 | Define identity, fields, media ownership and progress | [Data model](docs/data-model.md) |
 | Select a development task and its prerequisites | [Implementation roadmap](docs/implementation-roadmap.md) |
+| Understand CI/CD, static URLs and release recovery | [Deployment](docs/deployment.md) and [ADR 0002](docs/adr/0002-github-actions-and-pages.md) |
 | Verify a change and record evidence | [Quality assurance](docs/quality-assurance.md) |
 
 Use the [implementation readiness review](docs/implementation-readiness.md) for the first lesson, outstanding decisions and audit outcomes. The [four project agents](docs/implementation-agents.md) cover architecture, development, verification and independent review.
+
+## Delivery status
+
+GitHub Actions and GitHub Pages are selected for the pilot. The [release path](docs/deployment.md#release-path) starts with W01 once development is requested. Workflows and Pages activation are pending. After activation pull requests run checks and passing current pushes to `main` deploy the tested static client automatically.
 
 ## Diagrams
 

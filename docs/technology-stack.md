@@ -17,12 +17,13 @@ The [pilot stack decision](adr/0001-pilot-technology-stack.md) is accepted for t
 | Progress | IndexedDB through Dexie | Persist attempts, mastery, schedules, session state, and preferences in the current browser profile. Apply each submitted attempt once. |
 | Unit tests | Vitest | Exercise arithmetic, answer evaluation, scheduling, and content validation using deterministic inputs. |
 | Browser tests | Playwright | Check navigation, language switching, touch and keyboard use, reduced motion, reloads, and recovery after interrupted writes. |
+| Delivery | GitHub Actions and GitHub Pages | Verify pull requests and main pushes. Automatically deploy the tested static client from eligible main pushes and check the served revision. |
 
 ## Adoption and delivery
 
 Introduce dependencies as their features enter the [implementation plan](implementation-plan.md). Choose mutually compatible versions and commit the dependency lockfile when application work starts.
 
-The pilot will publish static files. The host must serve assets at their actual paths and direct application routes to the SPA entry page. Test a direct visit and a refresh on a nested route against the production build. Initialize browser storage after the app reaches the browser because React Router renders the root route during the build.
+[ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages. W01 establishes the locked install, ESLint, type checks, Vitest, static build and Playwright verification. Follow [deployment](deployment.md) for activation and release evidence. Generate [static entries](deployment.md#paths-and-direct-visits) for all published routes under the project prefix. Serve assets at their actual paths and verify missing files remain missing. Initialize browser storage after the app reaches the browser because React Router renders the root route during the build.
 
 Only newly authored material belongs in pilot fixtures. The existing analyzed collection requires a separate owner request before import.
 

@@ -1,10 +1,10 @@
 # Implementation plan
 
-The [learning architecture](architecture.md) sets the boundaries for the nine milestones. [ADR 0001](adr/0001-pilot-technology-stack.md) records the accepted [technology stack](technology-stack.md). Introduce each tool when its first feature is implemented.
+The [learning architecture](architecture.md) sets the boundaries for the nine milestones. [ADR 0001](adr/0001-pilot-technology-stack.md) records the accepted [technology stack](technology-stack.md). Introduce each tool when its first feature is implemented. [ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages for [continuous delivery](deployment.md).
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–8 have detailed design specifications and static studies. Application implementation, editorial review, live verification and observation with children are pending. Stage 9 remains a separate owner decision.
+**Current work is documentation only.** Stages 1–8 have detailed design specifications and static studies. Application implementation, editorial review, live verification and observation with children are pending. CI/CD is specified. Workflow implementation and Pages activation are pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
 
@@ -31,14 +31,18 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 
 | Future work | Roadmap items | Checkpoint |
 | --- | --- | --- |
-| Shell, design foundations, content and navigation | W01–W04 | Production build, reviewed content and stable detail routes. |
+| Shell, design foundations, content and navigation | W01–W04 | Verify PRs and main pushes from W01. Publish the tested client after activation. Check reviewed media and hosted detail routes by W04. |
 | First working lesson | W05–W06 | C04 works end to end with help, a second case and correct return. |
 | Card library and interactive models | W07–W09 | All card types and three models preserve answer visibility. |
 | Language and progress storage | W10–W11 | Single-language sessions, reliable scheduling and recoverable local writes. |
-| Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey. |
+| Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
 Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
+
+### Continuous delivery across milestones
+
+Implement the [release path](deployment.md#release-path) in W01. A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
 
 ## Pilot scope
 
@@ -214,5 +218,8 @@ Start only after a separate owner request identifies the collection and scope. A
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
-| Static hosting provider and fallback for direct route visits | First hosted pilot |
+| Pages eligibility for the private repository, intended audience, publication approval and environment owner | W01 before [first activation](deployment.md#first-activation). Keep CI available if publishing is blocked. |
+| Runner and action revisions, project prefix, output directory and required merge checks | W01 before the first workflow run |
+| Concrete route inventory and static entry coverage | W04 and every change to published IDs |
+| Browser store compatibility and recovery rehearsal | W11 for migration checks and W14 for the hosted rehearsal |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

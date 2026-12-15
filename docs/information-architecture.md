@@ -102,7 +102,7 @@ For the interaction itself, compare the [lesson and worked solution](design-syst
 4. **Finish.** Return to the initiating lesson, list or session. Preserve the item position. A fresh case clears previous markings and responses while retaining the relevant skill.
 5. **Recover.** A stale link offers its parent and a valid next action. A missing required variant stays unavailable. Never fill a language gap with another locale. A failed save keeps the original event and permits retry.
 
-Before Stage 6, guarantee in-session return and correct routing after refresh. Stage 6 adds durable drafts and recovery after a browser restart. Keep learner text, assessed answers and disclosure flags out of shared URLs. The static host must resolve real assets separately from navigation routes.
+Before Stage 6, guarantee in-session return and correct routing after refresh. Stage 6 adds durable drafts and recovery after a browser restart. Keep learner text, assessed answers and disclosure flags out of shared URLs. These paths are logical, relative to the project root. [GitHub Pages delivery](deployment.md#paths-and-direct-visits) maps published paths to static entries under `/math-for-kids/` and keeps real assets separate. An unknown direct path gets a 404 with a return link. An in-app unknown ID uses the recovery state above.
 
 ## Walkthroughs to verify
 

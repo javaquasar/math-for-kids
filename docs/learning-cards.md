@@ -160,7 +160,7 @@ A **fresh case** changes the relevant quantities, arrangement or evidence while 
 
 ### Direct links and refresh
 
-For the proposed routes, substitute a published step ID in `/learn/sharing/:stepId`. Open that address and `/review/C04` directly in a fresh tab. The eventual static host must serve the application entry for a client route and the real file for an asset. A missing image must surface as missing media. Returning the application page in place of that image fails the check.
+For the proposed routes, substitute a published step ID in `/learn/sharing/:stepId`. Open that address and `/review/C04` directly in a fresh tab. Use the [Pages project prefix and static entries](deployment.md#paths-and-direct-visits) for these logical paths. Check the real file for an asset. A missing image must surface as missing media. Returning the application page in place of that image fails the check.
 
 A Stage 3 refresh must resolve the correct lesson or card without revealing an answer or submitting a response. While the app remains open, preserve the current case through help, back and pause. Durable resume and recovery of committed attempts belong to Stage 6. Never put typed input, the correct answer or a “show solution” flag in a shareable URL.
 

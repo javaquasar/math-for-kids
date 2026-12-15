@@ -17,6 +17,7 @@
 | How should a switch, missing edition or glossary lookup behave? | [Language selection](docs/language-selection.md) and [evidence after a change](docs/language-selection.md#evidence-after-a-change) |
 | How should a problem keep its place, illustrations and assessment method? | [Problem practice](docs/problem-practice.md), [figure ownership](docs/problem-practice.md#figure-ownership-and-recovery) and [self-assessment](docs/problem-practice.md#comparing-an-explanation) |
 | How should progress reflect evidence and support the next visit? | [Progress and motivation](docs/progress-and-motivation.md), [achievement rules](docs/progress-and-motivation.md#achievements) and [pilot observation](docs/progress-and-motivation.md#pilot-observation) |
+| How is the tested client published and recovered? | [Deployment](docs/deployment.md), [ADR 0002](docs/adr/0002-github-actions-and-pages.md) and [delivery checks](docs/quality-assurance.md#delivery-checks) |
 | What proves the change works? | [Quality assurance](docs/quality-assurance.md) |
 
 ## Project implementation roles
@@ -44,6 +45,13 @@ Do not silently substitute models or claim a specialist ran without evidence. Ro
 - Use the PNG studies as visual references. Build real accessible controls and localized diagrams when implementation is requested. Never present a screenshot as a working interface.
 - Preserve published semantic IDs across revisions, translations and collection positions. Keep the attempted locale on every attempt. Deduplicate delivery retries by event ID. Follow the [data model](docs/data-model.md) for revisions, drafts and writes.
 - Derive progress and achievements from confirmed evidence. Preserve the assessment method and language scope. Keep recall answers out of progress labels, links, illustrations and speech. Do not claim a child understood a skill from a completion count.
+
+## Continuous delivery
+
+- Follow [delivery responsibilities](docs/implementation-agents.md#delivery-responsibilities). The architect maintains rollout decisions, the developer owns the authorized workflow and packaging, the tester verifies the artifact and served SHA, and the reviewer independently checks release evidence.
+- GitHub Actions and GitHub Pages are the accepted delivery path. Documentation work does not enable Pages or add executable workflows. Keep the repository private. Confirm the intended site audience and eligibility before initial publication.
+- Once activated, pull requests verify only. A passing current push to `main` automatically deploys the same tested client. Treat main pushes as publication actions. Keep project-prefixed route entries separate from media and never package collection sources or learner data.
+- Report verification, deployment and hosted smoke checks separately. A failed hosted check needs recovery evidence. Never erase local progress to recover a deployment.
 
 ## Problem collection
 

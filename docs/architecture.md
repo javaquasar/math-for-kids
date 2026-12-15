@@ -200,7 +200,7 @@ Use the [Stage 7 numeric rules](problem-practice.md#checking-a-number) for exact
 
 ## Runtime and project layout
 
-The pilot uses React, TypeScript, React Router in Framework Mode, and Vite. The production build runs as a single-page application on a static host. See the [technology stack](technology-stack.md) for library responsibilities and [ADR 0001](adr/0001-pilot-technology-stack.md) for trade-offs and limits.
+The pilot uses React, TypeScript, React Router in Framework Mode, and Vite. The production build runs as a single-page application on GitHub Pages. GitHub Actions verifies and publishes the static client under [ADR 0002](adr/0002-github-actions-and-pages.md). See the [technology stack](technology-stack.md) for library responsibilities and [ADR 0001](adr/0001-pilot-technology-stack.md) for trade-offs and limits.
 
 ### Component diagram
 
@@ -249,4 +249,21 @@ Keep both engines in plain TypeScript. They accept data and return values indepe
 | `content/` | Versioned JSON teaching materials and relative media. |
 | `tests/` | Vitest checks, Playwright workflows, and newly authored fixtures. |
 
-Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks remaining choices about hosting, versions, and future synchronization.
+Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks activation, versions and future synchronization.
+
+## Delivery architecture
+
+GitHub Actions operates at build and release time. The browser loads the static client and opens local storage after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
+
+```mermaid
+flowchart LR
+    Repo[Main revision] --> Verify[GitHub Actions]
+    Content[Reviewed content and media] --> Verify
+    Verify --> Client[Verified client artifact]
+    Client --> Pages[GitHub Pages]
+    Pages -->|Static entries and assets| App[Browser SPA]
+    App -->|Local progress only| DB[IndexedDB on this device]
+    Pages --> Smoke[Hosted revision and route checks]
+```
+
+Keep the project base out of semantic IDs. Map logical routes to [generated entries](deployment.md#paths-and-direct-visits) during packaging. A real missing resource returns 404. Treat an origin change as a storage migration decision because browser progress is origin-scoped. The project path alone does not isolate IndexedDB from other applications on the same origin. Use a project-specific database name and avoid sensitive learner data. See the [release path](deployment.md#release-path) for pull requests, failure handling and recovery.
