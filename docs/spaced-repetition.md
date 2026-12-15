@@ -121,7 +121,7 @@ flowchart TD
 | First independent answer to a new skill, or fresh independent answer when due or retry-eligible | Increment the count once. Counts 1, 2, 3 and 4 or more map to 3, 7, 14 and 30 days respectively. Clear the retry. |
 | Early independent practice, immediate unaided correction or replay | Record the submission without advancing the count, moving the date or clearing a waiting retry. An early miss or assisted result follows the corresponding row above. |
 
-A check reached from a lesson or another route can satisfy the same due skill. Use the same evidence key everywhere. A late success advances once from the actual answer day. There is no penalty for missed calendar days and no batch of catch-up attempts. A later self-assessment must retain its method and declared help. Stage 7 defines the open-response interaction.
+A check reached from a lesson or another route can satisfy the same due skill. Use the same evidence key everywhere. A late success advances once from the actual answer day. There is no penalty for missed calendar days and no batch of catch-up attempts. A later self-assessment must retain its method and declared help. The [Stage 7 comparison flow](problem-practice.md#comparing-an-explanation) distinguishes work completed before the example from edits after disclosure. Only a confirmed self-assessment contributes evidence.
 
 ### Calendar and return dates
 

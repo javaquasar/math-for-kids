@@ -50,7 +50,7 @@ The map shows discovery paths. A direct link can enter any published detail scre
 | My progress · `/progress` | Separate mathematical skills from terms in this language. Show a next review and a link to practise. | With no evidence, suggest a first lesson. Unknown skill status is distinct from a failed check. |
 | Settings · `/settings` | Show the single language choice, motion preference and where progress is stored. Return to the caller. | An unavailable variant offers a choice to stay or choose another activity. Preserve the previous state. |
 
-Use the same stable problem address from Practice, Challenges and a collection. The entry context determines the return destination and collection position. The problem retains one identity.
+Use the same stable problem address from Practice, Challenges and a collection. The entry context determines the return destination and collection position. The problem retains one identity. See the [Garden club walkthrough](problem-practice.md#one-set-and-several-entry-points) for the return path through an ordered set, a problem and a rule. The full set preserves unavailable entry positions even when search omits them.
 
 ## Screen layouts
 
@@ -89,7 +89,7 @@ Current set and position           Words in my language
 [Challenges]                       [Practise this skill]
 ```
 
-For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. Remaining visual studies for topic navigation, the reference library, practice, progress and settings belong to the [design backlog](implementation-plan.md#design-backlog).
+For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. See [the catalogue](problem-practice.md#find-a-problem) and [the two-figure layout](problem-practice.md#read-the-problem-with-its-figures) for practice. Remaining visual studies for topic navigation, the reference library, progress and settings belong to the [design backlog](implementation-plan.md#design-backlog).
 
 ## Return and recovery
 

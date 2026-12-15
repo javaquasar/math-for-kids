@@ -4,7 +4,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–6 have detailed design specifications and static studies. Stages 7–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
+**Current work is documentation only.** Stages 1–7 have detailed design specifications and static studies. Stage 8 defines expected outcomes and still needs detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
 
@@ -16,10 +16,10 @@ The following work can proceed in documentation without creating an application 
 | --- | --- | --- |
 | 1 | [Language selection, Stage 5](language-selection.md) | Design documented. Confirm the first-visit suggestion and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | Design documented. Confirm round limits, retry gap and calendar settings for W11. Review the proposed pace with children during the pilot. |
-| 3 | Problem practice, Stage 7 | Detail search, collections, numeric answers, open-response comparison, return paths and challenge selection with new examples only. |
+| 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
 | 4 | Progress and motivation, Stage 8 | Specify empty and returning states, skill histories, useful achievements and the learner observation protocol. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
-| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Complete visual studies for topic map and detail, reference library, catalogue, problem, progress and settings. Include phone and tablet states, empty views and recovery. |
+| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Complete visual studies for topic map and detail, reference library, progress and settings. Include phone and tablet states, empty views and recovery. |
 | 7 | [Data model](data-model.md) | Check field requirements and identity rules against every proposed screen, revision, answer method and failure path. |
 | 8 | [Quality assurance](quality-assurance.md) | Map final acceptance scenarios to checks and specify the evidence to collect before release. |
 | 9 | [Implementation roadmap](implementation-roadmap.md) | Reconcile dependencies, verify the first lesson boundary and keep import outside ordinary delivery. |
@@ -158,12 +158,20 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 7. Problem practice
 
-- Add Practice and Challenges with topic navigation, ordered collections, and newly authored numeric and open-response fixtures.
-- Support text search in the selected language and filters for topic, set and illustrations. Restore the collection view when returning from a problem.
-- Connect problems to specific prerequisite explanations, step-by-step hints, and worked solutions.
-- Implement numeric normalization and self-assessment for proofs, strategies, and drawings. Cover answer evaluation in Vitest and the complete hint and return flow in Playwright.
+**Design specification** — [Problem practice](problem-practice.md) uses three newly authored Garden club examples, seven static studies and four diagrams. Each problem maps to an existing skill. The examples describe future behavior and leave the Stage 9 import separate.
 
-**Acceptance** — A learner can open a visual rule from a problem, return with their work intact, and finish the attempt. Verify that only the assessed skill receives evidence and that every illustration appears in the intended language and order.
+| Question | Specification |
+| --- | --- |
+| How can a child find a problem and return to it? | [Search and filters](problem-practice.md#find-a-problem), [routes and return](problem-practice.md#routes-and-return) and [Challenges](problem-practice.md#challenges) |
+| How are illustrations kept with the right prompt? | [Ordered problem blocks](problem-practice.md#read-the-problem-with-its-figures) and [figure recovery](problem-practice.md#figure-ownership-and-recovery) |
+| How can the learner see a rule and keep the draft? | [Hints and visual rules](problem-practice.md#hints-and-visual-rules) |
+| What gets assessed? | [Checking a number](problem-practice.md#checking-a-number), [comparing an explanation](problem-practice.md#comparing-an-explanation) and [evidence](problem-practice.md#evidence-and-recovery) |
+
+1. In W12 connect Practice and Challenges to one problem view. Search the selected language. Preserve stable problem and collection entry IDs, filters, order and return focus.
+2. Resolve local prompt blocks, shared context, required figures, prerequisite references and step-by-step help. Block grading if a required use fails. Preserve work through recovery.
+3. Exercise exact whole-number counts and a combined decision in Vitest. Use Playwright for the rule detour, return, comparison of written work or a drawing, saved self-assessment and a failed save.
+
+**Acceptance** — Run the [Stage 7 scenarios](problem-practice.md#acceptance-checks). Preserve both P01 figures in order across a rule visit. Recover the draft when the second figure fails. Distinguish invalid input from a mathematical miss. Keep P02 self-assessment separate from automatic grading. Record one outcome on the targeted skill for each complete P03 submission.
 
 ## 8. Progress and motivation
 
@@ -192,6 +200,6 @@ Start only after a separate owner request identifies the collection and scope. A
 | Pilot model ranges, dense representations and motion timing | Interactive models |
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
 | Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap and local dates | W11, before implementing the versioned policy |
-| Numeric answer formats, rounding, and open-response rubrics | Problem practice |
+| Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Static hosting provider and fallback for direct route visits | First hosted pilot |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

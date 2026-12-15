@@ -199,9 +199,9 @@ flowchart TD
 ### Response rules
 
 - **Choice or region** — Store the selected option by stable ID. A tap on an illustrated region and its named keyboard alternative select the same option. Reordering choices or translating a label cannot change the correct ID.
-- **Whole number** — For these pilot cards, accept an unsigned decimal whole number after trimming surrounding spaces. Compare the numeric value, including zero. Ask for correction when the input is empty, fractional or unreadable. Broader answer formats belong to problem practice.
+- **Whole number** — For these pilot cards, accept an unsigned decimal whole number after trimming surrounding spaces. Compare the numeric value, including zero. Ask for correction when the input is empty, fractional or unreadable. See [problem practice](problem-practice.md#checking-a-number) for the exact-count examples and combined decisions.
 - **Term** — Trim surrounding spaces, collapse repeated spaces and compare case-insensitively with reviewed forms for the current locale. Preserve spelling distinctions. Let authors list legitimate variants. Give a same-language retry cue for an unsupported answer. Never search another locale for an acceptable word.
-- **Reasoning** — Use a reviewed choice combining conclusion and reason, or a single compound check such as C10. Show partial feedback for a correct substep without granting a second skill. Open-response rubrics are deferred to Stage 7.
+- **Reasoning** — Use a reviewed choice combining conclusion and reason, or a single compound check such as C10. Show partial feedback for a correct substep without granting a second skill. Use [the Stage 7 rubric](problem-practice.md#comparing-an-explanation) for open explanations and drawings.
 
 ### One language throughout
 

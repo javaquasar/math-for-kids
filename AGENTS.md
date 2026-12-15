@@ -15,6 +15,7 @@
 | Where does a learner go and what survives a return? | [Information architecture](docs/information-architecture.md) and [data model](docs/data-model.md) |
 | What may a child see or change? | [Design system](docs/design-system.md), [learning cards](docs/learning-cards.md) and [interactive models](docs/interactive-models.md) |
 | How should a switch, missing edition or glossary lookup behave? | [Language selection](docs/language-selection.md) and [evidence after a change](docs/language-selection.md#evidence-after-a-change) |
+| How should a problem keep its place, illustrations and assessment method? | [Problem practice](docs/problem-practice.md), [figure ownership](docs/problem-practice.md#figure-ownership-and-recovery) and [self-assessment](docs/problem-practice.md#comparing-an-explanation) |
 | What proves the change works? | [Quality assurance](docs/quality-assurance.md) |
 
 ## Scope and language

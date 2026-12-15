@@ -38,12 +38,19 @@ Read an arrow as a lookup or a contribution to a result. The tables specify card
 | Lesson | id ID, revision integer, conceptIds ID list, steps ordered list | Each step has a stepId unique in the lesson, purpose, block references and optional activity or model references. Refer to a step by lesson and step ID. |
 | Skill | id ID, conceptId ID, outcome enum, scope enum | Outcome is recognition, explanation, application or recall. Scope is shared mathematics or language-specific terminology. |
 | Card | id ID, revision integer, type enum, conceptId ID, lessonId ID, stepId ID, checkId ID, caseIds ID list, termIds and ruleIds ID lists | One scored check and at least one case. Use the [seven patterns](design-system.md#card-patterns) and [Stage 1 targets](learning-architecture.md#card-coverage). |
-| Problem | id ID, revision integer, conceptIds ID list, checkIds ID list, caseIds ID list, difficulty? enum, sourceRef? ID | A multi-part problem uses distinct check IDs for independently evaluated parts. |
+| Problem | id ID, revision integer, conceptIds ID list, checkIds ID list, caseIds ID list, shared context references list, prerequisite references list, difficulty? enum, sourceRef? ID | Each independently assessed part has its own check. Resolve required context on direct visits. Challenge placement reuses this problem ID. |
 | Collection | id ID, revision integer, entries ordered list | Each entry has entryId, problemId and optional source label and shared block references. The position never defines problem identity. |
+| Shared context | id ID, revision integer, localized variant references list | Reusable conditions, tables and drawings. Insert a required context at its explicit block reference once. A placement must preserve the mathematical givens. |
 | Check | id ID, activityId ID, skillId ID, responseKind enum, answerRef ID | Exactly one target skill. A composite response may have several controls and still produce one outcome. |
 | Case | id ID, activityId ID, activityRevision integer, parameters typed values, modelRef? ID | Unique within the activity revision. Keep a stable correspondence between equivalent localized cases. A different color alone cannot create a fresh case. |
 | Model | id ID, kind enum, startingValues named integers, allowedActions list, limits named ranges, stillViewRef ID | Validate the [model domain and visibility](interactive-models.md#card-visibility). Distinguish an intentional unfinished arrangement from the correct mathematical result. |
 | Answer definition | id ID, checkId ID, caseId ID, kind enum, expected evidence, reviewed alternatives? list | Resolve one definition per check and case in the selected variant. Use the same computed values as the model. Never embed a second answer key in a component. |
+
+### Problem views
+
+For [Stage 7](problem-practice.md), join the problem revision, check, case, exact locale and ordered context references. Resolve the visible instructions, required figure uses, hint steps, reference IDs, response controls and comparison criteria for the current phase. Keep expected values and later disclosures outside the prompt. Derive the picture filter from meaningful prompt uses, including shared context. A decorative thumbnail cannot satisfy a required reference.
+
+A number uses an explicit input rule and exact expected value. A combined decision has one answer definition covering all controls. A self-assessment needs a reviewed example and ordered reasoning criteria. Store the method and learner's declared choice separately from recorded assistance and the resulting schedule decision. See [the three response examples](problem-practice.md#one-set-and-several-entry-points).
 
 ### The card a renderer receives
 
@@ -71,6 +78,8 @@ A card view joins a card revision, case, check, one reviewed variant and the act
 
 A shared illustration has one asset identity and any number of explicit uses. A composite can become several ordered uses in another language. A changed asset needs a new revision and review of every affected reference. Never infer association from adjacent files, a page number alone or the position of a translated paragraph.
 
+**P01 trace.** The [supply and pot figures](problem-practice.md#read-the-problem-with-its-figures) have different roles. Both must resolve before grading. Preserve the use order after a rule detour. The worked distribution belongs only to the explanation. If the second use fails, keep the first figure and draft intact.
+
 **C04 trace.** The unfinished distribution belongs to the prompt. A clue can reference the same neutral drawing with its own description. The explanation orders the original view before the corrected distribution. Removing the second required figure fails validation for that owner, revision, case, locale and phase. A required failure at runtime preserves the draft and blocks grading. See [keeping pictures attached](learning-cards.md#keeping-pictures-attached).
 
 ## Learner records
@@ -79,10 +88,11 @@ A shared illustration has one asset identity and any number of explicit uses. A 
 | --- | --- | --- |
 | Preferences | Local learner ID | Last confirmed locale, if saved, and motion preference. A browser suggestion or pending switch never overwrites the saved choice. The pilot needs no account identity. |
 | Session | Learner and session ID | Origin, lesson and step, activity and revision, check and case, model quantities, list position and pending event ID if any. |
+| Practice origin | Learner, session and locale | Origin route, query, filter IDs, scroll and focus anchor, collection ID and revision when present, entry ID and nested return destination. Keep placement out of the evidence key. |
 | Review round | Learner and session ID | Open, paused or closed status, policy version, active response position, committed answer count, newly assessed keys, automatic returns used and last confirmed result. Preserve the budget across language changes. |
 | Pending submission | Event ID, unique active response position within a session | Frozen input, target and revision, help, attempted locale, original UTC instant, time zone, study date and policy version. Keep until the result is committed. |
-| Draft | Learner, activity kind, ID and revision, check, case and locale | Typed response or choice, hint IDs, answer exposure, last edit instant. Keep linguistic drafts separate. Restore only a matching revision and locale. |
-| Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome, event instant, time zone, study date, policy version and resulting review decision. Retain the session and response position for guided work. Keep self-assessment distinct from automatic evaluation. |
+| Draft | Learner, activity kind, ID and revision, check, case and locale | Response fields, hint IDs, answer exposure and last edit instant. For open work retain the comparison phase, original response or paper indicator, prior help and pending choice. Keep linguistic drafts separate. Restore only a matching revision and locale. |
+| Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome, event instant, time zone, study date, policy version and resulting review decision. Retain the session and response position for guided work. Keep the declared choice on a self-assessed result. Never label it as automatically verified. |
 | Mastery | Learner, skill and applicable locale | Independent sequence count, latest outcome and last applied event ID. Preserve historical attempts. |
 | Review schedule | Same key as mastery | Either a local due date or a pending retry. Keep policy version and interval position consistent with mastery. For a retry retain the miss date, originating round if any, latest miss event and distinct intervening keys. |
 

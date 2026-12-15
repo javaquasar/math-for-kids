@@ -53,6 +53,8 @@ After [language confirmation](language-selection.md#first-visit-and-return), ope
 
 Practice offers a searchable collection in the selected language. Filter by topic, worksheet or competition round, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
 
+[Stage 7 problem practice](problem-practice.md) follows a filtered list into a set and a challenge. One problem ID resolves to the same activity across placements. The session coordinator keeps the [return destination](problem-practice.md#routes-and-return) separate from the learner's response and assessment history. The content repository resolves shared conditions and [ordered figures](problem-practice.md#figure-ownership-and-recovery) even on a direct link.
+
 ### Learning flow
 
 ```mermaid
@@ -187,7 +189,7 @@ The following intervals are configurable pilot defaults. Count each submitted ch
 
 After a miss or assisted attempt, restart the independent sequence. The [pilot settings](spaced-repetition.md#pilot-settings) propose up to six committed answers, including at most two new skills. The [review policy](spaced-repetition.md#review-decisions) covers early practice, local dates and missed reviews. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
-Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between self-assessment and automatic evaluation.
+Use the [Stage 7 numeric rules](problem-practice.md#checking-a-number) for exact counts. Invalid input stays editable without a score. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between [self-assessment](problem-practice.md#comparing-an-explanation) and automatic evaluation. Capture completed work before comparison. Only a confirmed choice submits the self-assessment.
 
 ## Runtime and project layout
 

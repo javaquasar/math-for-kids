@@ -1,0 +1,221 @@
+# Problem practice
+
+**Stage 7 design specification** · [Implementation plan](implementation-plan.md) · [Screen contracts](information-architecture.md#screen-contracts) · [Data model](data-model.md#authored-records) · [Acceptance checks](#acceptance-checks)
+
+A learner can choose a problem, inspect every picture, try an idea and return from a rule without losing their work. The same problem can appear in a set, a search result and a challenge. Its identity, figures, assistance and evidence travel with it.
+
+The seven static studies use **Garden club**, a newly authored set for the divisibility pilot. English screens illustrate one session. Each Ukrainian, Russian or English edition needs its own review. The examples describe future behavior. They add no runtime content and use no material from the analyzed collection. Import remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).
+
+## Find a problem
+
+![Practice with the query seeds, the Garden club set and the picture filter. Five pots and One more round match. The full set and Challenges remain available.](assets/problem-practice/catalogue.png)
+
+At `/practice`, offer a topic, a set and a search field. Let a child browse without typing. A result names the task and shows the kind of response expected. “Find a number” and “Explain your idea” tell a child how to begin. Keep worked answers and complete solutions out of thumbnails, snippets, speech and accessible names.
+
+| Control | Proposed behavior |
+| --- | --- |
+| Search | Search reviewed titles, short descriptions, prompt text and topic labels in the selected language. Exclude clues, solutions, learner input and foreign editions. Trim and collapse spaces, compare without case and require each query word to match a whole word. Preserve spelling and internal apostrophes. |
+| Topic | Include a problem when it belongs to the selected topic through a reviewed concept link. Include a multi-concept problem once. |
+| Set | Select a collection by stable ID. A worksheet or a competition round can use the same control. **Open full set** opens all authored positions, including those outside the current search. |
+| Pictures | Offer Any, With pictures and Without pictures. Count meaningful prompt figures, including required shared figures. Ignore decorative art, result icons and solution-only images. A broken illustration never turns into a text-only problem. |
+| Clear and return | Clear the query separately from filters. Offer Clear all when nothing matches. Preserve topic, set, picture filter, search text, focused result and scroll position across an ordinary return. |
+
+Apply all filters together after resolving the active edition. Keep the selected set's authored order. Across sets, use reviewed topic order, then problem order and stable ID as a tie-breaker. Deduplicate catalogue hits by problem ID. A set retains every authored position. Announce the result count once after a change. Keep keyboard focus in the search field while editing.
+
+**Worked search.** The word “seeds” matches the first two Garden club prompts. The third uses “seedlings”, a different word. The full set still has three entries. A search for “snow” shows no matches and offers Clear all. A switch of language restores that language's own query or an empty field. Retain valid topic and set IDs and resolve their labels again. Never translate a query or expand it into another language.
+
+## One set and several entry points
+
+![Three phone views show the full Garden club set, a return focused on entry two and the same unfinished problem reached from Challenges.](assets/problem-practice/garden-club.png)
+
+The IDs below are design references. The card column names an existing skill example. Solving a problem does not also submit that card.
+
+| Entry | New problem and mathematical goal | Check and target | Response |
+| --- | --- | --- | --- |
+| 1 · P01 · Five pots | Share seeds from packs of 9 and 8 equally among five pots. Plant as many as possible and find the leftover count. | Find the remainder · `division.find-remainder` · C05 | Exact whole number |
+| 2 · P02 · One more round? | Four pots hold two seeds each. Six remain. Judge Mia's claim that she can stop and explain the stopping rule. | Explain the bound · `division.explain-bound` · C04 | Written reasoning or work on paper, followed by self-assessment |
+| 3 · P03 · Room for all? | A tray has three rows of six spaces. Will all 19 seedlings fit, one per space? | Verify the proposed rectangle · `factors.verify-pair` · C10 | Capacity and fit decision together |
+
+```mermaid
+flowchart TD
+    Search[Filtered results] --> Set[Ordered collection]
+    Search --> Problem[One problem ID]
+    Set --> Problem
+    Challenge[Challenges] --> Problem
+    Direct[Direct link] --> Problem
+    Problem --> View[Reviewed case and current draft]
+    View --> Help[Clue or visual rule]
+    Help --> View
+    View --> Back[Return to the recorded origin]
+    View --> Check[Submit one check]
+    Check --> History[One skill history]
+```
+
+### Routes and return
+
+| Origin | What to keep | Back or finish |
+| --- | --- | --- |
+| Filtered catalogue | Active locale, query, filter IDs, scroll anchor and focused problem ID | Restore the same list. If the item disappeared, explain why and focus the nearest available result or list heading. |
+| `/collections/:collectionId` | Collection revision, entry ID, display label and originating results | Return to that entry. A second Back restores the filtered catalogue. **Next problem** moves in set order only when requested. |
+| `/challenges` | Challenge selection, current item and offered practice link | Restore Challenges and its place. Retain unfinished work even if the child originally started in a set. |
+| Direct `/problems/:problemId` link | Resolve required shared blocks from the published problem context | Offer Practice as the parent. Never guess a set from the first placement. |
+| Hint, rule or help opened from the problem | Caller, revision, check, case, response, focus, help and disclosure history | Return to the response, within the same problem. Keep the outer return destination unchanged. |
+
+Use the same problem route for every placement. Keep answers, disclosure flags and learner text out of shareable URLs. A refreshed page restores a compatible local draft. Opening another placement can change where Back goes without changing the assessed skill or clearing a hint. Preserve source numbering separately from list position. After reordering, locate the entry by ID. If an entry disappears, retain history and return to the collection with an explanation.
+
+An unavailable position stays in the full set with its number and a short local reason. Offer the next available position explicitly. Do not silently jump, renumber or mark it solved. At the final entry offer **Back to set** and a summary of attempted and remaining positions. Finishing a list never creates a score.
+
+### Challenges
+
+Offer a reviewed task that requires an additional decision, explanation or combination of ideas within a familiar topic. Show what skill the child will practise. P02 asks for a justification after the child has explored equal groups. P03 asks the learner to compare a capacity with a supply. A larger number alone does not establish a harder task.
+
+Prefer an unfinished challenge, then a fresh reviewed case related to the current topic. Use authored order to break ties. Recommend revisiting a prerequisite when useful and allow the learner to continue. When no suitable case exists, link to related practice. A previously disclosed case can be revisited with help. Independent evidence requires a fresh case. Keep timers, rankings and confidential competition grading outside the pilot.
+
+## Read the problem with its figures
+
+![Five pots on a wide screen. The first figure shows packs of nine and eight seeds. The second shows five empty pots. The response asks how many seeds remain.](assets/problem-practice/five-pots.png)
+
+In P01 both pictures carry information the learner needs. The first supplies the two quantities. The second gives the number of equal groups. A decorative picture of a plant in the catalogue cannot replace either figure.
+
+| P01 block order | What belongs here | Prompt-safe accessible wording or action |
+| --- | --- | --- |
+| 1 · Instruction | Use the seeds from both packs. | Read the instruction before describing the supply. |
+| 2 · Required supply figure | One picture with two labeled packs, or two ordered panels in an equivalent edition. | “One pack has 9 seeds. The other has 8.” Leave the addition to the child. |
+| 3 · Instruction | Share the seeds equally among the pictured pots. | Preserve the relationship to the next picture. |
+| 4 · Required group figure | Five empty pots. | “Five empty pots in a row.” Give no count per pot or remainder. |
+| 5 · Question and response | Plant as many as possible. Ask how many are left. | Associate the visible unit label with the field. Read the question before the controls. |
+| Explanation only | Five pots with three seeds each and two outside, then the equality. | Describe the completed distribution after the learner requests or earns the explanation. |
+
+The wide screen places the question beside the figures. Reading order still follows the table. On a phone, stack the material and keep each caption beside its picture. A compact version may combine the instructions above the figures while retaining both constraints and figure order. Provide a labeled enlarge action for detailed pictures, with zoom, close and focus return. Never crop meaningful labels to make a tile fit.
+
+### Figure ownership and recovery
+
+```mermaid
+flowchart TD
+    Entry[Problem revision and case] --> Variant[Exact reviewed language]
+    Shared[Required shared context] --> Blocks[Ordered blocks for this phase]
+    Variant --> Blocks
+    Blocks --> Use[Figure role, position and description]
+    Use --> Asset[Exact asset revision]
+    Asset --> Ready{All required uses ready?}
+    Ready -->|Yes| Render[Show the complete task]
+    Ready -->|No| Hold[Keep place and draft, block grading]
+    Hold --> Retry[Retry the missing use or return]
+```
+
+For the proposed P01 revision 1, case A, the English prompt's supply use points to the English pack labels. The pot use points to a neutral drawing. Its description still belongs to the English prompt. A Ukrainian edition may split the supply into two panels. The pots then follow both panels. Resolve by [explicit block and figure references](data-model.md#localized-blocks-and-illustrations), never by file proximity, translated paragraph number or a fixed image index.
+
+- Keep owner kind, ID, revision, language, case, phase, step, block order and figure role with each use. Resolve the specific asset revision and retain provenance. Recheck all dependent uses when artwork changes.
+- A shared condition, table or diagram belongs to an identified context with its own revision and localized blocks. Every dependent problem must resolve it even on a direct visit. Render it once in the specified place. A collection introduction that changes the mathematical givens requires a distinct case or problem.
+- Validate required references in the prompt, clues and worked solution before publishing. Report the exact failing use. Restrict each phase to its own allowed content, including alt text, enlarged views and accessible SVG labels.
+- A known incomplete edition stays out of playable results. A runtime failure preserves the place of the missing use and the response. Disable checking, comparison and self-assessment while required material is missing. Retry the same revision and case. A different edition or a solution picture cannot fill the gap. A previously committed answer survives any later failure.
+
+![A missing pot diagram leaves the two seed packs and the draft of three in place. Retry restores the five pots in the original slot and makes checking available again.](assets/problem-practice/missing-figure.png)
+
+## Hints and visual rules
+
+![The learner enters three, asks for a clue, opens a different worked example of ten seeds in three pots and returns to the original draft with focus restored.](assets/problem-practice/hint-and-return.png)
+
+Offer one useful step at a time. Keep the child in control of disclosure. The following sequence is proposed for P01.
+
+1. **Get a hint.** “Start by adding both packs.” Keep the entered value visible. A second request can ask “How many seeds does one full round use?” Avoid filling in the arithmetic.
+2. **View a rule.** Open R2 at `/reference/rule/R2` with a separate arrangement. Ten seeds in three pots give three in each and one outside. Another full round needs three. Label this as another example so the child does not copy its answer.
+3. **Back to my problem.** Restore the original two packs, five pots, draft and help history. Place focus in the response. Leave submission to the child. Back from the problem still returns to the original list.
+4. **Show why.** Warn before disclosing the current solution. Let the child cancel. If confirmed, explain the total, equal distribution and stopping rule in that order. Keep the earlier attempt and offer a fresh case.
+
+Record a clue or targeted rule as assistance when the relevant content is actually shown. Opening a menu, canceling a warning, zooming a figure or reading equivalent accessible text adds no help. A revealed solution affects that case across equivalent mathematics editions. Keep the wording, draft and open hint in their own language. A visit to help alone never changes a due date.
+
+## Checking a number
+
+![Three P01 response states. A decimal needs a format correction. Three is a valid but incorrect answer. The worked solution shows two left after distributing fifteen seeds.](assets/problem-practice/number-feedback.png)
+
+**Proposed pilot scope.** Use exact nonnegative whole numbers for counts. Provide a visible label and keep the unit outside the editable field. Accept surrounding whitespace and leading zeros. Compare the entire trimmed sequence of decimal digits 0 through 9 by exact value. Do not silently round, truncate, evaluate an expression or parse a numeric prefix. Avoid floating-point conversion that changes a long integer. Fractions, signed values, measurement conversions, approximate answers and decimal tolerances need a separately reviewed answer definition before use.
+
+| Input or action | Child-facing response | Evidence |
+| --- | --- | --- |
+| Empty or whitespace only | “Enter how many seeds are left.” | Keep focus. No attempt. |
+| `2.5`, `2,0`, `-2`, `2 seeds`, `1 + 1` or `2e0` | “Enter a whole number using digits.” | Preserve the text for editing. No attempt or schedule change. |
+| `0` | Treat zero as a number. For P01 ask the child to check the distribution. | A miss for P01. Zero is correct for a different case with 15 seeds and five pots. |
+| `3` | “Is 3 in each pot or left over?” | A miss on the remainder skill. This targeted feedback helps a later correction. |
+| `2`, `02` or ` 002 ` | Confirm the count and show the reason. | One correct submission. Use the actual assistance history to decide independence. |
+
+The Math Engine derives 9 + 8 = 17 and 17 = 5 × 3 + 2. Two is less than five, so the child cannot give every pot another seed. The Learning Engine checks the reviewed response and records one outcome. UI components display it. A format error never reaches grading. A valid wrong count does, even if it is too large to be a remainder.
+
+**One decision with two controls.** For P03 ask for the tray's capacity and whether every seedling fits. The capacity is 18 and the fit decision is No. Wait for both controls. If the learner enters 18 and Yes, acknowledge the capacity and ask them to compare it with 19. Record one miss on `factors.verify-pair`. Do not award separate multiplication credit. Independently assessed parts instead use distinct check IDs, separate drafts and one event per submitted check. Help that discloses a later part must follow that part.
+
+```mermaid
+flowchart TD
+    Start[Complete local case] --> Kind{Response kind}
+    Kind -->|Number or choice| Input{Valid and complete?}
+    Input -->|No| Edit[Keep draft for editing]
+    Input -->|Yes| Grade[Evaluate the whole check]
+    Kind -->|Explanation or drawing| Compare[Compare completed work with rubric]
+    Compare --> Choice[Confirm a self-assessment]
+    Grade --> Event[One event with method and help]
+    Choice --> Event
+    Event --> History[Update the target skill once]
+```
+
+## Comparing an explanation
+
+![P02 starts with a written explanation and four pots with six loose seeds. A worked example shows the final distribution. The last view asks the child to choose how they solved it.](assets/problem-practice/compare-work.png)
+
+For a drawing, proof or strategy, let the learner type a short explanation or choose **I worked on paper**. The paper option requires no upload. Make the distinction between writing, comparing and recording a result explicit.
+
+1. **Finish an idea.** Require a nonblank explanation or an explicit indication of completed work on paper before comparison. Offer help or a separate “I don’t know” action if stuck. Never treat a blank field as a miss.
+2. **Compare my work.** Preserve the original response and prior help before revealing a worked example. Let the child reread their own response alongside or immediately above the criteria. A requested comparison after finishing is part of self-assessment. It creates no event on its own.
+3. **Check the reasoning.** In P02, six loose seeds are enough for one more in each of four pots. That uses four and leaves two. Two are fewer than four, so another full round cannot fit. A drawing with arrows, a subtraction or a verbal explanation can show both ideas. A bare “No” leaves the reasoning unfinished.
+4. **Choose and save.** Start with no selection. The illustration shows a choice already made. Record only on **Save my choice**. Keep the reported choice, the observed help and the effective outcome distinct. Describe the result as the learner's own assessment.
+
+| Self-assessment | Schedule decision for this check |
+| --- | --- |
+| I solved it myself | Apply independent rules only for eligible fresh work completed before comparison with no earlier help. Known help takes precedence and yields an assisted result. |
+| I used a hint | Record assisted success, including help the learner reports getting away from the screen. Return tomorrow. |
+| I need more practice | Record a self-reported miss. Offer a fresh retry under the normal gap rules. Leave prerequisite histories unchanged. |
+
+If the child opens a solution before finishing, mark exposure on this case. If the child edits after comparison, preserve the original comparison state and treat the revised answer as helped. A return to the frozen original can finish its pending self-assessment. No second independent attempt can be created from the exposed view. Resuming or canceling comparison never saves a default rating. The app does not automatically judge the correctness of a drawing or proof.
+
+## Evidence and recovery
+
+```mermaid
+sequenceDiagram
+    actor Child
+    participant Set as Garden club
+    participant Task as Problem
+    participant Rule as Visual rule
+    participant Store as Local storage
+    Child->>Set: Open entry one
+    Set->>Task: Resolve P01 and origin
+    Task->>Store: Keep draft and caller
+    Task->>Rule: Open a different example
+    Rule-->>Task: Restore draft and record help shown
+    Child->>Task: Check the corrected count
+    Task->>Store: Commit one assisted result
+    Store-->>Task: Confirm the saved outcome
+    Task-->>Set: Restore entry one and list position
+```
+
+**Example on 1 May.** A learner types 3 into P01 without checking, reads R2 and then submits 2. Only one attempt exists. The assisted result schedules `division.find-remainder` for 2 May. The rule explanation skill and the word for the remainder remain untouched. Reopening P01 through a different route contributes no attempt. If the learner had checked 3 first, that miss would remain alongside the later correction.
+
+- **A shared history.** Follow [Stage 6 review decisions](spaced-repetition.md#review-decisions). A fresh eligible application can satisfy a due skill from another route. Early independent practice preserves its date. A miss or assisted result follows the corresponding rule. Optional practice outside a guided round does not spend a round slot.
+- **A separate draft.** Restore by learner, problem ID and revision, check, case and active locale. Save answer fields, selected choices, help, comparison phase and return context. Preserve the attempted language on every event. Keep search text and open responses local. A language switch never transfers the learner's wording or a hidden term.
+- **A single submission.** Reuse the event ID after a failed save. A deliberate new submission gets a new ID. If the confirmation was lost, recover the original result first. Keep the response and route until confirmed. Follow [saving and recovery](spaced-repetition.md#saving-and-recovery).
+- **A changed edition.** Reject a stale draft when the case or revision no longer matches. Preserve earlier evidence, explain the change and offer the current entry. Never swap in a different illustration or language to restore availability.
+
+## Acceptance checks
+
+Use these scenarios for [W12](implementation-roadmap.md) and [QA12](quality-assurance.md#verification-matrix). Exercise each language independently with reviewed equivalents. The counts below refer to the proposed Garden club examples.
+
+| Scenario | Expected observation | Future evidence |
+| --- | --- | --- |
+| Search and clear | “seeds” returns P01 and P02 in English. Full set shows all three entries. A word found only in a solution yields no hit. Clearing restores the list. | Search tests and keyboard walkthrough |
+| Navigate and reorder | Open P02 from the set, pause, reopen through Challenges and return. Reorder entries. Match the same draft and history by ID. | Playwright route, focus and reload traces |
+| Lose a required image | Remove the P01 pot use, replace a label with the wrong language and break the asset path in separate trials. Reject incomplete packages. At runtime block grading and restore the correct position on retry. | Validation diagnostics, visual inspection and browser trace |
+| Open a shared figure directly | Use a newly authored shared context in two entries. Open the second by direct link. Show the context once in the right place. Reject a missing dependency without borrowing from a neighbor. | Package and browser checks |
+| Request a rule | Start P01 with 3, open R2, return, change to 2 and submit. Preserve figures, focus and draft. Observe one assisted result and the original filters on return. | Playwright and local history |
+| Check a number and a combined response | Exercise all input rows and the exact-division zero case. Check all P03 choice combinations with a correct and incorrect capacity. Incomplete input creates no attempt. | Vitest evaluation table |
+| Compare work on paper or in text | Try both modes, all three choices, a prior reveal, post-comparison edits and a canceled comparison. Preserve self-report and enforce the assistance rule. | Browser trace and recorded method |
+| Change language and retry a save | Keep the local draft separate. A stale delivery keeps its original language and applies once. An unavailable edition offers recovery. | QA09 and QA11 regression checks |
+| Inspect accessibility | Verify 320, 360, 768 and 944 CSS px, tablet rotation, 200% text, 44 × 44 CSS px targets, keyboard, touch and speech. Check reading order, zoom return and hidden answers. | QA02 and editorial review |
+
+Observe whether a child can find both quantities, explain what the field asks for, return from a rule and compare a different valid drawing. Record where they hesitate. Validate search wording, challenge selection and the paper workflow before pilot sign-off. These checks cover newly authored material only.

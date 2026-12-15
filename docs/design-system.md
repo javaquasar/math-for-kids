@@ -151,6 +151,8 @@ Give each control a visible or accessible name that includes the quantity. At a 
 
 ## Help and feedback
 
+The [problem practice studies](problem-practice.md#hints-and-visual-rules) show the same work before and after a visual rule. Separate [format feedback](problem-practice.md#checking-a-number) from mathematical feedback. A [missing picture](problem-practice.md#figure-ownership-and-recovery) retains its place and offers a retry without grading.
+
 The [daily review studies](spaced-repetition.md#today) distinguish a first visit, a saved place and a calm stopping point. [Learning feedback](spaced-repetition.md#after-a-miss) offers another attempt. [Save recovery](spaced-repetition.md#saving-and-recovery) preserves the original one. Give the two actions distinct labels.
 
 ```mermaid
