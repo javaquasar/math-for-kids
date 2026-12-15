@@ -2,6 +2,8 @@
 
 Math for Kids will help children roughly 8–12 years old recall a term, understand a rule, and use it in a new situation. A learner can ask for a visual reminder while solving a problem and return to the same step. The first pilot covers **Divisibility and remainders**.
 
+The [Stage 1 specification](learning-architecture.md) expands this overview with a [prerequisite map](learning-architecture.md#concept-map), [skill definitions](learning-architecture.md#skill-evidence), and a [worked review schedule](learning-architecture.md#worked-learner-journey).
+
 ## Learner experience
 
 | Area | What the learner can do |
@@ -141,7 +143,7 @@ The following intervals are configurable pilot defaults. Count each submitted ch
 | Second consecutive independent success | Revisit in 7 days. |
 | Continued independent success | Revisit in 14 days, then 30 days for subsequent successes. |
 
-After a miss or assisted attempt, restart the independent sequence. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
+After a miss or assisted attempt, restart the independent sequence. The [pilot review policy](learning-architecture.md#review-decisions) explains how early practice and delivery retries affect the schedule. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
 Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between self-assessment and automatic evaluation.
 

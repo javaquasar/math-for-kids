@@ -17,16 +17,22 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 1. Learning architecture
 
-- Define a topic map, concept prerequisites, skill IDs, and links between lessons, cards, models, and problems. Use the [learning flow](architecture.md#learning-flow) to trace a learner's route and the [component diagram](architecture.md#component-diagram) to check responsibilities.
-- Specify separate evidence for term recognition, rule comprehension, independent application, and target-language recall.
-- Define the plain TypeScript boundaries of the Math Engine and Learning Engine. Specify how to validate content, localize illustrations, and preserve progress across content revisions.
+**Design specification** — [Learning architecture](learning-architecture.md) defines the first pilot path. Its [worked learner journey](learning-architecture.md#worked-learner-journey) records the expected results of a design walkthrough.
 
-**Acceptance** — Trace one pilot concept from prerequisite to independent practice and scheduled review. Identify the skill assessed at every check and explain how an English vocabulary error affects the next session.
+| Design question | Specification |
+| --- | --- |
+| What does the learner need first? | [Concept map](learning-architecture.md#concept-map) and [lesson inventory](learning-architecture.md#pilot-inventory) |
+| What does each check assess? | [Skill evidence](learning-architecture.md#skill-evidence) and [15 planned cards](learning-architecture.md#card-coverage) |
+| How does the learner get help and resume? | [Lesson journey](learning-architecture.md#lesson-journey) and [language and illustration rules](learning-architecture.md#language-and-illustration-rules) |
+| Which skill returns for review? | [Review decisions](learning-architecture.md#review-decisions) and [recording an attempt](learning-architecture.md#recording-an-attempt) |
+| How do content updates affect progress? | [Content relationships](learning-architecture.md#content-relationships), [engine boundaries](learning-architecture.md#engine-boundaries), and [revision policy](learning-architecture.md#revision-policy) |
+
+**Acceptance** — Trace one concept from prerequisite to independent practice and scheduled review. Identify the assessed skill and help used at every check. Show that missing an English word preserves the arithmetic schedule. Use the [acceptance checks](learning-architecture.md#acceptance-checks) to carry the remaining scenarios into the corresponding implementation milestones.
 
 ## 2. Design system
 
 - Establish type, spacing, color, illustration, math notation, and feedback patterns for ages 8–12. Map the design to Tailwind CSS styles, Radix UI Primitives, and KaTeX notation.
-- Prototype a lesson, a recall card, and a worked solution on a narrow phone and a tablet. Include a friendly guide, hints, retries, and reduced-motion states.
+- Use the [division walkthrough](learning-architecture.md#worked-learner-journey) to prototype a lesson, a recall card, and a worked solution on a narrow phone and a tablet. Include a friendly guide, hints, retries, and reduced-motion states.
 - Define how the same mathematical object is represented across languages and how learners can use models without dragging.
 
 **Acceptance** — A child can locate the main action, identify the objects being compared, and ask for help. Review all three languages for legibility, focus order, touch target size, and cues that work without color.
@@ -93,7 +99,7 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
-| Pilot prerequisites, skill definitions, and content review criteria | Learning cards |
+| Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Compatible tool versions, package manager, and lockfile | First application code |
 | Translation review process and glossary conventions | Multilingual learning |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |
