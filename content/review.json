@@ -12,7 +12,7 @@
   },
   "published": [
     {
-      "scope": "unscored-preview",
+      "scope": "interactive-development",
       "releaseId": "sharing-en-v1",
       "locale": "en",
       "topicId": "divisibility",
@@ -21,11 +21,18 @@
       "studyId": "S",
       "cardId": "C04",
       "revision": 1,
-      "caseId": "A",
-      "phase": "prompt",
       "reviewers": [
         "math-architect",
         "math-reviewer"
+      ],
+      "caseIds": [
+        "A",
+        "B"
+      ],
+      "phases": [
+        "prompt",
+        "clue",
+        "explanation"
       ]
     }
   ]

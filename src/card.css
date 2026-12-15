@@ -1,0 +1,125 @@
+.card-tools,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-tools {
+  justify-content: space-between;
+}
+
+.card-actions .wb-button {
+  flex: 1 1 auto;
+  min-height: 50px;
+}
+
+.card-choices {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.card-choices legend {
+  padding: 0;
+  line-height: 1.25;
+  font-weight: 900;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.7rem);
+}
+
+.card-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  margin-top: 0.875rem;
+  min-height: 48px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  background: white;
+  border: 2px solid #d5deea;
+  border-radius: 1.125rem;
+  cursor: pointer;
+}
+
+.card-choices input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  accent-color: var(--workbook-action);
+  cursor: inherit;
+}
+
+.card-choices label:has(:checked),
+.card-choices label:hover {
+  border-color: var(--workbook-action);
+  background: var(--workbook-secondary);
+}
+
+.card-choices label:has(:focus-visible) {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+}
+
+.card-choices [role="alert"] {
+  margin-top: 0.75rem;
+  color: var(--workbook-retry-ink);
+  font-weight: 800;
+}
+
+.journey .wb-feedback p + p {
+  margin-top: 0.625rem;
+}
+
+.journey .wb-feedback a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.card-frames,
+.card-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.card-frame {
+  gap: 0.75rem;
+  align-content: end;
+}
+
+.card-frame p {
+  font-size: 1.375rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.card-frame strong {
+  padding-inline: 0.4em;
+  border-radius: 0.5rem;
+  color: var(--workbook-leftover-ink);
+  background: var(--workbook-leftover);
+}
+
+@container (min-width: 46rem) {
+  .card-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-actions {
+    width: fit-content;
+  }
+
+  .card-actions .wb-button {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .card-actions .wb-button {
+    width: 100%;
+  }
+}

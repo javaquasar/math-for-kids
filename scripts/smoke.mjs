@@ -40,6 +40,7 @@ try {
       await page.getByRole("button", { name: "Try the workbook" }).waitFor({ timeout: 5000 });
       for (const [path, title, file] of [
         ["learn/sharing/another-round/", "Sharing", "media/s.svg"],
+        ["reference/rule/R2/", "The remainder rule", "media/s.svg"],
         ["review/C04/", "Can we stop sharing these 17 oranges?", "media/a.svg"],
       ]) {
         const url = new URL(path, site).href;
@@ -53,10 +54,12 @@ try {
           assert.equal(await image.evaluate(img => img.currentSrc), new URL(file, site).href);
         }
       }
-      for (const path of ["review/unknown/", "media/a-final.svg", "content/sharing.json"]) {
+      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json"]) {
         const response = await page.request.get(new URL(path, site).href, { timeout: 10000 });
         assert.equal(response.status(), 404, path);
       }
+      assert.equal(await page.getByRole("radio").count(), 2);
+      assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);
       assert.equal(missing.status(), 404);

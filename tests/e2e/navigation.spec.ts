@@ -6,6 +6,7 @@ const topic = { path: "topics/divisibility/", title: "Equal groups and patterns"
 const lesson = { path: "learn/sharing/another-round/", title: "Sharing" };
 const review = { path: "review/", title: "Review" };
 const card = { path: "review/C04/", title: "Can we stop sharing these 17 oranges?" };
+const rule = { path: "reference/rule/R2/", title: "The remainder rule" };
 const lessonAlt = "Three plates with four oranges on each and two outside.";
 const cardAlt = "Four plates with three oranges on each and five oranges outside.";
 const clue = "How many oranges do we need for one more round?";
@@ -19,7 +20,7 @@ async function expectRoute(page: Page, route: { path: string; title: string }) {
   })).toBeVisible();
 }
 
-for (const route of [learn, topic, lesson, review, card]) {
+for (const route of [learn, topic, lesson, review, card, rule]) {
   test(`serves /${route.path} directly and restores it on refresh`, async ({ page }) => {
     const navigation = await page.goto(route.path);
     expect(navigation?.status()).toBe(200);
@@ -30,13 +31,13 @@ for (const route of [learn, topic, lesson, review, card]) {
     expect(refresh?.status()).toBe(200);
     await expectRoute(page, route);
 
-    if (route === lesson || route === card) {
+    if (route === lesson || route === card || route === rule) {
       const illustration = page.getByRole("main").getByRole("img", {
-        name: route === lesson ? lessonAlt : cardAlt,
+        name: route === card ? cardAlt : lessonAlt,
       });
       await expect(page.getByRole("main").getByRole("img")).toHaveCount(1);
       await expect(illustration).toBeVisible();
-      const expectedPath = projectPath + (route === lesson ? "media/s.svg" : "media/a.svg");
+      const expectedPath = projectPath + (route === card ? "media/a.svg" : "media/s.svg");
       await expect.poll(() => illustration.evaluate((element) => {
         if (!(element instanceof HTMLImageElement) || !element.complete || !element.naturalWidth) return "";
         return new URL(element.currentSrc).pathname;
@@ -46,7 +47,7 @@ for (const route of [learn, topic, lesson, review, card]) {
 }
 
 test("serves canonical route entries from links without a trailing slash", async ({ request }) => {
-  for (const route of [learn, topic, lesson, review, card]) {
+  for (const route of [learn, topic, lesson, review, card, rule]) {
     const response = await request.get(route.path.slice(0, -1));
     expect(response.status(), route.path).toBe(200);
     expect(new URL(response.url()).pathname).toBe(projectPath + route.path);
@@ -56,7 +57,7 @@ test("serves canonical route entries from links without a trailing slash", async
 test("returns 404 for unpublished paths, wrong case and missing or wrongly cased media", async ({ page, request }) => {
   for (const path of [
     "topics/factor-pairs/", "topics/Divisibility/", "learn/sharing/missing/",
-    "learn/sharing/Another-Round/", "review/unknown/", "review/c04/",
+    "learn/sharing/Another-Round/", "review/unknown/", "review/c04/", "reference/rule/r2/", "reference/rule/missing/",
   ]) {
     await test.step(path, async () => {
       const response = await page.goto(path);
@@ -119,11 +120,14 @@ test("uses Review as the return destination for a direct card and restores the R
   await expectRoute(page, review);
 });
 
-test("shows only the question, figure and ungraded choice text on C04", async ({ page }) => {
-  const scripts: Response[] = [];
+test("opens C04 without loading or exposing the clue or correction", async ({ page }) => {
+  const payloads: Response[] = [];
+  const requests: string[] = [];
   page.on("response", (response) => {
-    if (response.request().resourceType() === "script") scripts.push(response);
+    if (response.request().resourceType() === "script" ||
+        response.headers()["content-type"]?.startsWith("application/json")) payloads.push(response);
   });
+  page.on("request", (request) => requests.push(new URL(request.url()).pathname));
   const document = await page.goto(card.path);
   await expectRoute(page, card);
   const main = page.getByRole("main");
@@ -131,25 +135,37 @@ test("shows only the question, figure and ungraded choice text on C04", async ({
     "Yes, every plate has the same amount.",
     "No, we can give one more to every plate.",
   ];
-  await expect(main.getByRole("listitem")).toHaveText(choices);
-  await expect(main.getByRole("radio")).toHaveCount(0);
-  await expect(main.getByRole("textbox")).toHaveCount(0);
-  await expect(main.getByRole("button")).toHaveCount(0);
-  await expect(main.locator("form")).toHaveCount(0);
+  const radios = main.getByRole("radio");
+  await expect(radios).toHaveCount(2);
+  for (const [index, choice] of choices.entries()) {
+    await expect(radios.nth(index)).toHaveAccessibleName(choice);
+    await expect(radios.nth(index)).not.toBeChecked();
+  }
+  await expect(main.getByRole("button", { name: "Check", exact: true })).toBeVisible();
+  await expect(main.getByRole("img")).toHaveCount(1);
 
   const rendered = await main.ariaSnapshot();
   const source = await document?.text();
-  expect(scripts.length).toBeGreaterThan(0);
-  const clientCode = (await Promise.all(scripts.map((response) => response.text()))).join("\n");
+  expect(payloads.length).toBeGreaterThan(0);
+  const clientCode = (await Promise.all(payloads.map((response) => response.text()))).join("\n");
   for (const text of [
     clue, correction, correctionAlt,
-    "a-final.svg",
-    "answer-A",
+    "Compare the number outside with the number of plates.",
+    "Give each of the 3 plates one more orange. All 3 loose oranges are used.",
+    "Three plates with four oranges on each. The loop is empty.",
+    "a-final.svg", "b-final.svg", "answer-A", "answer-B",
   ]) {
     expect(rendered).not.toContain(text);
     expect(source).not.toContain(text);
     expect(clientCode).not.toContain(text);
   }
+  const expectedOption = /["']?expectedOptionId["']?\s*:\s*["'](?:round|enough)["']/;
+  expect(source).not.toMatch(expectedOption);
+  expect(clientCode).not.toMatch(expectedOption);
+  expect(requests).toContain(projectPath + "media/a.svg");
+  expect(requests.filter((path) => path.startsWith(projectPath + "steps/"))).toEqual([]);
+  expect(requests).not.toContain(projectPath + "media/a-final.svg");
+  expect(requests).not.toContain(projectPath + "media/b.svg");
 });
 
 test("retries the C04 proposal after its image is missing without disclosing the answer", async ({ page }) => {

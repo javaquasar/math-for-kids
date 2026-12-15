@@ -77,6 +77,7 @@ export function resolveSharing(input: unknown, inspectAsset: InspectAsset) {
   sequence(activity.sections.map(s => s.caseId + "/" + s.phase),
     card.caseIds.flatMap(id => phases.map(phase => id + "/" + phase)), where);
 
+  const checks = new Map<string, { expectedOptionId: string; equivalenceId: string; proposal: Arrangement }>();
   const scenes = new Map<string, Arrangement>();
   for (const scene of walkthrough) {
     scenes.set(scene.id, scene);
@@ -93,6 +94,9 @@ export function resolveSharing(input: unknown, inspectAsset: InspectAsset) {
     });
     requireLink(answer.kind === "choice" && answer.optionId === scene.option,
       label, "expected a combined decision and reason for another round");
+    checks.set(scene.id, {
+      expectedOptionId: answer.optionId, equivalenceId: item.equivalenceId, proposal: item.parameters,
+    });
   }
 
   const assets = index(data.assets, "assets");
@@ -148,6 +152,12 @@ export function resolveSharing(input: unknown, inspectAsset: InspectAsset) {
   // A caller receives only the requested phase. No answer definition or later drawing is serialized.
   return {
     releaseId: data.releaseId, locale: rule.locale, topic, lesson, rule, teaching, guide: data.guide,
+    // Only the build adapter can assemble a deferred evaluation payload.
+    assessment(caseId: string) {
+      const match = checks.get(caseId);
+      requireLink(match, where, "unknown scored case");
+      return match;
+    },
     cardView(key: { id: string; revision: number; caseId: string; locale: string; phase: "prompt" | "clue" | "explanation" }) {
       const view = views.find(v => v.caseId === key.caseId && v.phase === key.phase);
       requireLink(view && key.id === card.id && key.revision === card.revision && key.locale === rule.locale,

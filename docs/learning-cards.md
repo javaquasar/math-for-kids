@@ -4,9 +4,32 @@
 
 A child should be able to study a picture, try a fresh question, ask for a clue and return to the exact lesson step. This document defines what each card asks, what it keeps hidden and what counts as evidence. The [learning architecture](learning-architecture.md#card-coverage) owns the skill IDs. The [design system](design-system.md#card-patterns) owns the visual and interaction rules.
 
-**Scope** — The seven illustrated pairs below are original design studies. Each pair shows successive states of one card. The child sees only one state at a time. The English copy represents an English session. All three languages follow the same design, each in its own session. The pilot has 15 card IDs across three lessons. These notes and images are for review. Runtime content, application code, automated tests and collection import remain future work.
+**Scope** — The seven illustrated pairs below are original design studies. Each pair shows successive states of one card. The child sees only one state at a time. The English copy represents an English session. All three languages follow the same design, each in its own session. The pilot has 15 card IDs across three lessons. These notes and images are for review. The [working C04 card](#working-c04-card) uses its own original cases. The rest of the inventory and any collection import remain separate work.
 
 [Seven visual examples](#seven-visual-examples) · [All 15 checks](#check-inventory) · [Terms and rules](#terms-and-rules) · [Help and return](#help-and-return) · [Content and media](#content-and-media) · [Acceptance checks](#acceptance-checks)
+
+## Working C04 card
+
+From [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) choose **Try one**. Study S has 14 oranges. The first question uses 17 so a child has to reason about a different arrangement. Each choice combines a decision with a reason. Only **Check** submits it.
+
+| Action | What the child sees | Evidence in this tab |
+| --- | --- | --- |
+| Choose, pause or change a choice | The original drawing and one editable selection | Draft only |
+| Get a hint or revisit the rule during a question | A clue about one round, with a link to R2 using study S | Help stays with the case even after closing the clue |
+| Check a wrong choice | The submitted choice, another try and optional help | Retain the miss |
+| Check a correct choice | The original and corrected drawings, totals and reasoning | A first unaided success is independent. A later unaided success on that case is a correction. Help or disclosure makes a subsequent success assisted. |
+| Show why or Replay | See both drawings or step through them again | No new attempt |
+| Try another | A new question about 12 oranges, with a different choice order | B begins without a draft or help. Both cases keep their own attempts. |
+
+![A selected choice and a hint on a 360 pixel screen](assets/w05/hint.png)
+
+The total stays at 17 as four loose oranges move, one to each plate. The highlighted number counts oranges outside at each step. Only the second drawing shows a finished distribution.
+
+![Assisted result with the 17 oranges before and after the round](assets/w05/assisted.png)
+
+In B, three loose oranges exactly fill a round. The empty loop and the final zero both matter. After B, use **Try again** for the same case or return to the caller. No third assessed case is available. Reload starts a new session. See [the browser and reducer checks](quality-assurance.md#interactive-card).
+
+![Fresh case B ends with zero oranges outside](assets/w05/zero.png)
 
 ## Seven visual examples
 

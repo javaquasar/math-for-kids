@@ -249,7 +249,19 @@ Keep both engines in plain TypeScript. They accept data and return values indepe
 | `content/` | Versioned JSON teaching materials and relative media. |
 | `tests/` | Vitest checks, Playwright workflows, and newly authored fixtures. |
 
-W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. W04 shares a [publication adapter](../src/content/publication.ts) across Vite, the static packager and artifact verification. The browser receives a small English view with two neutral images. The [workbook session](../src/navigation.tsx) keeps return locations, scroll positions, focus targets and motion preferences in memory. The [published walkthrough](information-architecture.md#published-walkthrough) has no submission or progress writes.
+W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. W04 shares a [publication adapter](../src/content/publication.ts) across Vite, the static packager and artifact verification. The [workbook session](../src/navigation.tsx) keeps return locations, scroll positions, focus targets and motion preferences in memory. W05 adds an in-memory [card session](../src/card-session.tsx) above the route outlet. The [card](../src/card.tsx) loads the requested step, verifies its digest and decodes both required figures before submitting a decision to the [pure reducer](../src/learning/c04.ts). Leaving the card cancels pending work. The reducer checks identity, option membership, prior help and event IDs. Replay changes only the displayed step. There is no storage or scheduling in this walkthrough.
+
+```mermaid
+flowchart TD
+    View[Card view] -->|Choose or ask for help| Session[Card session]
+    View -->|Check or show why| Gate[Verify explanation and decode figures]
+    Gate -->|Unavailable| Retry[Keep draft and retry loading]
+    Gate -->|Ready| Session
+    Session --> Reducer[C04 reducer]
+    Reducer -->|Current case and attempts| View
+    View -->|See the rule| R2[Study S]
+    R2 -->|Restore choice and focus| View
+```
 
 Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks activation, versions and future synchronization.
 

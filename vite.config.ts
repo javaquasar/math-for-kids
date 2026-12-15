@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import { base } from "./site.mjs";
 import { publication } from "./src/content/publication.ts";
 
-const { media, workbook } = publication();
+const { media, steps, workbook } = publication();
 
 export default defineConfig({
   base,
@@ -16,6 +16,13 @@ export default defineConfig({
     {
       name: "reviewed-workbook-media",
       configureServer(server) {
+        server.middlewares.use((request, response, next) => {
+          const path = request.url?.split("?")[0];
+          if (!path?.startsWith(base)) return next();
+          const name = path.slice(base.length);
+          if (!Object.hasOwn(steps, name)) return next();
+          response.writeHead(200, { "Content-Type": "application/json" }).end(steps[name]);
+        });
         for (const file of media) {
           const image = readFileSync("content/" + file);
           server.middlewares.use((request, response, next) => {

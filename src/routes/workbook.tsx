@@ -1,12 +1,14 @@
-import { useState, type ReactNode } from "react";
+import { Card, Pause } from "../card";
+import { useCard } from "../card-session";
+import { Picture } from "../picture";
+import type { ReactNode } from "react";
 import { useLocation } from "react-router";
 import type { Workbook } from "../content/publication";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
-import { Button } from "../ui";
 import { base } from "../../site.mjs";
 
 declare const __WORKBOOK__: Workbook;
-const { paths, study, prompt, guide } = __WORKBOOK__;
+const { paths, study, guide } = __WORKBOOK__;
 
 const icons = {
   back: "M20 12H4m7-7-7 7 7 7",
@@ -25,23 +27,6 @@ function Action({ to, id, children }: { to: string; id: string; children: ReactN
     <PageLink to={to} id={id} className="wb-button journey-action" data-variant="primary">
       {children}<Icon name="next" />
     </PageLink>
-  );
-}
-
-function Picture({ picture }: { picture: Workbook["study"]["picture"] }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <figure className="journey-figure">
-      {failed ? (
-        <div className="picture-error" role="alert">
-          <p>The picture didn’t load. {picture.description}</p>
-          <Button variant="secondary" onClick={() => setFailed(false)}>Try loading again</Button>
-        </div>
-      ) : (
-        <img src={base + picture.relativePath} alt={picture.description} width={picture.width}
-          height={picture.height} onError={() => setFailed(true)} />
-      )}
-    </figure>
   );
 }
 
@@ -111,6 +96,7 @@ function Topic() {
 }
 
 function Lesson() {
+  const { started, dispatch } = useCard();
   return (
     <>
       <Title marker="Learn · Equal groups and patterns">Sharing</Title>
@@ -120,7 +106,9 @@ function Lesson() {
         <section className="study-copy">
           <h2>{guide.question}</h2>
           <p>{study.reason}</p>
-          <details className="study-note">
+          <details className="study-note" onToggle={event => {
+            if (event.currentTarget.open && started.current) dispatch({ type: "rule" });
+          }}>
             <summary>{guide.ruleTitle}</summary>
             <p>{study.condition}</p>
             <p>{study.rule}</p>
@@ -163,20 +151,17 @@ function Review() {
   );
 }
 
-function Card() {
+function Rule() {
   return (
     <>
-      <Title marker="Review · Sharing">{prompt.question}</Title>
+      <Title marker="Sharing · Rule">The remainder rule</Title>
+      <p className="study-intro">{study.intro}</p>
       <div className="journey-split">
-        <Picture picture={prompt.picture} />
+        <Picture picture={study.picture} />
         <section className="study-copy">
-          <h2>Which idea do you agree with?</h2>
-          <ol className="read-choices">
-            {prompt.choices.map((choice, i) => <li key={choice}>
-              <span aria-hidden="true" data-letter={i === 0 ? "A" : "B"} />{choice}
-            </li>)}
-          </ol>
-          <p className="practice-note">Think it through or say it out loud. This preview isn’t scored.</p>
+          <h2>{guide.question}</h2>
+          <p>{study.reason}</p>
+          <div className="study-note"><p>{study.condition}</p><p>{study.rule}</p></div>
         </section>
       </div>
     </>
@@ -194,6 +179,7 @@ export default function WorkbookPage() {
     [paths.topic, { page: <Topic />, parent: paths.learn, label: "topics" }],
     [paths.lesson, { page: <Lesson />, parent: fromMap ? paths.learn : paths.topic, label: fromMap ? "topics" : "topic" }],
     [paths.review, { page: <Review />, parent: "/", label: "cover" }],
+    [paths.rule, { page: <Rule />, parent: origin === paths.card ? paths.card : paths.lesson, label: origin === paths.card ? "card" : "Sharing" }],
     [paths.card, { page: <Card />, parent: fromLesson ? paths.lesson : paths.review, label: fromLesson ? "Sharing" : "Review" }],
   ]);
   const screen = screens.get(path) ?? {
@@ -216,9 +202,12 @@ export default function WorkbookPage() {
         <Settings />
       </header>
       <main className="journey-paper">
-        <PageLink id="back" className="journey-back" to={screen.parent} back>
-          <Icon name="back" />Back to {screen.label}
-        </PageLink>
+        <div className="card-tools">
+          <PageLink id="back" className="journey-back" to={screen.parent} back>
+            <Icon name="back" />Back to {screen.label}
+          </PageLink>
+          {path === paths.card && <Pause />}
+        </div>
         {screen.page}
       </main>
     </div>

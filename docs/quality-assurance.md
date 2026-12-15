@@ -36,15 +36,23 @@ Use `npm run check:content` for the [Sharing package](data-model.md#sharing-pack
 - [Graph checks](../tests/unit/graph.test.ts) report repeats, unresolved prerequisites and the complete cycle path.
 - [Answer checks](../tests/unit/answers.test.ts) cover choice membership and twelve C06 definitions across two revisions, two cases and three locales. A missing current definition fails even when an older one exists.
 - [Sharing checks](../tests/unit/sharing.test.ts) cover order, ownership, range, equivalence, disclosure, review and correction. A subprocess runs the real gate with a temporary copy missing the second drawing. Its error identifies `C04@1/another-round/en/A/explanation/figure 2` and `media/a-final.svg`.
-- [Browser checks](../tests/e2e/content.spec.ts) decode the two published SVGs over HTTP, verify that the four remaining paths return 404, and decode those four from local test bytes. Check dimensions for all six. Only the S and A pictures are public in W04. The source JSON, fresh case, guided contrast and corrected figures stay out of the Pages directory.
+- [Browser checks](../tests/e2e/content.spec.ts) verify the exact bytes of all five public SVGs over HTTP, confirm that guided C and the source packages return 404, and decode C from local test bytes. Check dimensions for all six.
 
 ## Navigation and recovery
 
-The [QA04 navigation suite](../tests/e2e/navigation.spec.ts) checks direct entry and reload for all five [W04 paths](information-architecture.md#published-walkthrough), slash normalization, wrong-case names and missing routes. On C04 inspect rendered text, accessibility output, HTML and loaded scripts for disclosures. Force the first image request to return 404 and retry it. Only the original proposal should appear.
+The [QA04 navigation suite](../tests/e2e/navigation.spec.ts) checks direct entry and reload for all six [published paths](information-architecture.md#published-walkthrough), slash normalization, wrong-case names and missing routes. On C04 inspect rendered text, accessibility output, HTML and loaded scripts for disclosures. Force the first image request to return 404 and retry it. Only the original proposal should appear.
 
-The [return checks](../tests/e2e/return.spec.ts) exercise an expanded rule on a short phone screen, focus, scroll, the cover draft, motion preferences and stale in-app history. Repeat keyboard navigation after text enlargement and rotation. [Artifact tests](../tests/unit/static-routes.test.ts) exercise isolated packaging failures. [Hosted smoke checks](../scripts/smoke.mjs) repeat both detail visits, reloads and image decoding after the served SHA matches.
+The [return checks](../tests/e2e/return.spec.ts) exercise an expanded rule on a short phone screen, focus, scroll, the cover draft, motion preferences and stale in-app history. Repeat keyboard navigation after text enlargement and rotation. [Artifact tests](../tests/unit/static-routes.test.ts) exercise isolated packaging failures. [Hosted smoke checks](../scripts/smoke.mjs) repeat the Sharing, R2 and C04 visits, reloads and image decoding after the served SHA matches.
 
-Human pilot approval and real-device assistive technology checks remain open. W05 must repeat the scenarios with a response and a clue.
+## Interactive card
+
+Use a fresh tab for each [W05 walkthrough](learning-cards.md#working-c04-card). The local tests run against the packaged site with the project prefix.
+
+- **QA05** runs the [reducer cases](../tests/unit/c04.test.ts) and [C04 browser scenarios](../tests/e2e/c04.spec.ts). Compare an independent A and a fresh B, a miss followed by unaided correction, a miss followed by disclosure and a reveal before submission. Replay hides the second frame until the next step. Verify the original and corrected image paths in order. Withhold the correction, send Enter twice and fail the image request. Also return a mismatched explanation. Restoring a resource preserves the choice and requires a separate check.
+- **QA06 A** uses the [keyboard walkthrough](../tests/e2e/c04-help.spec.ts). Check a blank choice, select Yes, pause and resume, open the hint, consult R2 and return with the link and browser Back. Verify the selected radio, focus and accessible clue. Change to No and check the assisted outcome. Reload clears the draft. Run `npx playwright show-trace <path-to-trace.zip>` with the trace produced under `test-results/` after the test. Keep traces outside Git.
+- Recheck at 320, 360, 768, 944 and 1080 CSS px with normal and doubled text. Include the hint, R2, miss, both prompts and both explanations. The [working card captures](learning-cards.md#working-c04-card) show the 360 and 1080 px layouts.
+
+W06 repeats the first-lesson audit before additional cards. Human pilot approval and real-device assistive technology checks remain open.
 
 ## Delivery checks
 

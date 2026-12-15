@@ -221,7 +221,6 @@
 
 .lesson-list,
 .study-copy,
-.read-choices,
 .picture-error {
   display: grid;
   gap: 1rem;
@@ -232,8 +231,7 @@
   gap: 0.75rem;
 }
 
-.lesson-item,
-.read-choices li {
+.lesson-item {
   display: flex;
   align-items: center;
   gap: min(3vw, 0.875rem);
@@ -291,8 +289,7 @@
 }
 
 .lesson-item > span:nth-child(2),
-.journey .coming-label,
-.practice-note {
+.journey .coming-label {
   color: var(--workbook-muted);
   font-weight: 700;
 }
@@ -352,37 +349,6 @@ details.study-note {
 
 .practice-art svg {
   width: min(100%, 24rem);
-}
-
-.read-choices {
-  list-style: none;
-  padding: 0;
-  gap: 0.75rem;
-}
-
-.read-choices li {
-  align-items: flex-start;
-  background: #f5f4fe;
-  border: 0;
-  font-size: 1.125rem;
-  font-weight: 750;
-}
-
-.read-choices span {
-  background: var(--workbook-action);
-  color: white;
-  flex: none;
-  font-size: 1rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 0.6rem;
-}
-
-.read-choices span::before {
-  content: attr(data-letter);
-}
-
-.journey .practice-note {
-  font-size: 1rem;
 }
 
 @media (max-width: 44rem) {

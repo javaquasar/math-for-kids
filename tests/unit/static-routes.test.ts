@@ -64,7 +64,8 @@ test("packages only approved files and detects any drift in the artifact", () =>
   expect(readFileSync(entry, "utf8")).toBe(shell);
   const figure = join(output, "media", "a.svg");
   expect(readFileSync(figure)).toEqual(readFileSync("content/media/a.svg"));
-  expect(existsSync(join(output, "media", "a-final.svg"))).toBe(false);
+  expect(existsSync(join(output, "media", "a-final.svg"))).toBe(true);
+  expect(existsSync(join(output, "steps", "B-explanation.json"))).toBe(true);
   expect(existsSync(join(output, "sharing.json"))).toBe(false);
   expect(existsSync(join(output, "client-build.sha256"))).toBe(false);
 
@@ -86,13 +87,19 @@ test("packages only approved files and detects any drift in the artifact", () =>
   unlinkSync(extraRoute);
   rmdirSync(dirname(extraRoute));
 
-  const extraMedia = join(output, "media", "b.svg");
-  copyFileSync("content/media/b.svg", extraMedia);
-  assertRejected("Unexpected item in public client: media/b.svg");
+  const extraMedia = join(output, "media", "c.svg");
+  copyFileSync("content/media/c.svg", extraMedia);
+  assertRejected("Unexpected item in public client: media/c.svg");
   unlinkSync(extraMedia);
   writeFileSync(figure, "<svg/>");
   assertRejected("Public file differs from expected bytes: media/a.svg");
   copyFileSync("content/media/a.svg", figure);
+
+  const clue = join(output, "steps/A-clue.json");
+  const original = readFileSync(clue);
+  writeFileSync(clue, '"unreviewed"');
+  assertRejected("Public file differs from expected bytes: steps/A-clue.json");
+  writeFileSync(clue, original);
 
   const extraAsset = join(output, "assets", "extra-AbCd1234.js");
   writeFileSync(extraAsset, "export {};\n");
