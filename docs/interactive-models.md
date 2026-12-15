@@ -1,0 +1,315 @@
+# Interactive models
+
+**Stage 4 · Design specification**
+
+An interactive model lets a child change one quantity, predict the effect and use the picture to explain a rule. The pilot has three models. Each uses the same mathematical relationships in Learn, free exploration and a fresh card. The amount of information shown depends on what the child is trying to learn.
+
+The seven illustrations are original static studies. They show proposed controls, transitions and card states. All figures on this page represent English sessions. The product will use [one selected language throughout](learning-cards.md#one-language-throughout). The ranges below are proposed limits for the first visual activities. Wider mathematical domains remain valid outside these controls.
+
+| Model | Child's question | What changes | What to keep fixed for the comparison |
+| --- | --- | --- | --- |
+| [DivisionModel](#division-model) | When can every plate get one more? | Number of oranges | Number of plates |
+| [FactorPairModel](#factor-pair-model) | Which rectangles use every tile? | Number of rows or orientation | Tile supply |
+| [DivisibilityModel](#divisibility-model) | Can changing one digit change the result? | One chosen digit | All other place values |
+
+[Modes](#learning-modes) · [Card visibility](#card-visibility) · [Component responsibilities](#component-responsibilities) · [Accessible interaction](#accessible-interaction) · [Acceptance checks](#acceptance-checks)
+
+## Division model
+
+![DivisionModel in Explore. Fourteen oranges are shared among three plates. Two are outside the plates. Separate controls change the number of oranges or plates.](assets/interactive-models/division-lab.png)
+
+**Learning goal** — Explain why the remainder is smaller than the divisor. Connect the plates to the [sharing rules R1 and R2](learning-architecture.md#pilot-inventory). Count the plates for the divisor and count the objects on one plate for the quotient.
+
+### Discover the next round
+
+Start with 12 oranges and 3 plates. Ask the child to predict the number left over before each increase. After 14, pause for a prediction. Let the child add one orange and explain where all three loose oranges went.
+
+| Oranges | Plates | On each plate | Left over | What to notice |
+| --- | --- | --- | --- | --- |
+| 12 | 3 | 4 | 0 | All three plates have four. |
+| 13 | 3 | 4 | 1 | The new orange starts a group outside the plates. |
+| 14 | 3 | 4 | 2 | Two oranges cannot supply three plates. |
+| 15 | 3 | 5 | 0 | A complete round raises every plate count by one. |
+| 16 | 3 | 5 | 1 | The next group starts again. |
+
+![Three still frames show 14, 15 and 16 oranges. The outside count changes from two to zero to one while the number of plates stays at three.](assets/interactive-models/division-round.png)
+
+**Ask next** — “With three plates, could three oranges ever be left at the end? Show me why.” Then change the plate count to four. Ask the child to predict the largest possible remainder before trying another total. This checks whether the explanation transfers beyond the sequence just seen.
+
+### Calculation and controls
+
+For a whole-number total $n$ and a positive plate count $d$, the completed distribution has $q = \lfloor n/d \rfloor$ objects per plate and $r = n - dq$ outside. Every completed view must satisfy $n = dq + r$ and $0 \leq r < d$.
+
+| Action | Expected behavior |
+| --- | --- |
+| Change oranges | Allow 0–24 in steps of one. Keep the plate count fixed. Show the added or removed object and settle the new distribution. |
+| Change plates | Allow 1–6. Keep the total fixed. Repartition the same objects and update the prompt for the new plate count. |
+| Share by hand | In a guided activity, select a loose object and then a plate, or use *Give one to each*. Support moving an object back. Keep the number of objects constant. |
+| Check the arrangement | First compare plate counts, then ask whether another round fits. Describe the first issue the child can fix. |
+| Reset | Restore the starting quantities and arrangement for this activity. A reset during a check retains the help already used. |
+
+A partial arrangement is useful evidence of the child's thinking. Keep its actual plate counts and loose objects visible. Use “still to share” until the distribution is complete. An even split with five still outside three plates is possible during construction. It cannot be the final division result.
+
+```mermaid
+flowchart TD
+    Start[Count the objects on and off the plates] --> Total{Total preserved?}
+    Total -->|No| Restore[Restore the last valid arrangement]
+    Total -->|Yes| Equal{Same count on every plate?}
+    Equal -->|No| Balance[Ask which plates differ]
+    Equal -->|Yes| Round{Enough outside for another round?}
+    Round -->|Yes| Share[Give one to each plate]
+    Round -->|No| Done[Name the quotient and remainder]
+    Balance --> Move[Child moves an object]
+    Move --> Start
+    Share --> Start
+```
+
+This diagram describes guided sharing. During a card, apply the [visibility rules](#card-visibility) before showing a clue or result. A broken object count is a model error. Restore the last valid view without assigning a mistake to the learner.
+
+### Motion and mistakes
+
+- **14 to 15** — Place the new orange beside the two outside. Move one of the three to each plate together. Update all count labels and the equation at the end. The brief intermediate group of three is waiting to be shared.
+- **15 to 14** — Remove one orange, then redistribute so every plate again has four and two are outside. Show the before and after counts so the child can explain why the quotient fell.
+- **Fewer objects than plates** — Show every empty plate and every loose object. With two oranges and five plates, each plate gets zero and two remain. Zero objects also yields zero on every plate and zero outside.
+- **Likely confusion** — If the child treats the quotient as the remainder, ask “Which number tells us how many are on a plate?” Then ask them to point to what is still outside. Keep word recall separate from this calculation.
+
+## Factor pair model
+
+![FactorPairModel shows 18 tiles arranged as four rows of four and two spare tiles. A row selector and Arrange button let the child test another rectangle.](assets/interactive-models/array-lab.png)
+
+**Learning goal** — Link exact division to a full rectangle. Discover that either side can be counted first. Connect [R3 and R4](learning-cards.md#terms-and-rules) to a test that uses every tile.
+
+### Turn the same rectangle
+
+Give the child 18 tiles. Ask for three equal rows, then let them turn the rectangle. Ask “Which numbers changed places? Did we find a new pair?” Next ask them to try four rows and account for the two spare tiles.
+
+![Three views of the same 18 tiles. Three by six turns into six by three. Four equal rows hold four each and leave two tiles outside.](assets/interactive-models/array-turn.png)
+
+| Action | What changes | What the learner can conclude |
+| --- | --- | --- |
+| Select rows | Change a proposed row count. Label it as pending until *Arrange* is pressed. | The old rectangle still describes the last completed arrangement. |
+| Arrange | Fill equal rows with the fixed supply. Put unused tiles in the dashed tray. | A complete fit with no spares gives a factor pair. |
+| Turn array | For a complete fit, swap rows and columns. Keep the total. Label the new orientation. | $3 \times 6$ and $6 \times 3$ describe the same pair for 18. |
+| Compare another row count | Retain the previous complete view for *Replay*. | Four equal rows can account for 16 of 18 tiles. Four is not a factor of 18. |
+| Reset | Restore the original tile supply and selected rows. Clear any pending choice. | The child can try another arrangement from the same starting point. |
+
+### Two questions about fit
+
+**Exploration.** Use a fixed supply $N$ from 1 to 36 and a proposed row count $a$ from 1 to $N$. The model finds the greatest equal row length $b = \lfloor N/a \rfloor$ and places $N - ab$ spare tiles outside. When none remain, the pair is valid. For the pair list, store the smaller side first and count a square once. A square may turn without creating a new pair. When tiles remain, explain why *Turn array* becomes available only after all tiles fit.
+
+**Verification.** A card may supply both dimensions. Preserve them even when the supply does not fit. Compare the capacity $ab$ with $N$. Use positive proposed sides within a 36-cell pilot frame. Do not silently resize a proposed rectangle to make the answer work.
+
+| Supply for a proposed 3 by 6 rectangle | Show after the answer | Feedback |
+| --- | --- | --- |
+| 17 | 17 tiles and one outlined empty place | “One more tile would fill this rectangle.” |
+| 18 | All 18 cells filled, no spare tiles | “Every tile fits. Three and six are a factor pair of 18.” |
+| 19 | 18 cells filled and one tile outside | “One tile is still outside. This pair makes 18.” |
+
+**Motion** — Keep tile identities stable. For a turn, transpose the rows and columns in one short movement. For a different row count, move tiles into their new rows and leave the spares visible. Use equal tile sizes in side-by-side comparisons. Keep a single long row intact by offering a countable overview and a labeled row description.
+
+**Likely confusion** — A child may call 18 a factor of 3 after seeing the rectangle. Trace one side, then all the tiles. Say “Three is a factor of 18. Eighteen is a multiple of three.” Follow with another exact rectangle in the same language.
+
+## Divisibility model
+
+![DivisibilityModel compares 132 and 142. Only the tens digit changes. The sums are six and seven. Place buttons and a keypad let the child try another digit.](assets/interactive-models/digits-lab.png)
+
+**Learning goal** — Explain [R5](learning-architecture.md#pilot-inventory) by comparing numbers that end in the same digit. The child should be able to predict divisibility using the sum of all the digits.
+
+### Change one place
+
+1. Start with 132. Ask whether it can be grouped into threes. Add $1 + 3 + 2 = 6$ and show that six makes two threes.
+2. Select *Tens* and replace 3 with 4. Keep the hundreds and ones in place. Compare $1 + 4 + 2 = 7$ with the previous sum. The two numbers still end in 2.
+3. Ask the child to find a different tens digit that restores divisibility. With hundreds 1 and ones 2, the choices 0, 3, 6 and 9 all work. Accept any valid prediction that meets the particular prompt.
+4. Ask “What happens if the tens digit goes up by three?” Try 132 and 162. Their digit sums differ by three and both numbers are divisible by three.
+
+### Zeros and place value
+
+![The sequence 102, 112 and 12 shows an internal zero, a change to the tens digit and removal of the hundreds digit. The sums are three, four and three.](assets/interactive-models/digits-zero.png)
+
+| Action | Expected behavior |
+| --- | --- |
+| Choose a place | Use hundreds, tens or ones for a whole number from 0 to 999. Label the selected place. Selecting it alone leaves the number unchanged. |
+| Choose a digit | Replace only the selected place with a digit from 0 to 9. Use the previous committed numeral as *Before*. Selecting the existing digit is a no-op. |
+| Set an internal digit to zero | Keep the zero visible in both the numeral and the addition. With 407 the sum is $4 + 0 + 7 = 11$. |
+| Clear the leading place | Show that 112 becomes 12 when hundreds becomes zero. Read “zero hundreds, one ten, two ones” before presenting 12. Keep place controls available to build a larger number again. |
+| Clear every place | Show the single numeral 0, a digit sum of 0 and zero groups of three with nothing left. |
+| Reset | Restore the starting numeral, selected place and initial comparison. |
+
+The Math Engine obtains the digits from base ten and computes their sum $S$. The remainder of the number on division by three equals the remainder of $S$ on division by three. The model tests divisibility by three only. Keep the calculation for the sum distinct from the calculation for the whole number. For 142, it is the **sum** 7 that makes two groups of three and leaves one. The **number** 142 makes 47 groups and leaves one.
+
+**Motion** — Outline the selected place and replace that digit in position. Highlight the matching addend, update the sum and then show the decision. Retain the preceding numeral so the child can compare the two. A still view uses aligned *Before* and *Now* labels.
+
+**Likely confusion** — If the child relies on the last digit, keep it fixed and change only the tens digit. If they report the digit sum as the quotient, point separately to the sum and to the complete groups of three.
+
+## Learning modes
+
+| Mode | Child's action | What the model may show | Evidence |
+| --- | --- | --- | --- |
+| Guided lesson | Predict the effect of one change, then make it. | A short prompt, a staged transformation and the relevant rule. | Exploration only. Let the child revise a prediction freely. |
+| Free exploration | Vary allowed quantities, compare, replay and reset. | Full counts, explanations, notation and a still alternative. | No attempt. Preserve the starting point for reset. |
+| Independent check | Work on a fresh case and submit the requested response. | Only the givens and permitted working tools. Withhold solution-bearing output. | One submitted check can affect one skill. |
+| Explanation after a check | Review the reasoning and choose a next action. | Completed model, rule, replay and another case when available. | Replay has no score. Keep prior help and outcomes intact. |
+
+```mermaid
+flowchart TD
+    Lesson[Guided lesson] --> Predict[Predict one change]
+    Predict --> Explore[Explore and compare]
+    Explore -->|Try a fresh card| Choose[Select an unseen case]
+    Review[Review entry] --> Choose
+    Choose --> Check[Show givens and response]
+    Check -->|Ask for help| Clue[Keep draft and mark help]
+    Clue --> Check
+    Check -->|Submit| Result[Evaluate one skill]
+    Result --> Explain[Offer feedback and explanation]
+    Explain -->|Try another| Choose
+    Explain -->|Finish| Back[Return to original step or list]
+```
+
+*Try a fresh card* retains the originating step and requests a different arrangement, number or reasoning case. If none is eligible, offer a return to the lesson or clearly labeled guided practice. A view the child just explored cannot become independent evidence by hiding its labels again. Follow the [Stage 3 help and return policy](learning-cards.md#help-and-return) for incomplete input, misses, retries and answer disclosure.
+
+## Card visibility
+
+![Three phone prompts. C05 starts with loose oranges and empty plates. C10 shows the proposed rectangle without resolving the fit. C12 shows an unfinished addition.](assets/interactive-models/check-mode.png)
+
+The three screens above are independent English checks. In C05 a learner sees eleven oranges and four empty plates. In C10 nineteen tiles are available for a proposed rectangle with eighteen places. In C12 a zero stays visible in the addition. None of the screens gives the requested result.
+
+Use the [card inventory](learning-cards.md#check-inventory) to decide which quantities may be shown. Apply the same decision to labels, highlights, animations, control states, captions, audio descriptions, accessible names and live announcements. A disabled control, a count badge or a preselected option can disclose an answer as easily as text.
+
+| Card | Allowed before submission | Withhold until help or explanation |
+| --- | --- | --- |
+| C01 | The supplied term and equally emphasized regions. | The loop or pointer selecting the correct region. |
+| C02 | Two arrangements at the same scale and the requested comparison. | The winning picture and derived comparison labels. |
+| C03 | Group count, group size and loose objects. | The total, including the total stepper and any spoken total. |
+| C04 | The proposed unfinished distribution and candidate reasons. | Automatic correction, next-round animation and final remainder. |
+| C05 | Loose objects, empty plates and manual moves if the case allows them. | Automatic distribution, remainder badge and computed equation. |
+| C06 | A neutral depiction or definition of what remains. | The term in all answer-bearing channels. |
+| C07 | A countable array and any spare objects. | The exact-division verdict and highlighted reason. |
+| C08 | A rectangle and dimension choices. | Correct pair markers, dimension labels that give the answer and pair list. |
+| C09 | A multiplication fact and candidate relationship statements. | Labels assigning factor and multiple roles. |
+| C10 | Tile supply, proposed dimensions and unfilled frame. | Completed product, spare or missing tile count and fit decision. |
+| C11 | A rectangle and a cue pointing to one side. | The requested word in the chosen language. |
+| C12 | Numeral and unsolved addition, including zero. | Computed sum and any divisibility feedback that narrows it. |
+| C13 | Two numerals, unfinished sums and unmarked candidate reasons. | Computed sums, highlighted winner and rule verdict. |
+| C14 | The learner claim based on the last digit and a comparison case. | Corrected reasoning, final sum and verdict. |
+| C15 | Numeral, addition and result, because the child must name it. | The name of the result, including in glossary previews. |
+
+**Worked return path.** A learner enters C10 from an 18-tile exploration. The new check offers 19 tiles and a 3 by 6 frame. The child enters 18, requests a clue and returns to the card. Preserve the product and leave the fit decision unanswered. The clue asks the learner to compare the product with the supply. After a correct submission, show the extra tile. Return assisted evidence only for `factors.verify-pair`. The original 18-tile exploration remains available at its previous step.
+
+## Component responsibilities
+
+Use the [existing component boundaries](architecture.md#module-boundaries) and [accepted stack](technology-stack.md#selected-technologies). Each model supplies the quantities and picture for its activity. The card controls disclosure and submission. A single computed result feeds every representation.
+
+```mermaid
+flowchart TD
+    Content[Reviewed case and media] --> Session[Session coordinator]
+    Action[Tap or keyboard action] --> Session
+    Session --> Validate{Allowed change?}
+    Validate -->|No| Keep[Keep last state and explain the limit]
+    Validate -->|Yes| Math[Math Engine]
+    Math --> Values[Exact result and constraints]
+    Values --> Visible[Apply mode and card visibility]
+    Session --> Visible
+    Visible --> Frame[Picture, notation and spoken summary]
+    Values --> Grade[Learning Engine]
+    Submit[Explicit card submission] --> Grade
+    Grade --> Evidence[One outcome for the target skill]
+```
+
+The connection from the Math Engine to the Learning Engine supplies values for a submitted check. Changing the model alone never requests grading. The animation layer receives only what the current view may disclose.
+
+| Owner | Inputs and responsibilities | Boundary |
+| --- | --- | --- |
+| Content loader | Resolve model kind, revision, case, starting values, allowed actions, localized prompt, static view and figure references. | Reject invalid authored cases before publication. |
+| Session coordinator | Track mode, originating step, case, selected locale, starting state, last committed state, pending selection, draft, help and disclosure. | Keep UI actions separate from submission events. |
+| Math Engine | Validate integer domains. Compute distribution, rectangle capacity, digit decomposition and rule outcomes. | Use the same calculations for visualization and checking. Reject invalid divisors before division. |
+| React controls and SVG | Present the approved quantities. Emit named learner actions. Retain logical focus across updates. | Never derive a mathematical result from positions or animation frames. |
+| KaTeX and localized descriptions | Express the same result using a readable equation and a spoken equivalent. | Preserve blanks in both versions. Avoid duplicate announcements. |
+| Motion for React | Explain a change between valid snapshots using the visible quantities. | Completion of an animation has no effect on correctness, history or eligibility. |
+| Learning Engine | Evaluate a complete submitted response against the original case and help record. | Emit one outcome. Stage 6 owns durable progress and scheduling. |
+
+### State and interruption
+
+Keep a distinction between the **starting state** for Reset, the **committed state** that supplies the current equation, and a **pending choice** such as a row count awaiting *Arrange*. Replay shows the last transition without changing those values. An unfinished hand-built arrangement remains a learner draft until checked.
+
+```mermaid
+sequenceDiagram
+    participant Child
+    participant Session
+    participant Math as Math Engine
+    participant View as Model view
+    Child->>Session: Add one to 14
+    Session->>Math: Share 15 among 3
+    Math-->>Session: 5 each, 0 left
+    Session->>View: Show change to 15
+    Child->>Session: Add one during motion
+    Session->>Math: Share 16 among 3
+    Math-->>Session: 5 each, 1 left
+    Session->>View: Replace motion and show 16
+    View-->>Child: Announce the settled result once
+    Child->>Session: Reset
+    Session->>View: Restore the starting snapshot of 14
+```
+
+| Event | Required behavior |
+| --- | --- |
+| Rapid input | Compute each accepted action from the latest committed values. Cancel obsolete movement. Present the newest result once. Two increases from 14 produce 16. |
+| Reset during motion | Cancel outstanding transitions and pending selections. Restore the authored start and discard stale animation callbacks. Keep assistance history on the same check. |
+| Pause, resize or rotate | Settle the current result. Keep the quantities, selected place, draft and previous comparison. Reflow without rerunning a check. |
+| Switch language | Preserve equivalent model quantities and step. Save text, help and reveal state under the outgoing locale. Restore the incoming locale’s own state. Prevent a shared mathematics case already exposed from counting as fresh. |
+| Missing view or figure | Offer a reviewed equivalent in the selected language when it preserves the same challenge. Otherwise preserve work and offer retry or return. Never grade an incomplete case. |
+
+### Extending the model library
+
+A future model should name one relationship to investigate, the valid inputs, what stays fixed, the exact calculation, a reversible comparison and a useful boundary case. Define its diagram, spoken description, still states and visibility for each linked skill before adding motion. Reuse the lesson, card and session contracts. For example, a future fraction model could hold the whole fixed while changing its partition. Adding that model or any other [later candidate](architecture.md#reusable-cards-and-models) needs its own scope decision.
+
+## Accessible interaction
+
+- **One language** — Use the active language for every prompt, control, label, clue, example, error and spoken update. Keep text separate from the drawing. Bind each still view to its case, step, locale, phase and role using the [figure ownership rules](learning-cards.md#keeping-pictures-attached). Never substitute another language when an equivalent is missing.
+- **Phone and tablet** — Follow the [layout and focus order](design-system.md#layout-and-focus). A narrow view stacks the question, picture, controls, explanation and actions. Put comparisons in reading order with persistent *Before* and *Now* labels. A wide view can show controls beside the model.
+- **Targets** — Provide at least 44 × 44 CSS pixels per interactive target. For a dense diagram, use named external buttons, a row or plate selector, or a list of positions. A miniature tile or fruit need not be a touch target. Do not require dragging or precise pointer placement.
+- **Keyboard** — Tab follows reading order. Enter or Space activates a button. Escape cancels a pending selection or closes the active dialog. Keep focus at the initiating control. Provide an accessible name such as “Add one orange” or “Select tens”. Expose selected and unavailable states in words.
+- **Nonvisual access** — Provide a short overview and a navigable detail view when counting matters. Use a single polite update when a change settles. For C01, describe the locations neutrally. For C05, list the loose objects and empty plates. Avoid announcing any calculated remainder before submission.
+- **Reduced motion** — Use the same calculations and reading order. Replace movement with the final still and a concise change summary. Let the child revisit the preceding state. Start short explanatory motion only on request, with roughly 300 ms as the initial design target. No timed response, autoplay or color-only clue.
+
+| Model | Child action | Example of a settled update during exploration |
+| --- | --- | --- |
+| DivisionModel | Increase 14 to 15 with three plates. | “Five on each plate. None left.” |
+| FactorPairModel | Turn three rows of six. | “Six rows of three. All 18 tiles still fit.” |
+| DivisibilityModel | Change the tens digit of 132 to 4. | “142. The digits add to seven. One is left when we divide by three.” |
+
+## Acceptance checks
+
+These are proposed checks for implementation and pilot review. The static studies establish expected states. Browser behavior, screen-reader support and child comprehension still need observation.
+
+### Mathematical cases
+
+| Case | Expected result |
+| --- | --- |
+| Share 0 among 6 | Six empty plates, zero on each, zero remaining. |
+| Share 2 among 5 | Five empty plates, two remaining. |
+| Share 24 among 1 or 6 | Respectively 24 or 4 per plate, zero remaining. |
+| Share 23 among 6 | Three per plate and five remaining. Adding one makes another complete round. |
+| Attempt 0 plates, a fractional total or an out-of-range value | Reject the input, explain the limit and preserve the previous valid values. |
+| Arrange 1 tile, 13 tiles and 36 tiles | One pair for 1, only 1 and 13 for the prime, and five unordered pairs for 36 including 6 and 6 once. |
+| Arrange 18 tiles in 4 rows | Four per row, two spare. The arrangement fails the exact-fit test. |
+| Check 17, 18 and 19 tiles against a 3 by 6 frame | One empty position, an exact fit and one spare respectively. |
+| Change 132 to 142 and then 162 | Digit sums 6, 7 and 9. Divisibility changes from yes to no and back to yes. |
+| Inspect 0, 407 and 999 | Digit sums 0, 11 and 27. Division by three leaves 0, 2 and 0 respectively. |
+| Change 112 to 12 | Removing one hundred preserves the tens and ones. The sum falls from 4 to 3. |
+
+For the proposed ranges, future Vitest checks can enumerate all 150 sharing combinations, all 666 tile-supply and row-count combinations and all 1,000 numerals. Check conservation, the remainder bounds, reversal of a complete array after two turns and equivalence of the two divisibility tests. Keep proposed-frame verification separate from row arrangement.
+
+### Interaction and learning checks
+
+| Walkthrough | Passing observation | Verify in stage |
+| --- | --- | --- |
+| Use each model with touch, keyboard and reduced motion | The same actions reach the same quantities and explanations. The latest result is announced once. | 4 |
+| Operate at 320 px, rotate a tablet and enlarge text | Labels, controls and equations remain readable. No state disappears during reflow. | 4 |
+| Interrupt replay or reset while objects move | No old label or position replaces the current result. The number of objects remains correct. | 4 |
+| Compare the prompt and explanation of every pilot card | The [visibility table](#card-visibility) holds across text, graphics, keyboard labels and speech. | 4 |
+| Return from a clue or an unavailable model | The same case and draft return. Help stays recorded. Missing required media blocks evaluation. | 4 and 5 |
+| Switch language with a pending draft | Quantities persist, local drafts remain separate and no term crosses languages. | 5 |
+| Explore, replay, then submit a fresh case | Exploration generates no attempt. The completed check changes only the relevant skill history. | 6 |
+| Ask a child to predict a new case | The child can explain why a new round fits, why an array fails or how the digit sum changes the decision. Record any hesitation and retest after revision. | 8 |
+
+**Handoff** — Begin implementation with the 14-to-15 sharing transition, a still equivalent and the independent C05 view. This small sequence exercises conservation, visibility and interruption. Reuse those boundaries for the tile and digit models. Confirm the proposed ranges, dense layouts and animation timing during review before expanding the pilot.

@@ -66,7 +66,9 @@ The [Stage 3 specification](learning-cards.md) shows [each card type before and 
 
 A LearningCard provides a common layout for the prompt, illustration, optional clue, response, and feedback. The seven card types above select the teaching interaction. A WorkedExampleCard presents a method one step at a time. A VocabularyCard uses the current lesson language for both the cue and the answer.
 
-An InteractiveModel takes parameters from the activity. Reuse a model across lessons, review cards, and independent problems. Changing the numbers should update the drawing, explanation, and expected answer together.
+An InteractiveModel takes parameters from the activity. Reuse it across lessons, review cards and independent problems. In exploration, a quantity change updates the computed result, picture and explanation together. In a scored check, keep the original case fixed and treat the child's moves as a draft. Apply the [card visibility rules](interactive-models.md#card-visibility) before rendering the picture, notation or spoken summary.
+
+The [Stage 4 specification](interactive-models.md) defines [model responsibilities](interactive-models.md#component-responsibilities), [interrupted actions](interactive-models.md#state-and-interruption) and [extension guidance](interactive-models.md#extending-the-model-library). Only an explicit submission can produce skill evidence.
 
 | Model | Learner action | Scope |
 | --- | --- | --- |

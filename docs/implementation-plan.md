@@ -67,10 +67,24 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 4. Interactive models
 
-- Build the three [pilot models](architecture.md#reusable-cards-and-models) with React and SVG. Use the same Math Engine results for objects, labels, and KaTeX notation. Use Motion for explanatory transitions and test reduced-motion behavior.
-- Provide valid input ranges, reset controls, localized descriptions, and equivalent static views.
+**Design specification** — [Interactive models](interactive-models.md) describes three investigations, seven static studies, four diagrams and the visibility rules for all 15 cards. The current deliverables document the intended behavior. Application development remains a separate step.
 
-**Acceptance** — Verify each model at its input limits and at a change in the mathematical outcome. For equal grouping, check exact division, a nonzero remainder, and fewer objects than groups. Changing the display language preserves the model state once localization is connected.
+| Design question | Specification |
+| --- | --- |
+| How can a child discover why a remainder is smaller than the divisor? | [DivisionModel](interactive-models.md#division-model) and [the next complete round](interactive-models.md#discover-the-next-round) |
+| What makes a factor pair valid? | [FactorPairModel](interactive-models.md#factor-pair-model) and [exploration versus checking a proposed frame](interactive-models.md#two-questions-about-fit) |
+| Why does a digit change affect divisibility? | [DivisibilityModel](interactive-models.md#divisibility-model) and [zeros and place value](interactive-models.md#zeros-and-place-value) |
+| When can a result be shown? | [Learning modes](interactive-models.md#learning-modes) and [visibility for C01–C15](interactive-models.md#card-visibility) |
+| How do controls, pictures and answers stay consistent? | [Component responsibilities](interactive-models.md#component-responsibilities), [interrupted actions](interactive-models.md#state-and-interruption) and [accessible interaction](interactive-models.md#accessible-interaction) |
+
+**Implementation sequence**
+
+1. Start with the 14-to-15 sharing transition, a reduced-motion still view and a fresh C05 prompt. Use the same Math Engine results for SVG, KaTeX, localized descriptions and grading.
+2. Connect React controls, reset, replay and optional Motion transitions. Keep manual drafts and pending choices separate from completed results. Support keyboard and touch without requiring drag gestures.
+3. Extend the shared behavior to rectangle arrangement, proposed-frame checks and digit changes. Apply the disclosure rules before rendering any card.
+4. Use Vitest for mathematical boundaries and Playwright for input, interruption, layout and return paths. Review spoken descriptions and still states with the rendered figures.
+
+**Acceptance** — Verify the [mathematical and interaction cases](interactive-models.md#acceptance-checks), including empty groups, a complete round, spare and missing tiles, rotated factor pairs and internal zeros. Exploration creates no scored attempt. A fresh check hides the assessed result. Language selection must preserve model quantities and keep term practice in the selected language once Stage 5 is connected.
 
 ## 5. Language selection
 
@@ -120,6 +134,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Compatible tool versions, package manager, and lockfile | First application code |
+| Pilot model ranges, dense representations and motion timing | Interactive models |
 | Translation review process and same-language glossary conventions | Language selection |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |
 | Numeric answer formats, rounding, and open-response rubrics | Problem practice |

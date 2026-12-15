@@ -48,6 +48,8 @@ These are proposed authoring targets for [the pilot](implementation-plan.md#pilo
 | `arrays` | divisible, factor, factor pair, multiple | R3, R4 | FactorPairModel |
 | `digits` | digit, digit sum | R5 | DivisibilityModel |
 
+The [Stage 4 model studies](interactive-models.md) trace these rules through [learning modes](interactive-models.md#learning-modes) and [mathematical boundary cases](interactive-models.md#mathematical-cases).
+
 Use whole-number dividends and positive integer divisors. Use positive integers for the factor-pair model and base ten for the digit model.
 
 | Rule | Mathematical meaning | What the visual must explain |

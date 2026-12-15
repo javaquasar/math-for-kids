@@ -125,6 +125,8 @@ Use one [LearningCard structure](architecture.md#reusable-cards-and-models). The
 
 ### Three visual models
 
+The [Stage 4 specification](interactive-models.md) shows controls and still sequences for [sharing](interactive-models.md#discover-the-next-round), [turning a rectangle](interactive-models.md#turn-the-same-rectangle) and [changing a digit](interactive-models.md#zeros-and-place-value). Compare these exploration states with the [independent phone prompts](interactive-models.md#card-visibility).
+
 ![A three by four tile array explains a factor pair. A second card changes 123 to 124 and compares the digit sums six and seven.](assets/design-system/rules.png)
 
 The two examples show the explanation state. The array checks R4 and can also explain R3 by showing that every tile fits. The digit comparison checks R5. The child can see why looking at the last digit alone would miss the rule.

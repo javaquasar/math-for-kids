@@ -80,6 +80,8 @@ A child should be able to study a picture, try a fresh question, ask for a clue 
 
 ## Check inventory
 
+For each card, consult the [Stage 4 visibility table](interactive-models.md#card-visibility) before enabling model controls or exposing computed answers. The [learning modes](interactive-models.md#learning-modes) distinguish unscored exploration from a submitted check.
+
 Use the [Stage 1 card IDs and skill targets](learning-architecture.md#card-coverage) as the source of truth. Every row below specifies one scored decision. A new picture or quantity set is another case of the same card. The pilot does not need a new card ID for every case.
 
 | Card | Prompt and response | Evidence required | First clue or recovery |

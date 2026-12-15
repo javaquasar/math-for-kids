@@ -11,12 +11,14 @@ The first pilot will cover **Divisibility and remainders**. Children learn a ter
 - [Pilot diagrams](docs/learning-architecture.md#concept-map) cover prerequisites, [content relationships](docs/learning-architecture.md#content-relationships), the [lesson journey](docs/learning-architecture.md#lesson-journey), [review decisions](docs/learning-architecture.md#review-decisions), and [saving an attempt](docs/learning-architecture.md#recording-an-attempt).
 - [Design diagrams](docs/design-system.md#layout-and-focus) show reading order, [help and retry paths](docs/design-system.md#help-and-feedback), and [localized illustrations](docs/design-system.md#languages-and-illustrations).
 - [Card diagrams](docs/learning-cards.md#entry-and-navigation) cover navigation, [help and return](docs/learning-cards.md#help-and-return), [media references](docs/learning-cards.md#content-and-media) and [publication checks](docs/learning-cards.md#publication-checks).
+- [Model diagrams](docs/interactive-models.md#calculation-and-controls) show guided sharing, [learning modes](docs/interactive-models.md#learning-modes), [component responsibilities](docs/interactive-models.md#component-responsibilities) and [rapid input during motion](docs/interactive-models.md#state-and-interruption).
 
 ## Project documents
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).
 - [Stage 3 learning cards](docs/learning-cards.md) pairs [seven questions with their visual explanations](docs/learning-cards.md#seven-visual-examples) and specifies [all 15 pilot checks](docs/learning-cards.md#check-inventory).
+- [Stage 4 interactive models](docs/interactive-models.md) illustrates [sharing](docs/interactive-models.md#division-model), [factor pairs](docs/interactive-models.md#factor-pair-model) and [divisibility by three](docs/interactive-models.md#divisibility-model). See [what stays hidden on each card](docs/interactive-models.md#card-visibility).
 - [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [term practice](docs/architecture.md#term-practice).
 - [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
 - [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
