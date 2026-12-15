@@ -10,11 +10,11 @@ W07 provides 22 English destinations under the [project prefix](deployment.md#pa
 | --- | --- | --- |
 | [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons | Cover |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
-| [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Study S, expandable remainder rule and **Try one** | Topic |
+| [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and **Try one** for C04 | Topic |
 | [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Count rows and columns, study four terms and two rules, then try C07–C11 | Learn |
 | [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Compare 105 and 115, study two terms and the test for three, then try C12–C15 | Learn |
 | [Review](https://javaquasar.github.io/math-for-kids/review/) | Fifteen numbered cards grouped by lesson, available in any order | Cover |
-| [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A prompt with a static picture, an explicit check, optional help and a fresh second case | Review |
+| [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Two checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 
@@ -25,6 +25,8 @@ flowchart LR
     Learn --> Sharing
     Topic --> Sharing
     Sharing -->|Try one| C04
+    Sharing -->|Sharing lab| C05
+    C05 -->|Return to the same arrangement| Sharing
     Learn --> Arrays
     Learn --> Digits
     Review --> C04

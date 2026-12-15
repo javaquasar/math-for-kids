@@ -21,7 +21,7 @@ The [pilot stack decision](adr/0001-pilot-technology-stack.md) is accepted for t
 
 ## Adoption and delivery
 
-Introduce dependencies as their features enter the [implementation plan](implementation-plan.md). W01 pins the current toolchain in [package.json](../package.json) and [package-lock.json](../package-lock.json). Only the static client is deployed. The React Router Node adapter prepares HTML at build time.
+Introduce dependencies as their features enter the [implementation plan](implementation-plan.md). W01 pins the current toolchain in [package.json](../package.json) and [package-lock.json](../package-lock.json). W08 adds Motion for React for SVG movement and KaTeX for validated integer equations. The [Sharing lab](interactive-models.md#working-sharing-lab) renders native MathML with a single accessible label and uses the workbook and device motion preferences. Only the static client is deployed. The React Router Node adapter prepares HTML at build time.
 
 [ADR 0002](adr/0002-github-actions-and-pages.md) selects GitHub Actions and GitHub Pages. W01 establishes the locked install, ESLint, type checks, Vitest, static build and Playwright verification. Follow [deployment](deployment.md) for activation and release evidence. Generate [static entries](deployment.md#paths-and-direct-visits) for all published routes under the project prefix. Serve assets at their actual paths and verify missing files remain missing. Initialize browser storage after the app reaches the browser because React Router renders the root route during the build.
 

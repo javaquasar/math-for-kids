@@ -52,9 +52,16 @@ try {
           const image = page.locator("main img");
           await image.evaluate(img => img.decode());
           assert.equal(await image.evaluate(img => img.currentSrc), new URL(file, site).href);
+          if (path.startsWith("learn/sharing/")) {
+            const lab = page.getByRole("region", { name: "Sharing lab" });
+            await lab.getByRole("button", { name: "Add one orange" }).click();
+            await lab.getByRole("math", { name: "15 = 3 × 5 + 0" }).waitFor({ timeout: 5000 });
+            await lab.getByRole("button", { name: "Reset" }).click();
+            await lab.getByRole("math", { name: "14 = 3 × 4 + 2" }).waitFor({ timeout: 5000 });
+          }
         }
       }
-      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json", "content/inventory.json"]) {
+      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json", "content/inventory.json", "content/division.json", "content/division-review.json"]) {
         const response = await page.request.get(new URL(path, site).href, { timeout: 10000 });
         assert.equal(response.status(), 404, path);
       }
@@ -66,6 +73,10 @@ try {
         const field = page.getByRole("textbox");
         await field.waitFor({ timeout: 10000 });
         assert.equal(await field.inputValue(), "");
+        if (id === "C05") {
+          assert.equal(await page.getByTestId("division-board").getAttribute("data-loose"), "11");
+          assert.equal(await page.getByTestId("division-equation").count(), 0);
+        }
         assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
         assert.equal(await page.locator("main .card-diagram").count(), 1);
       }

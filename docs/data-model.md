@@ -27,6 +27,14 @@ Each new case owns its ordered static scenes. Their quantities feed [mathematica
 
 The session keeps the active case, draft, clue, disclosure and attempts in memory. An [attempt](../src/learning/practice.ts) identifies the event, case, equivalence group, skill, card revision, locale, response method, help and outcome. It excludes the raw response. C10 records one outcome for both controls. These records expire on reload. They provide no durable mastery or scheduling history.
 
+## Division activity
+
+The [English activity](../content/division.json) and its [review record](../content/division-review.json) bind the starting quantities and prompts to the Sharing step and C05. The build [validates the record and review digest](../src/content/division.ts). C05 retains its original case IDs, revision, accepted responses and equivalence groups. Its publication metadata adds only a key for each given total and plate count. The current manual arrangement never supplies the expected answer.
+
+The [lesson session](../src/division-session.tsx) keeps the mode, starting board, committed board, immediately preceding board, comparison visibility, pending choice and shown distributions in memory. A board contains one count per plate and a loose count. [Domain checks](../src/math/division.ts) reject non-integers, invalid ranges and a changed total. A valid partial board may still need a round. Only a completed distribution may use the term *remainder* for its loose count.
+
+When the lab displays a solution, its total and plate count identify the equivalent C05 case. A cancelled transition alone does not disclose a solution. Compare can disclose the preceding result. Reset leaves prior disclosures intact. The [card session](../src/practice-session.tsx) keeps manual working by case beside the numeric draft. Returning from a clue restores both. Reload clears these in-memory records.
+
 ## Reading the field tables
 
 Fields are required unless followed by `?`. An ID is a stable nonempty string, a revision is a positive integer and a locale is one of `uk`, `ru` or `en`. Lists retain authored order. Use an empty list only where the relationship can genuinely be absent. A reference must resolve to the expected record kind. Use UTC instants for events and an explicit policy for converting a local study day into a review date.

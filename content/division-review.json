@@ -1,0 +1,11 @@
+{
+  "id": "sharing-lab",
+  "revision": 1,
+  "locale": "en",
+  "scope": "interactive-development",
+  "sha256": "fc73d2ccbe18a754116bbdd22bb4b65e23295d9caabf2311a5a478bbc65b4e01",
+  "reviewers": [
+    "math-architect",
+    "math-reviewer"
+  ]
+}

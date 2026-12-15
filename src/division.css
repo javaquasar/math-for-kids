@@ -1,0 +1,240 @@
+.division-lab {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--workbook-rule);
+}
+
+.division-modes, .division-actions, .division-stepper, .division-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.division-modes {
+  margin-bottom: 1.25rem;
+}
+
+.division-lab .wb-button[aria-disabled="true"],
+.division-work .wb-button[aria-disabled="true"] {
+  cursor: default;
+  background: #f3f4f6;
+  color: #647081;
+  border-color: #bcc4cd;
+}
+
+.division-lab .division-modes .wb-button {
+  min-height: 46px;
+  border-radius: 2rem;
+}
+
+.journey .division-prompt {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--workbook-muted);
+}
+
+.division-layout {
+  margin-top: 1.25rem;
+}
+
+.division-board {
+  background: radial-gradient(circle, #aadacc 1.3px, transparent 1.5px) 0 0 / 18px 18px, #def6ed;
+  border-radius: var(--workbook-inset-radius);
+}
+
+.division-board svg {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  margin: auto;
+  padding: min(1.5vw, 0.75rem);
+}
+
+.division-board text {
+  text-anchor: middle;
+  fill: white;
+  font: 900 20px "Nunito Variable", sans-serif;
+}
+
+.division-target {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.division-target:hover {
+  stroke: var(--workbook-action);
+  stroke-width: 3px;
+  stroke-dasharray: 6 4;
+}
+
+.division-formula {
+  display: flow-root;
+  min-height: 3.75rem;
+}
+
+.division-counts {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.division-panel, .division-manual, .division-work {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.division-panel {
+  padding-top: 0.5rem;
+}
+
+.division-stepper {
+  justify-content: space-between;
+  font-size: 1.25rem;
+}
+
+.division-step {
+  gap: 0.375rem;
+  flex-wrap: nowrap;
+  font-size: 1.375rem;
+}
+
+.division-step strong {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.division-step .wb-button {
+  width: 46px;
+  padding: 0;
+  font-size: 1.5rem;
+  border-radius: 0.875rem;
+  border-color: transparent;
+}
+
+.division-limits {
+  color: var(--workbook-muted);
+  font-size: 1rem;
+}
+
+.division-equation {
+  text-align: center;
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  margin-top: 0.75rem;
+  min-height: 1.6em;
+}
+
+.division-equation math {
+  font-family: "Cambria Math", math;
+}
+
+.division-result {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 7rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--workbook-secondary);
+  color: #333978;
+}
+
+.division-result strong {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--workbook-group-ink);
+}
+
+.division-actions .wb-button {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.division-footer {
+  margin-top: 1.125rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--workbook-rule);
+}
+
+.division-footer .wb-button {
+  flex: 0 1 auto;
+}
+
+.division-footer .journey-action {
+  margin-left: auto;
+}
+
+.division-plates, .division-comparison {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+}
+
+.division-work .division-plates {
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+
+.division-plates > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding-block: 0.5rem;
+  border-radius: 1rem;
+  background: #eff8f5;
+}
+
+.division-manual > [aria-pressed="true"] {
+  background: var(--workbook-action);
+  color: white;
+}
+
+.division-comparison {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+
+.division-comparison > div {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--workbook-leftover);
+}
+
+.division-comparison > div + div {
+  background: var(--workbook-group);
+}
+
+.division-comparison h3 {
+  margin: 0 0 0.25rem;
+  font-weight: 900;
+}
+
+@container (max-width: 35rem) {
+  .division-modes .wb-button, .division-footer .wb-button {
+    flex: 1 1 auto;
+  }
+
+  .division-layout {
+    gap: 0.625rem;
+  }
+
+  .division-stepper {
+    font-size: 1.125rem;
+  }
+
+  .division-panel {
+    gap: 0.625rem;
+  }
+
+  .division-equation {
+    font-size: min(1.5rem, 8.5cqw);
+  }
+}

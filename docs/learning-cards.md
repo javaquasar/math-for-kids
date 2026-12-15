@@ -16,7 +16,7 @@ Open [Review](https://javaquasar.github.io/math-for-kids/review/) to choose any 
 
 **Check** evaluates a complete draft. **Get a hint** keeps the draft visible. **See the lesson** returns to the matching notes, with **Back to card** restoring the draft. C04 uses the R2 detour below. **Show why** opens a worked answer. **Replay** lets the learner compare the question with its explanation. **Try again** keeps the same case and assistance history. **Try another** starts the second case with blank controls. After case B, the learner can revisit the explanation or return to the list or lesson.
 
-The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English static figures. Interactive models, other languages and persistent progress remain separate roadmap items.
+The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English static figures. W08 adds [manual work on C05](interactive-models.md#working-sharing-lab). The learner can move oranges or enter the answer directly. An explicit check evaluates the typed value against the fixed case. Earlier demonstrations of the exact total and plate count prevent independent credit in this session. The rectangle and digit models, other languages and persistent progress remain separate roadmap items.
 
 ## Working C04 card
 

@@ -117,6 +117,9 @@ export function publishInventory(root: string, defer: Defer) {
       };
       return {
         caseId: item.id, equivalenceId: item.equivalenceId,
+        // A completed exploration matches the original givens, never the typed answer.
+        distribution: id === "C05" && item.scenes[0].kind === "sharing"
+          ? item.scenes[0].outside + "/" + item.scenes[0].plates : undefined,
         prompt: defer(prefix + "-prompt.json", { question: item.question, scenes: item.scenes, choices: item.choices }),
         clue: defer(prefix + "-clue.json", item.clue),
         solution: defer(prefix + "-explanation.json", solution),

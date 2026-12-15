@@ -1,3 +1,4 @@
+import { move, type Move, type Work } from "./division-session";
 import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
 import type { Prompt, Solution } from "./content/inventory-schema";
@@ -10,6 +11,7 @@ type Run = {
   index: number;
   phase: "prompt" | "miss" | "explanation";
   draft: Draft;
+  work?: Work;
   helped: boolean;
   exposed: boolean;
   attempts: Attempt[];
@@ -27,16 +29,22 @@ export const initialRun: Run = {
 };
 type Action =
   | { type: "start" | "hide" | "retry" | "next" | "replay" | "consult" }
+  | { type: "work"; initial: Work; change: Move | { type: "reset" } }
   | { type: "edit"; field: keyof Draft; value: string }
   | { type: "hint"; clue: string }
   | { type: "reveal"; solution: Solution }
-  | { type: "check"; solution: Solution; prompt: Prompt; eventId: string };
+  | { type: "check"; solution: Solution; prompt: Prompt; eventId: string; explored: boolean };
 
 type Event = { card: CardInfo; index: number; action: Action };
 function reduceRun(run: Run, card: CardInfo, action: Action): Run {
   switch (action.type) {
     case "start": return run;
     case "consult": return run.phase === "explanation" || run.helped ? run : { ...run, helped: true };
+    case "work": {
+      if (run.phase !== "prompt" || card.id !== "C05") return run;
+      const work = action.change.type === "reset" ? action.initial : move(run.work ?? action.initial, action.change);
+      return { ...run, work };
+    }
     case "edit": return run.phase === "prompt" ? { ...run, draft: { ...run.draft, [action.field]: action.value } } : run;
     case "hint": return { ...run, clue: action.clue, clueOpen: true, helped: true };
     case "hide": return { ...run, clueOpen: false };
@@ -54,7 +62,7 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
       const result = grade({
         eventId: action.eventId, cardId: card.id, caseId, equivalenceId, revision: card.revision,
         locale: card.locale, method: card.method, draft: run.draft, prompt: action.prompt,
-        solution: action.solution, attempts: run.attempts, helped: run.helped, exposed: run.exposed,
+        solution: action.solution, attempts: run.attempts, helped: run.helped, exposed: run.exposed || action.explored,
       });
       if (!result) return run;
       const { attempt, feedback } = result;
@@ -70,7 +78,7 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
 function reducer(state: State, { card, index, action }: Event): State {
   const prior = state[card.id];
   if (!prior && action.type === "consult") return state;
-  const run = prior ?? initialRun;
+  const run = prior ?? { ...initialRun, index };
   if (index !== run.index) return state;
   const updated = reduceRun(run, card, action);
   return updated === prior ? state : { ...state, [card.id]: updated };

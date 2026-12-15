@@ -110,6 +110,10 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   );
 }
 
+export function useStill() {
+  return useContext(Session)?.still ?? false;
+}
+
 export function Settings() {
   const session = useContext(Session);
   return session && <MotionSettings still={session.still} onStillChange={session.setStill} />;
@@ -129,9 +133,10 @@ type PageLinkProps = Omit<ComponentProps<typeof Link>, "to" | "state"> & {
   id: string;
   back?: boolean;
   returnFocusId?: string;
+  fresh?: boolean;
 };
 
-export function PageLink({ to, back, id, returnFocusId, ...props }: PageLinkProps) {
+export function PageLink({ to, back, id, returnFocusId, fresh, ...props }: PageLinkProps) {
   const session = useContext(Session);
   const navigate = useNavigate();
   const location = useLocation();
@@ -151,6 +156,6 @@ export function PageLink({ to, back, id, returnFocusId, ...props }: PageLinkProp
   }
   return (
     <Link {...props} id={id} to={to === "/" ? "/" : to + "/"} onClick={follow}
-      replace={back} state={back ? null : { origin, key: location.key }} />
+      replace={back} state={back ? null : { origin, key: location.key, fresh }} />
   );
 }

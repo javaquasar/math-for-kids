@@ -104,7 +104,7 @@ Apply [card visibility](interactive-models.md#card-visibility) to the question, 
 
 | Check | What the learner can see before answering | What a complete response establishes |
 | --- | --- | --- |
-| C05 | Loose objects and empty plates | The count left after all full rounds. Zero is a possible answer. |
+| C05 | Loose objects, empty plates and any moves the child makes by hand | The count left after all full rounds. Zero is a possible answer. |
 | C10 | Tile supply and a proposed frame | The product and whether every place can be filled with no tiles left. Both controls contribute to one outcome. |
 | C12 | A numeral and its unfinished addition, including zero | The child can add all the digits. |
 | C15 | A numeral, the addition and its result | The child can name the result in English. A term error leaves C12 unchanged. |
@@ -123,7 +123,7 @@ The [Stage 4 specification](interactive-models.md) defines [model responsibiliti
 
 | Model | Learner action | Scope |
 | --- | --- | --- |
-| DivisionModel | Distribute objects among equal groups. Change the total or group count and watch the remainder change. | Pilot |
+| DivisionModel | Distribute objects among equal groups. Change the total or group count and watch the remainder change. | [W08](#interactive-sharing) |
 | FactorPairModel | Rearrange a fixed number of tiles into complete rectangular arrays and compare the side lengths. | Pilot |
 | DivisibilityModel | Change a digit and compare the digit sum with the divisibility test for 3. | Pilot |
 | NumberLine | Move a point and compare positions or distances. | Later candidate |
@@ -132,6 +132,23 @@ The [Stage 4 specification](interactive-models.md) defines [model responsibiliti
 | GraphModel | Connect towns and inspect the number of roads meeting at each town. | Later candidate |
 | CombinationsModel | Rearrange selected objects and decide when order changes the outcome. | Later candidate |
 | BalanceScale | Move objects between pans and predict which side will move down. | Later candidate |
+
+### Interactive sharing
+
+The [division model](interactive-models.md#division-model) has two jobs. In the Sharing lesson it explains how a complete round changes the quotient and remainder. In C05 it lets the learner work out a remainder for a fixed case. The [W08 walkthrough](implementation-roadmap.md#interactive-sharing) uses the existing lesson and card addresses.
+
+| State | Responsibility |
+| --- | --- |
+| Starting quantities | Explore opens with 14 oranges on three plates. Guided begins with 12 oranges on three plates. C05 uses the quantities from the chosen case. Reset restores the starting arrangement for the current activity. |
+| Completed distribution | The [Math Engine](../src/math/sharing.ts) computes the number on each plate and the remainder. For 15 oranges on three plates the result is five each and zero outside. The lesson drawing, equation and spoken summary use the same result. |
+| Manual arrangement | Keep one count per plate and the loose objects. Their sum must equal the original total. Unequal groups or enough loose objects for another round mean the work is unfinished. Only the lesson offers feedback on the arrangement. |
+| Card response | Keep the typed answer separate from the manual arrangement. The Learning Engine checks the submitted number against the original C05 case. Moving an orange never fills the field or records a result. |
+
+When the total rises from 14 to 15, the new orange joins the two loose ones for a complete round. The three waiting oranges are still to share. Present zero as the final remainder only after that round. Each accepted input uses the latest committed quantities. Replay shows the preceding change without committing it again. Reduced motion keeps the comparison available without movement. Follow the [interruption rules](interactive-models.md#state-and-interruption) for reset, resize and rapid input.
+
+Apply [C05 visibility](interactive-models.md#card-visibility) before rendering visuals, labels, control states or announcements. The child can inspect the loose objects and individual plates. Keep the computed result and completed equation out of the independent prompt.
+
+Seeing a completed lesson example can affect eligibility without creating an attempt. For `division.find-remainder`, match the total and plate count to the [case equivalence group](data-model.md#learner-records). A demonstration of 12 oranges on three plates leaves the four-plate case unseen. Showing 12 on four plates exposes C05 B, even if the learner later resets or leaves the model. Preserve this distinction in memory until reload. W11 adds durable history.
 
 ### Visual and interaction guidelines
 
@@ -242,7 +259,7 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
-The sequence below describes the full pilot. Through W07, the English preview keeps attempts and help in memory. W08–W09 introduce interactive models, W10 adds language switching and W11 introduces the storage transaction and review calendar.
+The sequence below describes the full pilot. Through W08, the English preview keeps attempts, help and model state in memory. W09 adds the rectangle and digit models, W10 adds language switching and W11 introduces the storage transaction and review calendar.
 
 1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.

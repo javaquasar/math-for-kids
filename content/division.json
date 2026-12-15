@@ -1,0 +1,43 @@
+{
+  "id": "sharing-lab",
+  "revision": 1,
+  "locale": "en",
+  "step": "another-round",
+  "card": "C05",
+  "explore": {
+    "total": 14,
+    "plates": 3
+  },
+  "guided": {
+    "total": 12,
+    "plates": 3,
+    "end": 16
+  },
+  "copy": {
+    "title": "Can every plate get one more?",
+    "predict": "What will happen if you add one orange?",
+    "guided": "Predict how many will be left, then add one orange.",
+    "edge": "Can you find the largest possible remainder with four plates? Switch to Explore to try.",
+    "one": "What changes when you share on just one plate?",
+    "newPlate": "How many more oranges would give all {plates} plates one more?",
+    "full": "A whole round! Each plate gets one more orange.",
+    "reverse": "Take one away and the last round breaks up. Look at what is left.",
+    "fewer": "There aren’t enough for one on each plate. All the oranges stay outside.",
+    "empty": "Empty plates, nothing left. Try adding an orange.",
+    "exact": "Every orange fits on a plate. There are none left over.",
+    "reason": "There are {loose} left. Another round would need {plates}.",
+    "oneLeft": "There is 1 left. Another round would need {plates}.",
+    "manual": "Select a loose orange, then choose a plate. You can take one back, too.",
+    "unequal": "Do all plates have the same number? Move an orange to make the groups equal.",
+    "round": "There are enough oranges for another round. Give one to each plate.",
+    "complete": "Equal groups! There aren’t enough left for another round.",
+    "selected": "One orange selected. Choose a plate or press Escape to cancel.",
+    "working": "Use the oranges if you like. Type your answer when you’re ready.",
+    "counts": "{each} on each plate. {remaining}",
+    "none": "None left.",
+    "some": "{loose} left.",
+    "waiting": "{loose} still to share.",
+    "limits": "Use 0–24 oranges and 1–6 plates.",
+    "guidedLimits": "Use 12–16 oranges on 3 plates."
+  }
+}

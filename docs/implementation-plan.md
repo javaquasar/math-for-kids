@@ -4,11 +4,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**English development preview through W07.** Learn groups teaching notes under Sharing, Arrays and Digits. Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. Children can check a response, ask for a clue and try a fresh case. Attempts last until reload. Interactive models, language selection, scheduled review and durable progress come later.
+**English development preview through W08.** Learn groups teaching notes under Sharing, Arrays and Digits. The [Sharing lesson](implementation-roadmap.md#interactive-sharing) lets a child change the number of oranges or plates, predict the next round and share by hand. Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. On C05, a child can move the oranges before entering the number left over. Attempts last until reload. The rectangle and digit models, language selection, scheduled review and durable progress come later.
 
-The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 handoff](implementation-roadmap.md#english-card-inventory) defines the wider checks. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. W08 adds the division cases from [QA07](quality-assurance.md#verification-matrix). See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W08 is the next item and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W09 is the next item and requires separate authorization.
 
 ## Design backlog
 
@@ -36,7 +36,8 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Shell, design foundations, content and navigation | W01–W04 | Verify PRs and main pushes from W01. Publish the tested client after activation. Check reviewed media and hosted detail routes by W04. |
 | First working lesson | W05–W06 | C04 works end to end with help, a second case and correct return. |
 | English card inventory | W07 | Verify all seven patterns with static figures, exact answer checks, help and a fresh case. |
-| Interactive models | W08–W09 | Apply the same visibility rules as children change the quantities in all three models. |
+| Interactive sharing | W08 | Compare a completed distribution with a hand-built one. Protect the answer on C05 and account for earlier exploration. |
+| Rectangle and digit models | W09 | Check exact fit, place value and decision cues. Repeat QA06 C with the interactive controls. |
 | Language and progress storage | W10–W11 | Single-language sessions, reliable scheduling and recoverable local writes. |
 | Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
@@ -112,7 +113,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 4. Interactive models
 
-**Design specification** — [Interactive models](interactive-models.md) describes three investigations, seven static studies, four diagrams and the visibility rules for all 15 cards. W07 uses static scenes. W08 introduces interactive sharing and W09 adds the rectangle and digit models.
+**Design specification** — [Interactive models](interactive-models.md) describes three investigations, seven static studies, four diagrams and the visibility rules for all 15 cards. W08 adds the [division model](architecture.md#interactive-sharing) to the existing Sharing lesson and a manual workspace to C05. Arrays and Digits retain their W07 static scenes until W09.
 
 | Design question | Specification |
 | --- | --- |
@@ -124,12 +125,12 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 **Implementation sequence**
 
-1. Start with the 14-to-15 sharing transition, a reduced-motion still view and a fresh C05 prompt. Use the same Math Engine results for SVG, KaTeX, localized descriptions and grading.
-2. Connect React controls, reset, replay and optional Motion transitions. Keep manual drafts and pending choices separate from completed results. Support keyboard and touch without requiring drag gestures.
-3. Extend the shared behavior to rectangle arrangement, proposed-frame checks and digit changes. Apply the disclosure rules before rendering any card.
+1. In Explore, start with 14 oranges and three plates. Add one orange and compare the two arrangements. In Guided, begin at 12 and predict what will happen through 16. Use the same Math Engine results for SVG, KaTeX, descriptions and answer checks.
+2. Let the child share by hand with a keyboard or touch. Check an arrangement in the lesson without scoring it. In C05, keep the quantities fixed and the numeric answer separate from the drawing. A completed example already seen in the lesson cannot earn independent credit on the same case.
+3. At W09 extend this behavior to rectangle arrangement, proposed frames and digit changes. Apply the disclosure rules before rendering any card.
 4. Use Vitest for mathematical boundaries and Playwright for input, interruption, layout and return paths. Review spoken descriptions and still states with the rendered figures.
 
-**Acceptance** — Verify the [mathematical and interaction cases](interactive-models.md#acceptance-checks), including empty groups, a complete round, spare and missing tiles, rotated factor pairs and internal zeros. Exploration creates no scored attempt. A fresh check hides the assessed result. Language selection must preserve model quantities and keep term practice in the selected language once Stage 5 is connected.
+**Acceptance** — Apply the [mathematical and interaction checks](interactive-models.md#acceptance-checks) by model. W08 covers the 150 valid sharing inputs, manual moves, comparison, interruption, reset, replay and reduced motion. Verify that only a complete C05 submission can create an attempt for `division.find-remainder`. Keep missing and spare tiles, rotated factor pairs and internal zeros for W09. Check language switching with model quantities and draft answers at W10.
 
 ## 5. Language selection
 
@@ -215,7 +216,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |
 | Final route names and shell navigation on narrow and wide layouts | Resolved for the [W04 walkthrough](information-architecture.md#published-walkthrough). Revisit when adding more learner areas. |
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
-| Pilot model ranges, dense representations and motion timing | Interactive models |
+| Pilot model ranges, dense representations and motion timing | W08 uses 0–24 oranges and 1–6 plates. Review dense layouts and motion with learners before pilot sign-off. Confirm the rectangle and digit ranges at W09. |
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
 | Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap, [recent word cues](spaced-repetition.md#protecting-recall), fresh case supply and local dates | W11, before implementing the versioned policy |
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
