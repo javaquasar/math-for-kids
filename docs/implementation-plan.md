@@ -13,11 +13,11 @@ Start with **Divisibility and remainders**. The first complete learning path sho
 | Interactive models | 3 models covering equal grouping, factor pairs, and divisibility patterns |
 | Review cards | 15 distinct cards covering all seven card types |
 
-Count each item once across Ukrainian, Russian, and English. A translated variant shares the original ID. Use newly authored material for the pilot. Combinatorics is the next candidate topic after the pilot review.
+Count each item once across Ukrainian, Russian, and English. A translated variant shares the original ID. Use newly authored material for the pilot. The original proposal covered 12–15 cards across divisibility and combinatorics. The current pilot concentrates 15 cards on one topic so the full learning and review cycle can be evaluated first. Combinatorics is the next candidate topic after the pilot review.
 
 ## 1. Learning architecture
 
-- Define a topic map, concept prerequisites, skill IDs, and links between lessons, cards, models, and problems.
+- Define a topic map, concept prerequisites, skill IDs, and links between lessons, cards, models, and problems. Use the [learning flow](architecture.md#learning-flow) to trace a learner's route and the [component diagram](architecture.md#component-diagram) to check responsibilities.
 - Specify separate evidence for term recognition, rule comprehension, independent application, and target-language recall.
 - Define the plain TypeScript boundaries of the Math Engine and Learning Engine. Specify how to validate content, localize illustrations, and preserve progress across content revisions.
 
@@ -43,7 +43,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 4. Interactive models
 
-- Build the three pilot models with React and SVG. Use the same Math Engine results for objects, labels, and KaTeX notation. Use Motion for explanatory transitions and test reduced-motion behavior.
+- Build the three [pilot models](architecture.md#reusable-cards-and-models) with React and SVG. Use the same Math Engine results for objects, labels, and KaTeX notation. Use Motion for explanatory transitions and test reduced-motion behavior.
 - Provide valid input ranges, reset controls, localized descriptions, and equivalent static views.
 
 **Acceptance** — Verify each model at its input limits and at a change in the mathematical outcome. For equal grouping, check exact division, a nonzero remainder, and fewer objects than groups. Changing the display language preserves the model state once localization is connected.
@@ -53,12 +53,13 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 - Complete the pilot in Ukrainian, Russian, and English. Use i18next and react-i18next for the interface. Select lesson variants independently by study locale and add a contextual glossary.
 - Review definitions, prompts, model labels, hints, image text, alternative text, and worked explanations for mathematical equivalence.
 - Test shared diagrams, text-bearing illustrations, and an intentionally unavailable translation.
+- Walk through [Mathematics in English](architecture.md#mathematics-in-english) with a different interface language. Verify that a term lookup and a vocabulary check have the intended effects on the two review histories.
 
 **Acceptance** — Switch study languages mid-activity while preserving the current step, input, and illustration. A learner can request a translation and return to the task. An unavailable variant offers an explicit choice of available languages.
 
 ## 6. Spaced repetition
 
-- Build Today and the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
+- Make Today the entry point. Let the learner choose the topic for new activities and build the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
 - Save attempts, skill mastery, and due dates atomically in IndexedDB through Dexie. Handle retries by event ID and preserve progress when migrating the local schema.
 - Use Vitest with a controllable clock across day boundaries. Use Playwright to check reloads, failed writes, and retry behavior.
 - Record hint use and separate vocabulary outcomes by target language.
@@ -68,6 +69,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 ## 7. Problem practice
 
 - Add Practice and Challenges with topic navigation, ordered collections, and newly authored numeric and open-response fixtures.
+- Support text search and filters for topic, set, language, and illustrations. Restore the collection view when returning from a problem.
 - Connect problems to specific prerequisite explanations, step-by-step hints, and worked solutions.
 - Implement numeric normalization and self-assessment for proofs, strategies, and drawings. Cover answer evaluation in Vitest and the complete hint and return flow in Playwright.
 
@@ -85,7 +87,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 Start only after a separate owner request identifies the collection and scope. Agree on source mapping, provenance, translation review, and media packaging before moving any content. Preserve source numbering, page references, and the order of illustrations within each language variant.
 
-**Acceptance** — Reconcile counts and duplicates with the authorized sources. Check missing translations, multi-page problems, and localized diagrams. Confirm every required media reference resolves to the intended problem and that repeated imports preserve stable IDs and existing progress.
+**Acceptance** — Reconcile counts and duplicates with the authorized sources. Check missing translations, multi-page problems, localized diagrams, and [shared source material](architecture.md#source-illustrations-and-common-material). Compare the figure order and source fragments with the original pages. Confirm every required media reference resolves to the intended problem and that repeated imports preserve stable IDs and existing progress.
 
 ## Decisions for implementation
 

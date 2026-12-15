@@ -32,6 +32,7 @@ Only newly authored material belongs in pilot fixtures. The existing analyzed co
 | --- | --- |
 | Learners need a complete session without connectivity | PWA installation and offline caching, with a policy for updating content and media together. |
 | A model reaches measured rendering limits with SVG | PixiJS for that model, retaining keyboard controls and a static alternative. |
-| Families need accounts, shared reports, or cross-device progress | A Java and Spring Boot API backed by PostgreSQL, with an explicit synchronization and conflict policy. |
+| Families need accounts, a parent dashboard, or cross-device progress | A Java and Spring Boot API backed by PostgreSQL, with an explicit synchronization and conflict policy. |
+| Editors need to manage lessons, translations, and illustrations through the site | A content management interface with draft previews and review before publication. |
 
 These options require a separate decision when the corresponding need arises.

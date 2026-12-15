@@ -4,9 +4,14 @@ Math for Kids is a planned learning site for children roughly 8–12 years old. 
 
 The first pilot will cover **Divisibility and remainders**. It will track mathematical understanding and vocabulary recall separately so that forgetting an English term brings back the word for review while preserving progress in mathematics.
 
+## Diagrams
+
+- [Learning flow](docs/architecture.md#learning-flow) follows a learner from core concepts to independent practice, review, and challenges.
+- [Component diagram](docs/architecture.md#component-diagram) shows how the interface, learning and math engines, content, and storage work together.
+
 ## Project documents
 
-- [Architecture](docs/architecture.md) describes the learning experience, content relationships, visual design, and review model.
+- [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [Mathematics in English](docs/architecture.md#mathematics-in-english).
 - [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
 - [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
 - [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.

@@ -13,7 +13,28 @@ Math for Kids will help children roughly 8–12 years old recall a term, underst
 | Challenges | Try a mixed topic check or a competition set and revisit the skills that need work. |
 | My progress | See which skills are developing, what is due next, and which achievements have been earned. |
 
-A topic leads from prerequisite concepts to a visual explanation, a rule, a worked example, a short check, and independent practice. A later review asks the learner to apply the idea in a different setting. If a check reveals a gap, offer the relevant earlier step and preserve the learner's place.
+### Starting a session
+
+Open Today by default. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
+
+Practice also offers a searchable collection view. Filter by topic, worksheet or competition round, study language, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
+
+### Learning flow
+
+```mermaid
+flowchart TD
+    A[Topic] --> B[Core concepts]
+    B --> C[Visual explanation]
+    C --> D[Rules and formulas]
+    D --> E[Step-by-step worked example]
+    E --> F[Short practice]
+    F --> G[Independent problems]
+    G --> H[Spaced review]
+    H -->|Ready to advance| I[Challenge problems]
+    H -->|Needs more practice| C
+```
+
+During review, ask the learner to apply the idea in a different setting. If a gap appears, return to the relevant visual explanation and preserve the learner's place. After the explanation, offer a fresh check before moving on.
 
 Collections retain the original worksheet or round order and numbering. The same problem can appear in a collection, a topic, and a review session with one shared history.
 
@@ -27,15 +48,33 @@ Use concept prerequisites to guide the route through these topics. For example, 
 
 Design each card around one idea. Put a short question next to the relevant picture. Give the learner time to predict, then reveal a short explanation and offer a fresh check. In review mode, hide the answer and any labels that disclose it until the learner responds or requests help.
 
-| Card type | Learning interaction |
-| --- | --- |
-| Term | Connect a word to a diagram, then recall the word from the diagram. |
-| Rule | Predict whether a rule applies, then highlight the evidence and its conditions. |
-| Formula | Match each symbol to a quantity in a picture and observe what changes. |
-| Method | Reveal one reasoning step at a time and ask the learner to supply the next step. |
-| Comparison | Change one feature of two illustrations and identify the mathematical difference. |
-| Common mistake | Find the first incorrect step, repair it, and explain why the correction works. |
-| Mathematical English | Recall the English word from a visual cue and reveal a translation or an example of its use on demand. |
+| Card type | Suggested component | Learning interaction |
+| --- | --- | --- |
+| Term | TermCard | Connect a word to a diagram, then recall the word from the diagram. |
+| Rule | RuleCard | Predict whether a rule applies, then highlight the evidence and its conditions. |
+| Formula | FormulaCard | Match each symbol to a quantity in a picture and observe what changes. |
+| Method | WorkedExampleCard | Reveal one reasoning step at a time and ask the learner to supply the next step. |
+| Comparison | ComparisonCard | Change one feature of two illustrations and identify the mathematical difference. |
+| Common mistake | CommonMistakeCard | Find the first incorrect step, repair it, and explain why the correction works. |
+| Mathematical English | VocabularyCard | Recall the English word from a visual cue and reveal a translation or an example of its use on demand. |
+
+### Reusable cards and models
+
+A LearningCard provides a common layout for the prompt, illustration, optional clue, response, and feedback. The seven card types above select the teaching interaction. A WorkedExampleCard presents a method one step at a time. A VocabularyCard can focus on English or another target language.
+
+An InteractiveModel takes parameters from the activity. Reuse a model across lessons, review cards, and independent problems. Changing the numbers should update the drawing, explanation, and expected answer together.
+
+| Model | Learner action | Scope |
+| --- | --- | --- |
+| DivisionModel | Distribute objects among equal groups. Change the total or group count and watch the remainder change. | Pilot |
+| FactorPairModel | Rearrange a fixed number of tiles into complete rectangular arrays and compare the side lengths. | Pilot |
+| DivisibilityModel | Change a digit and compare the digit sum with the divisibility test for 3. | Pilot |
+| NumberLine | Move a point and compare positions or distances. | Later candidate |
+| FractionModel | Change the partition of a whole and compare shaded parts. | Later candidate |
+| GeometryGrid | Resize a rectangle and compare its area with the count of unit squares. | Later candidate |
+| GraphModel | Connect towns and inspect the number of roads meeting at each town. | Later candidate |
+| CombinationsModel | Rearrange selected objects and decide when order changes the outcome. | Later candidate |
+| BalanceScale | Move objects between pans and predict which side will move down. | Later candidate |
 
 ### Visual and interaction guidelines
 
@@ -43,7 +82,8 @@ Design each card around one idea. Put a short question next to the relevant pict
 - Place the diagram, labels, and active step together. Let a learner change one quantity and see the objects and notation update together. Provide a reset action and a readable static equivalent.
 - Use short, replayable motion to show a mathematical change. Respect reduced motion. Give each diagram a localized text alternative that preserves the challenge before the reveal.
 - Support tablets, narrow screens, keyboard input, and touch targets of at least 44 by 44 CSS pixels. Provide a tap or keyboard alternative to dragging.
-- A friendly guide can offer one specific clue after a mistake. Keep achievements tied to learning actions, such as explaining a rule or applying it independently. Make it easy to retry or pause.
+- In tablet layouts, keep the current illustration and large controls within reach in portrait and landscape. Use story illustrations and a friendly guide to connect objects to the concept. After a mistake, offer one specific clue and let the learner retry or pause.
+- Let learners revisit earned achievements from My progress. Tie each achievement to a learning action, such as explaining a rule or applying it independently. Link it to the relevant topic on the map.
 
 ## Content and learning records
 
@@ -77,6 +117,16 @@ A problem can involve several skills. Each check identifies the skill it actuall
 - Preserve the reading order of text, notation, tables, and media in each variant. Keep illustrations next to the steps they explain. Share language-neutral diagrams and provide localized assets or adjacent translations for embedded words.
 - Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.
 
+### Mathematics in English
+
+Offer Mathematics in English as a study option within Learn and Practice. A learner can keep the menus in their preferred language and open an English condition. Each activity can link to a short glossary of the terms it uses. For division, label the divisor, quotient, and remainder on the same diagram and let the learner reveal a familiar-language definition for each.
+
+A glossary lookup during mathematics practice helps with reading. A translation that reveals the target word in a vocabulary check counts as assisted recall. A later word review can hide the labels, ask for the English term, and reveal the same diagram with the correct label. Keep the original mathematical attempt and its schedule intact.
+
+### Source illustrations and common material
+
+A future import should preserve each source page reference, the ordered figures, and any shared tables, examples, or notes used by several problems. Keep source fragments available for editorial comparison, including continuations on later pages. Store an image's original language and its relationship to each variant. When a translation reuses a diagram from another language, record that origin explicitly.
+
 ## Practice and spaced review
 
 Track four outcomes independently for each relevant concept. A learner may recognize a term, explain the rule, apply it independently, and recall its English name at different times. A missed English word schedules a vocabulary review while the mathematical skill keeps its current interval.
@@ -93,11 +143,32 @@ The following intervals are configurable pilot defaults. Count each submitted ch
 
 After a miss or assisted attempt, restart the independent sequence. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
-Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and let the learner record independent success, assisted success, or a need for more practice. Preserve the distinction between self-assessment and automatic evaluation.
+Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between self-assessment and automatic evaluation.
 
 ## Runtime and project layout
 
 The pilot uses React, TypeScript, React Router in Framework Mode, and Vite. The production build runs as a single-page application on a static host. See the [technology stack](technology-stack.md) for library responsibilities and [ADR 0001](adr/0001-pilot-technology-stack.md) for trade-offs and limits.
+
+### Component diagram
+
+```mermaid
+flowchart TD
+    A[React UI] --> B[Learning Engine]
+    A --> C[Interactive Models]
+    A --> D[Localization]
+    B --> E[Answer Evaluation]
+    B --> F[Spaced Repetition]
+    B --> G[Skill Mastery]
+    C --> H[Math Engine]
+    E --> H
+    B -->|Progress updates| I[Storage]
+    I --> J[IndexedDB]
+    I -.-> K[Future Backend API]
+    A --> L[Content Repository]
+    L --> M[JSON + Media]
+```
+
+The arrows show how the components work together. Interactive models and answer checks share the same calculations. The application passes the Learning Engine's results to the storage adapter, which writes them to IndexedDB through Dexie. The dotted arrow marks a possible future synchronization path.
 
 ### How a learning session works
 

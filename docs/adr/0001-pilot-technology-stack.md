@@ -27,6 +27,7 @@ Adopt the [technology stack](../technology-stack.md) for the pilot.
 | --- | --- |
 | React with Vite and manually configured routing | A small starting point. Framework Mode provides route conventions, typed route modules, and automatic code splitting for the six learner areas. |
 | Next.js with static export | A viable choice for a publication-oriented site with HTML generated for each route. The pilot centers on an interactive session whose state lives in the browser. A single SPA entry point fits that deployment model. |
+| Vue with Nuxt or SvelteKit | Both support component-based interactive lessons and static deployment. The team would need to select equivalents for the planned React bindings, controls, and animation components. The chosen React stack covers these needs with a consistent set of tools. |
 | An API and shared database from the first release | Supports accounts and synchronization immediately. It would also require identity, hosting, and conflict handling before the learning flow has been tested. |
 
 ## Consequences
