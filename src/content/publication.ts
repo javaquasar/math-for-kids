@@ -22,6 +22,7 @@ export function publication(root = "content") {
   };
   const picture = ({ relativePath, description, width, height }: typeof study.illustrations[number]) =>
     ({ relativePath, description, width, height });
+  const { stoppingReason, ...guide } = pkg.guide;
   const steps: Record<string, string> = {};
   const media = new Set([study.illustrations[0].relativePath]);
   function defer(path: string, value: unknown) {
@@ -48,7 +49,7 @@ export function publication(root = "content") {
     };
     for (const use of explanation.illustrations) media.add(use.relativePath);
     const solution: Solution = {
-      expectedOptionId, reason: why.text,
+      expectedOptionId, reason: why.text, stoppingReason,
       before: { picture: picture(explanation.illustrations[0]), values: proposal },
       after: { picture: picture(explanation.illustrations[1]), values: completeSharing(proposal) },
     };
@@ -61,7 +62,7 @@ export function publication(root = "content") {
   });
 
   const workbook = {
-    paths, guide: pkg.guide, prompts,
+    paths, guide, prompts,
     study: {
       intro: intro.text, reason: reason.text, picture: picture(study.illustrations[0]),
       rule: pkg.rule.statement, condition: pkg.rule.condition,
@@ -73,4 +74,4 @@ export function publication(root = "content") {
 export type Workbook = ReturnType<typeof publication>["workbook"];
 export type Illustration = { relativePath: string; description: string; width: number; height: number };
 export type Frame = { picture: Illustration; values: ReturnType<typeof completeSharing> };
-export type Solution = { expectedOptionId: string; reason: string; before: Frame; after: Frame };
+export type Solution = { expectedOptionId: string; reason: string; stoppingReason: string; before: Frame; after: Frame };

@@ -65,6 +65,7 @@ test("keeps the original miss visible through disclosure and marks a same-case s
 
   await page.getByRole("button", { name: "Show why", exact: true }).press("Enter");
   await expect(heading(page, "One more round")).toBeVisible();
+  await expect(page.locator('main [data-tone="success"]')).toHaveCount(0);
   await expect(page.getByText(retainedMiss, { exact: true })).toBeVisible();
   await expect(page.getByText(reasonA, { exact: true })).toBeVisible();
   await expectFigures(page, ["a.svg", "a-final.svg"]);
@@ -104,6 +105,7 @@ test("reveals the explanation on request without creating a miss", async ({ page
   await page.getByRole("button", { name: "Show why", exact: true }).press("Enter");
 
   await expect(heading(page, "One more round")).toBeVisible();
+  await expect(page.locator('main [data-tone="success"]')).toHaveCount(0);
   await expect(page.getByText(retainedMiss, { exact: true })).toHaveCount(0);
   await expectFigures(page, ["a.svg", "a-final.svg"]);
   await page.getByRole("button", { name: "Try again", exact: true }).press("Enter");
@@ -198,4 +200,51 @@ test("rejects a stale explanation without grading and requires another deliberat
   await expect(heading(page, questionA)).toBeVisible();
   await check.click();
   await expect(heading(page, "You got it!")).toBeVisible();
+});
+
+test("revisiting R2 through Forward counts as help on the fresh case", async ({ page }) => {
+  await page.goto(cardPath);
+  await page.getByRole("button", { name: "Get a hint" }).click();
+  await page.getByRole("link", { name: "See the rule" }).click();
+  await expect(heading(page, "The remainder rule")).toBeVisible();
+  await page.goBack();
+  await page.getByRole("button", { name: "Show why" }).click();
+  await expect(page.getByText("1 < 4", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Try another" }).click();
+  await expect(heading(page, questionB)).toBeVisible();
+  await page.getByRole("radio", { name: correctB }).check();
+  await page.goForward();
+  await expect(heading(page, "The remainder rule")).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, questionB)).toBeVisible();
+  await expect(page.getByRole("radio", { name: correctB })).toBeChecked();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(heading(page, "You got it with help!")).toBeVisible();
+  await expect(page.getByText("0 < 3", { exact: true })).toBeVisible();
+});
+
+test("replay survives a detour and the tab title never discloses a previous solution", async ({ page }) => {
+  await page.goto(cardPath);
+  const stop = "We can stop now. There are fewer loose oranges than plates.";
+  await page.getByRole("button", { name: "Get a hint" }).click();
+  await page.getByRole("button", { name: "Show why" }).click();
+  await expect(page.getByText(stop, { exact: false })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Review" }).click();
+  await page.getByRole("link", { name: "Open card" }).click();
+  await expect(heading(page, "One more round")).toBeVisible();
+  await page.getByRole("button", { name: "Replay" }).click();
+  await page.getByRole("link", { name: "Learn", exact: true }).click();
+  await expect(heading(page, "Learn")).toBeVisible();
+  await page.goBack();
+  await expectFigures(page, ["a.svg"]);
+  await expect(heading(page, questionA)).toBeVisible();
+  await expect(page.getByText(stop, { exact: false })).toHaveCount(0);
+  await expect(page.getByText("1 < 4", { exact: true })).toHaveCount(0);
+  await expect(page).not.toHaveTitle(/one more round/i);
+  await page.getByRole("button", { name: "Show next step" }).click();
+  await expectFigures(page, ["a.svg", "a-final.svg"]);
+  await page.getByRole("button", { name: "Try another" }).click();
+  await expect(heading(page, questionB)).toBeVisible();
+  await expect(page).not.toHaveTitle(/one more round|17 oranges/i);
+  await expect(page.getByText(stop, { exact: false })).toHaveCount(0);
 });

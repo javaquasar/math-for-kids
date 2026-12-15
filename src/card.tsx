@@ -48,14 +48,15 @@ function Arrangement({ title, frame }: { title: string; frame: Frame }) {
     <section className="card-frame">
       <h2>{title}</h2>
       <Picture picture={frame.picture} />
-      <p>{total} = {plates} × {each} + <strong>{outside}</strong></p>
+      <p><span>{total} = </span><span>{plates} × {each} </span><span>+ <strong>{outside}</strong></span></p>
     </section>
   );
 }
 
 function Explanation({ solution }: { solution: Solution }) {
-  const { state, dispatch, next } = useCard();
-  const [replay, setReplay] = useState(false);
+  const { state, dispatch, next, replay, setReplay } = useCard();
+  const { outside, plates } = solution.after.values;
+  const solved = state.outcome !== null && state.outcome !== "miss";
   const first = state.attempts.find(attempt => attempt.caseId === state.caseId);
   return (
     <div className="study-copy">
@@ -64,7 +65,10 @@ function Explanation({ solution }: { solution: Solution }) {
         <Arrangement title="At the start" frame={solution.before} />
         {!replay && <Arrangement title="After one more round" frame={solution.after} />}
       </div>
-      {!replay && <Feedback tone="success"><p>{solution.reason}</p></Feedback>}
+      {!replay && <Feedback tone={solved ? "success" : "clue"}>
+        <p>{solution.reason}</p>
+        <p><strong className="card-bound">{outside} &lt; {plates}</strong> {solution.stoppingReason}</p>
+      </Feedback>}
       <div className="card-actions">
         <Button variant={replay ? "primary" : "secondary"} onClick={() => setReplay(!replay)}>
           {replay ? "Show next step" : "Replay"}
@@ -90,12 +94,17 @@ function Prompt() {
   const focusAfterLoad = useRef<string | null>(null);
   useEffect(() => {
     if (!busy && focusAfterLoad.current) {
-      if (document.activeElement === document.body) {
-        document.getElementById(focusAfterLoad.current)?.focus();
+      const target = document.getElementById(focusAfterLoad.current);
+      if (document.activeElement === document.body) target?.focus();
+      if (target?.id === "hint" && document.activeElement === target) {
+        const panel = document.getElementById("see-rule");
+        if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
+          target.scrollIntoView({ block: "start" });
+        }
       }
       focusAfterLoad.current = null;
     }
-  }, [busy]);
+  }, [busy, state.clueOpen]);
   const miss = state.phase === "miss";
   const { caseId } = state;
   const firstId = prompt.choices[0].id;
@@ -197,7 +206,7 @@ function Prompt() {
 }
 
 export function Card() {
-  const { state, prompt, solution, started } = useCard();
+  const { state, prompt, solution, started, replay } = useCard();
   const heading = useRef<HTMLHeadingElement>(null);
   const stage = state.caseId + state.phase;
   const previous = useRef(stage);
@@ -219,10 +228,10 @@ export function Card() {
   };
   return (
     <>
-      <div className="journey-title">
+      <div className="journey-title" data-return-scope={stage}>
         <p>Review · Sharing</p>
         <h1 ref={heading} tabIndex={-1}>
-          {state.phase === "prompt" ? prompt.question : state.phase === "miss" ? "Not quite yet" : titles[state.outcome ?? "miss"]}
+          {state.phase === "prompt" || replay ? prompt.question : state.phase === "miss" ? "Not quite yet" : titles[state.outcome ?? "miss"]}
         </h1>
       </div>
       {state.phase === "explanation" && solution ? <Explanation solution={solution} /> : <Prompt />}

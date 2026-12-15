@@ -52,7 +52,25 @@ Use a fresh tab for each [W05 walkthrough](learning-cards.md#working-c04-card). 
 - **QA06 A** uses the [keyboard walkthrough](../tests/e2e/c04-help.spec.ts). Check a blank choice, select Yes, pause and resume, open the hint, consult R2 and return with the link and browser Back. Verify the selected radio, focus and accessible clue. Change to No and check the assisted outcome. Reload clears the draft. Run `npx playwright show-trace <path-to-trace.zip>` with the trace produced under `test-results/` after the test. Keep traces outside Git.
 - Recheck at 320, 360, 768, 944 and 1080 CSS px with normal and doubled text. Include the hint, R2, miss, both prompts and both explanations. The [working card captures](learning-cards.md#working-c04-card) show the 360 and 1080 px layouts.
 
-W06 repeats the first-lesson audit before additional cards. Human pilot approval and real-device assistive technology checks remain open.
+## First lesson audit
+
+W06 reviewed the English Sharing lesson against the [paired mistake study](learning-cards.md#repair-a-common-mistake) and the [case sequence](implementation-readiness.md#first-lesson). The baseline was [W05 at 0721f54](https://github.com/javaquasar/math-for-kids/commit/0721f5442add895036ceccfb72e7162bcaa77119). The screenshots below show the repaired production build in Chromium. Run `npm run verify` for the packaged client. Use the [delivery run for the tested commit](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml) for the published revision and hosted smoke result.
+
+| Check | Finding and retest |
+| --- | --- |
+| QA02 | At 320 px with doubled text, the focused prompt could be entirely offscreen. With a short viewport a new clue could open below the fold. The [full keyboard and touch walkthrough](../tests/e2e/first-lesson.spec.ts) checks both prompts, blank input, pause, help, retry, replay and return at 360 px and at 320 px with 200% text. It checks focus outlines, label visibility, 44 px targets and horizontal overflow. |
+| QA03 | The [package tests](../tests/unit/sharing.test.ts) exercise a missing second picture and invalid ownership, ranges, order and review. Graph and answer checks cover cycles and ambiguous definitions. The [publication tests](../tests/unit/publication.test.ts) check that the new guide sentence stays with the deferred explanations. |
+| QA04 | A saved choice could vanish or a different case could reuse a control ID. The [history tests](../tests/e2e/return.spec.ts) verify a visible restored choice after resizing on R2, heading fallback for a stale destination and the original lesson scroll when still valid. The [route suite](../tests/e2e/navigation.spec.ts) covers direct visits, refresh, absent content and missing media. |
+| QA05 | A reveal could show a success tick, and returning during Replay could advance a frame. The [card tests](../tests/e2e/c04.spec.ts) check neutral reveal, retained misses, assistance, independent success, ordered figures, replay after a detour and a neutral tab title on the next prompt. |
+| QA06 A | Forward could open an old R2 entry while B was active and leave the attempt unaided. The new history scenario checks assisted credit on B. The [traced keyboard path](../tests/e2e/c04-help.spec.ts) checks the selected choice, clue, focus and both ways back from R2. |
+
+![A phone view after returning from the rule with the draft and keyboard focus intact](assets/w06/return.png)
+
+![A 944 pixel view of a requested explanation after a miss, showing why one orange cannot fill four plates](assets/w06/explain.png)
+
+![A checked independent answer on the 360 pixel view, showing the empty loop and zero compared with three](assets/w06/zero.png)
+
+The layout review also exercised 768, 944 and 1080 CSS px, reduced viewport height and both text sizes. C04 uses a choice, so it has no text keyboard to open. Physical devices, real screen readers and observation with children remain open. QA06 B belongs to W07 and QA06 C to W09. W11 covers durable resume and scheduling. No collection material is part of these checks.
 
 ## Delivery checks
 

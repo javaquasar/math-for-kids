@@ -29,7 +29,7 @@ flowchart LR
     C04 -.->|From list or direct link| Review
 ```
 
-A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. The [W05 help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour.
+A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. The [help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour. The [W06 return checks](quality-assurance.md#first-lesson-audit) cover browser history, text enlargement and a change of case. A matching entry restores the saved control and adjusts the scroll only if needed. A stale entry focuses the current heading. The tab title stays neutral through both questions, results and replay.
 
 ![Working topic map at 1080 CSS pixels](assets/w04/learn.png)
 

@@ -3,7 +3,7 @@ import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { MotionSettings } from "./ui";
 
-type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean };
+type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean; scope: string | null };
 type SessionState = {
   still: boolean;
   setStill: (value: boolean) => void;
@@ -12,6 +12,32 @@ type SessionState = {
 };
 const Session = createContext<SessionState | null>(null);
 
+function returnScope() {
+  return document.querySelector<HTMLElement>("main [data-return-scope]")?.dataset.returnScope ?? null;
+}
+
+function keepFocusInView(element: Element) {
+  const viewport = window.visualViewport;
+  const start = viewport?.offsetTop ?? 0;
+  const size = viewport?.height ?? window.innerHeight;
+  const end = start + size;
+  const label = element instanceof HTMLInputElement ? element.closest("label") : null;
+  const target = label && label.getBoundingClientRect().height <= size ? label : element;
+  const { top, bottom, height } = target.getBoundingClientRect();
+  const outside = top >= end || bottom <= start;
+  const clipped = height <= size && (top < start || bottom > end);
+  if (outside || clipped) {
+    target.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+}
+
+function restoreFocus(target: HTMLElement) {
+  target.focus({ preventScroll: true });
+  if (document.activeElement !== target) return false;
+  keepFocusInView(target);
+  return true;
+}
+
 export function WorkbookSession({ children }: { children: ReactNode }) {
   const [still, setStill] = useState(false);
   const history = useRef(new Map<string, ReturnPoint>());
@@ -19,33 +45,57 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   const action = useNavigationType();
 
   useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  useLayoutEffect(() => {
     const paper = document.querySelector(".journey-paper");
     if (!paper) return;
     // Keep the keyboard target in view when rotation or text zoom changes the layout.
-    const resize = new ResizeObserver(() => {
+    function keepCurrentFocus() {
       const current = document.activeElement;
-      if (!current?.matches(".journey :is(a, summary, input, button):focus-visible")) return;
-      const rect = current.getBoundingClientRect();
-      if (rect.bottom <= 0 || rect.top >= window.innerHeight) current.scrollIntoView({ block: "nearest" });
-    });
+      if (current?.matches(".journey :is(h1, :is(a, summary, input, button):focus-visible)")) {
+        keepFocusInView(current);
+      }
+    }
+    // Native arrow-key navigation scrolls the radio, while the outline surrounds the label.
+    function keepChoiceInView(event: Event) {
+      if (event.target instanceof HTMLInputElement && event.target.matches('input[type="radio"]:focus-visible')) {
+        keepFocusInView(event.target);
+      }
+    }
+    paper.addEventListener("focusin", keepChoiceInView);
+    const resize = new ResizeObserver(keepCurrentFocus);
+    const viewport = window.visualViewport;
     resize.observe(paper);
-    return () => resize.disconnect();
+    viewport?.addEventListener("resize", keepCurrentFocus);
+    return () => {
+      paper?.removeEventListener("focusin", keepChoiceInView);
+      resize.disconnect();
+      viewport?.removeEventListener("resize", keepCurrentFocus);
+    };
   }, [location.key]);
 
   useLayoutEffect(() => {
+    const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
-    document.title = location.pathname === "/" ? "Math for Kids" : heading?.innerText + " · Math for Kids";
+    document.title = path === "/review/C04" ? "Sharing · Review · Math for Kids"
+      : path !== "/" && heading ? heading.innerText + " · Math for Kids" : "Math for Kids";
     const saved = action === "POP" && history.current.get(location.key);
-    const target = saved && document.getElementById(saved.id);
-    if (target && saved) {
+    const returning = saved && saved.path === path;
+    if (returning && saved.scope === returnScope()) {
       const rule = document.querySelector<HTMLDetailsElement>(".study-note");
       if (rule instanceof HTMLDetailsElement) rule.open = saved.ruleOpen;
-      window.scrollTo(0, saved.top);
-      target.focus({ preventScroll: true });
-    } else {
-      window.scrollTo(0, 0);
-      if (location.pathname !== "/" && location.key !== "default") heading?.focus({ preventScroll: true });
+      const target = document.getElementById(saved.id);
+      if (target) {
+        window.scrollTo({ top: saved.top, behavior: "instant" });
+        if (restoreFocus(target)) return;
+      }
     }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (heading && (returning || (path !== "/" && location.key !== "default"))) restoreFocus(heading);
   }, [location.key, location.pathname, action]);
 
   return (
@@ -95,6 +145,7 @@ export function PageLink({ to, back, id, returnFocusId, ...props }: PageLinkProp
     session?.remember({
       id: returnFocusId ?? id, top: window.scrollY, path: origin,
       ruleOpen: Boolean(document.querySelector("details.study-note[open]")),
+      scope: returnScope(),
     });
   }
   return (
