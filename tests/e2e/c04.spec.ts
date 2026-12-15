@@ -230,7 +230,7 @@ test("replay survives a detour and the tab title never discloses a previous solu
   await page.getByRole("button", { name: "Show why" }).click();
   await expect(page.getByText(stop, { exact: false })).toBeVisible();
   await page.getByRole("link", { name: "Back to Review" }).click();
-  await page.getByRole("link", { name: "Open card" }).click();
+  await page.getByRole("link", { name: "04 Check the plates" }).click();
   await expect(heading(page, "One more round")).toBeVisible();
   await page.getByRole("button", { name: "Replay" }).click();
   await page.getByRole("link", { name: "Learn", exact: true }).click();

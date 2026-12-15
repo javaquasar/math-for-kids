@@ -4,9 +4,19 @@
 
 A child should be able to study a picture, try a fresh question, ask for a clue and return to the exact lesson step. This document defines what each card asks, what it keeps hidden and what counts as evidence. The [learning architecture](learning-architecture.md#card-coverage) owns the skill IDs. The [design system](design-system.md#card-patterns) owns the visual and interaction rules.
 
-**Scope** — The seven illustrated pairs below are original design studies. Each pair shows successive states of one card. The child sees only one state at a time. The English copy represents an English session. All three languages follow the same design, each in its own session. The pilot has 15 card IDs across three lessons. These notes and images are for review. The [working C04 card](#working-c04-card) uses its own original cases. The rest of the inventory and any collection import remain separate work.
+**Scope** — The seven illustrated pairs below are original design studies. Each pair shows successive states of one card. The child sees only one state at a time. The English copy represents an English session. All three languages follow the same design, each in its own session. The pilot has 15 card IDs across three lessons. These notes and images are for review. The [working C04 card](#working-c04-card) uses its own original cases. The [English preview](#working-inventory) now covers all seven patterns with original examples. The source collection stays outside the project.
 
 [Seven visual examples](#seven-visual-examples) · [All 15 checks](#check-inventory) · [Terms and rules](#terms-and-rules) · [Help and return](#help-and-return) · [Content and media](#content-and-media) · [Acceptance checks](#acceptance-checks)
+
+## Working inventory
+
+Open [Review](https://javaquasar.github.io/math-for-kids/review/) to choose any card. The three [lessons](information-architecture.md#published-walkthrough) teach the vocabulary and rules before practice. In **Sharing**, select the loose oranges with a tap or the matching radio button. In **Arrays**, try the two side lengths in either order. In **Digits**, compare a question about a sum with a question about its name.
+
+![The C10 frame and available tiles before a check](assets/w07/c10.png)
+
+**Check** evaluates a complete draft. **Get a hint** keeps the draft visible. **See the lesson** returns to the matching notes, with **Back to card** restoring the draft. C04 uses the R2 detour below. **Show why** opens a worked answer. **Replay** lets the learner compare the question with its explanation. **Try again** keeps the same case and assistance history. **Try another** starts the second case with blank controls. After case B, the learner can revisit the explanation or return to the list or lesson.
+
+The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English static figures. Interactive models, other languages and persistent progress remain separate roadmap items.
 
 ## Working C04 card
 
@@ -158,7 +168,7 @@ The ten meanings appear in teaching material. Only five cards explicitly assess 
 
 ## Entry and navigation
 
-The following route names are proposed for the future static application. Use stable IDs in links so localized copy and a reordered lesson can change without breaking the learner's place.
+The English preview implements the card and lesson routes below. Use stable IDs in links so localized copy and a reordered lesson can change without breaking the learner's place.
 
 ```mermaid
 flowchart TD
@@ -185,7 +195,7 @@ A **fresh case** changes the relevant quantities, arrangement or evidence while 
 
 ### Direct links and refresh
 
-For the proposed routes, substitute a published step ID in `/learn/sharing/:stepId`. Open that address and `/review/C04` directly in a fresh tab. Use the [Pages project prefix and static entries](deployment.md#paths-and-direct-visits) for these logical paths. Check the real file for an asset. A missing image must surface as missing media. Returning the application page in place of that image fails the check.
+For a direct visit, substitute a published step ID in `/learn/sharing/:stepId`. Open that address and `/review/C04` directly in a fresh tab. Use the [Pages project prefix and static entries](deployment.md#paths-and-direct-visits) for these logical paths. Check the real file for an asset. A missing image must surface as missing media. Returning the application page in place of that image fails the check.
 
 A Stage 3 refresh must resolve the correct lesson or card without revealing an answer or submitting a response. While the app remains open, preserve the current case through help, back and pause. Durable resume and recovery of committed attempts belong to Stage 6. Never put typed input, the correct answer or a “show solution” flag in a shareable URL.
 
@@ -238,7 +248,7 @@ On a language switch, save the outgoing case, draft, clue and reveal state under
 
 ## Content and media
 
-The following records describe what authors and reviewers will need when implementation starts. They extend the [content model](architecture.md#content-and-learning-records). The future implementation will define the serialized format.
+The [English practice package](data-model.md#english-practice-package) implements the development edition. The records below extend the [content model](architecture.md#content-and-learning-records) for the full pilot.
 
 ```mermaid
 flowchart TD
@@ -322,11 +332,11 @@ Reject invalid packages before release. An intentionally unpublished locale may 
 
 ## Acceptance checks
 
-These are expected observations for future implementation. The static design review cannot establish keyboard behavior, deployed routing, saved progress or learner comprehension.
+Use the [W07 audit](quality-assurance.md#english-inventory-audit) for the implemented checks. Saved progress, language changes and learner observation remain open.
 
 | Scenario | Expected observation | Verification |
 | --- | --- | --- |
-| Review the pilot inventory | Every C01–C15 ID maps to one Stage 1 target. All seven patterns, ten meanings and five rules have teaching notes. | Document review now, content validation later |
+| Review the pilot inventory | Every C01–C15 ID maps to one Stage 1 target. All seven patterns, ten meanings and five rules have teaching notes. | Content validation and review of the English edition |
 | Follow C04 from Learn | A fresh question comes first. A clue preserves the draft. The lesson link returns to the same case. A correct answer after help is assisted. | Playwright, Stage 3 |
 | Open and refresh each nested route | The correct step or card opens from a production build. A missing route offers recovery. A broken image cannot return an application page as valid media. | Playwright, Stage 3 and the first hosted build |
 | Check zero and incomplete input | Zero can be correct. Missing input and incomplete C10 fields request completion without recording a miss. | Vitest and Playwright, Stage 3 |

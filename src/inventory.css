@@ -1,0 +1,136 @@
+.practice-list {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.practice-group {
+  --tint: var(--workbook-leftover);
+  --accent: var(--workbook-leftover-ink);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-inset-radius);
+  background: white;
+}
+
+.practice-group[data-topic="arrays"] {
+  --tint: var(--workbook-group);
+  --accent: var(--workbook-group-ink);
+}
+
+.practice-group[data-topic="digits"] {
+  --tint: var(--workbook-secondary);
+  --accent: var(--workbook-action);
+}
+
+.practice-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.875rem;
+  background: var(--tint);
+  border-radius: var(--workbook-inset-radius) var(--workbook-inset-radius) 0 0;
+}
+
+.practice-group .lesson-symbol {
+  width: min(3.2rem, 14vw);
+  background: #ffffffc9;
+}
+
+.practice-links {
+  padding: 0.375rem min(2vw, 0.75rem);
+}
+
+.journey .practice-links a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  padding: 0.875rem 0.25rem;
+  gap: min(2.5vw, 0.625rem);
+  min-height: 52px;
+  color: var(--workbook-ink);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.practice-links a + a {
+  border-top: 1px solid var(--workbook-rule);
+}
+
+.practice-number {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 0.7rem;
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+
+.practice-links .journey-icon {
+  color: var(--workbook-action);
+}
+
+.practice-links a:hover span:nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lesson-notes {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--workbook-rule);
+}
+
+.lesson-notes dl,
+.lesson-notes dd {
+  margin: 0;
+}
+
+.lesson-notes dl > div {
+  padding: 0 0 1rem 1rem;
+  border-inline-start: 4px solid var(--workbook-group);
+}
+
+.lesson-notes dl > div:last-child {
+  padding-bottom: 0;
+}
+
+.lesson-notes dt,
+.practice-equation {
+  color: var(--workbook-group-ink);
+  font-weight: 900;
+}
+
+.practice-figures {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.practice-figures h2 {
+  margin-bottom: 0.625rem;
+}
+
+.practice-equation {
+  text-align: center;
+  font-size: clamp(1.375rem, 1rem + 2vw, 2rem);
+}
+
+.side-fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+}
+
+.practice-layout .wb-field {
+  min-width: 0;
+}
+
+.practice-layout select {
+  scroll-margin-block: 8px;
+}

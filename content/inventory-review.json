@@ -1,0 +1,10 @@
+{
+  "releaseId": "practice-en-v1",
+  "locale": "en",
+  "scope": "interactive-development",
+  "sha256": "f8e48f8616bfebfeeecd48be05c0dc83329d1252420503b9234f6c7a95f40f28",
+  "reviewers": [
+    "math-architect",
+    "math-reviewer"
+  ]
+}

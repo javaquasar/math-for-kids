@@ -107,7 +107,7 @@ test("uses Review as the return destination for a direct card and restores the R
   await backToReview.click();
   await expectRoute(page, review);
 
-  const openCard = page.getByRole("link", { name: "Open card" });
+  const openCard = page.getByRole("link", { name: "04 Check the plates" });
   await openCard.press("Enter");
   await expectRoute(page, card);
   await backToReview.press("Enter");

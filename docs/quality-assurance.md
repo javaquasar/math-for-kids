@@ -72,6 +72,26 @@ W06 reviewed the English Sharing lesson against the [paired mistake study](learn
 
 The layout review also exercised 768, 944 and 1080 CSS px, reduced viewport height and both text sizes. C04 uses a choice, so it has no text keyboard to open. Physical devices, real screen readers and observation with children remain open. QA06 B belongs to W07 and QA06 C to W09. W11 covers durable resume and scheduling. No collection material is part of these checks.
 
+## English inventory audit
+
+W07 covers the [three English lessons and fifteen cards](implementation-roadmap.md#english-card-inventory). Use `npm run verify` for the packaged client. The screenshots below show the local Chromium build. Use the [workflow run for the delivered commit](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml) to identify the published revision and its hosted checks.
+
+| Check | Reproduction and evidence |
+| --- | --- |
+| QA03 | The [inventory tests](../tests/unit/inventory.test.ts) check seven patterns, ten meanings, five rules, lesson figures and the two cases for each new check. Removing 115 from the Digits comparison fails validation. So does a C05 result requiring six oranges per plate. C04 retains its own reviewed package and ordered figures. |
+| QA05 | [First cases](../tests/e2e/inventory.spec.ts) exercise direct links, refresh and independent answers. [Second cases](../tests/e2e/fresh-cases.spec.ts) reveal A, replay it, then answer B without assistance. On C12 a displayed lesson counts as help. A failed notes request leaves an independent draft independent. C01 accepts a touch selection and a keyboard change before a miss and an unaided correction. |
+| QA06 A | Repeat the [first lesson audit](#first-lesson-audit) on C04, including the rule detour, pause, choice restoration, replay and fresh B. |
+| QA06 B | Leave C05 blank, reject a fractional input and enter zero on B. On C10 omit each field in turn. Keep the other field, focus the missing control and withhold grading. [Grading tests](../tests/unit/practice.test.ts) cover one combined result and partial feedback. For a 3 × 6 frame, 17, 18 and 19 tiles give differences of −1, 0 and +1. |
+| Disclosure and recovery | C12 hides the sum. C15 shows the calculation while hiding the term. C06 accepts only reviewed English forms. Interrupt C03’s explanation request, recover the resource and press Check again with the original draft. |
+
+The layout pass checked all 14 new prompts, Review and the two new lessons for horizontal overflow at 320, 360 and 944 CSS px with 100% and 200% text. The [wide Review list](assets/w07/review.png) shows all three groups. Compare the [C10 combined response](assets/w07/c10.png) with the narrow C05 view below.
+
+![C05 at 360 CSS pixels with four empty plates and eleven loose oranges](assets/w07/c05.png)
+
+![Digits at 944 CSS pixels with both sums, teaching notes and practice links](assets/w07/digits.png)
+
+These results cover static diagrams in the English development preview. Physical keyboards on mobile devices, assistive technology sessions and observations with children remain open. Interactive models and QA06 C follow in W08 and W09.
+
 ## Delivery checks
 
 Use the [deployment contract](deployment.md) across work items. Record the tested SHA, run and evidence for each applicable check. Keep these delivery results separate from the QA01–QA14 learning and import scenarios.

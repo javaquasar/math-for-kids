@@ -1,0 +1,180 @@
+.card-diagram {
+  position: relative;
+  min-inline-size: 0;
+  inline-size: 100%;
+  margin: 0;
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-inset-radius);
+  color: var(--workbook-ink);
+  background:
+    radial-gradient(#ded9f38c 1px, transparent 1px) 2px 2px / 17px 17px,
+    #f6f4fd;
+}
+
+.card-diagram svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.card-diagram-zone {
+  fill: var(--workbook-paper);
+  stroke: #b6b0cd;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.card-diagram [data-selectable="true"] {
+  cursor: pointer;
+}
+
+.card-diagram [data-selectable="true"] > .card-diagram-zone {
+  stroke: #827a9c;
+}
+
+@media (hover: hover) {
+  .card-diagram [data-selectable="true"]:hover > .card-diagram-zone {
+    stroke: var(--workbook-action);
+  }
+}
+
+.card-diagram [data-selected="true"] > .card-diagram-zone {
+  fill: var(--workbook-secondary);
+  stroke: var(--workbook-action);
+  stroke-width: 2.5;
+}
+
+.card-diagram-plate {
+  fill: #eefcf5;
+  stroke: var(--workbook-group-ink);
+  stroke-width: 1.75;
+}
+
+.card-diagram-plate-well {
+  fill: var(--workbook-group);
+  stroke: #7fac9b;
+  stroke-width: 1.1;
+}
+
+.card-diagram-tile {
+  fill: #d7eddf;
+  stroke: #356952;
+  stroke-width: 1.5;
+}
+
+.card-diagram-tile-shadow {
+  fill: #9dc5b2;
+}
+
+.card-diagram-tile-shine {
+  fill: none;
+  stroke: #fbfffc;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.card-diagram-cell {
+  fill: var(--workbook-paper);
+  stroke: var(--workbook-muted);
+  stroke-dasharray: 3 2;
+  stroke-width: 1.5;
+}
+
+.card-diagram-side {
+  fill: none;
+  stroke: var(--workbook-action);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-diagram-loose-tray {
+  fill: var(--workbook-leftover);
+  stroke: var(--workbook-leftover-ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.card-diagram-counting {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.card-diagram-frame {
+  display: grid;
+  gap: 0.75rem;
+  padding: min(1rem, 3vw);
+}
+
+.card-diagram-panel {
+  border: 1px solid var(--workbook-rule);
+  border-radius: min(1rem, 4vw);
+  background: var(--workbook-paper);
+}
+
+.card-diagram-panel p {
+  margin: 0;
+  padding: 0.625rem min(1rem, 4vw) 0;
+  color: var(--workbook-muted);
+  font-weight: 850;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card-diagram-numbers {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem min(1.25rem, 4vw);
+}
+
+.card-diagram-digit-line,
+.card-diagram-equation {
+  display: flex;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25em 0.4em;
+  font-family: "Cambria Math", "STIX Two Math", serif;
+  font-size: clamp(1.375rem, 1rem + 2vw, 2rem);
+  line-height: 1.3;
+}
+
+.card-diagram-math-tile {
+  position: relative;
+  display: inline-grid;
+  inline-size: 1.9em;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  color: #233f37;
+}
+
+.card-diagram-math-tile > svg {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+}
+
+.card-diagram-math-tile > span {
+  position: relative;
+}
+
+.card-diagram-equation > span {
+  white-space: nowrap;
+}
+
+.card-diagram-equation strong {
+  color: var(--workbook-action);
+}
+
+.card-diagram-fact > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}

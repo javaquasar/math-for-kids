@@ -8,6 +8,8 @@ import "./workbook.css";
 import "./pattern-preview.css";
 import "./journey.css";
 import "./card.css";
+import "./inventory.css";
+import { PracticeSession } from "./practice-session";
 import { CardSession } from "./card-session";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -37,5 +39,5 @@ export function HydrateFallback() {
 }
 
 export default function App() {
-  return <WorkbookSession><PatternSession><CardSession><Outlet /></CardSession></PatternSession></WorkbookSession>;
+  return <WorkbookSession><PatternSession><CardSession><PracticeSession><Outlet /></PracticeSession></CardSession></PatternSession></WorkbookSession>;
 }

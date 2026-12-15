@@ -1,9 +1,9 @@
 import { publication } from "../src/content/publication.ts";
 
 try {
-  const { routes, media } = publication();
-  console.log(`Validated Sharing preview, ${routes.length} entries and ${media.length} public illustrations.`);
+  const { routes, media, workbook } = publication();
+  console.log(`Validated ${workbook.inventory.cards.length} cards, ${routes.length} entries and ${media.length} public illustrations.`);
 } catch (error) {
-  console.error("content/sharing.json:", error.message);
+  console.error("Content validation:", error.message);
   process.exitCode = 1;
 }

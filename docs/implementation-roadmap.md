@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Use this sequence for authorized implementation work. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. W01 includes the cover, static client, tests and [delivery workflow](../.github/workflows/delivery.yml). Consult the corresponding Actions run for CI, deployment and hosted evidence. W02 provides [shared controls and a working preview](design-system.md#working-preview). W03 validates the [Sharing package](data-model.md#sharing-package) with [QA03 cases](quality-assurance.md#content-integrity). W04 implements the [five preview routes](information-architecture.md#published-walkthrough) and [QA04 verification](quality-assurance.md#navigation-and-recovery). W05 adds [interactive C04](learning-cards.md#working-c04-card), the R2 route and [QA05 and QA06 A checks](quality-assurance.md#interactive-card). W06 completes the [first-lesson audit](quality-assurance.md#first-lesson-audit) for this preview. W07–W15 remain pending.
+Use this sequence for authorized implementation work. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. W01 includes the cover, static client, tests and [delivery workflow](../.github/workflows/delivery.yml). Consult the corresponding Actions run for CI, deployment and hosted evidence. W02 provides [shared controls and a working preview](design-system.md#working-preview). W03 validates the [Sharing package](data-model.md#sharing-package) with [QA03 cases](quality-assurance.md#content-integrity). W04 implements the [five preview routes](information-architecture.md#published-walkthrough) and [QA04 verification](quality-assurance.md#navigation-and-recovery). W05 adds [interactive C04](learning-cards.md#working-c04-card), the R2 route and [QA05 and QA06 A checks](quality-assurance.md#interactive-card). W06 completes the [first-lesson audit](quality-assurance.md#first-lesson-audit) for this preview. W07 extends the English preview to the [full card inventory](#english-card-inventory). W08–W15 remain pending.
 
 Use [project roles](implementation-agents.md) for a team assignment and the [readiness review](implementation-readiness.md) for design decisions and remaining gates.
 
@@ -10,7 +10,7 @@ Read [project instructions](../AGENTS.md), check the requested scope and inspect
 
 ## First lesson
 
-The first end-to-end target is **Sharing → C04 → clue → explanation → return**. This route exercises the parts most likely to diverge across implementations. It requires a reviewed static illustration and a new check case. W01 establishes the delivery pipeline. A live site depends on [first activation](deployment.md#first-activation). Interactive distribution and cross-session persistence come later.
+The first end-to-end walkthrough is **Sharing → C04 → clue → explanation → return**. This route exercises the parts most likely to diverge across implementations. It requires a reviewed static illustration and a new check case. W01 establishes the delivery pipeline. A live site depends on [first activation](deployment.md#first-activation). Interactive distribution and cross-session persistence come later.
 
 | ID | Depends on | Work and boundary | Exit evidence |
 | --- | --- | --- | --- |
@@ -23,11 +23,30 @@ The first end-to-end target is **Sharing → C04 → clue → explanation → re
 
 The initial route may enter Learn directly. Introduce Today when the queue exists. Do not invent completion statistics or due dates for the first walkthrough.
 
+## English card inventory
+
+W07 builds on the [first-lesson audit](quality-assurance.md#first-lesson-audit). Learn introduces ten meanings and five rules across three lesson steps. Review provides one card for each of the 15 [skill targets](learning-architecture.md#card-coverage), with stable links from `/review/C01/` to `/review/C15/`. Each card has two distinct cases. Reaching a second case keeps the card ID, skill and caller.
+
+| Lesson step | Cards | What to check |
+| --- | --- | --- |
+| `/learn/sharing/another-round/` | C01–C06 | Recognize the loose objects, distinguish group count from group size, reconstruct a total, explain the bound, find a remainder and recall its name. |
+| `/learn/arrays/rows-and-tiles/` | C07–C11 | Explain exact division, identify a factor pair in either order, distinguish factors from multiples, check exact fill and recall the name for a factor. |
+| `/learn/digits/adding-digits/` | C12–C15 | Include zero in the addition, justify both outcomes of the test for three, challenge a last-digit claim and recall the name of the sum. |
+
+Use the [verification matrix](quality-assurance.md#verification-matrix) and [phased evidence](quality-assurance.md#phased-evidence) for the handoff.
+
+- **QA03** checks the inventory and the links between each skill, response, case, English edition and illustration. Reject duplicate or ambiguous records, invalid quantities and missing required figures. Report the affected record and the full path of a prerequisite cycle.
+- **QA05** compares unaided work with a correct answer after help. Keep a miss when the learner asks for the explanation. A reveal or replay creates no attempt. Verify a fresh case after disclosure across the seven patterns.
+- **QA06 A** repeats the C04 pause, clue and R2 detour. Restore the selected choice, focus and help history. Keep the two explanation figures in order.
+- **QA06 B** checks the static controls. On C05, blank input requests a response and a correct zero succeeds. On C10, omit each control in turn. Keep the other value and record no attempt. A full response earns one result. Check the boundary separately with an 18-cell frame. Seventeen tiles leave a gap, eighteen fit and nineteen leave a spare.
+
+Check direct visits and reloads for the expanded [static route inventory](deployment.md#paths-and-direct-visits). The pictures stay fixed during a check. W08 adds interactive sharing. W09 adds the other two models and QA06 C. W10 adds the reference library and the language chooser. W11 adds scheduling and durable state.
+
 ## Extend the pilot
 
 | ID | Depends on | Work and boundary | Exit evidence |
 | --- | --- | --- | --- |
-| W07 | W06 | Cover all seven card patterns and the full [inventory](learning-cards.md#check-inventory). Validate ten term meanings, five rules and fifteen card IDs. | QA03 and applicable QA05 behavior across the inventory, QA06 A and B including C05 and C10. Test a new case after disclosure. |
+| W07 | W06 | Cover all seven patterns in the [English card inventory](#english-card-inventory). Validate ten term meanings, five rules and fifteen card IDs. | QA03 and applicable QA05 behavior across the inventory, QA06 A and B including C05 and C10. Test a new case after disclosure. |
 | W08 | W07 | Add DivisionModel, starting with 14 to 15 and the independent C05 view. Share exact calculations across notation, speech and grading. | QA07. Verify the complete round, fewer objects than plates, reset and rapid input. |
 | W09 | W08 | Add rectangle arrangement, proposed-frame verification and digit changes. Apply the [visibility table](interactive-models.md#card-visibility) to every card. | QA06 C, QA07 and QA08. Verify missing tiles, internal zeros, still views and keyboard alternatives. |
 | W10 | W07, W09 | Complete all three reviewed editions. Connect [language selection](language-selection.md), the reference library and details, Settings and session drafts. Separate term histories and protect shared mathematics evidence. | QA09. Exercise first use, six switch directions, glossary disclosure, missing editions and cancellation. Require all 45 card variants in CI. |

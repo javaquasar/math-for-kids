@@ -94,6 +94,23 @@ Design each card around one idea. Put a short question next to the relevant pict
 | Common mistake | CommonMistakeCard | Find the first incorrect step, repair it, and explain why the correction works. |
 | Term recall | VocabularyCard | Supply the term from a picture or definition in the selected language. Reveal a definition and usage example in that language. |
 
+### English card inventory
+
+The [W07 walkthrough](implementation-roadmap.md#english-card-inventory) covers six Sharing cards, five Arrays cards and four Digits cards. The Review list and a direct link resolve the same card ID. The session keeps the active case, draft, help and return destination separate from the public address. A reload opens the requested card without restoring an answer.
+
+The [Sharing package](data-model.md#sharing-package) continues to supply C04 and the R2 example. The additional English material in `content/inventory.json` has its own review digest. The build checks content before generating the static entries. The browser requests the new teaching notes, prompts, clues and solutions separately and checks their digests. A missing or mismatched response must preserve the draft and prevent a new grade until the required material is available.
+
+Apply [card visibility](interactive-models.md#card-visibility) to the question, picture, accessible description, field labels and page title together. React renders the new static SVG scenes from the case quantities. The Math Engine supplies mathematical results. The Learning Engine evaluates one complete response for the linked skill.
+
+| Check | What the learner can see before answering | What a complete response establishes |
+| --- | --- | --- |
+| C05 | Loose objects and empty plates | The count left after all full rounds. Zero is a possible answer. |
+| C10 | Tile supply and a proposed frame | The product and whether every place can be filled with no tiles left. Both controls contribute to one outcome. |
+| C12 | A numeral and its unfinished addition, including zero | The child can add all the digits. |
+| C15 | A numeral, the addition and its result | The child can name the result in English. A term error leaves C12 unchanged. |
+
+C01 and C08 check recognition. C06, C11 and C15 check recall. Keep these five skills specific to the study language. Compare a typed term with [reviewed local forms](learning-cards.md#response-rules) after trimming, collapsing repeated spaces and ignoring case. Preserve spelling distinctions. A new picture counts as fresh only when it represents a different [equivalence group](data-model.md#learner-records).
+
 ### Reusable cards and models
 
 The [Stage 3 specification](learning-cards.md) shows [each card type before and after a response](learning-cards.md#seven-visual-examples). A Flashcard is the authored record. LearningCard presents one case of that record. Its [ordered figure references](learning-cards.md#keeping-pictures-attached) distinguish the prompt, clue and explanation. Keep the [return destination](learning-cards.md#entry-and-navigation) with the session.
@@ -225,6 +242,8 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
+The sequence below describes the full pilot. Through W07, the English preview keeps attempts and help in memory. W08–W09 introduce interactive models, W10 adds language switching and W11 introduces the storage transaction and review calendar.
+
 1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.
 3. On a language switch, save the current text draft and help state under the previous locale. Reuse the step and model quantities, then load the selected language and its own saved state together. Keep the answer field empty if there is no matching draft.
@@ -249,7 +268,7 @@ Keep both engines in plain TypeScript. They accept data and return values indepe
 | `content/` | Versioned JSON teaching materials and relative media. |
 | `tests/` | Vitest checks, Playwright workflows, and newly authored fixtures. |
 
-W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. W04 shares a [publication adapter](../src/content/publication.ts) across Vite, the static packager and artifact verification. The [workbook session](../src/navigation.tsx) keeps return locations, scroll positions, focus targets and motion preferences in memory. W05 adds an in-memory [card session](../src/card-session.tsx) above the route outlet. The [card](../src/card.tsx) loads the requested step, verifies its digest and decodes both required figures before submitting a decision to the [pure reducer](../src/learning/c04.ts). Leaving the card cancels pending work. The reducer checks identity, option membership, prior help and event IDs. Replay changes only the displayed step. W06 keeps this step in the same session through route changes. A return target belongs to a history entry, case and phase. A rule visit records help against the current case even when browser Forward reopens an earlier visit. There is no storage or scheduling in this walkthrough.
+W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. W04 shares a [publication adapter](../src/content/publication.ts) across Vite, the static packager and artifact verification. The [workbook session](../src/navigation.tsx) keeps return locations, scroll positions, focus targets and motion preferences in memory. W05 adds an in-memory [card session](../src/card-session.tsx) above the route outlet. The [C04 card](../src/card.tsx) loads the requested step, verifies its digest and decodes both required figures before submitting a decision to the [pure reducer](../src/learning/c04.ts). Leaving the card cancels pending work. The reducer checks identity, option membership, prior help and event IDs. Replay changes only the displayed step. W06 keeps this step in the same session through route changes. A return target belongs to a history entry, case and phase. A rule visit records help against the current case even when browser Forward reopens an earlier visit. There is no storage or scheduling in this walkthrough.
 
 ```mermaid
 flowchart TD
@@ -267,7 +286,7 @@ Create implementation directories when their first files are needed. The [implem
 
 ## Delivery architecture
 
-GitHub Actions operates at build and release time. The browser loads the static client and opens local storage after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
+GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
 
 ```mermaid
 flowchart LR

@@ -54,12 +54,21 @@ try {
           assert.equal(await image.evaluate(img => img.currentSrc), new URL(file, site).href);
         }
       }
-      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json"]) {
+      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json", "content/inventory.json"]) {
         const response = await page.request.get(new URL(path, site).href, { timeout: 10000 });
         assert.equal(response.status(), 404, path);
       }
       assert.equal(await page.getByRole("radio").count(), 2);
       assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
+      for (const id of ["C05", "C10", "C15"]) {
+        const response = await page.goto(new URL("review/" + id + "/", site).href, { timeout: 15000 });
+        assert.equal(response?.status(), 200);
+        const field = page.getByRole("textbox");
+        await field.waitFor({ timeout: 10000 });
+        assert.equal(await field.inputValue(), "");
+        assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
+        assert.equal(await page.locator("main .card-diagram").count(), 1);
+      }
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);
       assert.equal(missing.status(), 404);

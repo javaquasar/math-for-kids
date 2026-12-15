@@ -4,13 +4,15 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W01–W06 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. W03 validates an original English [Sharing package](data-model.md#sharing-package) before every production build. W04 opens the [English development preview](information-architecture.md#published-walkthrough) with one lesson step. W05 connects the [interactive C04 card](learning-cards.md#working-c04-card) and rule detour. W06 completes the [first-lesson audit](quality-assurance.md#first-lesson-audit) for the English development preview. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+**English development preview through W07.** Learn groups teaching notes under Sharing, Arrays and Digits. Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. Children can check a response, ask for a clue and try a fresh case. Attempts last until reload. Interactive models, language selection, scheduled review and durable progress come later.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W07 is next in the sequence and requires separate authorization.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 handoff](implementation-roadmap.md#english-card-inventory) defines the wider checks. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W08 is the next item and requires separate authorization.
 
 ## Design backlog
 
-The following work can proceed in documentation without creating an application or moving collection material. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
+The following design work can proceed independently of implementation. Collection material remains outside the repository. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
@@ -29,11 +31,12 @@ The following work can proceed in documentation without creating an application 
 
 Use the [four role assignments](implementation-agents.md#responsibilities) when team execution is requested. The architect maintains this plan and the roadmap when a reproduced issue changes sequencing or evidence. The developer, tester and reviewer work against the same approved expectation. A documentation correction does not count as a passed implementation check.
 
-| Future work | Roadmap items | Checkpoint |
+| Work | Roadmap items | Checkpoint |
 | --- | --- | --- |
 | Shell, design foundations, content and navigation | W01–W04 | Verify PRs and main pushes from W01. Publish the tested client after activation. Check reviewed media and hosted detail routes by W04. |
 | First working lesson | W05–W06 | C04 works end to end with help, a second case and correct return. |
-| Card library and interactive models | W07–W09 | All card types and three models preserve answer visibility. |
+| English card inventory | W07 | Verify all seven patterns with static figures, exact answer checks, help and a fresh case. |
+| Interactive models | W08–W09 | Apply the same visibility rules as children change the quantities in all three models. |
 | Language and progress storage | W10–W11 | Single-language sessions, reliable scheduling and recoverable local writes. |
 | Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
@@ -42,7 +45,7 @@ Use the [verification matrix](quality-assurance.md#verification-matrix) for conc
 
 ### Continuous delivery across milestones
 
-W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
+W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
 
 ## Pilot scope
 
@@ -64,7 +67,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 | Design question | Specification |
 | --- | --- |
 | What does the learner need first? | [Concept map](learning-architecture.md#concept-map) and [lesson inventory](learning-architecture.md#pilot-inventory) |
-| What does each check assess? | [Skill evidence](learning-architecture.md#skill-evidence) and [15 planned cards](learning-architecture.md#card-coverage) |
+| What does each check assess? | [Skill evidence](learning-architecture.md#skill-evidence) and [15 card targets](learning-architecture.md#card-coverage) |
 | How does the learner get help and resume? | [Lesson journey](learning-architecture.md#lesson-journey) and [language and illustration rules](learning-architecture.md#language-and-illustration-rules) |
 | Which skill returns for review? | [Review decisions](learning-architecture.md#review-decisions) and [recording an attempt](learning-architecture.md#recording-an-attempt) |
 | How do content updates affect progress? | [Content relationships](learning-architecture.md#content-relationships), [engine boundaries](learning-architecture.md#engine-boundaries), and [revision policy](learning-architecture.md#revision-policy) |
@@ -88,7 +91,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 3. Learning cards
 
-**Design specification** — [Learning cards](learning-cards.md) connects the Stage 1 skills to the Stage 2 layouts. Its seven illustrated pairs show the question and explanation separately. W05 implements [one working card](learning-cards.md#working-c04-card) and [the first checks](quality-assurance.md#interactive-card). W06 covers replay, disclosure, help attribution and focus recovery for this lesson. The rest of the inventory starts at W07.
+**Design specification** — [Learning cards](learning-cards.md) connects the Stage 1 skills to the Stage 2 layouts. Its seven illustrated pairs show the question and explanation separately. W05 implements [one working card](learning-cards.md#working-c04-card) and [the first checks](quality-assurance.md#interactive-card). W06 covers replay, disclosure, help attribution and focus recovery for this lesson. W07 extends the [English walkthrough](architecture.md#english-card-inventory) to all seven patterns. Learn supplies ten term meanings and five rules. Review groups the cards by lesson.
 
 | Design question | Specification |
 | --- | --- |
@@ -105,11 +108,11 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 3. Build the shared card shell and seven patterns for the pilot inventory. Start with a complete C04 walkthrough covering the prompt, clue, return, check, explanation and fresh case. Apply the same interaction rules across all 15 cards.
 4. Use Vitest for validation and answer checks. Use Playwright for direct visits, refreshes on a static build, help and return, keyboard operation and narrow layouts.
 
-**Acceptance** — A child can attempt a fresh check before seeing the answer, request help without losing work and return to the original step. A missing required illustration or a prerequisite cycle produces an actionable error. Verify the [Stage 3 scenarios](learning-cards.md#acceptance-checks) and carry the remaining checks to the [later milestones](learning-cards.md#implementation-handoff).
+**Acceptance** — A child can attempt a fresh check before seeing the answer, request help without losing work and return to the original step. Check that C05 distinguishes blank input from a valid zero. On C10 require both the product and the exact-fill decision, preserve either field when the other is missing and record one outcome for the pair. A missing required illustration or a prerequisite cycle produces an actionable error. Verify the [Stage 3 scenarios](learning-cards.md#acceptance-checks) and carry the remaining checks to the [later milestones](learning-cards.md#implementation-handoff).
 
 ## 4. Interactive models
 
-**Design specification** — [Interactive models](interactive-models.md) describes three investigations, seven static studies, four diagrams and the visibility rules for all 15 cards. The current deliverables document the intended behavior. Application development remains a separate step.
+**Design specification** — [Interactive models](interactive-models.md) describes three investigations, seven static studies, four diagrams and the visibility rules for all 15 cards. W07 uses static scenes. W08 introduces interactive sharing and W09 adds the rectangle and digit models.
 
 | Design question | Specification |
 | --- | --- |
@@ -206,8 +209,8 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
-| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. W05 covers S, R2 and both assessed cases after [internal preview review](implementation-readiness.md#first-lesson). Obtain further review before expanding the selection. |
-| Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
+| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. W05 covers S, R2 and both assessed cases after [internal preview review](implementation-readiness.md#first-lesson). W07 keeps those identities and extends the English preview with two cases per additional card. Review every changed use before publication. |
+| Reviewers for pilot mathematics, translations, and illustrations | Confirm reviewers for each card edition before publication. Review the English development cases at W07 and all three editions at W10. Human pilot review remains open. |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |
 | Final route names and shell navigation on narrow and wide layouts | Resolved for the [W04 walkthrough](information-architecture.md#published-walkthrough). Revisit when adding more learner areas. |

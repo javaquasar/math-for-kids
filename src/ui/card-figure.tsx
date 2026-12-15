@@ -1,0 +1,232 @@
+import { useId } from "react";
+import "./card-figure.css";
+
+import type { Scene } from "../content/inventory-schema";
+
+type Regions = {
+  selected: string | null;
+  onSelect: (id: string) => void;
+  disabled: boolean;
+};
+
+const cardWidth = 360;
+const tileStep = 32;
+const tileSize = 27;
+
+const orangePositions = [
+  [],
+  [[0, 0]],
+  [[-12, 0], [12, 0]],
+  [[-12, -9], [12, -9], [0, 12]],
+  [[-11, -11], [11, -11], [-11, 12], [11, 12]],
+  [[-14, -12], [14, -12], [0, 1], [-14, 14], [14, 14]],
+];
+
+function count(value: number, noun: string) {
+  return `${value} ${noun}${value === 1 ? "" : "s"}`;
+}
+
+function SharingFigure({ scene, regions }: {
+  scene: Extract<Scene, { kind: "sharing" }>;
+  regions?: Regions;
+}) {
+  const orange = "#" + useId();
+  const { plates, each, outside } = scene;
+  const plateDescription = each === 0
+    ? count(plates, "empty plate")
+    : `${count(plates, "plate")} with ${count(each, "orange")} on each`;
+  const description = `${plateDescription}. ${count(outside, "loose orange")}.`;
+  const perRow = 3;
+  const loosePerRow = 8;
+
+  function region(id: "plates" | "loose") {
+    if (!regions) return {};
+    return {
+      "data-region": id,
+      "data-selected": regions.selected === id,
+      "data-selectable": !regions.disabled,
+      onClick: regions.disabled ? undefined : () => regions.onSelect(id),
+    };
+  }
+
+  return (
+    <figure className="card-diagram" data-scene="sharing">
+      <svg viewBox={`0 0 ${cardWidth} 332`} role="img" aria-label={description}>
+        <defs>
+          <g id={orange.slice(1)}>
+            <circle r="8.2" fill="#ffb747" stroke="#874013" strokeWidth="1.25" />
+            <path d="M-6.15 1.5q6 5.2 12.6-.25-2.25 6.25-7.15 5.7-3.85-.4-5.45-5.45Z" fill="#f28a2b" />
+            <path d="M-4.9-2.45q.45-2.35 2.85-3.1" fill="none" stroke="#fff4b8" strokeLinecap="round" strokeWidth="1.5" />
+            <path d="M-.15-7.2q.7-4.85 6.6-4.45-1.6 4.65-6.6 4.45Z" fill="#69b58d" stroke="#24583f" strokeWidth="1" />
+          </g>
+        </defs>
+        <g {...region("plates")}>
+          <rect className="card-diagram-zone" x="12" y="12" width="336" height="148" rx="18" />
+          {Array.from({ length: plates }, (_, index) => {
+            const row = Math.floor(index / perRow);
+            const rowLength = Math.min(perRow, plates - row * perRow);
+            const x = cardWidth / 2 + (index % perRow - (rowLength - 1) / 2) * 102;
+            const y = plates <= perRow ? 85 : 51 + row * 69;
+            return (
+              <g key={index} transform={`translate(${x} ${y})`}>
+                <circle cy="3" r="31" fill="#bedbd0" />
+                <circle className="card-diagram-plate" r="31" />
+                <circle className="card-diagram-plate-well" r="25" />
+                {orangePositions[each].map(([left, top], i) => <use key={i} href={orange} x={left} y={top} />)}
+              </g>
+            );
+          })}
+        </g>
+        <g {...region("loose")}>
+          <rect className="card-diagram-zone" x="12" y="172" width="336" height="148" rx="18" />
+          {Array.from({ length: outside }, (_, index) => {
+            const row = Math.floor(index / loosePerRow);
+            const rowLength = Math.min(loosePerRow, outside - row * loosePerRow);
+            const x = cardWidth / 2 + (index % loosePerRow - (rowLength - 1) / 2) * 30;
+            const y = outside <= loosePerRow ? 246 : 229 + row * 33;
+            return <use key={index} href={orange} x={x} y={y} />;
+          })}
+        </g>
+      </svg>
+    </figure>
+  );
+}
+
+function Tile({ x, y, empty = false }: { x: number; y: number; empty?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {!empty && <rect className="card-diagram-tile-shadow" width={tileSize} height={tileSize} y="2" rx="5" />}
+      <rect className={empty ? "card-diagram-cell" : "card-diagram-tile"} width={tileSize} height={tileSize} rx="5" />
+      {!empty && <path className="card-diagram-tile-shine" d="M5 10V7q0-2 2-2h6" />}
+    </g>
+  );
+}
+
+function TileRows({ rows, columns, top, supply, empty = false }: {
+  rows: number;
+  columns: number;
+  top: number;
+  supply?: number;
+  empty?: boolean;
+}) {
+  return Array.from({ length: rows }, (_, row) => {
+    const length = supply === undefined ? columns : Math.min(columns, supply - row * columns);
+    const left = (cardWidth - length * tileStep + tileStep - tileSize) / 2;
+    return Array.from({ length }, (_, col) =>
+      <Tile key={`${row}-${col}`} x={left + col * tileStep} y={top + row * tileStep} empty={empty} />,
+    );
+  });
+}
+
+function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
+  const { rows, columns, spare, side } = scene;
+  const top = 27;
+  const left = (cardWidth - columns * tileStep + tileStep - tileSize) / 2;
+  const right = cardWidth - left;
+  const arrayBottom = top + rows * tileStep;
+  const height = arrayBottom + (spare ? 62 : 14);
+  const description = "Tiles arranged in a rectangle." +
+    (side ? " A bracket marks the top side." : "") +
+    (spare ? " Loose tiles sit separately below the rectangle." : "");
+
+  return (
+    <figure className="card-diagram" data-scene="array">
+      <svg viewBox={`0 0 ${cardWidth} ${height}`} role="img" aria-label={description}>
+        <rect className="card-diagram-zone" x="12" y="8" width="336" height={arrayBottom} rx="16" />
+        <TileRows rows={rows} columns={columns} top={top} />
+        {side && <path className="card-diagram-side" d={`M${left} 21v-6h${right - left}v6`} />}
+        {spare > 0 && <>
+          <rect className="card-diagram-loose-tray" x="12" y={arrayBottom + 16} width="336" height="38" rx="12" />
+          <TileRows rows={1} columns={spare} top={arrayBottom + 21} />
+        </>}
+      </svg>
+      <div className="card-diagram-counting">
+        <div role="group" aria-label="Rows in the rectangle">
+          {Array.from({ length: rows }, (_, row) => (
+            <div key={row} role="group" aria-label="Row">
+              {Array.from({ length: columns }, (_, col) => <p key={col}>Tile</p>)}
+            </div>
+          ))}
+        </div>
+        {spare > 0 && <div role="group" aria-label="Loose tiles">
+          {Array.from({ length: spare }, (_, index) => <p key={index}>Tile</p>)}
+        </div>}
+      </div>
+    </figure>
+  );
+}
+
+function FrameFigure({ scene }: { scene: Extract<Scene, { kind: "frame" }> }) {
+  const { rows, columns, supply } = scene;
+  const supplyColumns = 10;
+  const supplyRows = Math.ceil(supply / supplyColumns);
+  const description = `Empty frame with ${count(rows, "row")} and ${count(columns, "column")}. ${count(supply, "tile")} to place.`;
+  return (
+    <figure className="card-diagram card-diagram-frame" data-scene="frame" role="img" aria-label={description}>
+      <div className="card-diagram-panel" aria-hidden="true">
+        <p>Empty frame</p>
+        <svg viewBox={`0 0 ${cardWidth} ${rows * tileStep + 16}`}>
+          <TileRows rows={rows} columns={columns} top={8} empty />
+        </svg>
+      </div>
+      <div className="card-diagram-panel" aria-hidden="true">
+        <p>{count(supply, "tile")} to place</p>
+        <svg viewBox={`0 0 ${cardWidth} ${Math.max(1, supplyRows) * tileStep + 16}`}>
+          <TileRows rows={supplyRows} columns={supplyColumns} top={8} supply={supply} />
+        </svg>
+      </div>
+    </figure>
+  );
+}
+
+function MathTile({ value }: { value: string | number }) {
+  return (
+    <span className="card-diagram-math-tile">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <rect x="3" y="4" width="54" height="53" rx="12" className="card-diagram-tile-shadow" />
+        <rect x="3" y="2" width="54" height="53" rx="12" className="card-diagram-tile" />
+      </svg>
+      <span>{value}</span>
+    </span>
+  );
+}
+
+function DigitsFigure({ scene }: { scene: Extract<Scene, { kind: "digits" }> }) {
+  const digits = [...scene.numeral];
+  const result = scene.sum === undefined ? "a blank" : scene.sum;
+  return (
+    <figure className="card-diagram card-diagram-numbers" data-scene="digits"
+      role="img" aria-label={`${scene.numeral}. ${digits.join(" plus ")} equals ${result}.`}>
+      <div className="card-diagram-digit-line" aria-hidden="true">
+        {digits.map((digit, index) => <MathTile key={index} value={digit} />)}
+      </div>
+      <div className="card-diagram-equation" aria-hidden="true">
+        {digits.map((digit, index) => <span key={index}>{index === 0 ? digit : "+ " + digit}</span>)}
+        <span>= <strong>{scene.sum ?? "?"}</strong></span>
+      </div>
+    </figure>
+  );
+}
+
+function FactFigure({ scene }: { scene: Extract<Scene, { kind: "fact" }> }) {
+  const { left, right, product } = scene;
+  return (
+    <figure className="card-diagram card-diagram-numbers" data-scene="fact"
+      role="img" aria-label={`${left} times ${right} equals ${product}.`}>
+      <div className="card-diagram-equation card-diagram-fact" aria-hidden="true">
+        <span>{left} × {right}</span>
+        <span>= <MathTile value={product} /></span>
+      </div>
+    </figure>
+  );
+}
+
+export function CardFigure({ scene, regions }: { scene: Scene; regions?: Regions }) {
+  switch (scene.kind) {
+    case "sharing": return <SharingFigure scene={scene} regions={regions} />;
+    case "array": return <ArrayFigure scene={scene} />;
+    case "frame": return <FrameFigure scene={scene} />;
+    case "digits": return <DigitsFigure scene={scene} />;
+    case "fact": return <FactFigure scene={scene} />;
+  }
+}
