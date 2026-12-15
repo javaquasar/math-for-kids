@@ -147,7 +147,7 @@ export function resolveSharing(input: unknown, inspectAsset: InspectAsset) {
 
   // A caller receives only the requested phase. No answer definition or later drawing is serialized.
   return {
-    releaseId: data.releaseId, locale: rule.locale, topic, lesson, rule, teaching,
+    releaseId: data.releaseId, locale: rule.locale, topic, lesson, rule, teaching, guide: data.guide,
     cardView(key: { id: string; revision: number; caseId: string; locale: string; phase: "prompt" | "clue" | "explanation" }) {
       const view = views.find(v => v.caseId === key.caseId && v.phase === key.phase);
       requireLink(view && key.id === card.id && key.revision === card.revision && key.locale === rule.locale,

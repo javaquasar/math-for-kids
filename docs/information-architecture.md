@@ -2,6 +2,38 @@
 
 This document maps the six [learner areas](architecture.md#learner-experience) to screens and return paths. The Learn and Review detail routes follow the [card entry contract](learning-cards.md#entry-and-navigation). Other paths and the navigation arrangement are proposed pilot defaults. The layouts below describe information order. Use the [design system](design-system.md#layout-and-focus) for appearance and focus behavior.
 
+## Published walkthrough
+
+W04 adds five English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
+
+| Address | What opens | Return without a caller |
+| --- | --- | --- |
+| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with a direct Sharing shortcut. Arrays and Digits are marked as coming later. | Cover |
+| [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
+| [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Study S, expandable remainder rule and **Try one** | Topic |
+| [Review](https://javaquasar.github.io/math-for-kids/review/) | Unscheduled practice list with one card | Cover |
+| [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Original proposal A and two equally presented ideas to consider, with no submission | Review |
+
+```mermaid
+flowchart LR
+    Cover --> Learn
+    Learn --> Topic
+    Learn --> Sharing
+    Topic --> Sharing
+    Sharing -->|Try one| C04
+    Review -->|Open card| C04
+    C04 -.->|From lesson| Sharing
+    C04 -.->|From list or direct link| Review
+```
+
+A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. W05 adds interactive checking and the help flow.
+
+![Working topic map at 1080 CSS pixels](assets/w04/learn.png)
+
+![Sharing step at 360 CSS pixels](assets/w04/sharing.png)
+
+![Unscored C04 prompt at 360 CSS pixels](assets/w04/card.png)
+
 ## Navigation map
 
 ```mermaid

@@ -249,7 +249,7 @@ Keep both engines in plain TypeScript. They accept data and return values indepe
 | `content/` | Versioned JSON teaching materials and relative media. |
 | `tests/` | Vitest checks, Playwright workflows, and newly authored fixtures. |
 
-W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. The browser has no lesson routes or content payload yet.
+W03 implements the [Sharing content boundary](data-model.md#sharing-package). The build reads the candidate from disk, checks its records, media and review digests, and stops on an invalid reference. Node filesystem access stays in the build adapter. W04 shares a [publication adapter](../src/content/publication.ts) across Vite, the static packager and artifact verification. The browser receives a small English view with two neutral images. The [workbook session](../src/navigation.tsx) keeps return locations, scroll positions, focus targets and motion preferences in memory. The [published walkthrough](information-architecture.md#published-walkthrough) has no submission or progress writes.
 
 Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks activation, versions and future synchronization.
 

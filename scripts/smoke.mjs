@@ -38,6 +38,25 @@ try {
       assert.ok(await page.getByRole("radio", { name: "Triangle" }).isChecked());
       await page.getByRole("button", { name: "Back to cover" }).click({ timeout: 5000 });
       await page.getByRole("button", { name: "Try the workbook" }).waitFor({ timeout: 5000 });
+      for (const [path, title, file] of [
+        ["learn/sharing/another-round/", "Sharing", "media/s.svg"],
+        ["review/C04/", "Can we stop sharing these 17 oranges?", "media/a.svg"],
+      ]) {
+        const url = new URL(path, site).href;
+        for (const refresh of [false, true]) {
+          const entry = refresh ? await page.reload({ timeout: 15000 }) : await page.goto(url, { timeout: 15000 });
+          assert.equal(entry?.status(), 200);
+          assert.equal(page.url(), url);
+          await page.getByRole("heading", { name: title, level: 1, exact: true }).waitFor({ timeout: 10000 });
+          const image = page.locator("main img");
+          await image.evaluate(img => img.decode());
+          assert.equal(await image.evaluate(img => img.currentSrc), new URL(file, site).href);
+        }
+      }
+      for (const path of ["review/unknown/", "media/a-final.svg", "content/sharing.json"]) {
+        const response = await page.request.get(new URL(path, site).href, { timeout: 10000 });
+        assert.equal(response.status(), 404, path);
+      }
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);
       assert.equal(missing.status(), 404);

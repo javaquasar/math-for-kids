@@ -1,9 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { expect, test } from "vitest";
 import Home from "../../src/routes/home";
 
 test("the shell renders a single main heading and an initially closed topic preview", () => {
-  const html = renderToStaticMarkup(<Home />);
+  const html = renderToStaticMarkup(
+    <MemoryRouter basename="/math-for-kids" initialEntries={["/math-for-kids/"]}>
+      <Home />
+    </MemoryRouter>,
+  );
 
   expect(html.match(/<main\b/g)).toHaveLength(1);
   expect(html.match(/<h1\b/g)).toHaveLength(1);

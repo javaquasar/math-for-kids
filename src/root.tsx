@@ -1,9 +1,12 @@
 import "@fontsource-variable/nunito";
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
+import { PatternSession } from "./pattern-preview";
+import { WorkbookSession } from "./navigation";
 import "./ui/workbook.css";
 import "./workbook.css";
 import "./pattern-preview.css";
+import "./journey.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -32,5 +35,5 @@ export function HydrateFallback() {
 }
 
 export default function App() {
-  return <Outlet />;
+  return <WorkbookSession><PatternSession><Outlet /></PatternSession></WorkbookSession>;
 }

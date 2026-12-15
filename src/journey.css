@@ -1,0 +1,425 @@
+.explore-link,
+.journey a {
+  text-decoration: none;
+}
+
+.cover-actions .explore-link {
+  min-width: min(12rem, 100%);
+}
+
+.journey {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2.5vw, 2rem) min(3vw, 2rem) 2rem;
+  overflow-wrap: anywhere;
+}
+
+.journey a {
+  color: var(--workbook-action);
+}
+
+.journey a:focus-visible,
+.journey summary:focus-visible,
+.journey h1:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: 0.6rem;
+}
+
+.journey-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.journey-header,
+.journey-header nav,
+.journey-header a,
+.journey-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journey-header {
+  justify-content: space-between;
+  padding: 0 min(2vw, 1rem);
+  margin-bottom: 1rem;
+}
+
+.journey-header a,
+.journey-back {
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 850;
+  width: fit-content;
+}
+
+.journey-header > a {
+  font-size: 1.125rem;
+  color: var(--workbook-ink);
+}
+
+.journey-header > a .journey-icon {
+  background: var(--workbook-action);
+  padding: 0.6rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.875rem;
+  color: white;
+}
+
+.journey-header nav {
+  padding: 0.25rem;
+  border-radius: 1.1rem;
+  background: var(--workbook-paper);
+  border: 1px solid var(--workbook-rule);
+}
+
+.journey-header nav a {
+  justify-content: center;
+  flex: 1 1 auto;
+  padding: 0.5rem min(4vw, 1.35rem);
+  border-radius: 0.875rem;
+}
+
+.journey-header nav a[aria-current] {
+  background: var(--workbook-action);
+  color: white;
+}
+
+.journey-header a:hover,
+.journey-back:hover,
+.topic-feature:hover span,
+.lesson-item[href]:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.journey-paper {
+  container-type: inline-size;
+  background: var(--workbook-paper);
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-page-radius);
+  box-shadow: 0 4px 0 #eae2d4, 0 20px 36px -27px #5f51385e;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.journey :is(h1, h2, p, ol, figure) {
+  margin: 0;
+}
+
+.journey-title {
+  margin-block: 1rem 1.5rem;
+}
+
+.journey-title > p,
+.coming-label {
+  font-size: 0.825rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  color: var(--workbook-group-ink);
+  text-transform: uppercase;
+}
+
+.journey-title h1 {
+  width: fit-content;
+  margin-top: 0.5rem;
+  font-size: clamp(1.8125rem, 1.2rem + 2.2vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.journey h2 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.24;
+}
+
+.journey-split,
+.practice-entry {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.journey-split > *,
+.practice-entry > * {
+  min-width: 0;
+}
+
+@container (min-width: calc(47.5rem + 36px)) {
+  .journey-split,
+  .practice-entry {
+    grid-template-columns: minmax(27.5rem, 41fr) minmax(20rem, 28fr);
+    gap: 36px;
+  }
+}
+
+.journey-figure,
+.topic-feature,
+.practice-art {
+  background: radial-gradient(circle, #aadacc 1.3px, transparent 1.5px) 0 0 / 18px 18px, #def6ed;
+  border-radius: var(--workbook-inset-radius);
+}
+
+.journey-figure {
+  padding: min(3vw, 1.5rem) min(1.25vw, 0.875rem);
+  display: grid;
+  align-content: center;
+}
+
+.journey-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  mix-blend-mode: multiply;
+}
+
+.journey a.topic-feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--workbook-ink);
+}
+
+.topic-feature .journey-figure {
+  background: transparent;
+}
+
+.topic-feature > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem min(4vw, 1.5rem) 1.375rem;
+  background: var(--workbook-group);
+  border-radius: 0 0 1.25rem 1.25rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.topic-feature .journey-icon {
+  color: white;
+  background: var(--workbook-action);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.625rem;
+  border-radius: 50%;
+}
+
+.lesson-list,
+.study-copy,
+.read-choices,
+.picture-error {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lesson-list {
+  gap: 0.75rem;
+}
+
+.lesson-item,
+.read-choices li {
+  display: flex;
+  align-items: center;
+  gap: min(3vw, 0.875rem);
+  background: white;
+  padding: 0.875rem;
+  border: 1px solid #d5deea;
+  border-radius: 1.125rem;
+}
+
+.lesson-item[href] {
+  border: 2px solid var(--workbook-action);
+}
+
+.lesson-item strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: var(--workbook-ink);
+}
+
+.lesson-item .journey-icon {
+  margin-left: auto;
+}
+
+.lesson-symbol {
+  width: min(3.75rem, 14vw);
+  aspect-ratio: 1;
+  background: var(--workbook-leftover);
+  border-radius: 0.875rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--workbook-action);
+  font-size: min(1.15rem, 4vw);
+  font-weight: 900;
+}
+
+.lesson-symbol svg {
+  width: 85%;
+}
+
+.arrays {
+  background: var(--workbook-group);
+  fill: #6bd4b2;
+  stroke: #147459;
+  stroke-width: 2;
+}
+
+.digits {
+  background: var(--workbook-secondary);
+}
+
+.journey .coming-label {
+  margin-top: 0.375rem;
+}
+
+.lesson-item > span:nth-child(2),
+.journey .coming-label,
+.practice-note {
+  color: var(--workbook-muted);
+  font-weight: 700;
+}
+
+.study-copy,
+.study-intro {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.journey .study-intro {
+  margin-block: -0.5rem 1.5rem;
+}
+
+.journey .study-note,
+.picture-error {
+  background: var(--workbook-secondary);
+  color: #333978;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.study-note summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+details.study-note {
+  padding-block: 0.25rem;
+}
+
+.study-note p {
+  margin-block: 0.625rem;
+}
+
+.journey-action {
+  justify-self: start;
+  gap: 1rem;
+  min-width: min(11rem, 100%);
+}
+
+.journey a.journey-action {
+  color: white;
+}
+
+.practice-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #cdc8ee 1.3px, transparent 1.5px) 0 0 / 18px 18px, var(--workbook-secondary);
+}
+
+.practice-art svg {
+  width: min(100%, 24rem);
+}
+
+.read-choices {
+  list-style: none;
+  padding: 0;
+  gap: 0.75rem;
+}
+
+.read-choices li {
+  align-items: flex-start;
+  background: #f5f4fe;
+  border: 0;
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.read-choices span {
+  background: var(--workbook-action);
+  color: white;
+  flex: none;
+  font-size: 1rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.6rem;
+}
+
+.read-choices span::before {
+  content: attr(data-letter);
+}
+
+.journey .practice-note {
+  font-size: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .journey-header {
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  .journey-header nav {
+    gap: 0;
+    max-width: 100%;
+  }
+
+  .journey-header nav a {
+    padding-inline: min(2.5vw, 0.75rem);
+  }
+
+  .journey-header > a span,
+  .journey-header nav svg {
+    display: none;
+  }
+
+  .journey-header > button {
+    padding-inline: 0.5rem;
+  }
+
+  .journey-header > button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .journey-action,
+  .cover-actions .explore-link {
+    width: 100%;
+  }
+}

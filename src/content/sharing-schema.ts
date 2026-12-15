@@ -37,6 +37,9 @@ const asset = z.strictObject({
 // Deliberately narrow publication boundary for the first Sharing walkthrough.
 export const sharingSchema = z.strictObject({
   schemaVersion: z.literal(1), releaseId: id,
+  guide: z.strictObject({
+    locale: z.literal("en"), revision, goal: text, prerequisite: text, question: text, ruleTitle: text, review: text,
+  }),
   topic: z.strictObject({ ...record, conceptIds: z.array(id), lessonIds: z.array(id) }),
   concepts: z.array(z.strictObject({ ...record, prerequisiteIds: z.array(id), ruleIds: z.array(id) })),
   rule: z.strictObject({ ...record, conceptId: id, locale: z.literal("en"), statement: text, condition: text }),
