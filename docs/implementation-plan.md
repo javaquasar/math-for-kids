@@ -4,7 +4,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–4 have detailed design specifications and static studies. Stages 5–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
+**Current work is documentation only.** Stages 1–5 have detailed design specifications and static studies. Stages 6–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
 
@@ -14,7 +14,7 @@ The following work can proceed in documentation without creating an application 
 
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
-| 1 | Language selection, Stage 5 | Specify first use, unavailable variants, glossary access, switching and separate drafts. Review text-bearing figures and speech in each locale. |
+| 1 | [Language selection, Stage 5](language-selection.md) | Design documented. Confirm the first-visit suggestion and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | Spaced repetition, Stage 6 | Specify queue order, retry gap, session limits, local dates, save recovery and the day-by-day examples. |
 | 3 | Problem practice, Stage 7 | Detail search, collections, numeric answers, open-response comparison, return paths and challenge selection with new examples only. |
 | 4 | Progress and motivation, Stage 8 | Specify empty and returning states, skill histories, useful achievements and the learner observation protocol. |
@@ -124,12 +124,20 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 5. Language selection
 
-- Offer Ukrainian, Russian and English as three independent study options. Use one language selector for the interface, learning material, glossary and answers. Use i18next and react-i18next for interface strings. Disable fallback to a different language.
-- Review terms, definitions, examples, prompts, accepted answers, model labels, hints, image text, alternative text and worked explanations within each locale.
-- Test neutral diagrams, localized illustrations, an incomplete variant and an answer accepted only in another locale. Keep missing content out of the selected language’s session.
-- Walk through [term practice](architecture.md#term-practice) once per language. Confirm that the glossary explains a word in the current language and that no screen asks the child to translate it.
+**Design specification** — [Language selection](language-selection.md) follows one lesson in three separate sessions. Seven static studies and four diagrams cover first use, complete views, switching, recovery and evidence. These are design examples awaiting implementation and editorial review.
 
-**Acceptance** — A child can learn, recognize, recall and review a term entirely in one language. Switch languages after typing and opening a hint. Preserve model quantities. Restore only the selected language’s draft and help. Switching back recovers the first draft. No other language fills a missing variant.
+| Question | Specification |
+| --- | --- |
+| Who chooses the language and what happens on return? | [First visit and return](language-selection.md#first-visit-and-return) |
+| Which strings, answers and figures belong together? | [Preparing a complete view](language-selection.md#preparing-a-complete-view) and [editorial review](language-selection.md#editorial-review) |
+| What happens to an unfinished answer or a missing edition? | [Switch and return](language-selection.md#switch-and-return) and [unavailable lessons](language-selection.md#when-a-lesson-is-unavailable) |
+| How can a child look up a word during recall? | [Glossary and term practice](language-selection.md#glossary-and-term-practice) and [evidence after a change](language-selection.md#evidence-after-a-change) |
+
+1. Review the Ukrainian, Russian and English editions independently. Check all 15 cards in each language, including neutral and text-bearing figures. Use i18next and react-i18next for the interface with cross-language fallback disabled.
+2. In W10 connect the single chooser, exact language resolution and glossary to lessons and review. Preserve the step and model quantities. Restore only matching drafts and help. Handle cancellation, missing content and delayed responses.
+3. In W11 repeat the switch and return checks with durable preferences, drafts, saved attempts and review queues.
+
+**Acceptance** — Run the [Stage 5 checks](language-selection.md#acceptance-checks) in every language and all six switch directions. A child can learn, recognize, recall and review a word using the selected language alone. A missing edition never introduces another language. A switch creates no evidence and cannot erase assistance on a shared mathematics case.
 
 ## 6. Spaced repetition
 
@@ -174,7 +182,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Final route names and shell navigation on narrow and wide layouts | W04, before publishing links |
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
-| Translation review process and same-language glossary conventions | Language selection |
+| First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |
 | Numeric answer formats, rounding, and open-response rubrics | Problem practice |
 | Static hosting provider and fallback for direct route visits | First hosted pilot |

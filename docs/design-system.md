@@ -184,6 +184,8 @@ Avoid countdowns, shaking fields, automatic next steps and lost-streak warnings.
 
 ## Languages and illustrations
 
+See the [Stage 5 chooser](language-selection.md#first-visit-and-return) for control states and focus, [the three teaching views](language-selection.md#one-lesson-in-three-separate-sessions) for longer labels and [the C06 return sequence](language-selection.md#switch-and-return) for a draft with a clue.
+
 ![Three separate phone sessions show the same confusion between quotient and remainder. Each prompt, draft, clue and action is in the language selected for that session.](assets/design-system/languages.png)
 
 These 360 px layouts are separate sessions placed side by side for design review. The child sees one card in one language. The header has one language selector. It changes the entire experience together. Use a simple field label such as “Your answer”. Never ask for a translation or show a second language alongside a term.

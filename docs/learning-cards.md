@@ -205,6 +205,8 @@ flowchart TD
 
 ### One language throughout
 
+See [switch and return](language-selection.md#switch-and-return) for C06 with a partial response and [glossary and term practice](language-selection.md#glossary-and-term-practice) for the disclosure warning.
+
 At the start of the activity, resolve one reviewed locale for the interface, term, prompt, examples, illustration text, hint, answer, feedback and accessible description. A missing required element makes that variant unavailable. Never substitute text from another locale.
 
 On a language switch, save the outgoing case, draft, clue and reveal state under that locale. Keep equivalent quantities and the lesson position. Restore only the incoming locale’s own state. First entry starts with an empty draft and no disclosed word. Returning restores the previous draft. A switch creates no evidence. For a shared mathematics check, changing language cannot turn a previously revealed case into a fresh independent one.

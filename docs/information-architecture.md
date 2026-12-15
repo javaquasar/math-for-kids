@@ -93,6 +93,8 @@ For the interaction itself, compare the [lesson and worked solution](design-syst
 
 ## Return and recovery
 
+[First visit and return](language-selection.md#first-visit-and-return) applies to both home and direct links. Hold the requested destination through initial language confirmation. The header and Settings open the same chooser. On cancellation return focus to the opener. During a [language change](language-selection.md#switch-and-return), preserve the caller behind a reference entry. If the destination cannot be opened, offer a safe way back before leaving the current view.
+
 1. **Enter.** Capture the originating route, focused control, list position and active filters. A lesson launch also keeps the exact step. A deep link without an origin uses its parent area.
 2. **Leave temporarily.** Save the case, quantities, selection, draft, clue history and disclosure status before opening help, a reference or Settings. The destination has a visible return action. Browser Back follows the same path.
 3. **Return.** Resolve the same revision and selected language. Restore the draft and focus. A glossary entry that exposed the answer affects assistance on that case. Navigation alone creates no attempt.
@@ -103,7 +105,7 @@ Before Stage 6, guarantee in-session return and correct routing after refresh. S
 
 ## Walkthroughs to verify
 
-- **First visit** — Open Today, choose the pilot topic, enter Sharing, try C04, ask for help and return to the same step. Until Today is introduced, start at Learn.
+- **First visit** — Confirm a language, open Today, choose the pilot topic, enter Sharing, try C04, ask for help and return to the same step. Until Today is introduced, start at Learn.
 - **Returning learner** — Resume one pending case. Finish it, then review the next due skill. Pause before submitting and confirm that the previous step and current draft remain distinct.
 - **Reference from practice** — Open a filtered set, visit a problem, read a visual rule and return twice. First restore the response, then restore the filtered list with the same item focused.
 - **Language switch** — Change language with a partial term answer. Keep equivalent quantities and load only the new locale's draft. Returning restores the previous word. A missing variant never displays a mixed card.

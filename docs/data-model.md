@@ -77,16 +77,18 @@ A shared illustration has one asset identity and any number of explicit uses. A 
 
 | Record | Key | Values and invariants |
 | --- | --- | --- |
-| Preferences | Local learner ID | Selected locale and motion preference. The pilot needs no account identity. |
+| Preferences | Local learner ID | Last confirmed locale, if saved, and motion preference. A browser suggestion or pending switch never overwrites the saved choice. The pilot needs no account identity. |
 | Session | Learner and session ID | Origin, lesson and step, activity and revision, check and case, model quantities, list position and pending event ID if any. |
-| Draft | Learner, activity revision, check, case and locale | Typed response or choice, hint IDs, answer exposure, last edit instant. Keep linguistic drafts separate. Restore only a matching revision and locale. |
+| Draft | Learner, activity kind, ID and revision, check, case and locale | Typed response or choice, hint IDs, answer exposure, last edit instant. Keep linguistic drafts separate. Restore only a matching revision and locale. |
 | Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome and event instant. Keep self-assessment distinct from automatic evaluation. |
 | Mastery | Learner, skill and applicable locale | Independent sequence count, latest outcome and last applied event ID. Preserve historical attempts. |
 | Review schedule | Same key as mastery | Next eligible day or pending retry, interval position and policy version. Update with the attempt and mastery in a single transaction. |
 
 The five terminology checks C01, C06, C08, C11 and C15 use a locale in the history key. All ten remaining pilot checks share mathematical evidence across reviewed equivalents. Always retain the attempted locale. A collection, topic placement or display route cannot create a second history.
 
-A language switch restores that locale's response and help. For a shared mathematical check, also retain whether the same case was disclosed in any equivalent view. This prevents a switch from granting independent credit after a reveal. Do not copy the revealed text across languages. Use a fresh case for new independent evidence.
+A [language switch](language-selection.md#switch-and-return) restores that locale's response and help. Keep request identity and pending choice in the open session. Discard outdated results. A failed preference write leaves the active view usable and the last saved choice unchanged. Retry only the latest confirmed choice.
+
+Keep committed model values separate from a proposed answer. For a shared mathematical check, retain whether any equivalent view provided assistance or disclosed the answer for this learner, activity revision, check and case. This prevents a switch from granting independent credit after a reveal. Do not copy the revealed text across languages. Use a fresh case for new independent evidence.
 
 ## Writes and revisions
 

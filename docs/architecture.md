@@ -49,7 +49,7 @@ The [navigation map](information-architecture.md#navigation-map) locates each sc
 
 ### Starting a session
 
-Open Today by default. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
+After [language confirmation](language-selection.md#first-visit-and-return), open the requested destination or default to Today. Use Learn until Today is available. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
 
 Practice offers a searchable collection in the selected language. Filter by topic, worksheet or competition round, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
 
@@ -151,6 +151,8 @@ A problem can involve several skills. Each check identifies the skill it actuall
 
 ### Languages and illustrations
 
+[Stage 5 language selection](language-selection.md) defines the first visit, complete editions and recovery. Keep the requested language separate from the visible one until the target is ready. The session coordinator resolves the interface, content, figure uses and matching draft together. Canceling a request leaves the previous view intact. See [the sequence diagram](language-selection.md#switch-and-return).
+
 - One language choice controls the learner experience in Ukrainian (`uk`), Russian (`ru`) or English (`en`). Apply it to navigation, lessons, cards, models, practice, glossary and feedback.
 - Preserve stable activity and step IDs, quantities and language-neutral input across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer. Preserve exposure of a shared mathematics case across equivalent views so a switch cannot create independent credit.
 - If a required variant is missing, show a short notice in the selected language. Offer another available activity in that language or an explicit return to the previous language. Never insert a term, hint or picture label from another language.
@@ -161,7 +163,7 @@ A problem can involve several skills. Each check identifies the skill it actuall
 
 Start with the picture and name the relevant part. Give a short definition and a sentence using the term. Ask the child to recognize the term on a diagram, then recall it from a fresh cue with the label hidden. All parts of this sequence use the selected language. English follows exactly the same path as Ukrainian and Russian.
 
-The glossary explains a word using a picture, a definition and an example in the active language. A lookup that discloses the assessed answer counts as help. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
+The [glossary](language-selection.md#glossary-and-term-practice) explains a word using a picture, a definition and an example in the active language. Warn before disclosing a hidden answer and let the learner return without revealing it. A lookup that discloses the assessed answer counts as help. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
 
 ### Source illustrations and common material
 
