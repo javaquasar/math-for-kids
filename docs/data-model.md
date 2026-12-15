@@ -1,6 +1,23 @@
 # Data model
 
-This is a logical contract for the pilot. It describes authored content, learner state and the rules connecting them. Physical JSON layout, Zod schemas, database indexes and migrations belong to implementation. This document contains no imported content or executable fixtures.
+This is a logical contract for the pilot. It describes authored content, learner state and the rules connecting them. The [Sharing package](#sharing-package) implements the W03 slice. Database indexes and migrations remain planned. This document contains no imported content or executable fixtures.
+
+## Sharing package
+
+The [versioned JSON](../content/sharing.json) is an original English candidate for the [first lesson](implementation-readiness.md#first-lesson). The [strict schema](../src/content/sharing-schema.ts) and [resolver](../src/content/sharing.ts) cover one lesson step, one rule and one common-mistake card. The [answer catalog](../src/content/answers.ts) also supports separate term forms per locale and revision. It resolves definitions without grading submissions.
+
+| Context | Arrangement | Figure uses | Evidence |
+| --- | --- | --- | --- |
+| S, study | 14 oranges, 3 plates of 4, 2 outside | [Study](../content/media/s.svg) | Teaching only |
+| A, first check | 17 oranges, 4 plates of 3, 5 outside | [Proposal](../content/media/a.svg) then [correction](../content/media/a-final.svg) | `sharing-round-A` |
+| B, fresh check | 12 oranges, 3 plates of 3, 3 outside | [Proposal](../content/media/b.svg) then [correction](../content/media/b-final.svg) | `sharing-round-B` |
+| C, guided contrast | 13 oranges, 4 plates of 3, 1 outside | [Contrast](../content/media/c.svg) | Teaching only |
+
+An edition binds its owner, revision, step and locale. Each section adds a case and a phase. Blocks carry the reading order. A figure block references a distinct use, which points back to the block and names the exact asset revision. Eight uses share six neutral SVGs. In each explanation the first use repeats the proposal and the second shows the completed distribution. [Sharing arithmetic](../src/math/sharing.ts) checks conservation and derives the final quantities, including zero outside in B.
+
+The build adapter [loadSharing](../src/content/load-sharing.ts) validates the complete package before returning any view. Call `cardView` with the exact ID, revision, case, locale and phase. A prompt exposes its own blocks and illustrations. The clue and correction require separate requests. Lesson and card sections share a step, while guided C has no scored route.
+
+The [review manifest](../content/review.json) pins the technical candidate and each inspected SVG by SHA-256 over UTF-8 text with LF line endings. A reviewed record has passed internal content inspection. Editorial approval to publish a lesson is separate. W03 requires an empty published list. Any change to wording, identity, media or order requires checking the affected uses, revising the relevant records and reviewing the new digests. Never update a digest automatically during a build. See [QA03](quality-assurance.md#content-integrity).
 
 ## Reading the field tables
 

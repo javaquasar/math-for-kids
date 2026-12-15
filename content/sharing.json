@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "sharing-en-v1",
+  "topic": {
+    "id": "divisibility",
+    "revision": 1,
+    "conceptIds": [
+      "equal-groups",
+      "remainder-bound"
+    ],
+    "lessonIds": [
+      "sharing"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "equal-groups",
+      "revision": 1,
+      "prerequisiteIds": [],
+      "ruleIds": []
+    },
+    {
+      "id": "remainder-bound",
+      "revision": 1,
+      "prerequisiteIds": [
+        "equal-groups"
+      ],
+      "ruleIds": [
+        "R2"
+      ]
+    }
+  ],
+  "rule": {
+    "id": "R2",
+    "revision": 1,
+    "conceptId": "remainder-bound",
+    "locale": "en",
+    "statement": "The remainder is zero or more, but always smaller than the divisor.",
+    "condition": "Share a whole number of objects equally among one or more plates until another full round is impossible."
+  },
+  "skill": {
+    "id": "division.explain-bound",
+    "conceptId": "remainder-bound",
+    "outcome": "explanation",
+    "scope": "mathematics"
+  },
+  "lesson": {
+    "id": "sharing",
+    "revision": 1,
+    "conceptIds": [
+      "equal-groups",
+      "remainder-bound"
+    ],
+    "steps": [
+      {
+        "stepId": "another-round",
+        "ruleId": "R2",
+        "study": "S",
+        "cardId": "C04",
+        "guided": "C"
+      }
+    ]
+  },
+  "card": {
+    "id": "C04",
+    "revision": 1,
+    "type": "common-mistake",
+    "conceptId": "remainder-bound",
+    "lessonId": "sharing",
+    "stepId": "another-round",
+    "checkId": "can-stop",
+    "caseIds": [
+      "A",
+      "B"
+    ],
+    "ruleIds": [
+      "R2"
+    ],
+    "termIds": []
+  },
+  "catalog": {
+    "checks": [
+      {
+        "id": "can-stop",
+        "activityId": "C04",
+        "activityRevision": 1,
+        "skillId": "division.explain-bound",
+        "responseKind": "choice",
+        "answerSetId": "stop-v1"
+      }
+    ],
+    "answerSets": [
+      {
+        "id": "stop-v1",
+        "ownerKind": "card",
+        "ownerId": "C04",
+        "ownerRevision": 1,
+        "checkId": "can-stop"
+      }
+    ],
+    "cases": [
+      {
+        "id": "A",
+        "activityId": "C04",
+        "activityRevision": 1,
+        "equivalenceId": "sharing-round-A",
+        "parameters": {
+          "total": 17,
+          "plates": 4,
+          "each": 3,
+          "outside": 5
+        }
+      },
+      {
+        "id": "B",
+        "activityId": "C04",
+        "activityRevision": 1,
+        "equivalenceId": "sharing-round-B",
+        "parameters": {
+          "total": 12,
+          "plates": 3,
+          "each": 3,
+          "outside": 3
+        }
+      }
+    ],
+    "variants": [
+      {
+        "ownerKind": "card",
+        "ownerId": "C04",
+        "ownerRevision": 1,
+        "locale": "en",
+        "status": "reviewed",
+        "options": [
+          {
+            "caseId": "A",
+            "ids": [
+              "equal",
+              "round"
+            ]
+          },
+          {
+            "caseId": "B",
+            "ids": [
+              "enough",
+              "stop"
+            ]
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "id": "answer-A",
+        "answerSetId": "stop-v1",
+        "caseId": "A",
+        "locale": "en",
+        "kind": "choice",
+        "optionId": "round"
+      },
+      {
+        "id": "answer-B",
+        "answerSetId": "stop-v1",
+        "caseId": "B",
+        "locale": "en",
+        "kind": "choice",
+        "optionId": "enough"
+      }
+    ]
+  },
+  "editions": [
+    {
+      "ownerKind": "lesson",
+      "ownerId": "sharing",
+      "ownerRevision": 1,
+      "locale": "en",
+      "status": "reviewed",
+      "stepId": "another-round",
+      "sections": [
+        {
+          "caseId": "S",
+          "phase": "study",
+          "blocks": [
+            {
+              "id": "S-intro",
+              "kind": "text",
+              "text": "Share 14 oranges equally among 3 plates."
+            },
+            {
+              "id": "S-study",
+              "kind": "figure",
+              "useId": "S-study-use"
+            },
+            {
+              "id": "S-why",
+              "kind": "text",
+              "text": "A round needs 3 oranges. Only 2 remain, so we stop."
+            }
+          ]
+        },
+        {
+          "caseId": "C",
+          "phase": "guided",
+          "blocks": [
+            {
+              "id": "C-intro",
+              "kind": "text",
+              "text": "Can we stop with 13 oranges shared like this?"
+            },
+            {
+              "id": "C-study",
+              "kind": "figure",
+              "useId": "C-study-use"
+            },
+            {
+              "id": "C-why",
+              "kind": "text",
+              "text": "Yes. One orange is not enough to give each of the 4 plates one more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ownerKind": "card",
+      "ownerId": "C04",
+      "ownerRevision": 1,
+      "locale": "en",
+      "status": "reviewed",
+      "stepId": "another-round",
+      "sections": [
+        {
+          "caseId": "A",
+          "phase": "prompt",
+          "blocks": [
+            {
+              "id": "A-ask",
+              "kind": "text",
+              "text": "Can we stop sharing these 17 oranges?"
+            },
+            {
+              "id": "A-proposal",
+              "kind": "figure",
+              "useId": "A-proposal-use"
+            },
+            {
+              "id": "A-choices",
+              "kind": "choices",
+              "choices": [
+                {
+                  "id": "equal",
+                  "label": "Yes, every plate has the same amount."
+                },
+                {
+                  "id": "round",
+                  "label": "No, we can give one more to every plate."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "caseId": "A",
+          "phase": "clue",
+          "blocks": [
+            {
+              "id": "A-clue",
+              "kind": "text",
+              "text": "How many oranges do we need for one more round?"
+            }
+          ]
+        },
+        {
+          "caseId": "A",
+          "phase": "explanation",
+          "blocks": [
+            {
+              "id": "A-before",
+              "kind": "figure",
+              "useId": "A-before-use"
+            },
+            {
+              "id": "A-reason",
+              "kind": "text",
+              "text": "Give one of the 5 loose oranges to each of the 4 plates. One orange remains."
+            },
+            {
+              "id": "A-after",
+              "kind": "figure",
+              "useId": "A-after-use"
+            }
+          ]
+        },
+        {
+          "caseId": "B",
+          "phase": "prompt",
+          "blocks": [
+            {
+              "id": "B-ask",
+              "kind": "text",
+              "text": "Can we stop now with 3 oranges on each plate?"
+            },
+            {
+              "id": "B-proposal",
+              "kind": "figure",
+              "useId": "B-proposal-use"
+            },
+            {
+              "id": "B-choices",
+              "kind": "choices",
+              "choices": [
+                {
+                  "id": "enough",
+                  "label": "No, the loose oranges make exactly one more round."
+                },
+                {
+                  "id": "stop",
+                  "label": "Yes, three on each plate is fair."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "caseId": "B",
+          "phase": "clue",
+          "blocks": [
+            {
+              "id": "B-clue",
+              "kind": "text",
+              "text": "Compare the number outside with the number of plates."
+            }
+          ]
+        },
+        {
+          "caseId": "B",
+          "phase": "explanation",
+          "blocks": [
+            {
+              "id": "B-before",
+              "kind": "figure",
+              "useId": "B-before-use"
+            },
+            {
+              "id": "B-reason",
+              "kind": "text",
+              "text": "Give each of the 3 plates one more orange. All 3 loose oranges are used."
+            },
+            {
+              "id": "B-after",
+              "kind": "figure",
+              "useId": "B-after-use"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "S-study-use",
+      "blockId": "S-study",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "S",
+      "assetRevision": 1,
+      "description": "Three plates with four oranges on each and two outside."
+    },
+    {
+      "id": "C-study-use",
+      "blockId": "C-study",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "C",
+      "assetRevision": 1,
+      "description": "Four plates with three oranges on each and one outside."
+    },
+    {
+      "id": "A-proposal-use",
+      "blockId": "A-proposal",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "A",
+      "assetRevision": 1,
+      "description": "Four plates with three oranges on each and five oranges outside."
+    },
+    {
+      "id": "A-before-use",
+      "blockId": "A-before",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "A",
+      "assetRevision": 1,
+      "description": "Four plates with three oranges on each and five oranges outside."
+    },
+    {
+      "id": "A-after-use",
+      "blockId": "A-after",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "A-final",
+      "assetRevision": 1,
+      "description": "Four plates with four oranges on each and one outside."
+    },
+    {
+      "id": "B-proposal-use",
+      "blockId": "B-proposal",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "B",
+      "assetRevision": 1,
+      "description": "Three plates with three oranges on each and three oranges outside."
+    },
+    {
+      "id": "B-before-use",
+      "blockId": "B-before",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "B",
+      "assetRevision": 1,
+      "description": "Three plates with three oranges on each and three oranges outside."
+    },
+    {
+      "id": "B-after-use",
+      "blockId": "B-after",
+      "role": "meaningful",
+      "required": true,
+      "assetId": "B-final",
+      "assetRevision": 1,
+      "description": "Three plates with four oranges on each. The loop is empty."
+    }
+  ],
+  "assets": [
+    {
+      "id": "S",
+      "revision": 1,
+      "relativePath": "media/s.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 14,
+        "plates": 3,
+        "each": 4,
+        "outside": 2
+      }
+    },
+    {
+      "id": "A",
+      "revision": 1,
+      "relativePath": "media/a.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 17,
+        "plates": 4,
+        "each": 3,
+        "outside": 5
+      }
+    },
+    {
+      "id": "B",
+      "revision": 1,
+      "relativePath": "media/b.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 12,
+        "plates": 3,
+        "each": 3,
+        "outside": 3
+      }
+    },
+    {
+      "id": "C",
+      "revision": 1,
+      "relativePath": "media/c.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 13,
+        "plates": 4,
+        "each": 3,
+        "outside": 1
+      }
+    },
+    {
+      "id": "A-final",
+      "revision": 1,
+      "relativePath": "media/a-final.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 17,
+        "plates": 4,
+        "each": 4,
+        "outside": 1
+      }
+    },
+    {
+      "id": "B-final",
+      "revision": 1,
+      "relativePath": "media/b-final.svg",
+      "width": 640,
+      "height": 288,
+      "languageDependency": "neutral",
+      "provenance": {
+        "kind": "original",
+        "source": "Math for Kids, Sharing workbook"
+      },
+      "arrangement": {
+        "total": 12,
+        "plates": 3,
+        "each": 4,
+        "outside": 0
+      }
+    }
+  ]
+}

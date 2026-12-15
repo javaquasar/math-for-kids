@@ -18,7 +18,7 @@ The [architecture overview](architecture.md#how-a-learning-session-works) also d
 
 ## First lesson
 
-**Goal.** A child can explain why equal groups alone are insufficient when there are enough objects for one more complete round. Target only `division.explain-bound` under R2. Use a single reviewed edition. The proposed IDs below are internal examples pending W03 review. Use the stable route shapes in the [screen inventory](information-architecture.md).
+**Goal.** A child can explain why equal groups alone are insufficient when there are enough objects for one more complete round. Target only `division.explain-bound` under R2. Use a single reviewed edition. The [W03 candidate](data-model.md#sharing-package) uses lesson `sharing`, step `another-round`, card `C04` and check `can-stop`. It exercises the sequence below in English. A and B have separate equivalence groups. Neither study S nor guided C has an answer definition. Use the stable route shapes in the [screen inventory](information-architecture.md).
 
 ```mermaid
 flowchart TD
@@ -63,4 +63,4 @@ A and B are the scored first and fresh C04 cases. C is a contrasting teaching ch
 
 ## Decision before implementation
 
-W01 now has an npm lockfile, a shell and [reproducible checks](deployment.md#local-commands). Apply [ADR 0002](adr/0002-github-actions-and-pages.md) and report [activation prerequisites](deployment.md#first-activation) separately from CI results. Before W03 confirm the first edition, editorial reviewers and original examples. Before W04 finalize route names. Retain the remaining [decision deadlines](implementation-plan.md#decisions-for-implementation) and [release blockers](quality-assurance.md#what-counts-as-complete). QA01 checks the specification. QA02–QA13 need working software and the stated evidence. W15 and QA14 remain separate.
+W01 now has an npm lockfile, a shell and [reproducible checks](deployment.md#local-commands). Apply [ADR 0002](adr/0002-github-actions-and-pages.md) and report [activation prerequisites](deployment.md#first-activation) separately from CI results. W03 validates the original candidate independently of publication. Confirm editorial reviewers, the starting edition, examples and route names before exposing the first lesson in W04. Retain the remaining [decision deadlines](implementation-plan.md#decisions-for-implementation) and [release blockers](quality-assurance.md#what-counts-as-complete). QA01 checks the specification. QA02–QA13 need working software and the stated evidence. W15 and QA14 remain separate.

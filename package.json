@@ -9,7 +9,8 @@
   "packageManager": "npm@11.6.1",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/package.mjs",
+    "check:content": "node scripts/content.mjs",
+    "build": "npm run check:content && react-router build && node scripts/package.mjs",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "react-router typegen && tsc --noEmit",
@@ -26,7 +27,8 @@
     "isbot": "5.2.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "7.18.7"
+    "react-router": "7.18.7",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

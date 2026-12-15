@@ -13,13 +13,14 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run dev` | Run React Router locally under `/math-for-kids/`. |
 | `npm run check:docs` | Resolve tracked links, validate agent records and card coverage, render Mermaid diagrams and decode the PNG studies. Stage new linked files before running this check. |
 | `npm run lint`, `npm run typecheck`, `npm test` | Run ESLint, generate route types, check TypeScript and run Vitest. |
-| `npm run build` | Build the root SPA, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
+| `npm run check:content` | Validate the [W03 candidate](data-model.md#sharing-package) with Zod 4.6.7 and check all referenced files and review digests. |
+| `npm run build` | Run the content gate before Vite. Build the root SPA, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
 | `npm run check:artifact`, `npm run test:e2e` | Inspect an existing build and run Playwright against the prefixed production directory on port 4173. |
 | `npm run verify` | Run all checks, build once and compare directory digests across browser tests. Stop the local preview first. |
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
-The W02 client publishes the cover and pattern preview, local assets and Nunito license, a recovery page and a revision marker. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
+The W03 client still publishes the cover and pattern preview, local assets and Nunito license, a recovery page and a revision marker. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Only the candidate in the repository is validated at W03. W04 must extend the inventory for approved routes and assets before publishing them.
 
 ## Release path
 
