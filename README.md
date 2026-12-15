@@ -6,7 +6,7 @@ The first pilot will cover **Divisibility and remainders**. Children learn a ter
 
 ## Start here
 
-Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. Use the [milestone status and design backlog](docs/implementation-plan.md#delivery-status) to distinguish documented work from implemented features. W01 provides the cover, topic preview and delivery pipeline. W02 adds a [workbook preview](docs/design-system.md#working-preview). Select **Try the workbook** on the [live site](https://javaquasar.github.io/math-for-kids/) to make a pattern, or open **Settings** to reduce motion. Lessons, scoring and learner storage are still planned.
+Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. Use the [milestone status and design backlog](docs/implementation-plan.md#delivery-status) to distinguish documented work from implemented features. W01 provides the cover, topic preview and delivery pipeline. W02 adds a [workbook preview](docs/design-system.md#working-preview). Select **Try the workbook** on the [live site](https://javaquasar.github.io/math-for-kids/) to make a pattern, or open **Settings** to reduce motion. W03 adds the [Sharing content package](docs/data-model.md#sharing-package) and a build check for answer ownership and all six illustrations. Run `npm run check:content` to validate it locally. Lessons, scoring and learner storage are still planned.
 
 | When you need to… | Read |
 | --- | --- |

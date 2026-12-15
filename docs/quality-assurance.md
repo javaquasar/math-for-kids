@@ -29,6 +29,17 @@ The [W02 browser scenarios](../tests/e2e/workbook.spec.ts) run against the built
 - Open **Settings**, toggle **Still steps** with Space and use Escape to return. Check that the device preference takes priority and that changing a shape still updates the drawing.
 - Chromium viewport changes simulate rotation and reduced vertical space. Physical software keyboards, screen-reader announcements and observation with children remain open. Exercise mathematical notation and all three editions when their reviewed content is available.
 
+## Content integrity
+
+Use `npm run check:content` for the [Sharing package](data-model.md#sharing-package) and `npm test` for isolated QA03 failures. The same content gate runs before the client build on pull requests and main pushes.
+
+- [Graph checks](../tests/unit/graph.test.ts) report repeats, unresolved prerequisites and the complete cycle path.
+- [Answer checks](../tests/unit/answers.test.ts) cover choice membership and twelve C06 definitions across two revisions, two cases and three locales. A missing current definition fails even when an older one exists.
+- [Sharing checks](../tests/unit/sharing.test.ts) cover order, ownership, range, equivalence, disclosure, review and correction. A subprocess runs the real gate with a temporary copy missing the second drawing. Its error identifies `C04@1/another-round/en/A/explanation/figure 2` and `media/a-final.svg`.
+- [Browser checks](../tests/e2e/content.spec.ts) decode every candidate SVG and verify dimensions. Candidate media and JSON must remain unavailable as public lesson files in W03.
+
+Human editorial sign-off is still open. Validate on-site routes in W04 and recovery after a failed image request when the interactive card arrives.
+
 ## Delivery checks
 
 Use the [deployment contract](deployment.md) across work items. Record the tested SHA, run and evidence for each applicable check. Keep these delivery results separate from the QA01–QA14 learning and import scenarios.
