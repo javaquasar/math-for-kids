@@ -141,7 +141,7 @@ The English screens follow this illustrative timeline. It uses the [Stage 6 inte
 
 | Date | Actions | What the learner sees |
 | --- | --- | --- |
-| 1 May | C01 and C05 independently correct. C04 correct with a clue. C06 missed. End the round. | C01 and C05 return 4 May. C04 returns 2 May. English C06 waits for the next round. The calculation achievement remains visible. |
+| 1 May | In the lesson, complete C01 independently, C04 with a clue and C05 independently. Neither intervening check names the word. Miss C06 in review. End the round. | C01 and C05 return 4 May. C04 returns 2 May. English C06 waits for the next round. The calculation achievement remains visible. |
 | 2 May before review | Start a new visit. | Sharing has two ready skills, C06 and C04. The older word retry leads. C02 and C03 have no evidence. |
 | 2 May after C06 | Name the loose amount independently from a fresh picture with nine oranges and four plates. | English recall moves to 5 May. C04 is still ready. C01 recognition and C05 application stay on 4 May. |
 | 2 May after P02 | Complete a fresh explanation and save the self-check described above. | C04 shows the self-check and 5 May. No other Sharing review is ready. The nearest date is 4 May. |
@@ -156,7 +156,7 @@ The three frames represent successive visits. The child sees one language at a t
 
 - Select the learner and active language before computing counts, labels, suggestions, history and achievements. Preserve attempted language internally. Show only localized summaries for reviewed shared mathematics. Keep term recognition, recall, drafts, scheduled retries and achievements within their language.
 - Use [answer visibility](interactive-models.md#card-visibility) on the way into a check. A progress title, past answer, image label, achievement, URL, tooltip or spoken update can give away a word. Use reviewed neutral descriptions such as “Recall the word” and “Find how many are left”. Avoid displaying the actual word in adjacent mathematics rows. Do not read out an internal skill ID.
-- When recognition and recall for the same word are both ready, keep the Stage 6 order. Remove the supplied label before presenting the new cue. If a repeat would amount to copying the word, offer guided practice and reserve independent recall for a fresh case. Opening a glossary entry that gives away an active answer follows the [disclosure warning](language-selection.md#glossary-and-term-practice). Keep the original assessment history. Never use a hidden answer as an accessible name.
+- Apply the [Stage 6 recall safeguard](spaced-repetition.md#protecting-recall) before sorting or awarding recall. A waiting word offers guided practice with a reason. Hide the supplied label before presenting the new cue. Opening a glossary entry that gives away an active answer follows the [disclosure warning](language-selection.md#glossary-and-term-practice). Keep the original assessment history. Never use a hidden answer as an accessible name.
 - If an edition or illustration is missing, keep the old evidence and offer a valid local action. Do not insert text from another edition. If switching fails, retain the earlier view and focus.
 - Keep the data in the current browser profile. Omit raw answers and personal details from progress cards, shared links and observation notes. The pilot has no public profile or leaderboard.
 

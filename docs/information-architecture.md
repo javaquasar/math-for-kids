@@ -90,7 +90,7 @@ Current set and position           Words in my language
 [Challenges]                       [Practise this skill]
 ```
 
-For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. See [the catalogue](problem-practice.md#find-a-problem) and [the two-figure layout](problem-practice.md#read-the-problem-with-its-figures) for practice. See [My progress](progress-and-motivation.md#my-progress) and [skill details](progress-and-motivation.md#review-and-return) for returning learners. Remaining visual studies for Learn topic navigation, the reference library and settings belong to the [design backlog](implementation-plan.md#design-backlog).
+For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. See [the catalogue](problem-practice.md#find-a-problem) and [the two-figure layout](problem-practice.md#read-the-problem-with-its-figures) for practice. See [My progress](progress-and-motivation.md#my-progress) and [skill details](progress-and-motivation.md#review-and-return) for returning learners. See the [navigation studies](#navigation-studies) for topic selection, the reference library and Settings.
 
 ## Return and recovery
 
@@ -112,3 +112,39 @@ Before Stage 6, guarantee in-session return and correct routing after refresh. S
 - **Reference from practice** — Open a filtered set, visit a problem, read a visual rule and return twice. First restore the response, then restore the filtered list with the same item focused.
 - **Skill return** — Open a word from My progress, review a fresh case and return to the focused skill. Verify the updated date, unchanged mathematics history and [answer-safe labels](progress-and-motivation.md#language-and-privacy). An achievement opens its skill without scoring it.
 - **Language switch** — Change language with a partial term answer. Keep equivalent quantities and load only the new locale's draft. Returning restores the previous word. A missing variant never displays a mixed card.
+
+## Navigation studies
+
+These are static studies for the proposed routes. The phone states show focused tasks. Wider studies show the content area inside the shell. Preserve the [design system](design-system.md) focus order and touch targets. At 320 CSS px or enlarged text, stack columns, wrap labels and allow vertical scrolling. Never hide Back behind a hover action.
+
+| Surface | Work item | Evidence |
+| --- | --- | --- |
+| Topic map and topic detail | W04 | QA02 and QA04 including direct entry, unpublished topic, Back and focus |
+| Terms and rules | W05 for the R2 detour, W10 for browsing and language changes | QA06 A and QA09 including missing explanation, empty filters and disclosure |
+| Settings | W02 for motion, W10 for the chooser and W11 for persistence | QA02, QA09 and QA11 including cancellation, interrupted save and reload |
+
+### Find a lesson
+
+![Tablet topic view showing equal sharing, three lesson links and a way to open terms and rules.](assets/navigation/learn.png)
+
+![Phone screens for choosing the topic, opening one of three lessons and recovering from an unavailable topic.](assets/navigation/topic.png)
+
+Use the same stable topic ID for the neutral display title “Equal groups and patterns”. The overview opens the topic or a specific published lesson. Suggest Sharing first and keep the other lessons available. With a single topic the overview still offers the library. If none are available, explain the missing edition and offer an explicit language choice. On a stale link preserve the caller and any valid draft. Only claim a place was kept if a valid origin exists.
+
+### Revisit a term or rule
+
+![Tablet reference index with type and topic filters, example terms and two rules about sharing.](assets/navigation/library.png)
+
+![Phone views show the meaning of remainder, a stopping rule using two loose oranges and three plates, and recovery from an obsolete topic filter.](assets/navigation/detail.png)
+
+The index illustrates a subset of entries. Browse all reviewed entries for the chosen topic in the active language. Use the same drawing to answer two different questions. A term explains what an object or quantity is called. A rule states when it applies and tests the condition with a picture. Return to the same entry, filter and focus. Clear obsolete filters without changing language or deleting a draft.
+
+If recall is active, intercept a revealing list or detail **before** its heading, search result, image description or speech can supply the word. Apply the [glossary warning](language-selection.md#glossary-and-term-practice). Cancel returns unchanged. A confirmed reveal records assistance and the local [word cue](spaced-repetition.md#protecting-recall). The ordinary index above assumes no protected answer is active. The R2 detour uses a different example from the live C04 check.
+
+### Adjust the experience
+
+![Settings on a tablet with one study language, still steps, a browser storage explanation and a return to the lesson.](assets/navigation/prefs.png)
+
+![Phone settings, a motion preference that could not be saved and a failed rule picture with a return to the card.](assets/navigation/recovery.png)
+
+Settings opens from the shell header. Do not stack another Settings screen when already there. Reuse the [single language chooser](language-selection.md#first-visit-and-return). Honor reduced motion immediately. A still step preserves the mathematical change, Next and Replay. Return to the invoking control without submitting work. Before W11 describe in-memory scope truthfully. Once storage is connected, only show a saved state after confirmation. A failed preference save keeps the current choice for this session and the previous durable value for reload. Offer retry. If a rule picture fails, stay in the same edition, preserve the draft and provide retry or return.

@@ -10,7 +10,7 @@ Keep the nine milestone numbers stable. They group product capabilities. The [im
 
 ## Design backlog
 
-The following work can proceed in documentation without creating an application or moving collection material. The five supporting specifications below provide the current baseline. Refine them as the remaining scenarios are decided.
+The following work can proceed in documentation without creating an application or moving collection material. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
@@ -19,13 +19,15 @@ The following work can proceed in documentation without creating an application 
 | 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
 | 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
-| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. Complete visual studies for Learn topic navigation, the reference library and settings. Include phone and tablet states, empty views and recovery. |
-| 7 | [Data model](data-model.md) | Check field requirements and identity rules against every proposed screen, revision, answer method and failure path. |
-| 8 | [Quality assurance](quality-assurance.md) | Map final acceptance scenarios to checks and specify the evidence to collect before release. |
-| 9 | [Implementation roadmap](implementation-roadmap.md) | Reconcile dependencies, verify the first lesson boundary and keep import outside ordinary delivery. |
-| 10 | Handoff audit | Read [AGENTS.md](../AGENTS.md) from a fresh checkout. Trace C04 from route to illustration, response, evidence and return. Resolve contradictions and record open decisions. |
+| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. The [six navigation studies](information-architecture.md#navigation-studies) cover Learn, the library, settings and recovery. Verify the live states at W04–W11. |
+| 7 | [Data model](data-model.md) | Validate the [exact answer contract](data-model.md#answer-resolution) at W03 and persisted exposure at W11. |
+| 8 | [Quality assurance](quality-assurance.md) | Collect [phased evidence](quality-assurance.md#phased-evidence) for QA06 and QA13 at the assigned work items. |
+| 9 | [Implementation roadmap](implementation-roadmap.md) | Use the [first lesson walkthrough](implementation-readiness.md#first-lesson) and keep W15 separate. |
+| 10 | Handoff audit | The [audit register](implementation-readiness.md#audit-register) maps all seven findings to specifications and future checks. Repeat QA01 after changes and preserve unresolved decisions below. |
 
 ## Development sequence
+
+Use the [four role assignments](implementation-agents.md#responsibilities) when team execution is requested. The architect maintains this plan and the roadmap when a reproduced issue changes sequencing or evidence. The developer, tester and reviewer work against the same approved expectation. A documentation correction does not count as a passed implementation check.
 
 | Future work | Roadmap items | Checkpoint |
 | --- | --- | --- |
@@ -171,7 +173,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 2. Resolve local prompt blocks, shared context, required figures, prerequisite references and step-by-step help. Block grading if a required use fails. Preserve work through recovery.
 3. Exercise exact whole-number counts and a combined decision in Vitest. Use Playwright for the rule detour, return, comparison of written work or a drawing, saved self-assessment and a failed save.
 
-**Acceptance** — Run the [Stage 7 scenarios](problem-practice.md#acceptance-checks). Preserve both P01 figures in order across a rule visit. Recover the draft when the second figure fails. Distinguish invalid input from a mathematical miss. Keep P02 self-assessment separate from automatic grading. Record one outcome on the targeted skill for each complete P03 submission.
+**Acceptance** — Run the [Stage 7 scenarios](problem-practice.md#acceptance-checks). Preserve both P01 figures in order across a rule visit. Recover the draft when the second figure fails. Distinguish invalid input from a mathematical miss. Keep P02 self-assessment separate from automatic grading. Require exact fill for P03 and record one outcome for both controls. Preserve C10 exposure on equivalent P03 cases.
 
 ## 8. Progress and motivation
 
@@ -200,7 +202,7 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
-| Reviewed starting locale and first lesson content | W03, before the first lesson is assembled |
+| Reviewed starting locale, C04 case sequence and equivalence groups | W03, before the first lesson is assembled |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Compatible tool versions, package manager, and lockfile | W01, first application code |
@@ -208,7 +210,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
-| Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap and local dates | W11, before implementing the versioned policy |
+| Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap, [recent word cues](spaced-repetition.md#protecting-recall), fresh case supply and local dates | W11, before implementing the versioned policy |
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |

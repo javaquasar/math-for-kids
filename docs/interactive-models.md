@@ -9,7 +9,7 @@ The seven illustrations are original static studies. They show proposed controls
 | Model | Child's question | What changes | What to keep fixed for the comparison |
 | --- | --- | --- | --- |
 | [DivisionModel](#division-model) | When can every plate get one more? | Number of oranges | Number of plates |
-| [FactorPairModel](#factor-pair-model) | Which rectangles use every tile? | Number of rows or orientation | Tile supply |
+| [FactorPairModel](#factor-pair-model) | Which rectangles fill exactly, with no spare tiles? | Number of rows or orientation | Tile supply |
 | [DivisibilityModel](#divisibility-model) | Can changing one digit change the result? | One chosen digit | All other place values |
 
 [Modes](#learning-modes) · [Card visibility](#card-visibility) · [Component responsibilities](#component-responsibilities) · [Accessible interaction](#accessible-interaction) · [Acceptance checks](#acceptance-checks)
@@ -97,7 +97,7 @@ Give the child 18 tiles. Ask for three equal rows, then let them turn the rectan
 
 **Exploration.** Use a fixed supply $N$ from 1 to 36 and a proposed row count $a$ from 1 to $N$. The model finds the greatest equal row length $b = \lfloor N/a \rfloor$ and places $N - ab$ spare tiles outside. When none remain, the pair is valid. For the pair list, store the smaller side first and count a square once. A square may turn without creating a new pair. When tiles remain, explain why *Turn array* becomes available only after all tiles fit.
 
-**Verification.** A card may supply both dimensions. Preserve them even when the supply does not fit. Compare the capacity $ab$ with $N$. Use positive proposed sides within a 36-cell pilot frame. Do not silently resize a proposed rectangle to make the answer work.
+**Verification.** A card may supply both dimensions. Preserve them even when the supply does not fit. Require $ab = N$ for an exact fill. Every cell must hold one tile and none may remain outside. “Will they all fit?” asks a different question because a partly empty rectangle could pass. Use the same equality test for [P03](problem-practice.md#one-set-and-several-entry-points). Use positive proposed sides within a 36-cell pilot frame. Do not silently resize a proposed rectangle to make the answer work.
 
 | Supply for a proposed 3 by 6 rectangle | Show after the answer | Feedback |
 | --- | --- | --- |
@@ -292,7 +292,7 @@ These are proposed checks for implementation and pilot review. The static studie
 | Attempt 0 plates, a fractional total or an out-of-range value | Reject the input, explain the limit and preserve the previous valid values. |
 | Arrange 1 tile, 13 tiles and 36 tiles | One pair for 1, only 1 and 13 for the prime, and five unordered pairs for 36 including 6 and 6 once. |
 | Arrange 18 tiles in 4 rows | Four per row, two spare. The arrangement fails the exact-fit test. |
-| Check 17, 18 and 19 tiles against a 3 by 6 frame | One empty position, an exact fit and one spare respectively. |
+| Check 17, 18 and 19 tiles against a 3 by 6 frame | Product 18 in all three cases. Expect No, Yes, No for exact fill. Show one empty position, an exact fit and one spare respectively. |
 | Change 132 to 142 and then 162 | Digit sums 6, 7 and 9. Divisibility changes from yes to no and back to yes. |
 | Inspect 0, 407 and 999 | Digit sums 0, 11 and 27. Division by three leaves 0, 2 and 0 respectively. |
 | Change 112 to 12 | Removing one hundred preserves the tens and ones. The sum falls from 4 to 3. |

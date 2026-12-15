@@ -19,6 +19,17 @@
 | How should progress reflect evidence and support the next visit? | [Progress and motivation](docs/progress-and-motivation.md), [achievement rules](docs/progress-and-motivation.md#achievements) and [pilot observation](docs/progress-and-motivation.md#pilot-observation) |
 | What proves the change works? | [Quality assurance](docs/quality-assurance.md) |
 
+## Project implementation roles
+
+Use the [readiness contract](docs/implementation-readiness.md) and [role handoffs](docs/implementation-agents.md). When the owner requests team execution, use the relevant repository roles in `.codex/agents/`. The parent chat owns scope, integration and any authorized publication. Give each path one writer and identify the revision under test.
+
+- `math-architect` maintains the plan, specifications, diagrams and QA mapping when evidence reveals a conflict. Record the reason and affected work. Escalate changes to accepted scope or architecture.
+- `math-developer` implements the assigned slice within the accepted stack. Preserve the teaching goal, accurate diagrams, language isolation and truthful assessment.
+- `math-tester` derives independent checks, owns assigned tests and reports reproducible results and gaps.
+- `math-reviewer` independently inspects the final diff and learner-visible evidence without editing it. Return defects for repair and retest.
+
+Do not silently substitute models or claim a specialist ran without evidence. Role configuration authorizes no feature work, imports or publication by itself.
+
 ## Scope and language
 
 - Write documentation, plans, decision records and acceptance criteria in English. A documentation task changes documentation and its authorized illustrations only. Keep application code, dependencies, scaffolding, executable fixtures and generators out of such changes.

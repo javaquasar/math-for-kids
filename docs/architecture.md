@@ -163,7 +163,7 @@ A problem can involve several skills. Each check identifies the skill it actuall
 [Stage 5 language selection](language-selection.md) defines the first visit, complete editions and recovery. Keep the requested language separate from the visible one until the target is ready. The session coordinator resolves the interface, content, figure uses and matching draft together. Canceling a request leaves the previous view intact. See [the sequence diagram](language-selection.md#switch-and-return).
 
 - One language choice controls the learner experience in Ukrainian (`uk`), Russian (`ru`) or English (`en`). Apply it to navigation, lessons, cards, models, practice, glossary and feedback.
-- Preserve stable activity and step IDs, quantities and language-neutral input across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer. Preserve exposure of a shared mathematics case across equivalent views so a switch cannot create independent credit.
+- Preserve stable activity and step IDs, committed model quantities and exploration controls across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer. Preserve exposure of a shared mathematics case across equivalent views so a switch cannot create independent credit.
 - If a required variant is missing, show a short notice in the selected language. Offer another available activity in that language or an explicit return to the previous language. Never insert a term, hint or picture label from another language.
 - Preserve the reading order of text, notation, tables and media. Keep illustrations next to their steps. Reuse language-neutral drawings. Require a reviewed replacement or overlay that fully replaces embedded wording for each locale.
 - Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.
@@ -221,7 +221,7 @@ flowchart TD
     L --> M[JSON + Media]
 ```
 
-The arrows show how the components work together. Interactive models and answer checks share the same calculations. The application passes the Learning Engine's results to the storage adapter, which writes them to IndexedDB through Dexie. The dotted arrow marks a possible future synchronization path.
+The arrows show how the components work together. Interactive models and answer checks share the same calculations. The progress arrow shows data flow. The session passes an immutable submission to the storage adapter. Inside a Dexie transaction the adapter deduplicates the event, reads the latest history, calls the pure Learning Engine and commits its result with the round state. The engine has no storage dependency. The dotted arrow marks a possible future synchronization path.
 
 ### How a learning session works
 
@@ -232,6 +232,8 @@ The arrows show how the components work together. Interactive models and answer 
 5. Within that transaction, the Learning Engine evaluates the assessed skill using the Math Engine, the current skill state, and an explicit timestamp. The adapter saves the attempt, mastery, and next review date together. If the write fails, preserve the input and reuse the event ID when retrying.
 
 ### Module boundaries
+
+Use the [implementation readiness review](implementation-readiness.md) to trace these boundaries through C04. Resolve answers by exact variant, preserve exposure across equivalent cases and apply the [recall safeguard](spaced-repetition.md#protecting-recall) before granting independent evidence.
 
 Keep both engines in plain TypeScript. They accept data and return values independently of React, the browser, storage, and the translation library. The Learning Engine may call the Math Engine. Components render the resulting values and send learner actions back to the application.
 

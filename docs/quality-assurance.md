@@ -21,6 +21,26 @@ This plan defines future verification for the pilot. The repository currently co
 | QA13 | Run the [progress checks](progress-and-motivation.md#acceptance-checks) with empty, interrupted and returning histories. Review a word and return. Replay an event and change language. | Distinct skill histories, accurate dates, safe labels, visible self-check method and one achievement per qualifying action and skill. A child can explain what changed and where to stop. | Deterministic histories, browser traces and separate [pilot observations](progress-and-motivation.md#pilot-observation). |
 | QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
 
+## Phased evidence
+
+A partial pass covers only the named part. Keep the parent QA row open until all parts are evidenced. Use the [screen coverage table](information-architecture.md#navigation-studies) for route owners.
+
+| Part | First evidence | Required observation |
+| --- | --- | --- |
+| QA06 A | W05, repeat W06 | On C04 an absent choice requests input. Select, pause, open R2, return and check the same choice, clue, focus and ordered figures. A correct answer after help is assisted. |
+| QA06 B | W07 | On static C05, blank requires input and zero can be correct. On C10 omit either control in turn. Keep the supplied field and record no attempt. |
+| QA06 C | W09 | Repeat with interactive controls and keyboard. Independently verify the 17, 18 and 19 exact-fill cases for an 18-cell frame. |
+| QA13 A | W13 | Verify computed labels, dates, methods and awards with deterministic histories and browser traces. A copied word earns no award. |
+| QA13 B | W14 | Observe whether a child can explain what changed and where to stop. Record genuine delayed recall separately from clock simulations. |
+
+### Regression cases from the handoff audit
+
+- **QA01.** Check that each role file parses, its name matches its filename and the [role table](implementation-agents.md#responsibilities) agrees with its model and effort. Verify each referenced document and study exists. Report live role discovery separately.
+- **QA03 and QA09.** Run the [twelve-definition C06 example](data-model.md#answer-resolution). Reject duplicate, missing, foreign and stale answers. Switch with an edited plate count and numeric answer. Only the scene control follows the learner across languages.
+- **QA09, QA10 and QA13.** Supply the word in C01. Open C06 immediately, reload, change languages and return. Verify no independent award. Count two distinct eligible skills, then test a fresh C06. Repeat with a glossary reveal, a duplicate event, a new round and the next day.
+- **QA10 and QA12.** Reveal C10, open equivalent P03 from Challenges and repeat after a cosmetic revision. Preserve assistance. Exhaust the fresh pool, then add a reviewed case. Check that the original date survives and the new case can qualify. Run the exact-fill table in all three languages.
+- **QA11.** Verify stale tabs cannot double-count intervening skills. A failed preference save must not overwrite the last durable setting. Test recovery of help and exposure independently of a draft.
+
 ## What counts as complete
 
 - **Documentation** — Run QA01. Keep internal links relative and the project text in English. A proposed screen, route, range or criterion remains labeled as such. Inspect the staged paths for accidental code, generated helpers or collection files.

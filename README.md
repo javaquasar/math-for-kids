@@ -15,6 +15,8 @@ Read [project instructions](AGENTS.md) and the [product vision](docs/product-vis
 | Select a development task and its prerequisites | [Implementation roadmap](docs/implementation-roadmap.md) |
 | Verify a change and record evidence | [Quality assurance](docs/quality-assurance.md) |
 
+Use the [implementation readiness review](docs/implementation-readiness.md) for the first lesson, outstanding decisions and audit outcomes. The [four project agents](docs/implementation-agents.md) cover architecture, development, verification and independent review.
+
 ## Diagrams
 
 - [Specification map](docs/architecture.md#how-the-specifications-fit-together), [site navigation](docs/information-architecture.md#navigation-map) and [record relationships](docs/data-model.md#relationships) connect the learner experience to delivery.

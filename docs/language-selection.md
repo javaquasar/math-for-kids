@@ -154,6 +154,8 @@ Start with the meaning. Point to the loose oranges, give the word, use it in a s
 
 **During a check.** Keep previews, autocomplete, page titles and accessible names free of the hidden answer. If a lookup would disclose it, offer **Keep trying** and **Show the word** before exposing the entry. Cancel returns to the same draft without adding help. Showing the entry marks that case as helped. Return to the response field without inserting the word. A lookup alone earns no score. Apply this rule to a direct reference link as well as a button.
 
+Apply [exact answer resolution](data-model.md#answer-resolution) to each local case. A switch keeps committed scene controls, never a numeric answer from another locale. Preserve the [recent word cue](spaced-repetition.md#protecting-recall) in its own language.
+
 **Check a word.** Follow the [response rules](learning-cards.md#response-rules). Trim edges, collapse repeated spaces and compare case-insensitively with reviewed local forms. Keep spelling distinctions, including letters and apostrophes. Accept a variant only when listed by the reviewer. Never transliterate, search a second language or infer a new preference from typing. For an English C06 response of “quotient”, point to the loose oranges and ask “Which word names what is left over?” A word valid only elsewhere gets a local retry cue. A blank entry requests input without a score.
 
 ## Evidence after a change

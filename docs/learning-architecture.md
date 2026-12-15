@@ -116,7 +116,7 @@ Each row reserves one of the 15 review cards. Each card has one scored check in 
 | C07 | arrays | Rule | `exact-division.explain-zero` | Explain how R3 applies to a complete array. |
 | C08 | arrays | Term | `factors.recognize-pair` | Match two rectangle dimensions to a factor pair. |
 | C09 | arrays | Comparison | `factors.distinguish-multiple` | Distinguish a factor from a multiple. |
-| C10 | arrays | Method | `factors.verify-pair` | Verify a proposed rectangle using R4. |
+| C10 | arrays | Method | `factors.verify-pair` | Verify an exact fill using R4, with no gaps or spare tiles. |
 | C11 | arrays | Term recall | `vocabulary.factor` | Recall the name for a factor. |
 | C12 | digits | Method | `digit-sum.compute` | Compute a digit sum including a zero digit. |
 | C13 | digits | Rule | `multiple-of-three.explain-test` | Explain both outcomes of R5. |
@@ -161,7 +161,7 @@ Use one selected locale throughout the activity. Resolve the question, definitio
 
 ## Review decisions
 
-[Stage 6](spaced-repetition.md#review-decisions) details the calendar and [retry rules](spaced-repetition.md#after-a-miss). Only a fresh independent answer at an eligible time can advance the sequence. A carried retry is eligible in the next round. The diagram summarizes scored checks with a valid case.
+[Stage 6](spaced-repetition.md#review-decisions) details the calendar and [retry rules](spaced-repetition.md#after-a-miss). Only a fresh independent answer at an eligible time can advance the sequence. A carried retry is eligible in the next round once independent recall is safe and a fresh case is available. The diagram summarizes scored checks with a valid case.
 
 ```mermaid
 flowchart TD
@@ -247,7 +247,7 @@ This walkthrough follows `division` with Ukrainian selected throughout. The desc
 | Day 0 | C04 asks why a remainder large enough for another round of sharing violates R2. The learner explains it after a clue. | `division.explain-bound` is due on day 1. |
 | Day 0 | C05 uses a fresh arrangement. The learner finds the remainder unaided. | `division.find-remainder` is due on day 3. |
 | Day 0 | In a new independent problem the learner applies the same method correctly. | The problem also targets `division.find-remainder`. Early practice keeps day 3. |
-| Day 0 | C06 asks the learner to name the leftover amount in the current lesson. They cannot recall the term. | Only `vocabulary.remainder` in `uk` enters the retry queue. |
+| Day 0 | After C04 and C05 without another supplied label, C06 asks the learner to name the leftover amount under the [recall safeguard](spaced-repetition.md#protecting-recall). They cannot recall the term. | Only `vocabulary.remainder` in `uk` enters the retry queue. |
 | Day 1 | Today offers the carried-over word and the assisted rule. Both are recalled independently on fresh checks. | Both are due on day 4. The two day 3 reviews remain scheduled. |
 | Day 3 | The learner solves a new application check independently. | The second qualifying success moves `division.find-remainder` to day 10. Recognition remains due until checked separately. |
 

@@ -34,7 +34,7 @@ The IDs below are design references. The card column names an existing skill exa
 | --- | --- | --- | --- |
 | 1 · P01 · Five pots | Share seeds from packs of 9 and 8 equally among five pots. Plant as many as possible and find the leftover count. | Find the remainder · `division.find-remainder` · C05 | Exact whole number |
 | 2 · P02 · One more round? | Four pots hold two seeds each. Six remain. Judge Mia's claim that she can stop and explain the stopping rule. | Explain the bound · `division.explain-bound` · C04 | Written reasoning or work on paper, followed by self-assessment |
-| 3 · P03 · Room for all? | A tray has three rows of six spaces. Will all 19 seedlings fit, one per space? | Verify the proposed rectangle · `factors.verify-pair` · C10 | Capacity and fit decision together |
+| 3 · P03 · Room for all? | A tray has three rows of six spaces. Can 19 seedlings fill every space, one in each, with none left over? | Verify the proposed rectangle · `factors.verify-pair` · C10 | Capacity and fit decision together |
 
 ```mermaid
 flowchart TD
@@ -141,7 +141,9 @@ Record a clue or targeted rule as assistance when the relevant content is actual
 
 The Math Engine derives 9 + 8 = 17 and 17 = 5 × 3 + 2. Two is less than five, so the child cannot give every pot another seed. The Learning Engine checks the reviewed response and records one outcome. UI components display it. A format error never reaches grading. A valid wrong count does, even if it is too large to be a remainder.
 
-**One decision with two controls.** For P03 ask for the tray's capacity and whether every seedling fits. The capacity is 18 and the fit decision is No. Wait for both controls. If the learner enters 18 and Yes, acknowledge the capacity and ask them to compare it with 19. Record one miss on `factors.verify-pair`. Do not award separate multiplication credit. Independently assessed parts instead use distinct check IDs, separate drafts and one event per submitted check. Help that discloses a later part must follow that part.
+**Previously seen mathematics.** The 19-item, three-by-six P03 check and the [C10 worked return](interactive-models.md#card-visibility) share `equivalenceId` `exact-fill-19-3x6`. After revealing C10, opening P03 via Challenges or refreshing its artwork cannot restore independent credit. Preserve the case as guided practice or offer a fresh check, for example 20 seedlings in four rows of five. A fresh check must keep both controls.
+
+**One decision with two controls.** For P03 ask for the tray's capacity and whether the seedlings fill the tray exactly. The capacity is 18 and the fit decision is No. Wait for both controls. If the learner enters 18 and Yes, acknowledge the capacity and ask them to compare it with 19. Record one miss on `factors.verify-pair`. Do not award separate multiplication credit. Independently assessed parts instead use distinct check IDs, separate drafts and one event per submitted check. Help that discloses a later part must follow that part.
 
 ```mermaid
 flowchart TD
@@ -213,7 +215,7 @@ Use these scenarios for [W12](implementation-roadmap.md) and [QA12](quality-assu
 | Lose a required image | Remove the P01 pot use, replace a label with the wrong language and break the asset path in separate trials. Reject incomplete packages. At runtime block grading and restore the correct position on retry. | Validation diagnostics, visual inspection and browser trace |
 | Open a shared figure directly | Use a newly authored shared context in two entries. Open the second by direct link. Show the context once in the right place. Reject a missing dependency without borrowing from a neighbor. | Package and browser checks |
 | Request a rule | Start P01 with 3, open R2, return, change to 2 and submit. Preserve figures, focus and draft. Observe one assisted result and the original filters on return. | Playwright and local history |
-| Check a number and a combined response | Exercise all input rows and the exact-division zero case. Check all P03 choice combinations with a correct and incorrect capacity. Incomplete input creates no attempt. | Vitest evaluation table |
+| Check a number and a combined response | Exercise all input rows and the exact-division zero case. Check all P03 choice combinations with a correct and incorrect capacity. For 17, 18 and 19 seedlings require 18 spaces and No, Yes and No respectively. Repeat in all editions with spoken prompts. Incomplete input creates no attempt. | Vitest evaluation table |
 | Compare work on paper or in text | Try both modes, all three choices, a prior reveal, post-comparison edits and a canceled comparison. Preserve self-report and enforce the assistance rule. | Browser trace and recorded method |
 | Change language and retry a save | Keep the local draft separate. A stale delivery keeps its original language and applies once. An unavailable edition offers recovery. | QA09 and QA11 regression checks |
 | Inspect accessibility | Verify 320, 360, 768 and 944 CSS px, tablet rotation, 200% text, 44 × 44 CSS px targets, keyboard, touch and speech. Check reading order, zoom return and hidden answers. | QA02 and editorial review |

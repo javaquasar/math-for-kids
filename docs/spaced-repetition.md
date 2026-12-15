@@ -58,12 +58,24 @@ flowchart TD
 
 1. **Resolve state.** Reconcile pending work before offering a duplicate. Resume only a compatible activity revision, check and case. A learner may end the round without grading an unfinished card.
 2. **Choose the history.** For C01, C06, C08, C11 and C15 use learner, skill and active language. For the other ten cards use learner and skill across reviewed equivalents. Keep recognition and recall separate. Filter before counting, sorting or announcing work. A switch restores the matching draft and rebuilds the remaining list under [Stage 5](language-selection.md#switch-and-return).
-3. **Find a usable case.** Require the complete local variant and its ordered figures. Prefer a fresh case different from the last one assessed. Choose in authored order, then by stable case ID. A changed color or translated label does not make a case fresh. If no suitable case exists, offer guided review and leave the skill due. Skip blocked entries without spending a slot.
+3. **Find a usable case.** Require the complete local variant and its ordered figures. Require a fresh [equivalence group](data-model.md#learner-records) for new independent evidence. Exclude groups already worked through, assessed, helped or disclosed for this learner and skill in the applicable language scope. A matching unfinished response can resume with its original help. A correction or guided replay retains its status. Choose in authored order, then by stable case ID. A changed color or translated label does not make a case fresh. If no suitable case exists, offer guided review and leave the skill due. Skip blocked entries without spending a slot.
 4. **Select candidates.** Include scheduled dates on or before today, carried misses and same-round retries whose gap is complete. A miss replaces its old due entry. Use its original miss date for ordering until the retry is resolved. A new miss restarts the gap without restoring a used automatic return. Collapse duplicate routes and card references to one candidate per history key.
 5. **Order deterministically.** Oldest eligible date wins. On equal dates, take a pending retry first, then use stable skill ID and card ID in ascending order. For example, C12 (`digit-sum.compute`) precedes C04 (`division.explain-bound`) when both are regular reviews due on the same day. Keep a card already being answered in place. Rebuild the remaining choices after every committed answer, resume, date change or language change.
 6. **Offer new work last.** When no eligible review remains and there is room, let the learner finish or choose new material. Respect prerequisites as guidance. Return to due work when it becomes eligible. Keep the option to stop even if many items remain.
 
+**Case supply.** Before W11, validate each eligible path against the planned visits. Reserve distinct groups for teaching, first check, fresh retry and each independent review in the pilot horizon. For a first check, a fresh retry and four later reviews, budget six assessable groups beyond teaching. Use reviewed parameter variations or authored cases. Never reset exposure on a timer. If the pool runs out, keep the due state, explain the guided option and flag the gap for authoring. Adding a reviewed case restores availability without changing the original due date.
+
 **Queue example.** Suppose C06 in Ukrainian was missed on 1 May. Shared C04 is due on 1 May and C12 on 2 May. English C01 was due on 30 April. On 2 May a new Ukrainian round offers C06, C04, C12. A new English round from the same starting state offers C01, C04, C12. If the C04 diagram is missing only in English, that round offers C01 and C12. C04 remains due. A resumed C12 draft takes precedence over either list and cannot appear twice.
+
+## Protecting recall
+
+**Proposed pilot setting for W11.** When a recognition prompt, glossary, worked example or spoken explanation supplies the target word, record that presentation for the learner, term and current language. Include explicit text alternatives. Do not retain the word in the queue. Opening a menu or canceling before reveal has no effect. A repeated display of the same view during rendering is one presentation.
+
+Before offering independent recall of that term, require two different completed skill keys in the same language that do not supply the word, or the next local study day. A new presentation restarts the count. Apply this guard to the selection of a new recall case. A learner already answering a case can still finish it under the [assistance rules](#review-decisions). One committed response position counts once. Preserve the guard across Back, refresh, a new round and a switch away and back. Other languages neither inherit nor clear it. A correct answer on the disclosed case remains assisted even after the gap.
+
+Filter before sorting. Skip a waiting word and continue with other eligible work. If the learner directly opens it, offer unscored guided practice or return. A guided visit cannot change the date, consume a round slot or earn an achievement. A pending miss also needs its [retry conditions](#after-a-miss) to be met. Use the same intervening events for both rules where eligible. A new round can satisfy the miss rule while a recent word still waits.
+
+**Example.** C01 supplies the word. C06 immediately afterwards cannot award independent recall. Complete C04 and C05 with cues that do not name the word, then offer a fresh C06. If either explanation supplies the word again, restart the guard. Use the same rule for C11 and C15 when their own terms appear.
 
 ## After a miss
 
@@ -73,7 +85,7 @@ On C06, “quotient” is an understandable confusion. Point to the oranges outs
 
 ![Four consecutive checks. A missed C06 is followed by C04 with help and C12 independently. C06 then returns with four pairs of oranges and one left over.](assets/spaced-repetition/retry-path.png)
 
-The initial picture shows 14 oranges shared among three plates. The new cue shows nine shared among four. The word is still hidden. C04 and C12 have different targets, so both count toward the gap. C04 returns tomorrow. Independent recall on the fresh C06 case starts a three-day interval. This example starts with three eligible checks and finishes after four submissions.
+The initial picture shows 14 oranges shared among three plates. The new cue shows nine shared among four. The word is still hidden. C04 and C12 have different targets and neither supplies the word in this example, so both count toward the gap. C04 returns tomorrow. Independent recall on the fresh C06 case starts a three-day interval. This example starts with three eligible checks and finishes after four submissions.
 
 ```mermaid
 flowchart TD
@@ -91,7 +103,7 @@ flowchart TD
 
 - **Try again** reopens the current case. It keeps help and disclosure. A deliberate submission gets a new event ID and uses a slot. Correcting a just-seen case alone cannot advance the independent sequence. A correct answer with help schedules tomorrow. An unassisted correction before the gap leaves the fresh retry pending.
 - **Next card** leaves the retry waiting. Count distinct other skills with committed answers in this round after the miss, including assisted or missed attempts. Opening help, revisiting the same skill, failed saves and duplicate deliveries add nothing. For a term, only activity in its original language counts toward its gap. Keep shared mathematics gaps across equivalent views.
-- **Return later** if there is no fresh case, no room or a second miss on the automatic return. Never pad a short round with compulsory work. The next explicitly started round can offer the pending retry immediately, even on the same day. Pausing and reloading preserve the gap and the return count.
+- **Return later** if there is no fresh case, no room or a second miss on the automatic return. Never pad a short round with compulsory work. The next explicitly started round can offer the pending retry immediately, even on the same day, subject to the separate [word cue check](#protecting-recall). Pausing and reloading preserve the gap and the return count.
 - **Try saving again** repeats a delivery. Keep the same event, answer, time, language and outcome if already committed. It consumes no additional slot.
 
 ## Review decisions
@@ -140,7 +152,7 @@ This is the [Stage 1 walkthrough](learning-architecture.md#worked-learner-journe
 | Date | What happens | Expected state afterwards |
 | --- | --- | --- |
 | 1 May · day 0 | Explore equal sharing. Recognize the remainder independently in C01. | Exploration produces no event. Ukrainian C01 is due 4 May. |
-| 1 May | Answer C04 with a clue and C05 independently. Apply C05's method correctly again in early practice. | C04 is due 2 May. C05 stays at count 1, due 4 May. |
+| 1 May | Answer C04 with a clue and C05 independently, without seeing or hearing the target word on either check. Apply C05's method correctly again in early practice. | C04 is due 2 May. C05 stays at count 1, due 4 May. |
 | 1 May | Miss C06 and finish before a return. | Carry Ukrainian C06. No change to C01, C04, C05 or any other language. |
 | 2 May · day 1 | Resume review with fresh C06, then C04. Answer both independently. | Both are due 5 May at count 1. C01 and C05 remain due 4 May. |
 | 4 May · day 3 | Open C05 directly and answer a new case independently. | Count 2 schedules 11 May. C01 remains due. Returning to Today offers C01. |

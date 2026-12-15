@@ -52,7 +52,7 @@ A child should be able to study a picture, try a fresh question, ask for a clue 
 
 ![C10. Two rows of six tiles are filled and the third row is outlined. The child supplies the product and judges the fit. The explanation completes the rectangle.](assets/learning-cards/c10-method.png)
 
-**C10 · WorkedExampleCard.** Stop before the last step. Ask the child to calculate the product and decide whether the proposed rectangle uses every tile. The two controls express one verification of a factor pair.
+**C10 · WorkedExampleCard.** Stop before the last step. Ask the child to calculate the product and decide whether every cell is filled with exactly one tile and none remain outside. The two controls express one verification of a factor pair.
 
 - **Clue** — “Count one row. How many equal rows will there be?” Keep the unfinished row visible.
 - **Explanation** — Complete the third row and compare the product with the available total. In a contrasting case, propose the same rectangle with a different tile supply. Show the spare tiles or empty places explicitly.
@@ -156,7 +156,7 @@ flowchart TD
 | A clue or support link | Inline clue first. Open the linked step only on request. | Preserve card, case, response, help history, locale and origin. Restore focus to the response on return. |
 | Missing or retired ID | Explain the unavailable activity in the current language. Offer a valid lesson or the review list. | Avoid redirect loops, empty cards and invented attempts. |
 
-A **fresh case** changes the relevant quantities, arrangement or evidence while keeping the assessed skill. Recoloring a revealed picture or reordering the buttons alone is insufficient. Reuse an existing card ID with a distinguishable case ID. When no unseen case is ready, offer guided review or a return to the lesson. Do not claim independent mastery from replay.
+A **fresh case** changes the relevant quantities, arrangement or evidence while keeping the assessed skill. Recoloring a revealed picture or reordering the buttons alone is insufficient. Reuse an existing card ID with a distinguishable case ID. Apply the [equivalence rule](data-model.md#learner-records) across activities and revisions. Use the [C04 case sequence](implementation-readiness.md#first-lesson) for W05. When no unseen case is ready, offer guided review or a return to the lesson. Do not claim independent mastery from replay.
 
 ### Direct links and refresh
 
