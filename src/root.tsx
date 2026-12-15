@@ -1,8 +1,9 @@
 import "@fontsource-variable/nunito";
+import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
 import "./workbook.css";
 
-export default function App() {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -13,9 +14,21 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <Outlet />
+        {children}
         <Scripts />
       </body>
     </html>
   );
+}
+
+export function HydrateFallback() {
+  return (
+    <main className="workbook">
+      <p className="workbook-loading" role="status">Opening Math for Kids…</p>
+    </main>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
 }

@@ -19,7 +19,7 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
-The W01 client publishes only the cover. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
+The W01 client publishes the cover, its local assets and Nunito license, a recovery page and a revision marker. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
 
 ## Release path
 
@@ -54,10 +54,10 @@ The diagram summarizes the normal path. An error in any required step stops the 
 
 ## First activation
 
-The repository is `javaquasar/math-for-kids`. The project owner `javaquasar` controls the public site [Math for Kids](https://javaquasar.github.io/math-for-kids/). Pages uses the Actions source and the `github-pages` environment restricts deployments to the `main` branch. The stable CI check is `Verify W01`. The pinned action commits and runner are recorded in the workflow. The production queue retains pending deployments. Immediately before publication, a superseded candidate exits without deploying.
+The repository is `javaquasar/math-for-kids`. The project owner `javaquasar` controls the public site [Math for Kids](https://javaquasar.github.io/math-for-kids/). Pages uses the Actions source and the `github-pages` environment restricts deployments to the `main` branch. Branch protection requires the `Verify W01` status on an up-to-date branch for ordinary merges. Administrators retain their bypass. The pinned action commits and runner are recorded in the workflow. The production queue retains pending deployments. Immediately before publication, a superseded candidate exits without deploying.
 
 1. The owner changed the original private-repository decision during W01. Keep the public audience explicit and review [site visibility](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before any hosting change. Never include a child's records or unapproved materials.
-2. With publication authorized, select GitHub Actions as the Pages source. Restrict the `github-pages` environment to `main`. Use a stable required CI result for merges where repository rules permit it. Document any missing enforcement. Routine passing main pushes deploy automatically once enabled.
+2. With publication authorized, select GitHub Actions as the Pages source. Restrict the `github-pages` environment to `main`. Keep the required check name synchronized with the job name in the workflow. Routine passing main pushes deploy automatically once enabled.
 3. Choose compatible runner, Node, package manager, browser and action versions with the W01 lockfile. Record exact local commands and production output path. Review and pin action revisions. Give verification read access to repository contents only. Keep the deployment job separate from verification and dependent on the verified upload. Grant only that job `pages: write` and `id-token: write`. Use GitHub's [custom Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and its reported deployment URL.
 4. Demonstrate a pull request run with no release, a failing check that prevents publication and a successful main deployment with hosted evidence. If activation is unavailable, exercise the production files locally, report CI and CD separately and keep the live check open. Never label that state deployed.
 

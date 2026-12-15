@@ -1,8 +1,9 @@
-import { writeFile } from "node:fs/promises";
+import { copyFile, writeFile } from "node:fs/promises";
 import { base, output } from "../site.mjs";
 
 const revision = process.env.GITHUB_SHA ?? "local";
 if (!/^(local|[0-9a-f]{40})$/.test(revision)) throw new Error("Invalid build revision");
+await copyFile("node_modules/@fontsource-variable/nunito/LICENSE", output + "/nunito-license.txt");
 await writeFile(output + "/revision.txt", revision + "\n");
 // W01 publishes the root route only. Keep the 404 independent from hydration.
 await writeFile(output + "/404.html", `<!doctype html>

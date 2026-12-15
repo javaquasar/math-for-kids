@@ -1,11 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import { resolve, relative, sep } from "node:path";
-import { pathToFileURL } from "node:url";
 import { base, output } from "../site.mjs";
 
 export async function inspectClient() {
-  const required = new Set(["index.html", "404.html", "revision.txt"]);
+  const required = new Set(["index.html", "404.html", "revision.txt", "nunito-license.txt"]);
   const digest = createHash("sha256");
   const files = [];
   for (const name of (await readdir(output, { recursive: true })).sort()) {
@@ -32,4 +31,4 @@ export async function inspectClient() {
   return { files, sha256: digest.digest("hex") };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(await inspectClient());
+if (import.meta.main) console.log(await inspectClient());

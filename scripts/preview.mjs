@@ -13,7 +13,7 @@ for (const entry of await readdir(output, { recursive: true, withFileTypes: true
 const types = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
   woff2: "font/woff2", woff: "font/woff", svg: "image/svg+xml", png: "image/png", txt: "text/plain" };
 createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
+  const pathname = req.url.split("?")[0];
   if (pathname === base.slice(0, -1)) {
     res.writeHead(301, { Location: base }).end();
     return;

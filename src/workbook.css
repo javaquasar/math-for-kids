@@ -27,6 +27,17 @@ button {
   width: min(72rem, 100%);
   margin-inline: auto;
   padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 4vw, 2.5rem) 2rem;
+  overflow-wrap: anywhere;
+}
+
+.workbook-loading {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.125rem;
+  color: var(--action);
+  background: var(--paper);
+  font-weight: 850;
 }
 
 .workbook-header,
@@ -45,6 +56,7 @@ button {
 .workbook-label,
 .workbook-topic {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 0.75rem;
 }
@@ -91,7 +103,6 @@ button {
   align-items: stretch;
   gap: clamp(1rem, 4vw, 3rem);
   padding: clamp(0.75rem, 2vw, 1.25rem);
-  overflow: clip;
   border: 1px solid var(--rule);
   border-radius: 1.75rem;
   background: var(--paper);
@@ -206,6 +217,7 @@ button {
 
 .topic-preview ul {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   margin: 0.65rem 0 0;
   padding-inline-start: 1.25rem;
@@ -258,13 +270,36 @@ button {
 }
 
 @media (max-width: 45rem) {
+  .workbook {
+    padding-inline: min(1.5rem, 5vw);
+  }
+
+  .workbook-label,
+  .workbook-topic {
+    gap: min(0.75rem, 4vw);
+  }
+
+  .workbook-mark,
+  .topic-icon {
+    width: min(2.5rem, 12.5vw);
+    height: min(2.5rem, 12.5vw);
+  }
+
+  .workbook-mark svg,
+  .topic-icon svg {
+    width: min(1.5rem, 7.5vw);
+    height: min(1.5rem, 7.5vw);
+  }
+
   .cover {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    padding-inline: min(0.75rem, 3.75vw);
   }
 
   .cover-copy {
-    padding: 1.25rem 0.75rem 0.5rem;
+    padding-block: 1.25rem 0.5rem;
+    padding-inline: min(0.75rem, 3.75vw);
   }
 
   .cover h1 {
@@ -277,5 +312,27 @@ button {
 
   .cover-description {
     margin-block: 0.875rem 1rem;
+  }
+
+  .topic-toggle {
+    gap: min(0.625rem, 3vw);
+    padding-inline: min(1.125rem, 5vw);
+  }
+
+  .topic-toggle svg {
+    width: min(1.25rem, 6.25vw);
+    height: min(1.25rem, 6.25vw);
+  }
+
+  .topic-preview {
+    padding-inline: min(1.125rem, 5vw);
+  }
+
+  .topic-preview ul {
+    padding-inline-start: min(1.25rem, 6.25vw);
+  }
+
+  .workbook-note {
+    padding-inline: min(0.5rem, 2.5vw);
   }
 }
