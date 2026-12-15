@@ -258,4 +258,4 @@ These are design scenarios for the [implementation milestones](implementation-pl
 | Compare an open solution or request a hint | Self-assessed and assisted evidence remain distinguishable. | 7 |
 | Reorder content and resume | Earlier history stays attached to the same skills and the learner returns to the saved step where available. | 8 and 9 |
 
-The next design milestone can use the division journey for the lesson, recall card, and worked-solution layouts. Session length, the exact retry gap, day boundaries, and detailed answer formats remain [implementation decisions](implementation-plan.md#decisions-for-implementation).
+The [Stage 2 design studies](design-system.md#one-idea-across-three-screens) apply this journey to a lesson, a recall card and a worked solution. The [review checklist](design-system.md#review-checklist) tracks visual and interaction checks across milestones. Session length, the exact retry gap, day boundaries, and detailed answer formats remain [implementation decisions](implementation-plan.md#decisions-for-implementation).

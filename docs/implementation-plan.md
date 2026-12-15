@@ -31,15 +31,22 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 2. Design system
 
-- Establish type, spacing, color, illustration, math notation, and feedback patterns for ages 8–12. Map the design to Tailwind CSS styles, Radix UI Primitives, and KaTeX notation.
-- Use the [division walkthrough](learning-architecture.md#worked-learner-journey) to prototype a lesson, a recall card, and a worked solution on a narrow phone and a tablet. Include a friendly guide, hints, retries, and reduced-motion states.
-- Define how the same mathematical object is represented across languages and how learners can use models without dragging.
+**Design specification** — The [design system](design-system.md) applies the [division walkthrough](learning-architecture.md#worked-learner-journey) to a child-friendly workbook. The seven static studies cover all three pilot models. Live accessibility checks and learner observations follow during implementation and pilot review.
 
-**Acceptance** — A child can locate the main action, identify the objects being compared, and ask for help. Review all three languages for legibility, focus order, touch target size, and cues that work without color.
+| Design question | Specification |
+| --- | --- |
+| What does the child see while learning, recalling and checking a method? | [Lesson](design-system.md#lesson), [recall card](design-system.md#recall) and [worked solution](design-system.md#worked-solution) on phone and tablet |
+| How do we keep controls and math readable? | [Visual foundations](design-system.md#visual-foundations) and [layout and focus](design-system.md#layout-and-focus) |
+| What does each card show before and after the answer? | [Seven card patterns](design-system.md#card-patterns) and [help and feedback](design-system.md#help-and-feedback) |
+| How can learners explore without dragging or animation? | [Three visual models](design-system.md#three-visual-models) and [notation and motion](design-system.md#notation-and-motion) |
+| How does a picture keep its meaning across languages? | [Languages and illustrations](design-system.md#languages-and-illustrations) with a three-language retry example |
+| Which tools implement each behavior? | [Implementation handoff](design-system.md#implementation-handoff) and [technology stack](technology-stack.md) |
+
+**Acceptance** — Trace one quantity from the illustration to the equation, compare the still states, and check that recall hides the answer. Review text, touch targets, focus order and cues that work without color in all three languages. Use the [review checklist](design-system.md#review-checklist) to verify with children that they can find the main action, identify the relevant objects and request help. Record observed difficulties during the pilot.
 
 ## 3. Learning cards
 
-- Build the React and TypeScript application shell using React Router in Framework Mode with Vite and SPA output. Add the first Learn and Review routes.
+- Build the React and TypeScript application shell using React Router in Framework Mode with Vite and SPA output. Add the first Learn and Review routes using the [shared layout and focus order](design-system.md#layout-and-focus).
 - Load versioned JSON and validate its structure with Zod. Add Vitest checks for the content rules and a Playwright check for a direct visit and refresh on a nested route in the static build.
 - Support term, rule, formula, method, comparison, common-mistake, and mathematical English cards.
 - Prepare the pilot's 10 terms, 5 rules, and 15 cards. Link prompts to visual explanations and independent checks.
@@ -100,6 +107,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Decision | Resolve before |
 | --- | --- |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
+| Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Compatible tool versions, package manager, and lockfile | First application code |
 | Translation review process and glossary conventions | Multilingual learning |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |

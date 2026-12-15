@@ -80,6 +80,8 @@ An InteractiveModel takes parameters from the activity. Reuse a model across les
 
 ### Visual and interaction guidelines
 
+The [Stage 2 design system](design-system.md) specifies the [card patterns](design-system.md#card-patterns), [visual models](design-system.md#three-visual-models) and [help states](design-system.md#help-and-feedback). Its [phone and tablet studies](design-system.md#one-idea-across-three-screens) follow the same quantity from picture to equation. Use the [language and illustration rules](design-system.md#languages-and-illustrations) to choose which labels and descriptions a learner can access before reveal.
+
 - Use an illustrated workbook style with a light background, a few soft accent colors, large rounded type, and distinct mathematical symbols. Keep the same quantity identifiable through labels, shape, and color.
 - Place the diagram, labels, and active step together. Let a learner change one quantity and see the objects and notation update together. Provide a reset action and a readable static equivalent.
 - Use short, replayable motion to show a mathematical change. Respect reduced motion. Give each diagram a localized text alternative that preserves the challenge before the reveal.
