@@ -4,9 +4,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W01–W03 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. W03 validates an original English [Sharing package](data-model.md#sharing-package) before every production build. Editorial approval, learner-facing lessons and observation are pending. Stage 9 remains a separate owner decision.
+**W01–W04 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. W03 validates an original English [Sharing package](data-model.md#sharing-package) before every production build. W04 opens the [English development preview](information-architecture.md#published-walkthrough) with one lesson step and an unscored card. Human pilot review, interactive checks and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W04 is next in the sequence and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W05 is next in the sequence and requires separate authorization.
 
 ## Design backlog
 
@@ -206,11 +206,11 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
-| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. Confirm the [candidate and reviewers](implementation-readiness.md#first-lesson) before exposing any lesson at W04. |
+| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. W04 opens only S, its rule and the A prompt after [internal preview review](implementation-readiness.md#first-lesson). Obtain further review before expanding the selection. |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |
-| Final route names and shell navigation on narrow and wide layouts | W04, before publishing links |
+| Final route names and shell navigation on narrow and wide layouts | Resolved for the [W04 walkthrough](information-architecture.md#published-walkthrough). Revisit when adding more learner areas. |
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |

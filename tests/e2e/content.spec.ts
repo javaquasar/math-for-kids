@@ -2,21 +2,33 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { sharingSchema } from "../../src/content/sharing-schema";
 
-test("decodes all six original figures without publishing lesson files", async ({ page, request }) => {
+test("publishes only the two approved figures and keeps package files private", async ({ page, request }) => {
   const pkg = sharingSchema.parse(JSON.parse(await readFile("content/sharing.json", "utf8")));
-  expect(pkg.assets).toHaveLength(6);
+  const publicAssets = ["media/s.svg", "media/a.svg"];
+  expect(pkg.assets.map((asset) => asset.relativePath)).toEqual(expect.arrayContaining(publicAssets));
+  await page.goto("./");
   for (const asset of pkg.assets) {
     await test.step(asset.relativePath, async () => {
       const bytes = await readFile("content/" + asset.relativePath);
+      const response = await request.get(asset.relativePath);
+      const published = publicAssets.includes(asset.relativePath);
+      if (published) {
+        expect(response.status()).toBe(200);
+        expect(response.headers()["content-type"]).toMatch(/^image\/svg\+xml\b/);
+        expect(await response.body()).toEqual(bytes);
+      } else {
+        expect(response.status()).toBe(404);
+      }
       const size = await page.evaluate(async src => {
         const image = new Image();
         image.src = src;
         await image.decode();
         return [image.naturalWidth, image.naturalHeight];
-      }, "data:image/svg+xml;base64," + bytes.toString("base64"));
+      }, published ? response.url() : "data:image/svg+xml;base64," + bytes.toString("base64"));
       expect(size).toEqual([asset.width, asset.height]);
-      expect((await request.get(asset.relativePath)).status()).toBe(404);
     });
   }
-  expect((await request.get("content/sharing.json")).status()).toBe(404);
+  for (const path of ["sharing.json", "review.json", "content/sharing.json", "content/review.json"]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });

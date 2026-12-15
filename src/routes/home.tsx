@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import workbookIllustration from "../media/workbook-cover.svg";
-import { Button, MotionSettings } from "../ui";
+import { Button } from "../ui";
+import { PageLink, Settings } from "../navigation";
 import { PatternPreview } from "../pattern-preview";
 
 const topics = [
@@ -11,7 +12,6 @@ const topics = [
 
 export default function Home() {
   const [preview, setPreview] = useState(false);
-  const [still, setStill] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const returning = useRef(false);
 
@@ -23,7 +23,7 @@ export default function Home() {
   }, [preview]);
 
   return (
-    <div data-still={still}>
+    <>
       <div className={preview ? "activity-page" : "workbook"}>
         <header className="workbook-header">
           {preview ? (
@@ -48,7 +48,7 @@ export default function Home() {
           )}
           <div className="workbook-options">
             {!preview && <span className="workbook-edition">Pilot preview</span>}
-            <MotionSettings still={still} onStillChange={setStill} />
+            <Settings />
           </div>
         </header>
 
@@ -57,7 +57,7 @@ export default function Home() {
           {!preview && <Cover trigger={trigger} onTry={() => setPreview(true)} />}
         </main>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -72,14 +72,15 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             A picture-first workbook for exploring numbers, patterns, and why rules work.
           </p>
           <div className="cover-actions">
-            <Button ref={trigger} onClick={onTry}>
-              Try the workbook
+            <PageLink id="explore" to="/learn" className="wb-button explore-link" data-variant="primary">
+              Explore lessons
               <svg className="nav-arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h16m-7-7 7 7-7 7" />
               </svg>
-            </Button>
+            </PageLink>
+            <Button ref={trigger} variant="secondary" onClick={onTry}>Try the workbook</Button>
             <Button
-              variant="secondary"
+              variant="quiet"
               className="topic-toggle"
               type="button"
               aria-expanded={topicsOpen}
@@ -99,7 +100,7 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             hidden={!topicsOpen}
           >
             <h2 id="topics-heading">Topics in the workbook</h2>
-            <p>These lessons are in development.</p>
+            <p>Start with Sharing. More lessons are on the way.</p>
             <ul>
               {topics.map((topic) => <li key={topic}>{topic}</li>)}
             </ul>
@@ -122,7 +123,7 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
           </span>
           <div>
             <p>First topic</p>
-            <p>Divisibility and remainders</p>
+            <p>Equal groups and patterns</p>
           </div>
         </div>
         <p>For ages 8–12</p>

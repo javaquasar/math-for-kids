@@ -8,8 +8,14 @@ const digest = z.string().regex(/^[a-f0-9]{64}$/);
 const review = z.strictObject({
   releaseId: z.string().min(1), locale: z.literal("en"), packageSha256: digest,
   media: z.record(z.string(), digest),
-  // W04 will define the first routable entry after editorial approval.
-  published: z.tuple([]),
+  // A single, explicit development preview. Never infer scope from file availability.
+  published: z.tuple([z.strictObject({
+    scope: z.literal("unscored-preview"), releaseId: z.literal("sharing-en-v1"), locale: z.literal("en"),
+    topicId: z.literal("divisibility"), lessonId: z.literal("sharing"), stepId: z.literal("another-round"),
+    studyId: z.literal("S"), cardId: z.literal("C04"), revision: z.literal(1),
+    caseId: z.literal("A"), phase: z.literal("prompt"),
+    reviewers: z.tuple([z.literal("math-architect"), z.literal("math-reviewer")]),
+  })]),
 });
 
 function readText(root: string, relative: string, where: string) {
@@ -49,5 +55,10 @@ export function loadSharing(root: string) {
       sha(source) !== manifest.packageSha256) {
     throw new Error(result.releaseId + ": package or edition differs from review.json");
   }
-  return result;
+  const [preview] = manifest.published;
+  if (preview.releaseId !== result.releaseId || preview.topicId !== result.topic.id ||
+      preview.lessonId !== result.lesson.id || preview.stepId !== result.lesson.steps[0].stepId) {
+    throw new Error("Published preview does not match the reviewed lesson");
+  }
+  return { ...result, preview };
 }

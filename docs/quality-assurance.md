@@ -36,9 +36,15 @@ Use `npm run check:content` for the [Sharing package](data-model.md#sharing-pack
 - [Graph checks](../tests/unit/graph.test.ts) report repeats, unresolved prerequisites and the complete cycle path.
 - [Answer checks](../tests/unit/answers.test.ts) cover choice membership and twelve C06 definitions across two revisions, two cases and three locales. A missing current definition fails even when an older one exists.
 - [Sharing checks](../tests/unit/sharing.test.ts) cover order, ownership, range, equivalence, disclosure, review and correction. A subprocess runs the real gate with a temporary copy missing the second drawing. Its error identifies `C04@1/another-round/en/A/explanation/figure 2` and `media/a-final.svg`.
-- [Browser checks](../tests/e2e/content.spec.ts) decode every candidate SVG and verify dimensions. Candidate media and JSON must remain unavailable as public lesson files in W03.
+- [Browser checks](../tests/e2e/content.spec.ts) decode the two published SVGs over HTTP, verify that the four remaining paths return 404, and decode those four from local test bytes. Check dimensions for all six. Only the S and A pictures are public in W04. The source JSON, fresh case, guided contrast and corrected figures stay out of the Pages directory.
 
-Human editorial sign-off is still open. Validate on-site routes in W04 and recovery after a failed image request when the interactive card arrives.
+## Navigation and recovery
+
+The [QA04 navigation suite](../tests/e2e/navigation.spec.ts) checks direct entry and reload for all five [W04 paths](information-architecture.md#published-walkthrough), slash normalization, wrong-case names and missing routes. On C04 inspect rendered text, accessibility output, HTML and loaded scripts for disclosures. Force the first image request to return 404 and retry it. Only the original proposal should appear.
+
+The [return checks](../tests/e2e/return.spec.ts) exercise an expanded rule on a short phone screen, focus, scroll, the cover draft, motion preferences and stale in-app history. Repeat keyboard navigation after text enlargement and rotation. [Artifact tests](../tests/unit/static-routes.test.ts) exercise isolated packaging failures. [Hosted smoke checks](../scripts/smoke.mjs) repeat both detail visits, reloads and image decoding after the served SHA matches.
+
+Human pilot approval and real-device assistive technology checks remain open. W05 must repeat the scenarios with a response and a clue.
 
 ## Delivery checks
 

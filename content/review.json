@@ -1,7 +1,7 @@
 {
   "releaseId": "sharing-en-v1",
   "locale": "en",
-  "packageSha256": "0c817b51468b60bc480c532d6379d2388d5a828760594a3db407b7d1a758c0fd",
+  "packageSha256": "c32414daaf5a2d9174abee0260943fd12c1f6cccd92860a3f32f62c990251da6",
   "media": {
     "media/s.svg": "6baf5a410e4e42c75da3f2151747f1226a809bdba415a2b40b57d76f6f5eb490",
     "media/a.svg": "b1566579ee373e592651f3b1028b92ac4e04deb87a16d636849e2432a040ed28",
@@ -10,5 +10,23 @@
     "media/a-final.svg": "03e6127693dfdc00b7989e6c6598bc4c57835cddf8a229049dbca2a0862ea70c",
     "media/b-final.svg": "661e7a931061ece6bf86b15bbe059cd4f558af8406b6f1d7646784e0626c5f7b"
   },
-  "published": []
+  "published": [
+    {
+      "scope": "unscored-preview",
+      "releaseId": "sharing-en-v1",
+      "locale": "en",
+      "topicId": "divisibility",
+      "lessonId": "sharing",
+      "stepId": "another-round",
+      "studyId": "S",
+      "cardId": "C04",
+      "revision": 1,
+      "caseId": "A",
+      "phase": "prompt",
+      "reviewers": [
+        "math-architect",
+        "math-reviewer"
+      ]
+    }
+  ]
 }

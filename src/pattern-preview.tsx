@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityCard, Button, Feedback, TextField } from "./ui";
 
 const shapes = ["Star", "Circle", "Triangle"] as const;
@@ -61,12 +61,24 @@ function Sketchbook({ shape, title }: { shape: Shape; title: string }) {
   );
 }
 
-export function PatternPreview({ open }: { open: boolean }) {
+function usePatternDraft() {
   const [shape, setShape] = useState<Shape>("Star");
   const [title, setTitle] = useState("");
   const [hint, setHint] = useState(false);
   const [error, setError] = useState(false);
   const [finished, setFinished] = useState(false);
+  return { shape, setShape, title, setTitle, hint, setHint, error, setError, finished, setFinished };
+}
+
+const Draft = createContext<ReturnType<typeof usePatternDraft> | null>(null);
+
+export function PatternSession({ children }: { children: ReactNode }) {
+  const draft = usePatternDraft();
+  return <Draft.Provider value={draft}>{children}</Draft.Provider>;
+}
+
+export function PatternPreview({ open }: { open: boolean }) {
+  const draft = useContext(Draft);
   const heading = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const edit = useRef<HTMLButtonElement>(null);
@@ -75,7 +87,8 @@ export function PatternPreview({ open }: { open: boolean }) {
     if (open) heading.current?.focus();
   }, [open]);
 
-  if (!open) return null;
+  if (!open || !draft) return null;
+  const { shape, setShape, title, setTitle, hint, setHint, error, setError, finished, setFinished } = draft;
   return (
     <form onSubmit={event => {
       event.preventDefault();

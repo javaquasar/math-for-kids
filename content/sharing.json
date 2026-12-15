@@ -1,6 +1,15 @@
 {
   "schemaVersion": 1,
   "releaseId": "sharing-en-v1",
+  "guide": {
+    "locale": "en",
+    "revision": 1,
+    "goal": "Can everyone get the same amount? Explore how many oranges are left over.",
+    "prerequisite": "It helps to know how to count in equal groups.",
+    "question": "Can we give everyone one more?",
+    "ruleTitle": "The remainder rule",
+    "review": "Look at a new picture and decide if the sharing is finished."
+  },
   "topic": {
     "id": "divisibility",
     "revision": 1,
