@@ -127,6 +127,12 @@ The [Stage 2 design system](design-system.md) specifies the [card patterns](desi
 - In tablet layouts, keep the current illustration and large controls within reach in portrait and landscape. Use story illustrations and a friendly guide to connect objects to the concept. After a mistake, offer one specific clue and let the learner retry or pause.
 - Let learners revisit earned achievements from My progress. Tie each achievement to a learning action, such as explaining a rule or applying it independently. Link it to the relevant topic on the map.
 
+### Progress and motivation
+
+[Stage 8](progress-and-motivation.md) uses confirmed attempts, their assessment methods and the existing review queue. The Learning Engine determines eligible skills and [earned achievements](progress-and-motivation.md#achievements). The session coordinator restores the caller after practice. The interface displays one next action, a skill map and dated evidence. Opening a record never recalculates a grade or commits an attempt.
+
+Use a neutral display label when a topic name could reveal a word. Review the [language switch example](progress-and-motivation.md#language-and-privacy) for how the same mathematics date can accompany different word histories. Treat incomplete saves and unavailable cases separately from a first visit.
+
 ## Content and learning records
 
 The [logical data model](data-model.md) defines required fields, references, uniqueness and write behavior for these records. Separate versioned teaching material from each learner's activity. Give reusable content stable IDs that survive translation and reordering.
@@ -148,6 +154,7 @@ The [logical data model](data-model.md) defines required fields, references, uni
 | Attempt | Records a unique event ID, activity ID, assessed skill, attempted language, time, outcome, and help used. |
 | Mastery | Summarizes evidence per learner and skill. Term recognition and recall also include the selected locale. |
 | ReviewSchedule | Uses the same key as mastery. Today selects eligible activities in the active language only. |
+| Achievement | Links the first qualifying committed event to a learning action, skill and applicable language. Rebuild from history without advancing the schedule. |
 
 A problem can involve several skills. Each check identifies the skill it actually assesses. An open-ended failure alone cannot identify which prerequisite needs practice. Offer a short diagnostic check before changing prerequisite mastery.
 

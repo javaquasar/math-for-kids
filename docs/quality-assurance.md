@@ -18,7 +18,7 @@ This plan defines future verification for the pilot. The repository currently co
 | QA10 | Reproduce the [dated journey](spaced-repetition.md#worked-learner-journey) and [queue checks](spaced-repetition.md#acceptance-checks) with a controllable clock. Include round limits, early and late practice, misses, help and midnight. | Day 0 C04 returns on day 1. Independent C05 is due on day 3. Early success leaves it there. Success at the due review moves it to day 10. C06 changes only the active language's term history. | Vitest timelines with explicit time zone, policy version and local date boundary. |
 | QA11 | Exercise [save recovery](spaced-repetition.md#saving-and-recovery) before staging, during commit and after lost confirmation. Race two tabs, reload and migrate an earlier store. | No partial progress. The same event contributes one attempt and consumes at most one round slot. A new deliberate submission has a new ID. Recover the saved language, matching draft or committed result. A delayed write keeps its attempted locale. | Storage integration tests and Playwright reload traces. |
 | QA12 | Follow the [Stage 7 scenarios](problem-practice.md#acceptance-checks) from filtered results through a set, a visual rule and Challenges. Break a required picture. Compare written and paper solutions. | Preserve work, figure order, filters and list position. Block incomplete cases. Distinguish format errors, misses and self-assessment. A combined check contributes one outcome. | Vitest input table, media validation and browser traces with newly authored examples. |
-| QA13 | Open progress with no history, then after a mathematical success and a term miss. | First use offers a meaningful start. Later the child can distinguish the two histories and navigate to the correct skill. | Browser evidence and learner observation. |
+| QA13 | Run the [progress checks](progress-and-motivation.md#acceptance-checks) with empty, interrupted and returning histories. Review a word and return. Replay an event and change language. | Distinct skill histories, accurate dates, safe labels, visible self-check method and one achievement per qualifying action and skill. A child can explain what changed and where to stop. | Deterministic histories, browser traces and separate [pilot observations](progress-and-motivation.md#pilot-observation). |
 | QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
 
 ## What counts as complete
@@ -29,6 +29,8 @@ This plan defines future verification for the pilot. The repository currently co
 - **Import** — QA14 is a separate acceptance decision. A passing pilot does not authorize collection work.
 
 ## Pilot review
+
+Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) from the first lesson through a delayed return. Keep simulated dates for navigation tests separate from genuine recall observations. Record what to keep, revise and retest or investigate further before adding a topic. An unobserved task stays unverified.
 
 Observe children in the intended age range using a first lesson, an unseen check and a return visit. Give one goal at a time. Ask “Where would you start?”, “Can you show why that works?” and “What would you practise next?” Wait for the first action before offering a clue.
 

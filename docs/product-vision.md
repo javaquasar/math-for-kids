@@ -31,6 +31,6 @@ The [worked learner journey](learning-architecture.md#worked-learner-journey) is
 
 Observe the first action before coaching. Ask the child to find help, explain a change, try a different case and later find the skill again. Record the screen, language, device, what the child did unaided, the support used and what they could explain. Use anonymous observation notes. The pilot needs no tracking service.
 
-Treat a leaked answer, a misleading mathematical picture, lost work on a supported return path or a language change that alters credit as a release issue. Investigate repeated hesitation even when the final answer is correct. The [quality plan](quality-assurance.md#pilot-review) specifies how to record and retest a finding.
+Treat a leaked answer, a misleading mathematical picture, lost work on a supported return path or a language change that alters credit as a release issue. Investigate repeated hesitation even when the final answer is correct. Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) alongside the [quality plan](quality-assurance.md#pilot-review) to record and retest a finding. Ask children what an achievement represents and whether they still feel comfortable using a hint.
 
 Before adding another topic, review the evidence for comprehension, recall, transfer and independent navigation. Record which decisions worked, which need revision and which remain untested. Completion counts alone cannot establish that the learner understood the rule.

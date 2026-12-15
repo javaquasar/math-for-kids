@@ -93,6 +93,7 @@ A shared illustration has one asset identity and any number of explicit uses. A 
 | Pending submission | Event ID, unique active response position within a session | Frozen input, target and revision, help, attempted locale, original UTC instant, time zone, study date and policy version. Keep until the result is committed. |
 | Draft | Learner, activity kind, ID and revision, check, case and locale | Response fields, hint IDs, answer exposure and last edit instant. For open work retain the comparison phase, original response or paper indicator, prior help and pending choice. Keep linguistic drafts separate. Restore only a matching revision and locale. |
 | Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome, event instant, time zone, study date, policy version and resulting review decision. Retain the session and response position for guided work. Keep the declared choice on a self-assessed result. Never label it as automatically verified. |
+| Evidence context | Committed event ID | Application order within the skill history, fresh case status, eligibility, due status, prior schedule reference when present and achievement rule version. Capture the decision context in the attempt transaction. |
 | Mastery | Learner, skill and applicable locale | Independent sequence count, latest outcome and last applied event ID. Preserve historical attempts. |
 | Review schedule | Same key as mastery | Either a local due date or a pending retry. Keep policy version and interval position consistent with mastery. For a retry retain the miss date, originating round if any, latest miss event and distinct intervening keys. |
 
@@ -101,6 +102,12 @@ The five terminology checks C01, C06, C08, C11 and C15 use a locale in the histo
 A [language switch](language-selection.md#switch-and-return) restores that locale's response and help. Keep request identity and pending choice in the open session. Discard outdated results. A failed preference write leaves the active view usable and the last saved choice unchanged. Retry only the latest confirmed choice.
 
 Keep committed model values separate from a proposed answer. For a shared mathematical check, retain whether any equivalent view provided assistance or disclosed the answer for this learner, activity revision, check and case. This prevents a switch from granting independent credit after a reveal. Do not copy the revealed text across languages. Use a fresh case for new independent evidence.
+
+### Progress and achievements
+
+Build [skill details](progress-and-motivation.md#evidence-and-labels) from the current learner, skill and applicable locale. Reuse the Stage 6 eligibility decision. Group by the skill's home lesson. A problem placement, collection or term mention never creates an extra skill row. Keep the public route key independent of answer-bearing names. Preserve the caller, scope, focused row and scroll anchor through a review.
+
+An [achievement](progress-and-motivation.md#achievements) derives from the first qualifying event in application order. Its identity combines learner, achievement kind, skill and applicable locale. Keep the source event ID, original study date and rule version. A cached view can be discarded and rebuilt without replaying submissions. Do not infer missing historical context from the current date or promote a self-assessment to automatic evidence.
 
 ## Writes and revisions
 

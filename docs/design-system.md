@@ -217,6 +217,10 @@ flowchart TD
 
 The PNGs on this page are documentation illustrations. They contain example text and controls for visual comparison. Future lesson figures need separate localized text, semantic controls and reviewed descriptions.
 
+## Progress screens
+
+Use the [Stage 8 overview and map](progress-and-motivation.md#skill-map) to separate recent evidence from the next opportunity. Pair each icon with a text label. Avoid an aggregate score, a row of locked awards or a countdown. Keep achievement art decorative and attach the action and skill link in readable text. Check the [review return](progress-and-motivation.md#review-and-return) for focus restoration and the [localized study](progress-and-motivation.md#language-and-privacy) for long labels and recall safety.
+
 ## Implementation handoff
 
 | Responsibility | Planned tool or owner | Design invariant |

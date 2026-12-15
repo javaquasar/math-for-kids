@@ -16,6 +16,7 @@
 | What may a child see or change? | [Design system](docs/design-system.md), [learning cards](docs/learning-cards.md) and [interactive models](docs/interactive-models.md) |
 | How should a switch, missing edition or glossary lookup behave? | [Language selection](docs/language-selection.md) and [evidence after a change](docs/language-selection.md#evidence-after-a-change) |
 | How should a problem keep its place, illustrations and assessment method? | [Problem practice](docs/problem-practice.md), [figure ownership](docs/problem-practice.md#figure-ownership-and-recovery) and [self-assessment](docs/problem-practice.md#comparing-an-explanation) |
+| How should progress reflect evidence and support the next visit? | [Progress and motivation](docs/progress-and-motivation.md), [achievement rules](docs/progress-and-motivation.md#achievements) and [pilot observation](docs/progress-and-motivation.md#pilot-observation) |
 | What proves the change works? | [Quality assurance](docs/quality-assurance.md) |
 
 ## Scope and language
@@ -31,6 +32,7 @@
 - Keep teaching material in reviewed content records outside React components. Use the same values for drawings, notation and spoken descriptions. Apply the [card visibility rules](docs/interactive-models.md#card-visibility) before exposing any channel.
 - Use the PNG studies as visual references. Build real accessible controls and localized diagrams when implementation is requested. Never present a screenshot as a working interface.
 - Preserve published semantic IDs across revisions, translations and collection positions. Keep the attempted locale on every attempt. Deduplicate delivery retries by event ID. Follow the [data model](docs/data-model.md) for revisions, drafts and writes.
+- Derive progress and achievements from confirmed evidence. Preserve the assessment method and language scope. Keep recall answers out of progress labels, links, illustrations and speech. Do not claim a child understood a skill from a completion count.
 
 ## Problem collection
 

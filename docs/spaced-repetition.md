@@ -148,6 +148,8 @@ This is the [Stage 1 walkthrough](learning-architecture.md#worked-learner-journe
 
 ## Pause and finish
 
+[My progress](progress-and-motivation.md#skill-map) uses the same eligible history keys before the round limit. Returning from a skill review refreshes the map only after a confirmed save. Preserve any remaining round budget and the gap for a waiting retry.
+
 ![A saved pause offers Resume. One completion screen leaves two cards waiting. Another names the next date when no more reviews are due.](assets/spaced-repetition/pause-and-finish.png)
 
 - **Pause** saves the origin, step, committed quantities, exact draft, help, focus target and round state. Show “Your place is saved” only after confirmation. A matching resume restores the same remaining budget. A changed revision follows the [revision policy](learning-architecture.md#revision-policy).

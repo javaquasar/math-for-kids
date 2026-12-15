@@ -4,7 +4,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–7 have detailed design specifications and static studies. Stage 8 defines expected outcomes and still needs detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
+**Current work is documentation only.** Stages 1–8 have detailed design specifications and static studies. Application implementation, editorial review, live verification and observation with children are pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
 
@@ -17,9 +17,9 @@ The following work can proceed in documentation without creating an application 
 | 1 | [Language selection, Stage 5](language-selection.md) | Design documented. Confirm the first-visit suggestion and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | Design documented. Confirm round limits, retry gap and calendar settings for W11. Review the proposed pace with children during the pilot. |
 | 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
-| 4 | Progress and motivation, Stage 8 | Specify empty and returning states, skill histories, useful achievements and the learner observation protocol. |
+| 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
-| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Complete visual studies for topic map and detail, reference library, progress and settings. Include phone and tablet states, empty views and recovery. |
+| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. Complete visual studies for Learn topic navigation, the reference library and settings. Include phone and tablet states, empty views and recovery. |
 | 7 | [Data model](data-model.md) | Check field requirements and identity rules against every proposed screen, revision, answer method and failure path. |
 | 8 | [Quality assurance](quality-assurance.md) | Map final acceptance scenarios to checks and specify the evidence to collect before release. |
 | 9 | [Implementation roadmap](implementation-roadmap.md) | Reconcile dependencies, verify the first lesson boundary and keep import outside ordinary delivery. |
@@ -175,11 +175,20 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 8. Progress and motivation
 
-- Build My progress with a topic map, next reviews, and achievements tied to observable learning actions.
-- Show where the learner can practise a skill again. Display shared mathematical understanding and term progress for the selected language separately.
-- Walk through the complete pilot with learners in the target age range. Observe where they hesitate, request help, or misread a diagram.
+**Design specification** — [Progress and motivation](progress-and-motivation.md) describes the map, evidence, next actions and observation protocol. Seven static studies and four diagrams illustrate the proposed behavior. Dates and outcomes are examples. Pilot findings are still pending.
 
-**Acceptance** — A learner can identify a skill to revisit, complete a short review, and explain what changed on the progress screen. Record pilot findings and decide which visual patterns and intervals to revise before adding another topic.
+| Question | Specification |
+| --- | --- |
+| What can a new or returning learner do? | [My progress](progress-and-motivation.md#my-progress) and [first visit and interruptions](progress-and-motivation.md#first-visit-and-interruptions) |
+| Which skill changed and how do we know? | [Skill map](progress-and-motivation.md#skill-map), [history and self-assessment](progress-and-motivation.md#history-and-self-assessment) and [worked example](progress-and-motivation.md#worked-example) |
+| How can a child revisit a word without seeing the answer? | [Review and return](progress-and-motivation.md#review-and-return) and [language and privacy](progress-and-motivation.md#language-and-privacy) |
+| What deserves recognition and how can we evaluate the design? | [Achievements](progress-and-motivation.md#achievements), [pilot observation](progress-and-motivation.md#pilot-observation) and [acceptance checks](progress-and-motivation.md#acceptance-checks) |
+
+1. In W13 use confirmed history and Stage 6 eligibility for the overview, all 15 skill rows and the return from review. Keep mathematics separate from the five word skills in the selected language. Preserve the method on every result.
+2. Connect action-based achievements to their evidence and skill. Check waiting retries, early practice, stale records, interrupted saves, duplicate delivery and language changes. Verify accessible labels before recall.
+3. In W14 observe first use, help, a fresh problem and a delayed return with children aged 8–12. Record anonymous findings and retest revised cases. Keep simulated dates separate from real delayed recall.
+
+**Acceptance** — A child can find a skill to revisit, complete a short review, explain what changed and stop. Record which visual patterns and intervals to keep, revise or investigate before adding another topic. A release decision leaves Stage 9 subject to separate authorization.
 
 ## 9. Collection import
 
@@ -201,5 +210,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
 | Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap and local dates | W11, before implementing the versioned policy |
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
+| Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
+| Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
 | Static hosting provider and fallback for direct route visits | First hosted pilot |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

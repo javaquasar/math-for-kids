@@ -86,6 +86,8 @@ flowchart TD
 
 ## Skill evidence
 
+The [Stage 8 map](progress-and-motivation.md#skill-map) groups these checks by lesson and scope. The [worked progress example](progress-and-motivation.md#worked-example) illustrates how different evidence for the same skill appears over time. An earned achievement describes a past action. The current review decision still comes from the schedule.
+
 Use one stable skill ID per observable outcome. Key term recognition (C01 and C08) and term recall (C06, C11 and C15) by learner, skill and selected locale. Other checks track mathematical reasoning or application by learner and skill across equivalent variants. Keep the attempted locale on every record.
 
 | Outcome | Example skill ID | Evidence for independent success | Evidence that belongs elsewhere |
