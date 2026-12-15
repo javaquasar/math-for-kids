@@ -1,6 +1,6 @@
 # Implementation plan
 
-The repository foundation is complete. The current scope covers documentation. The milestones below describe future work on the [learning architecture](architecture.md).
+The repository foundation is complete. The current scope covers documentation. The milestones below describe future work on the [learning architecture](architecture.md). [ADR 0001](adr/0001-pilot-technology-stack.md) records the accepted [technology stack](technology-stack.md). Introduce each tool when its first feature is implemented.
 
 ## Pilot scope
 
@@ -19,13 +19,13 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 - Define a topic map, concept prerequisites, skill IDs, and links between lessons, cards, models, and problems.
 - Specify separate evidence for term recognition, rule comprehension, independent application, and target-language recall.
-- Agree on how to validate content, localize illustrations, and preserve progress across content revisions.
+- Define the plain TypeScript boundaries of the Math Engine and Learning Engine. Specify how to validate content, localize illustrations, and preserve progress across content revisions.
 
 **Acceptance** — Trace one pilot concept from prerequisite to independent practice and scheduled review. Identify the skill assessed at every check and explain how an English vocabulary error affects the next session.
 
 ## 2. Design system
 
-- Establish type, spacing, color, illustration, math notation, and feedback patterns for ages 8–12.
+- Establish type, spacing, color, illustration, math notation, and feedback patterns for ages 8–12. Map the design to Tailwind CSS styles, Radix UI Primitives, and KaTeX notation.
 - Prototype a lesson, a recall card, and a worked solution on a narrow phone and a tablet. Include a friendly guide, hints, retries, and reduced-motion states.
 - Define how the same mathematical object is represented across languages and how learners can use models without dragging.
 
@@ -33,7 +33,8 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 3. Learning cards
 
-- Select the frontend toolchain and record the decision in English. Build the browser application shell, content loader, and the first Learn and Review views.
+- Build the React and TypeScript application shell using React Router in Framework Mode with Vite and SPA output. Add the first Learn and Review routes.
+- Load versioned JSON and validate its structure with Zod. Add Vitest checks for the content rules and a Playwright check for a direct visit and refresh on a nested route in the static build.
 - Support term, rule, formula, method, comparison, common-mistake, and mathematical English cards.
 - Prepare the pilot's 10 terms, 5 rules, and 15 cards. Link prompts to visual explanations and independent checks.
 - Validate IDs, prerequisites, target skills, and asset references with newly authored fixtures.
@@ -42,14 +43,14 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 4. Interactive models
 
-- Build the three pilot models. Keep the objects, labels, and notation synchronized as quantities change.
+- Build the three pilot models with React and SVG. Use the same Math Engine results for objects, labels, and KaTeX notation. Use Motion for explanatory transitions and test reduced-motion behavior.
 - Provide valid input ranges, reset controls, localized descriptions, and equivalent static views.
 
 **Acceptance** — Verify each model at its input limits and at a change in the mathematical outcome. For equal grouping, check exact division, a nonzero remainder, and fewer objects than groups. Changing the display language preserves the model state once localization is connected.
 
 ## 5. Multilingual learning
 
-- Complete the pilot in Ukrainian, Russian, and English. Add independent interface and study language selectors and a contextual glossary.
+- Complete the pilot in Ukrainian, Russian, and English. Use i18next and react-i18next for the interface. Select lesson variants independently by study locale and add a contextual glossary.
 - Review definitions, prompts, model labels, hints, image text, alternative text, and worked explanations for mathematical equivalence.
 - Test shared diagrams, text-bearing illustrations, and an intentionally unavailable translation.
 
@@ -58,7 +59,8 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 ## 6. Spaced repetition
 
 - Build Today and the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
-- Persist attempts, skill mastery, and due dates locally. Test with a controllable clock across day boundaries.
+- Save attempts, skill mastery, and due dates atomically in IndexedDB through Dexie. Handle retries by event ID and preserve progress when migrating the local schema.
+- Use Vitest with a controllable clock across day boundaries. Use Playwright to check reloads, failed writes, and retry behavior.
 - Record hint use and separate vocabulary outcomes by target language.
 
 **Acceptance** — Verify the retry, assisted, and consecutive-success paths. Reloading or resubmitting the same event preserves a single attempt. A missed English word brings back the vocabulary card while the due date for mathematical application stays the same.
@@ -67,7 +69,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 - Add Practice and Challenges with topic navigation, ordered collections, and newly authored numeric and open-response fixtures.
 - Connect problems to specific prerequisite explanations, step-by-step hints, and worked solutions.
-- Implement numeric normalization and self-assessment for proofs, strategies, and drawings.
+- Implement numeric normalization and self-assessment for proofs, strategies, and drawings. Cover answer evaluation in Vitest and the complete hint and return flow in Playwright.
 
 **Acceptance** — A learner can open a visual rule from a problem, return with their work intact, and finish the attempt. Verify that only the assessed skill receives evidence and that every illustration appears in the intended language and order.
 
@@ -90,8 +92,9 @@ Start only after a separate owner request identifies the collection and scope. A
 | Decision | Resolve before |
 | --- | --- |
 | Pilot prerequisites, skill definitions, and content review criteria | Learning cards |
-| Frontend framework, local storage mechanism, and build tooling | First application code |
+| Compatible tool versions, package manager, and lockfile | First application code |
 | Translation review process and glossary conventions | Multilingual learning |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |
 | Numeric answer formats, rounding, and open-response rubrics | Problem practice |
-| Hosting and any need for accounts or cross-device synchronization | Deployment |
+| Static hosting provider and fallback for direct route visits | First hosted pilot |
+| Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

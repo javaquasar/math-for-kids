@@ -97,16 +97,30 @@ Check supported numeric answers using explicit normalization rules. For drawings
 
 ## Runtime and project layout
 
-The first implementation will be a browser application with versioned content and on-device storage. Save an attempt and its derived mastery and schedule changes together. Use event IDs to prevent duplicate updates after a retry or reload. Preserve activity history by stable ID when content is reordered.
+The pilot uses React, TypeScript, React Router in Framework Mode, and Vite. The production build runs as a single-page application on a static host. See the [technology stack](technology-stack.md) for library responsibilities and [ADR 0001](adr/0001-pilot-technology-stack.md) for trade-offs and limits.
+
+### How a learning session works
+
+1. A route opens a stable activity ID. The content loader selects a reviewed study variant and resolves its ordered text, formula, and media blocks. Interface strings use the learner's independent interface language.
+2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.
+3. The activity keeps its step, input, and model values when the learner changes language. The view replaces localized strings and media using the same activity and step IDs.
+4. On submission, the storage adapter opens a Dexie transaction and checks the event ID. A retry of a committed event returns its recorded outcome. For a new event, the adapter reads the latest skill state.
+5. Within that transaction, the Learning Engine evaluates the assessed skill using the Math Engine, the current skill state, and an explicit timestamp. The adapter saves the attempt, mastery, and next review date together. If the write fails, preserve the input and reuse the event ID when retrying.
+
+### Module boundaries
+
+Keep both engines in plain TypeScript. They accept data and return values independently of React, the browser, storage, and the translation library. The Learning Engine may call the Math Engine. Components render the resulting values and send learner actions back to the application.
 
 | Planned location | Responsibility |
 | --- | --- |
-| `src/learning/` | Skill evidence, answer evaluation, session selection, and scheduling. |
-| `src/content/` | Content validation, loading, locale resolution, and media references. |
-| `src/routes/` | The six learner areas and navigation back to the current step. |
-| `src/ui/` | Shared controls, card layouts, accessibility, and interface translations. |
-| `src/models/` | Interactive mathematical representations and their static alternatives. |
-| `content/` | Versioned teaching materials and relative media. |
-| `tests/` | Tests and newly authored fixtures. |
+| `src/math/` | Math Engine for calculations, valid ranges, and mathematical invariants shared by models and answer checks. |
+| `src/learning/` | Learning Engine for skill evidence, evaluation, session selection, and scheduling. |
+| `src/content/` | Zod schemas, cross-record checks, study locale resolution, and media loading. |
+| `src/storage/` | Dexie adapter, IndexedDB migrations, and transactional progress updates. |
+| `src/routes/` | React Router routes for the six learner areas, session coordination, and return navigation. |
+| `src/ui/` | Shared card layouts, Tailwind styles, Radix controls, and interface translations through i18next and react-i18next. |
+| `src/models/` | Interactive React and SVG views, animations, and their static alternatives. |
+| `content/` | Versioned JSON teaching materials and relative media. |
+| `tests/` | Vitest checks, Playwright workflows, and newly authored fixtures. |
 
-The current repository contains project documents. Create implementation directories when their first files are needed. Framework choice, hosting, accounts, and synchronization are tracked in the [implementation plan](implementation-plan.md).
+Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks remaining choices about hosting, versions, and future synchronization.

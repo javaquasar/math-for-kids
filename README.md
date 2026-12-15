@@ -7,6 +7,8 @@ The first pilot will cover **Divisibility and remainders**. It will track mathem
 ## Project documents
 
 - [Architecture](docs/architecture.md) describes the learning experience, content relationships, visual design, and review model.
+- [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
+- [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
 - [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.
 - [Agent instructions](AGENTS.md) record the project-wide rules. Write documentation and plans in English.
 
