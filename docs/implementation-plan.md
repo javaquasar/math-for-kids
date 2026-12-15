@@ -4,7 +4,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Current work is documentation only.** Stages 1–5 have detailed design specifications and static studies. Stages 6–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
+**Current work is documentation only.** Stages 1–6 have detailed design specifications and static studies. Stages 7–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
 
@@ -15,11 +15,11 @@ The following work can proceed in documentation without creating an application 
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
 | 1 | [Language selection, Stage 5](language-selection.md) | Design documented. Confirm the first-visit suggestion and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
-| 2 | Spaced repetition, Stage 6 | Specify queue order, retry gap, session limits, local dates, save recovery and the day-by-day examples. |
+| 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | Design documented. Confirm round limits, retry gap and calendar settings for W11. Review the proposed pace with children during the pilot. |
 | 3 | Problem practice, Stage 7 | Detail search, collections, numeric answers, open-response comparison, return paths and challenge selection with new examples only. |
 | 4 | Progress and motivation, Stage 8 | Specify empty and returning states, skill histories, useful achievements and the learner observation protocol. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
-| 6 | [Information architecture](information-architecture.md) | Complete visual studies for Today, topic map and detail, reference library, daily review, catalogue, problem, progress and settings. Include phone and tablet states, empty views and recovery. |
+| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Complete visual studies for topic map and detail, reference library, catalogue, problem, progress and settings. Include phone and tablet states, empty views and recovery. |
 | 7 | [Data model](data-model.md) | Check field requirements and identity rules against every proposed screen, revision, answer method and failure path. |
 | 8 | [Quality assurance](quality-assurance.md) | Map final acceptance scenarios to checks and specify the evidence to collect before release. |
 | 9 | [Implementation roadmap](implementation-roadmap.md) | Reconcile dependencies, verify the first lesson boundary and keep import outside ordinary delivery. |
@@ -141,12 +141,20 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 6. Spaced repetition
 
-- Make Today the entry point. Let the learner choose the topic for new activities and build the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
-- Save attempts, skill mastery, and due dates atomically in IndexedDB through Dexie. Handle retries by event ID and preserve progress when migrating the local schema.
-- Use Vitest with a controllable clock across day boundaries. Use Playwright to check reloads, failed writes, and retry behavior.
-- Record hint use. Scope term recognition, recall, progress and retries to the selected language. Filter Today by that language before ordering due checks.
+**Design specification** — [Spaced repetition](spaced-repetition.md) covers Today, short review rounds, local dates and recovery. Seven static studies and four diagrams illustrate the decisions. The pilot settings are proposals pending validation. No working scheduler or learner trial is claimed.
 
-**Acceptance** — Verify the retry, assisted and consecutive-success paths. Resubmitting the same event preserves a single attempt. A missed term returns only in its original language. The other language histories and mathematical application schedule stay unchanged.
+| Question | Specification |
+| --- | --- |
+| What should a child do first and where can they stop? | [Today](spaced-repetition.md#today) and [pause and finish](spaced-repetition.md#pause-and-finish) |
+| Which skill returns and in what language? | [Pilot settings](spaced-repetition.md#pilot-settings), [building the queue](spaced-repetition.md#building-the-queue) and [after a miss](spaced-repetition.md#after-a-miss) |
+| How do early, late and assisted answers affect dates? | [Review decisions](spaced-repetition.md#review-decisions) and [worked learner journey](spaced-repetition.md#worked-learner-journey) |
+| How does an interrupted submission recover? | [Saving and recovery](spaced-repetition.md#saving-and-recovery) and [learner records](data-model.md#learner-records) |
+
+1. In W11 connect Today and Review to one Learning Engine queue. Resolve the active language, unfinished work and valid cases before ordering reviews. Offer optional new work from the selected topic.
+2. Apply the versioned pilot policy. Check the proposed six-answer round, two new skills, two intervening skills and local midnight with a controllable clock in Vitest.
+3. Save attempts, mastery, schedules and round progress atomically through Dexie in IndexedDB. Restore drafts and pending events. Exercise reloads, concurrent tabs, failed writes and upgrades in Playwright.
+
+**Acceptance** — Run the [Stage 6 checks](spaced-repetition.md#acceptance-checks). Reproduce the dated journey through the 30-day interval. A missed word returns only in its original language. A deliberate correction and a fresh retry have distinct evidence. Repeating delivery consumes just one slot in total. Stopping leaves the remaining work available.
 
 ## 7. Problem practice
 
@@ -183,7 +191,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
 | First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
-| Session length, same-session retry gap, and local day boundary | Spaced repetition |
+| Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap and local dates | W11, before implementing the versioned policy |
 | Numeric answer formats, rounding, and open-response rubrics | Problem practice |
 | Static hosting provider and fallback for direct route visits | First hosted pilot |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

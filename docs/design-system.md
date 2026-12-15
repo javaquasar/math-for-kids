@@ -151,6 +151,8 @@ Give each control a visible or accessible name that includes the quantity. At a 
 
 ## Help and feedback
 
+The [daily review studies](spaced-repetition.md#today) distinguish a first visit, a saved place and a calm stopping point. [Learning feedback](spaced-repetition.md#after-a-miss) offers another attempt. [Save recovery](spaced-repetition.md#saving-and-recovery) preserves the original one. Give the two actions distinct labels.
+
 ```mermaid
 flowchart TD
     Draft[Prompt and draft] -->|Get a hint| Help[Show one clue and retain draft]

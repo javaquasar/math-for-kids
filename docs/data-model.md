@@ -79,10 +79,12 @@ A shared illustration has one asset identity and any number of explicit uses. A 
 | --- | --- | --- |
 | Preferences | Local learner ID | Last confirmed locale, if saved, and motion preference. A browser suggestion or pending switch never overwrites the saved choice. The pilot needs no account identity. |
 | Session | Learner and session ID | Origin, lesson and step, activity and revision, check and case, model quantities, list position and pending event ID if any. |
+| Review round | Learner and session ID | Open, paused or closed status, policy version, active response position, committed answer count, newly assessed keys, automatic returns used and last confirmed result. Preserve the budget across language changes. |
+| Pending submission | Event ID, unique active response position within a session | Frozen input, target and revision, help, attempted locale, original UTC instant, time zone, study date and policy version. Keep until the result is committed. |
 | Draft | Learner, activity kind, ID and revision, check, case and locale | Typed response or choice, hint IDs, answer exposure, last edit instant. Keep linguistic drafts separate. Restore only a matching revision and locale. |
-| Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome and event instant. Keep self-assessment distinct from automatic evaluation. |
+| Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome, event instant, time zone, study date, policy version and resulting review decision. Retain the session and response position for guided work. Keep self-assessment distinct from automatic evaluation. |
 | Mastery | Learner, skill and applicable locale | Independent sequence count, latest outcome and last applied event ID. Preserve historical attempts. |
-| Review schedule | Same key as mastery | Next eligible day or pending retry, interval position and policy version. Update with the attempt and mastery in a single transaction. |
+| Review schedule | Same key as mastery | Either a local due date or a pending retry. Keep policy version and interval position consistent with mastery. For a retry retain the miss date, originating round if any, latest miss event and distinct intervening keys. |
 
 The five terminology checks C01, C06, C08, C11 and C15 use a locale in the history key. All ten remaining pilot checks share mathematical evidence across reviewed equivalents. Always retain the attempted locale. A collection, topic placement or display route cannot create a second history.
 
@@ -94,8 +96,8 @@ Keep committed model values separate from a proposed answer. For a shared mathem
 
 1. Resolve the selected language and content revision before evaluation. Reject incomplete input without creating a miss. Distinguish a learner resubmission from a delivery retry.
 2. Assign one event ID to a deliberate submission. Reuse it until the write is acknowledged. Check for an existing event inside the transaction before reading and updating the latest history.
-3. Save the attempt, mastery and schedule together. On failure retain the draft and event ID. After an uncertain acknowledgment recover the committed result before attempting another write.
+3. Save the attempt, mastery, schedule, resolved pending event and any affected round counters and position together. On failure retain the draft and event ID. After an uncertain acknowledgment recover the committed result before attempting another write.
 4. On content change, resolve the saved step by identity. If the meaning changed, use a new target. If a case no longer matches, retain history, explain the change and offer a valid entry without silently applying the old draft.
 5. Before changing the storage schema, document the migration, recovery path and tests against an earlier version. Preserve IDs and history across upgrades.
 
-Use the [attempt diagram](learning-architecture.md#recording-an-attempt) for event order and the [quality checks](quality-assurance.md#verification-matrix) for required failure cases. The exact local-day policy and retry gap remain [open decisions](implementation-plan.md#decisions-for-implementation).
+Use the [attempt diagram](learning-architecture.md#recording-an-attempt) for event order and the [quality checks](quality-assurance.md#verification-matrix) for required failure cases. Use the [proposed calendar rules](spaced-repetition.md#calendar-and-return-dates) and [recovery sequence](spaced-repetition.md#saving-and-recovery) for W11. Reconstruct the queue from these records. A cached list of card IDs cannot override current eligibility.

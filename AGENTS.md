@@ -10,7 +10,8 @@
 | --- | --- |
 | What belongs in the pilot and when? | [Product vision](docs/product-vision.md) and [implementation plan](docs/implementation-plan.md) |
 | What may depend on what? | [Architecture](docs/architecture.md#module-boundaries), [technology stack](docs/technology-stack.md) and [accepted ADR](docs/adr/0001-pilot-technology-stack.md) |
-| Which skill is assessed and how is it scheduled? | [Learning architecture](docs/learning-architecture.md) |
+| What does each check assess? | [Learning architecture](docs/learning-architecture.md) |
+| What returns next and how does a failed save recover? | [Spaced repetition](docs/spaced-repetition.md), [pilot settings](docs/spaced-repetition.md#pilot-settings) and [saving and recovery](docs/spaced-repetition.md#saving-and-recovery) |
 | Where does a learner go and what survives a return? | [Information architecture](docs/information-architecture.md) and [data model](docs/data-model.md) |
 | What may a child see or change? | [Design system](docs/design-system.md), [learning cards](docs/learning-cards.md) and [interactive models](docs/interactive-models.md) |
 | How should a switch, missing edition or glossary lookup behave? | [Language selection](docs/language-selection.md) and [evidence after a change](docs/language-selection.md#evidence-after-a-change) |

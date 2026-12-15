@@ -292,7 +292,7 @@ Reject invalid packages before release. An intentionally unpublished locale may 
 | Stage 3 · Learning cards | Build Learn and Review in React and TypeScript with React Router and Vite. Add the shared card shell, seven patterns, reviewed static illustrations, in-session return, versioned JSON and Zod checks. Use the existing [design system](design-system.md#implementation-handoff). |
 | Stage 4 · Interactive models | Connect quantities, SVG, KaTeX and accessible still states to shared math results. Preserve every card’s visibility rules. |
 | Stage 5 · Language selection | Complete and review the three language editions. Test switching and missing variants against the single-language contract already used by the cards. |
-| Stage 6 · Spaced repetition | Connect Today, the due queue, durable drafts and atomic attempts. Keep scheduling outside card components. |
+| [Stage 6 · Spaced repetition](spaced-repetition.md) | Connect Today, the queue, durable drafts and atomic attempts. Distinguish [a correction, a fresh retry and a repeated save](spaced-repetition.md#after-a-miss). Keep scheduling outside card components. |
 | Stages 7 and 8 · Practice and pilot | Reuse the return path in longer problems. Observe whether children recognize the objects, explain the rule and transfer it to a new case. |
 
 ## Acceptance checks

@@ -171,19 +171,21 @@ A future import should preserve each source page reference, the ordered figures,
 
 ## Practice and spaced review
 
+[Stage 6 spaced repetition](spaced-repetition.md) defines a single queue for Today and Review. The Learning Engine filters the eligible history keys and orders due work. The session coordinator restores the active position and obtains a complete case. The storage adapter commits each outcome and the corresponding round changes together. See [the dated journey](spaced-repetition.md#worked-learner-journey) and [the recovery sequence](spaced-repetition.md#saving-and-recovery).
+
 Track recognition, rule comprehension, application and recall separately. Term recognition and recall have their own history per language. A missed term returns only in that language. Mathematical understanding and application stay shared across equivalent variants.
 
 The following intervals are configurable pilot defaults. Count each submitted check once. Opening an explanation or changing the display language alone has no effect on the schedule.
 
 | Evidence | Next review |
 | --- | --- |
-| Incorrect or unable to recall | Retry after a few other cards, or carry the item to the next session if the session ends. |
+| Incorrect or unable to recall | Offer a fresh case after two other distinct skills in the proposed pilot, or carry the retry to the next round. |
 | Correct with a hint or after viewing the answer | Revisit the next day. |
 | First independent success | Revisit in 3 days. |
 | Second consecutive independent success | Revisit in 7 days. |
 | Continued independent success | Revisit in 14 days, then 30 days for subsequent successes. |
 
-After a miss or assisted attempt, restart the independent sequence. The [pilot review policy](learning-architecture.md#review-decisions) explains how early practice and delivery retries affect the schedule. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
+After a miss or assisted attempt, restart the independent sequence. The [pilot settings](spaced-repetition.md#pilot-settings) propose up to six committed answers, including at most two new skills. The [review policy](spaced-repetition.md#review-decisions) covers early practice, local dates and missed reviews. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
 Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between self-assessment and automatic evaluation.
 

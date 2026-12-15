@@ -159,13 +159,15 @@ Use one selected locale throughout the activity. Resolve the question, definitio
 
 ## Review decisions
 
+[Stage 6](spaced-repetition.md#review-decisions) details the calendar and [retry rules](spaced-repetition.md#after-a-miss). Only a fresh independent answer at an eligible time can advance the sequence. A carried retry is eligible in the next round. The diagram summarizes scored checks with a valid case.
+
 ```mermaid
 flowchart TD
     Action{Submitted check?} -->|No| Keep[Preserve the draft and schedule]
     Action -->|Yes| Scored{Outcome}
     Scored -->|Missed| Retry[Retry after other cards or next session]
     Scored -->|Correct with help| Tomorrow[Review tomorrow]
-    Scored -->|Independent| Due{First success or due review?}
+    Scored -->|Independent| Due{Fresh and eligible?}
     Due -->|Yes| Advance[Advance the interval]
     Due -->|Early practice| Same[Keep the due date]
     Retry --> Reset[Reset the independent streak]
@@ -263,4 +265,4 @@ These are design scenarios for the [implementation milestones](implementation-pl
 | Compare an open solution or request a hint | Self-assessed and assisted evidence remain distinguishable. | 7 |
 | Reorder content and resume | Earlier history stays attached to the same skills and the learner returns to the saved step where available. | 8 and 9 |
 
-The [Stage 2 design studies](design-system.md#one-idea-across-three-screens) apply this journey to a lesson, a recall card and a worked solution. The [review checklist](design-system.md#review-checklist) tracks visual and interaction checks across milestones. Session length, the exact retry gap, day boundaries, and detailed answer formats remain [implementation decisions](implementation-plan.md#decisions-for-implementation).
+The [Stage 2 design studies](design-system.md#one-idea-across-three-screens) apply this journey to a lesson, a recall card and a worked solution. The [review checklist](design-system.md#review-checklist) tracks visual and interaction checks across milestones. See the [Stage 6 pilot settings](spaced-repetition.md#pilot-settings) for proposed round limits, retry gap and local dates. Confirm them before W11. Detailed problem answer formats remain [implementation decisions](implementation-plan.md#decisions-for-implementation).

@@ -89,7 +89,7 @@ Current set and position           Words in my language
 [Challenges]                       [Practise this skill]
 ```
 
-For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). Remaining visual studies for Today, topic navigation, the reference library, practice, progress and settings belong to the [design backlog](implementation-plan.md#design-backlog).
+For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. Remaining visual studies for topic navigation, the reference library, practice, progress and settings belong to the [design backlog](implementation-plan.md#design-backlog).
 
 ## Return and recovery
 
@@ -105,6 +105,7 @@ Before Stage 6, guarantee in-session return and correct routing after refresh. S
 
 ## Walkthroughs to verify
 
+- **Daily review** — Resume from Today after one intervening skill. Complete another, revisit the missed word on a fresh case and stop. Return through Review and check that both routes reflect the same saved history. See [the queue](spaced-repetition.md#building-the-queue).
 - **First visit** — Confirm a language, open Today, choose the pilot topic, enter Sharing, try C04, ask for help and return to the same step. Until Today is introduced, start at Learn.
 - **Returning learner** — Resume one pending case. Finish it, then review the next due skill. Pause before submitting and confirm that the previous step and current draft remain distinct.
 - **Reference from practice** — Open a filtered set, visit a problem, read a visual rule and return twice. First restore the response, then restore the filtered list with the same item focused.
