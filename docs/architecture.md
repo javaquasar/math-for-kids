@@ -1,63 +1,112 @@
-# Architecture
+# Learning architecture
 
-## Product structure
+Math for Kids will help children roughly 8–12 years old recall a term, understand a rule, and use it in a new situation. A learner can ask for a visual reminder while solving a problem and return to the same step. The first pilot covers **Divisibility and remainders**.
 
-| Area | Purpose |
+## Learner experience
+
+| Area | What the learner can do |
 | --- | --- |
-| Practice | Resume with problems due for review and start a small set of new problems. |
-| Topics | Learn one concept at a time through an ordered progression of problems. |
-| Collections | Browse problems in the order of a worksheet or competition round. |
-| Problem card | Read the condition with its illustrations, request hints, submit an answer or write a solution, and review the explanation. |
+| Today | Resume a short session, review due skills, and try a small amount of new material. |
+| Learn | Browse a topic map, revisit prerequisites, and explore illustrated lessons and models. |
+| Review | Recall terms, rules, formulas, and methods through short cards with immediate feedback. |
+| Practice | Solve problems by topic or collection, request help, and compare a solution with a worked example. |
+| Challenges | Try a mixed topic check or a competition set and revisit the skills that need work. |
+| My progress | See which skills are developing, what is due next, and which achievements have been earned. |
 
-The initial implementation should run as a browser application with versioned content and local progress storage. Accounts, a server, and cross-device synchronization are later decisions. Choose the framework and build tooling when implementation begins.
+A topic leads from prerequisite concepts to a visual explanation, a rule, a worked example, a short check, and independent practice. A later review asks the learner to apply the idea in a different setting. If a check reveals a gap, offer the relevant earlier step and preserve the learner's place.
 
-## Repository layout
+Collections retain the original worksheet or round order and numbering. The same problem can appear in a collection, a topic, and a review session with one shared history.
 
-```text
-math-for-kids/
-  README.md
-  AGENTS.md
-  docs/
-    architecture.md
-    implementation-plan.md
-  src/                    # Planned application code
-    learning/             # Attempt evaluation and review scheduling
-    content/              # Content loading, validation, and locale resolution
-    routes/               # Practice, topic, collection, and problem views
-    ui/                   # Shared interface components and interface translations
-  content/                # Planned content packages and their relative media
-  tests/                  # Planned tests and newly authored fixtures
-```
+### Topic map
 
-The root files and `docs/` exist at this milestone. Add the planned directories when their first implementation files are ready.
+Start with numbers and numeral systems, arithmetic, parity, divisibility and remainders, prime numbers, combinatorics, logic, geometry, graphs, mathematical games and strategies, the pigeonhole principle, cryptarithms, and probability.
 
-## Content model
+Use concept prerequisites to guide the route through these topics. For example, understanding a divisor prepares a learner to recognize a prime number. Topic order is a suggested route. Learners can open an earlier explanation directly.
 
-| Record | Responsibilities |
+## Visual learning materials
+
+Design each card around one idea. Put a short question next to the relevant picture. Give the learner time to predict, then reveal a short explanation and offer a fresh check. In review mode, hide the answer and any labels that disclose it until the learner responds or requests help.
+
+| Card type | Learning interaction |
 | --- | --- |
-| Problem | Stable ID, topic IDs, collection references and positions, and difficulty when reviewed. |
-| Localized variant | Locale, translation status, ordered condition blocks, hints, worked solution, and source references. |
-| Media asset | Stable reference, relative path, alternative text, source page or provenance, and locale information when the image contains words. |
-| Answer definition | Evaluation mode and accepted values or a self-assessment rubric. Keep locale-specific input parsing in the evaluation layer. |
-| Attempt | Problem ID, attempted locale, timestamp, outcome or self-assessment, and hint use. |
-| Review state | Next due date and review history for the problem ID. Derive scheduling decisions in the learning layer. |
+| Term | Connect a word to a diagram, then recall the word from the diagram. |
+| Rule | Predict whether a rule applies, then highlight the evidence and its conditions. |
+| Formula | Match each symbol to a quantity in a picture and observe what changes. |
+| Method | Reveal one reasoning step at a time and ask the learner to supply the next step. |
+| Comparison | Change one feature of two illustrations and identify the mathematical difference. |
+| Common mistake | Find the first incorrect step, repair it, and explain why the correction works. |
+| Mathematical English | Recall the English word from a visual cue and reveal a translation or an example of its use on demand. |
 
-Condition blocks can contain text, mathematical notation, tables, or media references. Keep media references in reading order. Shared diagrams can appear in multiple variants. Diagrams with embedded words need a localized asset or a visible translation tied to the original. Preserve provenance and credit through any future import.
+### Visual and interaction guidelines
 
-A future content validation step should enforce unique IDs, valid cross-references, resolvable media files, and supported locale codes. It should report missing translations and distinguish authored content from generated or imported files.
+- Use an illustrated workbook style with a light background, a few soft accent colors, large rounded type, and distinct mathematical symbols. Keep the same quantity identifiable through labels, shape, and color.
+- Place the diagram, labels, and active step together. Let a learner change one quantity and see the objects and notation update together. Provide a reset action and a readable static equivalent.
+- Use short, replayable motion to show a mathematical change. Respect reduced motion. Give each diagram a localized text alternative that preserves the challenge before the reveal.
+- Support tablets, narrow screens, keyboard input, and touch targets of at least 44 by 44 CSS pixels. Provide a tap or keyboard alternative to dragging.
+- A friendly guide can offer one specific clue after a mistake. Keep achievements tied to learning actions, such as explaining a rule or applying it independently. Make it easy to retry or pause.
 
-## Language handling
+## Content and learning records
 
-- Support Ukrainian (`uk`), Russian (`ru`), and English (`en`) as problem locales. Store the interface preference independently.
-- Switch problem languages on the current card and keep the active problem ID. Store an attempt's locale for future language-specific practice.
-- Make missing versions visible and offer available locales explicitly. Show English translations to learners after review.
-- Keep mathematical notation consistent across languages. Use short optional glossaries for English terms in selected practice sets.
-- Review whether materially different editions describe the same problem before assigning shared progress.
+Separate versioned teaching material from each learner's activity. Give reusable content stable IDs that survive translation and reordering.
 
-## Practice and review
+| Record | Purpose and relationships |
+| --- | --- |
+| Topic | Groups concepts and lessons in a suggested order. |
+| Concept | Describes one idea and links to prerequisite concepts, terms, rules, and skills. |
+| Term | Identifies one mathematical meaning with names, definitions, and usage in each locale. |
+| Rule | Stores a statement, when it applies, a supporting example, and a counterexample or common mistake where useful. |
+| Lesson | Orders explanation blocks, diagrams, models, worked steps, and checks for a concept. |
+| Flashcard | Targets one skill with a prompt, reveal, feedback, and references to its supporting content. |
+| InteractiveModel | Defines adjustable quantities, valid ranges, linked visual states, and a static alternative. |
+| Problem | Links a stable ID to topic and skill IDs, difficulty when reviewed, and collection positions. |
+| Skill | Defines an observable outcome, such as explaining a rule or recalling a term in English. |
+| Localized variant | Provides the language, review status, ordered content blocks, hints, worked solution where applicable, and source references. |
+| Media asset | Records a relative path, provenance, source page when applicable, localized alternative text, and language dependencies. |
+| Answer definition | Defines accepted values and normalization rules or a rubric for self-assessment. |
+| Attempt | Records a unique event ID, activity ID, assessed skill, attempted language, time, outcome, and help used. |
+| Mastery | Summarizes evidence of a learner's independent and assisted performance for a skill. |
+| ReviewSchedule | Stores the next review date and interval for a learner and skill. The queue selects an eligible card or problem for that skill. |
 
-1. Show due problems before new ones in the practice queue.
-2. Keep the condition and illustrations visible together. Reveal hints on request and record their use.
-3. Check supported numeric answers with defined normalization rules. Use a worked solution and self-assessment for proofs, drawings, and other open responses.
-4. Schedule a sooner revisit after an incorrect answer or a hint-assisted solution, and increase the interval after independent success. Keep the rule deterministic and testable.
-5. Store attempts and review state locally across reloads. Define synchronization if account support is approved later.
+A problem can involve several skills. Each check identifies the skill it actually assesses. An open-ended failure alone cannot identify which prerequisite needs practice. Offer a short diagnostic check before changing prerequisite mastery.
+
+### Languages and illustrations
+
+- Keep interface and study language preferences independent. Support Ukrainian (`uk`), Russian (`ru`), and English (`en`) across lessons, cards, models, and problems.
+- Keep the current activity ID, step, and input when switching languages. Share mathematical progress across equivalent variants. Key vocabulary recall by term and target language. Looking up a translation during a vocabulary check counts as help on that check.
+- Offer an optional glossary from any lesson or problem. If a translation is missing, show the available languages explicitly. Publish reviewed variants and verify mathematical equivalence before sharing progress between editions.
+- Preserve the reading order of text, notation, tables, and media in each variant. Keep illustrations next to the steps they explain. Share language-neutral diagrams and provide localized assets or adjacent translations for embedded words.
+- Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.
+
+## Practice and spaced review
+
+Track four outcomes independently for each relevant concept. A learner may recognize a term, explain the rule, apply it independently, and recall its English name at different times. A missed English word schedules a vocabulary review while the mathematical skill keeps its current interval.
+
+The following intervals are configurable pilot defaults. Count each submitted check once. Opening an explanation or changing the display language alone has no effect on the schedule.
+
+| Evidence | Next review |
+| --- | --- |
+| Incorrect or unable to recall | Retry after a few other cards, or carry the item to the next session if the session ends. |
+| Correct with a hint or after viewing the answer | Revisit the next day. |
+| First independent success | Revisit in 3 days. |
+| Second consecutive independent success | Revisit in 7 days. |
+| Continued independent success | Revisit in 14 days, then 30 days for subsequent successes. |
+
+After a miss or assisted attempt, restart the independent sequence. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
+
+Check supported numeric answers using explicit normalization rules. For drawings, proofs, and strategies, reveal a worked explanation and let the learner record independent success, assisted success, or a need for more practice. Preserve the distinction between self-assessment and automatic evaluation.
+
+## Runtime and project layout
+
+The first implementation will be a browser application with versioned content and on-device storage. Save an attempt and its derived mastery and schedule changes together. Use event IDs to prevent duplicate updates after a retry or reload. Preserve activity history by stable ID when content is reordered.
+
+| Planned location | Responsibility |
+| --- | --- |
+| `src/learning/` | Skill evidence, answer evaluation, session selection, and scheduling. |
+| `src/content/` | Content validation, loading, locale resolution, and media references. |
+| `src/routes/` | The six learner areas and navigation back to the current step. |
+| `src/ui/` | Shared controls, card layouts, accessibility, and interface translations. |
+| `src/models/` | Interactive mathematical representations and their static alternatives. |
+| `content/` | Versioned teaching materials and relative media. |
+| `tests/` | Tests and newly authored fixtures. |
+
+The current repository contains project documents. Create implementation directories when their first files are needed. Framework choice, hosting, accounts, and synchronization are tracked in the [implementation plan](implementation-plan.md).

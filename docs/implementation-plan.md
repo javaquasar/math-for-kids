@@ -1,47 +1,97 @@
 # Implementation plan
 
-## 0. Repository foundation
+The repository foundation is complete. The current scope covers documentation. The milestones below describe future work on the [learning architecture](architecture.md).
 
-- Establish the repository, English documentation, and root agent instructions.
-- Record the domain boundaries, planned folder structure, and rules for languages and media.
-- Keep the analyzed collection outside the repository.
+## Pilot scope
 
-**Completion criteria:** The repository contains the English README, agent instructions, architecture, and plan. The initial commit contains documentation only.
+Start with **Divisibility and remainders**. The first complete learning path should let a child explore a concept, recall its name, explain the rule, use it independently, and revisit it later.
 
-## 1. Application skeleton and synthetic content
+| Pilot material | Target across all three languages |
+| --- | --- |
+| Terms | 10 mathematical meanings with localized names and definitions |
+| Rules | 5 rules with conditions and visual explanations |
+| Interactive models | 3 models covering equal grouping, factor pairs, and divisibility patterns |
+| Review cards | 15 distinct cards covering all seven card types |
 
-- Select the frontend framework and build tooling, and record the decision in English.
-- Add the practice, topics, collections, and problem views.
-- Implement a small content loader with ID, locale, and media reference validation.
-- Author a few synthetic fixtures that cover a shared diagram, a text-bearing illustration, an unavailable locale, a numeric answer, and an open response.
+Count each item once across Ukrainian, Russian, and English. A translated variant shares the original ID. Use newly authored material for the pilot. Combinatorics is the next candidate topic after the pilot review.
 
-**Completion criteria:** A developer can run the app locally. A learner can open a fixture, see the correct illustration, and switch between available problem languages without changing problem IDs.
+## 1. Learning architecture
 
-## 2. Practice and repetition
+- Define a topic map, concept prerequisites, skill IDs, and links between lessons, cards, models, and problems.
+- Specify separate evidence for term recognition, rule comprehension, independent application, and target-language recall.
+- Agree on how to validate content, localize illustrations, and preserve progress across content revisions.
 
-- Add hint reveal, numeric evaluation, worked-solution display, and self-assessment.
-- Persist attempts and review state on the same device.
-- Add a queue for problems due today and a limited number of new problems. Keep the scheduling rules configurable and cover the core transitions with tests.
+**Acceptance** — Trace one pilot concept from prerequisite to independent practice and scheduled review. Identify the skill assessed at every check and explain how an English vocabulary error affects the next session.
 
-**Completion criteria:** A learner can complete a practice session, reload the site, and resume with the expected review state. Switching the problem language preserves their progress.
+## 2. Design system
 
-## 3. English practice pilot
+- Establish type, spacing, color, illustration, math notation, and feedback patterns for ages 8–12.
+- Prototype a lesson, a recall card, and a worked solution on a narrow phone and a tablet. Include a friendly guide, hints, retries, and reduced-motion states.
+- Define how the same mathematical object is represented across languages and how learners can use models without dragging.
 
-- Add independent interface and problem language selectors.
-- Prepare a proposed pilot for divisibility and combinatorics. Work toward 12–15 reviewed cards across the two topics once suitable content is authorized.
-- Review mathematical language, hints, worked solutions, image text, and missing-translation behavior. Add optional vocabulary help to a sample of the cards.
+**Acceptance** — A child can locate the main action, identify the objects being compared, and ask for help. Review all three languages for legibility, focus order, touch target size, and cues that work without color.
 
-**Completion criteria:** A learner can complete and revisit a short English-language session. Each published English variant has a reviewed condition, any required diagrams, and an answer or worked solution.
+## 3. Learning cards
 
-## 4. Collection import
+- Select the frontend toolchain and record the decision in English. Build the browser application shell, content loader, and the first Learn and Review views.
+- Support term, rule, formula, method, comparison, common-mistake, and mathematical English cards.
+- Prepare the pilot's 10 terms, 5 rules, and 15 cards. Link prompts to visual explanations and independent checks.
+- Validate IDs, prerequisites, target skills, and asset references with newly authored fixtures.
 
-Start this milestone after a separate owner request that identifies the collection and scope. Agree on the source mapping, provenance, asset packaging, and review approach before moving content. Verify that every required illustration resolves to the intended problem and locale, and retain the original numbering in collection views.
+**Acceptance** — A learner can study a concept, attempt a fresh check before seeing its answer, request a clue, and return to the same lesson step. A missing required illustration or a prerequisite cycle produces an actionable validation error.
+
+## 4. Interactive models
+
+- Build the three pilot models. Keep the objects, labels, and notation synchronized as quantities change.
+- Provide valid input ranges, reset controls, localized descriptions, and equivalent static views.
+
+**Acceptance** — Verify each model at its input limits and at a change in the mathematical outcome. For equal grouping, check exact division, a nonzero remainder, and fewer objects than groups. Changing the display language preserves the model state once localization is connected.
+
+## 5. Multilingual learning
+
+- Complete the pilot in Ukrainian, Russian, and English. Add independent interface and study language selectors and a contextual glossary.
+- Review definitions, prompts, model labels, hints, image text, alternative text, and worked explanations for mathematical equivalence.
+- Test shared diagrams, text-bearing illustrations, and an intentionally unavailable translation.
+
+**Acceptance** — Switch study languages mid-activity while preserving the current step, input, and illustration. A learner can request a translation and return to the task. An unavailable variant offers an explicit choice of available languages.
+
+## 6. Spaced repetition
+
+- Build Today and the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
+- Persist attempts, skill mastery, and due dates locally. Test with a controllable clock across day boundaries.
+- Record hint use and separate vocabulary outcomes by target language.
+
+**Acceptance** — Verify the retry, assisted, and consecutive-success paths. Reloading or resubmitting the same event preserves a single attempt. A missed English word brings back the vocabulary card while the due date for mathematical application stays the same.
+
+## 7. Problem practice
+
+- Add Practice and Challenges with topic navigation, ordered collections, and newly authored numeric and open-response fixtures.
+- Connect problems to specific prerequisite explanations, step-by-step hints, and worked solutions.
+- Implement numeric normalization and self-assessment for proofs, strategies, and drawings.
+
+**Acceptance** — A learner can open a visual rule from a problem, return with their work intact, and finish the attempt. Verify that only the assessed skill receives evidence and that every illustration appears in the intended language and order.
+
+## 8. Progress and motivation
+
+- Build My progress with a topic map, next reviews, and achievements tied to observable learning actions.
+- Show a learner where they can practise a skill again. Keep mathematical understanding and language recall visible separately.
+- Walk through the complete pilot with learners in the target age range. Observe where they hesitate, request help, or misread a diagram.
+
+**Acceptance** — A learner can identify a skill to revisit, complete a short review, and explain what changed on the progress screen. Record pilot findings and decide which visual patterns and intervals to revise before adding another topic.
+
+## 9. Collection import
+
+Start only after a separate owner request identifies the collection and scope. Agree on source mapping, provenance, translation review, and media packaging before moving any content. Preserve source numbering, page references, and the order of illustrations within each language variant.
+
+**Acceptance** — Reconcile counts and duplicates with the authorized sources. Check missing translations, multi-page problems, and localized diagrams. Confirm every required media reference resolves to the intended problem and that repeated imports preserve stable IDs and existing progress.
 
 ## Decisions for implementation
 
 | Decision | Resolve before |
 | --- | --- |
-| Frontend framework and toolchain | Application skeleton |
-| Review intervals, default session size, and answer normalization | Practice and repetition |
-| English glossary scope and translation review criteria | English pilot |
-| Hosting and any need for accounts or synchronization | Deployment |
+| Pilot prerequisites, skill definitions, and content review criteria | Learning cards |
+| Frontend framework, local storage mechanism, and build tooling | First application code |
+| Translation review process and glossary conventions | Multilingual learning |
+| Session length, same-session retry gap, and local day boundary | Spaced repetition |
+| Numeric answer formats, rounding, and open-response rubrics | Problem practice |
+| Hosting and any need for accounts or cross-device synchronization | Deployment |

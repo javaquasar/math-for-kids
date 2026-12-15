@@ -1,7 +1,13 @@
 # Math for Kids
 
-Math for Kids is a planned practice and review site for school-age learners. Learners will be able to work through topics or source collections, use hints, review worked solutions, and revisit problems based on their previous attempts. The site will support Ukrainian, Russian, and English with separate controls for the interface and problem languages.
+Math for Kids is a planned learning site for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They can study in Ukrainian, Russian, or English and choose their interface language independently.
 
-The repository starts with the [architecture](docs/architecture.md) and [implementation plan](docs/implementation-plan.md). The [agent instructions](AGENTS.md) record the project-wide rules. Project documentation and plans are written in English.
+The first pilot will cover **Divisibility and remainders**. It will track mathematical understanding and vocabulary recall separately so that forgetting an English term brings back the word for review while preserving progress in mathematics.
 
-The analyzed problem collection and its media are kept outside this repository. Importing the collection requires a separate owner request.
+## Project documents
+
+- [Architecture](docs/architecture.md) describes the learning experience, content relationships, visual design, and review model.
+- [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.
+- [Agent instructions](AGENTS.md) record the project-wide rules. Write documentation and plans in English.
+
+The project is in the documentation phase. The analyzed problem collection and its media stay outside this repository until the owner requests a separate import.
