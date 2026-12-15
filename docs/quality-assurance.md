@@ -21,6 +21,14 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA13 | Run the [progress checks](progress-and-motivation.md#acceptance-checks) with empty, interrupted and returning histories. Review a word and return. Replay an event and change language. | Distinct skill histories, accurate dates, safe labels, visible self-check method and one achievement per qualifying action and skill. A child can explain what changed and where to stop. | Deterministic histories, browser traces and separate [pilot observations](progress-and-motivation.md#pilot-observation). |
 | QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
 
+## Workbook preview
+
+The [W02 browser scenarios](../tests/e2e/workbook.spec.ts) run against the built site under the Pages prefix. See the [narrow and wide focus captures](design-system.md#working-preview). To repeat the walkthrough, activate **Try the workbook** with Enter. Check the heading, then Tab to the selected shape. Change shape with the arrow keys, request a hint, submit a blank title and correct it. Edit the finished design. Return to the cover, reopen the preview and reload to check the lifetime of the draft.
+
+- Inspect the figure above the controls at 320, 360 and 768 CSS px and alongside them at 944 and 1024 px. Check wrapping at 200% text size and the 44 px minimum targets with touch emulation.
+- Open **Settings**, toggle **Still steps** with Space and use Escape to return. Check that the device preference takes priority and that changing a shape still updates the drawing.
+- Chromium viewport changes simulate rotation and reduced vertical space. Physical software keyboards, screen-reader announcements and observation with children remain open. Exercise mathematical notation and all three editions when their reviewed content is available.
+
 ## Delivery checks
 
 Use the [deployment contract](deployment.md) across work items. Record the tested SHA, run and evidence for each applicable check. Keep these delivery results separate from the QA01–QA14 learning and import scenarios.

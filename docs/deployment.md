@@ -19,7 +19,7 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
-The W01 client publishes the cover, its local assets and Nunito license, a recovery page and a revision marker. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
+The W02 client publishes the cover and pattern preview, local assets and Nunito license, a recovery page and a revision marker. The release inventory in [the artifact check](../scripts/artifact.mjs) deliberately excludes lesson entries. Extend it with reviewed routes and assets from W03–W04 before publishing those features.
 
 ## Release path
 
@@ -68,6 +68,7 @@ Run from a clean checkout with a frozen dependency install. The same documented 
 | First required | Gate and acceptance evidence |
 | --- | --- |
 | W01 | Run documentation integrity checks, ESLint, TypeScript checks, a meaningful Vitest shell check, production build and Playwright startup check under the actual project prefix. Record tool versions and the tested revision. |
+| W02 | Test the activity layout, keyboard focus, touch targets, dialog and motion preferences. The hosted check opens the preview, changes the shape and returns to the cover. The protected check retains its original name, `Verify W01`, and runs the cumulative suite. |
 | W03 | Validate reviewed packages, IDs, cycles, answer sets, exact locale coverage for the published scope, figure ownership, order, path case and asset availability. Reject a missing second required figure. |
 | W04–W09 | Verify the route inventory, direct links and refresh. Exercise C04 help and return, missing media, keyboard access, reduced motion and exact-fill cases as each feature lands. |
 | W10–W11 | Verify three complete editions, 45 card variants, six switch directions, isolated terminology, persistence, duplicate delivery and migration from the preceding supported store. |

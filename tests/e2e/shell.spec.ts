@@ -89,6 +89,10 @@ test("opens and closes the preview by keyboard with visible focus and reduced mo
   }
 
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Try the workbook" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(previewButton).toBeFocused();
   await expect.poll(focusIndicator).not.toEqual(unfocused);
 

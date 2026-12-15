@@ -11,7 +11,9 @@ test("the shell renders a single main heading and an initially closed topic prev
   const heading = mainContent?.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1];
   expect(heading?.replace(/<[^>]+>/g, "")).toBe("Math for Kids");
 
-  const previewButton = html.match(/<button\b[^>]*aria-expanded="false"[^>]*>/)?.[0];
+  const previewButton = html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)
+    ?.find((button) => button.includes("Preview topics"));
+  expect(previewButton).toMatch(/\baria-expanded="false"/);
   const panelId = previewButton?.match(/\baria-controls="([^"]+)"/)?.[1];
   expect(panelId).toBeTruthy();
 

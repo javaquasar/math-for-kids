@@ -4,9 +4,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W01 implemented.** The responsive cover and topic disclosure are the only application features in scope. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. Editorial review, lessons and learner observation are pending. Stage 9 remains a separate owner decision.
+**W01 and W02 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. Editorial review, lessons and learner observation are pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The next scoped item is W02.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W03 is next in the sequence and requires separate authorization.
 
 ## Design backlog
 
@@ -73,7 +73,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 2. Design system
 
-**Design specification** — The [design system](design-system.md) applies the [division walkthrough](learning-architecture.md#worked-learner-journey) to a child-friendly workbook. The seven static studies cover all three pilot models. Live accessibility checks and learner observations follow during implementation and pilot review.
+**Design specification** — The [design system](design-system.md) applies the [division walkthrough](learning-architecture.md#worked-learner-journey) to a child-friendly workbook. The seven static studies cover all three pilot models. W02 implements the shared foundations and an unscored design preview. See [QA02 coverage](quality-assurance.md#workbook-preview). Lesson-specific checks and learner observations follow during implementation and pilot review.
 
 | Design question | Specification |
 | --- | --- |
