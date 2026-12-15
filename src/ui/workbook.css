@@ -1,0 +1,402 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "..";
+
+:root {
+  --workbook-paper: #fffefb;
+  --workbook-ink: #192e48;
+  --workbook-muted: #486078;
+  --workbook-action: #3e45ae;
+  --workbook-on-action: #ffffff;
+  --workbook-secondary: #eeedff;
+  --workbook-group: #dcf5e9;
+  --workbook-group-ink: #126950;
+  --workbook-leftover: #fff1ca;
+  --workbook-leftover-ink: #8a460f;
+  --workbook-focus: #207180;
+  --workbook-rule: #e4ded2;
+  --workbook-retry: #fff0ee;
+  --workbook-retry-ink: #82382f;
+  --workbook-success: #e8f3fb;
+  --workbook-success-ink: #244662;
+  --workbook-control-radius: 0.9375rem;
+  --workbook-inset-radius: 1.25rem;
+  --workbook-page-radius: 1.75rem;
+  --workbook-motion-duration: 300ms;
+}
+
+@theme inline {
+  --color-workbook-paper: var(--workbook-paper);
+  --color-workbook-ink: var(--workbook-ink);
+  --color-workbook-muted: var(--workbook-muted);
+  --color-workbook-action: var(--workbook-action);
+  --color-workbook-secondary: var(--workbook-secondary);
+  --color-workbook-focus: var(--workbook-focus);
+}
+
+.wb-button {
+  @apply inline-flex items-center justify-center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  gap: 0.5rem;
+  padding: 0.5625rem min(1rem, 5vw);
+  border: 1px solid var(--workbook-action);
+  border-radius: var(--workbook-control-radius);
+  color: var(--workbook-action);
+  background: var(--workbook-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.wb-button[data-variant="primary"] {
+  min-height: 50px;
+  color: var(--workbook-on-action);
+  background: var(--workbook-action);
+}
+
+.wb-button[data-variant="quiet"] {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+@media (hover: hover) {
+  .wb-button:not(:disabled):hover {
+    background: #e2e0fa;
+  }
+
+  .wb-button[data-variant="primary"]:not(:disabled):hover {
+    background: #303787;
+  }
+}
+
+.wb-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.wb-button:focus-visible,
+.wb-input:focus-visible,
+.wb-motion-option input:focus-visible,
+.wb-activity-title:focus {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.wb-button[data-variant="primary"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--workbook-paper);
+}
+
+.wb-button > svg,
+.wb-feedback > svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wb-field {
+  @apply grid;
+  min-width: 0;
+  gap: 0.75rem;
+  color: var(--workbook-ink);
+  overflow-wrap: anywhere;
+}
+
+.wb-field-label {
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.375;
+}
+
+.wb-input {
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem min(0.75rem, 4vw);
+  border: 1px solid var(--workbook-muted);
+  border-radius: var(--workbook-control-radius);
+  color: var(--workbook-ink);
+  background: var(--workbook-paper);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.wb-input[aria-invalid="true"] {
+  border-color: var(--workbook-retry-ink);
+}
+
+.wb-field-hint,
+.wb-field-error {
+  margin: 0;
+  color: var(--workbook-muted);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.wb-field-error {
+  color: var(--workbook-retry-ink);
+}
+
+.wb-feedback {
+  @apply flex items-start;
+  gap: 0.75rem;
+  padding: 1rem min(1.25rem, 5vw);
+  border-radius: var(--workbook-inset-radius);
+  color: var(--workbook-action);
+  background: var(--workbook-secondary);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4118;
+  overflow-wrap: anywhere;
+}
+
+.wb-feedback > svg {
+  margin-block-start: 0.125rem;
+}
+
+.wb-feedback > div {
+  min-width: 0;
+}
+
+.wb-feedback[data-tone="retry"] {
+  color: var(--workbook-retry-ink);
+  background: var(--workbook-retry);
+}
+
+.wb-feedback[data-tone="success"] {
+  color: var(--workbook-success-ink);
+  background: var(--workbook-success);
+}
+
+.wb-activity {
+  container-type: inline-size;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: 1.5rem 16px 2rem;
+  color: var(--workbook-ink);
+  overflow-wrap: anywhere;
+}
+
+.wb-activity-header {
+  max-width: 62ch;
+  margin-block-end: 1.5rem;
+}
+
+.wb-activity-marker {
+  margin: 0 0 0.5rem;
+  color: var(--workbook-muted);
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.wb-activity-title {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0.25rem;
+  font-size: 1.8125rem;
+  font-weight: 900;
+  line-height: 1.2414;
+}
+
+.wb-activity-question {
+  margin: 0.75rem 0 0;
+  color: var(--workbook-muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3333;
+}
+
+.wb-activity-regions,
+.wb-activity-response {
+  @apply grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-content: start;
+  align-items: start;
+}
+
+.wb-activity-figure > :where(figure, svg, img) {
+  max-width: 100%;
+  margin: 0;
+}
+
+.wb-activity-figure > :where(svg, img),
+.wb-activity-figure > figure > :where(svg, img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.wb-activity-actions {
+  @apply flex flex-col;
+  gap: 0.5rem;
+}
+
+@media (min-width: 360px) {
+  .wb-activity {
+    padding-inline: 20px;
+  }
+
+  .wb-activity-actions {
+    flex-flow: row wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .wb-activity {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .wb-activity {
+    padding-inline: 40px;
+  }
+
+  .wb-activity-marker {
+    font-size: 0.875rem;
+    line-height: 1.4286;
+  }
+
+  .wb-activity-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .wb-activity-question {
+    font-size: 1.3125rem;
+    line-height: 1.4286;
+  }
+
+  .wb-feedback {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  @container (min-width: calc(47.5rem + 36px)) {
+    .wb-activity-regions {
+      grid-template-columns: minmax(27.5rem, 41fr) minmax(20rem, 28fr);
+      column-gap: 36px;
+    }
+  }
+}
+
+.wb-dialog-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: #192e4870;
+}
+
+.wb-dialog {
+  position: fixed;
+  z-index: 21;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  width: min(27rem, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  justify-items: start;
+  gap: 1rem;
+  overflow: auto;
+  padding: min(1.5rem, 6vw);
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-page-radius);
+  color: var(--workbook-ink);
+  background: var(--workbook-paper);
+  box-shadow: 0 18px 52px #192e4838;
+  overflow-wrap: anywhere;
+  transform: translate(-50%, -50%);
+}
+
+.wb-dialog-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.wb-dialog-description {
+  margin: 0;
+  color: var(--workbook-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.wb-motion-option {
+  @apply flex items-center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  gap: 0.75rem;
+  padding-inline: min(0.75rem, 4vw);
+  border: 1px solid var(--workbook-muted);
+  border-radius: var(--workbook-control-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.375;
+}
+
+.wb-motion-option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--workbook-action);
+  cursor: pointer;
+}
+
+.workbook-motion {
+  transition-duration: var(--workbook-motion-duration);
+}
+
+.workbook-math {
+  font-family: "Cambria Math", "STIX Two Math", serif;
+  font-size: 1.5rem;
+  line-height: 1.4167;
+}
+
+@media (min-width: 900px) {
+  .workbook-math {
+    font-size: 2rem;
+    line-height: 1.3125;
+  }
+}
+
+[data-still="true"] {
+  --workbook-motion-duration: 0s;
+}
+
+[data-still="true"] .workbook-motion {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --workbook-motion-duration: 0s;
+  }
+
+  .workbook-motion {
+    animation: none;
+    transition: none;
+  }
+}

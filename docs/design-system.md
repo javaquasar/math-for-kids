@@ -1,10 +1,22 @@
 # Design system
 
-Stage 2 defines the visual language and interaction patterns for children aged 8–12. The screens below are original static studies for the [pilot learning journey](learning-architecture.md#worked-learner-journey). They use invented quantities and artwork. The controls illustrate intended behavior. Classroom observations, assistive technology checks and live layout tests are still pending.
+Stage 2 defines the visual language and interaction patterns for children aged 8–12. The screens below are original static studies for the [pilot learning journey](learning-architecture.md#worked-learner-journey). They use invented quantities and artwork. The controls illustrate intended behavior. See the [working preview](#working-preview) for the controls available today. Classroom observations and assistive technology checks are pending.
 
 **Design goal** — A child can point to the part of the picture that explains a rule, try a change, and later recall the idea with fewer cues. Keep one question, one relevant picture and one primary action in view. Let the child control the pace.
 
 [Lesson](#lesson) · [Recall](#recall) · [Worked solution](#worked-solution) · [Visual foundations](#visual-foundations) · [Card patterns](#card-patterns) · [Help and feedback](#help-and-feedback) · [Review checklist](#review-checklist)
+
+## Working preview
+
+On the [live cover](https://javaquasar.github.io/math-for-kids/), select **Try the workbook**. Choose a shape and give the drawing a title. This original English preview demonstrates layout and controls. It has no answer key, assessment or progress record. Going back to the cover keeps the draft in memory. Reloading clears both the draft and the manual motion preference.
+
+The [shared UI](../src/ui/index.ts) supplies buttons, labeled fields, feedback, the activity layout and a settings dialog. [Workbook styles](../src/ui/workbook.css) use Tailwind CSS 4.3.5 with the Vite plugin and semantic CSS variables. Radix Dialog 1.3.4 manages modal focus and dismissal. The [pattern preview](../src/pattern-preview.tsx) uses native radios and an inline SVG. Both the drawing and its accessible description use the selected shape. A brief CSS transition on the stamps is suppressed by **Still steps** or the device’s reduced-motion preference. Teaching models and their replay controls are separate work.
+
+The following captures show the running interface with keyboard focus on **Star**. At 360 CSS px the controls follow the illustration. At 944 CSS px the illustration occupies 492 px, followed by a 36 px gap and 336 px for the response. See [QA02 coverage](quality-assurance.md#workbook-preview) for device limits.
+
+![Narrow workbook preview with the first shape focused below the drawing](assets/w02/preview-360.png)
+
+![Wide workbook preview with the same shape focused beside the drawing](assets/w02/preview-944.png)
 
 ## One idea across three screens
 

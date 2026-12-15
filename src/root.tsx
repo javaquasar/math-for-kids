@@ -1,7 +1,9 @@
 import "@fontsource-variable/nunito";
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
+import "./ui/workbook.css";
 import "./workbook.css";
+import "./pattern-preview.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

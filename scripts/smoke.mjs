@@ -32,6 +32,12 @@ try {
       await page.getByRole("button", { name: "Hide topics" }).waitFor({ timeout: 5000 });
       await page.locator("main img").evaluate(image => image.decode());
       assert.equal(await page.evaluate(() => globalThis.document.styleSheets.length > 0), true);
+      await page.getByRole("button", { name: "Try the workbook" }).click({ timeout: 5000 });
+      await page.getByRole("heading", { name: "Make a pattern" }).waitFor({ timeout: 5000 });
+      await page.getByText("Triangle", { exact: true }).click({ timeout: 5000 });
+      assert.ok(await page.getByRole("radio", { name: "Triangle" }).isChecked());
+      await page.getByRole("button", { name: "Back to cover" }).click({ timeout: 5000 });
+      await page.getByRole("button", { name: "Try the workbook" }).waitFor({ timeout: 5000 });
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);
       assert.equal(missing.status(), 404);
