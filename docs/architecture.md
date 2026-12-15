@@ -62,6 +62,8 @@ Design each card around one idea. Put a short question next to the relevant pict
 
 ### Reusable cards and models
 
+The [Stage 3 specification](learning-cards.md) shows [each card type before and after a response](learning-cards.md#seven-visual-examples). A Flashcard is the authored record. LearningCard presents one case of that record. Its [ordered figure references](learning-cards.md#keeping-pictures-attached) distinguish the prompt, clue and explanation. Keep the [return destination](learning-cards.md#entry-and-navigation) with the session.
+
 A LearningCard provides a common layout for the prompt, illustration, optional clue, response, and feedback. The seven card types above select the teaching interaction. A WorkedExampleCard presents a method one step at a time. A VocabularyCard uses the current lesson language for both the cue and the answer.
 
 An InteractiveModel takes parameters from the activity. Reuse a model across lessons, review cards, and independent problems. Changing the numbers should update the drawing, explanation, and expected answer together.

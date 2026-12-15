@@ -109,6 +109,8 @@ The primary studies show 360 × 744 and 944 × 720 CSS px, with the surrounding 
 
 ## Card patterns
 
+See the [seven paired card studies](learning-cards.md#seven-visual-examples) for examples of what to show and hide. Compare [recognizing a term](learning-cards.md#recognize-a-term) with [recalling its name](learning-cards.md#recall-a-term). The [C04 walkthrough](learning-cards.md#help-and-return) traces a draft through a clue and a return to the lesson.
+
 Use one [LearningCard structure](architecture.md#reusable-cards-and-models). The assessed skill determines what the child can see. A picture that works for naming a term might give away the answer to an arithmetic question.
 
 | Pattern and pilot IDs | Before a response | After reveal |

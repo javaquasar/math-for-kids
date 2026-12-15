@@ -97,6 +97,8 @@ The pilot uses four kinds of evidence across the topic. Recognition uses a suppl
 
 ### Card coverage
 
+The [Stage 3 check inventory](learning-cards.md#check-inventory) gives the response, success condition and first clue for each ID. Its [teaching notes](learning-cards.md#terms-and-rules) connect the ten meanings and five rules to the pictures.
+
 Each row reserves one of the 15 review cards. Each card has one scored check in the pilot. The labels below describe what an author should be able to assess. Locale variants share the same card ID. Every term card is available independently in each supported language.
 
 | ID | Lesson | Card type | Target skill ID | Evidence |

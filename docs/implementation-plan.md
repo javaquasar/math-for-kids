@@ -46,13 +46,24 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 3. Learning cards
 
-- Build the React and TypeScript application shell using React Router in Framework Mode with Vite and SPA output. Add the first Learn and Review routes using the [shared layout and focus order](design-system.md#layout-and-focus).
-- Load versioned JSON and validate its structure with Zod. Add Vitest checks for the content rules and a Playwright check for a direct visit and refresh on a nested route in the static build.
-- Support term recognition, rule, formula, method, comparison, common-mistake and term recall cards.
-- Prepare the pilot's 10 terms, 5 rules, and 15 cards. Link prompts to visual explanations and independent checks.
-- Validate IDs, prerequisites, target skills, and asset references with newly authored fixtures.
+**Design specification** — [Learning cards](learning-cards.md) connects the Stage 1 skills to the Stage 2 layouts. Its seven illustrated pairs show the question and explanation separately. The current deliverables are the specification and visual studies. The work below begins when application development is authorized.
 
-**Acceptance** — A learner can study a concept, attempt a fresh check before seeing its answer, request a clue, and return to the same lesson step. A missing required illustration or a prerequisite cycle produces an actionable validation error.
+| Design question | Specification |
+| --- | --- |
+| What should a child see before and after answering? | [Seven visual examples](learning-cards.md#seven-visual-examples) and the [shared layout](design-system.md#layout-and-focus) |
+| What does each check assess? | [All 15 checks](learning-cards.md#check-inventory) and [teaching notes for 10 terms and 5 rules](learning-cards.md#terms-and-rules) |
+| How can a child return to the same step? | [Learn and Review routes](learning-cards.md#entry-and-navigation), [help and return](learning-cards.md#help-and-return) and [response rules](learning-cards.md#response-rules) |
+| How do we keep each picture with its card? | [Content and media](learning-cards.md#content-and-media), [ordered figures](learning-cards.md#keeping-pictures-attached) and [publication checks](learning-cards.md#publication-checks) |
+| How do we prevent a term from crossing languages? | [One language throughout](learning-cards.md#one-language-throughout) and [term practice](architecture.md#term-practice) |
+
+**Implementation sequence**
+
+1. Build the React and TypeScript shell using React Router in Framework Mode with Vite and SPA output. Add Learn and Review with stable nested links and explicit return destinations.
+2. Load versioned JSON with Zod. Validate identities, prerequisites, target skills, localized answers and required figures using only newly authored fixtures.
+3. Build the shared card shell and seven patterns for the pilot inventory. Start with a complete C04 walkthrough covering the prompt, clue, return, check, explanation and fresh case. Apply the same interaction rules across all 15 cards.
+4. Use Vitest for validation and answer checks. Use Playwright for direct visits, refreshes on a static build, help and return, keyboard operation and narrow layouts.
+
+**Acceptance** — A child can attempt a fresh check before seeing the answer, request help without losing work and return to the original step. A missing required illustration or a prerequisite cycle produces an actionable error. Verify the [Stage 3 scenarios](learning-cards.md#acceptance-checks) and carry the remaining checks to the [later milestones](learning-cards.md#implementation-handoff).
 
 ## 4. Interactive models
 
