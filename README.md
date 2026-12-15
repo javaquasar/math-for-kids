@@ -1,8 +1,8 @@
 # Math for Kids
 
-Math for Kids is a planned learning site for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They can study in Ukrainian, Russian, or English and choose their interface language independently.
+Math for Kids is a planned learning site for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
 
-The first pilot will cover **Divisibility and remainders**. It will track mathematical understanding and vocabulary recall separately so that forgetting an English term brings back the word for review while preserving progress in mathematics.
+The first pilot will cover **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
 
 ## Diagrams
 
@@ -15,7 +15,7 @@ The first pilot will cover **Divisibility and remainders**. It will track mathem
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).
-- [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [Mathematics in English](docs/architecture.md#mathematics-in-english).
+- [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [term practice](docs/architecture.md#term-practice).
 - [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
 - [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
 - [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.

@@ -20,9 +20,9 @@ Follow the same three plates across the screens. During teaching, name the lefto
 
 ### Recall
 
-![C06 on tablet and phone. A question mark points at the dashed loop. The English word field has keyboard focus and the learner has typed three letters.](assets/design-system/recall.png)
+![C06 on tablet and phone. A question mark points at the dashed loop. The answer field has focus and the learner has typed three letters.](assets/design-system/recall.png)
 
-**What disappears.** C06 asks for an English word. Remove the term from the title, picture labels, alternative description, answer suggestions and guide text. The field starts empty. The letters “rem” are a learner draft in this illustration. The prompt supplies the meaning because this check assesses vocabulary.
+**What disappears.** C06 asks the child to name the amount left over. Hide the term in the title, picture labels, alternative description, answer suggestions and guide text. The field starts empty. In this English lesson the child has typed “rem”. Each language uses its own prompt, draft and accepted terms.
 
 **What stays.** Keep the dashed loop, the question, a visible field label and *Get a hint*. The guide can suggest saying the word quietly. A deliberate clue such as “The word starts with r” counts as help. Keep the draft and show the clue next to the field.
 
@@ -118,7 +118,7 @@ Use one [LearningCard structure](architecture.md#reusable-cards-and-models). The
 | Formula · C03 | Link the picture to an expression with the requested total hidden everywhere. | Restore the missing value. Match every term to a labeled part of the picture. |
 | Common mistake · C04, C14 | Present a plausible worked attempt. Let the child select a step and explain the first error. | Keep the original visible alongside the correction. Identify the broken condition in words. |
 | Method · C05, C10, C12 | Show a new case and ask for the next operation or result. | Show one step at a time with *Replay* and a new independent case. |
-| Mathematical English · C06, C11, C15 | Supply the concept and name the target language. Hide the target word. | Show the word, a short definition and a sentence using it. Offer the study-language equivalent. |
+| Term recall · C06, C11, C15 | Supply a picture or definition in the selected language. Hide the term. | Show the term, a short definition and a sentence using it, all in the same language. |
 | Rule · C07, C13 | Ask for a prediction and a reason. Hide the computed test result. | State when the rule applies, point to the evidence and offer a variation that changes the outcome. |
 
 ### Three visual models
@@ -174,34 +174,36 @@ flowchart TD
 | Independent success | “You named the amount left over.” | Confirm the reason with a check mark and text. Wait for *Continue*. |
 | Save interrupted | “Your answer is still here. Try saving again.” | Keep the draft and retry the same submission. Confirm progress only after the save succeeds. |
 
-*Try again* reopens editing. A new submission creates a separate attempt. Keep the prior miss and any help used on this prompt. A revealed answer or a clue makes a subsequent correct response on that prompt assisted. Offer a fresh check for independent evidence. Learners can pause at any point. Keep the [review rules](learning-architecture.md#review-decisions) in the Learning Engine. For C06, only the English vocabulary history changes.
+*Try again* reopens editing. A new submission creates a separate attempt. Keep the prior miss and any help used on this prompt. A revealed answer or a clue makes a subsequent correct response on that prompt assisted. Offer a fresh check for independent evidence. Learners can pause at any point. Keep the [review rules](learning-architecture.md#review-decisions) in the Learning Engine. For C06, only the selected language’s recall history for this term changes.
 
 Avoid countdowns, shaking fields, automatic next steps and lost-streak warnings. Keep feedback beside the current work. Let Pip point out one useful observation and keep the guide silent when the picture and caption already explain the change.
 
 ## Languages and illustrations
 
-![English, Ukrainian and Russian phone layouts show a draft of quotient, a localized explanation of that mix-up, a hint and a retry. The target word is English in all three.](assets/design-system/languages.png)
+![Three separate phone sessions show the same confusion between quotient and remainder. Each prompt, draft, clue and action is in the language selected for that session.](assets/design-system/languages.png)
 
-The three 360 px studies pair each interface with its matching study language for comparison. The header language control opens separate **Interface** and **Study language** choices with full language names. The compact header marker shows the study locale. The vocabulary target remains English. The examples are copy proposals for language review.
+These 360 px layouts are separate sessions placed side by side for design review. The child sees one card in one language. The header has one language selector. It changes the entire experience together. Use a simple field label such as “Your answer”. Never ask for a translation or show a second language alongside a term.
 
 ```mermaid
 flowchart TD
-    Step[Activity, step and figure role] --> Variant{Reviewed study variant?}
-    Variant -->|Missing| Keep[Keep current view and offer choices]
+    Locale[Selected language] --> Variant{Reviewed activity and figures?}
+    Variant -->|Missing| Keep[Offer another activity in this language]
     Variant -->|Available| Blocks[Ordered text and illustration references]
     Blocks --> Mode{Does the label reveal the answer?}
     Mode -->|Yes, before reveal| Safe[Neutral picture and description]
     Mode -->|No or already revealed| Full[Explanatory picture and description]
     Safe --> View[Render the current step]
     Full --> View
-    State[Quantities, draft and help history] --> View
-    UI[Interface language] --> Controls[Navigation and actions]
+    Locale --> State[Draft and help for this language]
+    State --> View
+    Locale --> Controls[Navigation and actions]
+    Controls --> View
 ```
 
-- Preserve the activity, step, revision, figure role, object order, quantities, draft, help history and target language across a locale switch. Translate the surrounding control labels independently. Mark language changes for speech output.
+- Keep the activity, step, revision, figure role, object order and quantities stable. Save the outgoing text and help history separately. Show only the incoming locale’s own draft, hint and reveal state. Set the speech language to match the activity.
 - Bind every figure to the activity revision and step that use it. Store its source, position, locale dependency and both descriptions with the reviewed variant. Keep labels separate from the artwork where possible. If text is embedded, require a reviewed localized asset or a reviewed equivalent. A missing required figure blocks that variant.
 - For C06 before reveal, describe “Three plates hold four oranges each. A dashed loop surrounds two more oranges outside the plates.” After reveal, add “The two outside the plates are the remainder.” For C05, where the count is assessed, supply countable objects or a traversable list without announcing the computed answer.
-- Review labels, captions, audio descriptions, glossary links and accessible names together. A glossary entry exposing the answer counts as help. A menu language change does not. A missing translation leaves the learner on the current step with an explicit choice.
+- Check the glossary, accepted answers, image labels, captions, audio descriptions, accessible names and retry messages in the same language. A glossary entry exposing the answer counts as help. Skip incomplete variants. Never fill gaps using another language.
 
 The PNGs on this page are documentation illustrations. They contain example text and controls for visual comparison. Future lesson figures need separate localized text, semantic controls and reviewed descriptions.
 
@@ -213,7 +215,7 @@ The PNGs on this page are documentation illustrations. They contain example text
 | Input, selection and dialogs | Native controls and Radix UI Primitives | Preserve visible focus, labels, keyboard behavior and focus return. Use a dialog for pause and a named selector for language. |
 | Quantities and notation | Math Engine, SVG and KaTeX | All representations describe the same state. Keep labels readable and avoid duplicate speech output. |
 | Motion | Motion for React | Support replay, immediate reduced-motion updates and a complete still explanation. |
-| Copy and media | i18next, react-i18next and reviewed content variants | Resolve navigation independently from study material. Check every answer-bearing channel before reveal. |
+| Copy and media | i18next, react-i18next and reviewed content variants | Resolve navigation, lesson text, illustrations and accepted terms in the same locale. Prevent cross-language fallback. |
 | Evidence and progress | Learning Engine and session coordinator | Retain the draft, distinguish help from independent work and expose a recoverable save state. |
 
 Follow the [technology decision](adr/0001-pilot-technology-stack.md). This specification adds no runtime dependency. Nunito, Pip, the color pairs and the suggested timing are pilot design choices that can change after review.
@@ -227,7 +229,7 @@ Follow the [technology decision](adr/0001-pilot-technology-stack.md). This speci
 | Recall and help | Start C06 empty. Type part of a word, open a clue, pause and return. | No answer leaks before help. The draft survives. The learner can retry and describe what to do next. | 3, 5, 6 |
 | Responsive layout | Test 320, 360, 768 and 944 px widths, both tablet orientations, 200% text and a visible software keyboard. | No clipped math, overlapping controls or horizontal page scroll. The active field and next action remain reachable. | 3, 4 |
 | Input and access | Walk through every control using Tab, Shift+Tab, Enter, Space, Escape and touch. Repeat with a screen reader and reduced motion. | All targets meet the minimum size. Focus stays visible. Each result is announced once. All three models work without dragging. | 3, 4, 5 |
-| Language and progress | Use three study locales, a different interface locale, an unavailable variant and an English vocabulary miss. | The same objects and help remain. The learner chooses any fallback. Arithmetic retains its due date. | 5, 6 |
+| Language and progress | Repeat C06 separately in each language. Switch after entering a draft and requesting a clue. Test a missing variant. | Each session shows only its own text, accepted terms, help and due reviews. The previous draft returns only when its language is selected again. Arithmetic retains its due date. | 5, 6 |
 | Transfer | Ask the learner to explain a different array or digit change after using the worked solution. | The learner can name the relevant rule and show the evidence without relying on the original picture. | 7, 8 |
 
-**Review record** — For each walkthrough record the screen, locale pair, device, input method, first action, hesitation or misread, help requested and proposed revision. Check the revised screen against the same scenario. Static illustrations document the design intent. Record observed outcomes separately when the pilot can be used.
+**Review record** — For each walkthrough record the screen, selected language, device, input method, first action, hesitation or misread, help requested and proposed revision. Check the revised screen against the same scenario. Static illustrations document the design intent. Record observed outcomes separately when the pilot can be used.

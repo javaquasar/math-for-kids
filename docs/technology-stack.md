@@ -12,7 +12,7 @@ The [pilot stack decision](adr/0001-pilot-technology-stack.md) is accepted for t
 | Mathematical views | React and SVG | Render diagrams, labels, and controls from the same mathematical state. Preserve each model's input when the study language changes. |
 | Animation | Motion for React | Explain changes through short, replayable transitions. Provide an equivalent reduced-motion view. |
 | Formulas | KaTeX | Render mathematical notation alongside accessible explanations. Check notation during content validation. |
-| Localization | i18next and react-i18next | Translate interface strings and handle plural forms. Resolve teaching content independently using its activity ID and study locale. |
+| Localization | i18next and react-i18next | Use a single locale for interface strings, plural forms and reviewed activity variants. Keep glossary entries, accepted terms and media in that locale. Disable cross-language fallback. |
 | Content | Versioned JSON, relative media paths, and Zod | Validate record shapes at the content boundary. Check references, prerequisite cycles, and media files across the package before publication. |
 | Progress | IndexedDB through Dexie | Persist attempts, mastery, schedules, session state, and preferences in the current browser profile. Apply each submitted attempt once. |
 | Unit tests | Vitest | Exercise arithmetic, answer evaluation, scheduling, and content validation using deterministic inputs. |

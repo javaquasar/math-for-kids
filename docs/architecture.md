@@ -19,7 +19,7 @@ The [Stage 1 specification](learning-architecture.md) expands this overview with
 
 Open Today by default. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
 
-Practice also offers a searchable collection view. Filter by topic, worksheet or competition round, study language, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
+Practice offers a searchable collection in the selected language. Filter by topic, worksheet or competition round, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
 
 ### Learning flow
 
@@ -52,17 +52,17 @@ Design each card around one idea. Put a short question next to the relevant pict
 
 | Card type | Suggested component | Learning interaction |
 | --- | --- | --- |
-| Term | TermCard | Connect a word to a diagram, then recall the word from the diagram. |
+| Term | TermCard | Recognize a supplied term by choosing the corresponding part of a diagram. |
 | Rule | RuleCard | Predict whether a rule applies, then highlight the evidence and its conditions. |
 | Formula | FormulaCard | Match each symbol to a quantity in a picture and observe what changes. |
 | Method | WorkedExampleCard | Reveal one reasoning step at a time and ask the learner to supply the next step. |
 | Comparison | ComparisonCard | Change one feature of two illustrations and identify the mathematical difference. |
 | Common mistake | CommonMistakeCard | Find the first incorrect step, repair it, and explain why the correction works. |
-| Mathematical English | VocabularyCard | Recall the English word from a visual cue and reveal a translation or an example of its use on demand. |
+| Term recall | VocabularyCard | Supply the term from a picture or definition in the selected language. Reveal a definition and usage example in that language. |
 
 ### Reusable cards and models
 
-A LearningCard provides a common layout for the prompt, illustration, optional clue, response, and feedback. The seven card types above select the teaching interaction. A WorkedExampleCard presents a method one step at a time. A VocabularyCard can focus on English or another target language.
+A LearningCard provides a common layout for the prompt, illustration, optional clue, response, and feedback. The seven card types above select the teaching interaction. A WorkedExampleCard presents a method one step at a time. A VocabularyCard uses the current lesson language for both the cue and the answer.
 
 An InteractiveModel takes parameters from the activity. Reuse a model across lessons, review cards, and independent problems. Changing the numbers should update the drawing, explanation, and expected answer together.
 
@@ -103,29 +103,29 @@ Separate versioned teaching material from each learner's activity. Give reusable
 | Flashcard | Targets one skill with a prompt, reveal, feedback, and references to its supporting content. |
 | InteractiveModel | Defines adjustable quantities, valid ranges, linked visual states, and a static alternative. |
 | Problem | Links a stable ID to topic and skill IDs, difficulty when reviewed, and collection positions. |
-| Skill | Defines an observable outcome, such as explaining a rule or recalling a term in English. |
+| Skill | Defines an observable outcome, such as explaining a rule or recalling a term. |
 | Localized variant | Provides the language, review status, ordered content blocks, hints, worked solution where applicable, and source references. |
 | Media asset | Records a relative path, provenance, source page when applicable, localized alternative text, and language dependencies. |
 | Answer definition | Defines accepted values and normalization rules or a rubric for self-assessment. |
 | Attempt | Records a unique event ID, activity ID, assessed skill, attempted language, time, outcome, and help used. |
-| Mastery | Summarizes evidence of a learner's independent and assisted performance for a skill. |
-| ReviewSchedule | Stores the next review date and interval for a learner and skill. The queue selects an eligible card or problem for that skill. |
+| Mastery | Summarizes evidence per learner and skill. Term recognition and recall also include the selected locale. |
+| ReviewSchedule | Uses the same key as mastery. Today selects eligible activities in the active language only. |
 
 A problem can involve several skills. Each check identifies the skill it actually assesses. An open-ended failure alone cannot identify which prerequisite needs practice. Offer a short diagnostic check before changing prerequisite mastery.
 
 ### Languages and illustrations
 
-- Keep interface and study language preferences independent. Support Ukrainian (`uk`), Russian (`ru`), and English (`en`) across lessons, cards, models, and problems.
-- Keep the current activity ID, step, and input when switching languages. Share mathematical progress across equivalent variants. Key vocabulary recall by term and target language. Looking up a translation during a vocabulary check counts as help on that check.
-- Offer an optional glossary from any lesson or problem. If a translation is missing, show the available languages explicitly. Publish reviewed variants and verify mathematical equivalence before sharing progress between editions.
-- Preserve the reading order of text, notation, tables, and media in each variant. Keep illustrations next to the steps they explain. Share language-neutral diagrams and provide localized assets or adjacent translations for embedded words.
+- One language choice controls the learner experience in Ukrainian (`uk`), Russian (`ru`) or English (`en`). Apply it to navigation, lessons, cards, models, practice, glossary and feedback.
+- Preserve stable activity and step IDs, quantities and language-neutral input across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer.
+- If a required variant is missing, show a short notice in the selected language. Offer another available activity in that language or an explicit return to the previous language. Never insert a term, hint or picture label from another language.
+- Preserve the reading order of text, notation, tables and media. Keep illustrations next to their steps. Reuse language-neutral drawings. Require a reviewed replacement or overlay that fully replaces embedded wording for each locale.
 - Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.
 
-### Mathematics in English
+### Term practice
 
-Offer Mathematics in English as a study option within Learn and Practice. A learner can keep the menus in their preferred language and open an English condition. Each activity can link to a short glossary of the terms it uses. For division, label the divisor, quotient, and remainder on the same diagram and let the learner reveal a familiar-language definition for each.
+Start with the picture and name the relevant part. Give a short definition and a sentence using the term. Ask the child to recognize the term on a diagram, then recall it from a fresh cue with the label hidden. All parts of this sequence use the selected language. English follows exactly the same path as Ukrainian and Russian.
 
-A glossary lookup during mathematics practice helps with reading. A translation that reveals the target word in a vocabulary check counts as assisted recall. A later word review can hide the labels, ask for the English term, and reveal the same diagram with the correct label. Keep the original mathematical attempt and its schedule intact.
+The glossary explains a word using a picture, a definition and an example in the active language. A lookup that discloses the assessed answer counts as help. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
 
 ### Source illustrations and common material
 
@@ -133,7 +133,7 @@ A future import should preserve each source page reference, the ordered figures,
 
 ## Practice and spaced review
 
-Track four outcomes independently for each relevant concept. A learner may recognize a term, explain the rule, apply it independently, and recall its English name at different times. A missed English word schedules a vocabulary review while the mathematical skill keeps its current interval.
+Track recognition, rule comprehension, application and recall separately. Term recognition and recall have their own history per language. A missed term returns only in that language. Mathematical understanding and application stay shared across equivalent variants.
 
 The following intervals are configurable pilot defaults. Count each submitted check once. Opening an explanation or changing the display language alone has no effect on the schedule.
 
@@ -176,9 +176,9 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
-1. A route opens a stable activity ID. The content loader selects a reviewed study variant and resolves its ordered text, formula, and media blocks. Interface strings use the learner's independent interface language.
+1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.
-3. The activity keeps its step, input, and model values when the learner changes language. The view replaces localized strings and media using the same activity and step IDs.
+3. On a language switch, save the current text draft and help state under the previous locale. Reuse the step and model quantities, then load the selected language and its own saved state together. Keep the answer field empty if there is no matching draft.
 4. On submission, the storage adapter opens a Dexie transaction and checks the event ID. A retry of a committed event returns its recorded outcome. For a new event, the adapter reads the latest skill state.
 5. Within that transaction, the Learning Engine evaluates the assessed skill using the Math Engine, the current skill state, and an explicit timestamp. The adapter saves the attempt, mastery, and next review date together. If the write fails, preserve the input and reuse the event ID when retrying.
 

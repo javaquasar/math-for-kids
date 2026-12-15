@@ -2,7 +2,7 @@
 
 **Design scope** · Divisibility and remainders · Ages 8–12 · Ukrainian, Russian, and English
 
-A learner can understand a remainder, explain its limits, and use it correctly while still struggling to recall the English word. The pilot tracks those outcomes separately. This specification defines the links, evidence, and review decisions behind the [learner experience](architecture.md#learner-experience).
+A learner can understand a remainder, explain its limits and use it correctly while still struggling to recall its name. The pilot tracks those outcomes separately. This specification defines the links, evidence and review decisions behind the [learner experience](architecture.md#learner-experience).
 
 | Reader | Start here |
 | --- | --- |
@@ -80,24 +80,24 @@ flowchart TD
 - A lesson orders steps by stable step ID. Each step can reference a rule, term, model, or activity. Preserve the step ID across translations even when text and figure order differ.
 - A card or problem can involve several skills. Each scored check names one target skill and its evaluation method. A multi-part problem needs distinct check IDs for independently scored parts.
 - A skill can have many eligible checks. Reusing an activity in a different collection preserves its identity. A model interaction counts as exploration until the learner submits a defined check.
-- Keep the activity ID, check ID, and content revision on every attempt. Keep the learner's selected language and any vocabulary target language as separate fields.
+- Record the activity ID, check ID, content revision and selected locale on every attempt. Use that single locale for the prompt, supported answers and feedback.
 
 ## Skill evidence
 
-Use one stable skill ID per observable outcome. Each learner has a separate history for each skill. Language-specific recall adds the target locale to that key. The interface locale never participates in scoring.
+Use one stable skill ID per observable outcome. Key term recognition (C01 and C08) and term recall (C06, C11 and C15) by learner, skill and selected locale. Other checks track mathematical reasoning or application by learner and skill across equivalent variants. Keep the attempted locale on every record.
 
 | Outcome | Example skill ID | Evidence for independent success | Evidence that belongs elsewhere |
 | --- | --- | --- | --- |
 | Recognize a term | `division.recognize-remainder` | Match a supplied term to the correct part of an unlabeled diagram. | Naming it from memory is a vocabulary check. |
 | Explain a rule | `division.explain-bound` | Explain why another complete round would still be possible. | Computing a correct number alone establishes application. |
 | Apply a method | `division.find-remainder` | Determine the remainder for a fresh arrangement without help. | Following a revealed worked step counts as assisted. |
-| Recall a word | `vocabulary.remainder` with target `en` | Supply the English term from a concept cue with the label hidden. | Reading an exposed label provides assisted evidence. |
+| Recall a word | `vocabulary.remainder` in the active locale | Supply the term from a concept cue in the same language with the label hidden. | Reading an exposed label provides assisted evidence. |
 
 The pilot uses four kinds of evidence across the topic. Recognition uses a supplied label. Recall requires the learner to produce the label. Rule comprehension requires a reason. Independent application requires a fresh case. Authors select the appropriate checks for each concept. A learner who struggles with a compound problem can take a separate diagnostic check. Only the diagnostic's target receives its result.
 
 ### Card coverage
 
-Each row reserves one of the 15 review cards. Each card has one scored check in the pilot. The labels in the last column describe what an author should be able to assess. Locale variants share the same card ID. The English cards below use target locale `en`.
+Each row reserves one of the 15 review cards. Each card has one scored check in the pilot. The labels below describe what an author should be able to assess. Locale variants share the same card ID. Every term card is available independently in each supported language.
 
 | ID | Lesson | Card type | Target skill ID | Evidence |
 | --- | --- | --- | --- | --- |
@@ -106,16 +106,16 @@ Each row reserves one of the 15 review cards. Each card has one scored check in 
 | C03 | sharing | Formula | `division.reconstruct-total` | Account for the full dividend using R1. |
 | C04 | sharing | Common mistake | `division.explain-bound` | Explain the error in an oversized remainder using R2. |
 | C05 | sharing | Method | `division.find-remainder` | Complete a new grouping independently. |
-| C06 | sharing | Mathematical English | `vocabulary.remainder` | Recall the word for the leftover amount. |
+| C06 | sharing | Term recall | `vocabulary.remainder` | Recall the word for the leftover amount. |
 | C07 | arrays | Rule | `exact-division.explain-zero` | Explain how R3 applies to a complete array. |
 | C08 | arrays | Term | `factors.recognize-pair` | Match two rectangle dimensions to a factor pair. |
 | C09 | arrays | Comparison | `factors.distinguish-multiple` | Distinguish a factor from a multiple. |
 | C10 | arrays | Method | `factors.verify-pair` | Verify a proposed rectangle using R4. |
-| C11 | arrays | Mathematical English | `vocabulary.factor` | Recall the name for a factor. |
+| C11 | arrays | Term recall | `vocabulary.factor` | Recall the name for a factor. |
 | C12 | digits | Method | `digit-sum.compute` | Compute a digit sum including a zero digit. |
 | C13 | digits | Rule | `multiple-of-three.explain-test` | Explain both outcomes of R5. |
 | C14 | digits | Common mistake | `multiple-of-three.apply-test` | Correct a decision based only on the last digit. |
-| C15 | digits | Mathematical English | `vocabulary.digit-sum` | Recall the name of the sum. |
+| C15 | digits | Term recall | `vocabulary.digit-sum` | Recall the name of the sum. |
 
 ## Lesson journey
 
@@ -146,12 +146,12 @@ Every submitted check follows the [review policy](#review-decisions), including 
 
 ### Language and illustration rules
 
-Maintain three independent choices. The interface locale controls navigation. The study locale selects a reviewed content variant. A vocabulary check also specifies the language the learner must recall.
+Use one selected locale throughout the activity. Resolve the question, definition, term, examples, glossary, accepted answers, image labels, speech output, controls and feedback in that locale. A child learns a word from its mathematical meaning. Translation is outside the pilot.
 
-- On a locale switch, resolve the same activity and step. If a reviewed equivalent is missing, keep the current view and offer available locales. Preserve typed input, quantities, and clues already used.
+- On a switch, keep the same activity, step and quantities. Save text, help and reveal state under the outgoing locale. Resume only the selected locale’s own state, starting with an empty answer and hidden clue on first entry. Switching back restores unfinished work. A language change creates no attempt.
 - Keep each variant's text, figures, captions, and tables in reading order. Bind a figure to a stable step and semantic role. Two variants can share one asset, use different assets, or divide one composite figure into several parts.
 - Record each asset's origin, language dependency, and localized alternative text. Review labels embedded in the image as well as captions and screen-reader descriptions. Provide a prompt-safe version and a full explanation when a label would reveal the answer.
-- A glossary lookup during a mathematical check may clarify a word. If it discloses the assessed answer, mark that attempt as assisted. Switching the menu language alone has no scoring effect.
+- Use a glossary written entirely in the selected language. A lookup that discloses the assessed answer counts as help. Accept only the reviewed terms and synonyms for the active locale. A response valid only in another language receives a local retry cue without a translation.
 
 ## Review decisions
 
@@ -175,7 +175,7 @@ Use the [pilot intervals](architecture.md#practice-and-spaced-review) for qualif
 
 A correct response after a clue counts as assisted. A submitted incorrect answer remains a miss if the learner subsequently reads the explanation. Store a later retry as a new attempt. A correct response after an answer reveal on the same prompt is assisted. Use a fresh check for independent evidence. For an open response, record the learner's self-assessment separately from automatic scoring. Comparing an already completed response with the rubric is part of self-assessment.
 
-Today first offers to resume unfinished work. Then select eligible due checks, oldest due first, followed by new work within the session limit. Rotate examples for the same skill where possible. If a due check has no usable variant, keep it due, offer a language choice, and continue with other eligible work.
+Today selects unfinished work and due term reviews only in the chosen language. Include shared mathematical checks with a reviewed variant in that language. Offer due items oldest first, followed by new work within the session limit. Rotate examples for the same skill where possible. If a reviewed variant is missing, keep the check due and continue with other eligible work. Never substitute another language.
 
 ## Engine boundaries
 
@@ -184,7 +184,7 @@ Today first offers to resume unfinished work. Then select eligible due checks, o
 | Content loader | Content revision, activity, step, study locale | Reviewed blocks, model parameters, target skill, and answer definition. Flag broken references before publication. |
 | Math Engine | Validated mathematical quantities and operation | Exact results and constraints shared by grading and models. For division, require a positive divisor and enforce R1 and R2. |
 | Learning Engine | Check, submitted response or rubric result, assistance, current skill state, time, policy | Outcome, skill evidence, and review decision. Keep calculations deterministic and independent of storage and language presentation. |
-| Session coordinator | Active step, input, help history, locale preferences | Draft and submission event. Reuse an event ID on a delivery retry and create a new ID for a new attempt. |
+| Session coordinator | Active step, selected locale, input and help history | Draft and submission event bound to that locale. Reuse an event ID on a delivery retry and create a new ID for a new attempt. |
 | Storage adapter | Submission event and current local records | One committed attempt and corresponding mastery and schedule changes, or a recoverable failure. |
 
 ### Recording an attempt
@@ -230,16 +230,16 @@ Validate each proposed content package before publication. Reject duplicate IDs,
 
 ## Worked learner journey
 
-This design walkthrough follows the `division` concept. Dates use the configurable pilot intervals. The example assumes that the session ends before a missed vocabulary card can return.
+This walkthrough follows `division` with Ukrainian selected throughout. The descriptions below are editorial notes in English. Dates use the configurable pilot intervals. The session ends before a missed term can return.
 
 | When | Activity and observation | Evidence and next action |
 | --- | --- | --- |
 | Day 0 | The learner revisits equal groups, opens the `sharing` lesson, and explores R1 and R2 with DivisionModel. | Exploration only. Keep the current review dates. |
-| Day 0 | C01 asks the learner to identify the leftover objects. They do so independently. | `division.recognize-remainder` is due on day 3. |
+| Day 0 | C01 asks the learner to identify the leftover objects. They do so independently. | `division.recognize-remainder` in `uk` is due on day 3. |
 | Day 0 | C04 asks why a remainder large enough for another round of sharing violates R2. The learner explains it after a clue. | `division.explain-bound` is due on day 1. |
 | Day 0 | C05 uses a fresh arrangement. The learner finds the remainder unaided. | `division.find-remainder` is due on day 3. |
 | Day 0 | In a new independent problem the learner applies the same method correctly. | The problem also targets `division.find-remainder`. Early practice keeps day 3. |
-| Day 0 | C06 asks for the English word. The learner cannot recall it. | Only `vocabulary.remainder` with target `en` enters the retry queue. |
+| Day 0 | C06 asks the learner to name the leftover amount in the current lesson. They cannot recall the term. | Only `vocabulary.remainder` in `uk` enters the retry queue. |
 | Day 1 | Today offers the carried-over word and the assisted rule. Both are recalled independently on fresh checks. | Both are due on day 4. The two day 3 reviews remain scheduled. |
 | Day 3 | The learner solves a new application check independently. | The second qualifying success moves `division.find-remainder` to day 10. Recognition remains due until checked separately. |
 
@@ -252,8 +252,9 @@ These are design scenarios for the [implementation milestones](implementation-pl
 | Follow the division route | A reviewer can trace an entry concept, lesson, rule, model, four outcomes, independent practice, and next due dates. | 1 |
 | Review the activity without color or motion | The current step, object groups, and feedback remain understandable. | 2 and 4 |
 | Validate a candidate package | A duplicate check, circular prerequisite, or broken media path identifies the affected record. | 3 |
-| Change language while answering | The step, draft, quantities, and clue history survive. Missing translations offer a choice. | 5 |
-| Miss an English term after correct arithmetic | Only the target word returns early. The arithmetic due date is preserved. | 6 |
+| Change language while answering | The step and quantities remain. The new locale shows only its own draft and clues. Returning restores the previous draft without scoring it. | 5 |
+| Miss a term after correct arithmetic | Only the active locale’s term returns early. The arithmetic due date and the two other term histories stay unchanged. | 6 |
+| Open Today in a different language | A term due in the previous language stays pending there. No foreign prompt, clue or answer appears in the new queue. | 5 and 6 |
 | Retry a write after losing confirmation | One event contributes one recorded attempt and one schedule update. | 6 |
 | Compare an open solution or request a hint | Self-assessed and assisted evidence remain distinguishable. | 7 |
 | Reorder content and resume | Earlier history stays attached to the same skills and the learner returns to the saved step where available. | 8 and 9 |

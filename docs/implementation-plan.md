@@ -27,7 +27,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 | Which skill returns for review? | [Review decisions](learning-architecture.md#review-decisions) and [recording an attempt](learning-architecture.md#recording-an-attempt) |
 | How do content updates affect progress? | [Content relationships](learning-architecture.md#content-relationships), [engine boundaries](learning-architecture.md#engine-boundaries), and [revision policy](learning-architecture.md#revision-policy) |
 
-**Acceptance** — Trace one concept from prerequisite to independent practice and scheduled review. Identify the assessed skill and help used at every check. Show that missing an English word preserves the arithmetic schedule. Use the [acceptance checks](learning-architecture.md#acceptance-checks) to carry the remaining scenarios into the corresponding implementation milestones.
+**Acceptance** — Trace one concept from prerequisite to independent practice and scheduled review. Identify the assessed skill and help used at every check. Show that a missed term affects only the selected language and preserves the arithmetic schedule. Use the [acceptance checks](learning-architecture.md#acceptance-checks) to carry the remaining scenarios into the corresponding implementation milestones.
 
 ## 2. Design system
 
@@ -39,7 +39,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 | How do we keep controls and math readable? | [Visual foundations](design-system.md#visual-foundations) and [layout and focus](design-system.md#layout-and-focus) |
 | What does each card show before and after the answer? | [Seven card patterns](design-system.md#card-patterns) and [help and feedback](design-system.md#help-and-feedback) |
 | How can learners explore without dragging or animation? | [Three visual models](design-system.md#three-visual-models) and [notation and motion](design-system.md#notation-and-motion) |
-| How does a picture keep its meaning across languages? | [Languages and illustrations](design-system.md#languages-and-illustrations) with a three-language retry example |
+| How does a picture keep its meaning across languages? | [Languages and illustrations](design-system.md#languages-and-illustrations) with three separate single-language sessions |
 | Which tools implement each behavior? | [Implementation handoff](design-system.md#implementation-handoff) and [technology stack](technology-stack.md) |
 
 **Acceptance** — Trace one quantity from the illustration to the equation, compare the still states, and check that recall hides the answer. Review text, touch targets, focus order and cues that work without color in all three languages. Use the [review checklist](design-system.md#review-checklist) to verify with children that they can find the main action, identify the relevant objects and request help. Record observed difficulties during the pilot.
@@ -48,7 +48,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 - Build the React and TypeScript application shell using React Router in Framework Mode with Vite and SPA output. Add the first Learn and Review routes using the [shared layout and focus order](design-system.md#layout-and-focus).
 - Load versioned JSON and validate its structure with Zod. Add Vitest checks for the content rules and a Playwright check for a direct visit and refresh on a nested route in the static build.
-- Support term, rule, formula, method, comparison, common-mistake, and mathematical English cards.
+- Support term recognition, rule, formula, method, comparison, common-mistake and term recall cards.
 - Prepare the pilot's 10 terms, 5 rules, and 15 cards. Link prompts to visual explanations and independent checks.
 - Validate IDs, prerequisites, target skills, and asset references with newly authored fixtures.
 
@@ -61,28 +61,28 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 **Acceptance** — Verify each model at its input limits and at a change in the mathematical outcome. For equal grouping, check exact division, a nonzero remainder, and fewer objects than groups. Changing the display language preserves the model state once localization is connected.
 
-## 5. Multilingual learning
+## 5. Language selection
 
-- Complete the pilot in Ukrainian, Russian, and English. Use i18next and react-i18next for the interface. Select lesson variants independently by study locale and add a contextual glossary.
-- Review definitions, prompts, model labels, hints, image text, alternative text, and worked explanations for mathematical equivalence.
-- Test shared diagrams, text-bearing illustrations, and an intentionally unavailable translation.
-- Walk through [Mathematics in English](architecture.md#mathematics-in-english) with a different interface language. Verify that a term lookup and a vocabulary check have the intended effects on the two review histories.
+- Offer Ukrainian, Russian and English as three independent study options. Use one language selector for the interface, learning material, glossary and answers. Use i18next and react-i18next for interface strings. Disable fallback to a different language.
+- Review terms, definitions, examples, prompts, accepted answers, model labels, hints, image text, alternative text and worked explanations within each locale.
+- Test neutral diagrams, localized illustrations, an incomplete variant and an answer accepted only in another locale. Keep missing content out of the selected language’s session.
+- Walk through [term practice](architecture.md#term-practice) once per language. Confirm that the glossary explains a word in the current language and that no screen asks the child to translate it.
 
-**Acceptance** — Switch study languages mid-activity while preserving the current step, input, and illustration. A learner can request a translation and return to the task. An unavailable variant offers an explicit choice of available languages.
+**Acceptance** — A child can learn, recognize, recall and review a term entirely in one language. Switch languages after typing and opening a hint. Preserve model quantities. Restore only the selected language’s draft and help. Switching back recovers the first draft. No other language fills a missing variant.
 
 ## 6. Spaced repetition
 
 - Make Today the entry point. Let the learner choose the topic for new activities and build the review queue using the [pilot intervals](architecture.md#practice-and-spaced-review). Limit new items and resume unfinished reviews.
 - Save attempts, skill mastery, and due dates atomically in IndexedDB through Dexie. Handle retries by event ID and preserve progress when migrating the local schema.
 - Use Vitest with a controllable clock across day boundaries. Use Playwright to check reloads, failed writes, and retry behavior.
-- Record hint use and separate vocabulary outcomes by target language.
+- Record hint use. Scope term recognition, recall, progress and retries to the selected language. Filter Today by that language before ordering due checks.
 
-**Acceptance** — Verify the retry, assisted, and consecutive-success paths. Reloading or resubmitting the same event preserves a single attempt. A missed English word brings back the vocabulary card while the due date for mathematical application stays the same.
+**Acceptance** — Verify the retry, assisted and consecutive-success paths. Resubmitting the same event preserves a single attempt. A missed term returns only in its original language. The other language histories and mathematical application schedule stay unchanged.
 
 ## 7. Problem practice
 
 - Add Practice and Challenges with topic navigation, ordered collections, and newly authored numeric and open-response fixtures.
-- Support text search and filters for topic, set, language, and illustrations. Restore the collection view when returning from a problem.
+- Support text search in the selected language and filters for topic, set and illustrations. Restore the collection view when returning from a problem.
 - Connect problems to specific prerequisite explanations, step-by-step hints, and worked solutions.
 - Implement numeric normalization and self-assessment for proofs, strategies, and drawings. Cover answer evaluation in Vitest and the complete hint and return flow in Playwright.
 
@@ -91,7 +91,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 ## 8. Progress and motivation
 
 - Build My progress with a topic map, next reviews, and achievements tied to observable learning actions.
-- Show a learner where they can practise a skill again. Keep mathematical understanding and language recall visible separately.
+- Show where the learner can practise a skill again. Display shared mathematical understanding and term progress for the selected language separately.
 - Walk through the complete pilot with learners in the target age range. Observe where they hesitate, request help, or misread a diagram.
 
 **Acceptance** — A learner can identify a skill to revisit, complete a short review, and explain what changed on the progress screen. Record pilot findings and decide which visual patterns and intervals to revise before adding another topic.
@@ -109,7 +109,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Compatible tool versions, package manager, and lockfile | First application code |
-| Translation review process and glossary conventions | Multilingual learning |
+| Translation review process and same-language glossary conventions | Language selection |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |
 | Numeric answer formats, rounding, and open-response rubrics | Problem practice |
 | Static hosting provider and fallback for direct route visits | First hosted pilot |

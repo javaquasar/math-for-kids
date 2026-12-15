@@ -4,7 +4,8 @@
 
 - Write project documentation and plans in English. This applies to the README, architecture notes, decision records, implementation plans, and acceptance criteria.
 - Read [the architecture](docs/architecture.md) and [the implementation plan](docs/implementation-plan.md) before changing the project structure, data model, or learning flow. Update the relevant document when an approved change affects it.
-- Treat Ukrainian (`uk`), Russian (`ru`), and English (`en`) as content locales. The language used in project documentation does not limit the languages supported by the product.
+- Support Ukrainian (`uk`), Russian (`ru`) and English (`en`) as separate study options. Use one selected language for the entire learning experience, including controls, prompts, terms, definitions, examples, diagrams, accessible descriptions, hints, answers and feedback. Keep project documentation in English.
+- Teach and review terminology only in the selected language. Do not introduce translation exercises, bilingual glossaries, a separate answer language or fallback text from another locale. Keep term drafts, evidence and review queues separate by locale. See [term practice](docs/architecture.md#term-practice).
 
 ## Problem collection
 
