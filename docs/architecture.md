@@ -4,6 +4,36 @@ Math for Kids will help children roughly 8–12 years old recall a term, underst
 
 The [Stage 1 specification](learning-architecture.md) expands this overview with a [prerequisite map](learning-architecture.md#concept-map), [skill definitions](learning-architecture.md#skill-evidence), and a [worked review schedule](learning-architecture.md#worked-learner-journey).
 
+## How the specifications fit together
+
+The [product vision](product-vision.md) defines the learner outcomes. The [implementation plan](implementation-plan.md) scopes milestones, the [roadmap](implementation-roadmap.md) orders deliverable changes and the [quality plan](quality-assurance.md) sets the evidence for completion. These are separate views of the same pilot.
+
+```mermaid
+flowchart TD
+    Start[Agent instructions] --> Goal[Product vision]
+    Goal --> Learning[Learning architecture]
+    Goal --> Screens[Information architecture]
+    Goal --> System[Technical architecture]
+    Learning --> Cards[Cards, models and review]
+    Screens --> Design[Screen layouts and navigation]
+    System --> Data[Data model and media]
+    System --> Stack[Technology stack and ADRs]
+    Cards --> Plan[Milestones and roadmap]
+    Design --> Plan
+    Data --> Plan
+    Stack --> Plan
+    Plan --> QA[Verification and learner review]
+```
+
+| Boundary | Decision | Governing document |
+| --- | --- | --- |
+| Learning and presentation | The assessed skill controls what may appear in the picture, prompt, notation and spoken version. | [Skill evidence](learning-architecture.md#skill-evidence) and [card visibility](interactive-models.md#card-visibility) |
+| Navigation and storage | A route identifies the resource. Session state holds the origin, active case, local draft, assistance and focus target. | [Screen contracts](information-architecture.md#screen-contracts) and [learner records](data-model.md#learner-records) |
+| Content and UI | Reviewed records supply teaching material and ordered figures. Components implement interaction and layout. | [Authored records](data-model.md#authored-records) and [visual foundations](design-system.md#visual-foundations) |
+| Calculation and progress | The Math Engine supplies exact results. The Learning Engine evaluates deliberate submissions. The storage adapter commits each event once. | [Engine boundaries](learning-architecture.md#engine-boundaries) and [writes and revisions](data-model.md#writes-and-revisions) |
+
+Keep the accepted [technology decision](adr/0001-pilot-technology-stack.md) in force until a later ADR supersedes it. The diagrams and PNG studies explain the design. Production views require semantic controls, live mathematical representations and reviewed localized text.
+
 ## Learner experience
 
 | Area | What the learner can do |
@@ -14,6 +44,8 @@ The [Stage 1 specification](learning-architecture.md) expands this overview with
 | Practice | Solve problems by topic or collection, request help, and compare a solution with a worked example. |
 | Challenges | Try a mixed topic check or a competition set and revisit the skills that need work. |
 | My progress | See which skills are developing, what is due next, and which achievements have been earned. |
+
+The [navigation map](information-architecture.md#navigation-map) locates each screen. Today is the eventual home. During the first lesson milestone Learn is the entry point until scheduling is available. Reference views and Settings serve the six areas and preserve the caller's context.
 
 ### Starting a session
 
@@ -95,7 +127,7 @@ The [Stage 2 design system](design-system.md) specifies the [card patterns](desi
 
 ## Content and learning records
 
-Separate versioned teaching material from each learner's activity. Give reusable content stable IDs that survive translation and reordering.
+The [logical data model](data-model.md) defines required fields, references, uniqueness and write behavior for these records. Separate versioned teaching material from each learner's activity. Give reusable content stable IDs that survive translation and reordering.
 
 | Record | Purpose and relationships |
 | --- | --- |
@@ -120,7 +152,7 @@ A problem can involve several skills. Each check identifies the skill it actuall
 ### Languages and illustrations
 
 - One language choice controls the learner experience in Ukrainian (`uk`), Russian (`ru`) or English (`en`). Apply it to navigation, lessons, cards, models, practice, glossary and feedback.
-- Preserve stable activity and step IDs, quantities and language-neutral input across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer.
+- Preserve stable activity and step IDs, quantities and language-neutral input across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer. Preserve exposure of a shared mathematics case across equivalent views so a switch cannot create independent credit.
 - If a required variant is missing, show a short notice in the selected language. Offer another available activity in that language or an explicit return to the previous language. Never insert a term, hint or picture label from another language.
 - Preserve the reading order of text, notation, tables and media. Keep illustrations next to their steps. Reuse language-neutral drawings. Require a reviewed replacement or overlay that fully replaces embedded wording for each locale.
 - Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.

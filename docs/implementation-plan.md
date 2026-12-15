@@ -1,6 +1,42 @@
 # Implementation plan
 
-The repository foundation is complete. The current scope covers documentation. The milestones below describe future work on the [learning architecture](architecture.md). [ADR 0001](adr/0001-pilot-technology-stack.md) records the accepted [technology stack](technology-stack.md). Introduce each tool when its first feature is implemented.
+The [learning architecture](architecture.md) sets the boundaries for the nine milestones. [ADR 0001](adr/0001-pilot-technology-stack.md) records the accepted [technology stack](technology-stack.md). Introduce each tool when its first feature is implemented.
+
+## Delivery status
+
+**Current work is documentation only.** Stages 1–4 have detailed design specifications and static studies. Stages 5–8 define expected outcomes and still need detailed design. Application implementation and live verification are pending. Stage 9 remains a separate owner decision.
+
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). The roadmap starts only when implementation is requested.
+
+## Design backlog
+
+The following work can proceed in documentation without creating an application or moving collection material. The five supporting specifications below provide the current baseline. Refine them as the remaining scenarios are decided.
+
+| Order | Design work | Expected outcome |
+| --- | --- | --- |
+| 1 | Language selection, Stage 5 | Specify first use, unavailable variants, glossary access, switching and separate drafts. Review text-bearing figures and speech in each locale. |
+| 2 | Spaced repetition, Stage 6 | Specify queue order, retry gap, session limits, local dates, save recovery and the day-by-day examples. |
+| 3 | Problem practice, Stage 7 | Detail search, collections, numeric answers, open-response comparison, return paths and challenge selection with new examples only. |
+| 4 | Progress and motivation, Stage 8 | Specify empty and returning states, skill histories, useful achievements and the learner observation protocol. |
+| 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
+| 6 | [Information architecture](information-architecture.md) | Complete visual studies for Today, topic map and detail, reference library, daily review, catalogue, problem, progress and settings. Include phone and tablet states, empty views and recovery. |
+| 7 | [Data model](data-model.md) | Check field requirements and identity rules against every proposed screen, revision, answer method and failure path. |
+| 8 | [Quality assurance](quality-assurance.md) | Map final acceptance scenarios to checks and specify the evidence to collect before release. |
+| 9 | [Implementation roadmap](implementation-roadmap.md) | Reconcile dependencies, verify the first lesson boundary and keep import outside ordinary delivery. |
+| 10 | Handoff audit | Read [AGENTS.md](../AGENTS.md) from a fresh checkout. Trace C04 from route to illustration, response, evidence and return. Resolve contradictions and record open decisions. |
+
+## Development sequence
+
+| Future work | Roadmap items | Checkpoint |
+| --- | --- | --- |
+| Shell, design foundations, content and navigation | W01–W04 | Production build, reviewed content and stable detail routes. |
+| First working lesson | W05–W06 | C04 works end to end with help, a second case and correct return. |
+| Card library and interactive models | W07–W09 | All card types and three models preserve answer visibility. |
+| Language and progress storage | W10–W11 | Single-language sessions, reliable scheduling and recoverable local writes. |
+| Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey. |
+| Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
+
+Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
 
 ## Pilot scope
 
@@ -131,9 +167,12 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
+| Reviewed starting locale and first lesson content | W03, before the first lesson is assembled |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
-| Compatible tool versions, package manager, and lockfile | First application code |
+| Compatible tool versions, package manager, and lockfile | W01, first application code |
+| Final route names and shell navigation on narrow and wide layouts | W04, before publishing links |
+| Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | Interactive models |
 | Translation review process and same-language glossary conventions | Language selection |
 | Session length, same-session retry gap, and local day boundary | Spaced repetition |

@@ -1,0 +1,42 @@
+# Quality assurance
+
+This plan defines future verification for the pilot. The repository currently contains documentation and static visual studies. Use the [roadmap](implementation-roadmap.md) to identify when each scenario becomes executable.
+
+## Verification matrix
+
+| ID | Exercise | Expected observation | Evidence |
+| --- | --- | --- | --- |
+| QA01 | Review a documentation change from a clean checkout. | Relative links and anchors resolve, diagrams render, image references exist, and the same card IDs and language policy appear across specifications. | Link and inventory checks, diagram render and scoped diff. |
+| QA02 | Open an activity at 320, 360, 768 and 944 CSS px. Rotate a tablet, enlarge text to 200% and open the software keyboard. | No clipped math or covered controls. Touch targets are at least 44 × 44 CSS px. Focus is visible and follows reading order. | Narrow and wide screenshots, keyboard walkthrough and touch inspection. |
+| QA03 | Validate a complete package, then isolate a duplicate ID, a cycle, an ambiguous check, an invalid range and a missing second figure. | The valid package loads. Each invalid case identifies its owner and failure location. The cycle prints its path. No broken variant is published as ready. | Content validation tests and reviewed diagnostics. |
+| QA04 | Open a lesson step and C04 by direct link. Refresh both, visit an invalid ID and request a missing image. | The static build restores the correct view without submitting work or exposing answers. A missing asset cannot be served as a successful application page. | Playwright on the production build and later on the selected host. |
+| QA05 | Try C04 unaided. Repeat with a clue before submitting. Submit a miss, read the explanation and try again. | One result per deliberate check. Correct with help is assisted. The original miss remains. Replay never creates independent credit. | Deterministic evaluation tests and a browser trace. |
+| QA06 | Open a supporting rule with a draft, close it, pause and return. Test blank input, zero and an incomplete C10 pair. | Restore step, response, focus, figure order and help. Accept zero as a value. Incomplete input requests correction without scoring. | Playwright plus inspection of the prompt and explanation. |
+| QA07 | Exercise [model boundaries](interactive-models.md#mathematical-cases), replay, rapid changes and reset. | Counts, equations and speech agree. Two increments from 14 settle at 16. Exploration contributes no attempt. | Vitest over the specified domains and browser interaction checks. |
+| QA08 | Compare all 15 prompts to their explanations using keyboard, touch, reduced motion, grayscale and a screen reader. | Every model works without dragging. Prompts hide only the assessed information. C12 hides the sum and C15 hides its name. Each settled change is announced once. | [Visibility review](interactive-models.md#card-visibility), accessibility notes and screen captures. |
+| QA09 | Run each lesson in Ukrainian, Russian and English separately. Switch with a draft, open help, try a word valid only elsewhere and remove one reviewed variant. | One language throughout. Drafts and term reviews stay local. No automatic language fallback. Switching cannot turn a disclosed mathematics case into independent work. | Browser checks for all three locales and editorial review of text, images and speech. |
+| QA10 | Reproduce the [worked journey](learning-architecture.md#worked-learner-journey) with a controllable clock. Include early practice, a miss and an assisted result. | Day 0 C04 returns on day 1. Independent C05 is due on day 3. Early success leaves it there. Success at the due review moves it to day 10. C06 changes only the active language's term history. | Vitest timelines with explicit time zone, policy version and local date boundary. |
+| QA11 | Interrupt a write before commit, lose confirmation after commit, repeat an event from two tabs, reload and migrate an earlier store. | No partial progress. The same event contributes once. A new deliberate submission has a new ID. Recover the matching draft or committed result. | Storage integration tests and Playwright reload traces. |
+| QA12 | Open a problem from a filtered collection, visit a visual rule, return, submit and reopen from Challenges. | Preserve work and list position. The problem retains one identity. A self-assessment remains distinct from automatic scoring. | Browser walkthrough with newly authored examples. |
+| QA13 | Open progress with no history, then after a mathematical success and a term miss. | First use offers a meaningful start. Later the child can distinguish the two histories and navigate to the correct skill. | Browser evidence and learner observation. |
+| QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
+
+## What counts as complete
+
+- **Documentation** — Run QA01. Keep internal links relative and the project text in English. A proposed screen, route, range or criterion remains labeled as such. Inspect the staged paths for accidental code, generated helpers or collection files.
+- **Implementation** — Use the commands documented by W01 for the relevant build, type checks, tests and browser workflows. A change to a mathematical result requires deterministic tests. A user-visible change requires inspecting the affected state, including failure and return paths. Record skipped checks with reasons.
+- **Pilot release** — Require evidence for the affected scenarios in the release build. Block release on wrong math, incorrect scoring, data loss, an answer leak, mixed languages, a missing essential figure or an inaccessible required action. Record lesser issues with impact and a retest plan.
+- **Import** — QA14 is a separate acceptance decision. A passing pilot does not authorize collection work.
+
+## Pilot review
+
+Observe children in the intended age range using a first lesson, an unseen check and a return visit. Give one goal at a time. Ask “Where would you start?”, “Can you show why that works?” and “What would you practise next?” Wait for the first action before offering a clue.
+
+| Record | Capture |
+| --- | --- |
+| Context | Build or revision, case, selected language, viewport, input method and motion setting. |
+| Observation | First independent action, exact point of hesitation, explanation in the child's own words and help used. |
+| Decision | Expected versus observed behavior, impact, proposed change and relevant QA ID. |
+| Retest | Repeat with an equivalent fresh case. Record whether the difficulty remains. |
+
+Keep notes anonymous and separate observed behavior from interpretation. Do not infer recall from copying an exposed label or infer comprehension from a completed animation. Use findings to revise the relevant specification before expanding the curriculum.

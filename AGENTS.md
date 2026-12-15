@@ -1,20 +1,42 @@
 # Project instructions
 
-## Documentation
+## Start with the requested scope
 
-- Write project documentation and plans in English. This applies to the README, architecture notes, decision records, implementation plans, and acceptance criteria.
-- Read [the architecture](docs/architecture.md) and [the implementation plan](docs/implementation-plan.md) before changing the project structure, data model, or learning flow. Update the relevant document when an approved change affects it.
-- Support Ukrainian (`uk`), Russian (`ru`) and English (`en`) as separate study options. Use one selected language for the entire learning experience, including controls, prompts, terms, definitions, examples, diagrams, accessible descriptions, hints, answers and feedback. Keep project documentation in English.
-- Teach and review terminology only in the selected language. Do not introduce translation exercises, bilingual glossaries, a separate answer language or fallback text from another locale. Keep term drafts, evidence and review queues separate by locale. See [term practice](docs/architecture.md#term-practice).
+1. Read [the project overview](README.md), [product vision](docs/product-vision.md), [architecture](docs/architecture.md) and [implementation plan](docs/implementation-plan.md). Check the current branch and working tree. Preserve unrelated work.
+2. Identify the requested milestone and deliverable. For implementation, find the relevant [roadmap item](docs/implementation-roadmap.md), its dependencies and the [verification scenarios](docs/quality-assurance.md#verification-matrix). An unimplemented milestone is not authorization to start it.
+3. Read the relevant specifications below before changing behavior. Treat diagrams and examples as explanations of the written requirements. Report a material conflict and resolve it against the current owner request, project constraints and the applicable decision or specification. Keep affected documents consistent.
+
+| Question | Authoritative reference |
+| --- | --- |
+| What belongs in the pilot and when? | [Product vision](docs/product-vision.md) and [implementation plan](docs/implementation-plan.md) |
+| What may depend on what? | [Architecture](docs/architecture.md#module-boundaries), [technology stack](docs/technology-stack.md) and [accepted ADR](docs/adr/0001-pilot-technology-stack.md) |
+| Which skill is assessed and how is it scheduled? | [Learning architecture](docs/learning-architecture.md) |
+| Where does a learner go and what survives a return? | [Information architecture](docs/information-architecture.md) and [data model](docs/data-model.md) |
+| What may a child see or change? | [Design system](docs/design-system.md), [learning cards](docs/learning-cards.md) and [interactive models](docs/interactive-models.md) |
+| What proves the change works? | [Quality assurance](docs/quality-assurance.md) |
+
+## Scope and language
+
+- Write documentation, plans, decision records and acceptance criteria in English. A documentation task changes documentation and its authorized illustrations only. Keep application code, dependencies, scaffolding, executable fixtures and generators out of such changes.
+- Use Ukrainian (`uk`), Russian (`ru`) and English (`en`) as separate study options. One selected language governs controls, prompts, terms, definitions, examples, diagrams, accessible descriptions, hints, answers and feedback.
+- Teach and review terminology only in that language. Do not introduce translation exercises, bilingual glossaries, a separate answer language or fallback to another locale. Keep term drafts, evidence and queues separate. Share mathematical outcomes only across equivalent reviewed variants. See [term practice](docs/architecture.md#term-practice).
+
+## Architecture rules
+
+- Follow the accepted stack. Record any approved change to an architectural boundary or stack choice in a new or superseding ADR and update the impacted documents. Do not replace a technology silently.
+- Keep mathematical calculations in the Math Engine and assessment and scheduling in the Learning Engine. UI components render the approved view and emit actions. Never duplicate calculations or grading in the UI.
+- Keep teaching material in reviewed content records outside React components. Use the same values for drawings, notation and spoken descriptions. Apply the [card visibility rules](docs/interactive-models.md#card-visibility) before exposing any channel.
+- Use the PNG studies as visual references. Build real accessible controls and localized diagrams when implementation is requested. Never present a screenshot as a working interface.
+- Preserve published semantic IDs across revisions, translations and collection positions. Keep the attempted locale on every attempt. Deduplicate delivery retries by event ID. Follow the [data model](docs/data-model.md) for revisions, drafts and writes.
 
 ## Problem collection
 
-- Keep the existing analyzed collection outside this repository until the owner explicitly requests an import. This includes source PDFs, extracted problem text, page crops, illustrations, data exports, and translations derived from that collection.
-- Use only newly authored fixtures for development and tests before the import is authorized.
-- Preserve a stable problem ID across language variants. Save learner progress by problem ID and record the attempted language separately.
-- Keep each illustration linked to the problem version that uses it. Track provenance and handle images containing localized text explicitly.
+- Keep the existing analyzed collection outside this repository until the owner explicitly requests a separate import and identifies its scope. This includes source PDFs, extracted text, crops, illustrations, exports, translations and fixtures derived from the collection.
+- Before such authorization use only newly authored examples and fixtures. Preserve one stable problem identity across language variants and collection placements.
+- Bind every figure to the appropriate owner revision, step, case, language, phase and position. Track provenance and review embedded wording. A missing required illustration blocks grading of the affected case.
 
-## Working scope
+## Before finishing
 
-- Follow the requested milestone. The initial milestone is the repository structure, architecture, and plan.
-- Document unresolved product and technical decisions in the plan so they can be resolved when the relevant implementation begins.
+- Check the applicable acceptance criteria. For documentation verify links, anchors, diagrams, referenced images and the changed file list. For implementation run the relevant documented checks and inspect visible states. Never claim a test or learner observation that has not happened.
+- Update the relevant specifications and plan with approved changes. Record unresolved product and technical decisions in the [decision list](docs/implementation-plan.md#decisions-for-implementation). Keep design, implementation and verification status distinct.
+- Review the scoped diff before committing. Report the work completed, checks and outcomes, remaining limitations and any decisions made without explicit guidance. Include commit and remote status when publication was requested.

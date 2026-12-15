@@ -1,0 +1,99 @@
+# Data model
+
+This is a logical contract for the pilot. It describes authored content, learner state and the rules connecting them. Physical JSON layout, Zod schemas, database indexes and migrations belong to implementation. This document contains no imported content or executable fixtures.
+
+## Reading the field tables
+
+Fields are required unless followed by `?`. An ID is a stable nonempty string, a revision is a positive integer and a locale is one of `uk`, `ru` or `en`. Lists retain authored order. Use an empty list only where the relationship can genuinely be absent. A reference must resolve to the expected record kind. Use UTC instants for events and an explicit policy for converting a local study day into a review date.
+
+Treat identity, revision and language as distinct. A translated edition retains the semantic ID. A wording or asset change increments the relevant revision. A different learning goal gets a new skill ID. Never reuse a retired ID. Follow the [revision policy](learning-architecture.md#revision-policy) for retained history.
+
+## Relationships
+
+```mermaid
+flowchart TD
+    Lesson[Lesson step] --> Activity[Card or problem revision]
+    Activity --> Check[Check]
+    Check --> Skill[One skill]
+    Activity --> Case[Case and quantities]
+    Activity --> Variant[Reviewed locale variant]
+    Variant --> Block[Ordered blocks]
+    Block --> Figure[Figure use]
+    Figure --> Asset[Asset revision]
+    Check --> Attempt[Attempt]
+    Case --> Attempt
+    Attempt --> History[Mastery and schedule]
+```
+
+Read an arrow as a lookup or a contribution to a result. The tables specify cardinality. A learner record can outlive a retired teaching revision.
+
+## Authored records
+
+| Record | Fields and types | Constraints |
+| --- | --- | --- |
+| Package | schemaVersion integer, releaseId ID, record references list | Reject unsupported versions and duplicate identities before publishing. |
+| Topic | id ID, revision integer, conceptIds ID list, lessonIds ID list | Preserve the suggested order. A concept may appear in multiple topics. |
+| Concept | id ID, revision integer, prerequisiteIds ID list, termIds ID list, ruleIds ID list | The prerequisite graph must be acyclic. A prerequisite guides navigation. |
+| Term or rule | id ID, revision integer, kind enum, conceptIds ID list | One mathematical meaning per ID. Localized text belongs to a variant. A rule needs a statement and applicability conditions. |
+| Lesson | id ID, revision integer, conceptIds ID list, steps ordered list | Each step has a stepId unique in the lesson, purpose, block references and optional activity or model references. Refer to a step by lesson and step ID. |
+| Skill | id ID, conceptId ID, outcome enum, scope enum | Outcome is recognition, explanation, application or recall. Scope is shared mathematics or language-specific terminology. |
+| Card | id ID, revision integer, type enum, conceptId ID, lessonId ID, stepId ID, checkId ID, caseIds ID list, termIds and ruleIds ID lists | One scored check and at least one case. Use the [seven patterns](design-system.md#card-patterns) and [Stage 1 targets](learning-architecture.md#card-coverage). |
+| Problem | id ID, revision integer, conceptIds ID list, checkIds ID list, caseIds ID list, difficulty? enum, sourceRef? ID | A multi-part problem uses distinct check IDs for independently evaluated parts. |
+| Collection | id ID, revision integer, entries ordered list | Each entry has entryId, problemId and optional source label and shared block references. The position never defines problem identity. |
+| Check | id ID, activityId ID, skillId ID, responseKind enum, answerRef ID | Exactly one target skill. A composite response may have several controls and still produce one outcome. |
+| Case | id ID, activityId ID, activityRevision integer, parameters typed values, modelRef? ID | Unique within the activity revision. Keep a stable correspondence between equivalent localized cases. A different color alone cannot create a fresh case. |
+| Model | id ID, kind enum, startingValues named integers, allowedActions list, limits named ranges, stillViewRef ID | Validate the [model domain and visibility](interactive-models.md#card-visibility). Distinguish an intentional unfinished arrangement from the correct mathematical result. |
+| Answer definition | id ID, checkId ID, caseId ID, kind enum, expected evidence, reviewed alternatives? list | Resolve one definition per check and case in the selected variant. Use the same computed values as the model. Never embed a second answer key in a component. |
+
+### The card a renderer receives
+
+A card view joins a card revision, case, check, one reviewed variant and the active session phase. Resolve the following fields before showing the prompt. Authored answer data stays in evaluation and disclosure logic.
+
+| Field | Type and requirement | Source or rule |
+| --- | --- | --- |
+| `id`, `revision`, `type` | ID, integer, pattern enum | Card identity. |
+| `conceptId`, `skillId` | IDs | Take the concept from the card and the single skill from its check. |
+| `checkId`, `caseId`, `locale` | IDs and locale | Resolve all three together. A missing match makes the case unavailable. |
+| `prompt` | Nonempty ordered block list | Include only allowed givens and controls. |
+| `illustrations` | Ordered figure uses, possibly empty | Resolve from blocks for this phase. Keep a required figure with the step and case where it belongs. |
+| `hints` | Ordered clue list | Every pilot card needs a first clue. Reveal one step on request. |
+| `answer` | Answer definition reference | Compare choice IDs, whole numbers, local term forms or reviewed reasoning using the [response rules](learning-cards.md#response-rules). |
+| `explanation` | Nonempty ordered block list | Include a reason and a route back. Keep answer-bearing content out of the initial view and speech output. |
+
+## Localized blocks and illustrations
+
+| Record | Fields and types | Integrity rule |
+| --- | --- | --- |
+| Variant | ownerKind enum, ownerId ID, ownerRevision integer, locale, status enum, blocks ordered list | Unique per owner revision and locale. Draft and retired variants stay outside the published selection. A reviewed variant must be internally complete. |
+| Block | id ID, phase enum, kind enum, content or reference, stepId? ID, caseId? ID | Preserve reading order within the variant. Use distinct phases for study, prompt, clue and explanation. Tie case-specific content to its case. |
+| Figure use | id ID, blockId ID, role enum, assetId ID, assetRevision integer, required boolean, description text, caption? text | Inherit owner, revision, locale, phase and position from the block. A meaningful figure needs a description appropriate to that phase. Decorative figures use an empty description. |
+| Asset | id ID, revision integer, relativePath string, provenance record, languageDependency enum, locale? locale, width and height positive integers | Retain origin and source page when applicable. A text-bearing asset requires a compatible reviewed locale. Neutral drawings can be reused. |
+
+A shared illustration has one asset identity and any number of explicit uses. A composite can become several ordered uses in another language. A changed asset needs a new revision and review of every affected reference. Never infer association from adjacent files, a page number alone or the position of a translated paragraph.
+
+**C04 trace.** The unfinished distribution belongs to the prompt. A clue can reference the same neutral drawing with its own description. The explanation orders the original view before the corrected distribution. Removing the second required figure fails validation for that owner, revision, case, locale and phase. A required failure at runtime preserves the draft and blocks grading. See [keeping pictures attached](learning-cards.md#keeping-pictures-attached).
+
+## Learner records
+
+| Record | Key | Values and invariants |
+| --- | --- | --- |
+| Preferences | Local learner ID | Selected locale and motion preference. The pilot needs no account identity. |
+| Session | Learner and session ID | Origin, lesson and step, activity and revision, check and case, model quantities, list position and pending event ID if any. |
+| Draft | Learner, activity revision, check, case and locale | Typed response or choice, hint IDs, answer exposure, last edit instant. Keep linguistic drafts separate. Restore only a matching revision and locale. |
+| Attempt | Immutable event ID | Learner, activity kind and ID, revision, check, case, skill, attempted locale, response method, help used, outcome and event instant. Keep self-assessment distinct from automatic evaluation. |
+| Mastery | Learner, skill and applicable locale | Independent sequence count, latest outcome and last applied event ID. Preserve historical attempts. |
+| Review schedule | Same key as mastery | Next eligible day or pending retry, interval position and policy version. Update with the attempt and mastery in a single transaction. |
+
+The five terminology checks C01, C06, C08, C11 and C15 use a locale in the history key. All ten remaining pilot checks share mathematical evidence across reviewed equivalents. Always retain the attempted locale. A collection, topic placement or display route cannot create a second history.
+
+A language switch restores that locale's response and help. For a shared mathematical check, also retain whether the same case was disclosed in any equivalent view. This prevents a switch from granting independent credit after a reveal. Do not copy the revealed text across languages. Use a fresh case for new independent evidence.
+
+## Writes and revisions
+
+1. Resolve the selected language and content revision before evaluation. Reject incomplete input without creating a miss. Distinguish a learner resubmission from a delivery retry.
+2. Assign one event ID to a deliberate submission. Reuse it until the write is acknowledged. Check for an existing event inside the transaction before reading and updating the latest history.
+3. Save the attempt, mastery and schedule together. On failure retain the draft and event ID. After an uncertain acknowledgment recover the committed result before attempting another write.
+4. On content change, resolve the saved step by identity. If the meaning changed, use a new target. If a case no longer matches, retain history, explain the change and offer a valid entry without silently applying the old draft.
+5. Before changing the storage schema, document the migration, recovery path and tests against an earlier version. Preserve IDs and history across upgrades.
+
+Use the [attempt diagram](learning-architecture.md#recording-an-attempt) for event order and the [quality checks](quality-assurance.md#verification-matrix) for required failure cases. The exact local-day policy and retry gap remain [open decisions](implementation-plan.md#decisions-for-implementation).

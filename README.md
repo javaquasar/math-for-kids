@@ -4,7 +4,20 @@ Math for Kids is a planned learning site for children roughly 8–12 years old. 
 
 The first pilot will cover **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
 
+## Start here
+
+Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. Use the [milestone status and design backlog](docs/implementation-plan.md#delivery-status) to distinguish documented work from implemented features. The repository is in the documentation phase.
+
+| When you need to… | Read |
+| --- | --- |
+| Find a screen, entry point or return path | [Information architecture](docs/information-architecture.md) |
+| Define identity, fields, media ownership and progress | [Data model](docs/data-model.md) |
+| Select a development task and its prerequisites | [Implementation roadmap](docs/implementation-roadmap.md) |
+| Verify a change and record evidence | [Quality assurance](docs/quality-assurance.md) |
+
 ## Diagrams
+
+- [Specification map](docs/architecture.md#how-the-specifications-fit-together), [site navigation](docs/information-architecture.md#navigation-map) and [record relationships](docs/data-model.md#relationships) connect the learner experience to delivery.
 
 - [Learning flow](docs/architecture.md#learning-flow) follows a learner from core concepts to independent practice, review, and challenges.
 - [Component diagram](docs/architecture.md#component-diagram) shows how the interface, learning and math engines, content, and storage work together.
@@ -25,4 +38,4 @@ The first pilot will cover **Divisibility and remainders**. Children learn a ter
 - [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.
 - [Agent instructions](AGENTS.md) record the project-wide rules. Write documentation and plans in English.
 
-The project is in the documentation phase. The analyzed problem collection and its media stay outside this repository until the owner requests a separate import.
+The analyzed problem collection and its media stay outside this repository until the owner requests a separate import.

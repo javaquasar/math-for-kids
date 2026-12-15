@@ -1,0 +1,49 @@
+# Implementation roadmap
+
+Use this sequence once the owner requests implementation. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. All application work is pending.
+
+## How to take a work item
+
+Read [project instructions](../AGENTS.md), check the requested scope and inspect the repository. Identify the first unfinished dependency in that scope. Read the linked specification and the relevant [QA scenarios](quality-assurance.md#verification-matrix). Record the expected result before changing behavior. Complete one testable change at a time and report actual evidence. Never infer completion from a design document or an illustration.
+
+## First lesson
+
+The first end-to-end target is **Sharing → C04 → clue → explanation → return**. This route exercises the parts most likely to diverge across implementations. It requires a reviewed static illustration and a new check case. The interactive distribution, cross-session persistence and production hosting each have a later work item.
+
+| ID | Depends on | Work and boundary | Exit evidence |
+| --- | --- | --- | --- |
+| W01 | Owner requests development | Select compatible versions and a package manager within [ADR 0001](adr/0001-pilot-technology-stack.md). Create the minimal application shell and lockfile. Record exact setup, build, type-check and test commands. | A clean checkout can reproduce the documented build. Record tool versions and the production output location. |
+| W02 | W01 | Establish [workbook styles](design-system.md#visual-foundations), controls, focus indicators, responsive activity layout and motion preference. | QA02. Show one narrow and one wide layout with visible keyboard focus. |
+| W03 | W01 | Define the minimal [card and media records](data-model.md#the-card-a-renderer-receives). Load newly authored versioned material. Add package validation and useful diagnostics. | QA03. One valid package resolves. A cycle and a missing required figure fail with their locations. |
+| W04 | W02, W03 | Connect Learn and Review to stable lesson, step and card IDs. Keep the route origin and return focus. Use one complete reviewed locale for the first walkthrough. | QA04. Direct visits, refresh, Back and unknown IDs behave predictably in the static build. |
+| W05 | W04 | Present the sharing explanation, then an unseen C04 case. Support an editable choice, one clue, an explanation, a fresh case and a return to the same step. Keep session state in memory at this point. | QA05 and QA06. Demonstrate both an independent and an assisted outcome. Check the original figure and corrected figure in order. |
+| W06 | W05 | Review the full first lesson against the [paired C04 study](learning-cards.md#repair-a-common-mistake). Repair disclosure, navigation, focus and narrow-layout defects before scaling the pattern. | QA02–QA06 pass for the first lesson. Record evidence and the remaining scope. |
+
+The initial route may enter Learn directly. Introduce Today when the queue exists. Do not invent completion statistics or due dates for the first walkthrough.
+
+## Extend the pilot
+
+| ID | Depends on | Work and boundary | Exit evidence |
+| --- | --- | --- | --- |
+| W07 | W06 | Cover all seven card patterns and the full [inventory](learning-cards.md#check-inventory). Validate ten term meanings, five rules and fifteen card IDs. | QA03, QA05 and QA06 across the inventory. Test a new case after disclosure. |
+| W08 | W07 | Add DivisionModel, starting with 14 to 15 and the independent C05 view. Share exact calculations across notation, speech and grading. | QA07. Verify the complete round, fewer objects than plates, reset and rapid input. |
+| W09 | W08 | Add rectangle arrangement, proposed-frame verification and digit changes. Apply the [visibility table](interactive-models.md#card-visibility) to every card. | QA07 and QA08. Verify missing tiles, internal zeros, still views and keyboard alternatives. |
+| W10 | W07, W09 | Complete all three reviewed language editions. Connect one language selector and the single-language glossary. Keep term drafts and histories separate. | QA09. Switch with an unfinished answer, test a missing variant and return without copying text or credit. |
+| W11 | W10 | Add Today, scheduling, local progress and durable resume. Define the day boundary and retry gap before testing time-dependent behavior. | QA10 and QA11. Reproduce the worked journey and recover a retried write exactly once. |
+| W12 | W11 | Build Practice and Challenges with original numeric and open-response examples. Reuse the reference and return paths. | QA12. Restore set position, filters and response. Distinguish automatic and self-assessed results. |
+| W13 | W11, W12 | Build My progress, skill links and achievements tied to observable learning actions. | QA13. Show the difference between mathematical progress and local terminology reviews. |
+| W14 | W13 | Recheck the production build on the selected static host, repeat end-to-end checks and run the [pilot review](quality-assurance.md#pilot-review). | QA02–QA13 evidence for the release candidate. Record remaining issues and a pilot decision. |
+
+## Separate collection import
+
+| ID | Depends on | Work and boundary | Exit evidence |
+| --- | --- | --- | --- |
+| W15 | Separate owner request and agreed source scope | Reconcile only the authorized material and preserve published identities. | QA14. Confirm counts, figure order, provenance and repeatability. |
+
+**W15 requires a separate owner request identifying sources and scope.** Finishing W14 never starts an import. After authorization, agree on provenance, source numbering, stable identities, media order, locale coverage and reconciliation. Use QA14 for repeatability and image ownership. Keep the pilot runnable without the collection.
+
+## Handoff record
+
+For each completed item, report the work item and milestone, affected paths, checks run and outcomes, visible evidence where relevant, unresolved risks and the next dependency. If verification was blocked, state the precise missing evidence. Distinguish a documented design, an implemented behavior and a verified behavior.
+
+Keep [unresolved decisions](implementation-plan.md#decisions-for-implementation) current. Record an architecture decision when changing an accepted boundary or stack choice. Update the relevant specification and tests with any approved behavior change.
