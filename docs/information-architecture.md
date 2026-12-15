@@ -4,7 +4,7 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W04 adds five English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
+W04 and W05 provide six English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
@@ -12,7 +12,8 @@ W04 adds five English destinations under the [project prefix](deployment.md#path
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
 | [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Study S, expandable remainder rule and **Try one** | Topic |
 | [Review](https://javaquasar.github.io/math-for-kids/review/) | Unscheduled practice list with one card | Cover |
-| [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Original proposal A and two equally presented ideas to consider, with no submission | Review |
+| [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Two checkable cases with a clue, replay and a return to the caller | Review |
+| [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 
 ```mermaid
 flowchart LR
@@ -22,17 +23,21 @@ flowchart LR
     Topic --> Sharing
     Sharing -->|Try one| C04
     Review -->|Open card| C04
+    C04 -->|Hint then See the rule| R2
+    R2 -->|Return to the choice| C04
     C04 -.->|From lesson| Sharing
     C04 -.->|From list or direct link| Review
 ```
 
-A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. W05 adds interactive checking and the help flow.
+A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. The [W05 help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour.
 
 ![Working topic map at 1080 CSS pixels](assets/w04/learn.png)
 
 ![Sharing step at 360 CSS pixels](assets/w04/sharing.png)
 
-![Unscored C04 prompt at 360 CSS pixels](assets/w04/card.png)
+![Interactive C04 prompt at 1080 CSS pixels](assets/w05/card.png)
+
+The [earlier W04 prompt](assets/w04/card.png) records the original navigation preview.
 
 ## Navigation map
 

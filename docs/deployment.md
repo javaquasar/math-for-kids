@@ -20,7 +20,7 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
-W04 publishes the cover, pattern preview and [five English routes](information-architecture.md#published-walkthrough). The [packager](../scripts/package.mjs) copies the locale-neutral shell into each route directory and includes only `media/s.svg` and `media/a.svg` from the lesson package. The [artifact check](../scripts/artifact.mjs) compares the shell, nested entries, generated assets, media, revision, license and 404 page against the expected files and bytes. A local hash inventory stays in `build/client-build.sha256`, outside the uploaded directory. Run verification against a fresh build. Do not copy the full content directory into Pages.
+W05 publishes the cover, pattern preview and [six English routes](information-architecture.md#published-walkthrough). The [packager](../scripts/package.mjs) copies the locale-neutral shell into each route directory and includes the five approved SVGs for S, A and B plus four JSON files under `steps/`. Clues and explanations are public static resources. The client requests them only when needed and checks their SHA-256 digests before use. This protects the learning sequence. Anyone can inspect a public resource. The [artifact check](../scripts/artifact.mjs) compares the shell, nested entries, generated assets, media, JSON steps, revision, license and 404 page against the expected files and bytes. A local hash inventory stays in `build/client-build.sha256`, outside the uploaded directory. Run verification against a fresh build. Do not copy the full content directory into Pages.
 
 ## Release path
 
@@ -91,6 +91,7 @@ The configured project URL is `https://javaquasar.github.io/math-for-kids/`. Ver
 | `/review/C04` | `/math-for-kids/review/C04/` | A direct visit and refresh reach the same card after any required chooser |
 | `/learn/sharing/:stepId` | `/math-for-kids/learn/sharing/<published-step>/` | Replace the placeholder with a real reviewed step ID and preserve it on return |
 | Unknown ID | `/math-for-kids/review/unknown/` | A direct request returns HTTP 404 with a safe way back. In-app navigation offers the corresponding recovery screen. |
+| `/reference/rule/R2` | `/math-for-kids/reference/rule/R2/` | The rule opens with S. A direct visit returns to Sharing. |
 | Missing picture | `/math-for-kids/media/missing.png` | HTTP 404. The affected activity preserves the draft and blocks grading for missing required media. |
 
 At build time enumerate [published routes](information-architecture.md#screen-contracts) and expand every dynamic segment from reviewed public IDs. Include the union of available editions. Generate a static `index.html` entry from the same locale-neutral React Router SPA shell in each published route directory. Keep the prefix at the host mount point. Do not add a second `math-for-kids` directory inside the artifact. Verify exact case, collisions, slash normalization, root entry and direct visits to every generated path. A redirect to a trailing slash may precede the final HTTP 200.
@@ -102,7 +103,7 @@ Resolve the chosen language and any saved draft in the browser. Preserve the req
 After deployment, check the URL reported by Pages with a fresh browser profile. Allow a bounded propagation window, initially five attempts 30 seconds apart. Verify the served revision against the expected SHA before accepting a successful page load.
 
 1. Open the root and confirm the application starts, styles and scripts load and no deployment path is doubled.
-2. From W04 open and refresh a concrete Sharing step and C04 directly. Follow the language chooser when present. Verify a real required picture decodes and an absent resource returns 404. Do not submit a learner answer.
+2. Open and refresh the Sharing step, R2 and C04 directly. Follow the language chooser when present. Verify a real required picture decodes and an absent resource returns 404. Do not submit a learner answer.
 3. Record run URL, event, SHA, artifact digest, environment, site URL, actual served SHA, smoke results and time. Retain the last verified revision separately from the last attempted deployment. A passing build alone does not complete this record.
 
 | Failure | Response |

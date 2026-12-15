@@ -12,7 +12,7 @@ for (const entry of await readdir(output, { recursive: true, withFileTypes: true
   if (entry.isFile()) files.set(key, path);
   if (entry.isDirectory()) directories.add(key);
 }
-const types = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
+const types = { json: "application/json", html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
   woff2: "font/woff2", woff: "font/woff", svg: "image/svg+xml", png: "image/png", txt: "text/plain" };
 createServer(async (req, res) => {
   const queryStart = req.url.indexOf("?");

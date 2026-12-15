@@ -2,9 +2,9 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { sharingSchema } from "../../src/content/sharing-schema";
 
-test("publishes only the two approved figures and keeps package files private", async ({ page, request }) => {
+test("publishes only the five approved Sharing figures and excludes the source packages", async ({ page, request }) => {
   const pkg = sharingSchema.parse(JSON.parse(await readFile("content/sharing.json", "utf8")));
-  const publicAssets = ["media/s.svg", "media/a.svg"];
+  const publicAssets = ["media/s.svg", "media/a.svg", "media/a-final.svg", "media/b.svg", "media/b-final.svg"];
   expect(pkg.assets.map((asset) => asset.relativePath)).toEqual(expect.arrayContaining(publicAssets));
   await page.goto("./");
   for (const asset of pkg.assets) {

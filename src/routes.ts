@@ -7,5 +7,6 @@ export default [
   route("learn/:lessonId/:stepId", "routes/workbook.tsx", { id: "lesson" }),
   route("review", "routes/workbook.tsx", { id: "review" }),
   route("review/:cardId", "routes/workbook.tsx", { id: "card" }),
+  route("reference/rule/:ruleId", "routes/workbook.tsx", { id: "rule" }),
   route("*", "routes/workbook.tsx", { id: "missing" }),
 ] satisfies RouteConfig;

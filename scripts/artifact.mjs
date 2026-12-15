@@ -31,13 +31,13 @@ export function revisionMarker() {
   return revision + "\n";
 }
 
-/** @param {{ routes: readonly string[], media: readonly string[] }} [plan] */
-export function publicationInventory({ routes, media } = publication()) {
+/** @param {{ routes: readonly string[], media: readonly string[], steps?: Record<string, string> }} [plan] */
+export function publicationInventory({ routes, media, steps = {} } = publication()) {
   const routeEntries = new Set();
   const mediaEntries = new Map();
   const directories = new Map([["assets", "assets"]]);
   const reserved = new Set([
-    "assets", "media", "404.html", "revision.txt", "nunito-license.txt",
+    "assets", "media", "steps", "404.html", "revision.txt", "nunito-license.txt",
     base.slice(1, -1).toLowerCase(),
   ]);
   for (const route of routes) {
@@ -70,9 +70,16 @@ export function publicationInventory({ routes, media } = publication()) {
     }
     mediaEntries.set(folded, path);
   }
+  const stepEntries = new Map(Object.entries(steps));
+  for (const [path, bytes] of stepEntries) {
+    if (!/^steps\/[AB]-(clue|explanation)\.json$/.test(path) || !bytes) {
+      throw new Error("Invalid card step: " + path);
+    }
+  }
+  if (stepEntries.size) directories.set("steps", "steps");
   if (mediaEntries.size) directories.set("media", "media");
   return {
-    routeEntries,
+    routeEntries, stepEntries,
     mediaEntries: new Set(mediaEntries.values()),
     directories: new Set(directories.values()),
   };
@@ -124,11 +131,12 @@ async function buildHashes() {
 }
 
 export async function inspectClient() {
-  const { routeEntries, mediaEntries, directories } = publicationInventory();
+  const { routeEntries, mediaEntries, stepEntries, directories } = publicationInventory();
   const entries = await scanClient(directories);
   const hashes = await buildHashes();
   for (const key of routeEntries) hashes.set(key, hashes.get("index.html"));
   for (const key of mediaEntries) hashes.set(key, hash(await readFile(join("content", key))));
+  for (const [key, bytes] of stepEntries) hashes.set(key, hash(bytes));
   hashes.set("404.html", hash(recoveryPage));
   hashes.set("nunito-license.txt", hash(await readFile(fontLicense)));
   hashes.set("revision.txt", hash(revisionMarker()));

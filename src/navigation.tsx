@@ -24,7 +24,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     // Keep the keyboard target in view when rotation or text zoom changes the layout.
     const resize = new ResizeObserver(() => {
       const current = document.activeElement;
-      if (!current?.matches(".journey a:focus-visible, .journey summary:focus-visible")) return;
+      if (!current?.matches(".journey :is(a, summary, input, button):focus-visible")) return;
       const rect = current.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top >= window.innerHeight) current.scrollIntoView({ block: "nearest" });
     });
@@ -77,9 +77,10 @@ type PageLinkProps = Omit<ComponentProps<typeof Link>, "to" | "state"> & {
   to: string;
   id: string;
   back?: boolean;
+  returnFocusId?: string;
 };
 
-export function PageLink({ to, back, id, ...props }: PageLinkProps) {
+export function PageLink({ to, back, id, returnFocusId, ...props }: PageLinkProps) {
   const session = useContext(Session);
   const navigate = useNavigate();
   const location = useLocation();
@@ -92,7 +93,7 @@ export function PageLink({ to, back, id, ...props }: PageLinkProps) {
       return;
     }
     session?.remember({
-      id, top: window.scrollY, path: origin,
+      id: returnFocusId ?? id, top: window.scrollY, path: origin,
       ruleOpen: Boolean(document.querySelector("details.study-note[open]")),
     });
   }

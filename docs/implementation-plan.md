@@ -4,9 +4,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W01–W04 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. W03 validates an original English [Sharing package](data-model.md#sharing-package) before every production build. W04 opens the [English development preview](information-architecture.md#published-walkthrough) with one lesson step and an unscored card. Human pilot review, interactive checks and learner observation remain pending. Stage 9 remains a separate owner decision.
+**W01–W05 implemented.** The responsive cover, topic disclosure and [pattern preview](design-system.md#working-preview) demonstrate the shared workbook controls, activity layout and motion settings. [Deployment](deployment.md) describes the GitHub Actions pipeline, public Pages target and evidence for each run. Stages 1–8 remain design specifications beyond this foundation. W03 validates an original English [Sharing package](data-model.md#sharing-package) before every production build. W04 opens the [English development preview](information-architecture.md#published-walkthrough) with one lesson step. W05 connects the [interactive C04 card](learning-cards.md#working-c04-card) and rule detour. The first-lesson audit, human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W05 is next in the sequence and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The first end-to-end target is the [C04 lesson walkthrough](implementation-roadmap.md#first-lesson). W06 is next in the sequence and requires separate authorization.
 
 ## Design backlog
 
@@ -88,7 +88,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 3. Learning cards
 
-**Design specification** — [Learning cards](learning-cards.md) connects the Stage 1 skills to the Stage 2 layouts. Its seven illustrated pairs show the question and explanation separately. The current deliverables are the specification and visual studies. The work below begins when application development is authorized.
+**Design specification** — [Learning cards](learning-cards.md) connects the Stage 1 skills to the Stage 2 layouts. Its seven illustrated pairs show the question and explanation separately. W05 implements [one working card](learning-cards.md#working-c04-card) and [the first checks](quality-assurance.md#interactive-card). W06 audits this lesson before the remaining inventory.
 
 | Design question | Specification |
 | --- | --- |
@@ -206,7 +206,7 @@ Start only after a separate owner request identifies the collection and scope. A
 
 | Decision | Resolve before |
 | --- | --- |
-| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. W04 opens only S, its rule and the A prompt after [internal preview review](implementation-readiness.md#first-lesson). Obtain further review before expanding the selection. |
+| First edition, C04 cases and equivalence | W03 fixes the English technical candidate with S, A, B and guided C. W05 covers S, R2 and both assessed cases after [internal preview review](implementation-readiness.md#first-lesson). Obtain further review before expanding the selection. |
 | Reviewers for pilot mathematics, translations, and illustrations | Learning cards |
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |

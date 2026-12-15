@@ -6,7 +6,7 @@ import {
   recoveryPage, revisionMarker, scanClient, snapshotBuild,
 } from "./artifact.mjs";
 
-const { routeEntries, mediaEntries, directories } = publicationInventory();
+const { routeEntries, mediaEntries, stepEntries, directories } = publicationInventory();
 const revision = revisionMarker();
 const entries = await scanClient(directories);
 const originalBuild = await snapshotBuild(entries);
@@ -20,6 +20,12 @@ for (const key of mediaEntries) {
   const destination = join(output, key);
   await mkdir(dirname(destination), { recursive: true });
   await copyFile(join("content", key), destination);
+}
+
+for (const [key, bytes] of stepEntries) {
+  const destination = join(output, key);
+  await mkdir(dirname(destination), { recursive: true });
+  await writeFile(destination, bytes);
 }
 
 await copyFile(fontLicense, join(output, "nunito-license.txt"));

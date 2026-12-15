@@ -10,10 +10,11 @@ const review = z.strictObject({
   media: z.record(z.string(), digest),
   // A single, explicit development preview. Never infer scope from file availability.
   published: z.tuple([z.strictObject({
-    scope: z.literal("unscored-preview"), releaseId: z.literal("sharing-en-v1"), locale: z.literal("en"),
+    scope: z.literal("interactive-development"), releaseId: z.literal("sharing-en-v1"), locale: z.literal("en"),
     topicId: z.literal("divisibility"), lessonId: z.literal("sharing"), stepId: z.literal("another-round"),
     studyId: z.literal("S"), cardId: z.literal("C04"), revision: z.literal(1),
-    caseId: z.literal("A"), phase: z.literal("prompt"),
+    caseIds: z.tuple([z.literal("A"), z.literal("B")]),
+    phases: z.tuple([z.literal("prompt"), z.literal("clue"), z.literal("explanation")]),
     reviewers: z.tuple([z.literal("math-architect"), z.literal("math-reviewer")]),
   })]),
 });
