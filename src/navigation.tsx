@@ -56,7 +56,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     // Keep the keyboard target in view when rotation or text zoom changes the layout.
     function keepCurrentFocus() {
       const current = document.activeElement;
-      if (current?.matches(".journey :is(h1, :is(a, summary, input, button):focus-visible)")) {
+      if (current?.matches(".journey :is(h1, :is(a, summary, input, select, button):focus-visible)")) {
         keepFocusInView(current);
       }
     }
@@ -82,6 +82,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
     document.title = path === "/review/C04" ? "Sharing · Review · Math for Kids"
+      : path.startsWith("/review/") ? "Review · Math for Kids"
       : path !== "/" && heading ? heading.innerText + " · Math for Kids" : "Math for Kids";
     const saved = action === "POP" && history.current.get(location.key);
     const returning = saved && saved.path === path;

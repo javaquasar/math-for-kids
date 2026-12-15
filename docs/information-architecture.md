@@ -4,14 +4,17 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W04 and W05 provide six English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
+W07 provides 22 English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
-| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with a direct Sharing shortcut. Arrays and Digits are marked as coming later. | Cover |
+| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons | Cover |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
 | [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Study S, expandable remainder rule and **Try one** | Topic |
-| [Review](https://javaquasar.github.io/math-for-kids/review/) | Unscheduled practice list with one card | Cover |
+| [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Count rows and columns, study four terms and two rules, then try C07–C11 | Learn |
+| [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Compare 105 and 115, study two terms and the test for three, then try C12–C15 | Learn |
+| [Review](https://javaquasar.github.io/math-for-kids/review/) | Fifteen numbered cards grouped by lesson, available in any order | Cover |
+| [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A prompt with a static picture, an explicit check, optional help and a fresh second case | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Two checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 
@@ -22,7 +25,15 @@ flowchart LR
     Learn --> Sharing
     Topic --> Sharing
     Sharing -->|Try one| C04
-    Review -->|Open card| C04
+    Learn --> Arrays
+    Learn --> Digits
+    Review --> C04
+    Review --> Cards[Other review cards]
+    Sharing --> Cards
+    Arrays --> Cards
+    Digits --> Cards
+    Cards -->|See the lesson| Notes[Matching lesson]
+    Notes -->|Back to card| Cards
     C04 -->|Hint then See the rule| R2
     R2 -->|Return to the choice| C04
     C04 -.->|From lesson| Sharing
@@ -31,9 +42,9 @@ flowchart LR
 
 A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. The [help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour. The [W06 return checks](quality-assurance.md#first-lesson-audit) cover browser history, text enlargement and a change of case. A matching entry restores the saved control and adjusts the scroll only if needed. A stale entry focuses the current heading. The tab title stays neutral through both questions, results and replay.
 
-![Working topic map at 1080 CSS pixels](assets/w04/learn.png)
+![Review groups the 15 cards by lesson](assets/w07/review.png)
 
-![Sharing step at 360 CSS pixels](assets/w04/sharing.png)
+![Original W04 Sharing step at 360 CSS pixels](assets/w04/sharing.png)
 
 ![Interactive C04 prompt at 1080 CSS pixels](assets/w05/card.png)
 

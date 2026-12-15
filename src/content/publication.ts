@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { publishInventory } from "./inventory.ts";
 import { loadSharing } from "./load-sharing.ts";
 import { completeSharing } from "../math/sharing.ts";
 import type { ChoiceCase } from "../learning/c04.ts";
@@ -61,14 +62,16 @@ export function publication(root = "content") {
     };
   });
 
+  const inventory = publishInventory(root, defer);
   const workbook = {
-    paths, guide, prompts,
+    paths, guide, prompts, inventory,
     study: {
       intro: intro.text, reason: reason.text, picture: picture(study.illustrations[0]),
       rule: pkg.rule.statement, condition: pkg.rule.condition,
     },
   };
-  return { routes: Object.values(paths), media: [...media], steps, workbook };
+  const routes = new Set([...Object.values(paths), ...inventory.lessons.map(l => l.path), ...inventory.cards.map(c => c.path)]);
+  return { routes: [...routes], media: [...media], steps, workbook };
 }
 
 export type Workbook = ReturnType<typeof publication>["workbook"];

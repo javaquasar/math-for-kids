@@ -1,3 +1,8 @@
+import { PracticeCard } from "../practice-card";
+import { usePractice, type LessonInfo } from "../practice-session";
+import type { Notes } from "../content/inventory-schema";
+import { Step } from "../step";
+import { CardFigure } from "../ui/card-figure";
 import { Card, Pause } from "../card";
 import { useCard } from "../card-session";
 import { Picture } from "../picture";
@@ -8,7 +13,7 @@ import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
 
 declare const __WORKBOOK__: Workbook;
-const { paths, study, guide } = __WORKBOOK__;
+const { paths, study, guide, inventory } = __WORKBOOK__;
 
 const icons = {
   back: "M20 12H4m7-7-7 7 7 7",
@@ -39,6 +44,28 @@ function Title({ marker, children }: { marker: string; children: ReactNode }) {
   );
 }
 
+function SymbolFor({ id }: { id: string }) {
+  if (id === "sharing") return (
+    <span className="lesson-symbol" aria-hidden="true">
+      <svg viewBox="0 0 60 48">
+        <g strokeWidth="2" strokeLinejoin="round">
+          <g stroke="#984316" fill="#ffb343"><circle cx="19" cy="27" r="15"/><circle cx="40" cy="27" r="15"/></g>
+          <path fill="#51bb87" stroke="#146646" d="M20 13Q18 0 6 6Q9 15 20 13ZM40 13Q43 1 55 5Q52 16 40 13Z"/>
+          <path stroke="#fff4ba" fill="none" strokeLinecap="round" strokeWidth="3" d="M10 24q1-4 5-5m17 5q1-4 5-5"/>
+        </g>
+      </svg>
+    </span>
+  );
+  if (id === "arrays") return (
+    <span className="lesson-symbol arrays" aria-hidden="true">
+      <svg viewBox="0 0 60 44">{[0, 1, 2, 3, 4, 5].map(i => (
+        <rect key={i} x={4 + (i % 3) * 18} y={5 + Math.floor(i / 3) * 18} width="14" height="14" rx="3" />
+      ))}</svg>
+    </span>
+  );
+  return <span className="lesson-symbol digits" aria-hidden="true">105</span>;
+}
+
 function Learn() {
   return (
     <>
@@ -51,27 +78,13 @@ function Learn() {
         </PageLink>
         <section className="lesson-list">
           <h2>Inside this topic</h2>
-          <PageLink id="sharing-shortcut" to={paths.lesson} className="lesson-item">
-            <span className="lesson-symbol" aria-hidden="true">
-              <svg viewBox="0 0 60 48">
-                <g strokeWidth="2" strokeLinejoin="round">
-                  <g stroke="#984316" fill="#ffb343"><circle cx="19" cy="27" r="15"/><circle cx="40" cy="27" r="15"/></g>
-                  <path fill="#51bb87" stroke="#146646" d="M20 13Q18 0 6 6Q9 15 20 13ZM40 13Q43 1 55 5Q52 16 40 13Z"/>
-                  <path stroke="#fff4ba" fill="none" strokeLinecap="round" strokeWidth="3" d="M10 24q1-4 5-5m17 5q1-4 5-5"/>
-                </g>
-              </svg>
-            </span>
-            <span><strong>Sharing</strong>Make equal groups</span>
-            <Icon name="next" />
-          </PageLink>
-          <p className="coming-label">Coming later</p>
-          <div className="lesson-item"><span className="lesson-symbol arrays" aria-hidden="true">
-            <svg viewBox="0 0 60 44">{[0, 1, 2, 3, 4, 5].map(i => (
-              <rect key={i} x={4 + (i % 3) * 18} y={5 + Math.floor(i / 3) * 18} width="14" height="14" rx="3" />
-            ))}</svg>
-          </span><span><strong>Arrays</strong>Make a rectangle</span></div>
-          <div className="lesson-item"><span className="lesson-symbol digits" aria-hidden="true">203</span>
-            <span><strong>Digits</strong>Look for patterns</span></div>
+          {inventory.lessons.map(lesson => (
+            <PageLink key={lesson.id} id={lesson.id + "-shortcut"} to={lesson.path} className="lesson-item">
+              <SymbolFor id={lesson.id} />
+              <span><strong>{lesson.title}</strong>{lesson.caption}</span>
+              <Icon name="next" />
+            </PageLink>
+          ))}
         </section>
       </div>
     </>
@@ -116,37 +129,77 @@ function Lesson() {
           <Action to={paths.card} id="try-one">Try one</Action>
         </section>
       </div>
+      <LessonNotes lesson={inventory.lessons[0]} />
     </>
   );
+}
+
+function CardLinks({ lesson, inLesson = false }: { lesson: LessonInfo; inLesson?: boolean }) {
+  return (
+    <div className="practice-links">
+      {inventory.cards.filter(card => card.lesson === lesson.id && !(inLesson && card.path === paths.card))
+        .map(card => (
+          <PageLink key={card.id} to={card.path} id={"open-" + card.id}>
+            <span className="practice-number">{card.id.slice(1)}</span>
+            <span>{card.label}</span>
+            <Icon name="next" />
+          </PageLink>
+        ))}
+    </div>
+  );
+}
+
+function LessonNotes({ lesson }: { lesson: LessonInfo }) {
+  return <Step<Notes> file={lesson.notes}>{notes =>
+    <StudyNotes lesson={lesson} notes={notes} />
+  }</Step>;
+}
+
+function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
+  const { runs, dispatch } = usePractice();
+  useLayoutEffect(() => {
+    for (const card of inventory.cards) {
+      const run = runs[card.id];
+      if (card.lesson === lesson.id && run && !run.helped && run.phase !== "explanation") {
+        dispatch({ card, index: run.index, action: { type: "consult" } });
+      }
+    }
+  }, [runs, dispatch, lesson.id]);
+  return <>
+    {lesson.path !== paths.lesson && <div className="journey-split">
+      <div className="practice-figures">
+        {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
+      </div>
+      <section className="study-copy"><h2>Look closely</h2><p>{notes.example}</p></section>
+    </div>}
+    <div className="journey-split lesson-notes">
+      <section className="study-copy">
+        <h2>Words to remember</h2>
+        <dl>{notes.terms.map(term => <div key={term.name}>
+          <dt>{term.name}</dt><dd>{term.meaning}</dd>
+        </div>)}</dl>
+        <h2>Rules to remember</h2>
+        {notes.rules.filter(rule => rule.id !== "R2").map(rule =>
+          <p className="study-note" key={rule.id}>{rule.text}</p>)}
+      </section>
+      <section className="practice-group" data-topic={lesson.id}>
+        <h2><SymbolFor id={lesson.id} />Practice</h2>
+        <CardLinks lesson={lesson} inLesson />
+      </section>
+    </div>
+  </>;
 }
 
 function Review() {
   return (
     <>
       <Title marker="Practice list">Review</Title>
-      <section className="practice-entry">
-        <div className="practice-art" aria-hidden="true">
-          <svg viewBox="0 0 300 180" stroke="#374384" strokeWidth="3" strokeLinejoin="round">
-            <g transform="rotate(-12 135 87)">
-              <rect x="46" y="24" width="157" height="102" rx="13" fill="#a298eb" />
-              <rect x="46" y="19" width="157" height="102" rx="13" fill="#d4cbff" />
-            </g>
-            <g transform="rotate(8 170 96)">
-              <rect x="86" y="49" width="166" height="108" rx="14" fill="#7770bc"/>
-              <rect x="86" y="43" width="166" height="108" rx="14" fill="#fffefb"/>
-              <circle cx="168" cy="100" r="32" fill="#ffbc55" stroke="#96471c"/>
-              <path d="M168 70q6-23 32-16-8 22-32 16Z" fill="#5ec79d" stroke="#16654e"/>
-              <path d="M147 94q2-9 10-12" fill="none" stroke="#fff2b0" strokeWidth="6" strokeLinecap="round"/>
-            </g>
-            <path d="m248 19 4 11 12 4-12 4-4 12-4-12-11-4 11-4ZM43 115l4 10 11 4-11 4-4 11-4-11-10-4 10-4Z" fill="#ffdb78"/>
-          </svg>
-        </div>
-        <div className="study-copy">
-          <h2>Sharing</h2>
-          <p>{guide.review}</p>
-          <Action to={paths.card} id="open-card">Open card</Action>
-        </div>
-      </section>
+      <div className="practice-list">
+        {inventory.lessons.map(lesson => <section key={lesson.id} className="practice-group" data-topic={lesson.id}>
+          <h2><SymbolFor id={lesson.id} />{lesson.title}</h2>
+          <CardLinks lesson={lesson} />
+        </section>)}
+      </div>
     </>
   );
 }
@@ -187,6 +240,26 @@ export default function WorkbookPage() {
     [paths.rule, { page: <Rule />, parent: origin === paths.card ? paths.card : paths.lesson, label: origin === paths.card ? "card" : "Sharing" }],
     [paths.card, { page: <Card />, parent: fromLesson ? paths.lesson : paths.review, label: fromLesson ? "Sharing" : "Review" }],
   ]);
+  const activeCard = inventory.cards.find(card => card.path === path);
+  for (const lesson of inventory.lessons) {
+    const caller = inventory.cards.find(card => card.path === origin && card.lesson === lesson.id);
+    if (lesson.path !== paths.lesson || caller) {
+      screens.set(lesson.path, {
+        page: lesson.path === paths.lesson ? <Lesson /> : <>
+          <Title marker="Learn · Equal groups and patterns">{lesson.title}</Title>
+          <LessonNotes lesson={lesson} />
+        </>,
+        parent: caller?.path ?? paths.learn, label: caller ? "card" : "topics",
+      });
+    }
+    if (activeCard?.lesson === lesson.id && path !== paths.card) {
+      screens.set(path, {
+        page: <PracticeCard key={activeCard.id} card={activeCard} lesson={lesson} />,
+        parent: origin === lesson.path ? lesson.path : paths.review,
+        label: origin === lesson.path ? lesson.title : "Review",
+      });
+    }
+  }
   const screen = screens.get(path) ?? {
     parent: review ? paths.review : paths.learn,
     label: review ? "Review" : "topics",
@@ -211,7 +284,7 @@ export default function WorkbookPage() {
           <PageLink id="back" className="journey-back" to={screen.parent} back>
             <Icon name="back" />Back to {screen.label}
           </PageLink>
-          {path === paths.card && <Pause />}
+          {activeCard && <Pause />}
         </div>
         {screen.page}
       </main>

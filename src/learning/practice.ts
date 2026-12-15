@@ -1,0 +1,140 @@
+import type { Method, Answer, Solution, Prompt } from "../content/inventory-schema";
+
+export type Draft = { text: string; choice: string; first: string; second: string };
+export const emptyDraft: Draft = { text: "", choice: "", first: "", second: "" };
+
+type Validation = { field: keyof Draft; message: string };
+type Outcome = "independent" | "assisted" | "correction" | "miss";
+
+type Submission = {
+  eventId: string;
+  cardId: string;
+  revision: number;
+  locale: "en";
+  caseId: string;
+  equivalenceId: string;
+  method: Method;
+  helped: boolean;
+  exposed: boolean;
+};
+
+export type Attempt = Submission & {
+  checkId: string;
+  skillId: string;
+  scope: Solution["scope"];
+  outcome: Outcome;
+};
+
+type GradeInput = Submission & {
+  draft: Draft;
+  prompt: Prompt;
+  solution: Solution;
+  attempts: Attempt[];
+};
+
+function isWhole(value: number) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
+function isOption(prompt: Prompt, id: string) {
+  return id !== "" && prompt.choices.some((choice) => choice.id === id);
+}
+
+function isFitOption(prompt: Prompt, id: string) {
+  return (id === "yes" || id === "no") && isOption(prompt, id);
+}
+
+export function validateDraft(method: Method, draft: Draft, prompt: Prompt): Validation | null {
+  const text = draft.text.trim();
+  switch (method) {
+    case "choice":
+      return isOption(prompt, draft.choice) ? null : { field: "choice", message: "Choose an answer first." };
+    case "term": {
+      if (!text) return { field: "text", message: "Type a word or phrase." };
+      const showsNumber = prompt.scenes.some((scene) => scene.kind === "digits" && scene.sum !== undefined);
+      return showsNumber && Number.isFinite(Number(text))
+        ? { field: "text", message: "The number is shown. What is its name?" } : null;
+    }
+    case "pair":
+      if (!/^[1-6]$/.test(draft.first)) return { field: "first", message: "Choose the first side length." };
+      if (!/^[1-6]$/.test(draft.second)) return { field: "second", message: "Choose the second side length." };
+      return null;
+    case "number":
+    case "combined":
+      if (!text) return { field: "text", message: "Enter a whole number first." };
+      if (!/^\d+$/.test(text) || !isWhole(Number(text))) {
+        return { field: "text", message: "Enter a whole number using digits." };
+      }
+      if (method === "combined" && !isFitOption(prompt, draft.choice)) {
+        return { field: "choice", message: "Choose whether the tiles fit." };
+      }
+      return null;
+  }
+}
+
+type Evaluation = { correct: boolean; feedback?: string };
+
+function normalizeTerm(value: string, locale: Submission["locale"]) {
+  return value.trim().replace(/\s+/g, " ").toLocaleLowerCase(locale);
+}
+
+function evaluate({ method, draft, locale, prompt }: GradeInput, answer: Answer): Evaluation | null {
+  switch (method) {
+    case "choice":
+      return typeof answer === "string" && isOption(prompt, answer) ? { correct: draft.choice === answer } : null;
+    case "number":
+      return typeof answer === "number" && isWhole(answer) ? { correct: Number(draft.text) === answer } : null;
+    case "term": {
+      if (!Array.isArray(answer) || !answer.length || !answer.every((form) => typeof form === "string")) return null;
+      const forms = answer.map((form) => normalizeTerm(form, locale));
+      if (forms.includes("")) return null;
+      return { correct: forms.includes(normalizeTerm(draft.text, locale)) };
+    }
+    case "pair": {
+      if (!Array.isArray(answer) || answer.length !== 2 ||
+          !answer.every((value) => typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 6)) {
+        return null;
+      }
+      const first = Number(draft.first);
+      const second = Number(draft.second);
+      const [left, right] = answer;
+      return { correct: (first === left && second === right) || (first === right && second === left) };
+    }
+    case "combined": {
+      if (!answer || typeof answer !== "object" || !("product" in answer) ||
+          !isWhole(answer.product) || !isFitOption(prompt, answer.optionId)) return null;
+      const product = Number(draft.text) === answer.product;
+      const fit = draft.choice === answer.optionId;
+      if (product && !fit) return { correct: false, feedback: "Your product is right. Compare it with the tiles available." };
+      if (!product && fit) return { correct: false, feedback: "Your fit decision is right. Count the places in the frame again." };
+      return { correct: product && fit };
+    }
+  }
+}
+
+export function grade(input: GradeInput): { attempt: Attempt; feedback?: string } | null {
+  const { eventId, cardId, revision, locale, caseId, equivalenceId, method, draft, prompt, solution, attempts } = input;
+  if (!eventId.trim() || attempts.some((attempt) => attempt.eventId === eventId) || validateDraft(method, draft, prompt)) {
+    return null;
+  }
+  const evaluation = evaluate(input, solution.answer);
+  if (!evaluation) return null;
+
+  const { scope, checkId, skillId } = solution;
+  const earlier = attempts.filter((attempt) =>
+    attempt.skillId === skillId && attempt.equivalenceId === equivalenceId && attempt.scope === scope &&
+    (scope === "mathematics" || attempt.locale === locale),
+  );
+  const helped = input.helped || earlier.some((attempt) => attempt.helped);
+  const exposed = input.exposed || earlier.some((attempt) => attempt.exposed);
+  let outcome: Outcome;
+  if (!evaluation.correct) outcome = "miss";
+  else if (helped || exposed) outcome = "assisted";
+  else if (earlier.length) outcome = "correction";
+  else outcome = "independent";
+
+  const attempt = {
+    eventId, cardId, revision, locale, caseId, equivalenceId, method, checkId, skillId, scope, helped, exposed, outcome,
+  };
+  return evaluation.feedback ? { attempt, feedback: evaluation.feedback } : { attempt };
+}

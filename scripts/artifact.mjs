@@ -72,7 +72,7 @@ export function publicationInventory({ routes, media, steps = {} } = publication
   }
   const stepEntries = new Map(Object.entries(steps));
   for (const [path, bytes] of stepEntries) {
-    if (!/^steps\/[AB]-(clue|explanation)\.json$/.test(path) || !bytes) {
+    if (!/^steps\/(?:[AB]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[AB]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes)\.json$/.test(path) || !bytes) {
       throw new Error("Invalid card step: " + path);
     }
   }

@@ -13,7 +13,7 @@ async function openRule(page: Page) {
 
 async function reopenCardFromReview(page: Page) {
   await page.getByRole("navigation", { name: "Workbook" }).getByRole("link", { name: "Review" }).click();
-  await page.getByRole("link", { name: "Open card" }).click();
+  await page.getByRole("link", { name: "04 Check the plates" }).click();
   await expect(page).toHaveURL((url) => url.pathname === base + cardPath);
 }
 

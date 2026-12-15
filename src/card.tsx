@@ -5,6 +5,7 @@ import type { Frame, Solution, Workbook } from "./content/publication";
 import { PageLink } from "./navigation";
 import { Picture } from "./picture";
 import { Button, Feedback } from "./ui";
+import { readStep } from "./content/read-step";
 import { base } from "../site.mjs";
 
 declare const __WORKBOOK__: Workbook;
@@ -30,16 +31,6 @@ export function Pause() {
       </Dialog.Portal>
     </Dialog.Root>
   );
-}
-
-async function readStep<T>(step: { path: string; sha256: string }, signal: AbortSignal) {
-  const response = await fetch(base + step.path, { signal, cache: "no-cache" });
-  if (!response.ok) throw new Error("Missing card step");
-  const bytes = await response.arrayBuffer();
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
-  const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
-  if (digest !== step.sha256) throw new Error("Card step belongs to a different build");
-  return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
 function Arrangement({ title, frame }: { title: string; frame: Frame }) {

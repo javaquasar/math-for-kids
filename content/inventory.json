@@ -1,0 +1,994 @@
+{
+  "releaseId": "practice-en-v1",
+  "revision": 1,
+  "locale": "en",
+  "lessons": [
+    {
+      "id": "sharing",
+      "title": "Sharing",
+      "step": "another-round",
+      "caption": "Make equal groups",
+      "example": "Three plates hold four oranges each. Two oranges stay outside. We need three for another round.",
+      "scenes": [
+        {
+          "kind": "sharing",
+          "plates": 3,
+          "each": 4,
+          "outside": 2
+        }
+      ],
+      "terms": [
+        {
+          "name": "Dividend",
+          "meaning": "How many we start with. Here we start with 14 oranges."
+        },
+        {
+          "name": "Divisor",
+          "meaning": "The number we divide by. Here it tells us to use 3 plates."
+        },
+        {
+          "name": "Quotient",
+          "meaning": "How many each plate gets after all full rounds. Here each plate gets 4."
+        },
+        {
+          "name": "Remainder",
+          "meaning": "What is left when another full round is impossible. Here 2 are left."
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "Multiply the number of plates by the number on each plate. Add what is left. Here 3 × 4 + 2 = 14."
+        },
+        {
+          "id": "R2",
+          "text": "The remainder is zero or more, but always smaller than the divisor."
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "step": "rows-and-tiles",
+      "caption": "Build a rectangle",
+      "example": "Count the tiles across one row, then count the rows. Four rows of three use 12 tiles. Turn the rectangle and you still have 12.",
+      "scenes": [
+        {
+          "kind": "array",
+          "rows": 4,
+          "columns": 3,
+          "spare": 0
+        }
+      ],
+      "terms": [
+        {
+          "name": "Divisible",
+          "meaning": "A number is divisible by another when the division leaves nothing over. We can split 12 into groups of 3."
+        },
+        {
+          "name": "Factor",
+          "meaning": "A whole number we multiply by another to make a product. In 4 × 3, both 4 and 3 are factors of 12."
+        },
+        {
+          "name": "Factor pair",
+          "meaning": "Two whole numbers whose product is the target number. Here 4 and 3 make a pair for 12."
+        },
+        {
+          "name": "Multiple",
+          "meaning": "A number made by multiplying a given number by a whole number. Twelve is a multiple of 3."
+        }
+      ],
+      "rules": [
+        {
+          "id": "R3",
+          "text": "Division by a positive whole number is exact when the remainder is zero. Even one spare tile means the division is not exact."
+        },
+        {
+          "id": "R4",
+          "text": "Two positive whole-number side lengths form a factor pair for the total exactly when their product equals it. A match leaves no gaps or spare tiles."
+        }
+      ]
+    },
+    {
+      "id": "digits",
+      "title": "Digits",
+      "step": "adding-digits",
+      "caption": "Look for patterns",
+      "example": "Start at the left. Add every digit, even a zero. Both numbers end in 5. Their sums tell different stories.",
+      "scenes": [
+        {
+          "kind": "digits",
+          "numeral": "105",
+          "sum": 6
+        },
+        {
+          "kind": "digits",
+          "numeral": "115",
+          "sum": 7
+        }
+      ],
+      "terms": [
+        {
+          "name": "Digit",
+          "meaning": "One of the symbols 0 to 9 that we use to write numbers. The middle digit of 105 is 0."
+        },
+        {
+          "name": "Digit sum",
+          "meaning": "The result of adding every digit. For 105 it is 1 + 0 + 5 = 6."
+        }
+      ],
+      "rules": [
+        {
+          "id": "R5",
+          "text": "A whole number is divisible by 3 exactly when its digit sum is divisible by 3. Six makes two groups of 3. Seven leaves one over. So 105 divides evenly by 3 and 115 does not."
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "C01",
+      "lesson": "sharing",
+      "pattern": "Term",
+      "skill": "division.recognize-remainder",
+      "label": "Point to a group",
+      "method": "choice",
+      "links": [
+        "Remainder"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C01-A",
+          "question": "Which oranges show the remainder?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 4,
+              "outside": 3
+            }
+          ],
+          "choices": [
+            {
+              "id": "plates",
+              "label": "On the plates"
+            },
+            {
+              "id": "loose",
+              "label": "Outside the plates"
+            }
+          ],
+          "clue": "Imagine one more round. Can each plate get one?",
+          "reason": "The 3 oranges outside the plates are the remainder. A full round needs 4.",
+          "answer": "loose"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C01-B",
+          "question": "Where is the remainder in this picture?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 3,
+              "each": 3,
+              "outside": 1
+            }
+          ],
+          "choices": [
+            {
+              "id": "loose",
+              "label": "Outside the plates"
+            },
+            {
+              "id": "plates",
+              "label": "On the plates"
+            }
+          ],
+          "clue": "Look for the oranges that could not make a whole round.",
+          "reason": "The single orange outside is the remainder. It cannot fill all 3 plates.",
+          "answer": "loose"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "lesson": "sharing",
+      "pattern": "Comparison",
+      "skill": "division.distinguish-roles",
+      "label": "Compare the plates",
+      "method": "choice",
+      "links": [
+        "Divisor",
+        "Quotient"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C02-A",
+          "question": "Which picture has more plates?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 3,
+              "each": 4,
+              "outside": 0
+            },
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 3,
+              "outside": 0
+            }
+          ],
+          "choices": [
+            {
+              "id": "left",
+              "label": "Picture A"
+            },
+            {
+              "id": "right",
+              "label": "Picture B"
+            }
+          ],
+          "clue": "Count each plate once. Leave the oranges for later.",
+          "reason": "Picture B has 4 plates with 3 on each. Picture A has 3 plates with 4 on each. Both hold 12 oranges.",
+          "answer": "right"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C02-B",
+          "question": "Which picture has more oranges on each plate?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 2,
+              "each": 4,
+              "outside": 0
+            },
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 2,
+              "outside": 0
+            }
+          ],
+          "choices": [
+            {
+              "id": "left",
+              "label": "Picture A"
+            },
+            {
+              "id": "right",
+              "label": "Picture B"
+            }
+          ],
+          "clue": "Pick just one plate from each picture. Count what is on it.",
+          "reason": "A plate in A has 4 oranges. A plate in B has 2. Both pictures have 8 oranges in all.",
+          "answer": "left"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "lesson": "sharing",
+      "pattern": "Formula",
+      "skill": "division.reconstruct-total",
+      "label": "Find the starting total",
+      "method": "number",
+      "links": [
+        "Dividend",
+        "R1"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C03-A",
+          "question": "How many oranges did we start with?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 3,
+              "each": 4,
+              "outside": 1
+            }
+          ],
+          "choices": [],
+          "clue": "Multiply to count the oranges on the plates. What is still outside?",
+          "reason": "Three groups of 4 make 12. Count the extra orange once to get 13.",
+          "answer": 13
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C03-B",
+          "question": "How many oranges are there in all?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 3,
+              "outside": 2
+            }
+          ],
+          "choices": [],
+          "clue": "How many are on all the plates together? Remember the loose ones.",
+          "reason": "Four groups of 3 make 12. Add both loose oranges to get 14.",
+          "answer": 14
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "lesson": "sharing",
+      "pattern": "Common mistake",
+      "skill": "division.explain-bound",
+      "label": "Check the plates",
+      "method": "choice",
+      "links": [
+        "R2"
+      ],
+      "cases": []
+    },
+    {
+      "id": "C05",
+      "lesson": "sharing",
+      "pattern": "Method",
+      "skill": "division.find-remainder",
+      "label": "Share the oranges",
+      "method": "number",
+      "links": [
+        "R1",
+        "R2"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C05-A",
+          "question": "Share 11 oranges equally among 4 plates. How many are left?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 0,
+              "outside": 11
+            }
+          ],
+          "choices": [],
+          "clue": "Give every plate one orange at a time. Stop when you cannot finish a round.",
+          "reason": "Two full rounds use 8 oranges. The 3 left cannot fill another round.",
+          "answer": 3
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C05-B",
+          "question": "Share 12 oranges equally among 4 plates. How many are left?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 0,
+              "outside": 12
+            }
+          ],
+          "choices": [],
+          "clue": "Make groups of four. Can you use every orange?",
+          "reason": "Three rounds use all 12 oranges. No oranges are left outside, so the answer is 0.",
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "lesson": "sharing",
+      "pattern": "Term recall",
+      "skill": "vocabulary.remainder",
+      "label": "Name what is left",
+      "method": "term",
+      "links": [
+        "Remainder"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C06-A",
+          "question": "What do we call the amount left after all full rounds?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 5,
+              "each": 2,
+              "outside": 2
+            }
+          ],
+          "choices": [],
+          "clue": "Think of the word for what stays outside the equal groups.",
+          "reason": "The word is remainder. Here the remainder is 2. We need 5 oranges for a full round.",
+          "answer": [
+            "remainder"
+          ]
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C06-B",
+          "question": "What is the maths word for the number of loose oranges here?",
+          "scenes": [
+            {
+              "kind": "sharing",
+              "plates": 4,
+              "each": 4,
+              "outside": 3
+            }
+          ],
+          "choices": [],
+          "clue": "One more round would need 4 oranges. What do we call the amount that stays behind?",
+          "reason": "The remainder is what is left when another full round is impossible. Here 3 oranges remain.",
+          "answer": [
+            "remainder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "lesson": "arrays",
+      "pattern": "Rule",
+      "skill": "exact-division.explain-zero",
+      "label": "Check the rows",
+      "method": "choice",
+      "links": [
+        "Divisible",
+        "R3"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C07-A",
+          "question": "Do all the tiles fit into full rows of 5?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 2,
+              "columns": 5,
+              "spare": 0
+            }
+          ],
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Yes, every tile belongs to a full row."
+            },
+            {
+              "id": "no",
+              "label": "No, some tiles still need a row."
+            }
+          ],
+          "clue": "Count the tiles outside the complete rows.",
+          "reason": "All 10 tiles form 2 full rows of 5. There are no spare tiles, so 10 is divisible by 5.",
+          "answer": "yes"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C07-B",
+          "question": "Do all the tiles fit into full rows of 4?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 3,
+              "columns": 4,
+              "spare": 2
+            }
+          ],
+          "choices": [
+            {
+              "id": "no",
+              "label": "No, some tiles are left outside."
+            },
+            {
+              "id": "yes",
+              "label": "Yes, the full rows are equally long."
+            }
+          ],
+          "clue": "Do the extra tiles make another complete row?",
+          "reason": "Three rows use 12 tiles. Two are left, so 14 is not divisible by 4.",
+          "answer": "no"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "lesson": "arrays",
+      "pattern": "Term",
+      "skill": "factors.recognize-pair",
+      "label": "Match the sides",
+      "method": "pair",
+      "links": [
+        "Factor pair",
+        "R4"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C08-A",
+          "question": "Which factor pair matches this rectangle?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 3,
+              "columns": 5,
+              "spare": 0
+            }
+          ],
+          "choices": [],
+          "clue": "Count tiles along the top and down one side.",
+          "reason": "There are 3 rows of 5. Turning the rectangle gives 5 rows of 3. Both arrangements use 15 tiles.",
+          "answer": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C08-B",
+          "question": "Which factor pair describes these sides?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 4,
+              "columns": 6,
+              "spare": 0
+            }
+          ],
+          "choices": [],
+          "clue": "Trace one whole row and one whole column.",
+          "reason": "The sides measure 4 and 6 tiles. Either order gives a product of 24.",
+          "answer": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "lesson": "arrays",
+      "pattern": "Comparison",
+      "skill": "factors.distinguish-multiple",
+      "label": "Which way round?",
+      "method": "choice",
+      "links": [
+        "Factor",
+        "Multiple",
+        "R4"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C09-A",
+          "question": "Which statement matches this multiplication?",
+          "scenes": [
+            {
+              "kind": "fact",
+              "left": 3,
+              "right": 7,
+              "product": 21
+            }
+          ],
+          "choices": [
+            {
+              "id": "q",
+              "label": "21 is a factor of 3 and 3 is a multiple of 21."
+            },
+            {
+              "id": "p",
+              "label": "3 is a factor of 21 and 21 is a multiple of 3."
+            }
+          ],
+          "clue": "Find the product. Which number did you multiply to make it?",
+          "reason": "We multiply 3 by 7 to make 21. So 3 is a factor of 21 and 21 is a multiple of 3.",
+          "answer": "p"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C09-B",
+          "question": "Which statement is true?",
+          "scenes": [
+            {
+              "kind": "fact",
+              "left": 4,
+              "right": 5,
+              "product": 20
+            }
+          ],
+          "choices": [
+            {
+              "id": "q",
+              "label": "20 is a multiple of 5 and 5 is a factor of 20."
+            },
+            {
+              "id": "p",
+              "label": "5 is a multiple of 20 and 20 is a factor of 5."
+            }
+          ],
+          "clue": "The larger number counts all the groups together.",
+          "reason": "Five groups of 4 make 20. The total is a multiple of 5, and 5 is a factor of 20.",
+          "answer": "q"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "lesson": "arrays",
+      "pattern": "Method",
+      "skill": "factors.verify-pair",
+      "label": "Fill the frame",
+      "method": "combined",
+      "links": [
+        "R4"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C10-A",
+          "question": "Will 19 tiles fit a 3 × 6 frame exactly?",
+          "scenes": [
+            {
+              "kind": "frame",
+              "rows": 3,
+              "columns": 6,
+              "supply": 19
+            }
+          ],
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "clue": "Multiply the rows by the places in one row. Compare that number with your supply.",
+          "reason": "Three rows of 6 have 18 places. One of the 19 tiles stays outside, so the fit is not exact.",
+          "answer": {
+            "product": 18,
+            "optionId": "no"
+          }
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C10-B",
+          "question": "Will 20 tiles fit a 4 × 5 frame exactly?",
+          "scenes": [
+            {
+              "kind": "frame",
+              "rows": 4,
+              "columns": 5,
+              "supply": 20
+            }
+          ],
+          "choices": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "clue": "Compare all the places with the available tiles. There must be no gaps or spares.",
+          "reason": "Four rows of 5 have 20 places. All 20 tiles fit, with no gaps or spare tiles.",
+          "answer": {
+            "product": 20,
+            "optionId": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "lesson": "arrays",
+      "pattern": "Term recall",
+      "skill": "vocabulary.factor",
+      "label": "Name a side",
+      "method": "term",
+      "links": [
+        "Factor"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C11-A",
+          "question": "What do we call each number we multiply to make a product?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 2,
+              "columns": 5,
+              "spare": 0,
+              "side": true
+            }
+          ],
+          "choices": [],
+          "clue": "Think of the name of a number that divides the total exactly.",
+          "reason": "Each number is a factor. Both 2 and 5 are factors of 10.",
+          "answer": [
+            "factor"
+          ]
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C11-B",
+          "question": "What is the maths word for one of the numbers multiplied to make this total?",
+          "scenes": [
+            {
+              "kind": "array",
+              "rows": 3,
+              "columns": 6,
+              "spare": 0,
+              "side": true
+            }
+          ],
+          "choices": [],
+          "clue": "What do we call a number we multiply by another to make the total?",
+          "reason": "A factor is one of the numbers we multiply together. Here 3 and 6 are factors of 18.",
+          "answer": [
+            "factor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "lesson": "digits",
+      "pattern": "Method",
+      "skill": "digit-sum.compute",
+      "label": "Add the digits",
+      "method": "number",
+      "links": [
+        "Digit",
+        "Digit sum"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C12-A",
+          "question": "What do the digits of 203 add up to?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "203"
+            }
+          ],
+          "choices": [],
+          "clue": "Trace the digits from left to right. Include the zero.",
+          "reason": "Start with 2. Adding 0 keeps it at 2. Add 3 to get 5.",
+          "answer": 5
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C12-B",
+          "question": "What do the digits of 407 add up to?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "407"
+            }
+          ],
+          "choices": [],
+          "clue": "Read one digit at a time, including the middle one.",
+          "reason": "Four plus zero is 4. Seven more makes 11.",
+          "answer": 11
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "lesson": "digits",
+      "pattern": "Rule",
+      "skill": "multiple-of-three.explain-test",
+      "label": "Test two numbers",
+      "method": "choice",
+      "links": [
+        "R5"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C13-A",
+          "question": "Which number divides evenly by 3, and why?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "132"
+            },
+            {
+              "kind": "digits",
+              "numeral": "142"
+            }
+          ],
+          "choices": [
+            {
+              "id": "left",
+              "label": "Only 132. Its digits add to a multiple of 3, but those of 142 do not."
+            },
+            {
+              "id": "right",
+              "label": "Only 142. Its digits add to a multiple of 3, but those of 132 do not."
+            },
+            {
+              "id": "both",
+              "label": "Both, because they end in the same digit."
+            }
+          ],
+          "clue": "Add the digits in each number. Which sum makes complete groups of 3?",
+          "reason": "The sums are 6 and 7. Six is divisible by 3 and seven is not. So 132 divides evenly by 3, while 142 leaves one over.",
+          "answer": "left"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C13-B",
+          "question": "Which number divides evenly by 3, and why?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "104"
+            },
+            {
+              "kind": "digits",
+              "numeral": "204"
+            }
+          ],
+          "choices": [
+            {
+              "id": "both",
+              "label": "Neither, because the last digit is 4."
+            },
+            {
+              "id": "left",
+              "label": "Only 104. Its digits add to a multiple of 3, but those of 204 do not."
+            },
+            {
+              "id": "right",
+              "label": "Only 204. Its digits add to a multiple of 3, but those of 104 do not."
+            }
+          ],
+          "clue": "Can you split each digit sum into groups of 3 with none left?",
+          "reason": "The sum for 104 is 5, which leaves 2 over. The sum for 204 is 6, which makes two full groups of 3. Only 204 is divisible by 3.",
+          "answer": "right"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "lesson": "digits",
+      "pattern": "Common mistake",
+      "skill": "multiple-of-three.apply-test",
+      "label": "Spot the mistake",
+      "method": "choice",
+      "links": [
+        "R5"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C14-A",
+          "question": "Mia says both numbers divide evenly by 3 because they end in 3. Is she right?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "123"
+            },
+            {
+              "kind": "digits",
+              "numeral": "133"
+            }
+          ],
+          "choices": [
+            {
+              "id": "both",
+              "label": "Yes. A final 3 is enough."
+            },
+            {
+              "id": "left",
+              "label": "No. Only the digits of 123 add to a multiple of 3."
+            },
+            {
+              "id": "right",
+              "label": "No. Only the digits of 133 add to a multiple of 3."
+            }
+          ],
+          "clue": "Keep the last digit the same. What changes when you add all the digits?",
+          "reason": "The last digit alone cannot decide it. The sums are 6 and 7. Only 123 has a sum divisible by 3.",
+          "answer": "left"
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C14-B",
+          "question": "Leo says neither number divides evenly by 3 because both end in 1. Is he right?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "101"
+            },
+            {
+              "kind": "digits",
+              "numeral": "201"
+            }
+          ],
+          "choices": [
+            {
+              "id": "right",
+              "label": "No. Only the digits of 201 add to a multiple of 3."
+            },
+            {
+              "id": "left",
+              "label": "No. Only the digits of 101 add to a multiple of 3."
+            },
+            {
+              "id": "both",
+              "label": "Yes. A final 1 rules out both numbers."
+            }
+          ],
+          "clue": "Add all three digits in each number, even the zero.",
+          "reason": "The sums are 2 and 3. Only 201 divides evenly by 3. The last digit did not change, but the sum did.",
+          "answer": "right"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "lesson": "digits",
+      "pattern": "Term recall",
+      "skill": "vocabulary.digit-sum",
+      "label": "Name the result",
+      "method": "term",
+      "links": [
+        "Digit sum"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "equivalenceId": "C15-A",
+          "question": "What do we call the result of adding all the digits?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "401",
+              "sum": 5
+            }
+          ],
+          "choices": [],
+          "clue": "The first word names one symbol in a number. The second names the result of adding.",
+          "reason": "The digit sum is the result of adding every digit. The digit sum of 401 is 5.",
+          "answer": [
+            "digit sum",
+            "sum of digits",
+            "sum of the digits"
+          ]
+        },
+        {
+          "id": "B",
+          "equivalenceId": "C15-B",
+          "question": "What is the maths name for the result shown here?",
+          "scenes": [
+            {
+              "kind": "digits",
+              "numeral": "306",
+              "sum": 9
+            }
+          ],
+          "choices": [],
+          "clue": "Think about what you added and what you call the result of addition.",
+          "reason": "The digit sum of 306 is 9. We get it by adding 3, 0 and 6.",
+          "answer": [
+            "digit sum",
+            "sum of digits",
+            "sum of the digits"
+          ]
+        }
+      ]
+    }
+  ]
+}
