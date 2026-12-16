@@ -12,6 +12,7 @@ type Run = {
   phase: "prompt" | "miss" | "explanation";
   draft: Draft;
   work?: Work;
+  marks: number[];
   helped: boolean;
   exposed: boolean;
   attempts: Attempt[];
@@ -25,10 +26,11 @@ type Run = {
 type State = Record<string, Run>;
 export const initialRun: Run = {
   index: 0, phase: "prompt", draft: emptyDraft, helped: false, exposed: false,
-  attempts: [], clueOpen: false, replay: false,
+  marks: [], attempts: [], clueOpen: false, replay: false,
 };
 type Action =
   | { type: "start" | "hide" | "retry" | "next" | "replay" | "consult" }
+  | { type: "mark"; position?: number }
   | { type: "work"; initial: Work; change: Move | { type: "reset" } }
   | { type: "edit"; field: keyof Draft; value: string }
   | { type: "hint"; clue: string }
@@ -40,6 +42,13 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
   switch (action.type) {
     case "start": return run;
     case "consult": return run.phase === "explanation" || run.helped ? run : { ...run, helped: true };
+    case "mark": {
+      if (run.phase !== "prompt" || !["C10", "C12"].includes(card.id)) return run;
+      const i = action.position;
+      const marks = i === undefined ? [] : run.marks.includes(i)
+        ? run.marks.filter(n => n !== i) : [...run.marks, i];
+      return { ...run, marks };
+    }
     case "work": {
       if (run.phase !== "prompt" || card.id !== "C05") return run;
       const work = action.change.type === "reset" ? action.initial : move(run.work ?? action.initial, action.change);

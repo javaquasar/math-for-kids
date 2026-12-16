@@ -12,7 +12,7 @@ declare const __WORKBOOK__: Workbook;
 
 export function Pause() {
   return (
-    <Dialog.Root onOpenChange={open => { if (open) window.dispatchEvent(new Event("division-pause")); }}>
+    <Dialog.Root onOpenChange={open => { if (open) window.dispatchEvent(new Event("workbook-pause")); }}>
       <Dialog.Trigger asChild>
         <Button variant="quiet">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>

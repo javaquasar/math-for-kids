@@ -100,11 +100,11 @@ export function DivisionLab({ card }: { card: CardInfo }) {
     const finish = () => setSettled({ transition, board });
     const timer = window.setTimeout(finish, moving ? 340 : 0);
     window.addEventListener("resize", finish);
-    window.addEventListener("division-pause", finish);
+    window.addEventListener("workbook-pause", finish);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("resize", finish);
-      window.removeEventListener("division-pause", finish);
+      window.removeEventListener("workbook-pause", finish);
     };
   }, [moving, transition, board, settled]);
   useLayoutEffect(() => {

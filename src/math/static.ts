@@ -1,18 +1,16 @@
 import type { Example, Scene } from "../content/inventory-schema.ts";
+import { frame } from "./arrays.ts";
+import { digits } from "./digits.ts";
 import { completeSharing } from "./sharing.ts";
 
 export function exactFit(rows: number, columns: number, supply: number) {
-  const product = rows * columns;
-  return { product, difference: supply - product, optionId: supply === product ? "yes" : "no" };
-}
-
-function digitSum(numeral: string) {
-  return [...numeral].reduce((sum, digit) => sum + Number(digit), 0);
+  const { product, spare, missing, exact } = frame(supply, rows, columns);
+  return { product, difference: spare - missing, optionId: exact ? "yes" : "no" };
 }
 
 export function validateScene(scene: Scene) {
   if (scene.kind === "fact" && scene.left * scene.right !== scene.product) throw new Error("incorrect product");
-  if (scene.kind === "digits" && scene.sum !== undefined && scene.sum !== digitSum(scene.numeral)) {
+  if (scene.kind === "digits" && scene.sum !== undefined && scene.sum !== digits(Number(scene.numeral)).sum) {
     throw new Error("incorrect sum");
   }
   if (scene.kind === "sharing") {
@@ -51,11 +49,12 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
     };
   }
   if (a.kind === "array" && ["C07", "C08", "C11"].includes(id)) {
-    requireMatch(!!a.side === (id === "C11") && a.spare < a.columns);
-    if (id === "C07") requireMatch(answer === (a.spare ? "no" : "yes"));
-    else requireMatch(a.spare === 0);
-    if (id === "C08") requireMatch(Array.isArray(answer) && answer[0] === a.rows && answer[1] === a.columns);
     const total = a.rows * a.columns + a.spare;
+    const { exact } = frame(total, a.rows, a.columns);
+    requireMatch(!!a.side === (id === "C11") && a.spare < a.columns);
+    if (id === "C07") requireMatch(answer === (exact ? "yes" : "no"));
+    else requireMatch(exact);
+    if (id === "C08") requireMatch(Array.isArray(answer) && answer[0] === a.rows && answer[1] === a.columns);
     return { scenes, equation: `${a.rows} × ${a.columns}${a.spare ? " + " + a.spare : ""} = ${total}` };
   }
   if (id === "C09" && a.kind === "fact") {
@@ -70,19 +69,22 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
       equation: `${a.rows} × ${a.columns} = ${product}` };
   }
   if (a.kind === "digits" && ["C12", "C13", "C14", "C15"].includes(id)) {
-    const finished = scenes.map(scene => {
+    const additions = scenes.map(scene => {
       if (scene.kind !== "digits" || (scene.sum !== undefined) !== (id === "C15")) {
         throw new Error("incorrect addition visibility");
       }
-      return { ...scene, sum: digitSum(scene.numeral) };
+      return { scene, view: digits(Number(scene.numeral)) };
     });
-    if (id === "C12") requireMatch(answer === finished[0].sum && a.numeral.includes("0"));
-    if (finished.length === 2) {
-      const [left, right] = finished;
-      requireMatch(left.numeral.at(-1) === right.numeral.at(-1) && (left.sum % 3 === 0) !== (right.sum % 3 === 0));
-      requireMatch(answer === (left.sum % 3 === 0 ? "left" : "right"));
+    if (id === "C12") {
+      const { view } = additions[0];
+      requireMatch(answer === view.sum && view.digits.includes(0));
     }
-    return { scenes: finished };
+    if (additions.length === 2) {
+      const [{ view: left }, { view: right }] = additions;
+      requireMatch(left.ones === right.ones && left.divisible !== right.divisible);
+      requireMatch(answer === (left.divisible ? "left" : "right"));
+    }
+    return { scenes: additions.map(({ scene, view }) => ({ ...scene, sum: view.sum })) };
   }
   throw new Error("wrong diagram for this check");
 }

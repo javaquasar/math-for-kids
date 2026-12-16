@@ -1,10 +1,10 @@
 # Interactive models
 
-**Stage 4 · Working division model and design specification**
+**Stage 4 · Working English models and design specification**
 
 An interactive model lets a child change one quantity, predict the effect and use the picture to explain a rule. The pilot has three models. Each uses the same mathematical relationships in Learn, free exploration and a fresh card. The amount of information shown depends on what the child is trying to learn.
 
-The seven illustrations are original static studies. They show proposed controls, transitions and card states. All figures on this page represent English sessions. The product will use [one selected language throughout](learning-cards.md#one-language-throughout). The ranges below are proposed limits for the first visual activities. Wider mathematical domains remain valid outside these controls.
+The seven original design illustrations are static studies. They show proposed controls, transitions and card states. All figures on this page represent English sessions. The product will use [one selected language throughout](learning-cards.md#one-language-throughout). The English activities use the ranges below. Wider mathematical domains remain valid outside these controls.
 
 | Model | Child's question | What changes | What to keep fixed for the comparison |
 | --- | --- | --- | --- |
@@ -35,6 +35,28 @@ In Explore the green counts tell how many oranges each plate holds. In manual mo
 On C05 the child can move oranges and undo a move. The learner supplies the number. The card has no automatic round, arrangement verdict or completed equation until the explanation. Reset clears the working picture while preserving the field and the help already used. See the [division audit](quality-assurance.md#division-audit).
 
 ![Independent C05 with empty numbered plates and a blank answer](assets/w08/check.png)
+
+## Working Arrays and Digits labs
+
+W09 uses the same lesson addresses, notes and review cards. These screenshots show the packaged English client. Explore freely, then use **Try a fresh card**. The app remembers displayed examples until reload, including after Reset. If both cases have been shown, it offers **Practise with help**. A started card keeps its existing case and response.
+
+### Explore the tiles
+
+In [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/), turn 3 × 6 into 6 × 3. Use **Show pairs** to check whether the list grew. Set **Rows** to 4. The drawing and spoken result stay at the last arrangement until **Arrange**. **Count by row** lists the occupied and empty places in each row, even in a long thin frame.
+
+![Four equal rows of four and two spare tiles in the dashed tray.](assets/w09/arrays.png)
+
+Select **Check a frame**. Both sides are now fixed when the supply changes. Select 17 tiles and press **Check fit**. Try 18 and then 19 with the same frame. Compare the empty place, exact fit and extra tile. Each side selector permits only choices that keep the frame within 36 places.
+
+![Seventeen tiles leave one empty place in the same three by six frame.](assets/w09/frame.png)
+
+### Change one digit
+
+In [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/), **Tens** starts selected. Press **4**, then **Compare**. The outlined digit and addend refer to the same place. The small groups represent the sum. The two lines beside the picture give the groups for the sum and the whole number separately. Try **6** and then **0**.
+
+![The tens digit changes from 3 to 4. The comparison shows 132 and 142 with their sums and remainders.](assets/w09/digits.png)
+
+Replay revisits the previous change. With reduced motion, the comparison opens as two still views. The child can hide or restore it. Pause and resize settle the latest values. On [C10](https://javaquasar.github.io/math-for-kids/review/C10/) and [C12](https://javaquasar.github.io/math-for-kids/review/C12/) the learner can mark rows or individual digits while working. Clearing those marks preserves the answer fields. See the [visibility and return checks](quality-assurance.md#arrays-and-digits-audit).
 
 ## Division model
 
@@ -319,7 +341,7 @@ These are proposed checks for implementation and pilot review. The static studie
 | Inspect 0, 407 and 999 | Digit sums 0, 11 and 27. Division by three leaves 0, 2 and 0 respectively. |
 | Change 112 to 12 | Removing one hundred preserves the tens and ones. The sum falls from 4 to 3. |
 
-W08 tests all 150 sharing combinations. W09 should enumerate all 666 tile-supply and row-count combinations and all 1,000 numerals. Check conservation, the remainder bounds, reversal of a complete array after two turns and equivalence of the two divisibility tests. Keep proposed-frame verification separate from row arrangement.
+W08 tests all 150 sharing combinations. W09 tests enumerate all 666 tile-supply and row-count combinations and all 1,000 numerals. Check conservation, the remainder bounds, reversal of a complete array after two turns and equivalence of the two divisibility tests. Keep proposed-frame verification separate from row arrangement.
 
 ### Interaction and learning checks
 
@@ -334,4 +356,4 @@ W08 tests all 150 sharing combinations. W09 should enumerate all 666 tile-supply
 | Explore, replay, then submit a fresh case | Exploration generates no attempt. The completed check changes only the relevant skill history. | 6 |
 | Ask a child to predict a new case | The child can explain why a new round fits, why an array fails or how the digit sum changes the decision. Record any hesitation and retest after revision. | 8 |
 
-**Handoff** — W08 implements the 14-to-15 sharing transition, a still equivalent and the independent C05 view. This sequence exercises conservation, visibility and interruption. Reuse those boundaries for the tile and digit models. Confirm the proposed ranges, dense layouts and animation timing during review before expanding the pilot.
+**Handoff** — W08 implements the 14-to-15 sharing transition, a still equivalent and the independent C05 view. This sequence exercises conservation, visibility and interruption. W09 applies those boundaries to the tile and digit models. Test dense layouts and animation timing with children before expanding the pilot.

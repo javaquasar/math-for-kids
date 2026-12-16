@@ -1,3 +1,4 @@
+import { ModelsSession } from "./models-session";
 import "@fontsource-variable/nunito";
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
@@ -41,6 +42,6 @@ export function HydrateFallback() {
 
 export default function App() {
   return <WorkbookSession><PatternSession><CardSession><DivisionSession>
-    <PracticeSession><Outlet /></PracticeSession>
+    <PracticeSession><ModelsSession><Outlet /></ModelsSession></PracticeSession>
   </DivisionSession></CardSession></PatternSession></WorkbookSession>;
 }

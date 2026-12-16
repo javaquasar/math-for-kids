@@ -1,0 +1,221 @@
+.model-fields, .model-comparison, .model-keypad {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  align-items: end;
+}
+
+.model-fields .wb-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.model-board svg {
+  max-height: 23rem;
+}
+
+.model-tile {
+  color: #15574e;
+  fill: #48c8ac;
+}
+
+.model-extra {
+  color: #844d14;
+  fill: #ffc252;
+}
+
+.model-hole, .model-tray {
+  fill: white;
+  stroke: #28465c;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.model-tray {
+  fill: #fff1c8;
+}
+
+.model-sum, .model-rule, .model-number {
+  margin-block: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.model-sum, .model-number {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.model-sum span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.model-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--workbook-action);
+}
+
+.model-details summary::before {
+  content: "+";
+  margin-right: 0.5rem;
+}
+
+.model-details[open] summary::before {
+  content: "−";
+}
+
+.model-details ol {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.model-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  align-items: stretch;
+  margin-top: 1rem;
+}
+
+.model-comparison > div {
+  padding: 0.875rem;
+  background: #edf4ff;
+  border-radius: 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.model-comparison .model-board {
+  margin-block: 0.5rem;
+}
+
+.model-comparison svg {
+  max-height: 14rem;
+}
+
+.model-pairs, .model-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.model-pairs li, .model-groups span {
+  background: white;
+  border: 2px solid #15574e;
+  color: #15574e;
+  border-radius: 1rem;
+  padding: 0.25rem 0.625rem;
+}
+
+.model-groups {
+  min-height: 2.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.model-groups .model-loose {
+  border-style: dashed;
+  color: #844d14;
+  background: #fff1c8;
+}
+
+.model-digits {
+  padding: clamp(12px, 3vw, 32px);
+  color: #123647;
+}
+
+.model-places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 14px);
+  margin: 0 auto 1.25rem;
+  max-width: 20rem;
+}
+
+.model-places div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background: white;
+  border-radius: 16%;
+  border: 2px solid #15574e;
+  box-shadow: 0 4px #15574e;
+  font-size: clamp(2rem, 14vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.model-places span {
+  grid-area: 1 / 1;
+}
+
+.journey .model-rule {
+  margin-block: 0.75rem 0.25rem;
+}
+
+.journey .model-sum {
+  margin-block: 0.75rem;
+}
+
+.model-places [data-empty="true"] {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.model-places [data-active="true"], .model-sum [data-active="true"] {
+  background: #ffe192;
+  outline: 3px solid #824011;
+  outline-offset: 1px;
+}
+
+.model-sum [data-active="true"] {
+  border-radius: 0.2em;
+  padding-inline: 0.1em;
+}
+
+.model-keypad {
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  gap: 8px;
+}
+
+.model-keypad .wb-button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0.25rem;
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+
+.model-scratch {
+  display: grid;
+  gap: 0.625rem;
+  font-weight: 700;
+}
+
+.model-keypad .wb-button[aria-pressed="true"], .model-scratch .wb-button[aria-pressed="true"],
+.division-footer .wb-button[aria-pressed="true"] {
+  background: #ffe192;
+  color: #552e12;
+  border-color: #824011;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+@media (max-width: 23rem) {
+  .model-keypad {
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+    gap: 4px;
+  }
+}

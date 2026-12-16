@@ -92,6 +92,19 @@ The layout pass checked all 14 new prompts, Review and the two new lessons for h
 
 These results cover static diagrams in the English development preview. Physical keyboards on mobile devices, assistive technology sessions and observations with children remain open. Interactive models and QA06 C follow in W08 and W09.
 
+## Arrays and Digits audit
+
+Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.
+
+| Area | Evidence and expected behavior |
+| --- | --- |
+| QA06 C | [Practice and return](../tests/e2e/model-practice.spec.ts) covers pause, help, working marks, an unanswered fit decision, a typed zero and restoration of the original model. [Inventory](../tests/e2e/inventory.spec.ts) and [Sharing](../tests/e2e/division.spec.ts) cover blank versus zero, C10 partial responses and manual C05. |
+| QA07 arithmetic | [Arrays](../tests/unit/arrays.test.ts) covers 666 legal arrangements, turns, pairs, empty positions and invalid inputs. [Digits](../tests/unit/digits.test.ts) covers all 1,000 numerals and checks the remainder against direct division. [Content checks](../tests/unit/models-content.test.ts) bind both starts to the reviewed English record. |
+| QA07 interaction | [Model checks](../tests/e2e/models.spec.ts) exercise a pending row count, two turns, the 17/18/19 boundary in a 3 × 6 frame, 132 → 142 → 162, clearing a leading digit, zero, rapid changes, Replay, Compare and Reset. An explored case cannot earn independent credit after Reset or transposition. |
+| QA08 disclosure | [Visibility checks](../tests/e2e/visibility.spec.ts) compare each of the 15 English A prompts with its clue and explanation. Check visible text and the browser accessibility tree with grayscale, touch emulation, keyboard and reduced motion. C12 withholds the sum. C15 shows the sum and withholds its name. |
+
+Inspect the [spares](assets/w09/arrays.png), [empty place](assets/w09/frame.png) and [digit comparison](assets/w09/digits.png). Check the narrow view at 320 CSS px and double text size. Browser automation checks the semantics sent to assistive technology. A real screen reader session, physical device tests and observation with children remain open.
+
 ## Division audit
 
 W08 implements the division portion of QA07 in the [Sharing lab](interactive-models.md#working-sharing-lab) and the independent C05 view. Run `npm run verify` for the packaged client. The [browser checks](../tests/e2e/division.spec.ts) exercise the existing project-prefixed lesson and review entries.

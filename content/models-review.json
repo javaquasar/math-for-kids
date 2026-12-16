@@ -1,0 +1,11 @@
+{
+  "id": "arrays-and-digits",
+  "revision": 1,
+  "locale": "en",
+  "scope": "interactive-development",
+  "sha256": "584e16b6d102d6d9190e78a95ef3f1a083bd70bfdf0ebc98c9219bde4b92980f",
+  "reviewers": [
+    "math-architect",
+    "math-reviewer"
+  ]
+}
