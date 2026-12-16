@@ -23,6 +23,7 @@ a:focus-visible{outline:3px solid #207180;outline-offset:5px}
 const slug = /^[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*$/;
 const device = /^(?:aux|con|nul|prn|com[1-9]|lpt[1-9])(?:\.|$)/i;
 const bundledFile = /^assets\/[\w.-]+-[\w-]{8}\.(?:js|css|woff2?|svg|png)$/;
+const gardenMedia = /^media\/(?:garden-(?:placements|rule)|p01-[ab]-(?:packs-(?:en|uk|ru)|pots|distribution)|p02-[ab]-(?:arrangement|distribution)|p03-[ab]-(?:tray|solution))\.svg$/;
 const mediaFile = /^media\/[A-Za-z0-9-]+\.svg$/;
 
 export function revisionMarker() {
@@ -71,13 +72,13 @@ export function publicationInventory({ routes, media, generatedMedia = {}, steps
     mediaEntries.set(folded, path);
   }
   for (const [path, body] of Object.entries(generatedMedia)) {
-    if (!media.includes(path) || !/^media\/c04-[d-g](?:-final)?\.svg$/.test(path) || !body) {
+    if (!media.includes(path) || (!/^media\/c04-[d-g](?:-final)?\.svg$/.test(path) && !gardenMedia.test(path)) || !body) {
       throw new Error("Invalid generated illustration: " + path);
     }
   }
   const stepEntries = new Map(Object.entries(steps));
   for (const [path, bytes] of stepEntries) {
-    if (!/^steps\/(?:(?:edition|reference)-(?:en|uk|ru)|(?:(?:uk|ru)-)?(?:[ABD-G]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[A-F]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
+    if (!/^steps\/(?:(?:edition|reference|problems)-(?:en|uk|ru)|problem-(?:en|uk|ru)-(?:R2|P0[123]-[AB]-(?:prompt|hints|solution))|(?:(?:uk|ru)-)?(?:[ABD-G]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[A-F]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
       throw new Error("Invalid card step: " + path);
     }
   }

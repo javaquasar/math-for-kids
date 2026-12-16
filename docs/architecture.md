@@ -42,7 +42,7 @@ Keep the accepted [technology decision](adr/0001-pilot-technology-stack.md) in f
 | Learn | Browse a topic map, revisit prerequisites, and explore illustrated lessons and models. |
 | Review | Recall terms, rules, formulas, and methods through short cards with immediate feedback. |
 | Practice | Solve problems by topic or collection, request help, and compare a solution with a worked example. |
-| Challenges | Try a mixed topic check or a competition set and revisit the skills that need work. |
+| Challenges | Justify a stopping decision or compare capacity with supply. Reopen the same problem from Practice. |
 | My progress | See which skills are developing, what is due next, and which achievements have been earned. |
 
 The [navigation map](information-architecture.md#navigation-map) locates each screen. Today and Review share a queue. The workbook cover remains below Today. Reference views and Settings serve the six areas and preserve the caller's context.
@@ -51,9 +51,11 @@ The [navigation map](information-architecture.md#navigation-map) locates each sc
 
 After [language confirmation](language-selection.md#first-visit-and-return), open the requested destination or default to Today. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
 
-Practice offers a searchable collection in the selected language. Filter by topic, worksheet or competition round, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
+[Practice](problem-practice.md#garden-club-walkthrough) offers a searchable catalogue in the selected language. Filter by topic, set and presence of illustrations. A learner can open the entire Garden club set in its original order or a single problem. Keep the active filters when the learner returns.
 
 [Stage 7 problem practice](problem-practice.md) follows a filtered list into a set and a challenge. One problem ID resolves to the same activity across placements. The session coordinator keeps the [return destination](problem-practice.md#routes-and-return) separate from the learner's response and assessment history. The content repository resolves shared conditions and [ordered figures](problem-practice.md#figure-ownership-and-recovery) even on a direct link.
+
+W12 loads the selected problem edition on demand. P02 and P03 reference one shared context. Resolve its reviewed local blocks once per view, including on direct links. Missing required material must preserve the draft and prevent checking, comparison and self-assessment. A retry resolves the same problem revision, case and language.
 
 ### Learning flow
 
@@ -256,6 +258,8 @@ The following intervals are configurable pilot defaults. Count each submitted ch
 After a miss or assisted attempt, restart the independent sequence. The [pilot settings](spaced-repetition.md#pilot-settings) allow up to six committed answers, including at most two new skills. The [review policy](spaced-repetition.md#review-decisions) covers early practice, local dates and missed reviews. Select a fresh equivalence group for independent evidence. If that pool runs out, keep the date and offer guided practice. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
 Use the [Stage 7 numeric rules](problem-practice.md#checking-a-number) for exact counts. Invalid input stays editable without a score. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between [self-assessment](problem-practice.md#comparing-an-explanation) and automatic evaluation. Capture completed work before comparison. Only a confirmed choice submits the self-assessment.
+
+The [three Garden club checks](data-model.md#problem-views) reuse the W11 Learning Engine and Dexie store. A problem submission updates one existing skill. It creates no extra card attempt. A practice visit can satisfy a due review without spending a guided round slot. P03 and C10 share exposure when the quantities and frame match. Keep the answer controls, problem draft and caller distinct from the card.
 
 ## Runtime and project layout
 

@@ -117,13 +117,14 @@ export function Today({ compact = false }: { compact?: boolean }) {
   const place = profile.places[locale];
   const active = queue.active?.choice.case.cardId;
   const resume = cards.find(c => c.id === active || (!active && c.path === place?.path));
+  const problem = !active && place?.path.startsWith("/problems/") ? place : undefined;
   const lesson = !active ? lessons.find(l => l.path === place?.path) : undefined;
   const reviews = queue.choices.filter(c => c.kind !== "new");
   const waiting = queue.held.some(h => h.reason === "gap" || h.reason === "returned");
   const limited = queue.held.filter(h => h.reason === "exhausted" || h.reason === "unavailable");
   const first = !compact && !open && !Object.keys(skills).some(key => !key.includes("/") || key.endsWith("/" + locale)) && !place;
   const guidedLesson = lessons.find(l => limited.some(h => h.case.topic === l.id && h.reason === "exhausted"));
-  const title = finished ? "allDone" : resume || lesson ? "pickUp" : reviews.length ? "timeReview" :
+  const title = finished ? "allDone" : resume || lesson || problem ? "pickUp" : reviews.length ? "timeReview" :
     first ? "newHere" : queue.held.length || open ? "quickReview" : "noDue";
   const reason = (item: ReviewChoice) => item.kind === "retry" ? "tryFresh" :
     skills[item.key]?.dueReason === "assisted" ? "afterHint" : "timeReview";
@@ -147,14 +148,16 @@ export function Today({ compact = false }: { compact?: boolean }) {
       {blocked && <p role="status">{t("skipUnavailable")}</p>}
       {!!limited.length && !blocked && <p>{t("noFresh")}</p>}
       <div className="today-actions">
-        {finished ? null : resume || lesson ? <Button id="resume-card" onClick={() =>
+        {finished ? null : problem ? <Button id="resume-problem" onClick={() =>
+          void navigate(problem.path + "/", { state: { resume: true, origin: problem.origin, top: problem.top } })}>
+          {t("gardenResume")}</Button> : resume || lesson ? <Button id="resume-card" onClick={() =>
           void navigate((resume ?? lesson)!.path + "/", { state: { origin: place?.origin, resume: true, top: place?.top } })}>
           {t(resume ? "resumeCard" : "resumeStep")}</Button> :
           reviews.length ? <Button disabled={busy} id="start-review" onClick={() => begin()}>{t("startReview")}</Button>
           : first ? <PageLink id="first-lesson" to={workbook.paths.lesson} className="wb-button" data-variant="primary">
             {t("firstLesson")}</PageLink> : null}
         {open && <Button id="end-round" variant={reviews.length || resume ? "secondary" : "primary"} onClick={end}>{t("endRound")}</Button>}
-        {!open && !finished && !first && !reviews.length && !resume && !lesson &&
+        {!open && !finished && !first && !reviews.length && !resume && !lesson && !problem &&
           <Button onClick={end}>{t("finishToday")}</Button>}
         {guidedLesson && <PageLink id="guided-lesson" to={guidedLesson.path} className="wb-button" data-variant="secondary">
           {t("withHelp")}</PageLink>}

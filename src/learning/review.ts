@@ -29,6 +29,7 @@ export const reviewSkills = {
 export type ReviewLocale = "en" | "ru" | "uk";
 export type ReviewOutcome = "independent" | "assisted" | "correction" | "miss";
 export type ReviewCase = {
+  activityKind?: "problem";
   cardId: string;
   revision: number;
   checkId: string;
@@ -77,6 +78,7 @@ export type ReviewSkill = {
 type CaseEvidence = {
   studied: boolean; helped: boolean; exposed: boolean; assessed: boolean; missed: boolean;
   revision: number; checkId: string; instant: string;
+  comparison?: { id: string; case: ReviewCase; finished: boolean };
 };
 type Cue = { day: string; instant: string; gap: string[] };
 export type ReviewChoice = { case: ReviewCase; key: string; kind: "due" | "retry" | "new" | "repeat"; date?: string };
@@ -105,6 +107,9 @@ export type ReviewSubmission = {
   position?: number;
   recallStarted?: boolean;
   policyVersion?: number;
+  method?: "number" | "combined" | "self-assessment";
+  declaredChoice?: "independent" | "assisted" | "miss";
+  comparisonId?: string;
 };
 
 export type ReviewDecision = {
@@ -158,8 +163,29 @@ function caseEvidence(state: ReviewState, item: ReviewCase): CaseEvidence {
   };
 }
 
-function isFresh(evidence: CaseEvidence) {
-  return !(evidence.studied || evidence.helped || evidence.exposed || evidence.assessed);
+function originalComparison(evidence: CaseEvidence, item: ReviewCase, id?: string) {
+  const comparison = evidence.comparison;
+  return !!id && item.activityKind === "problem" && comparison?.id === id && !comparison.finished && sameCase(comparison.case, item);
+}
+
+export function caseAssistance(state: ReviewState, item: ReviewCase, comparisonId?: string) {
+  const evidence = caseEvidence(state, item);
+  const { helped } = evidence;
+  const compared = !!comparisonId || !!evidence.comparison;
+  const exposed = evidence.exposed || (compared && !originalComparison(evidence, item, comparisonId));
+  return { helped, exposed, fresh: !(item.explored || evidence.studied || helped || exposed || evidence.assessed) };
+}
+
+export function recordComparison(state: ReviewState, input: { case: ReviewCase; comparisonId: string; clock: StudyClock }): ReviewState {
+  const item = input.case;
+  const evidence = caseEvidence(state, item);
+  if (item.activityKind !== "problem" || !input.comparisonId.trim() || evidence.comparison) return state;
+  return {
+    ...state, evidence: { ...state.evidence, [evidenceKey(item)]: {
+      ...evidence, revision: item.revision, checkId: item.checkId, instant: input.clock.instant,
+      comparison: { id: input.comparisonId, case: item, finished: false },
+    } },
+  };
 }
 
 export function recordExposure(state: ReviewState, input: {
@@ -329,7 +355,7 @@ export function buildQueue(state: ReviewState, cases: readonly ReviewCase[], inp
       if (available.length && (!nextDue || skill.due < nextDue)) nextDue = skill.due;
       continue;
     }
-    const fresh = available.filter(item => !item.explored && isFresh(caseEvidence(state, item)));
+    const fresh = available.filter(item => caseAssistance(state, item).fresh);
     const ready = fresh.find(item => !item.recallTerm || !isRecent(state, item.recallTerm, item.locale, input.clock));
     if (!skill?.due && !skill?.retry) {
       if (ready && (skill || !round || round.newKeys.length < reviewPolicy.newSkills)) newWork.push({ case: ready, key, kind: "new" });
@@ -420,9 +446,10 @@ export function applyReview(state: ReviewState, submission: ReviewSubmission): R
   }
 
   const evidence = caseEvidence(state, item);
-  const exposed = !!submission.exposed || evidence.exposed;
-  const helped = !!submission.helped || evidence.helped || submission.outcome === "assisted";
-  const fresh = !item.explored && isFresh(evidence) && !helped && !exposed;
+  const assistance = caseAssistance(state, item, submission.comparisonId);
+  const exposed = !!submission.exposed || assistance.exposed;
+  const helped = !!submission.helped || assistance.helped || (submission.outcome === "assisted" && !exposed);
+  const fresh = assistance.fresh && !helped && !exposed;
   const outcome = submission.outcome === "miss" ? "miss" : helped || exposed ? "assisted" :
     evidence.missed ? "correction" : submission.outcome;
   const eligibility = skillEligibility(prior, key, clock.day, open);
@@ -460,10 +487,13 @@ export function applyReview(state: ReviewState, submission: ReviewSubmission): R
       fresh, eligibility, previousDue: prior?.due ?? null, previousMissId: prior?.retry?.eventId ?? null, helped, exposed },
   };
   const automaticReturn = !!round && round.active?.choice.kind === "retry" && prior?.retry?.roundId === round.id && eligibility === "retry";
+  const comparison = evidence.comparison && originalComparison(evidence, item, submission.comparisonId)
+    ? { ...evidence.comparison, finished: true } : evidence.comparison;
   const updated: ReviewState = {
     ...state, order, events: { ...state.events, [eventId]: decision },
     evidence: { ...state.evidence, [evidenceKey(item)]: {
-      ...evidence, studied: evidence.studied || !!item.explored, helped, exposed, assessed: true, missed: evidence.missed || outcome === "miss",
+      ...evidence, comparison, studied: evidence.studied || !!item.explored, helped, exposed: evidence.exposed || !!submission.exposed,
+      assessed: true, missed: evidence.missed || outcome === "miss",
       revision: item.revision, checkId: item.checkId, instant: clock.instant,
     } },
     cues: nextCues(state, key, submission), skills: nextSkills(state, key, skill, submission, round),

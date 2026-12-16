@@ -102,6 +102,16 @@ For [Stage 7](problem-practice.md), join the problem revision, check, case, exac
 
 A number uses an explicit input rule and exact expected value. A combined decision has one answer definition covering all controls. A self-assessment needs a reviewed example and ordered reasoning criteria. Store the method and learner's declared choice separately from recorded assistance and the resulting schedule decision. See [the three response examples](problem-practice.md#one-set-and-several-entry-points).
 
+W12 keeps the [W11 browser store](#w11-browser-store). Each Garden club problem has two cases and three language editions. A catalogue hit, collection entry, challenge and direct link all resolve the same problem revision. Save the caller and entry ID separately. Keep the query and response text local to their language.
+
+| Problem | History key for the skill | What to keep across visits |
+| --- | --- | --- |
+| P01 | `division.find-remainder` | Numeric draft, ordered pack and pot uses, and any clue or targeted rule actually shown. |
+| P02 | `division.explain-bound` | Original response or paper declaration, eligibility and help before comparison, comparison phase, any later edits and the explicitly saved rating. |
+| P03 | `factors.verify-pair` | Capacity and fit choice in one draft. For 19 items in a 3 × 6 frame use `C10-A`. For 20 in a 4 × 5 frame use `C10-B`. |
+
+P02 and P03 each resolve the shared context by its own identity and revision. Keep context, figure uses and descriptions in the active edition. Keep the problem ID and check distinct from the associated card. An equivalence ID links exposure across activities. It cannot identify a guided response position on its own.
+
 ### The card a renderer receives
 
 A card view joins a card revision, case, check, one reviewed variant and the active session phase. Resolve the following fields before showing the prompt. Authored answer data stays in evaluation and disclosure logic.

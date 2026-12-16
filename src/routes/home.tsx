@@ -117,6 +117,10 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
         </div>
       </div>
 
+      <div className="garden-door">
+        <PageLink id="home-practice" to="/practice"><span aria-hidden="true">✎</span>{t("gardenPractice")}</PageLink>
+        <PageLink id="home-challenges" to="/challenges"><span aria-hidden="true">☆</span>{t("gardenChallenges")}</PageLink>
+      </div>
       <div className="workbook-note">
         <div className="workbook-topic">
           <span className="topic-icon" aria-hidden="true">

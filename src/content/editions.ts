@@ -8,6 +8,7 @@ import { projectInventory } from "./inventory.ts";
 import { recallTerms, ruleTitles, termIds, type ReferenceItem } from "../reference-index.ts";
 import type { Resource } from "./read-step.ts";
 
+import { problemRoutes, publishProblems } from "./problem-publication.ts";
 import { withReviewCases } from "./review-cases.ts";
 import { appendSharingReview } from "./sharing-review.ts";
 
@@ -25,7 +26,7 @@ const translation = z.strictObject({
   A: caseText, B: caseText,
 });
 type Inventory = z.infer<typeof reviewInventorySchema>;
-export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource };
+export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource; problems: Resource };
 
 function same(left: unknown, right: unknown, label: string) {
   if (JSON.stringify(left) !== JSON.stringify(right)) throw new Error("Unmatched " + label);
@@ -87,7 +88,7 @@ export function editions(root = "content") {
   const generatedMedia: Record<string, string> = {};
   const english = dictionary.parse(reviewed("interface-en.json"));
   const resources = {} as Record<Locale, Resource>;
-  const routes = new Set([...source.routes, "/reference"]);
+  const routes = new Set([...source.routes, "/reference", ...problemRoutes]);
   function defer(path: string, value: unknown) {
     const body = JSON.stringify(value);
     source.steps[path] = body;
@@ -148,8 +149,9 @@ export function editions(root = "content") {
     }
     for (const item of entries) routes.add(item.path);
     const reference = defer("steps/reference-" + locale + ".json", entries);
+    const problems = publishProblems(locale, book, source.steps, generatedMedia, defer);
     resources[locale] = defer("steps/edition-" + locale + ".json",
-      { locale, workbook: book, messages, reference } satisfies Edition);
+      { locale, workbook: book, messages, reference, problems } satisfies Edition);
   }
   return { ...source, routes: [...routes], media: [...source.media, ...Object.keys(generatedMedia)], generatedMedia, resources };
 }

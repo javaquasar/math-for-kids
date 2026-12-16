@@ -1,3 +1,4 @@
+import { ProblemArea } from "../problem-area";
 import { Today, CardEntry, CardReview } from "../today";
 import { ArraysLab, DigitsLab } from "../models-lab";
 import { DivisionLab } from "../division-lab";
@@ -17,6 +18,8 @@ import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
 
 const icons = {
+  practice: "M5 4h8m6 7v9H5V4m4 8 9-9 3 3-9 9-4 1Z",
+  challenges: "m12 3 3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 10l6-1Z",
   back: "M20 12H4m7-7-7 7 7 7",
   next: "M4 12h16m-7-7 7 7-7 7",
   learn: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
@@ -244,9 +247,15 @@ function Rule() {
 
 export default function WorkbookPage() {
   const { t, workbook: { paths, inventory } } = useLanguage();
-  const path = normalized(useLocation().pathname);
+  const location = useLocation();
+  const path = normalized(location.pathname);
   const origin = useOrigin();
   const review = path === paths.review || path.startsWith("/review/");
+  const problemRule = origin?.startsWith("/problems/") && path.startsWith("/reference/rule/");
+  const garden = path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
+    path.startsWith("/problems/") || problemRule;
+  const challenge = path === "/challenges" || (path.startsWith("/problems/") && origin === "/challenges") ||
+    (problemRule && location.state?.trail?.previous?.path === "/challenges");
   const fromLesson = origin === paths.lesson;
   const fromMap = origin === paths.learn;
   const screens = new Map([
@@ -298,12 +307,17 @@ export default function WorkbookPage() {
       <header className="journey-header">
         <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
         <nav aria-label={t("Workbook")}>
-          <PageLink id="learn" to={paths.learn} aria-current={review ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
+          <PageLink id="learn" to={paths.learn} aria-current={review || garden ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
           <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
+          <PageLink id="practice" to="/practice" aria-current={garden && !challenge ? "page" : undefined}>
+            <Icon name="practice" />{t("gardenPractice")}</PageLink>
+          <PageLink id="challenges" to="/challenges" aria-current={challenge ? "page" : undefined}>
+            <Icon name="challenges" />{t("gardenChallenges")}</PageLink>
         </nav>
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
+        {garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           <PageLink id="back" className="journey-back" to={screen.parent} back>
             <Icon name="back" />{t("Back to {{place}}", { place: inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label) })}
@@ -314,6 +328,7 @@ export default function WorkbookPage() {
           {screen.page}
           <CardReview card={activeCard} />
         </CardEntry> : screen.page}
+        </>}
       </main>
     </div>
   );

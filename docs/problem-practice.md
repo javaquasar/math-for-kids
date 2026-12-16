@@ -4,7 +4,17 @@
 
 A learner can choose a problem, inspect every picture, try an idea and return from a rule without losing their work. The same problem can appear in a set, a search result and a challenge. Its identity, figures, assistance and evidence travel with it.
 
-The seven static studies use **Garden club**, a newly authored set for the divisibility pilot. English screens illustrate one session. Each Ukrainian, Russian or English edition needs its own review. The examples describe future behavior. They add no runtime content and use no material from the analyzed collection. Import remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).
+**Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).
+
+## Garden club walkthrough
+
+W12 adds six [destinations](information-architecture.md#published-walkthrough) under the project prefix. Open `/practice` and search for **seeds** in English. Open the full set at `/collections/garden-club` to see all three positions. Each problem has two cases, A and B. The table below describes case A.
+
+1. In `/problems/P01`, inspect both packs and the row of pots. Enter a count, visit the remainder rule and return. The draft stays editable. Check the answer when ready.
+2. In `/problems/P02`, write an explanation or mark the work as done on paper. Compare the original with the example before choosing a rating. Reopen the same task from `/challenges` to check the return path.
+3. In `/problems/P03`, give both the tray capacity and the exact-fit decision. Confirm them together. A previously explained C10 example keeps its assistance when it appears as a tray problem.
+
+The client requests the active edition as needed. P02 and P03 share a context. Each direct link must resolve that context once without a prior visit to the set. The [QA12 checks](quality-assurance.md#practice-and-challenges) include missing material, a language change and a repeated save.
 
 ## Find a problem
 
@@ -12,7 +22,7 @@ The seven static studies use **Garden club**, a newly authored set for the divis
 
 At `/practice`, offer a topic, a set and a search field. Let a child browse without typing. A result names the task and shows the kind of response expected. “Find a number” and “Explain your idea” tell a child how to begin. Keep worked answers and complete solutions out of thumbnails, snippets, speech and accessible names.
 
-| Control | Proposed behavior |
+| Control | W12 behavior |
 | --- | --- |
 | Search | Search reviewed titles, short descriptions, prompt text and topic labels in the selected language. Exclude clues, solutions, learner input and foreign editions. Trim and collapse spaces, compare without case and require each query word to match a whole word. Preserve spelling and internal apostrophes. |
 | Topic | Include a problem when it belongs to the selected topic through a reviewed concept link. Include a multi-concept problem once. |
@@ -28,7 +38,7 @@ Apply all filters together after resolving the active edition. Keep the selected
 
 ![Three phone views show the full Garden club set, a return focused on entry two and the same unfinished problem reached from Challenges.](assets/problem-practice/garden-club.png)
 
-The IDs below are design references. The card column names an existing skill example. Solving a problem does not also submit that card.
+These problem IDs remain stable across placements. The card column identifies an existing skill. Solving a problem creates one problem attempt against that skill.
 
 | Entry | New problem and mathematical goal | Check and target | Response |
 | --- | --- | --- | --- |
@@ -103,7 +113,7 @@ flowchart TD
     Hold --> Retry[Retry the missing use or return]
 ```
 
-For the proposed P01 revision 1, case A, the English prompt's supply use points to the English pack labels. The pot use points to a neutral drawing. Its description still belongs to the English prompt. A Ukrainian edition may split the supply into two panels. The pots then follow both panels. Resolve by [explicit block and figure references](data-model.md#localized-blocks-and-illustrations), never by file proximity, translated paragraph number or a fixed image index.
+In the P01 design study for case A, the English prompt's supply use points to the English pack labels. The pot use points to a neutral drawing. Its description still belongs to the English prompt. A Ukrainian edition may split the supply into two panels. The pots then follow both panels. Resolve by [explicit block and figure references](data-model.md#localized-blocks-and-illustrations), never by file proximity, translated paragraph number or a fixed image index.
 
 - Keep owner kind, ID, revision, language, case, phase, step, block order and figure role with each use. Resolve the specific asset revision and retain provenance. Recheck all dependent uses when artwork changes.
 - A shared condition, table or diagram belongs to an identified context with its own revision and localized blocks. Every dependent problem must resolve it even on a direct visit. Render it once in the specified place. A collection introduction that changes the mathematical givens requires a distinct case or problem.
@@ -116,7 +126,7 @@ For the proposed P01 revision 1, case A, the English prompt's supply use points 
 
 ![The learner enters three, asks for a clue, opens a different worked example of ten seeds in three pots and returns to the original draft with focus restored.](assets/problem-practice/hint-and-return.png)
 
-Offer one useful step at a time. Keep the child in control of disclosure. The following sequence is proposed for P01.
+Offer one useful step at a time. Keep the child in control of disclosure. The P01 design study illustrates the following sequence.
 
 1. **Get a hint.** “Start by adding both packs.” Keep the entered value visible. A second request can ask “How many seeds does one full round use?” Avoid filling in the arithmetic.
 2. **View a rule.** Open R2 at `/reference/rule/R2` with a separate arrangement. Ten seeds in three pots give three in each and one outside. Another full round needs three. Label this as another example so the child does not copy its answer.
@@ -129,7 +139,7 @@ Record a clue or targeted rule as assistance when the relevant content is actual
 
 ![Three P01 response states. A decimal needs a format correction. Three is a valid but incorrect answer. The worked solution shows two left after distributing fifteen seeds.](assets/problem-practice/number-feedback.png)
 
-**Proposed pilot scope.** Use exact nonnegative whole numbers for counts. Provide a visible label and keep the unit outside the editable field. Accept surrounding whitespace and leading zeros. Compare the entire trimmed sequence of decimal digits 0 through 9 by exact value. Do not silently round, truncate, evaluate an expression or parse a numeric prefix. Avoid floating-point conversion that changes a long integer. Fractions, signed values, measurement conversions, approximate answers and decimal tolerances need a separately reviewed answer definition before use.
+**W12 scope.** Use exact nonnegative whole numbers for counts. Provide a visible label and keep the unit outside the editable field. Accept surrounding whitespace and leading zeros. Compare the entire trimmed sequence of decimal digits 0 through 9 by exact value. Do not silently round, truncate, evaluate an expression or parse a numeric prefix. Avoid floating-point conversion that changes a long integer. Fractions, signed values, measurement conversions, approximate answers and decimal tolerances need a separately reviewed answer definition before use.
 
 | Input or action | Child-facing response | Evidence |
 | --- | --- | --- |
@@ -141,7 +151,7 @@ Record a clue or targeted rule as assistance when the relevant content is actual
 
 The Math Engine derives 9 + 8 = 17 and 17 = 5 × 3 + 2. Two is less than five, so the child cannot give every pot another seed. The Learning Engine checks the reviewed response and records one outcome. UI components display it. A format error never reaches grading. A valid wrong count does, even if it is too large to be a remainder.
 
-**Previously seen mathematics.** The 19-item, three-by-six P03 check and the [C10 worked return](interactive-models.md#card-visibility) share `equivalenceId` `exact-fill-19-3x6`. After revealing C10, opening P03 via Challenges or refreshing its artwork cannot restore independent credit. Preserve the case as guided practice or offer a fresh check, for example 20 seedlings in four rows of five. A fresh check must keep both controls.
+**Previously seen mathematics.** Use the [published C10 identities](data-model.md#problem-views). P03 A and C10 A share `C10-A` for 19 items in a 3 × 6 frame. P03 B and C10 B share `C10-B` for 20 items in a 4 × 5 frame. A new picture, route or language cannot restore independent credit for a disclosed group. Offer the other case only as fresh if it is still unseen. Both cases require both controls.
 
 **One decision with two controls.** For P03 ask for the tray's capacity and whether the seedlings fill the tray exactly. The capacity is 18 and the fit decision is No. Wait for both controls. If the learner enters 18 and Yes, acknowledge the capacity and ask them to compare it with 19. Record one miss on `factors.verify-pair`. Do not award separate multiplication credit. Independently assessed parts instead use distinct check IDs, separate drafts and one event per submitted check. Help that discloses a later part must follow that part.
 
@@ -206,9 +216,9 @@ sequenceDiagram
 
 ## Acceptance checks
 
-Use these scenarios for [W12](implementation-roadmap.md) and [QA12](quality-assurance.md#verification-matrix). Exercise each language independently with reviewed equivalents. The counts below refer to the proposed Garden club examples.
+Use these scenarios for [W12](implementation-roadmap.md#practice-and-challenges) and [QA12](quality-assurance.md#practice-and-challenges). Exercise each language independently with reviewed equivalents. The counts below refer to Garden club examples and boundary tests.
 
-| Scenario | Expected observation | Future evidence |
+| Scenario | Expected observation | Evidence to collect |
 | --- | --- | --- |
 | Search and clear | “seeds” returns P01 and P02 in English. Full set shows all three entries. A word found only in a solution yields no hit. Clearing restores the list. | Search tests and keyboard walkthrough |
 | Navigate and reorder | Open P02 from the set, pause, reopen through Challenges and return. Reorder entries. Match the same draft and history by ID. | Playwright route, focus and reload traces |

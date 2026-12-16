@@ -1,6 +1,7 @@
 import Dexie, { type Table } from "dexie";
 import type { Attempt } from "../learning/practice";
 import type { Attempt as ChoiceAttempt } from "../learning/c04";
+import type { ProblemAttempt, problemResponse } from "../learning/problems";
 import { applyReview, emptyReview, reviewPolicy, type ReviewState, type ReviewCase, studyClock } from "../learning/review";
 import type { Locale } from "../content/publication";
 
@@ -16,7 +17,7 @@ export type Profile = {
 export type Submission = {
   eventId: string;
   position: string;
-  attempt: Attempt | ChoiceAttempt;
+  attempt: Attempt | ChoiceAttempt | ProblemAttempt;
   clock: ReturnType<typeof studyClock>;
   input: Parameters<typeof applyReview>[1];
   response: unknown;
@@ -115,17 +116,23 @@ export function setPlace(profile: Profile, locale: Locale, place?: Place): Profi
 }
 
 export function submission(profile: Profile, slice: string, result: unknown, attempt: Submission["attempt"],
-  item: ReviewCase, response: unknown, recallStarted: boolean): Submission {
+  item: ReviewCase, response: unknown, recallStarted: boolean, clock = studyClock()): Submission {
   const { eventId, outcome, exposed, helped } = attempt;
-  const clock = studyClock();
+  const problem = "activityKind" in attempt;
   const round = profile.review.round;
   const active = round?.active;
-  const guided = active && active.choice.case.cardId === item.cardId &&
+  const guided = !problem && active && active.choice.case.cardId === item.cardId &&
     active.choice.case.equivalenceId === item.equivalenceId && active.choice.case.locale === item.locale;
   const seat = guided ? { roundId: round.id, position: active.position } : {};
+  const declared = problem ? { method: attempt.method, declaredChoice: attempt.declaredChoice, comparisonId: attempt.comparisonId } : {};
   return {
     eventId, attempt, slice, response, result, clock,
     position: guided ? round.id + "/" + active.position : "practice/" + profile.revision,
-    input: { eventId, case: item, outcome, clock, exposed, helped, recallStarted, policyVersion: reviewPolicy.version, ...seat },
+    input: { eventId, case: item, outcome, clock, exposed, helped, recallStarted, policyVersion: reviewPolicy.version, ...seat, ...declared },
   };
+}
+
+export function problemSubmission(profile: Profile, slice: string, result: unknown, attempt: ProblemAttempt,
+  item: ReviewCase, response: ReturnType<typeof problemResponse>, clock = studyClock()): Submission {
+  return submission(profile, slice, result, attempt, item, response, false, clock);
 }

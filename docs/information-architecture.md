@@ -4,7 +4,7 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W11 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for all three languages. Today opens at `/` above the workbook cover. Review shares the same queue and keeps the catalogue available. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
+W12 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for all three languages. Today opens at `/` above the workbook cover. Review shares the same queue and keeps the catalogue available. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
@@ -20,12 +20,22 @@ W11 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for a
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
+| Practice · `/practice` | Search the current edition and filter problems by topic, set and pictures | Today |
+| Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
+| `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
+| Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |
 
 ```mermaid
 flowchart LR
     Today --> Learn
     Today --> Review
     Today --> Cover
+    Practice --> Garden[Garden club]
+    Practice --> Problems[Problem view]
+    Garden --> Problems
+    Challenges --> Problems
+    Problems -->|P01 rule detour| R2
+    R2 -->|Return to the draft| Problems
     Cover --> Learn
     Learn --> Topic
     Learn --> Sharing
@@ -53,6 +63,8 @@ flowchart LR
 ```
 
 A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and checks for a compatible saved draft in the active language. URLs contain no learner response. The [help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour. The [W06 return checks](quality-assurance.md#first-lesson-audit) cover browser history, text enlargement and a change of case. A matching entry restores the saved control and adjusts the scroll only if needed. A stale entry focuses the current heading. The tab title stays neutral through both questions, results and replay.
+
+[Garden club navigation](problem-practice.md#routes-and-return) keeps the outer calling list while a rule is open. From a filtered catalogue, open the full set, enter P01 and visit R2. Return first to the response, then the original entry, then the focused result with the query intact. Opening P02 later from Challenges changes the return destination while retaining the same work. A direct problem link uses Practice as its parent.
 
 ![Review groups the 15 cards by lesson](assets/w07/review.png)
 

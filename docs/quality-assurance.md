@@ -133,6 +133,34 @@ The packaged Chromium checks cover the following paths.
 
 No device sync, classroom observation, physical-device testing or screen-reader listening session is implied. Assess pilot pacing with children before extending the review horizon.
 
+## Practice and Challenges
+
+W12 covers QA12 with the original [Garden club set](problem-practice.md#garden-club-walkthrough). Run the [Stage 7 scenarios](problem-practice.md#acceptance-checks) in Ukrainian, Russian and English. Record the revision, locale, entry route, case and starting history for each trial.
+
+| Check | Expected result |
+| --- | --- |
+| Catalogue and set | English **seeds** finds P01 and P02 only. A solution-only word finds nothing. Opening the full set restores all three entries. Check the local query, filters, order, scroll and return focus. |
+| Deferred material | Verify both cases of each problem in each edition. Open P02 and P03 directly and inspect the shared context once per view. Reject stale, missing or foreign uses. A failed required figure blocks assessment and keeps the response until retry. |
+| P01 | Check figure order and zoom focus. Enter 3 without submitting, read R2, return, enter 2 and submit. Expect one assisted result on the remainder skill. Check blank, malformed, long and padded counts separately from a valid zero. |
+| P02 | Resume a set draft through Challenges. Compare typed and paper work. Test cancel, all three ratings, prior help and edits after comparison. Only explicit confirmation records one self-assessment. Inspect the declared choice, recorded help and effective outcome separately. |
+| P03 | Test the capacity and fit controls together. A 3 × 6 frame holds 18. For supplies of 17, 18 and 19 the fit decisions are No, Yes and No. Missing input creates no attempt. A wrong pair contributes one miss. |
+| Shared history | Reveal C10 A before P03 A and repeat with B. Preserve assistance across languages and reloads. Practice must leave an open guided round's budget unchanged. Retry a delayed save under its original event ID and attempted language. |
+
+Check the six static entries under the project prefix, including refresh. Record keyboard and touch outcomes, figure reading order, 200% text and 320, 360, 768 and 944 CSS px layouts. Keep real-device, screen reader and learner observations separate from browser emulation.
+
+### W12 local evidence
+
+The [publication checks](../tests/unit/problem-publication.test.ts) verify the six authored cases per edition, including the shared context, figure order, labels, dependencies and asset hashes. The [problem checks](../tests/unit/problems.test.ts) cover exact counts, self-assessment, combined decisions, search and challenge selection. The [Chromium scenarios](../tests/e2e/garden-practice.spec.ts) exercise the packaged routes, keyboard return, picture recovery and zoom, language changes, shared C10 assistance and recovery after an interrupted submission.
+
+These screenshots show the packaged English client with synthetic input. The first example keeps both seed packs before the pots. The second keeps the learner's response visible during comparison.
+
+| Practice | A problem in the set |
+| --- | --- |
+| [Browse the three tasks](assets/w12/catalogue.png) | [Read the two figures in order](assets/w12/five-pots.png) |
+| [Compare a written explanation](assets/w12/compare.png) | [Read a hint at 360 CSS px](assets/w12/phone.png) |
+
+Browser checks use local test profiles. They do not measure learning outcomes or replace observation with children and assistive technology.
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.

@@ -28,7 +28,7 @@ test("packages six assessable cases for each pilot skill and locale", () => {
 test("generated C04 figures correspond to the same canonical sharing values in all editions", () => {
   const release = editions();
   const packaged = publicationInventory(release);
-  expect(Object.keys(release.generatedMedia)).toHaveLength(8);
+  expect(Object.keys(release.generatedMedia).filter(path => path.startsWith("media/c04-"))).toHaveLength(8);
   expect(packaged.generatedMedia).toEqual(release.generatedMedia);
   for (const resource of Object.values(release.resources)) {
     const edition: Edition = JSON.parse(release.steps[resource.path]);

@@ -4,11 +4,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W11 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. Saved progress stays in the current browser profile.
+**W12 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. Saved progress stays in the current browser profile.
 
-The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. W12 adds [QA12](quality-assurance.md#practice-and-challenges) for problem practice. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W12 is the next item and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W13 is the next item and requires separate authorization.
 
 ## Design backlog
 
@@ -18,7 +18,7 @@ The following design work can proceed independently of implementation. Collectio
 | --- | --- | --- |
 | 1 | [Language selection, Stage 5](language-selection.md) | W10 uses a supported browser language as a suggestion on first use. Check the choice with children and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | W11 adopts the versioned pilot defaults. Check whether the pace, gaps and return dates make sense to children during the pilot. |
-| 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
+| 3 | [Problem practice, Stage 7](problem-practice.md) | W12 uses the original Garden club set. Check the search language, challenge selection and comparison criteria with learners before pilot sign-off. |
 | 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
 | 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. The [six navigation studies](information-architecture.md#navigation-studies) cover Learn, the library, settings and recovery. Verify the live states at W04–W11. |
@@ -40,14 +40,15 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Rectangle and digit models | W09 | Verify exact fit and place value, repeat the input checks with interactive controls and inspect every prompt and explanation for answer disclosure. |
 | Language selection | W10 | Verify the chooser, single-language references, local answer forms, draft restoration and shared mathematics exposure. |
 | Scheduled review and local storage | W11 | Check one queue, calendar dates, guided rounds, case supply and recovery of pending or committed attempts. |
-| Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
+| Practice and Challenges | W12 | Keep one problem identity across entry points. Check picture recovery, exact counts, self-assessment and a combined decision. |
+| Progress and pilot review | W13–W14 | Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
 Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
 
 ### Continuous delivery across milestones
 
-W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions and W11 adds migration compatibility. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
+W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions, W11 adds migration compatibility and W12 extends the route and content checks to problems. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
 
 ## Pilot scope
 
@@ -170,7 +171,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 7. Problem practice
 
-**Design specification** — [Problem practice](problem-practice.md) uses three newly authored Garden club examples, seven static studies and four diagrams. Each problem maps to an existing skill. The examples describe future behavior and leave the Stage 9 import separate.
+The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follows three newly authored problems through search, a set and Challenges. The seven static studies and four diagrams illustrate the design. P01, P02 and P03 use the existing skills assessed by C05, C04 and C10 respectively. Stage 9 import remains a separate decision.
 
 | Question | Specification |
 | --- | --- |
@@ -221,7 +222,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Pilot model ranges, dense representations and motion timing | W08 uses 0–24 oranges and 1–6 plates. W09 uses 1–36 tiles, proposed rectangles of up to 36 cells and whole numbers from 0 to 999. Review dense layouts and motion with learners before pilot sign-off. |
 | First visit and accepted forms | W10 uses the [first supported browser preference](language-selection.md#first-visit-and-return) as a suggestion when there is no valid saved choice. Require confirmation and use only the selected edition’s reviewed answer forms. Recheck changes to any edition before publication. |
 | [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
-| Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
+| [Practice decisions](problem-practice.md#garden-club-walkthrough) | W12 uses exact nonnegative counts, whole-word search in the active language, an explanation or combined decision for Challenges, and explicit self-assessment of written or paper work. Review these choices with children before pilot sign-off. |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
 | Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |

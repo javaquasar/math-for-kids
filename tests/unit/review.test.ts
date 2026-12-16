@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  applyReview, buildQueue, cancelReview, emptyReview, finishRound, historyKey, isRecent, pauseRound, recordCue,
+  applyReview, buildQueue, cancelReview, caseAssistance, emptyReview, finishRound, historyKey, isRecent, pauseRound, recordCue,
   recordExposure, repeatReview, reserveReview, resumeRound, reviewPolicy, reviewSkills, startRound, studyClock, switchReview,
   type ReviewCase, type ReviewChoice, type ReviewLocale, type ReviewOutcome, type ReviewState, type StudyClock,
 } from "../../src/learning/review";
@@ -150,6 +150,43 @@ describe("QA10 review decisions", () => {
     expect(result.decision).toMatchObject({ change: "held", context: { eligibility: "due", fresh: false }, skill: { due: "2026-05-04" } });
     const active = reserveReview(startRound(initial, "in progress"), choice({ ...item, explored: false }, "due"));
     expect(queue(active, [item], "05-04").active?.position).toBe(1);
+  });
+});
+
+describe("QA12 C10 and P03 case evidence", () => {
+  const c10 = card("C10", "A", "uk");
+  const p03: ReviewCase = { ...c10, activityKind: "problem", cardId: "P03", checkId: "P03-check", locale: "en" };
+  const clock = day("05-01");
+
+  it.each([[c10, p03], [p03, c10]])("shares a hint or reveal in either direction without scoring a visit", (original, equivalent) => {
+    for (const flags of [{ helped: true, exposed: false }, { helped: false, exposed: true }]) {
+      const state = recordExposure(emptyReview(), { case: original, clock, ...flags });
+      expect(state.events).toEqual({});
+      expect(state.skills).toEqual({});
+      expect(caseAssistance(state, equivalent)).toEqual({ ...flags, fresh: false });
+      expect(caseAssistance(state, { ...equivalent, caseId: "B", equivalenceId: "C10-B" }).fresh).toBe(true);
+      expect(caseAssistance(state, card("C09", "A", "en", { equivalenceId: "C10-A" })).fresh).toBe(true);
+      const translated = submit(state, equivalent, clock, "after sharing assistance");
+      expect(translated.decision).toMatchObject({
+        outcome: "assisted", change: "assisted", context: { ...flags, fresh: false },
+        skill: { attempts: 1, independent: 0, due: "2026-05-02" },
+      });
+    }
+  });
+
+  it.each([[c10, p03], [p03, c10]])("keeps the first result independent after its explanation is shown", (original, equivalent) => {
+    const first = submit(emptyReview(), original, clock, "independent check");
+    const shown = recordExposure(first.state, { case: original, clock, exposed: true });
+    const reloaded = JSON.parse(JSON.stringify(shown)) as ReviewState;
+    expect(reloaded.skills).toEqual(first.state.skills);
+    expect(reloaded.events["independent check"]).toMatchObject({
+      outcome: "independent", context: { exposed: false, helped: false }, skill: { independent: 1, due: "2026-05-04" },
+    });
+    const later = submit(reloaded, equivalent, clock, "after seeing worked answer", "assisted");
+    expect(later.decision).toMatchObject({
+      outcome: "assisted", context: { exposed: true, helped: false }, skill: { attempts: 2, due: "2026-05-02" },
+    });
+    expect(caseAssistance(later.state, card("C10", "B", "ru")).fresh).toBe(true);
   });
 });
 

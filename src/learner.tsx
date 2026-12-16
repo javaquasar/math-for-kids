@@ -123,11 +123,11 @@ export function LearnerSession({ children }: { children: ReactNode }) {
   return <Context.Provider value={agent}>
     {failed && <div className="save-notice" role="alert">
       <p>{t(status === "unavailable" ? "storeUnavailable" : status === "pending" ? "savePending" : "saveMemory")}</p>
-      {event && event.attempt.locale === locale && <p>{t("savedCard")} {event.attempt.cardId.slice(1)}</p>}
+      {event && event.attempt.locale === locale && <p>{t(event.attempt.cardId.startsWith("P") ? "gardenProblem" : "savedCard")} {event.attempt.cardId.slice(1)}</p>}
       <Button id="retry-save" onClick={agent.retry}>{t("Try saving again")}</Button>
     </div>}
     {status === "stale" && <div className="save-notice" role="status">{t("changedTab")}</div>}
-    {status !== "unavailable" && <div inert={failed || status === "submitting"}>{children}</div>}
+    {status !== "unavailable" && <div data-save-state={status} inert={failed || status === "submitting"}>{children}</div>}
   </Context.Provider>;
 }
 

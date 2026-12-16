@@ -1,3 +1,6 @@
+import { problemMessages } from "./problem-messages";
+import type { ProblemCatalogue, ProblemPrompt } from "./content/problem-schema";
+import { checkFigures } from "./problem-figures";
 import { reviewMessages } from "./review-messages";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -42,13 +45,13 @@ function translator(edition: Edition) {
   void instance.init({
     lng, fallbackLng: false, load: "currentOnly", keySeparator: false, nsSeparator: false,
     initAsync: false, interpolation: { escapeValue: false }, returnEmptyString: false,
-    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng] } } },
+    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng], ...problemMessages[lng] } } },
   });
   return instance;
 }
 
 type Context = {
-  workbook: Workbook; locale: Locale; reference: Resource; open: () => void;
+  workbook: Workbook; locale: Locale; reference: Resource; problems: Resource; open: () => void;
   cases: Map<string, number>;
 };
 const Language = createContext<Context | null>(null);
@@ -61,6 +64,18 @@ export function useLanguage() {
 
 async function prepare(edition: Edition, path: string, cases: Map<string, number>, signal: AbortSignal) {
   const { workbook: book } = edition;
+  if (path === "/practice" || path === "/challenges" || /^\/(problems|collections)\//.test(path)) {
+    const catalogue = await prepareStep<ProblemCatalogue>(edition.problems, signal);
+    if (catalogue.locale !== edition.locale) throw new Error("Missing practice edition");
+    if (path.startsWith("/problems/")) {
+      const problem = catalogue.problems.find(entry => entry.path === path);
+      if (!problem) throw new Error("Missing problem");
+      const item = problem.cases[cases.get(problem.id) ?? 0];
+      const prompt = await prepareStep<ProblemPrompt>(item.prompt, signal);
+      await checkFigures(prompt.blocks, signal);
+    }
+    return;
+  }
   const card = book.inventory.cards.find(c => c.path === path);
   const lesson = book.inventory.lessons.find(l => l.path === path);
   const index = card ? cases.get(card.id) ?? 0 : 0;
@@ -102,7 +117,7 @@ export function ActiveEdition({ edition, open, cases, children }: {
   const instance = useMemo(() => translator(edition), [edition]);
   const { locale, workbook, reference } = edition;
   return <I18nextProvider i18n={instance}>
-    <Language.Provider value={{ locale, workbook, reference, open, cases }}>{children}</Language.Provider>
+    <Language.Provider value={{ locale, workbook, reference, problems: edition.problems, open, cases }}>{children}</Language.Provider>
   </I18nextProvider>;
 }
 
@@ -186,9 +201,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const edition = await readStep<Edition>(__EDITIONS__[choice], signal);
       if (edition.locale !== choice) throw new Error("Language mismatch");
       loaded = true;
-      await prepare(edition, destination, cases, signal);
       const origin = location.state?.origin;
-      if (!list && path.startsWith("/reference") && typeof origin === "string" && origin.startsWith("/review/")) {
+      if (destination === "/reference/rule/R2" && typeof origin === "string" && origin.startsWith("/problems/")) {
+        const catalogue = await prepareStep<ProblemCatalogue>(edition.problems, signal);
+        const example = await prepareStep<ProblemPrompt>(catalogue.rule, signal);
+        await checkFigures(example.blocks, signal);
+      } else await prepare(edition, destination, cases, signal);
+      if (!list && path.startsWith("/reference") && typeof origin === "string" && (origin.startsWith("/review/") || origin.startsWith("/problems/"))) {
         await prepare(edition, origin, cases, signal);
       }
       if (signal.aborted) return;

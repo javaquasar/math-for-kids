@@ -33,7 +33,7 @@ export function WordLookup({ card, index, disabled }: { card: CardInfo; index: n
 
 // A failed fetch has not shown the learner a word. Record help only after the
 // reviewed entry and its diagram have both reached the screen.
-function VisibleWords({ ids }: { ids: string }) {
+export function VisibleWords({ ids }: { ids: string }) {
   const { workbook } = useLanguage();
   const { cue, dispatch, runs } = usePractice();
   useLayoutEffect(() => {
@@ -64,7 +64,8 @@ function suppliedWord(path: string, titleOnly = false) {
 type Filter = { topic: string; kind: string; search: string };
 const empty: Filter = { topic: "", kind: "", search: "" };
 
-export function Reference({ path, caller, children }: { path: string; caller?: CardInfo; children?: ReactNode }) {
+export function Reference({ path, caller, children, onDisplayed, cancel, deferWords }: {
+  cancel?: ReactNode; deferWords?: boolean; path: string; caller?: CardInfo; children?: ReactNode; onDisplayed?: ReactNode }) {
   const { reference, workbook, t, locale } = useLanguage();
   const { runs, filters, setFilters } = usePractice();
   const location = useLocation();
@@ -85,17 +86,18 @@ export function Reference({ path, caller, children }: { path: string; caller?: C
     <h1 tabIndex={-1}>{t("This will show the word.")}</h1>
     <p>{t("You can keep working or see the word and continue with help.")}</p>
     <div className="division-actions">
-      <Button onClick={() => void navigate((caller ?? card).path + "/")}>{t("Keep trying")}</Button>
+      {cancel ?? <Button onClick={() => void navigate((caller ?? card).path + "/")}>{t("Keep trying")}</Button>}
       <Button variant="secondary" onClick={() => setAccepted(locale + path)}>{t("Show the word")}</Button>
     </div>
   </section>;
-  if (children) return <><VisibleWords ids={suppliedWord(path) ?? ""} />{children}</>;
+  if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path) ?? ""} />}{children}</>;
   return <Step<ReferenceItem[]> file={reference}>{entries => {
     if (path !== "/reference") {
       const entry = entries.find(e => e.path === path);
       const lesson = workbook.inventory.lessons.find(l => l.id === entry?.topic);
       if (!entry || !lesson) return <h1 tabIndex={-1}>{t("Page unavailable")}</h1>;
       return <Step<Notes> file={lesson.notes}>{notes => <>
+        {onDisplayed}
         <VisibleWords ids={suppliedWord(path) ?? ""} />
         <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
           <h1 tabIndex={-1}>{entry.name}</h1></div>

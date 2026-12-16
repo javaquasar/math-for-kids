@@ -18,6 +18,8 @@ W10 adds **Ukrainian, Russian and English** throughout the [lessons](https://jav
 
 W11 adds [scheduled review and recovery](docs/spaced-repetition.md#today). Saved drafts, help and attempts belong to this browser profile. Clearing site data can remove them. A different browser or device has its own history. If a save fails, keep the tab open and retry. The [QA10 and QA11 checks](docs/quality-assurance.md#review-and-recovery) cover dates, case supply, reloads and duplicate submissions.
 
+W12 adds [Practice and Challenges](docs/problem-practice.md#garden-club-walkthrough). In the English catalogue, search for **seeds** and open the full **Garden club** set. The three original problems ask you to share seeds, explain when to stop and decide whether a tray fits exactly. You can compare a written or paper explanation with an example and record your own assessment. See the [QA12 checks](docs/quality-assurance.md#practice-and-challenges).
+
 | When you need to… | Read |
 | --- | --- |
 | Find a screen, entry point or return path | [Information architecture](docs/information-architecture.md) |
@@ -32,7 +34,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 
-The first visit starts with a language choice. Confirming it opens the requested activity or Today. It contains no collection exercises. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
+The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. Importing the separately analyzed collection requires its own approval. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
 
 ## Run locally
 
