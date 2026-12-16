@@ -4,13 +4,15 @@
 
 A child should be able to say “I can find how many are left. I still want to practise the word.” My progress should help them choose that practice, return to the same place and explain what changed. A correct calculation and a forgotten word can both be true.
 
-The seven static studies use original examples and illustrative dates. They describe the proposed W13 experience and the W14 pilot review. No learner observations or application test results have been collected for this design.
+W13 covers the [QA13 A checks](quality-assurance.md#phased-evidence) for the progress map, skill details, review return and achievements. The seven static studies use original examples and illustrative dates. Keep browser evidence and learner observation separate.
 
 ## My progress
 
 ![My progress on 2 May. A word is ready to revisit. Sharing has two reviews, Arrays and Digits offer lessons, and an achievement links back to a mathematical skill.](assets/progress-and-motivation/my-progress.png)
 
-At `/progress`, show **one useful next action**, a map of the current topic and a specific example of something the child has done. The screen above represents 2 May before review. The learner needs another try at a word and used a hint on a rule. Those are the two ready skills. The earlier success in finding a quantity still stands.
+Open `/progress/` to find one useful next action. Expand Sharing, Arrays or Digits and select a skill. Its detail shows the latest confirmed result, the way it was checked and the next opportunity to practise. Opening the page or following an achievement link makes no change to the review schedule.
+
+The design study above represents 2 May before review. The learner needs another try at a word and used a hint on a rule. Those are the two ready skills. The earlier success in finding a quantity still stands.
 
 | Area | Child's question | Behavior |
 | --- | --- | --- |
@@ -40,7 +42,7 @@ Use plain language. “Ready now” explains availability. “Used a hint” exp
 
 ![The Sharing detail separates four mathematics skills from two word skills. The learner can find the quantity independently and still need help recalling the word.](assets/progress-and-motivation/skill-map.png)
 
-The initial map is a set of three linked lesson cards. The expanded view groups the same skills by what the child is trying to do. Preserve the [concept relationships](learning-architecture.md#concept-map). Suggested paths remain open in both directions. A child can revisit a prerequisite without losing a current draft.
+The overview groups the 15 skills into three expandable lessons. Within each lesson, distinguish mathematics from words in the selected language. Preserve the [concept relationships](learning-architecture.md#concept-map). A learner can revisit a prerequisite without losing a current draft.
 
 ```mermaid
 flowchart TD
@@ -55,7 +57,7 @@ flowchart TD
     Digits --> DW[One word skill]
 ```
 
-This diagram shows grouping. The arrows do not impose an order on the lessons. Use the existing topic **Divisibility and remainders**. “Equal groups and patterns” is a proposed display title that avoids giving away a recall answer. Keep the original topic ID.
+This diagram shows grouping. The arrows do not impose an order on the lessons. Use the existing topic **Divisibility and remainders**. “Equal groups and patterns” is a neutral display title that avoids giving away a recall answer. Keep the original topic ID.
 
 | Lesson | Shared mathematics | Words in the selected language |
 | --- | --- | --- |
@@ -65,7 +67,7 @@ This diagram shows grouping. The arrows do not impose an order on the lessons. U
 
 Every entry resolves to the [existing target skill](learning-architecture.md#card-coverage). These editorial descriptions help authors verify coverage. Do not expose card codes to children. The ten taught meanings include vocabulary without a dedicated check. Reading a glossary entry cannot create an assessed skill. The three [Garden club problems](problem-practice.md#one-set-and-several-entry-points) contribute to C05, C04 and C10 respectively without adding rows.
 
-**Count ready skills once.** Use the set of eligible history keys for the current language, before the round limit. Group by the skill's home lesson. A card, a problem and two collection placements targeting the same key still contribute one. Count neither blocked cases nor retries that are waiting for the gap. If eight skills are eligible and a round can offer six answers, the map may say “8 ready”. Starting review follows the six-answer limit. Never imply that the child must finish all eight.
+**Count ready skills once.** Use the set of eligible history keys for the current language, before the round limit. Group by the skill's home lesson. A card, a problem and two collection placements targeting the same key still contribute one. Exclude suggested new work, unavailable or exhausted cases, recent word cues and retries waiting for the gap. If a submission needs recovery, keep the previous confirmed history visible. If eight skills are eligible and a round can offer six answers, the map may say “8 ready”. Starting review follows the six-answer limit. Never imply that the child must finish all eight.
 
 ### Evidence and labels
 
@@ -85,13 +87,13 @@ flowchart TD
 
 Build the view from confirmed [learner records](data-model.md#learner-records). Keep three different facts visible when relevant.
 
-| Fact | Source and proposed wording |
+| Fact | Source and example wording |
 | --- | --- |
 | Latest evidence | No committed event gives “Not tried yet”. A miss gives “Try again”. Correct with help gives “With help” or “Used a hint” when a hint was actually shown. Eligible independent success gives “On your own”. Show early practice or a correction as such without advancing the interval. |
 | Assessment method | Use “Checked” for an automatically evaluated result and “Self-check” for a learner's comparison. Pair a self-report with “You said…” and reflect any known help. |
 | Next opportunity | The Learning Engine supplies Ready now, Later in this round, Next round, a local calendar date or an availability reason. Present the reason and the relevant action together. |
 
-Use the last applied event for the current result. The proposed detail shows the two most recent confirmed attempts in application order, newest first, with their original study dates. Provide earlier attempts on request. Store a per-history application order or equivalent predecessor relationship so equal timestamps and delivery retries cannot reorder the story. Reconcile a stale summary against committed events. A page refresh must never replay an attempt to calculate a label.
+Use the last applied event for the current result. Show the two most recent confirmed attempts in application order, newest first, with their original study dates. Provide earlier attempts on request. Store a per-history application order or equivalent predecessor relationship so equal timestamps and delivery retries cannot reorder the story. Reconcile a stale summary against committed events. A page refresh must never replay an attempt to calculate a label.
 
 A pending retry and a missed check are related but different. If the learner corrects the same prompt without help before the gap, the latest activity can read “Corrected this picture” while a fresh retry is still waiting. A skill's history can also contain a successful visit before a later miss. Keep that visit visible.
 
@@ -99,7 +101,7 @@ A pending retry and a missed check are related but different. If the learner cor
 
 ![On 2 May the child selects a word to retry, sees a new picture with four pairs of oranges and one outside, and returns to a saved success with the next review on 5 May.](assets/progress-and-motivation/review-return.png)
 
-Use a topic, lesson and stable skill ID to identify a detail view. A proposed direct route is `/progress/skills/:skillId`. Keep a safe label in the page title. When a semantic ID contains the answer, use an opaque public route key mapped to the internal ID. Do not put an answer-bearing slug, a typed response or a help flag in a shareable link.
+Use `/progress/skills/s01/` through `/progress/skills/s15/` for the 15 detail pages. The public keys follow C01 through C15 in order and map to the [existing skill IDs](learning-architecture.md#card-coverage). For example, `/progress/skills/s06/` opens the Sharing recall history in the selected language. A change of language keeps the same address. Keep the answer, internal skill name, learner response and help state out of the URL and page title.
 
 ```mermaid
 sequenceDiagram
@@ -137,13 +139,13 @@ The learner's own assessment can affect the schedule under [Stage 7](problem-pra
 
 ### Worked example
 
-The English screens follow this illustrative timeline. It uses the [Stage 6 intervals](spaced-repetition.md#pilot-settings) with a different example of evidence for C04. It omits the extra early practice in the original walkthrough. Each row describes the visible result after the specified actions.
+The English screens follow this illustrative timeline. It uses the [Stage 6 intervals](spaced-repetition.md#pilot-settings) with a different example of evidence for C04. It omits the extra early practice in the original walkthrough. Each row describes the visible result after the specified actions. The nine-orange picture in the study illustrates a fresh cue. In the packaged client, use the next eligible reviewed case. For example, after C06 A, an unseen C06 B has four plates with four oranges each and three outside. Keep the dates and evidence requirements below unchanged.
 
 | Date | Actions | What the learner sees |
 | --- | --- | --- |
 | 1 May | In the lesson, complete C01 independently, C04 with a clue and C05 independently. Neither intervening check names the word. Miss C06 in review. End the round. | C01 and C05 return 4 May. C04 returns 2 May. English C06 waits for the next round. The calculation achievement remains visible. |
 | 2 May before review | Start a new visit. | Sharing has two ready skills, C06 and C04. The older word retry leads. C02 and C03 have no evidence. |
-| 2 May after C06 | Name the loose amount independently from a fresh picture with nine oranges and four plates. | English recall moves to 5 May. C04 is still ready. C01 recognition and C05 application stay on 4 May. |
+| 2 May after C06 | Name the loose amount independently from a fresh picture. | English recall moves to 5 May. C04 is still ready. C01 recognition and C05 application stay on 4 May. |
 | 2 May after P02 | Complete a fresh explanation and save the self-check described above. | C04 shows the self-check and 5 May. No other Sharing review is ready. The nearest date is 4 May. |
 | 4 May | Choose C05 directly and solve an eligible fresh case independently. | C05 moves to 11 May. C01 remains ready. The return achievement links to C05. |
 | 5 May | Leave C01 unanswered. | C01 remains the oldest ready skill. C04 and English C06 are also ready. Waiting has caused no new miss. |
@@ -164,7 +166,7 @@ The three frames represent successive visits. The child sees one language at a t
 
 ![Three earned cards with dates, short descriptions and links back to a skill. They recognize independent application, recalling a word and solving a fresh case on a later review.](assets/progress-and-motivation/achievements.png)
 
-The proposed pilot uses three kinds of achievement. Each records something that happened on one occasion. The current review need remains visible even after an achievement is earned. A stamp is optional decoration. The sentence, date and skill link carry the meaning.
+W13 derives three kinds of achievement. Each records something that happened on one occasion. The current review need remains visible even after an achievement is earned. A stamp is optional decoration. The sentence, date and skill link carry the meaning.
 
 | Display name | First qualifying evidence for the skill | Example and exclusion |
 | --- | --- | --- |
@@ -185,7 +187,7 @@ flowchart TD
     Keep --> Link
 ```
 
-**Derivation.** Use the learner, achievement kind, stable skill and applicable locale as the unique identity. Derive the first qualifying event from confirmed records. Keep its event ID, original study date and the rule version used. Record whether the attempt was fresh, eligible and due at the time. Today's date cannot establish past eligibility. A disposable local cache must rebuild to the same results. The Learning Engine owns these rules. The interface renders the outcome without evaluating an answer or altering the schedule.
+**Derivation.** Use the learner, achievement kind, stable skill and applicable locale as the unique identity. Derive the first qualifying event from confirmed records. Keep its event ID, original study date and the rule version used. Record whether the attempt was fresh, eligible and due at the time. Today's date cannot establish past eligibility. A disposable local cache must rebuild to the same results. The Learning Engine owns these rules. The interface renders the outcome without evaluating an answer or altering the schedule. Classify the original submission before awarding anything. C01 and C08 assess recognition. Only C06, C11 and C15 assess recall. A self-check, early practice, a replay or a correction cannot earn any of these achievements.
 
 **Persistence.** A second placement, repeated save, second tab or reload produces the same result. A later miss changes the next practice recommendation while preserving earlier achievements. A revised illustration for the same skill keeps the history. A changed learning objective uses a new skill. Preserve an earlier achievement as history with an available topic link when the original check retires.
 
@@ -222,16 +224,17 @@ Before adding a topic, document a decision to proceed, revise and retest, or gat
 
 ## Acceptance checks
 
-Use these scenarios to expand [QA13](quality-assurance.md#verification-matrix). Exercise all three languages separately. Keep deterministic checks, browser evidence and actual learner observations distinct.
+Use these scenarios for [QA13 A](quality-assurance.md#phased-evidence). Exercise Ukrainian, Russian and English separately. Record deterministic histories and browser traces independently of the [pilot observation guide](#pilot-observation).
 
-| Scenario | Expected observation | Future evidence |
+| Scenario | Expected observation | Evidence to collect |
 | --- | --- | --- |
 | Fresh profile, exploration and failed read | Offer a lesson, preserve a resume link and distinguish an unreadable store from a new learner. No invented results. | Browser states |
 | Reproduce the worked example | Check two ready skills on 2 May, the move to 5 May, the later 11 May date and three ready skills on 5 May. | Vitest with controlled study dates |
+| Count eight eligible keys | Show eight ready before the six-answer cap. With no due work and optional new activities, show zero ready. A blocked or waiting skill keeps its reason. | Queue and map comparison |
 | Open a word from progress | Hide the answer across labels, nearby rows, URLs and speech. On return update only recall and restore focus. | Playwright and accessibility inspection |
 | Switch language with a pending retry | Shared mathematics keeps its date. The new language has its own word history and awards. Switching back restores the original state. | QA09 regression |
 | Reuse a problem and change its placement | Preserve one skill row and date. Distinguish the P02 self-check from C04 automatic evidence. | QA12 regression |
 | Save interrupted, repeated or confirmed by another tab | Preserve earlier evidence until confirmation. Apply one result. Refreshing or rebuilding gives one achievement with the same date. | QA11 and storage integration |
 | Try a hint, early practice, a replay and a later miss | Respect each help and date rule. No false independent award. Keep earlier achievements after a miss. | Vitest event histories |
 | Remove a required picture or retire a check | Preserve the due state and earlier history. Offer a safe alternative. No broken links, score or empty-history claim. | Media and browser checks |
-| Inspect the layout and run the observation guide | Check 320, 360, 768 and 944 CSS px, tablet rotation, keyboard, touch, speech and reduced motion. Record the child's own explanation of the change. | QA02 and W14 observation record |
+| Inspect the layout and return focus | Check 320, 360, 768 and 944 CSS px, tablet rotation, keyboard, touch, 200% text and reduced motion. Check the reading order and accessible names. Record any untested modes separately. | QA02 and browser traces |

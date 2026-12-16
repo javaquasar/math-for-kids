@@ -1,3 +1,4 @@
+import { reconcileReview } from "../learning/progress";
 import Dexie, { type Table } from "dexie";
 import type { Attempt } from "../learning/practice";
 import type { Attempt as ChoiceAttempt } from "../learning/c04";
@@ -38,13 +39,18 @@ function validate(profile: Profile) {
   const round = review?.round;
   if (profile.id !== "profile" || !Number.isSafeInteger(profile.revision) || !review ||
       ![review.skills, review.events, review.cues, review.cueEvents, review.evidence,
-        profile.slices, profile.places].every(object) || !Number.isSafeInteger(review.order) ||
+        profile.slices, profile.places].every(object) ||
       (round !== null && (!round?.id || !Number.isSafeInteger(round.used) ||
         ![round.newKeys, round.skippedKeys, round.returnedKeys].every(Array.isArray) ||
         (round.active && !round.active.choice?.case?.equivalenceId))) ||
-      Object.values(review.skills).some(skill => !review.events[skill.lastEventId]?.submission?.case) ||
+      Object.values(review.events).some(event => !event?.submission?.eventId || !event.submission.case?.skillId ||
+        !event.submission.clock?.day || !event.skill || !Number.isSafeInteger(event.context?.order)) ||
       Object.values(review.cues).some(cue => !Array.isArray(cue.gap))) throw new Error("Unsupported learner record");
-  return profile;
+  const restored = reconcileReview(review);
+  if (Object.keys(review.skills).some(key => !Object.hasOwn(restored.skills, key))) {
+    throw new Error("Missing confirmed skill history");
+  }
+  return { ...profile, review: restored };
 }
 
 export class LearnerStore extends Dexie {

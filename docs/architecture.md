@@ -43,7 +43,7 @@ Keep the accepted [technology decision](adr/0001-pilot-technology-stack.md) in f
 | Review | Recall terms, rules, formulas, and methods through short cards with immediate feedback. |
 | Practice | Solve problems by topic or collection, request help, and compare a solution with a worked example. |
 | Challenges | Justify a stopping decision or compare capacity with supply. Reopen the same problem from Practice. |
-| My progress | See which skills are developing, what is due next, and which achievements have been earned. |
+| My progress | Expand a lesson, check how a skill was assessed, review it and return to the same place. |
 
 The [navigation map](information-architecture.md#navigation-map) locates each screen. Today and Review share a queue. The workbook cover remains below Today. Reference views and Settings serve the six areas and preserve the caller's context.
 
@@ -188,7 +188,11 @@ The [Stage 2 design system](design-system.md) specifies the [card patterns](desi
 
 [Stage 8](progress-and-motivation.md) uses confirmed attempts, their assessment methods and the existing review queue. The Learning Engine determines eligible skills and [earned achievements](progress-and-motivation.md#achievements). The session coordinator restores the caller after practice. The interface displays one next action, a skill map and dated evidence. Opening a record never recalculates a grade or commits an attempt.
 
-Use a neutral display label when a topic name could reveal a word. Review the [language switch example](progress-and-motivation.md#language-and-privacy) for how the same mathematics date can accompany different word histories. Treat incomplete saves and unavailable cases separately from a first visit.
+The [W13 overview](implementation-roadmap.md#my-progress) groups six skills in Sharing, five in Arrays and four in Digits. Map each public key to the existing skill before selecting history. P01, P02 and P03 contribute to the rows for C05, C04 and C10. A placement or language switch creates no additional skill.
+
+Count distinct eligible due and retry keys before applying the round limit. The queue can offer new activities when nothing is due. Exclude those suggestions from the ready count. A pending save takes priority over resume or a new review. On return, reread confirmed results and restore the caller's lesson, row and focus.
+
+Use a neutral display label when a topic name could reveal a word. Review the [language switch example](progress-and-motivation.md#language-and-privacy) for how the same mathematics date can accompany different word histories. Treat incomplete saves and unavailable cases separately from a first visit. Report the last result, how it was assessed and the next opportunity separately. A [self-check](problem-practice.md#comparing-an-explanation) can affect a date while remaining ineligible for an automatic achievement.
 
 ## Content and learning records
 

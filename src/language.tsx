@@ -1,3 +1,4 @@
+import { progressMessages } from "./progress-messages";
 import { problemMessages } from "./problem-messages";
 import type { ProblemCatalogue, ProblemPrompt } from "./content/problem-schema";
 import { checkFigures } from "./problem-figures";
@@ -45,7 +46,7 @@ function translator(edition: Edition) {
   void instance.init({
     lng, fallbackLng: false, load: "currentOnly", keySeparator: false, nsSeparator: false,
     initAsync: false, interpolation: { escapeValue: false }, returnEmptyString: false,
-    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng], ...problemMessages[lng] } } },
+    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng], ...problemMessages[lng], ...progressMessages[lng] } } },
   });
   return instance;
 }

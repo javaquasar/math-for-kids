@@ -152,7 +152,7 @@ Use Dexie to open `math-for-kids` in the current browser profile. Schema 2 is th
 | --- | --- |
 | `state` | One profile holds the current learning state, including the motion preference, matching drafts, exposure, word cues, mastery, schedules and the guided round. |
 | `pending` | Reserve a response position and retain the original submission while it awaits a confirmed result. |
-| `attempts` | Identify committed outcomes by event ID. Preserve the context and order of each decision for future progress reporting. |
+| `attempts` | Identify committed outcomes by event ID. Preserve the context and order of each decision for progress reporting. |
 
 Stage the pending event before applying it. Commit the attempt, updated profile and removal of the pending event together. On reopening, resolve a known event before offering another check. A failed stage can leave only an in-memory response. A failed commit leaves a durable submission to retry. A lost confirmation can be recovered from the committed result.
 
@@ -185,7 +185,11 @@ Keep committed model values separate from a proposed answer. Group presentations
 
 Build [skill details](progress-and-motivation.md#evidence-and-labels) from the current learner, skill and applicable locale. Reuse the Stage 6 eligibility decision. Group by the skill's home lesson. A problem placement, collection or term mention never creates an extra skill row. Keep the public route key independent of answer-bearing names. Preserve the caller, scope, focused row and scroll anchor through a review.
 
-An [achievement](progress-and-motivation.md#achievements) derives from the first qualifying event in application order. Its identity combines learner, achievement kind, skill and applicable locale. Keep the source event ID, original study date and rule version. A cached view can be discarded and rebuilt without replaying submissions. Do not infer missing historical context from the current date or promote a self-assessment to automatic evidence.
+The W13 map uses public keys `s01` through `s15` for the skills targeted by C01 through C15, respectively. Resolve a key through the [skill inventory](learning-architecture.md#card-coverage). The key is stable across translations and display order changes. It never replaces a skill ID in the history. Load the active language's records for C01, C06, C08, C11 and C15. Aggregate the other ten skills across equivalent editions.
+
+Order confirmed decisions by application order. Display the original local study date in the selected language. A delayed or repeated delivery cannot change that date. Read the stored outcome, help and assessment method separately. In particular, P02 and C04 share a history, and only P02 records a self-assessment. A pending event can explain an interruption while the last confirmed result remains in place.
+
+An [achievement](progress-and-motivation.md#achievements) derives from the first qualifying event in application order. Its identity combines learner, achievement kind, skill and applicable locale. Keep the source event ID, original study date and rule version. A cached view can be discarded and rebuilt without replaying submissions. Do not infer missing historical context from the current date or promote a self-assessment to automatic evidence. For a return achievement, check the later event's original due status and an earlier qualifying automatic success on a previous study date. A corrected answer on an already assessed case cannot establish freshness.
 
 ## Writes and revisions
 

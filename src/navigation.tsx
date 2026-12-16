@@ -164,11 +164,16 @@ export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, ...pr
       void navigate(-1);
       return;
     }
+    const top = window.scrollY;
     session?.remember({
-      id: returnFocusId ?? id, top: window.scrollY, path: origin,
+      id: returnFocusId ?? id, top, path: origin,
       ruleOpen: Boolean(document.querySelector("details.study-note[open]")),
       scope: returnScope(),
     });
+    if (origin === "/progress" && to.startsWith("/progress/skills/")) {
+      event.preventDefault();
+      void navigate(to + "/", { state: { origin, key: location.key, mapTop: top } });
+    }
   }
   return (
     <Link {...props} id={id} to={to === "/" ? "/" : to + "/"} onClick={follow}

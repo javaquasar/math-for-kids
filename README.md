@@ -20,6 +20,8 @@ W11 adds [scheduled review and recovery](docs/spaced-repetition.md#today). Saved
 
 W12 adds [Practice and Challenges](docs/problem-practice.md#garden-club-walkthrough). In the English catalogue, search for **seeds** and open the full **Garden club** set. The three original problems ask you to share seeds, explain when to stop and decide whether a tray fits exactly. You can compare a written or paper explanation with an example and record your own assessment. See the [QA12 checks](docs/quality-assurance.md#practice-and-challenges).
 
+W13 adds [My progress](docs/progress-and-motivation.md#my-progress) at `/progress/`. Expand Sharing, Arrays or Digits and choose a skill to see recent work, how it was checked and when to practise again. The 15 skills include five word skills with separate histories for each language. [Achievements](docs/progress-and-motivation.md#achievements) link to the skills that earned them. Only confirmed results count.
+
 | When you need to… | Read |
 | --- | --- |
 | Find a screen, entry point or return path | [Information architecture](docs/information-architecture.md) |

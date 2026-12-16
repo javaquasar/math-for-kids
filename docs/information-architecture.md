@@ -4,7 +4,7 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W12 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for all three languages. Today opens at `/` above the workbook cover. Review shares the same queue and keeps the catalogue available. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
+W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared destinations](deployment.md#paths-and-direct-visits) for all three languages. Today opens at `/` above the workbook cover. Review shares the same queue and keeps the catalogue available. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
@@ -24,12 +24,18 @@ W12 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for a
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
 | Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |
+| My progress · `/progress/` | Expand Sharing, Arrays or Digits to find the 15 skills and their next opportunities | Today |
+| Skill details · `/progress/skills/s01/` through `/progress/skills/s15/` | Recent confirmed results, method, next action and earned achievements for one skill | My progress |
 
 ```mermaid
 flowchart LR
     Today --> Learn
     Today --> Review
     Today --> Cover
+    Today --> Progress[My progress]
+    Progress --> Skill[Skill detail]
+    Skill -->|Review a ready skill| Review
+    Review -.->|Return on request| Skill
     Practice --> Garden[Garden club]
     Practice --> Problems[Problem view]
     Garden --> Problems
@@ -66,6 +72,8 @@ A visit records the caller and invoking link in the current browser session. Bac
 
 [Garden club navigation](problem-practice.md#routes-and-return) keeps the outer calling list while a rule is open. From a filtered catalogue, open the full set, enter P01 and visit R2. Return first to the response, then the original entry, then the focused result with the query intact. Opening P02 later from Challenges changes the return destination while retaining the same work. A direct problem link uses Practice as its parent.
 
+[Return from a skill review](progress-and-motivation.md#review-and-return) to the selected skill or continue the current round. Keep the original lesson expanded when returning to the map. Restore the row and scroll anchor, or focus the lesson heading if the row is no longer visible. Opening a detail directly must offer a route back to the overview.
+
 ![Review groups the 15 cards by lesson](assets/w07/review.png)
 
 ![Original W04 Sharing step at 360 CSS pixels](assets/w04/sharing.png)
@@ -92,7 +100,9 @@ flowchart TD
     Practice --> Challenge[Challenges]
     Set --> Problem[Problem]
     Challenge --> Problem
-    Progress --> Topic
+    Progress --> Skill[Skill detail]
+    Skill --> Check
+    Skill --> Lesson
     Problem --> Reference
     Check --> Reference
 ```
@@ -120,7 +130,7 @@ The map shows discovery paths. A direct link can enter any published detail scre
 | Problem · `/problems/:problemId` | Keep the condition, figures and response in reading order. Offer help and check or self-assess. | Preserve work on a missing required figure. Offer retry or return to the same list. |
 | Challenges · `/challenges` | Show harder applications and the skill each one develops. Open the shared problem screen. | Offer related practice when no challenge is ready. |
 | My progress · `/progress` | Separate mathematical skills from terms in this language. Show a next review and a link to practise. | With no evidence, suggest a first lesson. Unknown skill status is distinct from a failed check. |
-| Skill detail · `/progress/skills/:skillId` | Resolve a stable, answer-safe public key. Show recent evidence, assessment method and the next action. | Preserve the caller through a review. For a retired skill offer the original lesson or My progress. |
+| Skill detail · `/progress/skills/:key/` | Resolve a public key from `s01` through `s15`. Show recent evidence, assessment method and the next action. | Preserve the caller through a review. For a retired skill offer the original lesson or My progress. |
 | Settings · `/settings` | Show the single language choice, motion preference and where progress is stored. Return to the caller. | An unavailable variant offers a choice to stay or choose another activity. Preserve the previous state. |
 
 Use the same stable problem address from Practice, Challenges and a collection. The entry context determines the return destination and collection position. The problem retains one identity. See the [Garden club walkthrough](problem-practice.md#one-set-and-several-entry-points) for the return path through an ordered set, a problem and a rule. The full set preserves unavailable entry positions even when search omits them.

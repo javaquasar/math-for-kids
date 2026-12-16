@@ -34,6 +34,19 @@ class Coordinator {
       this.publish({ ...this.view, status: "unavailable" });
     }
   };
+  refresh = async () => {
+    const snapshot = this.view;
+    if (this.writing || !["ready", "stale", "pending"].includes(snapshot.status)) return;
+    try {
+      const { profile, pending } = await this.db.load();
+      if (this.view !== snapshot || this.writing || profile.revision <= this.version) return;
+      this.version = profile.revision;
+      this.publish({ profile, event: pending, status: pending ? "pending" : "ready" });
+    } catch {
+      // Preserve the last confirmed state and allow the ordinary store retry.
+      if (this.view === snapshot) this.publish({ ...snapshot, status: "unavailable" });
+    }
+  };
   edit = (change: Change, submit?: (profile: Profile) => Submission | undefined) => {
     const { profile, status } = this.view;
     if (!["ready", "saving", "stale"].includes(status)) return;
@@ -105,7 +118,7 @@ export function useProgress() {
 }
 export function LearnerSession({ children }: { children: ReactNode }) {
   const [agent] = useState(() => new Coordinator());
-  const { status, event } = useSyncExternalStore(agent.subscribe, agent.read, serverSnapshot);
+  const { status, event, profile } = useSyncExternalStore(agent.subscribe, agent.read, serverSnapshot);
   const { t, locale, workbook } = useLanguage();
   useEffect(() => { void agent.open(); }, [agent]);
   const ready = status === "ready" || status === "stale";
@@ -127,7 +140,7 @@ export function LearnerSession({ children }: { children: ReactNode }) {
       <Button id="retry-save" onClick={agent.retry}>{t("Try saving again")}</Button>
     </div>}
     {status === "stale" && <div className="save-notice" role="status">{t("changedTab")}</div>}
-    {status !== "unavailable" && <div data-save-state={status} inert={failed || status === "submitting"}>{children}</div>}
+    {(status !== "unavailable" || profile.revision > 0) && <div data-save-state={status} inert={failed || status === "submitting"}>{children}</div>}
   </Context.Provider>;
 }
 

@@ -1,3 +1,5 @@
+import { MyProgress } from "../my-progress";
+import { SkillReturn } from "../progress-links";
 import { ProblemArea } from "../problem-area";
 import { Today, CardEntry, CardReview } from "../today";
 import { ArraysLab, DigitsLab } from "../models-lab";
@@ -18,6 +20,7 @@ import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
 
 const icons = {
+  progress: "M5 19v-5m7 5V9m7 10V4",
   practice: "M5 4h8m6 7v9H5V4m4 8 9-9 3 3-9 9-4 1Z",
   challenges: "m12 3 3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 10l6-1Z",
   back: "M20 12H4m7-7-7 7 7 7",
@@ -250,6 +253,7 @@ export default function WorkbookPage() {
   const location = useLocation();
   const path = normalized(location.pathname);
   const origin = useOrigin();
+  const progress = path === "/progress" || path.startsWith("/progress/");
   const review = path === paths.review || path.startsWith("/review/");
   const problemRule = origin?.startsWith("/problems/") && path.startsWith("/reference/rule/");
   const garden = path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
@@ -307,21 +311,24 @@ export default function WorkbookPage() {
       <header className="journey-header">
         <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
         <nav aria-label={t("Workbook")}>
-          <PageLink id="learn" to={paths.learn} aria-current={review || garden ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
+          <PageLink id="learn" to={paths.learn} aria-current={review || garden || progress ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
           <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
           <PageLink id="practice" to="/practice" aria-current={garden && !challenge ? "page" : undefined}>
             <Icon name="practice" />{t("gardenPractice")}</PageLink>
           <PageLink id="challenges" to="/challenges" aria-current={challenge ? "page" : undefined}>
             <Icon name="challenges" />{t("gardenChallenges")}</PageLink>
+          <PageLink id="my-progress" to="/progress" aria-current={progress ? "page" : undefined}>
+            <Icon name="progress" />{t("myProgress")}</PageLink>
         </nav>
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
-        {garden ? <ProblemArea path={path} /> : <>
+        {progress ? <MyProgress path={path} /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
+          {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
           <PageLink id="back" className="journey-back" to={screen.parent} back>
             <Icon name="back" />{t("Back to {{place}}", { place: inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label) })}
-          </PageLink>
+          </PageLink>}
           {(activeCard || inventory.lessons.some(lesson => lesson.path === path)) && <Pause />}
         </div>
         {activeCard ? <CardEntry key={activeCard.id} card={activeCard}>

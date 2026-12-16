@@ -1,3 +1,4 @@
+import { progressRoutes } from "../src/progress-routes.ts";
 import { chromium } from "@playwright/test";
 import { appendFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -145,6 +146,20 @@ try {
             assert.equal(await page.locator("[data-figure=context]").count(), 1);
           }
           await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
+        }
+      }
+      for (const path of progressRoutes) {
+        const url = new URL(path.slice(1) + "/", site).href;
+        for (const refresh of [false, true]) {
+          const entry = refresh ? await page.reload({ timeout: 15000 }) : await page.goto(url, { timeout: 15000 });
+          assert.equal(entry?.status(), 200);
+          assert.equal(page.url(), url);
+          await page.locator(".progress-map h1").waitFor({ timeout: 10000 });
+          assert.equal(await page.locator(".progress-map #back").count(), 1);
+          assert.equal(await page.locator("[data-attempt], [data-award]").count(), 0);
+          assert.doesNotMatch(await page.getByRole("main").ariaSnapshot(), /\b(remainder|factor|digit sum|C\d\d)\b/i);
+          if (path === "/progress") assert.equal(await page.locator(".map-lesson").count(), 3);
+          else await page.locator("#skill-lesson").waitFor({ timeout: 5000 });
         }
       }
       assert.deepEqual(errors, []);
