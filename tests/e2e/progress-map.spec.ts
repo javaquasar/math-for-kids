@@ -60,11 +60,15 @@ test("browser Back restores the skill row, including below the fold", async ({ p
   await page.goto("progress/");
   await page.locator("#lesson-sharing").click();
   await page.locator("#skill-C05").press("Enter");
+  // The overview also has a #back link, which leads to Today.
+  await expect(page).toHaveURL(/progress\/skills\/s05\/$/);
+  await expect(page.locator("#skill-lesson")).toBeVisible();
   await page.locator("#back").press("Enter");
   await expect(page.locator("#skill-C05")).toBeFocused();
   const skill = page.locator("#skill-C06");
   await skill.press("Enter");
   await expect(page).toHaveURL(/progress\/skills\/s06\/$/);
+  await expect(page.locator("#skill-lesson")).toBeVisible();
   await page.goBack();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await expect(skill).toBeFocused();
