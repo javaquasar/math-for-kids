@@ -4,7 +4,7 @@
 
 A child can understand why two oranges remain and still forget what to call that amount. Bring the word back in the language in which it was missed. Leave the calculation on its own schedule. Each visit should answer three questions for the child. What can I do now? Why is this coming back? Where can I stop?
 
-The seven illustrations are original design studies. The screens show English sessions. The retry strip and calendar explain decisions to the project team. All dates and outcomes are examples. Implementation, browser verification and observation with children are pending.
+The seven illustrations are original design studies. The screens show English sessions. The retry strip and calendar explain decisions to the project team. All dates and outcomes are examples. See the [W11 verification scenarios](quality-assurance.md#review-and-recovery) for the development preview. Observation with children remains pending.
 
 ## Today
 
@@ -25,9 +25,25 @@ After language confirmation, use Today at `/` as the normal entry. Respect direc
 
 Apply the availability rule before claiming a count or an empty queue. Keep one primary action. Give narrow layouts a labeled menu and preserve direct access to help, pause and language during a card. See [screen contracts](information-architecture.md#screen-contracts).
 
+### Working Today screens
+
+The W11 client uses one queue for Today and Review. These captures use the packaged English edition and an isolated browser profile. The [verification record](quality-assurance.md#w11-local-evidence) distinguishes the tested paths from the design studies.
+
+![First visit showing three equal groups and a link to the Sharing lesson.](assets/w11/first.png)
+
+A missed word returns before two scheduled calculations. The preview keeps the word hidden. The child can start, pause or stop without a timer.
+
+![Three due cards on Today with short reasons and no answers.](assets/w11/today.png)
+
+| Narrow screen | Paused round | Early finish |
+| --- | --- | --- |
+| [360 px queue](assets/w11/phone.png) | [Resume the same card](assets/w11/resume.png) | [One saved answer and work left for later](assets/w11/finish.png) |
+
+[Review cases](../src/content/review-cases.ts) extend A and B with four parameter variations in each language. [Sharing](../src/content/sharing-review.ts) keeps C for the original guided example and uses D through G for its new assessed cases. Its eight new neutral SVGs use the same starting and completed quantities as the explanations. The first six groups are finite. Additional early practice or disclosure can use up this supply before a later due date.
+
 ## Pilot settings
 
-The [existing intervals](architecture.md#practice-and-spaced-review) remain in effect. The round limits, retry gap and day boundary below are **proposed defaults for pilot review**. Keep the numbers together in a versioned policy. They are design choices to evaluate with children.
+W11 adopts these [intervals](architecture.md#practice-and-spaced-review), round limits, retry gap and day boundary as versioned pilot defaults. Check their suitability with children before expanding the pilot.
 
 | Setting | Initial value | Operational meaning |
 | --- | --- | --- |
@@ -63,13 +79,13 @@ flowchart TD
 5. **Order deterministically.** Oldest eligible date wins. On equal dates, take a pending retry first, then use stable skill ID and card ID in ascending order. For example, C12 (`digit-sum.compute`) precedes C04 (`division.explain-bound`) when both are regular reviews due on the same day. Keep a card already being answered in place. Rebuild the remaining choices after every committed answer, resume, date change or language change.
 6. **Offer new work last.** When no eligible review remains and there is room, let the learner finish or choose new material. Respect prerequisites as guidance. Return to due work when it becomes eligible. Keep the option to stop even if many items remain.
 
-**Case supply.** Before W11, validate each eligible path against the planned visits. Reserve distinct groups for teaching, first check, fresh retry and each independent review in the pilot horizon. For a first check, a fresh retry and four later reviews, budget six assessable groups beyond teaching. Use reviewed parameter variations or authored cases. Never reset exposure on a timer. If the pool runs out, keep the due state, explain the guided option and flag the gap for authoring. Adding a reviewed case restores availability without changing the original due date.
+**Case supply.** For W11, validate each eligible path against the planned visits. Reserve distinct groups for teaching, first check, fresh retry and each independent review in the pilot horizon. For a first check, a fresh retry and four later reviews, budget six assessable groups beyond teaching. Use reviewed parameter variations or authored cases. Never reset exposure on a timer. If the pool runs out, keep the due state, explain the guided option and flag the gap for authoring. Adding a reviewed case restores availability without changing the original due date.
 
 **Queue example.** Suppose C06 in Ukrainian was missed on 1 May. Shared C04 is due on 1 May and C12 on 2 May. English C01 was due on 30 April. On 2 May a new Ukrainian round offers C06, C04, C12. A new English round from the same starting state offers C01, C04, C12. If the C04 diagram is missing only in English, that round offers C01 and C12. C04 remains due. A resumed C12 draft takes precedence over either list and cannot appear twice.
 
 ## Protecting recall
 
-**Proposed pilot setting for W11.** When a recognition prompt, glossary, worked example or spoken explanation supplies the target word, record that presentation for the learner, term and current language. Include explicit text alternatives. Do not retain the word in the queue. Opening a menu or canceling before reveal has no effect. A repeated display of the same view during rendering is one presentation.
+**W11 pilot setting.** When a recognition prompt, glossary, worked example or spoken explanation supplies the target word, record that presentation for the learner, term and current language. Include explicit text alternatives. Do not retain the word in the queue. Opening a menu or canceling before reveal has no effect. A repeated display of the same view during rendering is one presentation.
 
 Before offering independent recall of that term, require two different completed skill keys in the same language that do not supply the word, or the next local study day. A new presentation restarts the count. Apply this guard to the selection of a new recall case. A learner already answering a case can still finish it under the [assistance rules](#review-decisions). One committed response position counts once. Preserve the guard across Back, refresh, a new round and a switch away and back. Other languages neither inherit nor clear it. A correct answer on the disclosed case remains assisted even after the gap.
 
@@ -204,9 +220,9 @@ sequenceDiagram
 
 ## Acceptance checks
 
-These are expected results for [W11](implementation-roadmap.md) and [QA10 and QA11](quality-assurance.md#verification-matrix). Use a controllable clock for decisions and a real browser profile for persistence. Record the initial state, policy version, action, expected and actual state, and any discrepancies.
+These are expected results for [W11](implementation-roadmap.md#scheduled-review-and-recovery) and [QA10 and QA11](quality-assurance.md#review-and-recovery). Use a controllable clock for decisions and a real browser profile for persistence. Record the initial state, policy version, action, expected and actual state, and any discrepancies.
 
-| Scenario | Expected observation | Future check |
+| Scenario | Expected observation | Verification |
 | --- | --- | --- |
 | Follow the dated journey | Match every date and independent count above. Verify the 30-day plateau, early practice, a late answer and an early miss. | Vitest |
 | Rank eight due skills and two new ones | Offer the six oldest eligible reviews with stable ties. Leave two due. Offer no new check in that round. | Vitest |
@@ -219,4 +235,4 @@ These are expected results for [W11](implementation-roadmap.md) and [QA10 and QA
 | Race two tabs and upgrade a prior store | Deduplicate the same event, reject a stale position, preserve a pending retry and verify rollback on failure. | IndexedDB integration and Playwright |
 | Review the seven visual studies on the implemented screens | Check focus, speech, hidden answers, keyboard and touch at 320, 360, 768 and 944 CSS px. Verify a child can resume, explain a return and stop unaided. | QA02 and pilot observation |
 
-Before expanding the pilot, observe whether the round feels manageable, whether the gap gives enough separation and whether return dates make sense. Record difficulties without collecting private answers. Revisit the proposed settings against these observations.
+Before expanding the pilot, observe whether the round feels manageable, whether the gap gives enough separation and whether return dates make sense. Record difficulties without collecting private answers. Revisit the pilot settings against these observations.

@@ -1,3 +1,5 @@
+import { useProgress } from "./learner";
+import { hintTerms, reviewCase } from "./review-catalog";
 import { useLanguage } from "./language";
 import { WordLookup } from "./reference";
 import { useModels } from "./models-session";
@@ -47,7 +49,11 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const modelsState = useModels();
   const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
   const { runs, dispatch, cue, recent } = usePractice();
-  const { workbook: { division: { copy }, models }, t } = useLanguage();
+  const { profile } = useProgress();
+  const { round, events } = profile.review;
+  const reserved = round?.active?.choice.case.cardId === card.id ||
+    (round?.status === "open" && round.lastEventId && events[round.lastEventId]?.submission.case.cardId === card.id);
+  const { workbook, workbook: { division: { copy }, models }, t } = useLanguage();
   const run = runs[card.id] ?? { ...initialRun, index: start };
   const { phase, index, draft, solution, replay, clueOpen } = run;
   const item = card.cases[index];
@@ -58,7 +64,8 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const result = explaining && !replay ? solution : undefined;
   useLayoutEffect(() => {
     if (result && mode === "term") cue(card.id);
-  }, [result, mode, cue, card.id]);
+    if (result && card.locale !== "en" && ((card.id === "C13" && index === 1) || (card.id === "C14" && index === 0))) cue("C15");
+  }, [result, mode, cue, card.id, index, card.locale]);
   const [issue, setIssue] = useState<ReturnType<typeof validateDraft>>(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<"hint" | "load" | null>(null);
@@ -71,10 +78,9 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
 
   useLayoutEffect(() => {
     dispatch({ card, index, action: { type: "start" } });
-    if (card.id === "C01") cue("C06");
-    if (card.id === "C08" || card.id === "C09") cue("C11");
+    for (const term of reviewCase(card, index, workbook).suppliesTerms ?? []) cue(term);
     return () => pending.current?.abort();
-  }, [card, index, dispatch, cue]);
+  }, [card, index, dispatch, cue, workbook]);
 
   useLayoutEffect(() => {
     if (previous.current !== phase) {
@@ -122,6 +128,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
       if (kind === "hint") {
         const clue = run.clue ?? await readStep<string>(item.clue, signal);
         if (signal.aborted) return;
+        for (const term of hintTerms(card, index)) cue(term);
         focus.current = "hint";
         dispatch({ ...event, action: { type: "hint", clue } });
       } else {
@@ -131,7 +138,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else dispatch({ ...event, action: {
           type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
-          explored: recent(card.id) || (item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen)),
+          explored: !!run.guided || recent(card.id) || (item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen)),
         } });
       }
     } catch {
@@ -173,6 +180,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
       <p>{t("Review")} · {lesson.title}</p>
       <h1 tabIndex={-1} ref={heading}>{mainTitle}</h1>
     </div>
+    {run.guided && <p className="study-note">{t("guidedOnly")}</p>}
     <div className="journey-split practice-layout">
       <div className="practice-figures">
         {initial && work ? (
@@ -227,7 +235,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
             </Button>
             {!replay && <>
               <Button variant="secondary" onClick={retry}>{t("Try again")}</Button>
-              {index + 1 < card.cases.length && <Button
+              {!reserved && index + 1 < card.cases.length && <Button
                 onClick={() => dispatch({ ...event, action: { type: "next" } })}>{t("Try another")}</Button>}
             </>}
           </div>

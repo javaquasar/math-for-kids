@@ -67,8 +67,8 @@ test("keeps an unanswered draft through pause and R2, then records an assisted c
   await expectFigures(page, ["a.svg", "a-final.svg"]);
 
   await page.reload();
-  await expect(heading(page, questionA)).toBeVisible();
+  await expect(heading(page, "You got it with help!")).toBeVisible();
   await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
   await expect(page.getByText(clueA, { exact: true })).toBeHidden();
-  await expectFigures(page, ["a.svg"]);
+  await expectFigures(page, ["a.svg", "a-final.svg"]);
 });

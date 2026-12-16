@@ -30,6 +30,8 @@ try {
       const picker = page.getByRole("dialog");
       await picker.getByRole("radio", { name: "English" }).check({ timeout: 10000 });
       await picker.getByRole("button", { name: "Continue" }).click();
+      await page.getByRole("heading", { name: "Today", exact: true }).waitFor({ timeout: 10000 });
+      await page.locator("#explore").click();
       await page.getByRole("heading", { name: "Learn", level: 1 }).waitFor({ timeout: 10000 });
       await page.getByRole("link", { name: "Terms and rules" }).click();
       await page.locator(".reference-entry").first().waitFor({ timeout: 10000 });

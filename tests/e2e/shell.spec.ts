@@ -91,6 +91,11 @@ test("opens and closes the preview by keyboard with visible focus and reduced mo
   await tabPastLanguage(page);
   await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
   await tabPastLanguage(page);
+  await expect(page.locator("#first-lesson")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#today-review")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#explore")).toBeFocused();
   await expect(page.getByRole("link", { name: "Explore lessons" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Try the workbook" })).toBeFocused();

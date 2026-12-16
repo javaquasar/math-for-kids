@@ -1,3 +1,4 @@
+import { Today, CardEntry, CardReview } from "../today";
 import { ArraysLab, DigitsLab } from "../models-lab";
 import { DivisionLab } from "../division-lab";
 import { PracticeCard } from "../practice-card";
@@ -207,6 +208,7 @@ function Review() {
   return (
     <>
       <Title marker={t("Practice list")}>{t("Review")}</Title>
+      <Today compact />
       <div className="practice-list">
         {inventory.lessons.map(lesson => <section key={lesson.id} className="practice-group" data-topic={lesson.id}>
           <h2><SymbolFor id={lesson.id} />{lesson.title}</h2>
@@ -308,7 +310,10 @@ export default function WorkbookPage() {
           </PageLink>
           {(activeCard || inventory.lessons.some(lesson => lesson.path === path)) && <Pause />}
         </div>
-        {screen.page}
+        {activeCard ? <CardEntry key={activeCard.id} card={activeCard}>
+          {screen.page}
+          <CardReview card={activeCard} />
+        </CardEntry> : screen.page}
       </main>
     </div>
   );

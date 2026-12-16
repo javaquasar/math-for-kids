@@ -1,0 +1,90 @@
+.today-panel, .round-actions, .save-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 0 0 1.25rem;
+  background: #edf7f1;
+  border: 1px solid #c9e6d9;
+  border-radius: var(--workbook-page-radius);
+  overflow-wrap: anywhere;
+}
+.today-panel a, .round-actions a { text-decoration: none; }
+.today-panel .wb-button[data-variant="primary"] { color: white; }
+.today-copy { flex: 1 1 20rem; min-width: 0; }
+.today-copy p, .round-actions p { margin: 0.3rem 0; font-weight: 750; }
+.today-tag, .today-actions, .new-choices, .review-queue li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.today-tag { color: var(--workbook-group-ink); margin: 0; font-size: 1.1rem; font-weight: 900; }
+.today-tag svg { width: 2rem; }
+.today-lead { font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem); line-height: 1.25; }
+.today-actions { margin-top: 1rem; }
+.today-actions > *, .new-choices > *, .round-actions > * {
+  max-width: 100%; min-width: 0; white-space: normal; text-align: center;
+}
+.review-queue, .new-choices {
+  flex: 1 1 17rem;
+  min-width: 0;
+  background: var(--workbook-paper);
+  list-style: none;
+  border-radius: var(--workbook-inset-radius);
+  padding: 0.65rem 1rem;
+  margin: 0;
+}
+.new-choices { padding: 1rem; }
+.new-choices strong { width: 100%; }
+.review-queue li { padding: 0.65rem 0; flex-wrap: nowrap; }
+.review-queue li + li { border-top: 1px solid var(--workbook-rule); }
+.review-queue li > span {
+  display: grid;
+  place-items: center;
+  background: var(--workbook-leftover);
+  color: var(--workbook-leftover-ink);
+  font-weight: 900;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+.review-queue small { display: block; font-size: 0.95rem; color: var(--workbook-muted); }
+.round-actions { margin: 1.5rem 0 0; padding: 1rem; justify-content: flex-start; }
+.round-actions p { margin-right: auto; }
+.save-notice { margin: 1rem auto; width: min(94%, 54rem); background: var(--workbook-leftover); }
+.save-notice p { margin: 0; }
+
+.today-art {
+  display: flex;
+  gap: 0.9rem;
+  transform: rotate(-5deg);
+  padding-inline: 1.5rem;
+}
+.today-art span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 50%;
+  gap: 0.2rem;
+  border: 0.25rem solid #94cec4;
+  background: white;
+  box-shadow: 0 0.28rem #6baca1;
+}
+.today-art span:nth-child(2) { transform: translateY(0.7rem); }
+.today-art i {
+  height: 1.6rem;
+  width: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #ffe1a3 8%, #ffb44d 13%, #f39338 70%);
+  border: 0.12rem solid #b55f22;
+}
+@media (max-width: 52rem) {
+  .today-art { display: none; }
+}

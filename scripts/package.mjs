@@ -6,7 +6,7 @@ import {
   recoveryPage, revisionMarker, scanClient, snapshotBuild,
 } from "./artifact.mjs";
 
-const { routeEntries, mediaEntries, stepEntries, directories } = publicationInventory();
+const { routeEntries, mediaEntries, generatedMedia, stepEntries, directories } = publicationInventory();
 const revision = revisionMarker();
 const entries = await scanClient(directories);
 const originalBuild = await snapshotBuild(entries);
@@ -19,7 +19,8 @@ for (const key of routeEntries) {
 for (const key of mediaEntries) {
   const destination = join(output, key);
   await mkdir(dirname(destination), { recursive: true });
-  await copyFile(join("content", key), destination);
+  if (Object.hasOwn(generatedMedia, key)) await writeFile(destination, generatedMedia[key]);
+  else await copyFile(join("content", key), destination);
 }
 
 for (const [key, bytes] of stepEntries) {

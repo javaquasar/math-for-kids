@@ -134,8 +134,8 @@ test.describe("unsupported browser preference", () => {
       .some((region) => region.scrollWidth > region.clientWidth));
     expect(overflow).toBe(false);
     await next.press("Enter");
-    await expect(page).toHaveURL((url) => url.pathname === base + "learn/");
-    await expect(heading(page, "Learn")).toBeVisible();
+    await expect(page).toHaveURL((url) => url.pathname === base);
+    await expect(page.getByRole("main").getByRole("heading", { name: "Today", exact: true })).toBeVisible();
     await expectLocale(page, "en");
   });
 });

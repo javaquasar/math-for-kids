@@ -4,11 +4,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**Development preview through W10.** Children can study in Ukrainian, Russian or English and [look up a term or rule](implementation-roadmap.md#language-selection) in the same language. Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. C05, C10 and C12 include space to work by hand. Only the confirmed language preference can survive a reload. Drafts, model state and attempts last for the open session.
+**W11 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. Saved progress stays in the current browser profile.
 
-The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W11 is the next item and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W12 is the next item and requires separate authorization.
 
 ## Design backlog
 
@@ -17,7 +17,7 @@ The following design work can proceed independently of implementation. Collectio
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
 | 1 | [Language selection, Stage 5](language-selection.md) | W10 uses a supported browser language as a suggestion on first use. Check the choice with children and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
-| 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | Design documented. Confirm round limits, retry gap and calendar settings for W11. Review the proposed pace with children during the pilot. |
+| 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | W11 adopts the versioned pilot defaults. Check whether the pace, gaps and return dates make sense to children during the pilot. |
 | 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
 | 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
@@ -39,7 +39,7 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Interactive sharing | W08 | Compare a completed distribution with a hand-built one. Protect the answer on C05 and account for earlier exploration. |
 | Rectangle and digit models | W09 | Verify exact fit and place value, repeat the input checks with interactive controls and inspect every prompt and explanation for answer disclosure. |
 | Language selection | W10 | Verify the chooser, single-language references, local answer forms, draft restoration and shared mathematics exposure. |
-| Progress storage | W11 | Recover attempts, schedules and preferences across visits. |
+| Scheduled review and local storage | W11 | Check one queue, calendar dates, guided rounds, case supply and recovery of pending or committed attempts. |
 | Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
@@ -153,7 +153,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 6. Spaced repetition
 
-**Design specification** — [Spaced repetition](spaced-repetition.md) covers Today, short review rounds, local dates and recovery. Seven static studies and four diagrams illustrate the decisions. The pilot settings are proposals pending validation. No working scheduler or learner trial is claimed.
+**Design specification** — [Spaced repetition](spaced-repetition.md) covers Today, short review rounds, local dates and recovery. Seven static studies and four diagrams illustrate the decisions. W11 adopts the [pilot settings](spaced-repetition.md#pilot-settings) for development. Their suitability for children still requires observation.
 
 | Question | Specification |
 | --- | --- |
@@ -163,7 +163,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 | How does an interrupted submission recover? | [Saving and recovery](spaced-repetition.md#saving-and-recovery) and [learner records](data-model.md#learner-records) |
 
 1. In W11 connect Today and Review to one Learning Engine queue. Resolve the active language, unfinished work and valid cases before ordering reviews. Offer optional new work from the selected topic.
-2. Apply the versioned pilot policy. Check the proposed six-answer round, two new skills, two intervening skills and local midnight with a controllable clock in Vitest.
+2. Apply the versioned pilot policy. Check the six-answer round, two new skills, two intervening skills and local midnight with a controllable clock in Vitest.
 3. Save attempts, mastery, schedules and round progress atomically through Dexie in IndexedDB. Restore drafts and pending events. Exercise reloads, concurrent tabs, failed writes and upgrades in Playwright.
 
 **Acceptance** — Run the [Stage 6 checks](spaced-repetition.md#acceptance-checks). Reproduce the dated journey through the 30-day interval. A missed word returns only in its original language. A deliberate correction and a fresh retry have distinct evidence. Repeating delivery consumes just one slot in total. Stopping leaves the remaining work available.
@@ -217,10 +217,10 @@ Start only after a separate owner request identifies the collection and scope. A
 | Font delivery, fallback glyph checks and final guide artwork | Learning cards |
 | Node 24.6.0, npm 11.6.1 and package-lock.json | Resolved in W01. See [local commands](deployment.md#local-commands). |
 | Final route names and shell navigation on narrow and wide layouts | Resolved for the [W04 walkthrough](information-architecture.md#published-walkthrough). Revisit when adding more learner areas. |
-| Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
+| Local store and pending submissions | [W11 storage](data-model.md#w11-browser-store) uses Dexie schema 2. Exercise a synthetic schema 1 upgrade, a lost confirmation and a failed upgrade without clearing previous data. |
 | Pilot model ranges, dense representations and motion timing | W08 uses 0–24 oranges and 1–6 plates. W09 uses 1–36 tiles, proposed rectangles of up to 36 cells and whole numbers from 0 to 999. Review dense layouts and motion with learners before pilot sign-off. |
 | First visit and accepted forms | W10 uses the [first supported browser preference](language-selection.md#first-visit-and-return) as a suggestion when there is no valid saved choice. Require confirmation and use only the selected edition’s reviewed answer forms. Recheck changes to any edition before publication. |
-| Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap, [recent word cues](spaced-repetition.md#protecting-recall), fresh case supply and local dates | W11, before implementing the versioned policy |
+| [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |

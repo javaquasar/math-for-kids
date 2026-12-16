@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import { base } from "./site.mjs";
 import { editions } from "./src/content/editions.ts";
 
-const { media, steps, workbook, resources } = editions();
+const { media, generatedMedia, steps, workbook, resources } = editions();
 
 export default defineConfig({
   base,
@@ -24,7 +24,7 @@ export default defineConfig({
           response.writeHead(200, { "Content-Type": "application/json" }).end(steps[name]);
         });
         for (const file of media) {
-          const image = readFileSync("content/" + file);
+          const image = generatedMedia[file] ?? readFileSync("content/" + file);
           server.middlewares.use((request, response, next) => {
             if (request.url?.split("?")[0] !== base + file) return next();
             response.writeHead(200, { "Content-Type": "image/svg+xml" }).end(image);

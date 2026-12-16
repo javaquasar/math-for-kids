@@ -179,7 +179,7 @@ flowchart TD
     Same --> Save
 ```
 
-Use the [pilot intervals](architecture.md#practice-and-spaced-review) for qualifying reviews. The proposed pilot policy counts the first independent success and subsequent due reviews toward the interval sequence. Extra successful practice before the due date leaves the next date in place. A miss or assisted result still brings review forward and restarts the independent sequence.
+Use the [pilot intervals](architecture.md#practice-and-spaced-review) for qualifying reviews. The W11 pilot policy counts the first independent success and subsequent due reviews toward the interval sequence. Extra successful practice before the due date leaves the next date in place. A miss or assisted result still brings review forward and restarts the independent sequence.
 
 A correct response after a clue counts as assisted. A submitted incorrect answer remains a miss if the learner subsequently reads the explanation. Store a later retry as a new attempt. A correct response after an answer reveal on the same prompt is assisted. Use a fresh check for independent evidence. For an open response, record the learner's self-assessment separately from automatic scoring. Comparing an already completed response with the rubric is part of self-assessment.
 

@@ -46,7 +46,7 @@ test("completes independent A, replays its two steps, then checks a fresh B and 
   await expect(heading(page, "You got it!")).toBeVisible();
   await expectFigures(page, ["b.svg", "b-final.svg"]);
   await expect(page.getByRole("img", { name: correctedB, exact: true })).toBeVisible();
-  await expect(another).toHaveCount(0);
+  await expect(another).toBeVisible();
 
   await page.getByRole("link", { name: "Back to Sharing", exact: true }).press("Enter");
   await expect(heading(page, "Sharing")).toBeVisible();
@@ -162,8 +162,8 @@ test("blocks Check on a missing correction figure and keeps the selected answer 
   await expectFigures(page, ["a.svg", "a-final.svg"]);
 });
 
-test("counts opening the lesson rule only after starting the card as help", async ({ page }) => {
-  for (const duringCard of [false, true]) {
+for (const duringCard of [false, true]) {
+  test(`opening the lesson rule ${duringCard ? "after" : "before"} starting the card gives the expected outcome`, async ({ page }) => {
     if (duringCard) {
       await page.goto(cardPath);
       await page.getByRole("radio", { name: wrongA }).check();
@@ -181,8 +181,8 @@ test("counts opening the lesson rule only after starting the card as help", asyn
     await page.getByRole("radio", { name: correctA }).check();
     await page.getByRole("button", { name: "Check", exact: true }).click();
     await expect(heading(page, duringCard ? "You got it with help!" : "You got it!")).toBeVisible();
-  }
-});
+  });
+}
 
 test("rejects a stale explanation without grading and requires another deliberate check", async ({ page }) => {
   await page.route("**/steps/A-explanation.json", route =>

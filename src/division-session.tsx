@@ -1,4 +1,5 @@
-import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from "react";
+import { useSaved } from "./learner";
+import { createContext, useContext, useCallback, type Dispatch, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
 import { useLanguage } from "./language";
 import { distribute, emptyBoard, giveRound, moveOrange, type Board } from "./math/division";
@@ -89,8 +90,9 @@ function reduce(state: Session, action: Action, lesson: Lesson): Session {
 const Context = createContext<{ lab: Session; send: Dispatch<Action> } | null>(null);
 export function DivisionSession({ children }: { children: ReactNode }) {
   const { workbook: { division: lesson } } = useLanguage();
-  const [lab, send] = useReducer((state: Session, action: Action) => reduce(state, action, lesson), lesson.explore, start =>
-    begin("explore", distribute(start.total, start.plates), new Set()));
+  const [lab, update] = useSaved("division", () =>
+    begin("explore", distribute(lesson.explore.total, lesson.explore.plates), new Set()));
+  const send = useCallback((action: Action) => update(old => reduce(old, action, lesson)), [update, lesson]);
   return <Context.Provider value={{ lab, send }}>{children}</Context.Provider>;
 }
 

@@ -1,0 +1,473 @@
+export const reviewPolicy = {
+  version: 1,
+  roundSize: 6,
+  newSkills: 2,
+  retryGap: 2,
+  cueGap: 2,
+  assistedDays: 1,
+  intervals: [3, 7, 14, 30],
+} as const;
+
+export const reviewSkills = {
+  C01: "division.recognize-remainder",
+  C02: "division.distinguish-roles",
+  C03: "division.reconstruct-total",
+  C04: "division.explain-bound",
+  C05: "division.find-remainder",
+  C06: "vocabulary.remainder",
+  C07: "exact-division.explain-zero",
+  C08: "factors.recognize-pair",
+  C09: "factors.distinguish-multiple",
+  C10: "factors.verify-pair",
+  C11: "vocabulary.factor",
+  C12: "digit-sum.compute",
+  C13: "multiple-of-three.explain-test",
+  C14: "multiple-of-three.apply-test",
+  C15: "vocabulary.digit-sum",
+} as const;
+
+export type ReviewLocale = "en" | "ru" | "uk";
+export type ReviewOutcome = "independent" | "assisted" | "correction" | "miss";
+export type ReviewCase = {
+  cardId: string;
+  revision: number;
+  checkId: string;
+  caseId: string;
+  equivalenceId: string;
+  skillId: string;
+  scope: "language" | "mathematics";
+  locale: ReviewLocale;
+  topic: string;
+  available: boolean;
+  explored?: boolean;
+  order?: number;
+  recallTerm?: string;
+  suppliesTerms?: string[];
+};
+
+export type StudyClock = { instant: string; zone: string; day: string };
+
+export function studyClock(instant: string | Date = new Date(), zone = Intl.DateTimeFormat().resolvedOptions().timeZone): StudyClock {
+  const date = new Date(instant);
+  const format = new Intl.DateTimeFormat("en-CA", {
+    timeZone: zone, calendar: "iso8601", numberingSystem: "latn", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  const parts = format.formatToParts(date);
+  const part = (type: "year" | "month" | "day") => parts.find(item => item.type === type)?.value;
+  return { instant: date.toISOString(), zone, day: `${part("year")}-${part("month")}-${part("day")}` };
+}
+
+function addDays(day: string, days: number) {
+  const date = new Date(day + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+type Retry = { day: string; roundId: string | null; eventId: string; gap: string[]; outsideRound: boolean; locale?: ReviewLocale };
+export type ReviewSkill = {
+  independent: number;
+  attempts: number;
+  due: string | null;
+  dueReason: "independent" | "assisted" | null;
+  retry: Retry | null;
+  lastEventId: string;
+  lastOutcome: ReviewOutcome;
+};
+
+type CaseEvidence = {
+  studied: boolean; helped: boolean; exposed: boolean; assessed: boolean; missed: boolean;
+  revision: number; checkId: string; instant: string;
+};
+type Cue = { day: string; instant: string; gap: string[] };
+export type ReviewChoice = { case: ReviewCase; key: string; kind: "due" | "retry" | "new" | "repeat"; date?: string };
+export type ReviewPosition = { position: number; choice: ReviewChoice };
+export type ReviewRound = {
+  id: string;
+  status: "open" | "paused" | "closed";
+  policyVersion: number;
+  used: number;
+  nextPosition: number;
+  newKeys: string[];
+  returnedKeys: string[];
+  skippedKeys: string[];
+  active: ReviewPosition | null;
+  lastEventId: string | null;
+};
+
+export type ReviewSubmission = {
+  eventId: string;
+  case: ReviewCase;
+  clock: StudyClock;
+  outcome: ReviewOutcome;
+  helped?: boolean;
+  exposed?: boolean;
+  roundId?: string;
+  position?: number;
+  recallStarted?: boolean;
+  policyVersion?: number;
+};
+
+export type ReviewDecision = {
+  submission: ReviewSubmission;
+  outcome: ReviewOutcome;
+  change: "independent" | "assisted" | "miss" | "held";
+  skill: ReviewSkill;
+  context: {
+    order: number;
+    skillOrder: number;
+    policyVersion: number;
+    fresh: boolean;
+    eligibility: "new" | "due" | "retry" | "early" | "gap";
+    previousDue: string | null;
+    previousMissId: string | null;
+    helped: boolean;
+    exposed: boolean;
+  };
+};
+
+export type ReviewState = {
+  skills: Record<string, ReviewSkill>;
+  evidence: Record<string, CaseEvidence>;
+  cues: Record<string, Cue>;
+  cueEvents: Record<string, true>;
+  events: Record<string, ReviewDecision>;
+  order: number;
+  round: ReviewRound | null;
+};
+
+export function emptyReview(): ReviewState {
+  return { skills: {}, evidence: {}, cues: {}, cueEvents: {}, events: {}, order: 0, round: null };
+}
+
+export function historyKey(item: Pick<ReviewCase, "scope" | "skillId" | "locale">) {
+  return item.scope === "language" ? `${item.skillId}/${item.locale}` : item.skillId;
+}
+
+function evidenceKey(item: ReviewCase) {
+  return JSON.stringify([historyKey(item), item.equivalenceId]);
+}
+
+function cueKey(term: string, locale: ReviewLocale) {
+  return `${locale}/${term}`;
+}
+
+function caseEvidence(state: ReviewState, item: ReviewCase): CaseEvidence {
+  return state.evidence[evidenceKey(item)] ?? {
+    studied: false, helped: false, exposed: false, assessed: false, missed: false,
+    revision: item.revision, checkId: item.checkId, instant: "",
+  };
+}
+
+function isFresh(evidence: CaseEvidence) {
+  return !(evidence.studied || evidence.helped || evidence.exposed || evidence.assessed);
+}
+
+export function recordExposure(state: ReviewState, input: {
+  case: ReviewCase; clock: StudyClock; studied?: boolean; helped?: boolean; exposed?: boolean;
+}): ReviewState {
+  const prior = caseEvidence(state, input.case);
+  if ((!input.studied || prior.studied) && (!input.helped || prior.helped) && (!input.exposed || prior.exposed)) return state;
+  return {
+    ...state,
+    evidence: { ...state.evidence, [evidenceKey(input.case)]: {
+      ...prior, studied: prior.studied || !!input.studied, helped: prior.helped || !!input.helped,
+      exposed: prior.exposed || !!input.exposed, revision: input.case.revision,
+      checkId: input.case.checkId, instant: input.clock.instant,
+    } },
+  };
+}
+
+export function recordCue(state: ReviewState, input: { term: string; locale: ReviewLocale; clock: StudyClock; eventId?: string }): ReviewState {
+  const key = cueKey(input.term, input.locale);
+  const eventKey = input.eventId && JSON.stringify([key, input.eventId]);
+  if (eventKey && Object.hasOwn(state.cueEvents, eventKey)) return state;
+  const prior = state.cues[key];
+  const cues = prior && prior.instant > input.clock.instant ? state.cues : {
+    ...state.cues, [key]: { day: input.clock.day, instant: input.clock.instant, gap: [] },
+  };
+  return {
+    ...state,
+    cues,
+    cueEvents: eventKey ? { ...state.cueEvents, [eventKey]: true } : state.cueEvents,
+  };
+}
+
+export function isRecent(state: ReviewState, term: string, locale: ReviewLocale, clock: StudyClock) {
+  const cue = state.cues[cueKey(term, locale)];
+  return !!cue && clock.day <= cue.day && cue.gap.length < reviewPolicy.cueGap;
+}
+
+export function startRound(state: ReviewState, id: string): ReviewState {
+  if (state.round && (state.round.status !== "closed" || state.round.id === id)) return state;
+  return { ...state, round: {
+    id, status: "open", policyVersion: reviewPolicy.version, used: 0, nextPosition: 1, newKeys: [], returnedKeys: [],
+    skippedKeys: [], active: null, lastEventId: null,
+  } };
+}
+
+export function pauseRound(state: ReviewState): ReviewState {
+  return state.round?.status === "open" ? { ...state, round: { ...state.round, status: "paused" } } : state;
+}
+
+export function resumeRound(state: ReviewState): ReviewState {
+  return state.round?.status === "paused" ? { ...state, round: { ...state.round, status: "open" } } : state;
+}
+
+export function finishRound(state: ReviewState): ReviewState {
+  if (!state.round || state.round.status === "closed") return state;
+  return { ...state, round: { ...state.round, status: "closed", active: null } };
+}
+
+export function reserveReview(state: ReviewState, choice: ReviewChoice): ReviewState {
+  const round = state.round;
+  if (round?.status !== "open" || round.active || round.used >= reviewPolicy.roundSize || !choice.case.available) return state;
+  if (choice.key !== historyKey(choice.case) || round.skippedKeys.includes(choice.key)) return state;
+  if (!state.skills[choice.key] && round.newKeys.length >= reviewPolicy.newSkills) return state;
+  return { ...state, round: { ...round, active: { position: round.nextPosition, choice }, nextPosition: round.nextPosition + 1 } };
+}
+
+export function cancelReview(state: ReviewState, skip = false): ReviewState {
+  const round = state.round;
+  if (!round?.active) return state;
+  const skippedKeys = skip ? [...round.skippedKeys, round.active.choice.key] : round.skippedKeys;
+  return { ...state, round: { ...round, active: null, skippedKeys } };
+}
+
+export function repeatReview(state: ReviewState, locale?: ReviewLocale, cases: readonly ReviewCase[] = [], clock = studyClock()): ReviewState {
+  const id = state.round?.lastEventId;
+  if (!id) return state;
+  const previous = state.events[id].submission.case;
+  const item = !locale || locale === previous.locale ? previous : translatedCase(previous, locale, cases);
+  if (!item || (item.locale !== previous.locale && item.recallTerm && isRecent(state, item.recallTerm, item.locale, clock))) return state;
+  return reserveReview(state, { case: item, key: historyKey(item), kind: "repeat" });
+}
+
+export function switchReview(state: ReviewState, locale: ReviewLocale, cases: readonly ReviewCase[], clock = studyClock()): ReviewState {
+  const round = state.round;
+  const current = round?.active;
+  if (!round || !current) return state;
+  const item = translatedCase(current.choice.case, locale, cases);
+  if (!item) return cancelReview(state);
+  if (current.choice.case.locale === locale) return state;
+  if (item.recallTerm && isRecent(state, item.recallTerm, locale, clock)) return cancelReview(state);
+  const key = historyKey(item);
+  const skill = state.skills[key];
+  if ((!skill && round.newKeys.length >= reviewPolicy.newSkills) || round.skippedKeys.includes(key)) return cancelReview(state);
+  const choice: ReviewChoice = key === current.choice.key ? { ...current.choice, case: item } : {
+    case: item, key, kind: skill?.retry ? "retry" : skill?.due ? "due" : "new", date: skill?.retry?.day ?? skill?.due ?? undefined,
+  };
+  return { ...state, round: { ...round, active: { choice, position: round.nextPosition }, nextPosition: round.nextPosition + 1 } };
+}
+
+function compare(left: string, right: string) {
+  return left < right ? -1 : Number(left > right);
+}
+
+function compareCases(left: ReviewCase, right: ReviewCase) {
+  return (left.order ?? 0) - (right.order ?? 0) || compare(left.caseId, right.caseId) || compare(left.cardId, right.cardId);
+}
+
+function sameCase(left: ReviewCase, right: ReviewCase) {
+  return left.cardId === right.cardId && left.revision === right.revision && left.checkId === right.checkId &&
+    left.caseId === right.caseId && left.equivalenceId === right.equivalenceId && left.locale === right.locale &&
+    historyKey(left) === historyKey(right);
+}
+
+function translatedCase(original: ReviewCase, locale: ReviewLocale, cases: readonly ReviewCase[]) {
+  return cases.find(item => item.available && item.locale === locale && sameCase(item, { ...original, locale }));
+}
+
+function retryStatus(retry: Retry, key: string, round: ReviewRound | null) {
+  if (!round || retry.roundId !== round.id) return "ready";
+  if (round.returnedKeys.includes(key)) return "returned";
+  return retry.outsideRound || retry.gap.length < reviewPolicy.retryGap ? "gap" : "ready";
+}
+
+type HeldReview = { key: string; case: ReviewCase; reason: "unavailable" | "exhausted" | "cue" | "gap" | "returned" };
+export type ReviewQueue = {
+  choices: ReviewChoice[];
+  held: HeldReview[];
+  nextDue: string | null;
+  remaining: number;
+  active: ReviewPosition | null;
+};
+
+export function buildQueue(state: ReviewState, cases: readonly ReviewCase[], input: {
+  clock: StudyClock; locale: ReviewLocale; topic?: string;
+}): ReviewQueue {
+  const round = state.round?.status === "closed" ? null : state.round;
+  const remaining = reviewPolicy.roundSize - (round?.used ?? 0);
+  const groups = new Map<string, ReviewCase[]>();
+  for (const item of cases) {
+    if (item.locale !== input.locale) continue;
+    const key = historyKey(item);
+    const group = groups.get(key) ?? [];
+    group.push(item);
+    groups.set(key, group);
+  }
+  // Keep the schedule visible when an assessed edition or its media is removed.
+  for (const [key, skill] of Object.entries(state.skills)) {
+    const item = state.events[skill.lastEventId]?.submission.case;
+    if (!groups.has(key) && item && (item.scope === "mathematics" || item.locale === input.locale)) {
+      groups.set(key, [{ ...item, locale: input.locale, available: false }]);
+    }
+  }
+  const position = round?.active;
+  const active = position?.choice.case.locale === input.locale &&
+    cases.some(item => item.available && sameCase(item, position.choice.case)) ? position : null;
+  const due: ReviewChoice[] = [];
+  const newWork: ReviewChoice[] = [];
+  const held: HeldReview[] = [];
+  let nextDue: string | null = null;
+
+  for (const [key, group] of groups) {
+    if (key === active?.choice.key || round?.skippedKeys.includes(key)) continue;
+    group.sort(compareCases);
+    const skill = state.skills[key];
+    const available = group.filter(item => item.available && (skill?.due || skill?.retry || !input.topic || input.topic === item.topic));
+    if (skill?.due && skill.due > input.clock.day) {
+      if (available.length && (!nextDue || skill.due < nextDue)) nextDue = skill.due;
+      continue;
+    }
+    const fresh = available.filter(item => !item.explored && isFresh(caseEvidence(state, item)));
+    const ready = fresh.find(item => !item.recallTerm || !isRecent(state, item.recallTerm, item.locale, input.clock));
+    if (!skill?.due && !skill?.retry) {
+      if (ready && (skill || !round || round.newKeys.length < reviewPolicy.newSkills)) newWork.push({ case: ready, key, kind: "new" });
+      continue;
+    }
+    const date = skill.retry?.day ?? skill.due;
+    if (!date) continue;
+    const retry = skill.retry ? retryStatus(skill.retry, key, round) : "ready";
+    if (ready && retry === "ready") {
+      due.push({ case: ready, key, kind: skill.retry ? "retry" : "due", date });
+      continue;
+    }
+    const reason = !available.length ? "unavailable" : !fresh.length ? "exhausted" : !ready ? "cue" : retry;
+    if (reason !== "ready") held.push({ key, case: ready ?? fresh[0] ?? available[0] ?? group[0], reason });
+  }
+
+  due.sort((left, right) => compare(left.date!, right.date!) || Number(right.kind === "retry") - Number(left.kind === "retry") ||
+    compare(left.case.skillId, right.case.skillId) || compare(left.case.cardId, right.case.cardId));
+  newWork.sort((left, right) => (left.case.order ?? 0) - (right.case.order ?? 0) || compare(left.case.cardId, right.case.cardId));
+  return { choices: due.length ? due : newWork, held, nextDue, remaining, active };
+}
+
+type ReviewResult =
+  | { status: "committed" | "duplicate"; state: ReviewState; decision: ReviewDecision }
+  | { status: "stale" | "guided"; state: ReviewState; decision: null };
+
+function skillEligibility(skill: ReviewSkill | undefined, key: string, day: string, round: ReviewRound | null): ReviewDecision["context"]["eligibility"] {
+  if (!skill?.due && !skill?.retry) return "new";
+  if (skill.retry) return retryStatus(skill.retry, key, round) === "ready" ? "retry" : "gap";
+  return skill.due && skill.due <= day ? "due" : "early";
+}
+
+function appendGap(gap: string[], key: string, limit: number) {
+  return gap.length < limit && !gap.includes(key) ? [...gap, key] : gap;
+}
+
+function nextCues(state: ReviewState, key: string, submission: ReviewSubmission) {
+  const { locale, suppliesTerms = [] } = submission.case;
+  const prefix = `${locale}/`;
+  const cues = { ...state.cues };
+  for (const [termKey, cue] of Object.entries(cues)) {
+    if (!termKey.startsWith(prefix) || submission.clock.instant < cue.instant) continue;
+    const term = termKey.slice(prefix.length);
+    const recalled = submission.case.recallTerm === term || reviewSkills[term as keyof typeof reviewSkills] === submission.case.skillId;
+    if (recalled || suppliesTerms.includes(term)) continue;
+    const gap = appendGap(cue.gap, key, reviewPolicy.cueGap);
+    if (gap !== cue.gap) cues[termKey] = { ...cue, gap };
+  }
+  return cues;
+}
+
+function nextSkills(state: ReviewState, key: string, skill: ReviewSkill, submission: ReviewSubmission, round: ReviewRound | null) {
+  const skills = { ...state.skills, [key]: skill };
+  if (!round) return skills;
+  for (const [otherKey, otherSkill] of Object.entries(state.skills)) {
+    const retry = otherSkill.retry;
+    if (otherKey === key || !retry || retry.roundId !== round.id || retry.outsideRound) continue;
+    if (retry.locale && retry.locale !== submission.case.locale) continue;
+    const gap = appendGap(retry.gap, key, reviewPolicy.retryGap);
+    if (gap !== retry.gap) skills[otherKey] = { ...otherSkill, retry: { ...retry, gap } };
+  }
+  return skills;
+}
+
+function nextRound(round: ReviewRound, key: string, eventId: string, newSkill: boolean, automaticReturn: boolean): ReviewRound {
+  const used = round.used + 1;
+  return {
+    ...round, used, status: used === reviewPolicy.roundSize ? "closed" : "open", active: null, lastEventId: eventId,
+    newKeys: newSkill ? [...round.newKeys, key] : round.newKeys,
+    returnedKeys: automaticReturn ? [...round.returnedKeys, key] : round.returnedKeys,
+  };
+}
+
+export function applyReview(state: ReviewState, submission: ReviewSubmission): ReviewResult {
+  const { eventId, case: item, clock, roundId, position } = submission;
+  if (Object.hasOwn(state.events, eventId)) return { status: "duplicate", state, decision: state.events[eventId] };
+  const open = state.round?.status === "closed" ? null : state.round;
+  const round = roundId === undefined ? null : open;
+  if (!item.available || !eventId || ((roundId !== undefined || position !== undefined) &&
+      (round?.status !== "open" || round.id !== roundId || !round.active || round.active.position !== position ||
+      !sameCase(round.active.choice.case, item)))) return { status: "stale", state, decision: null };
+
+  const key = historyKey(item);
+  const prior = state.skills[key];
+  if (round && !prior && round.newKeys.length >= reviewPolicy.newSkills) return { status: "stale", state, decision: null };
+  if (item.recallTerm && !round && !submission.recallStarted && isRecent(state, item.recallTerm, item.locale, clock)) {
+    return { status: "guided", state, decision: null };
+  }
+
+  const evidence = caseEvidence(state, item);
+  const exposed = !!submission.exposed || evidence.exposed;
+  const helped = !!submission.helped || evidence.helped || submission.outcome === "assisted";
+  const fresh = !item.explored && isFresh(evidence) && !helped && !exposed;
+  const outcome = submission.outcome === "miss" ? "miss" : helped || exposed ? "assisted" :
+    evidence.missed ? "correction" : submission.outcome;
+  const eligibility = skillEligibility(prior, key, clock.day, open);
+  const skill: ReviewSkill = {
+    independent: prior?.independent ?? 0, attempts: (prior?.attempts ?? 0) + 1,
+    due: prior?.due ?? null, dueReason: prior?.dueReason ?? null, retry: prior?.retry ?? null,
+    lastEventId: eventId, lastOutcome: outcome,
+  };
+  let change: ReviewDecision["change"] = "held";
+  if (outcome === "miss") {
+    change = "miss";
+    skill.independent = 0;
+    skill.due = skill.dueReason = null;
+    skill.retry = { day: prior?.retry?.day ?? clock.day, roundId: open?.id ?? null, eventId, gap: [], outsideRound: !round,
+      locale: item.scope === "language" ? item.locale : undefined };
+  } else if (outcome === "assisted") {
+    change = "assisted";
+    skill.independent = 0;
+    skill.due = addDays(clock.day, reviewPolicy.assistedDays);
+    skill.dueReason = "assisted";
+    skill.retry = null;
+  } else if (outcome === "independent" && fresh && eligibility !== "early" && eligibility !== "gap") {
+    change = "independent";
+    skill.independent += 1;
+    const interval = reviewPolicy.intervals[Math.min(skill.independent, reviewPolicy.intervals.length) - 1];
+    skill.due = addDays(clock.day, interval);
+    skill.dueReason = "independent";
+    skill.retry = null;
+  }
+
+  const order = state.order + 1;
+  const decision: ReviewDecision = {
+    submission, outcome, change, skill,
+    context: { order, skillOrder: skill.attempts, policyVersion: submission.policyVersion ?? round?.policyVersion ?? reviewPolicy.version,
+      fresh, eligibility, previousDue: prior?.due ?? null, previousMissId: prior?.retry?.eventId ?? null, helped, exposed },
+  };
+  const automaticReturn = !!round && round.active?.choice.kind === "retry" && prior?.retry?.roundId === round.id && eligibility === "retry";
+  const updated: ReviewState = {
+    ...state, order, events: { ...state.events, [eventId]: decision },
+    evidence: { ...state.evidence, [evidenceKey(item)]: {
+      ...evidence, studied: evidence.studied || !!item.explored, helped, exposed, assessed: true, missed: evidence.missed || outcome === "miss",
+      revision: item.revision, checkId: item.checkId, instant: clock.instant,
+    } },
+    cues: nextCues(state, key, submission), skills: nextSkills(state, key, skill, submission, round),
+    round: round ? nextRound(round, key, eventId, !prior, automaticReturn) : state.round,
+  };
+  return { status: "committed", state: updated, decision };
+}

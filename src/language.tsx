@@ -1,3 +1,4 @@
+import { reviewMessages } from "./review-messages";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { createInstance } from "i18next";
@@ -41,7 +42,7 @@ function translator(edition: Edition) {
   void instance.init({
     lng, fallbackLng: false, load: "currentOnly", keySeparator: false, nsSeparator: false,
     initAsync: false, interpolation: { escapeValue: false }, returnEmptyString: false,
-    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng] } } },
+    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng] } } },
   });
   return instance;
 }
@@ -179,7 +180,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     request.current = controller;
     setBusy(true);
     setFailure(undefined);
-    const destination = list || (!active && path === "/") ? "/learn" : path;
+    const destination = list ? "/learn" : path;
     let loaded = false;
     try {
       const edition = await readStep<Edition>(__EDITIONS__[choice], signal);

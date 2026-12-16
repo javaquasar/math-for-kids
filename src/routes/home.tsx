@@ -1,3 +1,4 @@
+import { Today } from "../today";
 import { LanguageButton, useLanguage } from "../language";
 import { useEffect, useRef, useState } from "react";
 import workbookIllustration from "../media/workbook-cover.svg";
@@ -56,6 +57,7 @@ export default function Home() {
 
         <main>
           <PatternPreview open={preview} />
+          {!preview && <Today />}
           {!preview && <Cover trigger={trigger} onTry={() => setPreview(true)} />}
         </main>
       </div>

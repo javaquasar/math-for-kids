@@ -99,7 +99,7 @@ test("C12 keeps zero visible, preserves work through help and leaves the sum bla
   await expect(page.getByRole("heading", { name: "You got it with help!" })).toBeVisible();
 });
 
-test("C12 offers the unseen numeral and then labels fully explored practice", async ({ page }) => {
+test("C12 offers the unseen numeral after exploring the other case", async ({ page }) => {
   await page.goto(digits);
   for (const name of ["Hundreds", "2", "Tens", "0", "Ones", "3"]) await press(page, name);
   await expect(page.getByTestId("numeral")).toHaveAttribute("data-value", "203");
@@ -110,10 +110,15 @@ test("C12 offers the unseen numeral and then labels fully explored practice", as
   await page.getByRole("textbox").fill("11");
   await press(page, "Check");
   await expect(page.getByRole("heading", { name: "You got it!", exact: true })).toBeVisible();
+});
 
+test("C12 labels fully explored practice", async ({ page }) => {
   await page.goto(digits);
-  for (const name of ["Hundreds", "2", "Tens", "0", "Ones", "3", "7", "Hundreds", "4"]) await press(page, name);
-  await expect(page.getByTestId("numeral")).toHaveAttribute("data-value", "407");
+  for (const value of ["203", "407", "320", "608", "507", "802"]) {
+    const [hundreds, tens, ones] = [...value];
+    for (const control of ["Hundreds", hundreds, "Tens", tens, "Ones", ones]) await press(page, control);
+    await expect(page.getByTestId("numeral")).toHaveAttribute("data-value", value);
+  }
   await press(page, "Reset");
   await follow(page, "Practise with help");
   await page.getByRole("textbox").fill("5");

@@ -36,7 +36,7 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
     if (id === "C02") {
       if (b?.kind !== "sharing") throw new Error("missing second distribution");
       requireMatch(b.plates * b.each === total && b.outside === 0 && outside === 0 && a.plates !== b.plates);
-      const role = example.id === "A" ? "plates" : "each";
+      const role = ["A", "C", "E"].includes(example.id) ? "plates" : "each";
       requireMatch(answer === (a[role] > b[role] ? "left" : "right"));
       return { scenes };
     }
@@ -58,7 +58,7 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
     return { scenes, equation: `${a.rows} × ${a.columns}${a.spare ? " + " + a.spare : ""} = ${total}` };
   }
   if (id === "C09" && a.kind === "fact") {
-    requireMatch(answer === (example.id === "A" ? "p" : "q"));
+    requireMatch(answer === (["A", "C", "E"].includes(example.id) ? "p" : "q"));
     return { scenes };
   }
   if (id === "C10" && a.kind === "frame") {

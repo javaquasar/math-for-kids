@@ -45,11 +45,11 @@ Keep the accepted [technology decision](adr/0001-pilot-technology-stack.md) in f
 | Challenges | Try a mixed topic check or a competition set and revisit the skills that need work. |
 | My progress | See which skills are developing, what is due next, and which achievements have been earned. |
 
-The [navigation map](information-architecture.md#navigation-map) locates each screen. Today is the eventual home. During the first lesson milestone Learn is the entry point until scheduling is available. Reference views and Settings serve the six areas and preserve the caller's context.
+The [navigation map](information-architecture.md#navigation-map) locates each screen. Today and Review share a queue. The workbook cover remains below Today. Reference views and Settings serve the six areas and preserve the caller's context.
 
 ### Starting a session
 
-After [language confirmation](language-selection.md#first-visit-and-return), open the requested destination or default to Today. Use Learn until Today is available. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
+After [language confirmation](language-selection.md#first-visit-and-return), open the requested destination or default to Today. Let the learner resume unfinished work or choose a topic for new activities. Show due reviews first, including earlier mistakes and hint-assisted attempts. Then offer a few new activities in the selected topic, progressing from introductory examples to independent tasks.
 
 Practice offers a searchable collection in the selected language. Filter by topic, worksheet or competition round, and presence of illustrations. A learner can open an entire set in its original order or a single problem. Keep the active filters when the learner returns.
 
@@ -96,7 +96,7 @@ Design each card around one idea. Put a short question next to the relevant pict
 
 ### English card inventory
 
-The [W07 walkthrough](implementation-roadmap.md#english-card-inventory) covers six Sharing cards, five Arrays cards and four Digits cards. The Review list and a direct link resolve the same card ID. The session keeps the active case, draft, help and return destination separate from the public address. A reload opens the requested card without restoring an answer.
+The [W07 walkthrough](implementation-roadmap.md#english-card-inventory) covers six Sharing cards, five Arrays cards and four Digits cards. The Review list and a direct link resolve the same card ID. The session keeps the active case, draft, help and return destination separate from the public address. At W11, recover compatible drafts by revision, case and study language after a reload.
 
 The [Sharing package](data-model.md#sharing-package) continues to supply C04 and the R2 example. The additional English material in `content/inventory.json` has its own review digest. The build checks content before generating the static entries. The browser requests the new teaching notes, prompts, clues and solutions separately and checks their digests. A missing or mismatched response must preserve the draft and prevent a new grade until the required material is available.
 
@@ -148,7 +148,7 @@ When the total rises from 14 to 15, the new orange joins the two loose ones for 
 
 Apply [C05 visibility](interactive-models.md#card-visibility) before rendering visuals, labels, control states or announcements. The child can inspect the loose objects and individual plates. Keep the computed result and completed equation out of the independent prompt.
 
-Seeing a completed lesson example can affect eligibility without creating an attempt. For `division.find-remainder`, match the total and plate count to the [case equivalence group](data-model.md#learner-records). A demonstration of 12 oranges on three plates leaves the four-plate case unseen. Showing 12 on four plates exposes C05 B, even if the learner later resets or leaves the model. Preserve this distinction in memory until reload. W11 adds durable history.
+Seeing a completed lesson example can affect eligibility without creating an attempt. For `division.find-remainder`, match the total and plate count to the [case equivalence group](data-model.md#learner-records). A demonstration of 12 oranges on three plates leaves the four-plate case unseen. Showing 12 on four plates exposes C05 B, even if the learner later resets or leaves the model. Preserve this distinction across reloads in the [learner records](data-model.md#learner-records).
 
 ### Arrays and Digits
 
@@ -169,7 +169,7 @@ For 142, the number makes 47 groups of three and leaves one. Its digit sum, 7, m
 
 **Independent work.** C10 and C12 keep the original givens fixed. Manual marks and moves belong to the draft. They never submit a response. Apply [card visibility](interactive-models.md#card-visibility) to every channel, including button states and speech. On C10 withhold the computed product, the gap or spare count and the fit decision. On C12 withhold the sum and divisibility verdict. C15 shows the sum because the child must recall its name.
 
-When a lesson shows the solution to a matching case, retain that exposure in memory. Match C10 by the tile supply and both dimensions, allowing a turn. Match C12 by the original numeral. Two different numerals can have the same sum and still require different work. Preserve prior help when returning to an unfinished card. If no unseen case remains, offer guided practice or a return.
+When a lesson shows the solution to a matching case, retain that exposure independently of any draft. Match C10 by the tile supply and both dimensions, allowing a turn. Match C12 by the original numeral. Two different numerals can have the same sum and still require different work. Preserve prior help when returning to an unfinished card. If no unseen case remains, offer guided practice or a return.
 
 ### Visual and interaction guidelines
 
@@ -217,7 +217,7 @@ A problem can involve several skills. Each check identifies the skill it actuall
 
 The [W10 preview](implementation-roadmap.md#language-selection) adds Ukrainian and Russian editions to the English inventory. Each edition has the same lesson, step, card, case, choice and equivalence IDs. Local text and accepted words can differ. The build checks all 45 card variants, including both cases per language. Resolve the [answer definition](data-model.md#answer-resolution) by revision, case and exact study language. Internal reference keys identify meanings across editions. Render the name, definition and example from the active edition.
 
-Track the **requested language**, **active language** and **saved preference** separately. On first use, a browser language can suggest a choice. Wait for confirmation before opening the original destination or Learn. Store only a confirmed language code in browser local storage. If the write fails, keep the active view usable and let the learner retry saving the latest choice. A valid saved preference takes precedence over a later browser suggestion.
+Track the **requested language**, **active language** and **saved preference** separately. On first use, a browser language can suggest a choice. Wait for confirmation before opening the original destination or Today. Store only a confirmed language code in browser local storage. If the write fails, keep the active view usable and let the learner retry saving the latest choice. A valid saved preference takes precedence over a later browser suggestion.
 
 A [switch](language-selection.md#switch-and-return) prepares the destination while the current view remains available. Apply the interface, document language, lesson text, illustrations, accessible descriptions and matching draft together. Canceling or superseding a request invalidates late responses. A failed change keeps the original view and preference. A first visit with missing material needs a way to choose an available destination in the confirmed language.
 
@@ -247,13 +247,13 @@ The following intervals are configurable pilot defaults. Count each submitted ch
 
 | Evidence | Next review |
 | --- | --- |
-| Incorrect or unable to recall | Offer a fresh case after two other distinct skills in the proposed pilot, or carry the retry to the next round. |
+| Incorrect or unable to recall | Offer a fresh case after two other distinct skills in the same round, or carry the retry to the next round. |
 | Correct with a hint or after viewing the answer | Revisit the next day. |
 | First independent success | Revisit in 3 days. |
 | Second consecutive independent success | Revisit in 7 days. |
 | Continued independent success | Revisit in 14 days, then 30 days for subsequent successes. |
 
-After a miss or assisted attempt, restart the independent sequence. The [pilot settings](spaced-repetition.md#pilot-settings) propose up to six committed answers, including at most two new skills. The [review policy](spaced-repetition.md#review-decisions) covers early practice, local dates and missed reviews. Rotate examples as they become available. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
+After a miss or assisted attempt, restart the independent sequence. The [pilot settings](spaced-repetition.md#pilot-settings) allow up to six committed answers, including at most two new skills. The [review policy](spaced-repetition.md#review-decisions) covers early practice, local dates and missed reviews. Select a fresh equivalence group for independent evidence. If that pool runs out, keep the date and offer guided practice. Show overdue and due skills before new material, limit the session size, and carry unfinished reviews forward.
 
 Use the [Stage 7 numeric rules](problem-practice.md#checking-a-number) for exact counts. Invalid input stays editable without a score. For drawings, proofs, and strategies, reveal a worked explanation and offer three localized choices, “I solved it myself”, “I used a hint”, and “I need more practice”. Preserve the distinction between [self-assessment](problem-practice.md#comparing-an-explanation) and automatic evaluation. Capture completed work before comparison. Only a confirmed choice submits the self-assessment.
 
@@ -284,13 +284,13 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
-The sequence below describes the full pilot. W10 keeps drafts, attempts, assistance and all three models in memory until reload. The only persisted choice is the confirmed language. W11 introduces the learner store, the storage transaction and the review calendar.
+W11 keeps the confirmed language preference compatible with W10 and uses the [browser store](data-model.md#w11-browser-store) for durable learning records. Today and Review rebuild the queue from these records. The application opens the store in the browser after startup.
 
 1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.
 3. On a language switch, retain the current answer draft and help state under the previous locale. Reuse the step and model quantities, then load the selected language and its own saved state together. Keep the answer field empty if there is no matching draft.
-4. On submission, the storage adapter opens a Dexie transaction and checks the event ID. A retry of a committed event returns its recorded outcome. For a new event, the adapter reads the latest skill state.
-5. Within that transaction, the Learning Engine evaluates the assessed skill using the Math Engine, the current skill state, and an explicit timestamp. The adapter saves the attempt, mastery, and next review date together. If the write fails, preserve the input and reuse the event ID when retrying.
+4. Stage one immutable submission with its response position and draft. On commit, the storage adapter checks the event ID and position in a Dexie transaction. Return a committed result on redelivery. A stale tab must refresh its position before a new attempt.
+5. Within the transaction, the Learning Engine evaluates the response against current history and the original submission time. Commit the attempt, eligibility, mastery, schedule, round counters and resume position together. Resolve the pending event in the same transaction. On failure retain the draft and retry with the same event ID.
 
 ### Module boundaries
 

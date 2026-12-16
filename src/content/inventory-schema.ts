@@ -20,23 +20,30 @@ const example = z.strictObject({
   scenes: z.array(scene).min(1).max(2), choices: z.array(z.strictObject({ id: text, label: text })),
   clue: text, reason: text, answer,
 });
+const reviewExample = example.extend({ id: z.enum(["A", "B", "C", "D", "E", "F"]) });
 const lesson = z.strictObject({
   id: text, title: text, step: text, caption: text, example: text, scenes: z.array(scene).nonempty(),
   terms: z.array(z.strictObject({ name: text, meaning: text })),
   rules: z.array(z.strictObject({ id: text, text })),
 });
+const card = z.strictObject({
+  id: text, lesson: text, pattern: text, skill: text, label: text, method,
+  links: z.array(text).nonempty(), cases: z.array(example),
+});
+
 export const inventorySchema = z.strictObject({
   releaseId: z.enum(["practice-en-v1", "practice-uk-v1", "practice-ru-v1"]), revision: z.literal(1), locale: z.enum(["en", "uk", "ru"]),
   lessons: z.array(lesson).length(3),
-  cards: z.array(z.strictObject({
-    id: text, lesson: text, pattern: text, skill: text, label: text, method,
-    links: z.array(text).nonempty(), cases: z.array(example),
-  })).length(15),
+  cards: z.array(card).length(15),
+});
+
+export const reviewInventorySchema = inventorySchema.extend({
+  cards: z.array(card.extend({ cases: z.array(reviewExample) })).length(15),
 });
 
 export type Scene = z.infer<typeof scene>;
 export type Answer = z.infer<typeof answer>;
-export type Example = z.infer<typeof example>;
+export type Example = z.infer<typeof reviewExample>;
 export type Method = z.infer<typeof method>;
 export type Notes = Pick<z.infer<typeof lesson>, "terms" | "rules" | "example" | "scenes">;
 export type Prompt = Pick<Example, "question" | "choices" | "scenes">;

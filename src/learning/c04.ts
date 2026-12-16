@@ -1,4 +1,4 @@
-export type CaseId = "A" | "B";
+export type CaseId = "A" | "B" | "D" | "E" | "F" | "G";
 
 type CaseIdentity = {
   caseId: CaseId;
@@ -128,11 +128,12 @@ export function reduceSession(state: Session, action: Action): Session {
     case "retry":
       return state.phase === "prompt" ? state : { ...state, ...openPrompt(state.caseId) };
     case "next": {
-      if (state.phase !== "explanation" || state.caseId !== "A") return state;
-      const first = state.cases.find(({ caseId }) => caseId === "A");
-      const fresh = state.cases.find(({ caseId }) => caseId === "B");
-      if (!fresh || fresh.equivalenceId === first?.equivalenceId) return state;
-      return { ...state, ...openPrompt("B"), helped: false, exposed: false };
+      if (state.phase !== "explanation") return state;
+      const index = state.cases.findIndex(item => item.caseId === state.caseId);
+      const fresh = state.cases[index + 1];
+      if (index < 0 || !fresh || state.cases.some((item, i) =>
+        i <= index && item.equivalenceId === fresh.equivalenceId)) return state;
+      return { ...state, ...openPrompt(fresh.caseId), helped: false, exposed: false };
     }
   }
 }

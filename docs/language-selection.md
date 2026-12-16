@@ -20,7 +20,7 @@ Open [Terms and rules](https://javaquasar.github.io/math-for-kids/reference/) fr
 
 ![Ukrainian reference library with search and topic and type filters.](assets/w10/terms.png)
 
-The browser remembers only the confirmed language under `math-for-kids.language`. A failed write offers a retry in the active language. Responses, help, model state and filters last for this page session. W11 owns durable drafts, scheduling and storage migration. The [QA09 audit](quality-assurance.md#language-audit) separates automated evidence from human review.
+W10 saved only the confirmed language under `math-for-kids.language`. W11 retains that preference and adds [durable drafts and review history](data-model.md#w11-browser-store). A failed preference write offers a retry in the active language. The [QA09 audit](quality-assurance.md#language-audit) separates automated evidence from human review.
 
 ## First visit and return
 
@@ -44,7 +44,7 @@ flowchart TD
     Notice --> PickAgain[Reopen the language chooser]
 ```
 
-Keep the original destination while the chooser is open. A direct link to `/review/C06` still identifies C06. With no destination, open Learn until Today is available, then open Today. A changed browser preference never overrides a confirmed choice. A retired or unreadable preference restarts the chooser and leaves progress intact.
+Keep the original destination while the chooser is open. A direct link to `/review/C06` still identifies C06. With no destination, open Today. A changed browser preference never overrides a confirmed choice. A retired or unreadable preference restarts the chooser and leaves progress intact.
 
 ### One control in every context
 
@@ -222,4 +222,4 @@ Use these scenarios to expand [QA09](quality-assurance.md#verification-matrix). 
 | Layout and access | Inspect 320, 360, 768 and 944 CSS px, tablet rotation, 200% text, keyboard, touch and screen reader. Check 44 × 44 CSS px targets and complete labels. |
 | Durable return | Reload after confirmation, simulate a failed save and retry an earlier event after switching. Inspect saved preference, matching drafts, queue membership and deduplication. |
 
-**Delivery boundary.** [W10](implementation-roadmap.md) covers reviewed editions, the selector, glossary, availability and switching within the open session. Exercise saved-choice behavior against the preference boundary. W11 connects durable local preferences, drafts, schedules and retry handling. Repeat the return and evidence checks against real storage then. Record browser evidence and editorial decisions separately. Child observation remains part of the pilot.
+**Delivery boundary.** [W10](implementation-roadmap.md) covers reviewed editions, the selector, glossary, availability and switching within the open session. Exercise saved-choice behavior against the preference boundary. W11 connects durable local preferences, drafts, schedules and retry handling. Repeat the [return and recovery checks](quality-assurance.md#review-and-recovery) against real storage. Record browser evidence and editorial decisions separately. Child observation remains part of the pilot.

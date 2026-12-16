@@ -1,3 +1,5 @@
+import { LearnerSession } from "./learner";
+import "./today.css";
 import { LanguageProvider } from "./language";
 import { ModelsSession } from "./models-session";
 import "@fontsource-variable/nunito";
@@ -43,7 +45,7 @@ export function HydrateFallback() {
 }
 
 export default function App() {
-  return <LanguageProvider><WorkbookSession><PatternSession><CardSession><DivisionSession>
+  return <LanguageProvider><LearnerSession><WorkbookSession><PatternSession><CardSession><DivisionSession>
     <PracticeSession><ModelsSession><Outlet /></ModelsSession></PracticeSession>
-  </DivisionSession></CardSession></PatternSession></WorkbookSession></LanguageProvider>;
+  </DivisionSession></CardSession></PatternSession></WorkbookSession></LearnerSession></LanguageProvider>;
 }

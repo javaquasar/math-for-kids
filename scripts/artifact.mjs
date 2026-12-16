@@ -31,8 +31,8 @@ export function revisionMarker() {
   return revision + "\n";
 }
 
-/** @param {{ routes: readonly string[], media: readonly string[], steps?: Record<string, string> }} [plan] */
-export function publicationInventory({ routes, media, steps = {} } = editions()) {
+/** @param {{ routes: readonly string[], media: readonly string[], steps?: Record<string, string>, generatedMedia?: Record<string, string> }} [plan] */
+export function publicationInventory({ routes, media, generatedMedia = {}, steps = {} } = editions()) {
   const routeEntries = new Set();
   const mediaEntries = new Map();
   const directories = new Map([["assets", "assets"]]);
@@ -70,16 +70,21 @@ export function publicationInventory({ routes, media, steps = {} } = editions())
     }
     mediaEntries.set(folded, path);
   }
+  for (const [path, body] of Object.entries(generatedMedia)) {
+    if (!media.includes(path) || !/^media\/c04-[d-g](?:-final)?\.svg$/.test(path) || !body) {
+      throw new Error("Invalid generated illustration: " + path);
+    }
+  }
   const stepEntries = new Map(Object.entries(steps));
   for (const [path, bytes] of stepEntries) {
-    if (!/^steps\/(?:(?:edition|reference)-(?:en|uk|ru)|(?:(?:uk|ru)-)?(?:[AB]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[AB]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
+    if (!/^steps\/(?:(?:edition|reference)-(?:en|uk|ru)|(?:(?:uk|ru)-)?(?:[ABD-G]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[A-F]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
       throw new Error("Invalid card step: " + path);
     }
   }
   if (stepEntries.size) directories.set("steps", "steps");
   if (mediaEntries.size) directories.set("media", "media");
   return {
-    routeEntries, stepEntries,
+    routeEntries, stepEntries, generatedMedia,
     mediaEntries: new Set(mediaEntries.values()),
     directories: new Set(directories.values()),
   };
@@ -131,11 +136,11 @@ async function buildHashes() {
 }
 
 export async function inspectClient() {
-  const { routeEntries, mediaEntries, stepEntries, directories } = publicationInventory();
+  const { routeEntries, mediaEntries, generatedMedia, stepEntries, directories } = publicationInventory();
   const entries = await scanClient(directories);
   const hashes = await buildHashes();
   for (const key of routeEntries) hashes.set(key, hashes.get("index.html"));
-  for (const key of mediaEntries) hashes.set(key, hash(await readFile(join("content", key))));
+  for (const key of mediaEntries) hashes.set(key, hash(generatedMedia[key] ?? await readFile(join("content", key))));
   for (const [key, bytes] of stepEntries) hashes.set(key, hash(bytes));
   hashes.set("404.html", hash(recoveryPage));
   hashes.set("nunito-license.txt", hash(await readFile(fontLicense)));
