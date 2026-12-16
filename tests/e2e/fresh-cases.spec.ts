@@ -95,7 +95,7 @@ for (const fresh of freshCases) {
     // A different picture still asks for the word just shown in the explanation.
     const recall = ["C06", "C11", "C15"].includes(fresh.id);
     await expect(heading(page, recall ? "You got it with help!" : "You got it!")).toBeVisible();
-    await expect(another).toHaveCount(0);
+    await expect(another).toBeVisible();
   });
 }
 

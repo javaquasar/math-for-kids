@@ -67,7 +67,7 @@ test("publishes 45 locale-bound variants over the same card revisions, cases and
     for (const [index, card] of edition.workbook.inventory.cards.entries()) {
       const source = base.workbook.inventory.cards[index];
       expect(card).toMatchObject({ id: source.id, path: source.path, lesson: source.lesson, locale, revision: 1 });
-      expect(card.cases.map(item => item.caseId)).toEqual(card.id === "C04" ? [] : ["A", "B"]);
+      expect(card.cases.map(item => item.caseId)).toEqual(card.id === "C04" ? [] : ["A", "B", "C", "D", "E", "F"]);
       if (locale !== "en") expect(card.label).not.toBe(source.label);
       for (const [position, item] of card.cases.entries()) {
         const english = source.cases[position];
@@ -104,11 +104,12 @@ test("C04 preserves the ordered neutral SVGs, exact options and phase-local desc
   for (const locale of locales) {
     const edition = readResource<Edition>(steps, resources[locale]);
     const prompts = edition.workbook.prompts;
-    expect(prompts.map(({ identity }) => identity.caseId)).toEqual(["A", "B"]);
+    expect(prompts.map(({ identity }) => identity.caseId)).toEqual(["A", "B", "D", "E", "F", "G"]);
     for (const [index, prompt] of prompts.entries()) {
       const base = english.workbook.prompts[index];
       const code = prompt.identity.caseId.toLowerCase();
-      const expected = [`media/${code}.svg`, `media/${code}-final.svg`];
+      const name = index < 2 ? code : "c04-" + code;
+      const expected = [`media/${name}.svg`, `media/${name}-final.svg`];
       expect(prompt.identity).toEqual({ ...base.identity, locale });
       expect(prompt.choices.map(({ id }) => id)).toEqual(base.identity.optionIds);
       expect(prompt.picture.relativePath).toBe(expected[0]);

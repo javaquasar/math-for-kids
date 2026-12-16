@@ -1,3 +1,7 @@
+import { useLearner, useProgress } from "./learner";
+import { useLocation } from "react-router";
+import { pauseRound, resumeRound } from "./learning/review";
+import { setPlace } from "./storage/learner";
 import { useLanguage } from "./language";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -12,9 +16,17 @@ import { base } from "../site.mjs";
 
 
 export function Pause() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const agent = useLearner();
+  const { status } = useProgress();
+  const location = useLocation();
   return (
-    <Dialog.Root onOpenChange={open => { if (open) window.dispatchEvent(new Event("workbook-pause")); }}>
+    <Dialog.Root onOpenChange={open => { if (open) window.dispatchEvent(new Event("workbook-pause"));
+      const path = location.pathname.replace(/\/$/, "");
+      const top = window.scrollY;
+      agent.edit(old => open ? setPlace({ ...old, review: pauseRound(old.review) }, locale,
+        { path, origin: location.state?.origin, paused: true, top })
+        : { ...old, review: resumeRound(old.review) }); }}>
       <Dialog.Trigger asChild>
         <Button variant="quiet">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
@@ -26,7 +38,7 @@ export function Pause() {
         <Dialog.Content className="wb-dialog">
           <Dialog.Title className="wb-dialog-title">{t("Take a break")}</Dialog.Title>
           <Dialog.Description className="wb-dialog-description">
-            {t("Your place is here until you reload or close this tab.")}
+            {t(status === "ready" ? "paused" : "saveWorking")}
           </Dialog.Description>
           <Dialog.Close asChild><Button>{t("Resume")}</Button></Dialog.Close>
         </Dialog.Content>
@@ -49,6 +61,9 @@ function Arrangement({ title, frame }: { title: string; frame: Frame }) {
 function Explanation({ solution }: { solution: Solution }) {
   const { t } = useLanguage();
   const { state, dispatch, next, replay, setReplay } = useCard();
+  const { round, events } = useProgress().profile.review;
+  const reserved = round?.active?.choice.case.cardId === "C04" ||
+    (round?.status === "open" && round.lastEventId && events[round.lastEventId]?.submission.case.cardId === "C04");
   const { outside, plates } = solution.after.values;
   const solved = state.outcome !== null && state.outcome !== "miss";
   const first = state.attempts.find(attempt => attempt.caseId === state.caseId);
@@ -69,7 +84,7 @@ function Explanation({ solution }: { solution: Solution }) {
         </Button>
         {!replay && <>
           <Button variant="secondary" onClick={() => dispatch({ type: "retry" })}>{t("Try again")}</Button>
-          {state.caseId === "A" && <Button onClick={next}>{t("Try another")}</Button>}
+          {!reserved && state.caseId !== state.cases.at(-1)?.caseId && <Button onClick={next}>{t("Try another")}</Button>}
         </>}
       </div>
     </div>

@@ -14,13 +14,13 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run check:docs` | Resolve tracked links, validate agent records and card coverage, render Mermaid diagrams and decode the PNG studies. Stage new linked files before running this check. |
 | `npm run lint`, `npm run typecheck`, `npm test` | Run ESLint, generate route types, check TypeScript and run Vitest. |
 | `npm run check:content` | Validate the [Sharing package and preview selection](data-model.md#sharing-package) with Zod 4.6.7 and check all referenced files and review digests. |
-| `npm run build` | Run the content gate before Vite. Build the SPA, five route entries, approved images, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
+| `npm run build` | Run the content gate before Vite. Build the SPA, published route entries, approved images, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
 | `npm run check:artifact`, `npm run test:e2e` | Inspect an existing build and run Playwright against the prefixed production directory on port 4173. |
 | `npm run verify` | Run all checks, build once and compare directory digests across browser tests. Stop the local preview first. |
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
-W10 publishes the cover, pattern preview and [37 route entries](information-architecture.md#published-walkthrough) shared by the three languages. The [packager](../scripts/package.mjs) copies the locale-neutral shell into each route directory and includes the five approved SVGs for S, A and B plus 279 JSON files under `steps/`. Each edition has a workbook, a reference index and 91 lesson and card resources. Those resources cover four C04 steps, three sets of lesson notes and three phases for each of the other 28 cases. The diagrams render from validated scene data. The Sharing, Arrays and Digits labs use the existing lesson entries. Their reviewed settings and prompts are part of the workbook. The source and review JSON files stay outside the deployed client. Clues and explanations are public static resources. The client requests them only when needed and checks their SHA-256 digests before use. This protects the learning sequence. Anyone can inspect a public resource. The [artifact check](../scripts/artifact.mjs) compares the shell, nested entries, generated assets, media, JSON steps, revision, license and 404 page against the expected files and bytes. A local hash inventory stays in `build/client-build.sha256`, outside the uploaded directory. Run verification against a fresh build. Do not copy the full content directory into Pages.
+W12 adds six practice destinations to the W11 client. It keeps the [route entries](information-architecture.md#published-walkthrough) shared by the three languages. The [packager](../scripts/package.mjs) copies the locale-neutral shell into each route directory and includes the approved figures and deferred JSON under `steps/`. Verify the generated inventory for all three editions against the reviewed publication. Each edition needs its workbook, reference index, lesson notes, prompts, clues and solutions. Validate the deferred Garden club editions and required context for P02 and P03 alongside the card resources. The diagrams render from validated scene data. The Sharing, Arrays and Digits labs use the existing lesson entries. Their reviewed settings and prompts are part of the workbook. The source and review JSON files stay outside the deployed client. Clues and explanations are public static resources. The client requests them only when needed and checks their SHA-256 digests before use. This protects the learning sequence. Anyone can inspect a public resource. The [artifact check](../scripts/artifact.mjs) compares the shell, nested entries, generated assets, media, JSON steps, revision, license and 404 page against the expected files and bytes. A local hash inventory stays in `build/client-build.sha256`, outside the uploaded directory. Run verification against a fresh build. Do not copy the full content directory into Pages.
 
 ## Release path
 
@@ -72,8 +72,9 @@ Run from a clean checkout with a frozen dependency install. The same documented 
 | W02 | Test the activity layout, keyboard focus, touch targets, dialog and motion preferences. The hosted check opens the preview, changes the shape and returns to the cover. The protected check retains its original name, `Verify W01`, and runs the cumulative suite. |
 | W03 | Validate reviewed packages, IDs, cycles, answer sets, exact locale coverage for the published scope, figure ownership, order, path case and asset availability. Reject a missing second required figure. |
 | W04–W09 | Verify the route inventory, direct links and refresh. Exercise C04 help and return, missing media, keyboard access, reduced motion and exact-fill cases as each feature lands. |
-| W10–W11 | Verify three complete editions, 45 card variants, six switch directions, isolated terminology, persistence, duplicate delivery and migration from the preceding supported store. |
-| W12–W14 | Add P01 picture recovery, challenge entry, self-assessment and progress regressions. Keep real learner observations and the pilot release decision separate from automated checks. |
+| W10–W11 | Verify three complete editions, 45 card variants, six switch directions, isolated terminology, persistence, duplicate delivery and [W10 preference compatibility and synthetic schema migration](data-model.md#w11-browser-store). |
+| W12 | Open and refresh the six [Garden club destinations](problem-practice.md#garden-club-walkthrough) under the Pages prefix. Check both P01 figures and direct access to shared context. |
+| W13–W14 | Retain the practice checks and add progress regressions. Keep real learner observations and the pilot release decision separate from automated checks. |
 
 Apply all applicable gates cumulatively. A W01 shell does not need unpublished lessons. Before W10 publish only explicitly reviewed editions. Never treat a missing required file in a published edition as an optional language. At W14 require the full [quality plan](quality-assurance.md#pilot-review) before pilot sign-off. Publication of a development build alone cannot certify educational readiness.
 
@@ -87,9 +88,14 @@ The configured project URL is `https://javaquasar.github.io/math-for-kids/`. Ver
 
 | Logical address | Example hosted path | Required result |
 | --- | --- | --- |
-| `/` | `/math-for-kids/` | Root entry, then the current landing screen or language choice |
+| `/` | `/math-for-kids/` | Today after any required language confirmation |
+| `/review` | `/math-for-kids/review/` | The same eligible queue as Today and the card catalogue |
 | `/review/C04` | `/math-for-kids/review/C04/` | A direct visit and refresh reach the same card after any required chooser |
 | `/learn/sharing/:stepId` | `/math-for-kids/learn/sharing/<published-step>/` | Replace the placeholder with a real reviewed step ID and preserve it on return |
+| `/practice` | `/math-for-kids/practice/` | Catalogue for the selected language |
+| `/collections/garden-club` | `/math-for-kids/collections/garden-club/` | All positions in the original set |
+| `/problems/:problemId` | `/math-for-kids/problems/P03/` | Generate separate entries for P01, P02 and P03. Resolve each required context on direct visits. |
+| `/challenges` | `/math-for-kids/challenges/` | Challenges use the existing problem entries |
 | Unknown ID | `/math-for-kids/review/unknown/` | A direct request returns HTTP 404 with a safe way back. In-app navigation offers the corresponding recovery screen. |
 | `/reference/rule/R2` | `/math-for-kids/reference/rule/R2/` | The rule opens with S. A direct visit returns to Sharing. |
 | Missing picture | `/math-for-kids/media/missing.png` | HTTP 404. The affected activity preserves the draft and blocks grading for missing required media. |

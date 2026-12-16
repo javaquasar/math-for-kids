@@ -1,3 +1,4 @@
+import { Today } from "../today";
 import { LanguageButton, useLanguage } from "../language";
 import { useEffect, useRef, useState } from "react";
 import workbookIllustration from "../media/workbook-cover.svg";
@@ -56,6 +57,7 @@ export default function Home() {
 
         <main>
           <PatternPreview open={preview} />
+          {!preview && <Today />}
           {!preview && <Cover trigger={trigger} onTry={() => setPreview(true)} />}
         </main>
       </div>
@@ -115,6 +117,10 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
         </div>
       </div>
 
+      <div className="garden-door">
+        <PageLink id="home-practice" to="/practice"><span aria-hidden="true">✎</span>{t("gardenPractice")}</PageLink>
+        <PageLink id="home-challenges" to="/challenges"><span aria-hidden="true">☆</span>{t("gardenChallenges")}</PageLink>
+      </div>
       <div className="workbook-note">
         <div className="workbook-topic">
           <span className="topic-icon" aria-hidden="true">

@@ -15,7 +15,7 @@ const expectedPaths = [
 ];
 const expectedLanguageCards = ["C01", "C06", "C08", "C11", "C15"];
 
-function example(data: Inventory, id: string, caseId: "A" | "B" = "A"): Example {
+function example(data: Inventory, id: string, caseId: Example["id"] = "A"): Example {
   const record = data.cards.find((card) => card.id === id)?.cases.find((item) => item.id === caseId);
   if (!record) throw new Error(`Fixture is missing ${id}/${caseId}`);
   return record;

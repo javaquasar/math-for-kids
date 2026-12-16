@@ -80,6 +80,8 @@ test("mobile keyboard order follows the visible header", async ({ page }) => {
     header.getByRole("link", { name: "Math for Kids home" }),
     header.getByRole("link", { name: "Learn" }),
     header.getByRole("link", { name: "Review" }),
+    header.getByRole("link", { name: "Practice" }),
+    header.getByRole("link", { name: "Challenges" }),
     header.getByRole("button", { name: "Settings" }),
   ];
   let previous: { x: number; y: number; height: number } | null = null;

@@ -4,24 +4,38 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W10 provides 37 shared destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
+W12 keeps the [shared destinations](deployment.md#paths-and-direct-visits) for all three languages. Today opens at `/` above the workbook cover. Review shares the same queue and keeps the catalogue available. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
-| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons and the reference library | Cover |
+| [Today](https://javaquasar.github.io/math-for-kids/) | Resolve pending work, resume, start review or choose a lesson. The workbook preview remains below. | Home |
+| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons and the reference library | Today |
 | [Terms and rules](https://javaquasar.github.io/math-for-kids/reference/) | Search and filter ten terms and five rules in the active language | Learn |
 | [Term detail](https://javaquasar.github.io/math-for-kids/reference/term/remainder/) and [rule detail](https://javaquasar.github.io/math-for-kids/reference/rule/R5/) | Definition or rule, illustration and example. R2 retains its original lesson route. | Terms and rules |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
 | [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and **Try one** for C04 | Topic |
 | [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Arrange tiles, verify a frame and open C10 from the lab. Study four terms and two rules or try C07–C11 | Learn |
 | [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Change one place and open C12 from the lab. Compare 105 and 115, study two terms and the test for three or try C12–C15 | Learn |
-| [Review](https://javaquasar.github.io/math-for-kids/review/) | Fifteen numbered cards grouped by lesson, available in any order | Cover |
+| [Review](https://javaquasar.github.io/math-for-kids/review/) | The same eligible round as Today and fifteen numbered cards grouped by lesson | Today |
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
-| [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Two checkable cases with a clue, replay and a return to the caller | Review |
+| [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
+| Practice · `/practice` | Search the current edition and filter problems by topic, set and pictures | Today |
+| Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
+| `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
+| Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |
 
 ```mermaid
 flowchart LR
+    Today --> Learn
+    Today --> Review
+    Today --> Cover
+    Practice --> Garden[Garden club]
+    Practice --> Problems[Problem view]
+    Garden --> Problems
+    Challenges --> Problems
+    Problems -->|P01 rule detour| R2
+    R2 -->|Return to the draft| Problems
     Cover --> Learn
     Learn --> Topic
     Learn --> Sharing
@@ -48,7 +62,9 @@ flowchart LR
     C04 -.->|From list or direct link| Review
 ```
 
-A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and clears in-memory drafts. URLs contain no learner response. The [help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour. The [W06 return checks](quality-assurance.md#first-lesson-audit) cover browser history, text enlargement and a change of case. A matching entry restores the saved control and adjusts the scroll only if needed. A stale entry focuses the current heading. The tab title stays neutral through both questions, results and replay.
+A visit records the caller and invoking link in the current browser session. Back restores that link, the open rule and the scroll position. A direct visit has a safe parent. Reload restores the requested screen and checks for a compatible saved draft in the active language. URLs contain no learner response. The [help flow](learning-cards.md#working-c04-card) restores the active choice and clue after a rule detour. The [W06 return checks](quality-assurance.md#first-lesson-audit) cover browser history, text enlargement and a change of case. A matching entry restores the saved control and adjusts the scroll only if needed. A stale entry focuses the current heading. The tab title stays neutral through both questions, results and replay.
+
+[Garden club navigation](problem-practice.md#routes-and-return) keeps the outer calling list while a rule is open. From a filtered catalogue, open the full set, enter P01 and visit R2. Return first to the response, then the original entry, then the focused result with the query intact. Opening P02 later from Challenges changes the return destination while retaining the same work. A direct problem link uses Practice as its parent.
 
 ![Review groups the 15 cards by lesson](assets/w07/review.png)
 
@@ -163,7 +179,7 @@ Before Stage 6, guarantee in-session return and correct routing after refresh. S
 ## Walkthroughs to verify
 
 - **Daily review** — Resume from Today after one intervening skill. Complete another, revisit the missed word on a fresh case and stop. Return through Review and check that both routes reflect the same saved history. See [the queue](spaced-repetition.md#building-the-queue).
-- **First visit** — Confirm a language, open Today, choose the pilot topic, enter Sharing, try C04, ask for help and return to the same step. Until Today is introduced, start at Learn.
+- **First visit** — Confirm a language, open Today, choose the pilot topic, enter Sharing, try C04, ask for help and return to the same step.
 - **Returning learner** — Resume one pending case. Finish it, then review the next due skill. Pause before submitting and confirm that the previous step and current draft remain distinct.
 - **Reference from practice** — Open a filtered set, visit a problem, read a visual rule and return twice. First restore the response, then restore the filtered list with the same item focused.
 - **Skill return** — Open a word from My progress, review a fresh case and return to the focused skill. Verify the updated date, unchanged mathematics history and [answer-safe labels](progress-and-motivation.md#language-and-privacy). An achievement opens its skill without scoring it.

@@ -23,13 +23,17 @@ try {
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       page.on("response", r => {
-        if (r.status() >= 400 || !r.url().startsWith(site.href)) errors.push(r.url());
+        const url = new URL(r.url());
+        const verifiedPicture = url.protocol === "blob:" && url.origin === site.origin && r.request().resourceType() === "image";
+        if (r.status() >= 400 || (!verifiedPicture && !r.url().startsWith(site.href))) errors.push(r.url());
       });
       const root = await page.goto(site.href, { timeout: 15000 });
       assert.equal(root?.status(), 200);
       const picker = page.getByRole("dialog");
       await picker.getByRole("radio", { name: "English" }).check({ timeout: 10000 });
       await picker.getByRole("button", { name: "Continue" }).click();
+      await page.getByRole("heading", { name: "Today", exact: true }).waitFor({ timeout: 10000 });
+      await page.locator("#explore").click();
       await page.getByRole("heading", { name: "Learn", level: 1 }).waitFor({ timeout: 10000 });
       await page.getByRole("link", { name: "Terms and rules" }).click();
       await page.locator(".reference-entry").first().waitFor({ timeout: 10000 });
@@ -66,6 +70,8 @@ try {
             await lab.getByRole("math", { name: "15 = 3 × 5 + 0" }).waitFor({ timeout: 5000 });
             await lab.getByRole("button", { name: "Reset" }).click();
             await lab.getByRole("math", { name: "14 = 3 × 4 + 2" }).waitFor({ timeout: 5000 });
+            // The reset renders optimistically. Refresh only after IndexedDB acknowledges it.
+            await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
           }
         }
       }
@@ -109,6 +115,37 @@ try {
         await picker.getByRole("button", { name: action }).click();
         const answer = page.getByRole("textbox", { name: field, exact: true });
         assert.equal(await answer.inputValue({ timeout: 10000 }), "");
+      }
+      await page.goto(new URL("practice/", site).href, { timeout: 15000 });
+      await page.locator("#full-set").click({ timeout: 10000 });
+      await page.locator("#entry-P01").click({ timeout: 10000 });
+      await page.locator(".garden-blocks [data-figure=groups] img").waitFor({ timeout: 10000 });
+      assert.equal(await page.locator("#problem-text").inputValue(), "");
+      assert.equal(await page.locator("[data-figure=solution]").count(), 0);
+      assert.deepEqual(await page.locator("main [data-figure]").evaluateAll(uses =>
+        uses.map(use => use.dataset.figure)), ["supply", "groups"]);
+      await page.goto(new URL("challenges/", site).href, { timeout: 15000 });
+      await page.locator("#challenge-P03").click({ timeout: 10000 });
+      await page.locator("[data-figure=context] img").waitFor({ timeout: 10000 });
+      assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
+      // Check the static entries separately from client-side navigation.
+      for (const [path, selector] of [
+        ["practice/", "#problem-P01"], ["challenges/", "#challenge-P03"],
+        ["collections/garden-club/", "#entry-P03"], ["problems/P01/", "[data-figure=groups] img"],
+        ["problems/P02/", "[data-figure=arrangement] img"], ["problems/P03/", "[data-figure=tray] img"],
+      ]) {
+        const url = new URL(path, site).href;
+        for (const refresh of [false, true]) {
+          const entry = refresh ? await page.reload({ timeout: 15000 }) : await page.goto(url, { timeout: 15000 });
+          assert.equal(entry?.status(), 200);
+          assert.equal(page.url(), url);
+          await page.locator(selector).waitFor({ timeout: 10000 });
+          if (path === "problems/P02/" || path === "problems/P03/") {
+            await page.locator("[data-figure=context] img").waitFor({ timeout: 10000 });
+            assert.equal(await page.locator("[data-figure=context]").count(), 1);
+          }
+          await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
+        }
       }
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);

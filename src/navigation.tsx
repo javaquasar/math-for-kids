@@ -1,5 +1,6 @@
+import { useSaved } from "./learner";
 import { useLanguage } from "./language";
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { MotionSettings } from "./ui";
@@ -41,7 +42,7 @@ function restoreFocus(target: HTMLElement) {
 
 export function WorkbookSession({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useSaved("still", false);
   const history = useRef(new Map<string, ReturnPoint>());
   const location = useLocation();
   const action = useNavigationType();
@@ -92,6 +93,12 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
+    if (location.state?.resume && path.startsWith("/learn/")) {
+      const top = location.state.top;
+      if (heading) heading.focus({ preventScroll: true });
+      if (typeof top === "number") window.scrollTo({ top, behavior: "instant" });
+      return;
+    }
     const saved = action === "POP" && history.current.get(location.key);
     const returning = saved && saved.path === path;
     if (returning && saved.scope === returnScope()) {
@@ -105,7 +112,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     }
     window.scrollTo({ top: 0, behavior: "instant" });
     if (heading && (returning || (path !== "/" && location.key !== "default"))) restoreFocus(heading);
-  }, [location.key, location.pathname, action]);
+  }, [location.key, location.pathname, location.state, action]);
 
   return (
     <Session.Provider value={{

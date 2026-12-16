@@ -1,3 +1,4 @@
+import { LearnerSession } from "../../src/learner";
 import { editions, type Edition } from "../../src/content/editions";
 import { ActiveEdition } from "../../src/language";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -6,11 +7,11 @@ import { expect, test } from "vitest";
 import Home from "../../src/routes/home";
 
 const publication = editions();
-test.each(["en", "uk", "ru"] as const)("the %s shell renders a single heading and an initially closed topic preview", locale => {
+test.each(["en", "uk", "ru"] as const)("the %s shell renders a single primary heading and an initially closed topic preview", locale => {
   const edition: Edition = JSON.parse(publication.steps[publication.resources[locale].path]);
   const html = renderToStaticMarkup(
     <MemoryRouter basename="/math-for-kids" initialEntries={["/math-for-kids/"]}>
-      <ActiveEdition edition={edition} open={() => undefined} cases={new Map()}><Home /></ActiveEdition>
+      <ActiveEdition edition={edition} open={() => undefined} cases={new Map()}><LearnerSession><Home /></LearnerSession></ActiveEdition>
     </MemoryRouter>,
   );
 

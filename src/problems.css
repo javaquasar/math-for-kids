@@ -1,0 +1,149 @@
+.garden-door {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--workbook-rule);
+}
+.garden-door a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 48px;
+  min-width: 44px;
+  padding: .5rem 1rem;
+  border-radius: var(--workbook-control-radius);
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+  text-decoration: none;
+  font-weight: 900;
+}
+.garden-door a + a { background: var(--workbook-leftover); color: var(--workbook-leftover-ink); }
+.garden-door a:hover { text-decoration: underline; }
+.garden-door a:focus-visible { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
+.garden-door span { font-size: 1.4rem; }
+.garden {
+  --edge: min(4vw, 1.35rem);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.garden h2, .garden p { margin: 0; }
+.garden h2 { font-size: 1.35rem; line-height: 1.25; }
+.garden .journey-title { margin-bottom: 1.3rem; }
+.garden a.wb-button[data-variant="primary"] { color: var(--workbook-on-action); }
+.garden-actions, .garden-banner, .garden figure figcaption, .garden-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.garden-banner, .garden figure figcaption { justify-content: space-between; }
+.garden-banner {
+  background: var(--workbook-group);
+  padding: var(--edge);
+  border-radius: var(--workbook-inset-radius);
+  gap: 1rem;
+}
+.garden-banner h2 { color: var(--workbook-group-ink); margin-bottom: .35rem; }
+.garden-banner > div { flex: 1 1 22rem; }
+.garden-filters {
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  margin: 1.25rem 0;
+}
+.garden-filters select, .garden-filters input, .garden textarea { width: 100%; min-width: 0; font: inherit; }
+.garden-search { flex-wrap: nowrap; gap: .2rem; }
+.garden-search input { flex: 1; }
+.garden-search button { font-size: 1.45rem; padding: 0; text-decoration: none; }
+.garden-count, .garden-note { color: var(--workbook-muted); font-weight: 750; }
+.garden-list { display: grid; padding: 0; margin: .8rem 0; gap: .9rem; list-style: none; }
+.garden-list section > .journey-back { margin-inline-start: var(--edge); }
+.garden .garden-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--edge);
+  padding: var(--edge);
+  background: var(--workbook-paper);
+  color: var(--workbook-muted);
+  border: 2px solid var(--workbook-rule);
+  border-radius: var(--workbook-inset-radius);
+  box-shadow: 0 3px var(--workbook-rule);
+}
+.garden .garden-tile:hover { border-color: var(--workbook-focus); }
+.garden-tile small, .garden-tile strong { display: block; font-weight: 900; }
+.garden-tile small { color: var(--workbook-group-ink); }
+.garden-tile strong { color: var(--workbook-ink); font-size: 1.3rem; }
+.garden-arrow { color: var(--workbook-action); font-weight: 900; font-size: 1.65rem; }
+.garden-token, .garden-tile em {
+  display: grid;
+  place-items: center;
+  color: var(--workbook-action);
+  background: var(--workbook-secondary);
+  font-weight: 900;
+  font-size: 1.6rem;
+  width: min(3.75rem, 13vw);
+  aspect-ratio: 1;
+  border-radius: 40% 40% 40% 15%;
+}
+.garden-tile[id$="P02"] .garden-token { background: var(--workbook-leftover); color: var(--workbook-leftover-ink); }
+.garden-tile[id$="P03"] .garden-token { background: var(--workbook-group); color: var(--workbook-group-ink); }
+.garden-tile em { width: fit-content; aspect-ratio: auto; font-size: .9rem; font-style: normal; border-radius: 1rem; margin-top: .5rem; padding: .2rem .7rem; }
+.garden-layout { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 53rem) {
+  .garden-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+@media (max-width: 28rem) {
+  .garden-arrow { display: none; }
+  .garden .garden-tile { grid-template-columns: auto minmax(0, 1fr); }
+}
+.garden-layout > *, .garden-list > *, .garden-filters > *, .garden .wb-field, .garden input { min-width: 0; }
+.garden-blocks, .garden-answer, .garden-layout > section, .garden-clues {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+}
+.garden-blocks { font-weight: 700; }
+.garden-blocks figure { margin: 0; border-radius: var(--workbook-control-radius); background: var(--workbook-paper); border: 1px solid var(--workbook-rule); overflow: hidden; }
+.garden-blocks img, .garden-pan img { display: block; width: 100%; height: auto; }
+.garden figure figcaption { font-size: .95rem; padding: .3rem .8rem; color: var(--workbook-muted); }
+.garden figure svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; fill: none; stroke-width: 2; }
+.wb-dialog.garden-zoom { width: min(94vw, 54rem); max-width: 94vw; overflow: auto; }
+.garden-pan { max-height: 60dvh; overflow: auto; margin-block: .8rem; }
+.garden-answer {
+  padding: var(--edge);
+  border: 2px solid var(--workbook-rule);
+  border-radius: var(--workbook-inset-radius);
+  background: var(--workbook-paper);
+  box-shadow: 0 4px var(--workbook-rule);
+}
+.garden fieldset { display: flex; flex-direction: column; gap: .85rem; border: 0; min-width: 0; padding: 0; margin: 0; }
+.garden fieldset fieldset { gap: .4rem; }
+.garden legend { font-weight: 850; padding: 0 0 .45rem; }
+.garden textarea { height: auto; resize: vertical; }
+.garden-option {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: .55rem;
+  gap: .6rem;
+  border-radius: .8rem;
+  border: 1px solid var(--workbook-rule);
+  cursor: pointer;
+  font-weight: 750;
+}
+.garden-option input { margin: 0; flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--workbook-action); }
+.garden-option:has(:checked) { background: var(--workbook-secondary); border-color: var(--workbook-action); }
+.garden-option:focus-within, .garden-pan:focus-visible { outline: 3px solid var(--workbook-focus); outline-offset: 2px; }
+.garden-work, .garden-clues, .garden-question, .garden-error, .garden-outcome, .garden-equation {
+  padding: .9rem;
+  background: var(--workbook-success);
+  border-radius: var(--workbook-control-radius);
+}
+.garden-work p { white-space: pre-wrap; }
+.garden-error { background: var(--workbook-retry); color: var(--workbook-retry-ink); }
+.garden-clues { background: var(--workbook-leftover); }
+.garden-outcome, .garden-question { background: var(--workbook-group); color: var(--workbook-group-ink); font-weight: 850; }
+.garden-equation { text-align: center; font-weight: 900; font-size: 1.25rem; }

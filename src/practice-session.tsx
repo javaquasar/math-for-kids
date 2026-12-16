@@ -1,7 +1,11 @@
+import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
+import { hintTerms, reviewCase } from "./review-catalog";
+import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
+import { isRecent, recordCue, recordExposure, studyClock, repeatReview } from "./learning/review";
 import { useLanguage } from "./language";
 import type { Locale } from "./content/publication";
 import { move, type Move, type Work } from "./division-session";
-import { createContext, useContext, useLayoutEffect, useMemo, useReducer, useState, useCallback, type Dispatch, type SetStateAction, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useCallback, type Dispatch, type SetStateAction, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { emptyDraft, grade, type Attempt, type Draft } from "./learning/practice";
@@ -11,12 +15,17 @@ export type LessonInfo = Workbook["inventory"]["lessons"][number];
 
 type Run = {
   index: number;
+  guided?: boolean;
+  revision?: number;
+  identity?: string;
+  check?: string;
   phase: "prompt" | "miss" | "explanation";
   draft: Draft;
   work?: Work;
   marks: number[];
   helped: boolean;
   lookedUp?: boolean;
+  hinted?: boolean;
   exposed: boolean;
   attempts: Attempt[];
   solution?: Solution;
@@ -32,7 +41,7 @@ export const initialRun: Run = {
   marks: [], attempts: [], clueOpen: false, replay: false,
 };
 type Action =
-  | { type: "start" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
+  | { type: "start" | "choose" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
   | { type: "mark"; position?: number }
   | { type: "work"; initial: Work; change: Move | { type: "reset" } }
   | { type: "edit"; field: keyof Draft; value: string }
@@ -43,7 +52,7 @@ type Action =
 type Event = { card: CardInfo; index: number; action: Action };
 function reduceRun(run: Run, card: CardInfo, action: Action): Run {
   switch (action.type) {
-    case "start": return run;
+    case "choose": case "start": return run;
     case "lookup": return run.lookedUp ? run : { ...run, helped: true, lookedUp: true };
     case "consult": return run.phase === "explanation" || run.helped ? run : { ...run, helped: true };
     case "mark": {
@@ -59,13 +68,13 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
       return { ...run, work };
     }
     case "edit": return run.phase === "prompt" ? { ...run, draft: { ...run.draft, [action.field]: action.value } } : run;
-    case "hint": return { ...run, clue: action.clue, clueOpen: true, helped: true };
+    case "hint": return { ...run, clue: action.clue, clueOpen: true, hinted: true, helped: true };
     case "hide": return { ...run, clueOpen: false };
     case "replay": return run.phase === "explanation" ? { ...run, replay: !run.replay } : run;
     case "reveal": return run.clueOpen || run.phase === "miss"
       ? { ...run, phase: "explanation", exposed: true, clueOpen: false, solution: action.solution } : run;
     case "retry": return run.phase === "prompt" ? run : {
-      ...initialRun, index: run.index, attempts: run.attempts, helped: run.helped, exposed: run.exposed, lookedUp: run.lookedUp,
+      ...initialRun, index: run.index, guided: run.guided, hinted: run.hinted, attempts: run.attempts, helped: run.helped, exposed: run.exposed, lookedUp: run.lookedUp,
     };
     case "next": return run.phase === "explanation" && run.index + 1 < card.cases.length
       ? { ...initialRun, index: run.index + 1, attempts: run.attempts } : run;
@@ -95,6 +104,18 @@ type Book = {
 const wordCards = ["C01", "C06", "C08", "C11", "C15"];
 const initialBook: Book = { drafts: {}, current: {} };
 
+function compatible(book: Book, cards: CardInfo[]) {
+  const valid = (id: string, run: Run) => {
+    const card = cards.find(c => c.id === id);
+    return !!card && run.revision === card.revision && run.check === id + "-check" &&
+      !!run.identity && card.cases[run.index]?.equivalenceId === run.identity;
+  };
+  return {
+    current: Object.fromEntries(Object.entries(book.current).filter(([id, run]) => valid(id, run))),
+    drafts: Object.fromEntries(Object.entries(book.drafts).filter(([key, run]) => valid(key.split("/")[1], run))),
+  };
+}
+
 function localRun(book: Book, id: string, locale: Locale, index: number) {
   const prior = book.current[id];
   const local = book.drafts[[locale, id, index].join("/")] ?? { ...initialRun, index };
@@ -108,11 +129,13 @@ function reducer(book: Book, { card, index, action }: Event): Book {
   const { id, locale } = card;
   const prior = book.current[id];
   if (!prior && action.type === "consult") return book;
-  if (prior && prior.index !== index) return book;
-  const run = localRun(book, id, locale, index);
+  if (action.type !== "choose" && prior && prior.index !== index) return book;
+  const cached = localRun(book, id, locale, index);
+  const run = cached.revision && (cached.revision !== card.revision || cached.identity !== card.cases[index].equivalenceId)
+    ? { ...initialRun, index } : cached;
   const updated = reduceRun(run, card, action);
   const key = [locale, id, updated.index].join("/");
-  if (action.type !== "next" && updated === run && book.drafts[key]) return book;
+  if (action.type !== "choose" && action.type !== "next" && updated === run && book.drafts[key]?.revision === card.revision && !(action.type === "start" && run.guided)) return book;
   return { ...book, drafts: { ...book.drafts, [key]: updated },
     current: { ...book.current, [id]: updated } };
 }
@@ -123,30 +146,75 @@ const Practice = createContext<{
   cue: (id: string) => void; recent: (id: string) => boolean;
 } | null>(null);
 export function PracticeSession({ children }: { children: ReactNode }) {
-  const { locale, cases } = useLanguage();
-  const [book, send] = useReducer(reducer, initialBook);
-  const [filters, setFilters] = useState<Filters>({});
-  const [cues, setCues] = useState<Record<string, string[]>>({});
-  const cue = useCallback((id: string) => {
-    setCues(old => ({ ...old, [locale + id]: [] }));
-  }, [locale]);
-  const recent = (id: string) => (cues[locale + id]?.length ?? 2) < 2;
+  const { locale, cases, workbook } = useLanguage();
+  const agent = useLearner();
+  const { profile } = useProgress();
+  const stored = readSlice(profile, "practice", initialBook);
+  const book = useMemo(() => compatible(stored, workbook.inventory.cards), [stored, workbook]);
+  const [filters, setFilters] = useSaved<Filters>("filters", {});
+  const cue = useCallback((term: string) => {
+    agent.edit(old => ({ ...old, review: recordCue(old.review, { term, locale, clock: studyClock(), eventId: crypto.randomUUID() }) }));
+  }, [agent, locale]);
+  const recent = (id: string) => isRecent(profile.review, id, locale, studyClock());
   const dispatch = useCallback((event: Event) => {
-    send(event);
-    const { card, action } = event;
-    if (action.type === "check") {
-      const skill = action.solution.skillId;
-      setCues(old => Object.fromEntries(Object.entries(old).map(([key, skills]) =>
-        [key, key.startsWith(card.locale) && key !== card.locale + card.id && !skills.includes(skill)
-          ? [...skills, skill] : skills])));
-    }
-  }, []);
+    const { card, action, index } = event;
+    let pending: Submission | undefined;
+    agent.edit(old => {
+      const current = compatible(readSlice(old, "practice", initialBook), workbook.inventory.cards);
+      const next = reducer(current, event);
+      if (current === next) return old;
+      const run = next.current[card.id];
+      const item = reviewCase(card, run.index, workbook);
+      const clock = studyClock();
+      const entered = action.type === "start" || action.type === "next";
+      const guarded = !!item.recallTerm && isRecent(old.review, item.recallTerm, card.locale, clock);
+      const guided = run.guided && entered && !guarded && !run.helped && !run.exposed ? false : run.guided ?? guarded;
+      const saved = { ...run, guided, revision: card.revision, identity: item.equivalenceId, check: item.checkId };
+      const key = [card.locale, card.id, run.index].join("/");
+      const value = { current: { ...next.current, [card.id]: saved }, drafts: { ...next.drafts, [key]: saved } };
+      if (action.type === "check") {
+        const attempt = run.attempts.at(-1);
+        if (!attempt || attempt.eventId !== action.eventId) return old;
+        if (!guided) {
+          if (run.hinted) item.suppliesTerms = [...(item.suppliesTerms ?? []), ...hintTerms(card, run.index)];
+          pending = submission(old, "practice", value, attempt, item, run.draft, true);
+          return old;
+        }
+        // A guarded word has feedback but contributes no evidence or round slot.
+        saved.attempts = run.attempts.slice(0, -1);
+        saved.helped = true;
+      }
+      let review = old.review;
+      if (action.type === "retry" && review.round?.lastEventId === run.attempts.at(-1)?.eventId && review.round?.lastEventId) {
+        review = repeatReview(review, card.locale, [item]);
+      }
+      if (saved.helped || saved.exposed) {
+        review = recordExposure(review, { case: item, clock, helped: saved.helped, exposed: saved.exposed });
+      }
+      const updated = writeSlice({ ...old, review }, "practice", value);
+      if (action.type === "consult" || action.type === "lookup" || action.type === "replay") return updated;
+      if (saved.phase !== "prompt") return setPlace(updated, card.locale);
+      if (entered && index === saved.index && old.places[card.locale]?.path === card.path) return updated;
+      return setPlace(updated, card.locale, { path: card.path });
+    }, () => pending);
+  }, [agent, workbook]);
   const runs = useMemo(() => Object.fromEntries(Object.entries(book.current).map(([id, run]) =>
     [id, localRun(book, id, locale, run.index)])), [book, locale]);
   useLayoutEffect(() => {
     for (const [id, run] of Object.entries(runs)) cases.set(id, run.index);
   }, [cases, runs]);
   return <Practice.Provider value={{ runs, dispatch, filters, setFilters, cue, recent }}>{children}</Practice.Provider>;
+}
+
+export function choosePractice(old: Profile, card: CardInfo, index: number) {
+  const book = readSlice(old, "practice", initialBook);
+  const selected = compatible(book, [card]);
+  const next = reducer(selected, { card, index, action: { type: "choose" } });
+  const item = card.cases[index];
+  const run = { ...next.current[card.id], guided: false, revision: card.revision,
+    identity: item.equivalenceId, check: card.id + "-check" };
+  const key = [card.locale, card.id, index].join("/");
+  return writeSlice(old, "practice", { current: { ...book.current, [card.id]: run }, drafts: { ...book.drafts, [key]: run } });
 }
 
 export function usePractice() {

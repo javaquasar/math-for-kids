@@ -3,10 +3,14 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { publication, type Locale, type Workbook, type Solution } from "./publication.ts";
-import { inventorySchema } from "./inventory-schema.ts";
+import { inventorySchema, type reviewInventorySchema } from "./inventory-schema.ts";
 import { projectInventory } from "./inventory.ts";
 import { recallTerms, ruleTitles, termIds, type ReferenceItem } from "../reference-index.ts";
 import type { Resource } from "./read-step.ts";
+
+import { problemRoutes, publishProblems } from "./problem-publication.ts";
+import { withReviewCases } from "./review-cases.ts";
+import { appendSharingReview } from "./sharing-review.ts";
 
 const digest = (source: string) => createHash("sha256").update(source).digest("hex");
 const line = z.string().trim().min(1);
@@ -21,8 +25,8 @@ const translation = z.strictObject({
   study: z.strictObject({ intro: line, reason: line, description: line, condition: line }),
   A: caseText, B: caseText,
 });
-type Inventory = z.infer<typeof inventorySchema>;
-export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource };
+type Inventory = z.infer<typeof reviewInventorySchema>;
+export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource; problems: Resource };
 
 function same(left: unknown, right: unknown, label: string) {
   if (JSON.stringify(left) !== JSON.stringify(right)) throw new Error("Unmatched " + label);
@@ -80,9 +84,11 @@ export function editions(root = "content") {
     return JSON.parse(raw);
   }
   const base = inventorySchema.parse(JSON.parse(bytes("inventory.json")));
+  const expandedBase = withReviewCases(base);
+  const generatedMedia: Record<string, string> = {};
   const english = dictionary.parse(reviewed("interface-en.json"));
   const resources = {} as Record<Locale, Resource>;
-  const routes = new Set([...source.routes, "/reference"]);
+  const routes = new Set([...source.routes, "/reference", ...problemRoutes]);
   function defer(path: string, value: unknown) {
     const body = JSON.stringify(value);
     source.steps[path] = body;
@@ -93,9 +99,12 @@ export function editions(root = "content") {
     const data = locale === "en" ? base : inventorySchema.parse(reviewed("inventory-" + locale + ".json"));
     checkInventory(base, data, locale);
     const book: Workbook = structuredClone(source.workbook);
+    const localized = (path: string, value: unknown) => locale === "en"
+      ? defer(path, value) : defer(path.replace("steps/", "steps/" + locale + "-"), value);
+    const expanded = locale === "en" ? expandedBase : withReviewCases(data);
+    checkInventory(expandedBase, expanded, locale);
+    book.inventory = projectInventory(expanded, localized);
     if (locale !== "en") {
-      const localized = (path: string, value: unknown) => defer(path.replace("steps/", "steps/" + locale + "-"), value);
-      book.inventory = projectInventory(data, localized);
       const copy = translation.parse(reviewed("sharing-" + locale + ".json"));
       same(copy.locale, locale, "Sharing locale");
       book.guide = { ...book.guide, ...copy.guide, locale };
@@ -104,6 +113,7 @@ export function editions(root = "content") {
         picture: { ...book.study.picture, description } };
       for (const prompt of book.prompts) {
         const id = prompt.identity.caseId;
+        if (id !== "A" && id !== "B") throw new Error("Unreviewed source sharing case " + id);
         const text = copy[id];
         same(Object.keys(text.choices).sort(), [...prompt.identity.optionIds].sort(), "C04 choices");
         prompt.identity.locale = locale;
@@ -125,6 +135,7 @@ export function editions(root = "content") {
       book.models.arrays = copyFor(book.models.arrays, labs.models.arrays);
       book.models.digits = copyFor(book.models.digits, labs.models.digits);
     }
+    appendSharingReview(book, locale, source.steps, generatedMedia, defer);
     const entries: ReferenceItem[] = [];
     for (const [i, lesson] of data.lessons.entries()) {
       for (const [j, term] of lesson.terms.entries()) {
@@ -138,8 +149,9 @@ export function editions(root = "content") {
     }
     for (const item of entries) routes.add(item.path);
     const reference = defer("steps/reference-" + locale + ".json", entries);
+    const problems = publishProblems(locale, book, source.steps, generatedMedia, defer);
     resources[locale] = defer("steps/edition-" + locale + ".json",
-      { locale, workbook: book, messages, reference } satisfies Edition);
+      { locale, workbook: book, messages, reference, problems } satisfies Edition);
   }
-  return { ...source, routes: [...routes], resources };
+  return { ...source, routes: [...routes], media: [...source.media, ...Object.keys(generatedMedia)], generatedMedia, resources };
 }

@@ -118,6 +118,15 @@ button {
   line-height: 0.99;
 }
 
+.cover-copy:lang(uk), .cover-copy:lang(ru) {
+  container-type: inline-size;
+}
+
+.cover h1:lang(uk), .cover h1:lang(ru) {
+  font-size: clamp(2.125rem, 16cqi, 4.5rem);
+  line-height: 1.08;
+}
+
 .cover h1 span {
   position: relative;
   isolation: isolate;

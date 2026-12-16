@@ -88,7 +88,7 @@ The [edition builder](../src/content/editions.ts) validates the [W10 review mani
 
 The build emits one verified edition resource per language, a separate local reference index and deferred lesson and card steps. The client verifies the requested bytes against the build digest before committing a change. It keeps reference results and solutions out of the initial prompt. The chooser can report a failed fetch even when the target bundle is unavailable.
 
-In W10 each session runs against one immutable publication. The active case follows the learner across languages. Response drafts are keyed by locale, card and case within that publication. The selected language is the only persistent preference. W11 introduces versioned durable storage.
+In W10 each session runs against one immutable publication. The active case follows the learner across languages. Response drafts are keyed by locale, card and case within that publication. W10 persisted only the selected language. W11 adds [durable learner records](#w11-browser-store).
 
 ## Answer resolution
 
@@ -101,6 +101,16 @@ Test two C06 cases in two revisions and three languages, reusing one case ID acr
 For [Stage 7](problem-practice.md), join the problem revision, check, case, exact locale and ordered context references. Resolve the visible instructions, required figure uses, hint steps, reference IDs, response controls and comparison criteria for the current phase. Keep expected values and later disclosures outside the prompt. Derive the picture filter from meaningful prompt uses, including shared context. A decorative thumbnail cannot satisfy a required reference.
 
 A number uses an explicit input rule and exact expected value. A combined decision has one answer definition covering all controls. A self-assessment needs a reviewed example and ordered reasoning criteria. Store the method and learner's declared choice separately from recorded assistance and the resulting schedule decision. See [the three response examples](problem-practice.md#one-set-and-several-entry-points).
+
+W12 keeps the [W11 browser store](#w11-browser-store). Each Garden club problem has two cases and three language editions. A catalogue hit, collection entry, challenge and direct link all resolve the same problem revision. Save the caller and entry ID separately. Keep the query and response text local to their language.
+
+| Problem | History key for the skill | What to keep across visits |
+| --- | --- | --- |
+| P01 | `division.find-remainder` | Numeric draft, ordered pack and pot uses, and any clue or targeted rule actually shown. |
+| P02 | `division.explain-bound` | Original response or paper declaration, eligibility and help before comparison, comparison phase, any later edits and the explicitly saved rating. |
+| P03 | `factors.verify-pair` | Capacity and fit choice in one draft. For 19 items in a 3 × 6 frame use `C10-A`. For 20 in a 4 × 5 frame use `C10-B`. |
+
+P02 and P03 each resolve the shared context by its own identity and revision. Keep context, figure uses and descriptions in the active edition. Keep the problem ID and check distinct from the associated card. An equivalence ID links exposure across activities. It cannot identify a guided response position on its own.
 
 ### The card a renderer receives
 
@@ -131,6 +141,22 @@ A shared illustration has one asset identity and any number of explicit uses. A 
 **P01 trace.** The [supply and pot figures](problem-practice.md#read-the-problem-with-its-figures) have different roles. Both must resolve before grading. Preserve the use order after a rule detour. The worked distribution belongs only to the explanation. If the second use fails, keep the first figure and draft intact.
 
 **C04 trace.** The unfinished distribution belongs to the prompt. A clue can reference the same neutral drawing with its own description. The explanation orders the original view before the corrected distribution. Removing the second required figure fails validation for that owner, revision, case, locale and phase. A required failure at runtime preserves the draft and blocks grading. See [keeping pictures attached](learning-cards.md#keeping-pictures-attached).
+
+## W11 browser store
+
+W10 saved the confirmed language under `math-for-kids.language` in local storage. W11 retains that key for compatibility. Respect a valid choice on return. A browser suggestion, canceled switch or failed write must never replace it. W10 had no learner database to migrate.
+
+Use Dexie to open `math-for-kids` in the current browser profile. Schema 2 is the first production schema. The following tables store the [logical records](#learner-records) for one local learner.
+
+| Table | Responsibility |
+| --- | --- |
+| `state` | One profile holds the current learning state, including the motion preference, matching drafts, exposure, word cues, mastery, schedules and the guided round. |
+| `pending` | Reserve a response position and retain the original submission while it awaits a confirmed result. |
+| `attempts` | Identify committed outcomes by event ID. Preserve the context and order of each decision for future progress reporting. |
+
+Stage the pending event before applying it. Commit the attempt, updated profile and removal of the pending event together. On reopening, resolve a known event before offering another check. A failed stage can leave only an in-memory response. A failed commit leaves a durable submission to retry. A lost confirmation can be recovered from the committed result.
+
+Exercise upgrades using **synthetic schema 1** records, including a pending submission and retry history. Verify rollback preserves the old data on failure. Keep this compatibility test separate from the W10 language preference check. Never clear learner data during an upgrade or deployment recovery.
 
 ## Learner records
 
@@ -169,4 +195,4 @@ An [achievement](progress-and-motivation.md#achievements) derives from the first
 4. On content change, resolve the saved step by identity. If the meaning changed, use a new target. If a case no longer matches, retain history, explain the change and offer a valid entry without silently applying the old draft.
 5. Before changing the storage schema, document the migration, recovery path and tests against an earlier version. Preserve IDs and history across upgrades.
 
-Use the [attempt diagram](learning-architecture.md#recording-an-attempt) for event order and the [quality checks](quality-assurance.md#verification-matrix) for required failure cases. Use the [proposed calendar rules](spaced-repetition.md#calendar-and-return-dates) and [recovery sequence](spaced-repetition.md#saving-and-recovery) for W11. Reconstruct the queue from these records. A cached list of card IDs cannot override current eligibility.
+Use the [attempt diagram](learning-architecture.md#recording-an-attempt) for event order and the [quality checks](quality-assurance.md#verification-matrix) for required failure cases. Use the [calendar rules](spaced-repetition.md#calendar-and-return-dates) and [recovery sequence](spaced-repetition.md#saving-and-recovery) for W11. Reconstruct the queue from these records. A cached list of card IDs cannot override current eligibility.

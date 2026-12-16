@@ -295,13 +295,22 @@ test("uses picture taps and keyboard cancellation on C05 without filling or eval
   await expect(heading(page, c05A)).toBeVisible();
 });
 
-test("Reset remembers both shown cases and offers guided practice", async ({ page }) => {
+test("Reset remembers all six shown cases and offers guided practice", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(sharingPath);
   const lab = sharingLab(page);
   await exploreC05Quantities(lab);
   await button(lab, "Add one orange").click();
   await expectDistribution(lab, 12, 4, 3, 0);
+  for (const [controls, total, plates, each, loose] of [
+    [["Add one orange", "Add one orange"], 14, 4, 3, 2],
+    [["Remove one orange", "Remove one plate"], 13, 3, 4, 1],
+    [["Add one orange", "Add one orange", "Add one orange"], 16, 3, 5, 1],
+    [["Add one plate", "Add one plate"], 16, 5, 3, 1],
+  ] as const) {
+    for (const control of controls) await button(lab, control).press("Enter");
+    await expectDistribution(lab, total, plates, each, loose);
+  }
   await button(lab, "Reset").click();
   await expectDistribution(lab, 14, 3, 4, 2);
   await expect(lab.getByRole("link", { name: "Try a fresh card" })).toHaveCount(0);

@@ -105,6 +105,62 @@ W10 exercises QA09 on the [three-language preview](language-selection.md#working
 
 The project agents reviewed the wording and mathematics for development. Browser accessibility trees and touch emulation do not establish actual speech output or classroom understanding. Native-speaker pilot sign-off, real assistive technology, physical devices and observation with children remain open. Cross-reload learning history and failed attempt writes belong to W11.
 
+## Review and recovery
+
+W11 covers QA10 and QA11. Use [the Stage 6 scenarios](spaced-repetition.md#acceptance-checks) as expected results. Capture the policy version, starting records, clock and time zone with each decision. Keep synthetic fixtures, local browser results and hosted checks distinct.
+
+| Check | Evidence to collect |
+| --- | --- |
+| Shared queue | Compare Today and Review in the same profile. Resolve a pending save before resume, then offer due reviews in date order. Check ties, a blocked edition, no history and nothing due. Retain the full catalogue. Opening either view must never spend a slot. |
+| Calendar | Reproduce the [dated journey](spaced-repetition.md#worked-learner-journey). Check early and late work, an assisted answer, a miss, the 30-day plateau, midnight, a daylight-saving boundary and travel. Recover a delayed write using its original study date. |
+| Round and retry | Rank eight due skills ahead of new work. Stop at six committed answers or earlier by choice. With no reviews, offer at most two new skills. Pause and reload after one intervening skill. A second distinct skill permits one automatic fresh retry. A repeat save adds nothing. Test another miss on the last answer. |
+| Language and recall | Supply a word, switch languages and return. A new round cannot clear the [word cue](spaced-repetition.md#protecting-recall). Check two distinct qualifying skills in that language and the next-day alternative. Keep a shared mathematics case assisted across equivalent editions. |
+| Fresh cases | Inspect the actual published pool per skill and language. Allow for a first check, one fresh retry and four later reviews beyond teaching. Use a fresh case for early practice and verify that it cannot be reused independently when due. Exhaust the pool, preserve the date and restore availability with a new reviewed group. |
+| Save boundaries | Fail before staging, during commit and after commit. Verify the in-memory warning, recoverable pending event and known result respectively. Race two tabs at one position. Inspect one attempt, one schedule change and at most one consumed slot. A deliberate resubmission uses a new ID. |
+| Compatibility | Retain a confirmed W10 language. Separately upgrade a [synthetic schema 1 profile](data-model.md#w11-browser-store) with pending work. Check a failed upgrade without clearing history. Verify that a stale tab cannot replace newer progress. |
+
+Use the packaged client for reload, keyboard, touch and narrow-layout checks. Report actual results, unsupported modes and case shortages explicitly. Browser emulation cannot establish whether children understand the return dates or find the pace manageable.
+
+### W11 local evidence
+
+The [calendar tests](../tests/unit/review.test.ts) exercise policy 1 with a controlled clock. The [case inventory](../tests/unit/review-cases.test.ts) checks six distinct groups per skill, 90 cases per edition and eight new C04 images. No collection sources are used.
+
+The packaged Chromium checks cover the following paths.
+
+- [Progress and recovery](../tests/e2e/progress.spec.ts) aborts native writes before staging and during commit, reloads at commit, races two tabs, retries one event, and checks migration rollback. It also checks the assisted C04 date and the early C05 answer followed by an independent due answer.
+- [Review rounds](../tests/e2e/review-round.spec.ts) preserves a C12 miss and a C05 draft across a synthetic schema upgrade. Pausing and reloading before C06 keeps the original round. The fresh C12 retry appears after the second distinct intervening skill. The suite also checks a retired C04 revision and a Ukrainian prompt that supplies the C15 term.
+- The [working Today screens](spaced-repetition.md#working-today-screens) were captured with synthetic data. At 320, 360, 768 and 944 CSS px the review queue fit the viewport at normal and double text size. A separate local run exercised the Pages smoke script against the packaged preview with the local revision marker.
+
+No device sync, classroom observation, physical-device testing or screen-reader listening session is implied. Assess pilot pacing with children before extending the review horizon.
+
+## Practice and Challenges
+
+W12 covers QA12 with the original [Garden club set](problem-practice.md#garden-club-walkthrough). Run the [Stage 7 scenarios](problem-practice.md#acceptance-checks) in Ukrainian, Russian and English. Record the revision, locale, entry route, case and starting history for each trial.
+
+| Check | Expected result |
+| --- | --- |
+| Catalogue and set | English **seeds** finds P01 and P02 only. A solution-only word finds nothing. Opening the full set restores all three entries. Check the local query, filters, order, scroll and return focus. |
+| Deferred material | Verify both cases of each problem in each edition. Open P02 and P03 directly and inspect the shared context once per view. Reject stale, missing or foreign uses. A failed required figure blocks assessment and keeps the response until retry. |
+| P01 | Check figure order and zoom focus. Enter 3 without submitting, read R2, return, enter 2 and submit. Expect one assisted result on the remainder skill. Check blank, malformed, long and padded counts separately from a valid zero. |
+| P02 | Resume a set draft through Challenges. Compare typed and paper work. Test cancel, all three ratings, prior help and edits after comparison. Only explicit confirmation records one self-assessment. Inspect the declared choice, recorded help and effective outcome separately. |
+| P03 | Test the capacity and fit controls together. A 3 × 6 frame holds 18. For supplies of 17, 18 and 19 the fit decisions are No, Yes and No. Missing input creates no attempt. A wrong pair contributes one miss. |
+| Shared history | Reveal C10 A before P03 A and repeat with B. Preserve assistance across languages and reloads. Practice must leave an open guided round's budget unchanged. Retry a delayed save under its original event ID and attempted language. |
+
+Check the six static entries under the project prefix, including refresh. Record keyboard and touch outcomes, figure reading order, 200% text and 320, 360, 768 and 944 CSS px layouts. Keep real-device, screen reader and learner observations separate from browser emulation.
+
+### W12 local evidence
+
+The [publication checks](../tests/unit/problem-publication.test.ts) verify the six authored cases per edition, including the shared context, figure order, labels, dependencies and asset hashes. The [problem checks](../tests/unit/problems.test.ts) cover exact counts, self-assessment, combined decisions, search and challenge selection. The [Chromium scenarios](../tests/e2e/garden-practice.spec.ts) exercise the packaged routes, keyboard return, picture recovery and zoom, language changes, shared C10 assistance and recovery after an interrupted submission.
+
+These screenshots show the packaged English client with synthetic input. The first example keeps both seed packs before the pots. The second keeps the learner's response visible during comparison.
+
+| Practice | A problem in the set |
+| --- | --- |
+| [Browse the three tasks](assets/w12/catalogue.png) | [Read the two figures in order](assets/w12/five-pots.png) |
+| [Compare a written explanation](assets/w12/compare.png) | [Read a hint at 360 CSS px](assets/w12/phone.png) |
+
+Browser checks use local test profiles. They do not measure learning outcomes or replace observation with children and assistive technology.
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.

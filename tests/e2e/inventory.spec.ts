@@ -184,7 +184,7 @@ test("C05 distinguishes blank and fractional input from zero and preserves a zer
   await promptOnly(page);
   await check.press("Enter");
   await expect(heading(page, "You got it!")).toBeVisible();
-  await expect(button(page, "Try another")).toHaveCount(0);
+  await expect(button(page, "Try another")).toBeVisible();
 });
 
 test("C10 retains the completed part, gives partial feedback and offers a fresh independent pair", async ({ page }) => {

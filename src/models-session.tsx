@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { useSaved } from "./learner";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
 import { useLanguage } from "./language";
 import { arrange, type Rectangle } from "./math/arrays";
@@ -28,15 +29,15 @@ export function startDigits(start: ModelContent["digits"]): DigitState {
 
 function useSessionState() {
   const { locale, workbook: { models } } = useLanguage();
-  const [array, setArray] = useState(() => startArray(models.arrays));
-  const [number, setNumber] = useState(() => startDigits(models.digits));
-  const [seen, setSeen] = useState<ReadonlySet<string>>(new Set());
-  const [words, setWords] = useState<Record<string, ReadonlySet<string>>>({});
+  const [array, setArray] = useSaved("array", () => startArray(models.arrays));
+  const [number, setNumber] = useSaved("number", () => startDigits(models.digits));
+  const [seen, setSeen] = useSaved<ReadonlySet<string>>("seen", new Set());
+  const [words, setWords] = useSaved<Record<string, ReadonlySet<string>>>("words", {});
   const remember = useCallback((keys: string[]) => {
     setSeen(old => keys.every(key => old.has(key)) ? old : new Set([...old, ...keys]));
     setWords(old => keys.every(key => old[locale]?.has(key)) ? old
       : { ...old, [locale]: new Set([...(old[locale] ?? []), ...keys]) });
-  }, [locale]);
+  }, [locale, setSeen, setWords]);
   return { array, setArray, number, setNumber, seen, wordViews: words[locale] ?? new Set<string>(), remember };
 }
 

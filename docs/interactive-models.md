@@ -38,7 +38,7 @@ On C05 the child can move oranges and undo a move. The learner supplies the numb
 
 ## Working Arrays and Digits labs
 
-W09 uses the same lesson addresses, notes and review cards. These screenshots show the packaged English client. Explore freely, then use **Try a fresh card**. The app remembers displayed examples until reload, including after Reset. If both cases have been shown, it offers **Practise with help**. A started card keeps its existing case and response.
+W09 uses the same lesson addresses, notes and review cards. These screenshots show the packaged English client. Explore freely, then use **Try a fresh card**. W11 preserves exposure to worked examples across Reset and reload. If no fresh case remains, offer guided practice and keep any due date. A started card keeps its existing case and response.
 
 ### Explore the tiles
 

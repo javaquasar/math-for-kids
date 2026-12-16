@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { solveExample, validateScene } from "../math/static.ts";
-import { inventorySchema, type Solution } from "./inventory-schema.ts";
+import { inventorySchema, type reviewInventorySchema, type Solution } from "./inventory-schema.ts";
 
 // Fixed curriculum contract. Published labels and quantities may change independently.
 const targets = [
@@ -108,7 +108,7 @@ export function publishInventory(root: string, defer: Defer) {
   return projectInventory(data, defer);
 }
 
-export function projectInventory(data: z.infer<typeof inventorySchema>, defer: Defer) {
+export function projectInventory(data: z.infer<typeof reviewInventorySchema>, defer: Defer) {
   const lessons = data.lessons.map(({ id, title, caption, step, ...notes }) => ({
     id, title, caption, path: `/learn/${id}/${step}`, notes: defer(`steps/${id}-notes.json`, notes),
   }));
