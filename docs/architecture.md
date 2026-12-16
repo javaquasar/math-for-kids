@@ -124,8 +124,8 @@ The [Stage 4 specification](interactive-models.md) defines [model responsibiliti
 | Model | Learner action | Scope |
 | --- | --- | --- |
 | DivisionModel | Distribute objects among equal groups. Change the total or group count and watch the remainder change. | [W08](#interactive-sharing) |
-| FactorPairModel | Rearrange a fixed number of tiles into complete rectangular arrays and compare the side lengths. | Pilot |
-| DivisibilityModel | Change a digit and compare the digit sum with the divisibility test for 3. | Pilot |
+| FactorPairModel | Arrange tiles in equal rows, turn a complete array and test a proposed rectangle. | [W09](#arrays-and-digits) |
+| DivisibilityModel | Change one place and compare the number and its digit sum in groups of three. | [W09](#arrays-and-digits) |
 | NumberLine | Move a point and compare positions or distances. | Later candidate |
 | FractionModel | Change the partition of a whole and compare shaded parts. | Later candidate |
 | GeometryGrid | Resize a rectangle and compare its area with the count of unit squares. | Later candidate |
@@ -149,6 +149,27 @@ When the total rises from 14 to 15, the new orange joins the two loose ones for 
 Apply [C05 visibility](interactive-models.md#card-visibility) before rendering visuals, labels, control states or announcements. The child can inspect the loose objects and individual plates. Keep the computed result and completed equation out of the independent prompt.
 
 Seeing a completed lesson example can affect eligibility without creating an attempt. For `division.find-remainder`, match the total and plate count to the [case equivalence group](data-model.md#learner-records). A demonstration of 12 oranges on three plates leaves the four-plate case unseen. Showing 12 on four plates exposes C05 B, even if the learner later resets or leaves the model. Preserve this distinction in memory until reload. W11 adds durable history.
+
+### Arrays and Digits
+
+The [W09 walkthrough](implementation-roadmap.md#arrays-and-digits) uses the same separation between lesson exploration and card responses as Sharing. The Math Engine supplies exact results. The session keeps the selected controls, the last completed change and the earlier view for comparison. The displayed picture, equation and spoken summary must describe the same quantities.
+
+**Arrays.** Keep the [two questions about fit](interactive-models.md#two-questions-about-fit) separate.
+
+| Question | Fixed quantities | Result |
+| --- | --- | --- |
+| How can I arrange these tiles? | Once the child chooses **Arrange**, use the selected supply and row count. The supply ranges from 1 to 36 and the row count from 1 to the supply. | Find the longest equal rows and show any spare tiles. Allow a turn only when every tile fits. Count a pair and its rotation once, including a square. |
+| Does this frame fit exactly? | Keep the proposed sides fixed as the supply changes. Both sides are positive whole numbers and the frame has at most 36 places. | Compare the supply with the product. A smaller supply leaves gaps. A larger supply leaves spares. Only equality gives an exact fit. |
+
+Pending changes to the supply or rows leave the committed arrangement in view. A turn swaps its dimensions. The list of factor pairs uses the smaller side first. A 36-tile square contributes the single pair 6 × 6.
+
+**Digits.** Start at 132. Choosing hundreds, tens or ones selects a place. A keypad action changes just that digit. Choosing the existing digit leaves the comparison intact. Keep internal zeros in the addition. When the hundreds digit of 112 becomes zero, describe the place change and display 12. Keep all places selectable even at zero.
+
+For 142, the number makes 47 groups of three and leaves one. Its digit sum, 7, makes two groups and also leaves one. Keep the two group counts distinct when explaining [the test for three](interactive-models.md#divisibility-model).
+
+**Independent work.** C10 and C12 keep the original givens fixed. Manual marks and moves belong to the draft. They never submit a response. Apply [card visibility](interactive-models.md#card-visibility) to every channel, including button states and speech. On C10 withhold the computed product, the gap or spare count and the fit decision. On C12 withhold the sum and divisibility verdict. C15 shows the sum because the child must recall its name.
+
+When a lesson shows the solution to a matching case, retain that exposure in memory. Match C10 by the tile supply and both dimensions, allowing a turn. Match C12 by the original numeral. Two different numerals can have the same sum and still require different work. Preserve prior help when returning to an unfinished card. If no unseen case remains, offer guided practice or a return.
 
 ### Visual and interaction guidelines
 
@@ -259,7 +280,7 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
-The sequence below describes the full pilot. Through W08, the English preview keeps attempts, help and model state in memory. W09 adds the rectangle and digit models, W10 adds language switching and W11 introduces the storage transaction and review calendar.
+The sequence below describes the full pilot. Through W09, the English preview keeps attempts, help and state for all three models in memory. W10 adds language switching and W11 introduces the storage transaction and review calendar.
 
 1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.

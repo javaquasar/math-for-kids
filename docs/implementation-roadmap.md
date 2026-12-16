@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Use this sequence for authorized implementation work. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. W01 includes the cover, static client, tests and [delivery workflow](../.github/workflows/delivery.yml). Consult the corresponding Actions run for CI, deployment and hosted evidence. W02 provides [shared controls and a working preview](design-system.md#working-preview). W03 validates the [Sharing package](data-model.md#sharing-package) with [QA03 cases](quality-assurance.md#content-integrity). W04 implements the [five preview routes](information-architecture.md#published-walkthrough) and [QA04 verification](quality-assurance.md#navigation-and-recovery). W05 adds [interactive C04](learning-cards.md#working-c04-card), the R2 route and [QA05 and QA06 A checks](quality-assurance.md#interactive-card). W06 completes the [first-lesson audit](quality-assurance.md#first-lesson-audit) for this preview. W07 extends the English preview to the [full card inventory](#english-card-inventory). W08 adds [interactive sharing](#interactive-sharing) and the C05 workspace. W09–W15 remain pending.
+Use this sequence for authorized implementation work. The [implementation plan](implementation-plan.md) defines the nine product milestones. The work items below divide those milestones into smaller changes. Their order expresses dependencies, not permission to start development or import material. W01 includes the cover, static client, tests and [delivery workflow](../.github/workflows/delivery.yml). Consult the corresponding Actions run for CI, deployment and hosted evidence. W02 provides [shared controls and a working preview](design-system.md#working-preview). W03 validates the [Sharing package](data-model.md#sharing-package) with [QA03 cases](quality-assurance.md#content-integrity). W04 implements the [five preview routes](information-architecture.md#published-walkthrough) and [QA04 verification](quality-assurance.md#navigation-and-recovery). W05 adds [interactive C04](learning-cards.md#working-c04-card), the R2 route and [QA05 and QA06 A checks](quality-assurance.md#interactive-card). W06 completes the [first-lesson audit](quality-assurance.md#first-lesson-audit) for this preview. W07 extends the English preview to the [full card inventory](#english-card-inventory). W08 adds [interactive sharing](#interactive-sharing) and the C05 workspace. W09 adds the [Arrays and Digits models](#arrays-and-digits) and manual work on C10 and C12. W10–W15 remain pending.
 
 Use [project roles](implementation-agents.md) for a team assignment and the [readiness review](implementation-readiness.md) for design decisions and remaining gates.
 
@@ -58,13 +58,33 @@ W08 builds on the W07 English inventory. Keep the existing `/learn/sharing/anoth
 
 Retain the W07 checks for help, missing input and a valid zero. W09 covers the remaining QA07 models, QA06 C and QA08. W10 covers language changes. W11 covers durable exposure and scheduling.
 
+## Arrays and Digits
+
+W09 extends the W08 model behavior on two existing lesson routes. Keep the [English card IDs](#english-card-inventory) and the original quantities when a child works on a check. Compare, Replay and Reset affect the model. Only submitting a complete response can create an attempt.
+
+| Route | Walkthrough | Expected observation |
+| --- | --- | --- |
+| `/learn/arrays/rows-and-tiles/` | Arrange 18 tiles in three rows. Turn the array, then propose four rows. | Three by six and six by three give one factor pair. Pending changes leave the last picture intact until **Arrange**. Four rows of four leave two tiles outside. |
+| Same lesson, proposed frame | Keep a 3 × 6 frame. Try 17, 18 and 19 tiles. | The frame always has 18 places. Show one gap, an exact fit and one spare respectively. |
+| `/review/C10/` | Work on the proposed frame. Omit the product, then omit the fit choice. | Keep the other field, focus the missing control and record no attempt. One complete submission checks `factors.verify-pair` once. |
+| `/learn/digits/adding-digits/` | Change 132 to 142 and then 162 using the tens place. Compare 112 with 12. | The first three sums are 6, 7 and 9. Removing one hundred leaves the tens and ones in place. |
+| `/review/C12/` | Add all digits of a fixed numeral, including an internal zero. | Manual work leaves the answer for the child to supply. A complete submission checks only `digit-sum.compute`. |
+
+Use the [verification matrix](quality-assurance.md#verification-matrix) and [model checks](interactive-models.md#acceptance-checks) to record evidence.
+
+- **QA06 C** repeats the C05 blank and zero cases and both incomplete C10 responses with keyboard controls. Verify the three fixed-frame outcomes independently of the exploration view.
+- **QA07** covers 666 valid supply and row combinations and all 1,000 numerals. Check that two turns restore the array, a square counts once and the number and its digit sum leave the same remainder on division by three. Exercise rapid edits, replay, reset, narrow layouts and reduced motion. A worked example stays ineligible for independent credit after a reset.
+- **QA08** compares all 15 prompts with their explanations against the [visibility table](interactive-models.md#card-visibility). Inspect text, diagrams, controls and announcements using keyboard, touch, grayscale, reduced motion and a screen reader. Record any untested modes. A settled change should be announced once.
+
+Language switching and the reference library belong to W10. W11 adds durable history and scheduling.
+
 ## Extend the pilot
 
 | ID | Depends on | Work and boundary | Exit evidence |
 | --- | --- | --- | --- |
 | W07 | W06 | Cover all seven patterns in the [English card inventory](#english-card-inventory). Validate ten term meanings, five rules and fifteen card IDs. | QA03 and applicable QA05 behavior across the inventory, QA06 A and B including C05 and C10. Test a new case after disclosure. |
 | W08 | W07 | Add [interactive sharing](#interactive-sharing) to Learn and manual moves to C05. Share exact calculations across notation, speech and grading. | QA07 for division. Verify conservation, the remainder bound, reset and interrupted input. After exploration, only an unseen case can earn independent credit. |
-| W09 | W08 | Add rectangle arrangement, proposed-frame verification and digit changes. Apply the [visibility table](interactive-models.md#card-visibility) to every card. | QA06 C, QA07 and QA08. Verify missing tiles, internal zeros, still views and keyboard alternatives. |
+| W09 | W08 | Add [Arrays and Digits](#arrays-and-digits), including fixed-frame checks and changes to a selected place. Apply the [visibility table](interactive-models.md#card-visibility) to every card. | QA06 C, QA07 and QA08. Verify missing tiles, internal zeros, still views and keyboard alternatives. |
 | W10 | W07, W09 | Complete all three reviewed editions. Connect [language selection](language-selection.md), the reference library and details, Settings and session drafts. Separate term histories and protect shared mathematics evidence. | QA09. Exercise first use, six switch directions, glossary disclosure, missing editions and cancellation. Require all 45 card variants in CI. |
 | W11 | W10 | Connect Today and Review to [one queue](spaced-repetition.md#building-the-queue). Confirm the [pilot settings](spaced-repetition.md#pilot-settings). Persist language and motion preferences, drafts, equivalent case exposure, recent word cues, rounds and review decisions, including the [original eligibility and event order](data-model.md#learner-records) needed by W13. | QA10 and QA11. Match the dated journey, verify language-specific retries and [recover one submission](spaced-repetition.md#saving-and-recovery) across tabs and reloads. Test recovery with the previous supported browser store. |
 | W12 | W11 | Build [Practice and Challenges](problem-practice.md) from new examples. Connect filtered sets, ordered figures, help, exact counts, combined decisions and self-assessment. | QA12. Restore P01 after a missing figure and rule visit. Reopen P02 through Challenges. Submit one combined P03 result. Verify [the full scenarios](problem-practice.md#acceptance-checks). |

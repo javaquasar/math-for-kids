@@ -1,3 +1,4 @@
+import { modelKeys } from "../learning/model-exposure.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -118,6 +119,7 @@ export function publishInventory(root: string, defer: Defer) {
       return {
         caseId: item.id, equivalenceId: item.equivalenceId,
         // A completed exploration matches the original givens, never the typed answer.
+        ...(lesson === "sharing" ? {} : { modelKeys: modelKeys(item.scenes) }),
         distribution: id === "C05" && item.scenes[0].kind === "sharing"
           ? item.scenes[0].outside + "/" + item.scenes[0].plates : undefined,
         prompt: defer(prefix + "-prompt.json", { question: item.question, scenes: item.scenes, choices: item.choices }),

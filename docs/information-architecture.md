@@ -11,10 +11,10 @@ W07 provides 22 English destinations under the [project prefix](deployment.md#pa
 | [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons | Cover |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
 | [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and **Try one** for C04 | Topic |
-| [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Count rows and columns, study four terms and two rules, then try C07–C11 | Learn |
-| [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Compare 105 and 115, study two terms and the test for three, then try C12–C15 | Learn |
+| [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Arrange tiles, verify a frame and open C10 from the lab. Study four terms and two rules or try C07–C11 | Learn |
+| [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Change one place and open C12 from the lab. Compare 105 and 115, study two terms and the test for three or try C12–C15 | Learn |
 | [Review](https://javaquasar.github.io/math-for-kids/review/) | Fifteen numbered cards grouped by lesson, available in any order | Cover |
-| [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, an explicit check, optional help and a second case when available | Review |
+| [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Two checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 
@@ -32,6 +32,10 @@ flowchart LR
     Review --> C04
     Review --> Cards[Other review cards]
     Sharing --> Cards
+    Arrays -->|Arrays lab| C10
+    C10 -->|Return to the same frame| Arrays
+    Digits -->|Digits lab| C12
+    C12 -->|Return to the same numeral| Digits
     Arrays --> Cards
     Digits --> Cards
     Cards -->|See the lesson| Notes[Matching lesson]

@@ -1,3 +1,5 @@
+import { models, useModels } from "./models-session";
+import { disclosed } from "./learning/model-exposure";
 import { useLocation } from "react-router";
 import { copy, useDivision } from "./division-session";
 import { DivisionEquation } from "./division-lab";
@@ -18,8 +20,10 @@ type Props = { card: CardInfo; lesson: LessonInfo };
 export function PracticeCard({ card, lesson }: Props) {
   const { runs } = usePractice();
   const { lab } = useDivision();
+  const { seen } = useModels();
   const fresh = useLocation().state?.fresh === true;
-  const eligible = fresh ? card.cases.findIndex(c => c.distribution && !lab.seen.has(c.distribution)) : 0;
+  const eligible = fresh ? card.cases.findIndex(c => c.distribution
+    ? !lab.seen.has(c.distribution) : !disclosed(c.modelKeys, seen)) : 0;
   const index = runs[card.id]?.index ?? Math.max(0, eligible);
   const item = card.cases[index];
   return <Step<Prompt> file={item.prompt}>{prompt =>
@@ -37,6 +41,7 @@ const titles = {
 
 function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; start: number }) {
   const { lab } = useDivision();
+  const { seen } = useModels();
   const { runs, dispatch } = usePractice();
   const run = runs[card.id] ?? { ...initialRun, index: start };
   const { phase, index, draft, solution, replay, clueOpen } = run;
@@ -116,7 +121,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else dispatch({ ...event, action: {
           type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
-          explored: !!item.distribution && lab.seen.has(item.distribution),
+          explored: item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen),
         } });
       }
     } catch {
@@ -136,6 +141,10 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
     dispatch({ ...event, action: { type: "retry" } });
   }
 
+  const scratch = card.id === "C10" && prompt.scenes[0].kind === "frame"
+    ? { instruction: models.arrays.mark, labels: Array.from({ length: prompt.scenes[0].rows }, (_, i) => "Row " + (i + 1)) }
+    : card.id === "C12" && prompt.scenes[0].kind === "digits"
+      ? { instruction: models.digits.mark, labels: [...prompt.scenes[0].numeral] } : null;
   const solved = run.outcome && run.outcome !== "miss";
   const scenes = result?.scenes ?? prompt.scenes;
   const [given] = prompt.scenes;
@@ -183,6 +192,16 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
             onSelect: choice => edit("choice", choice),
           } : undefined} />
         </div>)}
+        {scratch && phase === "prompt" && <section className="model-scratch" aria-label="My working">
+          <p>{scratch.instruction}</p>
+          <div className="division-actions">
+            {scratch.labels.map((label, position) => <Button key={position} variant="secondary"
+              disabled={busy} aria-pressed={run.marks.includes(position)}
+              onClick={() => dispatch({ ...event, action: { type: "mark", position } })}>{label}</Button>)}
+            <Button disabled={busy} variant="quiet" onClick={() =>
+              dispatch({ ...event, action: { type: "mark" } })}>Clear marks</Button>
+          </div>
+        </section>}
         {card.id === "C03" && !result && scenes[0].kind === "sharing" &&
           <p className="practice-equation">? = {scenes[0].plates} × {scenes[0].each} + {scenes[0].outside}</p>}
         {!solvedBoard && result?.equation && <p className="practice-equation">{result.equation}</p>}

@@ -1,0 +1,31 @@
+{
+  "id": "arrays-and-digits",
+  "locale": "en",
+  "revision": 1,
+  "arrays": {
+    "card": "C10",
+    "supply": 18,
+    "rows": 3,
+    "columns": 6,
+    "turn": "Turn the rectangle. Do you get a new pair or the same pair?",
+    "tryRows": "Try 4 rows with 18 tiles. Where do the extra tiles go?",
+    "frame": "Keep a 3 × 6 frame. What happens with 17, 18 or 19 tiles?",
+    "exact": "Every place is full and no tiles are left outside.",
+    "spare": "Some tiles are outside the rectangle. Try another row count to use them all.",
+    "missing": "Each empty place needs one more tile.",
+    "same": "The sides changed places. It is still the same factor pair.",
+    "mark": "Mark one row at a time as you count. The marks are just for you."
+  },
+  "digits": {
+    "card": "C12",
+    "value": 132,
+    "place": "tens",
+    "first": "Change the tens digit to 4. Will the new number still divide evenly by 3?",
+    "next": "Keep the 1 and the 2. Which other tens digit makes the number divisible by 3?",
+    "tryThree": "Try 132 and 162. What changes when the tens digit goes up by 3?",
+    "free": "Change one digit. Can you make the sum divisible by 3?",
+    "rule": "If the digit sum divides evenly by 3, so does the number.",
+    "same": "The last digit stayed the same. Look at the sums.",
+    "mark": "Touch or select each digit as you add it. Remember to include zero."
+  }
+}

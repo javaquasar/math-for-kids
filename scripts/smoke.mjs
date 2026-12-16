@@ -61,13 +61,13 @@ try {
           }
         }
       }
-      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json", "content/inventory.json", "content/division.json", "content/division-review.json"]) {
+      for (const path of ["review/unknown/", "media/c.svg", "content/sharing.json", "content/inventory.json", "content/division.json", "content/division-review.json", "content/models.json", "content/models-review.json"]) {
         const response = await page.request.get(new URL(path, site).href, { timeout: 10000 });
         assert.equal(response.status(), 404, path);
       }
       assert.equal(await page.getByRole("radio").count(), 2);
       assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
-      for (const id of ["C05", "C10", "C15"]) {
+      for (const id of ["C05", "C10", "C12", "C15"]) {
         const response = await page.goto(new URL("review/" + id + "/", site).href, { timeout: 15000 });
         assert.equal(response?.status(), 200);
         const field = page.getByRole("textbox");
@@ -79,6 +79,18 @@ try {
         }
         assert.equal(await page.getByRole("radio", { checked: true }).count(), 0);
         assert.equal(await page.locator("main .card-diagram").count(), 1);
+      }
+      for (const [path, name, action, result, initial] of [
+        ["learn/arrays/rows-and-tiles/", "Arrays lab", "Turn array", "6 rows of 3", "3 rows of 6"],
+        ["learn/digits/adding-digits/", "Digits lab", "4", "47 groups of 3", "132 is divisible by 3"],
+      ]) {
+        const response = await page.goto(new URL(path, site).href, { timeout: 15000 });
+        assert.equal(response?.status(), 200);
+        const lab = page.getByRole("region", { name, exact: true });
+        await lab.getByRole("button", { name: action, exact: true }).click({ timeout: 10000 });
+        await lab.getByRole("status").filter({ hasText: result }).waitFor({ timeout: 5000 });
+        await lab.getByRole("button", { name: "Reset" }).click();
+        await lab.getByRole("status").filter({ hasText: initial }).waitFor({ timeout: 5000 });
       }
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);

@@ -1,3 +1,4 @@
+import { loadModels } from "./models.ts";
 import { loadDivision } from "./division.ts";
 import { createHash } from "node:crypto";
 import { publishInventory } from "./inventory.ts";
@@ -65,7 +66,7 @@ export function publication(root = "content") {
 
   const inventory = publishInventory(root, defer);
   const workbook = {
-    paths, guide, prompts, inventory, division: loadDivision(root),
+    paths, guide, prompts, inventory, division: loadDivision(root), models: loadModels(root),
     study: {
       intro: intro.text, reason: reason.text, picture: picture(study.illustrations[0]),
       rule: pkg.rule.statement, condition: pkg.rule.condition,

@@ -1,3 +1,4 @@
+import { ArraysLab, DigitsLab } from "../models-lab";
 import { DivisionLab } from "../division-lab";
 import { PracticeCard } from "../practice-card";
 import { usePractice, type LessonInfo } from "../practice-session";
@@ -168,6 +169,8 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
     }
   }, [runs, dispatch, lesson.id]);
   return <>
+    {lesson.id === "arrays" && <ArraysLab />}
+    {lesson.id === "digits" && <DigitsLab />}
     {lesson.path !== paths.lesson && <div className="journey-split">
       <div className="practice-figures">
         {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
@@ -286,7 +289,7 @@ export default function WorkbookPage() {
           <PageLink id="back" className="journey-back" to={screen.parent} back>
             <Icon name="back" />Back to {screen.label}
           </PageLink>
-          {(activeCard || path === paths.lesson) && <Pause />}
+          {(activeCard || inventory.lessons.some(lesson => lesson.path === path)) && <Pause />}
         </div>
         {screen.page}
       </main>
