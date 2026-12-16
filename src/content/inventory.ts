@@ -45,6 +45,7 @@ const studyFigures = [
 
 export function validateInventory(value: unknown) {
   const data = inventorySchema.parse(value);
+  expectSame([data.locale, data.releaseId], ["en", "practice-en-v1"], "English inventory");
   for (const [i, lesson] of data.lessons.entries()) {
     expectSame([lesson.id, lesson.step, lesson.terms.map(t => t.name), lesson.rules.map(r => r.id)],
       lessons[i], "Terms and rules for " + lesson.id);
@@ -104,6 +105,10 @@ export function publishInventory(root: string, defer: Defer) {
   if (createHash("sha256").update(source).digest("hex") !== manifest.sha256) {
     throw new Error("inventory.json differs from its reviewed English edition");
   }
+  return projectInventory(data, defer);
+}
+
+export function projectInventory(data: z.infer<typeof inventorySchema>, defer: Defer) {
   const lessons = data.lessons.map(({ id, title, caption, step, ...notes }) => ({
     id, title, caption, path: `/learn/${id}/${step}`, notes: defer(`steps/${id}-notes.json`, notes),
   }));

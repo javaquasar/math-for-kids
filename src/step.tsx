@@ -1,6 +1,13 @@
+import { useLanguage } from "./language";
 import { useEffect, useState, type ReactNode } from "react";
 import { readStep, type Resource } from "./content/read-step";
 import { Button } from "./ui";
+
+export async function prepareStep<T>(file: Resource, signal: AbortSignal) {
+  const value = await readStep<T>(file, signal);
+  if (!signal.aborted) verified.set(file.sha256, value);
+  return value;
+}
 
 // Cache verified, immutable teaching content only. A return can restore focus synchronously.
 const verified = new Map<string, unknown>();
@@ -9,6 +16,7 @@ export function Step<T>({ file, children }: { file: Resource; children: (value: 
 }
 
 function Load<T>({ file, children }: { file: Resource; children: (value: T) => ReactNode }) {
+  const { t } = useLanguage();
   const [payload, setPayload] = useState(() => verified.get(file.sha256) as T | undefined);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -23,9 +31,9 @@ function Load<T>({ file, children }: { file: Resource; children: (value: T) => R
   }, [file, failed, payload]);
 
   if (failed) return <div className="picture-error" role="alert">
-    <p>This step couldn’t load. You can try again.</p>
-    <Button onClick={() => setFailed(false)}>Try loading again</Button>
+    <p>{t("This step couldn’t load. You can try again.")}</p>
+    <Button onClick={() => setFailed(false)}>{t("Try loading again")}</Button>
   </div>;
-  if (payload === undefined) return <p role="status">Opening the next step…</p>;
+  if (payload === undefined) return <p role="status">{t("Opening the next step…")}</p>;
   return children(payload);
 }

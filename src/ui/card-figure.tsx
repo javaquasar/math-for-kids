@@ -2,6 +2,7 @@ import { useId } from "react";
 import "./card-figure.css";
 
 import type { Scene } from "../content/inventory-schema";
+import { useLanguage } from "../language";
 
 type Regions = {
   selected: string | null;
@@ -22,20 +23,17 @@ const orangePositions = [
   [[-14, -12], [14, -12], [0, 1], [-14, 14], [14, 14]],
 ];
 
-function count(value: number, noun: string) {
-  return `${value} ${noun}${value === 1 ? "" : "s"}`;
-}
-
 function SharingFigure({ scene, regions }: {
   scene: Extract<Scene, { kind: "sharing" }>;
   regions?: Regions;
 }) {
+  const { t } = useLanguage();
   const orange = "#" + useId();
   const { plates, each, outside } = scene;
   const plateDescription = each === 0
-    ? count(plates, "empty plate")
-    : `${count(plates, "plate")} with ${count(each, "orange")} on each`;
-  const description = `${plateDescription}. ${count(outside, "loose orange")}.`;
+    ? t("labEmptyPlateCount", { count: plates })
+    : t("labPlateScene", { plates: t("labPlateCount", { count: plates }), oranges: t("labOrangeCount", { count: each }) });
+  const description = t("labSharingScene", { plates: plateDescription, loose: t("labLooseOrangeCount", { count: outside }) });
   const perRow = 3;
   const loosePerRow = 8;
 
@@ -119,15 +117,14 @@ function TileRows({ rows, columns, top, supply, empty = false }: {
 }
 
 function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
+  const { t } = useLanguage();
   const { rows, columns, spare, side } = scene;
   const top = 27;
   const left = (cardWidth - columns * tileStep + tileStep - tileSize) / 2;
   const right = cardWidth - left;
   const arrayBottom = top + rows * tileStep;
   const height = arrayBottom + (spare ? 62 : 14);
-  const description = "Tiles arranged in a rectangle." +
-    (side ? " A bracket marks the top side." : "") +
-    (spare ? " Loose tiles sit separately below the rectangle." : "");
+  const description = [t("labArrayScene"), side && t("labArraySide"), spare > 0 && t("labArrayLoose")].filter(Boolean).join(" ");
 
   return (
     <figure className="card-diagram" data-scene="array">
@@ -141,15 +138,15 @@ function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
         </>}
       </svg>
       <div className="card-diagram-counting">
-        <div role="group" aria-label="Rows in the rectangle">
+        <div role="group" aria-label={t("labArrayRows")}>
           {Array.from({ length: rows }, (_, row) => (
-            <div key={row} role="group" aria-label="Row">
-              {Array.from({ length: columns }, (_, col) => <p key={col}>Tile</p>)}
+            <div key={row} role="group" aria-label={t("labRowOnly")}>
+              {Array.from({ length: columns }, (_, col) => <p key={col}>{t("labTileOnly")}</p>)}
             </div>
           ))}
         </div>
-        {spare > 0 && <div role="group" aria-label="Loose tiles">
-          {Array.from({ length: spare }, (_, index) => <p key={index}>Tile</p>)}
+        {spare > 0 && <div role="group" aria-label={t("labLooseTiles")}>
+          {Array.from({ length: spare }, (_, index) => <p key={index}>{t("labTileOnly")}</p>)}
         </div>}
       </div>
     </figure>
@@ -157,20 +154,24 @@ function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
 }
 
 function FrameFigure({ scene }: { scene: Extract<Scene, { kind: "frame" }> }) {
+  const { t } = useLanguage();
   const { rows, columns, supply } = scene;
   const supplyColumns = 10;
   const supplyRows = Math.ceil(supply / supplyColumns);
-  const description = `Empty frame with ${count(rows, "row")} and ${count(columns, "column")}. ${count(supply, "tile")} to place.`;
+  const tiles = t("labTilesToPlace", { tiles: t("labTileCount", { count: supply }) });
+  const description = t("labFrameDescription", {
+    rows: t("labRowCount", { count: rows }), columns: t("labColumnCount", { count: columns }), supply: tiles,
+  });
   return (
     <figure className="card-diagram card-diagram-frame" data-scene="frame" role="img" aria-label={description}>
       <div className="card-diagram-panel" aria-hidden="true">
-        <p>Empty frame</p>
+        <p>{t("labEmptyFrame")}</p>
         <svg viewBox={`0 0 ${cardWidth} ${rows * tileStep + 16}`}>
           <TileRows rows={rows} columns={columns} top={8} empty />
         </svg>
       </div>
       <div className="card-diagram-panel" aria-hidden="true">
-        <p>{count(supply, "tile")} to place</p>
+        <p>{tiles}</p>
         <svg viewBox={`0 0 ${cardWidth} ${Math.max(1, supplyRows) * tileStep + 16}`}>
           <TileRows rows={supplyRows} columns={supplyColumns} top={8} supply={supply} />
         </svg>
@@ -192,11 +193,13 @@ function MathTile({ value }: { value: string | number }) {
 }
 
 function DigitsFigure({ scene }: { scene: Extract<Scene, { kind: "digits" }> }) {
+  const { t } = useLanguage();
   const digits = [...scene.numeral];
-  const result = scene.sum === undefined ? "a blank" : scene.sum;
+  const result = scene.sum ?? t("labMathBlank");
+  const equation = t("labAddition", { addends: digits.join(` ${t("labMathPlus")} `), result });
   return (
     <figure className="card-diagram card-diagram-numbers" data-scene="digits"
-      role="img" aria-label={`${scene.numeral}. ${digits.join(" plus ")} equals ${result}.`}>
+      role="img" aria-label={t("labDigitFigure", { numeral: scene.numeral, equation })}>
       <div className="card-diagram-digit-line" aria-hidden="true">
         {digits.map((digit, index) => <MathTile key={index} value={digit} />)}
       </div>
@@ -209,10 +212,11 @@ function DigitsFigure({ scene }: { scene: Extract<Scene, { kind: "digits" }> }) 
 }
 
 function FactFigure({ scene }: { scene: Extract<Scene, { kind: "fact" }> }) {
+  const { t } = useLanguage();
   const { left, right, product } = scene;
   return (
     <figure className="card-diagram card-diagram-numbers" data-scene="fact"
-      role="img" aria-label={`${left} times ${right} equals ${product}.`}>
+      role="img" aria-label={t("labFactFigure", { left, right, product })}>
       <div className="card-diagram-equation card-diagram-fact" aria-hidden="true">
         <span>{left} × {right}</span>
         <span>= <MathTile value={product} /></span>

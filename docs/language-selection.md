@@ -1,10 +1,26 @@
 # Language selection
 
-**Stage 5 design specification** · [Implementation plan](implementation-plan.md) · [Screen contracts](information-architecture.md#screen-contracts) · [Learner records](data-model.md#learner-records) · [Acceptance checks](#acceptance-checks)
+**Stage 5 · Working development preview** · [Implementation plan](implementation-plan.md) · [Screen contracts](information-architecture.md#screen-contracts) · [Learner records](data-model.md#learner-records) · [Acceptance checks](#acceptance-checks)
 
 A child chooses one language and can learn a word, recognize it in a picture, recall it later and ask for help without ever translating it. The same choice governs the whole interface. A language change keeps the mathematics in place and gives the learner back their own work in the chosen language.
 
 The seven static studies below use newly written examples. Captions describe the design in English. Each frame represents one moment on one device. The studies do not certify reviewed translations, working controls or a completed pilot.
+
+## Working language selection
+
+W10 connects all three editions to the same [lesson map](https://javaquasar.github.io/math-for-kids/learn/). The images in this section show the packaged client. The design studies below remain references for later evaluation.
+
+![The language chooser suggests Ukrainian and waits for confirmation.](assets/w10/choose.png)
+
+On the first visit, open [C06](https://javaquasar.github.io/math-for-kids/review/C06/), confirm a language and start typing. Ask for a hint. Use the globe to change the language. The other language opens with its own response and hint state. Switch back to restore the partial word. On a model, repeat the change with a different number or frame. The model keeps its quantities.
+
+![A Ukrainian recall prompt with a learner draft and an open clue.](assets/w10/uk.png)
+
+Open [Terms and rules](https://javaquasar.github.io/math-for-kids/reference/) from Learn. Filter by lesson or type and search local names or reviewed alternatives. Open an entry to see its illustration, definition and example. From a recall prompt, the word lookup offers a choice before it shows the answer. Cancel leaves the attempt untouched. Reading the word records help without filling the field.
+
+![Ukrainian reference library with search and topic and type filters.](assets/w10/terms.png)
+
+The browser remembers only the confirmed language under `math-for-kids.language`. A failed write offers a retry in the active language. Responses, help, model state and filters last for this page session. W11 owns durable drafts, scheduling and storage migration. The [QA09 audit](quality-assurance.md#language-audit) separates automated evidence from human review.
 
 ## First visit and return
 
@@ -12,7 +28,7 @@ The seven static studies below use newly written examples. Captions describe the
 
 Offer Ukrainian (`uk`), Russian (`ru`) and English (`en`) in a consistent order. Write each option in its own language and mark it with its own language tag. These three names are the only multilingual list the learner needs. Use a globe and words. Flags identify countries and can mislead a child choosing a language.
 
-**Proposed first-visit policy.** Look for a valid choice saved for this local learner. Otherwise use the first supported browser preference to suggest a language. For this suggestion only, match the primary language of a regional tag such as `uk-UA` or `en-GB`. If none matches, show the three self-names with no selection. Selecting a name gives the chooser its instructions and Continue button in that language. Wait for confirmation before opening any learning material. Never infer a language from the answer, location or keyboard.
+**First-visit policy.** Look for a valid choice saved for this local learner. Otherwise use the first supported browser preference to suggest a language. For this suggestion only, match the primary language of a regional tag such as `uk-UA` or `en-GB`. If none matches, show the three self-names with no selection. Selecting a name gives the chooser its instructions and Continue button in that language. Wait for confirmation before opening any learning material. Never infer a language from the answer, location or keyboard.
 
 ```mermaid
 flowchart TD

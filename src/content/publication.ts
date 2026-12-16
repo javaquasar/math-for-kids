@@ -76,7 +76,9 @@ export function publication(root = "content") {
   return { routes: [...routes], media: [...media], steps, workbook };
 }
 
-export type Workbook = ReturnType<typeof publication>["workbook"];
+export type Locale = "en" | "uk" | "ru";
+type Localized<T> = T extends object ? { [K in keyof T]: K extends "locale" ? Locale : Localized<T[K]> } : T;
+export type Workbook = Localized<ReturnType<typeof publication>["workbook"]>;
 export type Illustration = { relativePath: string; description: string; width: number; height: number };
 export type Frame = { picture: Illustration; values: ReturnType<typeof completeSharing> };
 export type Solution = { expectedOptionId: string; reason: string; stoppingReason: string; before: Frame; after: Frame };

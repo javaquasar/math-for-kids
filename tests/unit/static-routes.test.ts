@@ -66,6 +66,9 @@ test("packages only approved files and detects any drift in the artifact", () =>
   expect(readFileSync(figure)).toEqual(readFileSync("content/media/a.svg"));
   expect(existsSync(join(output, "media", "a-final.svg"))).toBe(true);
   expect(existsSync(join(output, "steps", "B-explanation.json"))).toBe(true);
+  expect(existsSync(join(output, "steps", "uk-C06-A-prompt.json"))).toBe(true);
+  expect(existsSync(join(output, "steps", "reference-ru.json"))).toBe(true);
+  expect(readFileSync(join(output, "reference", "term", "factor", "index.html"), "utf8")).toBe(shell);
   expect(existsSync(join(output, "sharing.json"))).toBe(false);
   expect(existsSync(join(output, "client-build.sha256"))).toBe(false);
 
@@ -107,4 +110,5 @@ test("packages only approved files and detects any drift in the artifact", () =>
   unlinkSync(extraAsset);
   writeFileSync(asset, "Changed script");
   assertRejected("Public file differs from expected bytes: assets/main-AbCd1234.js");
-}, 20_000);
+// Each isolated CLI invocation now validates the complete three-edition client.
+}, 60_000);

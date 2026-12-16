@@ -82,7 +82,15 @@ Read an arrow as a lookup or a contribution to a result. The tables specify card
 | Answer set | id ID, ownerKind enum, ownerId ID, ownerRevision integer, checkId ID | One set per check in the owning activity revision. Resolve the check reference within that revision. |
 | Answer definition | id ID, answerSetId ID, caseId ID, locale, kind enum, expected evidence, reviewed alternatives? list | Unique per set, case and locale. Resolve exactly one in the reviewed variant. Use the same computed values as the model. Never embed a second answer key in a component. |
 
-### Answer resolution
+### Three reviewed editions
+
+The [edition builder](../src/content/editions.ts) validates the [W10 review manifest](../content/editions-review.json) and checks the localized inventory against the English card and lesson identities. Case order, neutral scene data, option IDs, shared mathematical answers and equivalence IDs must agree. Each language supplies its own reviewed term forms. C04 retains its separate step and figure order. The same text-free SVGs have local descriptions in each edition.
+
+The build emits one verified edition resource per language, a separate local reference index and deferred lesson and card steps. The client verifies the requested bytes against the build digest before committing a change. It keeps reference results and solutions out of the initial prompt. The chooser can report a failed fetch even when the target bundle is unavailable.
+
+In W10 each session runs against one immutable publication. The active case follows the learner across languages. Response drafts are keyed by locale, card and case within that publication. The selected language is the only persistent preference. W11 introduces versioned durable storage.
+
+## Answer resolution
 
 Resolve the activity kind, ID and revision first. Select its check, case and reviewed variant for the exact requested locale. The check references its own answer set. Join that set to the case ID and locale. Reject a foreign owner, duplicate, missing match, stale revision, incompatible response kind or option ID absent from the prompt. Validate every playable check and case combination in each published variant. A broken combination blocks publication of that variant. A runtime mismatch preserves the draft and prevents grading. Never fall back to another revision or language.
 

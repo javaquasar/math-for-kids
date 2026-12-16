@@ -1,3 +1,4 @@
+import { LanguageProvider } from "./language";
 import { ModelsSession } from "./models-session";
 import "@fontsource-variable/nunito";
 import type { ReactNode } from "react";
@@ -10,6 +11,7 @@ import "./pattern-preview.css";
 import "./journey.css";
 import "./card.css";
 import "./inventory.css";
+import "./language.css";
 import { DivisionSession } from "./division-session";
 import { PracticeSession } from "./practice-session";
 import { CardSession } from "./card-session";
@@ -35,13 +37,13 @@ export function Layout({ children }: { children: ReactNode }) {
 export function HydrateFallback() {
   return (
     <main className="workbook">
-      <p className="workbook-loading" role="status">Opening Math for Kids…</p>
+      <p className="workbook-loading" role="status">…</p>
     </main>
   );
 }
 
 export default function App() {
-  return <WorkbookSession><PatternSession><CardSession><DivisionSession>
+  return <LanguageProvider><WorkbookSession><PatternSession><CardSession><DivisionSession>
     <PracticeSession><ModelsSession><Outlet /></ModelsSession></PracticeSession>
-  </DivisionSession></CardSession></PatternSession></WorkbookSession>;
+  </DivisionSession></CardSession></PatternSession></WorkbookSession></LanguageProvider>;
 }

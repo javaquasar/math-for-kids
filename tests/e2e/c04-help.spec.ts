@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./english-fixture";
 import { base, cardPath, clueA, correctA, expectFigures, heading, questionA, wrongA } from "./c04-fixture";
 
 const rulePath = "reference/rule/R2/";

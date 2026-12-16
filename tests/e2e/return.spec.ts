@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, tabPastLanguage, test, type Page } from "./english-fixture";
 import { base, cardPath, correctA, expectFigures, heading, questionA, wrongA } from "./c04-fixture";
 
 const rulePath = "reference/rule/R2/";
@@ -82,16 +82,20 @@ test("mobile keyboard order follows the visible header", async ({ page }) => {
     header.getByRole("link", { name: "Review" }),
     header.getByRole("button", { name: "Settings" }),
   ];
-  let last = -1;
+  let previous: { x: number; y: number; height: number } | null = null;
   await expect(controls[0]).toBeVisible();
   for (const control of controls) {
-    await page.keyboard.press("Tab");
+    await tabPastLanguage(page);
     await expect(control).toBeFocused();
     const box = await control.boundingBox();
-    expect(box!.x).toBeGreaterThan(last);
+    if (previous && box) {
+      const sameRow = box.y < previous.y + previous.height && previous.y < box.y + box.height;
+      if (sameRow) expect(box.x).toBeGreaterThan(previous.x);
+      else expect(box.y).toBeGreaterThan(previous.y);
+    }
     expect(box!.width).toBeGreaterThanOrEqual(44);
     expect(box!.height).toBeGreaterThanOrEqual(44);
-    last = box!.x;
+    previous = box;
   }
 });
 

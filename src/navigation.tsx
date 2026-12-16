@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
@@ -39,10 +40,20 @@ function restoreFocus(target: HTMLElement) {
 }
 
 export function WorkbookSession({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const [still, setStill] = useState(false);
   const history = useRef(new Map<string, ReturnPoint>());
   const location = useLocation();
   const action = useNavigationType();
+  useLayoutEffect(() => {
+    const path = normalized(location.pathname);
+    const heading = document.querySelector<HTMLElement>("main h1");
+    const title = path === "/review/C04" ? [t("Sharing"), t("Review")]
+      : path.startsWith("/review/") ? [t("Review")]
+      : path.startsWith("/reference/term/") ? [t("Terms and rules")]
+      : path !== "/" && heading ? [heading.innerText] : [];
+    document.title = [...title, t("Math for Kids")].join(" · ");
+  }, [location.pathname, t]);
 
   useLayoutEffect(() => {
     const previous = window.history.scrollRestoration;
@@ -81,9 +92,6 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
-    document.title = path === "/review/C04" ? "Sharing · Review · Math for Kids"
-      : path.startsWith("/review/") ? "Review · Math for Kids"
-      : path !== "/" && heading ? heading.innerText + " · Math for Kids" : "Math for Kids";
     const saved = action === "POP" && history.current.get(location.key);
     const returning = saved && saved.path === path;
     if (returning && saved.scope === returnScope()) {
@@ -134,9 +142,10 @@ type PageLinkProps = Omit<ComponentProps<typeof Link>, "to" | "state"> & {
   back?: boolean;
   returnFocusId?: string;
   fresh?: boolean;
+  disclosure?: string;
 };
 
-export function PageLink({ to, back, id, returnFocusId, fresh, ...props }: PageLinkProps) {
+export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, ...props }: PageLinkProps) {
   const session = useContext(Session);
   const navigate = useNavigate();
   const location = useLocation();
@@ -156,6 +165,6 @@ export function PageLink({ to, back, id, returnFocusId, fresh, ...props }: PageL
   }
   return (
     <Link {...props} id={id} to={to === "/" ? "/" : to + "/"} onClick={follow}
-      replace={back} state={back ? null : { origin, key: location.key, fresh }} />
+      replace={back} state={back ? null : { origin, key: location.key, fresh, disclosure }} />
   );
 }

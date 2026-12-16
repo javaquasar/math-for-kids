@@ -1,32 +1,34 @@
+import { useLanguage } from "./language";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCard } from "./card-session";
-import type { Frame, Solution, Workbook } from "./content/publication";
+import type { Frame, Solution } from "./content/publication";
 import { PageLink } from "./navigation";
 import { Picture } from "./picture";
 import { Button, Feedback } from "./ui";
 import { readStep } from "./content/read-step";
 import { base } from "../site.mjs";
 
-declare const __WORKBOOK__: Workbook;
+
 
 export function Pause() {
+  const { t } = useLanguage();
   return (
     <Dialog.Root onOpenChange={open => { if (open) window.dispatchEvent(new Event("workbook-pause")); }}>
       <Dialog.Trigger asChild>
         <Button variant="quiet">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
-          Pause
+          {t("Pause")}
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="wb-dialog-overlay" />
         <Dialog.Content className="wb-dialog">
-          <Dialog.Title className="wb-dialog-title">Take a break</Dialog.Title>
+          <Dialog.Title className="wb-dialog-title">{t("Take a break")}</Dialog.Title>
           <Dialog.Description className="wb-dialog-description">
-            Your place is here until you reload or close this tab.
+            {t("Your place is here until you reload or close this tab.")}
           </Dialog.Description>
-          <Dialog.Close asChild><Button>Resume</Button></Dialog.Close>
+          <Dialog.Close asChild><Button>{t("Resume")}</Button></Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -45,16 +47,17 @@ function Arrangement({ title, frame }: { title: string; frame: Frame }) {
 }
 
 function Explanation({ solution }: { solution: Solution }) {
+  const { t } = useLanguage();
   const { state, dispatch, next, replay, setReplay } = useCard();
   const { outside, plates } = solution.after.values;
   const solved = state.outcome !== null && state.outcome !== "miss";
   const first = state.attempts.find(attempt => attempt.caseId === state.caseId);
   return (
     <div className="study-copy">
-      {first?.outcome === "miss" && <p className="study-note">Your first try needs another look.</p>}
+      {first?.outcome === "miss" && <p className="study-note">{t("Your first try needs another look.")}</p>}
       <div className="card-frames" aria-live="polite">
-        <Arrangement title="At the start" frame={solution.before} />
-        {!replay && <Arrangement title="After one more round" frame={solution.after} />}
+        <Arrangement title={t("At the start")} frame={solution.before} />
+        {!replay && <Arrangement title={t("After one more round")} frame={solution.after} />}
       </div>
       {!replay && <Feedback tone={solved ? "success" : "clue"}>
         <p>{solution.reason}</p>
@@ -62,11 +65,11 @@ function Explanation({ solution }: { solution: Solution }) {
       </Feedback>}
       <div className="card-actions">
         <Button variant={replay ? "primary" : "secondary"} onClick={() => setReplay(!replay)}>
-          {replay ? "Show next step" : "Replay"}
+          {t(replay ? "Show next step" : "Replay")}
         </Button>
         {!replay && <>
-          <Button variant="secondary" onClick={() => dispatch({ type: "retry" })}>Try again</Button>
-          {state.caseId === "A" && <Button onClick={next}>Try another</Button>}
+          <Button variant="secondary" onClick={() => dispatch({ type: "retry" })}>{t("Try again")}</Button>
+          {state.caseId === "A" && <Button onClick={next}>{t("Try another")}</Button>}
         </>}
       </div>
     </div>
@@ -76,6 +79,7 @@ function Explanation({ solution }: { solution: Solution }) {
 type RequestKind = "clue" | "check" | "reveal" | "preload";
 
 function Prompt() {
+  const { t, workbook } = useLanguage();
   const { state, prompt, dispatch, clue, setClue, solution, setSolution } = useCard();
   const [original, setOriginal] = useState<HTMLImageElement | null>(null);
   const [busy, setBusy] = useState(false);
@@ -151,12 +155,12 @@ function Prompt() {
       <div className="study-copy">
         {miss ? (
           <Feedback tone="retry">
-            <p>You chose “{prompt.choices.find(choice => choice.id === state.selected)?.label}”</p>
-            <p>Try again, or ask for a hint.</p>
+            <p>{t("You chose “{{choice}}”", { choice: prompt.choices.find(choice => choice.id === state.selected)?.label })}</p>
+            <p>{t("Try again, or ask for a hint.")}</p>
           </Feedback>
         ) : (
           <fieldset className="card-choices" disabled={busy}>
-            <legend>Which idea do you agree with?</legend>
+            <legend>{t("Which idea do you agree with?")}</legend>
             {prompt.choices.map(choice => (
               <label key={choice.id}>
                 <input type="radio" name="sharing" id={choice.id} value={choice.id}
@@ -165,31 +169,31 @@ function Prompt() {
                 {choice.label}
               </label>
             ))}
-            {state.error && <p role="alert" id="choose">Choose an answer first.</p>}
+            {state.error && <p role="alert" id="choose">{t("Choose an answer first.")}</p>}
           </fieldset>
         )}
         <div className="card-actions">
           {miss ? (
-            <Button disabled={busy} onClick={() => { setFailure(null); dispatch({ type: "retry" }); }}>Try again</Button>
+            <Button disabled={busy} onClick={() => { setFailure(null); dispatch({ type: "retry" }); }}>{t("Try again")}</Button>
           ) : (
-            <Button id="check" disabled={busy || !original || failure === "preload"} onClick={() => request("check")}>Check</Button>
+            <Button id="check" disabled={busy || !original || failure === "preload"} onClick={() => request("check")}>{t("Check")}</Button>
           )}
           <Button variant="secondary" id="hint" aria-expanded={state.clueOpen}
             disabled={busy || !original} onClick={() => state.clueOpen ? dispatch({ type: "hideClue" }) : request("clue")}>
-            {state.clueOpen ? "Hide hint" : "Get a hint"}
+            {t(state.clueOpen ? "Hide hint" : "Get a hint")}
           </Button>
           {(miss || state.clueOpen) && <Button id="reveal" variant="quiet" disabled={busy || !original || failure === "preload"}
-            onClick={() => request("reveal")}>Show why</Button>}
+            onClick={() => request("reveal")}>{t("Show why")}</Button>}
         </div>
-        {busy && <p role="status">Loading…</p>}
+        {busy && <p role="status">{t("Loading…")}</p>}
         {failure && <div className="picture-error" role="alert">
-          <p>We couldn’t load this step. Your choice is still here.</p>
-          <Button id="reload-step" variant="secondary" onClick={() => request(failure)}>Try loading again</Button>
+          <p>{t("We couldn’t load this step. Your choice is still here.")}</p>
+          <Button id="reload-step" variant="secondary" onClick={() => request(failure)}>{t("Try loading again")}</Button>
         </div>}
         {state.clueOpen && <Feedback tone="clue">
           <p id="clue" aria-live="polite">{clue}</p>
-          <PageLink to={__WORKBOOK__.paths.rule} id="see-rule" className="journey-back"
-            returnFocusId={miss ? "hint" : state.selected ?? firstId}>See the rule</PageLink>
+          <PageLink to={workbook.paths.rule} id="see-rule" className="journey-back"
+            returnFocusId={miss ? "hint" : state.selected ?? firstId}>{t("See the rule")}</PageLink>
         </Feedback>}
       </div>
     </div>
@@ -197,6 +201,7 @@ function Prompt() {
 }
 
 export function Card() {
+  const { t, locale } = useLanguage();
   const { state, prompt, solution, started, replay } = useCard();
   const heading = useRef<HTMLHeadingElement>(null);
   const stage = state.caseId + state.phase;
@@ -220,12 +225,12 @@ export function Card() {
   return (
     <>
       <div className="journey-title" data-return-scope={stage}>
-        <p>Review · Sharing</p>
+        <p>{t("Review · Sharing")}</p>
         <h1 ref={heading} tabIndex={-1}>
-          {state.phase === "prompt" || replay ? prompt.question : state.phase === "miss" ? "Not quite yet" : titles[state.outcome ?? "miss"]}
+          {state.phase === "prompt" || replay ? prompt.question : t(state.phase === "miss" ? "Not quite yet" : titles[state.outcome ?? "miss"])}
         </h1>
       </div>
-      {state.phase === "explanation" && solution ? <Explanation solution={solution} /> : <Prompt />}
+      {state.phase === "explanation" && solution ? <Explanation solution={solution} /> : <Prompt key={locale} />}
     </>
   );
 }

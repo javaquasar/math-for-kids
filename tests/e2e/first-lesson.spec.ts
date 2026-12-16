@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./english-fixture";
 import { base, clueA, correctA, expectFigures, heading, questionA, wrongA } from "./c04-fixture";
 
 const questionB = "Can we stop now with 3 oranges on each plate?";

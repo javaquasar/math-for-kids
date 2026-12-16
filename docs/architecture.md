@@ -107,7 +107,7 @@ Apply [card visibility](interactive-models.md#card-visibility) to the question, 
 | C05 | Loose objects, empty plates and any moves the child makes by hand | The count left after all full rounds. Zero is a possible answer. |
 | C10 | Tile supply and a proposed frame | The product and whether every place can be filled with no tiles left. Both controls contribute to one outcome. |
 | C12 | A numeral and its unfinished addition, including zero | The child can add all the digits. |
-| C15 | A numeral, the addition and its result | The child can name the result in English. A term error leaves C12 unchanged. |
+| C15 | A numeral, the addition and its result | The child can name the result in the study language. A term error leaves C12 unchanged. |
 
 C01 and C08 check recognition. C06, C11 and C15 check recall. Keep these five skills specific to the study language. Compare a typed term with [reviewed local forms](learning-cards.md#response-rules) after trimming, collapsing repeated spaces and ignoring case. Preserve spelling distinctions. A new picture counts as fresh only when it represents a different [equivalence group](data-model.md#learner-records).
 
@@ -215,11 +215,15 @@ A problem can involve several skills. Each check identifies the skill it actuall
 
 ### Languages and illustrations
 
-[Stage 5 language selection](language-selection.md) defines the first visit, complete editions and recovery. Keep the requested language separate from the visible one until the target is ready. The session coordinator resolves the interface, content, figure uses and matching draft together. Canceling a request leaves the previous view intact. See [the sequence diagram](language-selection.md#switch-and-return).
+The [W10 preview](implementation-roadmap.md#language-selection) adds Ukrainian and Russian editions to the English inventory. Each edition has the same lesson, step, card, case, choice and equivalence IDs. Local text and accepted words can differ. The build checks all 45 card variants, including both cases per language. Resolve the [answer definition](data-model.md#answer-resolution) by revision, case and exact study language. Internal reference keys identify meanings across editions. Render the name, definition and example from the active edition.
+
+Track the **requested language**, **active language** and **saved preference** separately. On first use, a browser language can suggest a choice. Wait for confirmation before opening the original destination or Learn. Store only a confirmed language code in browser local storage. If the write fails, keep the active view usable and let the learner retry saving the latest choice. A valid saved preference takes precedence over a later browser suggestion.
+
+A [switch](language-selection.md#switch-and-return) prepares the destination while the current view remains available. Apply the interface, document language, lesson text, illustrations, accessible descriptions and matching draft together. Canceling or superseding a request invalidates late responses. A failed change keeps the original view and preference. A first visit with missing material needs a way to choose an available destination in the confirmed language.
 
 - One language choice controls the learner experience in Ukrainian (`uk`), Russian (`ru`) or English (`en`). Apply it to navigation, lessons, cards, models, practice, glossary and feedback.
-- Preserve stable activity and step IDs, committed model quantities and exploration controls across reviewed variants. Save all text drafts, revealed answers and clues with their locale. On a switch, restore only the matching draft and assistance history. A switch alone never submits or scores an answer. Preserve exposure of a shared mathematics case across equivalent views so a switch cannot create independent credit.
-- If a required variant is missing, show a short notice in the selected language. Offer another available activity in that language or an explicit return to the previous language. Never insert a term, hint or picture label from another language.
+- Preserve stable activity and step IDs, committed model quantities and exploration controls across reviewed variants. Keep numeric, text and choice drafts with their locale. Restore a choice by ID even if the order changes. A first visit to a language starts with an empty response and closed clues. Reopening a draft restores the matching help state.
+- A switch never submits an answer. Keep recognition and recall specific to the study language. On the other ten cards, track assistance across reviewed equivalents separately from the visible clue. Seeing C04 A explained in one language prevents an independent result on C04 A in another. An unseen C04 B can still qualify.
 - Preserve the reading order of text, notation, tables and media. Keep illustrations next to their steps. Reuse language-neutral drawings. Require a reviewed replacement or overlay that fully replaces embedded wording for each locale.
 - Validate IDs, prerequisite cycles, skill links, locale codes, ordered media references, and file availability. Report incomplete translations and distinguish authored content from future imports.
 
@@ -227,7 +231,7 @@ A problem can involve several skills. Each check identifies the skill it actuall
 
 Start with the picture and name the relevant part. Give a short definition and a sentence using the term. Ask the child to recognize the term on a diagram, then recall it from a fresh cue with the label hidden. All parts of this sequence use the selected language. English follows exactly the same path as Ukrainian and Russian.
 
-The [glossary](language-selection.md#glossary-and-term-practice) explains a word using a picture, a definition and an example in the active language. Warn before disclosing a hidden answer and let the learner return without revealing it. A lookup that discloses the assessed answer counts as help. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
+The [glossary](language-selection.md#glossary-and-term-practice) explains a word using a picture, a definition and an example in the active language. Search names and reviewed synonyms within that edition. During recall, keep the hidden word out of previews, titles, accessible names and links. Before disclosing it, offer a return to the draft. Showing the entry marks help on that case without submitting the answer or filling the field. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
 
 ### Source illustrations and common material
 
@@ -280,11 +284,11 @@ The arrows show how the components work together. Interactive models and answer 
 
 ### How a learning session works
 
-The sequence below describes the full pilot. Through W09, the English preview keeps attempts, help and state for all three models in memory. W10 adds language switching and W11 introduces the storage transaction and review calendar.
+The sequence below describes the full pilot. W10 keeps drafts, attempts, assistance and all three models in memory until reload. The only persisted choice is the confirmed language. W11 introduces the learner store, the storage transaction and the review calendar.
 
 1. A route opens a stable activity ID. Resolve interface strings and the reviewed content variant for the same selected language. Load its ordered text, formula and media blocks.
 2. The Math Engine takes quantities and constraints and returns mathematical results. React uses that result to draw the SVG diagram, render notation with KaTeX, and describe the same state in words. Motion illustrates transitions between states.
-3. On a language switch, save the current text draft and help state under the previous locale. Reuse the step and model quantities, then load the selected language and its own saved state together. Keep the answer field empty if there is no matching draft.
+3. On a language switch, retain the current answer draft and help state under the previous locale. Reuse the step and model quantities, then load the selected language and its own saved state together. Keep the answer field empty if there is no matching draft.
 4. On submission, the storage adapter opens a Dexie transaction and checks the event ID. A retry of a committed event returns its recorded outcome. For a new event, the adapter reads the latest skill state.
 5. Within that transaction, the Learning Engine evaluates the assessed skill using the Math Engine, the current skill state, and an explicit timestamp. The adapter saves the attempt, mastery, and next review date together. If the write fails, preserve the input and reuse the event ID when retrying.
 

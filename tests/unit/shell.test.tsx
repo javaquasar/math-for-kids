@@ -1,12 +1,16 @@
+import { editions, type Edition } from "../../src/content/editions";
+import { ActiveEdition } from "../../src/language";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { expect, test } from "vitest";
 import Home from "../../src/routes/home";
 
-test("the shell renders a single main heading and an initially closed topic preview", () => {
+const publication = editions();
+test.each(["en", "uk", "ru"] as const)("the %s shell renders a single heading and an initially closed topic preview", locale => {
+  const edition: Edition = JSON.parse(publication.steps[publication.resources[locale].path]);
   const html = renderToStaticMarkup(
     <MemoryRouter basename="/math-for-kids" initialEntries={["/math-for-kids/"]}>
-      <Home />
+      <ActiveEdition edition={edition} open={() => undefined} cases={new Map()}><Home /></ActiveEdition>
     </MemoryRouter>,
   );
 
@@ -14,10 +18,10 @@ test("the shell renders a single main heading and an initially closed topic prev
   expect(html.match(/<h1\b/g)).toHaveLength(1);
   const mainContent = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   const heading = mainContent?.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1];
-  expect(heading?.replace(/<[^>]+>/g, "")).toBe("Math for Kids");
+  expect(heading?.replace(/<[^>]+>/g, "")).toBe(edition.messages["Math for Kids"]);
 
   const previewButton = html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g)
-    ?.find((button) => button.includes("Preview topics"));
+    ?.find((button) => button.includes(edition.messages["Preview topics"]));
   expect(previewButton).toMatch(/\baria-expanded="false"/);
   const panelId = previewButton?.match(/\baria-controls="([^"]+)"/)?.[1];
   expect(panelId).toBeTruthy();

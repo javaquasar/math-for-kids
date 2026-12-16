@@ -1,12 +1,10 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
+import { useLanguage } from "./language";
 import { arrange, type Rectangle } from "./math/arrays";
 import { digits, type DigitView, type Place } from "./math/digits";
 
-declare const __WORKBOOK__: Workbook;
-export const models = __WORKBOOK__.models;
-export const practiceCards = __WORKBOOK__.inventory.cards;
-const start = models.arrays;
+type ModelContent = Workbook["models"];
 
 type History<T> = { current: T; before?: T; compare?: boolean; step: number };
 export type Picture = Rectangle & { turned?: boolean };
@@ -18,24 +16,28 @@ type ArrayState = History<Picture> & {
 };
 type DigitState = History<DigitView> & { place: Place };
 
-export function startArray(checking = false): ArrayState {
+export function startArray(start: ModelContent["arrays"], checking = false): ArrayState {
   const { supply, rows, columns } = start;
   return { current: arrange(supply, rows), proposal: { supply, rows, columns },
     checking, verified: !checking, pairs: false, step: 0 };
 }
 
-export function startDigits(): DigitState {
-  return { current: digits(models.digits.value), place: models.digits.place, step: 0 };
+export function startDigits(start: ModelContent["digits"]): DigitState {
+  return { current: digits(start.value), place: start.place, step: 0 };
 }
 
 function useSessionState() {
-  const [array, setArray] = useState(() => startArray());
-  const [number, setNumber] = useState(startDigits);
+  const { locale, workbook: { models } } = useLanguage();
+  const [array, setArray] = useState(() => startArray(models.arrays));
+  const [number, setNumber] = useState(() => startDigits(models.digits));
   const [seen, setSeen] = useState<ReadonlySet<string>>(new Set());
+  const [words, setWords] = useState<Record<string, ReadonlySet<string>>>({});
   const remember = useCallback((keys: string[]) => {
     setSeen(old => keys.every(key => old.has(key)) ? old : new Set([...old, ...keys]));
-  }, []);
-  return { array, setArray, number, setNumber, seen, remember };
+    setWords(old => keys.every(key => old[locale]?.has(key)) ? old
+      : { ...old, [locale]: new Set([...(old[locale] ?? []), ...keys]) });
+  }, [locale]);
+  return { array, setArray, number, setNumber, seen, wordViews: words[locale] ?? new Set<string>(), remember };
 }
 
 const Models = createContext<ReturnType<typeof useSessionState> | null>(null);

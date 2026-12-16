@@ -1,0 +1,144 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { useLayoutEffect, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router";
+import type { Notes } from "./content/inventory-schema";
+import { useLanguage } from "./language";
+import { PageLink } from "./navigation";
+import { usePractice, type CardInfo } from "./practice-session";
+import { recallTerms, type ReferenceItem } from "./reference-index";
+import { Step } from "./step";
+import { Button } from "./ui";
+import { CardFigure } from "./ui/card-figure";
+
+export function WordLookup({ card, index, disabled }: { card: CardInfo; index: number; disabled: boolean }) {
+  const { t } = useLanguage();
+
+  return <Dialog.Root>
+    <Dialog.Trigger asChild><Button disabled={disabled} variant="quiet">{t("Look up the word")}</Button></Dialog.Trigger>
+    <Dialog.Portal>
+      <Dialog.Overlay className="wb-dialog-overlay" />
+      <Dialog.Content className="wb-dialog">
+        <Dialog.Title className="wb-dialog-title">{t("This will show the word.")}</Dialog.Title>
+        <Dialog.Description className="wb-dialog-description">
+          {t("You can keep working or see the word and continue with help.")}
+        </Dialog.Description>
+        <Dialog.Close asChild><Button>{t("Keep trying")}</Button></Dialog.Close>
+        <PageLink to={"/reference/term/" + recallTerms[card.id]} id="word-entry" returnFocusId="text"
+          role="button" className="wb-button" data-variant="secondary"
+          disclosure={[card.locale, card.id, card.revision, index].join("/")}>{t("Show the word")}</PageLink>
+      </Dialog.Content>
+    </Dialog.Portal>
+  </Dialog.Root>;
+}
+
+// A failed fetch has not shown the learner a word. Record help only after the
+// reviewed entry and its diagram have both reached the screen.
+function VisibleWords({ ids }: { ids: string }) {
+  const { workbook } = useLanguage();
+  const { cue, dispatch, runs } = usePractice();
+  useLayoutEffect(() => {
+    for (const id of ids.split(" ").filter(Boolean)) cue(id);
+  }, [ids, cue]);
+  useLayoutEffect(() => {
+    for (const id of ids.split(" ").filter(Boolean)) {
+      const run = runs[id];
+      const card = workbook.inventory.cards.find(c => c.id === id);
+      if (card && run && !run.lookedUp) dispatch({ card, index: run.index, action: { type: "lookup" } });
+    }
+  }, [runs, ids, workbook, dispatch]);
+  return null;
+}
+
+// Rule names and definitions can supply a recall word just as a term entry can.
+function suppliedWord(path: string, titleOnly = false) {
+  const aliases: Record<string, string> = {
+    "/reference/rule/R2": "C06", "/reference/term/factor-pair": "C11", "/reference/rule/R4": "C11",
+  };
+  if (!titleOnly) {
+    aliases["/reference/rule/R3"] = "C06";
+    aliases["/reference/rule/R5"] = "C15";
+  }
+  return aliases[path] ?? Object.keys(recallTerms).find(id => path === "/reference/term/" + recallTerms[id]);
+}
+
+type Filter = { topic: string; kind: string; search: string };
+const empty: Filter = { topic: "", kind: "", search: "" };
+
+export function Reference({ path, caller, children }: { path: string; caller?: CardInfo; children?: ReactNode }) {
+  const { reference, workbook, t, locale } = useLanguage();
+  const { runs, filters, setFilters } = usePractice();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [accepted, setAccepted] = useState("");
+  const card = workbook.inventory.cards.find(c => {
+    const run = runs[c.id];
+    return run && run.phase !== "explanation" && !run.lookedUp && recallTerms[c.id] &&
+      (path === "/reference" || suppliedWord(path) === c.id);
+  });
+  const approved = card && location.state?.disclosure === [locale, card.id, card.revision, runs[card.id].index].join("/");
+  const guarded = card && !approved && accepted !== locale + path;
+  const filter = filters[locale] ?? empty;
+  function change(patch: Partial<Filter>) {
+    setFilters(old => ({ ...old, [locale]: { ...filter, ...patch } }));
+  }
+  if (guarded) return <section className="study-copy">
+    <h1 tabIndex={-1}>{t("This will show the word.")}</h1>
+    <p>{t("You can keep working or see the word and continue with help.")}</p>
+    <div className="division-actions">
+      <Button onClick={() => void navigate((caller ?? card).path + "/")}>{t("Keep trying")}</Button>
+      <Button variant="secondary" onClick={() => setAccepted(locale + path)}>{t("Show the word")}</Button>
+    </div>
+  </section>;
+  if (children) return <><VisibleWords ids={suppliedWord(path) ?? ""} />{children}</>;
+  return <Step<ReferenceItem[]> file={reference}>{entries => {
+    if (path !== "/reference") {
+      const entry = entries.find(e => e.path === path);
+      const lesson = workbook.inventory.lessons.find(l => l.id === entry?.topic);
+      if (!entry || !lesson) return <h1 tabIndex={-1}>{t("Page unavailable")}</h1>;
+      return <Step<Notes> file={lesson.notes}>{notes => <>
+        <VisibleWords ids={suppliedWord(path) ?? ""} />
+        <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
+          <h1 tabIndex={-1}>{entry.name}</h1></div>
+        <div className="journey-split">
+          <div className="practice-figures">
+            {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
+          </div>
+          <section className="study-copy"><p className="study-note">{entry.meaning}</p>
+            <h2>{t("Example")}</h2><p>{notes.example}</p></section>
+        </div>
+      </>}</Step>;
+    }
+    const query = filter.search.trim().toLocaleLowerCase(locale);
+    const results = entries.filter(entry => (!filter.topic || filter.topic === entry.topic) &&
+      (!filter.kind || filter.kind === entry.kind) &&
+      [entry.name, ...entry.aliases].some(value => value.toLocaleLowerCase(locale).includes(query)));
+    return <>
+      <div className="journey-title"><p>{t("Learn")}</p><h1 tabIndex={-1}>{t("Terms and rules")}</h1></div>
+      <div className="reference-filters">
+        <label className="wb-field"><span className="wb-field-label">{t("Search terms and rules")}</span>
+          <input type="search" autoComplete="off" className="wb-input" value={filter.search}
+            onChange={event => change({ search: event.target.value })} /></label>
+        <label className="wb-field"><span className="wb-field-label">{t("Topic")}</span>
+          <select className="wb-input" value={filter.topic} onChange={event => change({ topic: event.target.value })}>
+            <option value="">{t("All topics")}</option>
+            {workbook.inventory.lessons.map(l => <option key={l.id} value={l.id}>{l.title}</option>)}
+          </select></label>
+        <label className="wb-field"><span className="wb-field-label">{t("Type")}</span>
+          <select className="wb-input" value={filter.kind} onChange={event => change({ kind: event.target.value })}>
+            <option value="">{t("Everything")}</option>
+            <option value="term">{t("Terms")}</option><option value="rule">{t("Rules")}</option>
+          </select></label>
+      </div>
+      {!results.length && <div className="study-copy"><p role="status">{t("No matches yet.")}</p>
+        <Button onClick={() => change(empty)}>{t("Clear search")}</Button></div>}
+      <VisibleWords ids={Object.keys(recallTerms).filter(id =>
+        results.some(entry => suppliedWord(entry.path, true) === id)).join(" ")} />
+      <div className="reference-grid">{results.map(entry =>
+        <PageLink className="reference-entry" to={entry.path} key={entry.path} data-kind={entry.kind}
+          id={"open-" + entry.path.split("/").at(-1)}>
+          <small>{workbook.inventory.lessons.find(l => l.id === entry.topic)?.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</small>
+          {entry.name}
+        </PageLink>)}</div>
+    </>;
+  }}</Step>;
+}

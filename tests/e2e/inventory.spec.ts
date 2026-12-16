@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./english-fixture";
 import { base, heading, questionA } from "./c04-fixture";
 
 const initialQuestions = {
@@ -102,7 +102,8 @@ for (const [id, question] of Object.entries(initialQuestions)) {
 
     expect((await page.goto(path))?.status()).toBe(200);
     const title = heading(page, question);
-    const expectedRequests = id === "C04" ? [] : [base + `steps/${id}-A-prompt.json`];
+    const expectedRequests = [base + "steps/edition-en.json"];
+    if (id !== "C04") expectedRequests.push(base + `steps/${id}-A-prompt.json`);
     await expect(button(page, "Check")).toBeEnabled();
     await expect(title).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

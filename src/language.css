@@ -1,0 +1,187 @@
+.wb-dialog-overlay.first-language {
+  background: radial-gradient(circle, #c0dcd2 1.2px, transparent 1.5px) 0 0 / 24px 24px, #eaf6ef;
+}
+
+.wb-dialog.language-dialog {
+  width: min(29rem, calc(100% - 24px));
+  gap: 1rem;
+  justify-items: stretch;
+  font: 700 1.0625rem/1.45 "Nunito Variable", sans-serif;
+}
+
+.picker-heading, .language-save, .language-tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.picker-heading {
+  flex-wrap: nowrap;
+  color: var(--workbook-ink);
+}
+
+.picker-heading svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #15574e;
+  background: #d3f6e8;
+  padding: 8px;
+}
+
+.language-dialog fieldset {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.language-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 60px;
+  padding: 0.6rem min(4vw, 1rem);
+  border: 2px solid #d5dfeb;
+  border-radius: 1rem;
+  cursor: pointer;
+  font-weight: 850;
+  font-size: 1.125rem;
+}
+
+.language-dialog label:has(:checked) {
+  background: #eff0ff;
+  border-color: var(--workbook-action);
+}
+
+.language-dialog label:focus-within {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.language-dialog input {
+  accent-color: var(--workbook-action);
+  flex: 0 0 22px;
+  height: 22px;
+}
+
+.language-notice {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.language-save {
+  padding: 1rem;
+  background: #fff1bd;
+  justify-content: center;
+}
+
+.language-tools .wb-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+}
+
+.language-toggle {
+  text-transform: uppercase;
+}
+
+.journey .reference-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  min-height: 48px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.875rem;
+  color: #15574e;
+  background: #dcf4ea;
+  font-weight: 850;
+}
+
+.reference-filters, .reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.reference-filters .wb-input {
+  width: 100%;
+}
+
+.journey .reference-entry {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  min-width: 0;
+  border-radius: 1.125rem;
+  background: #eef0ff;
+  font-size: 1.25rem;
+  font-weight: 850;
+}
+
+.reference-entry small {
+  color: var(--workbook-muted);
+  font-size: 0.9375rem;
+}
+
+.journey .reference-entry[data-kind="rule"] {
+  color: #15574e;
+  background: #ddf5eb;
+}
+
+.reference-entry:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 46rem) {
+  .journey-header .language-tools {
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .workbook-header .workbook-options {
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.25rem;
+  }
+
+  .workbook-header {
+    flex-wrap: wrap;
+  }
+}
+
+.language-dialog .division-actions {
+  width: 100%;
+}
+
+.language-dialog label:has(input:checked) {
+  box-shadow: inset 5px 0 var(--workbook-action);
+}
+
+.language-dialog label input:focus {
+  outline: none;
+}
+
+.language-dialog .wb-button {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.wb-dialog.language-dialog fieldset {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.wb-dialog.language-dialog .picker-heading {
+  align-items: center;
+}

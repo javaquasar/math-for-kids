@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, tabPastLanguage, test } from "./english-fixture";
 
 const projectPath = "/math-for-kids/";
 const workbookName = "Math for Kids";
@@ -88,9 +88,9 @@ test("opens and closes the preview by keyboard with visible focus and reduced mo
     await expect(page.getByText(topic, { exact: true })).toBeHidden();
   }
 
-  await page.keyboard.press("Tab");
+  await tabPastLanguage(page);
   await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
-  await page.keyboard.press("Tab");
+  await tabPastLanguage(page);
   await expect(page.getByRole("link", { name: "Explore lessons" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Try the workbook" })).toBeFocused();

@@ -1,8 +1,8 @@
 import { useEffect, useId } from "react";
 import { motion } from "motion/react";
+import { useLanguage } from "../language";
 import type { Board } from "../math/division";
 import type { Work, Move } from "../division-session";
-import { copy } from "../division-session";
 import { Button } from "./controls";
 
 type Point = { x: number; y: number; size: number };
@@ -66,6 +66,7 @@ function transform({ x, y, size }: Point) {
 export function DivisionBoard({ board, from, badges, selected = false, act }: {
   board: Board; from?: Board; badges: boolean; selected?: boolean; act?: (action: Move) => void;
 }) {
+  const { t } = useLanguage();
   const orange = useId();
   const end = positions(board);
   const { plates, fruit, top, width, height } = end;
@@ -94,7 +95,7 @@ export function DivisionBoard({ board, from, badges, selected = false, act }: {
             <circle r={radius - 10} stroke="#a9e3ce" strokeWidth="2.5" fill="#ecfbf6" />
             {(!badges || !from) && <>
               <circle cy={radius} r={badges ? 16 : 19} fill={badges ? "#126950" : "#3e45ae"} />
-              <text y={radius + 7}>{badges ? count : "#" + (index + 1)}</text>
+              <text y={radius + 7}>{badges ? count : t("labPlateMarker", { n: index + 1 })}</text>
             </>}
           </g>
         ))}
@@ -124,9 +125,11 @@ export function DivisionBoard({ board, from, badges, selected = false, act }: {
             cx={x} cy={y} r={radius} onClick={() => act({ type: "give", plate })} />
         ))}
       </svg>
-      {!from && <ol className="division-counts" aria-label="Orange counts">
-        {board.counts.map((n, i) => <li key={i}>Plate {i + 1} has {n}.</li>)}
-        <li>{board.loose} loose {board.loose === 1 ? "orange" : "oranges"}.</li>
+      {!from && <ol className="division-counts" aria-label={t("labOrangeCounts")}>
+        {board.counts.map((count, i) => <li key={i}>{t("labPlateHas", {
+          n: i + 1, oranges: t("labOrangeCount", { count }),
+        })}</li>)}
+        <li>{t("labLooseOrangeCount", { count: board.loose })}.</li>
       </ol>}
     </div>
   );
@@ -135,6 +138,7 @@ export function DivisionBoard({ board, from, badges, selected = false, act }: {
 export function ManualControls({ work, act, disabled = false }: {
   work: Work; act: (action: Move) => void; disabled?: boolean;
 }) {
+  const { t, workbook: { division: { copy } } } = useLanguage();
   const { board, selected } = work;
   useEffect(() => {
     if (!selected || disabled) return;
@@ -148,17 +152,17 @@ export function ManualControls({ work, act, disabled = false }: {
   }, [selected, disabled, act]);
   return <div className="division-manual">
     <Button variant="secondary" aria-pressed={selected} aria-disabled={disabled || !board.loose}
-      onClick={() => !disabled && board.loose > 0 && act({ type: "select" })}>Select a loose orange</Button>
+      onClick={() => !disabled && board.loose > 0 && act({ type: "select" })}>{t("labSelectOrange")}</Button>
     <p>{selected ? copy.selected : copy.manual}</p>
     <div className="division-plates">
       {board.counts.map((count, plate) => (
         <div key={plate}>
-          <span>Plate {plate + 1}</span>
+          <span>{t("labPlate", { n: plate + 1 })}</span>
           <div className="division-step">
-            <Button variant="secondary" aria-label={"Take from plate " + (plate + 1)}
+            <Button variant="secondary" aria-label={t("labTakePlate", { n: plate + 1 })}
               aria-disabled={disabled || !count} onClick={() => !disabled && count > 0 && act({ type: "take", plate })}>−</Button>
             <strong>{count}</strong>
-            <Button variant="secondary" aria-label={"Give to plate " + (plate + 1)}
+            <Button variant="secondary" aria-label={t("labGivePlate", { n: plate + 1 })}
               aria-disabled={disabled || !selected} onClick={() => !disabled && selected && act({ type: "give", plate })}>+</Button>
           </div>
         </div>

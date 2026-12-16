@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./english-fixture";
 import { readFile } from "node:fs/promises";
 import { sharingSchema } from "../../src/content/sharing-schema";
 

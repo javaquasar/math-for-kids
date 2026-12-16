@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./english-fixture";
 
 const arrays = "learn/arrays/rows-and-tiles/";
 const digits = "learn/digits/adding-digits/";

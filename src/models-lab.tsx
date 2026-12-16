@@ -1,9 +1,10 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
+import { useLanguage } from "./language";
 import { arrange, factorPairs, frame, maxColumns, rowCounts, turn, type Rectangle } from "./math/arrays";
 import { replaceDigit, type DigitView, type Place } from "./math/digits";
 import { disclosed, numeralKey, rectangleKey } from "./learning/model-exposure";
-import { models, practiceCards, startArray, startDigits, useModels, type Picture } from "./models-session";
+import { startArray, startDigits, useModels, type Picture } from "./models-session";
 import { PageLink, useStill } from "./navigation";
 import { usePractice } from "./practice-session";
 import { Button } from "./ui";
@@ -42,16 +43,17 @@ function Actions({ id, reset, replay, compare, available, comparing }: {
 }) {
   const { runs } = usePractice();
   const { seen } = useModels();
-  const card = practiceCards.find(c => c.id === id)!;
-  const fresh = !runs[id] && card.cases.some(item => !disclosed(item.modelKeys, seen));
+  const { t, workbook } = useLanguage();
+  const card = workbook.inventory.cards.find(c => c.id === id);
+  const fresh = !runs[id] && card?.cases.some(item => !disclosed(item.modelKeys, seen));
   return <div className="division-actions division-footer">
-    <Button variant="secondary" onClick={reset}>Reset</Button>
-    <Button variant="secondary" disabled={!available} onClick={replay}>Replay</Button>
-    <Button variant="secondary" disabled={!available} aria-pressed={comparing} onClick={compare}>Compare</Button>
-    <PageLink to={card.path} id="lab-card" fresh={fresh} className="wb-button journey-action" data-variant="primary">
-      {runs[id] ? "Return to card" : fresh ? "Try a fresh card" : "Practise with help"}
+    <Button variant="secondary" onClick={reset}>{t("labReset")}</Button>
+    <Button variant="secondary" disabled={!available} onClick={replay}>{t("labReplay")}</Button>
+    <Button variant="secondary" disabled={!available} aria-pressed={comparing} onClick={compare}>{t("labCompare")}</Button>
+    {card && <PageLink to={card.path} id="lab-card" fresh={fresh} className="wb-button journey-action" data-variant="primary">
+      {t(runs[id] ? "labReturnCard" : fresh ? "labFreshCard" : "labHelpCard")}
       <span aria-hidden="true">→</span>
-    </PageLink>
+    </PageLink>}
   </div>;
 }
 
@@ -66,13 +68,14 @@ function Selector({ name, value, max, choose }: {
   </label>;
 }
 
-function count(n: number, word: string) {
-  return n + " " + word + (n === 1 ? "" : "s");
-}
+type Translate = ReturnType<typeof useLanguage>["t"];
 
-function rectangleSummary(r: Rectangle) {
-  const fit = r.exact ? "Exact fit" : r.spare ? r.spare + " spare" : r.missing + " missing";
-  return count(r.supply, "tile") + ". " + count(r.rows, "row") + " of " + r.columns + ". " + fit + ".";
+function rectangleSummary(r: Rectangle, t: Translate) {
+  const fit = r.exact ? t("labExactLabel") : r.spare ? t("labSpareLabel", { n: r.spare }) : t("labMissingLabel", { n: r.missing });
+  return t("labArraySummary", {
+    tiles: t("labTileCount", { count: r.supply }), rows: t("labRowCount", { count: r.rows }),
+    columns: r.columns, fit,
+  });
 }
 
 function identity(r: Rectangle) {
@@ -80,15 +83,17 @@ function identity(r: Rectangle) {
 }
 
 function Rows({ rect }: { rect: Picture }) {
+  const { t } = useLanguage();
   return <details className="model-details">
-    <summary>Count by row</summary>
+    <summary>{t("labCountByRow")}</summary>
     <ol>{rowCounts(rect).map(({ tiles, empty }, i) =>
-      <li key={i}>Row {i + 1} · {count(tiles, "tile")}, {empty} empty</li>)}</ol>
-    <p>{count(rect.spare, "tile")} outside</p>
+      <li key={i}>{t("labRowDetails", { n: i + 1, tiles: t("labTileCount", { count: tiles }), empty })}</li>)}</ol>
+    <p>{t("labTilesOutside", { tiles: t("labTileCount", { count: rect.spare }) })}</p>
   </details>;
 }
 
 export function ArraysLab() {
+  const { t, workbook: { models } } = useLanguage();
   const { array, setArray, remember } = useModels();
   const { proposal, current, checking, verified, pairs, before, step, compare } = array;
   const { supply, rows, columns } = proposal;
@@ -98,7 +103,7 @@ export function ArraysLab() {
   const shown = verified ? current : frame(supply, rows, columns);
   const comparing = !!before && (compare ?? !!still);
   const turned = before && current.turned !== undefined && before.turned !== current.turned;
-  const reason = current.missing ? copy.missing : current.spare ? (checking ? "The frame is full, with tiles left outside." : copy.spare)
+  const reason = current.missing ? copy.missing : current.spare ? (checking ? t("labFullWithSpare") : copy.spare)
     : turned ? copy.same : copy.exact;
   useLayoutEffect(() => {
     if (moving || !verified) return;
@@ -124,15 +129,15 @@ export function ArraysLab() {
     });
   }
 
-  return <section className="division-lab" aria-label="Arrays lab" data-moving={moving}
+  return <section className="division-lab" aria-label={t("labArraysTitle")} data-moving={moving}
     onKeyDown={event => {
       if (event.key === "Escape") propose({ supply: current.supply, rows: current.rows, columns: current.columns });
     }}>
     <div className="division-modes">
       {[false, true].map(mode => <Button key={String(mode)} aria-pressed={checking === mode}
         variant={checking === mode ? "primary" : "secondary"}
-        onClick={() => { if (checking !== mode) setArray(startArray(mode)); }}>
-        {mode ? "Check a frame" : "Arrange tiles"}
+        onClick={() => { if (checking !== mode) setArray(startArray(copy, mode)); }}>
+        {t(mode ? "labFrameMode" : "labArrangeTiles")}
       </Button>)}
     </div>
     <p className="division-prompt">{checking ? copy.frame : !before && current.exact ? copy.turn : copy.tryRows}</p>
@@ -149,33 +154,33 @@ export function ArraysLab() {
       </div>
       <div className="division-panel">
         <div className="model-fields">
-          <Selector name="Tiles" value={supply} max={36} choose={n =>
+          <Selector name={t("labTiles")} value={supply} max={36} choose={n =>
             propose({ supply: n, rows: checking ? rows : Math.min(rows, n) })} />
-          <Selector name={checking ? "Frame rows" : "Rows"} value={rows} max={checking ? maxColumns(columns) : supply}
+          <Selector name={t(checking ? "labFrameRows" : "labRows")} value={rows} max={checking ? maxColumns(columns) : supply}
             choose={n => propose({ rows: n })} />
-          {checking && <Selector name="Frame columns" value={columns} max={maxColumns(rows)}
+          {checking && <Selector name={t("labFrameColumns")} value={columns} max={maxColumns(rows)}
             choose={n => propose({ columns: n })} />}
         </div>
-        {checking && <p className="division-limits">Up to 36 places. Choose fewer columns for more rows.</p>}
-        {changed && <p className="division-limits">Pending · {checking ? "Press Check fit" : "Press Arrange"} to update.</p>}
+        {checking && <p className="division-limits">{t("labFrameLimit")}</p>}
+        {changed && <p className="division-limits">{t(checking ? "labPendingFit" : "labPendingArrange")}</p>}
         <div className="division-actions">
-          <Button onClick={() => commit()}>{checking ? "Check fit" : "Arrange"}</Button>
+          <Button onClick={() => commit()}>{t(checking ? "labCheckFit" : "labArrange")}</Button>
           {!checking && <>
-            <Button variant="secondary" disabled={!current.exact || changed} onClick={() => commit(true)}>Turn array</Button>
+            <Button variant="secondary" disabled={!current.exact || changed} onClick={() => commit(true)}>{t("labTurnArray")}</Button>
             <Button variant="secondary" aria-expanded={pairs}
-              onClick={() => setArray(old => ({ ...old, pairs: !old.pairs }))}>{pairs ? "Hide pairs" : "Show pairs"}</Button>
+              onClick={() => setArray(old => ({ ...old, pairs: !old.pairs }))}>{t(pairs ? "labHidePairs" : "labShowPairs")}</Button>
           </>}
         </div>
         <div role="status" aria-atomic="true" className="division-result">
-          {!verified ? <strong>Will every place be full with no tiles left?</strong> : !moving && <>
-            <strong>{rectangleSummary(current)}</strong>
+          {!verified ? <strong>{t("labFitPrompt")}</strong> : !moving && <>
+            <strong>{rectangleSummary(current, t)}</strong>
             <p>{reason}</p>
-            {!checking && !current.exact && <p>Use every tile to turn the array.</p>}
-            {current.exact && <p>{current.rows} is a factor of {current.supply}. {current.supply} is a multiple of {current.rows}.</p>}
+            {!checking && !current.exact && <p>{t("labTurnNeedsAll")}</p>}
+            {current.exact && <p>{t("labFactorRelationship", { rows: current.rows, supply: current.supply })}</p>}
           </>}
         </div>
         {pairs && !moving && <div>
-          <strong>Factor pairs of {current.supply}</strong>
+          <strong>{t("labFactorPairs", { n: current.supply })}</strong>
           <ul className="model-pairs">{factorPairs(current.supply).map(([a, b]) =>
             <li key={a}>{a} × {b}</li>)}</ul>
         </div>}
@@ -183,28 +188,30 @@ export function ArraysLab() {
     </div>
     {comparing && !moving && <div className="model-comparison">
       {[before, current].map((r, i) => <div key={i}>
-        <strong>{i ? "Now" : "Before"}</strong>
+        <strong>{t(i ? "labNow" : "labBefore")}</strong>
         <RectangleBoard rect={r} scaleWith={i ? before : current} />
-        <p>{rectangleSummary(r)}</p>
+        <p>{rectangleSummary(r, t)}</p>
       </div>)}
     </div>}
     <Actions id={copy.card} available={!!before} comparing={comparing}
-      reset={() => setArray(startArray(checking))}
+      reset={() => setArray(startArray(copy, checking))}
       replay={() => setArray(old => ({ ...old, step: old.step + 1, compare: still ? true : old.compare }))}
       compare={() => setArray(old => ({ ...old, compare: !(old.compare ?? !!still) }))} />
   </section>;
 }
 
 const places: Place[] = ["hundreds", "tens", "ones"];
+const placeNames = { hundreds: "labHundreds", tens: "labTens", ones: "labOnes" } as const;
 function addition(view: DigitView) {
   return view.digits.join(" + ") + " = " + view.sum;
 }
 
-function groups(n: number, remainder: number) {
-  return count(n, "group") + " of 3, " + remainder + " left.";
+function groups(n: number, remainder: number, t: Translate) {
+  return t("labGroupsOfThree", { groups: t("labGroupCount", { count: n }), n: remainder });
 }
 
 function DigitBoard({ view, place, from }: { view: DigitView; place: Place; from?: DigitView }) {
+  const { t } = useLanguage();
   const moving = !!from;
   const visible = places.slice(-view.digits.length);
   return <div className="division-board model-digits" data-testid="numeral"
@@ -219,7 +226,9 @@ function DigitBoard({ view, place, from }: { view: DigitView; place: Place; from
           animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1, duration: 0.18 }}>{view[p]}</motion.span>}
       </div>)}
     </div>
-    <div className="model-sum" role="math" aria-label={moving ? "Adding digits" : addition(view)}>
+    <div className="model-sum" role="math" aria-label={moving ? t("labAddingDigits") : t("labAddition", {
+      addends: view.digits.join(` ${t("labMathPlus")} `), result: view.sum,
+    })}>
       {visible.map((p, i) => <span key={p}>{i > 0 && " + "}<b data-active={place === p}>{view[p]}</b></span>)}
       <span> = {moving ? "…" : view.sum}</span>
     </div>
@@ -231,6 +240,7 @@ function DigitBoard({ view, place, from }: { view: DigitView; place: Place; from
 }
 
 export function DigitsLab() {
+  const { t, workbook: { models } } = useLanguage();
   const { number, setNumber, remember } = useModels();
   const { current, place, step, before, compare } = number;
   const { still, moving } = useTransitionView(step, !!before);
@@ -253,7 +263,7 @@ export function DigitsLab() {
     });
   }
 
-  return <section className="division-lab" aria-label="Digits lab" data-moving={moving}>
+  return <section className="division-lab" aria-label={t("labDigitsTitle")} data-moving={moving}>
     <p className="division-prompt">{prompt}</p>
     <div className="journey-split division-layout">
       <div>
@@ -264,7 +274,7 @@ export function DigitsLab() {
       <div className="division-panel">
         <div className="division-actions">
           {places.map(p => <Button key={p} aria-pressed={p === place} variant={p === place ? "primary" : "secondary"}
-            onClick={() => setNumber(old => ({ ...old, place: p }))}>{p[0].toUpperCase() + p.slice(1)}</Button>)}
+            onClick={() => setNumber(old => ({ ...old, place: p }))}>{t(placeNames[p])}</Button>)}
         </div>
         <div className="model-keypad">
           {Array.from({ length: 10 }, (_, i) => <Button key={i} variant="secondary" aria-pressed={current[place] === i}
@@ -272,24 +282,28 @@ export function DigitsLab() {
         </div>
         <div role="status" aria-atomic="true" className="division-result">
           {!moving && <>
-            <p>{count(current.hundreds, "hundred")}, {count(current.tens, "ten")}, {count(current.ones, "one")}.</p>
-            <strong>{current.value} {current.divisible ? "is" : "is not"} divisible by 3.</strong>
-            <p>Sum {current.sum} · {groups(current.sumGroups, current.remainder)}</p>
-            <p>Number {current.value} · {groups(current.groups, current.remainder)}</p>
+            <p>{t("labPlaces", {
+              hundreds: t("labHundredCount", { count: current.hundreds }),
+              tens: t("labTenCount", { count: current.tens }),
+              ones: t("labOneCount", { count: current.ones }),
+            })}</p>
+            <strong>{t(current.divisible ? "labDivisible" : "labNotDivisible", { n: current.value })}</strong>
+            <p>{t("labSumGroupsLabel", { n: current.sum, groups: groups(current.sumGroups, current.remainder, t) })}</p>
+            <p>{t("labValueGroupsLabel", { n: current.value, groups: groups(current.groups, current.remainder, t) })}</p>
           </>}
         </div>
       </div>
     </div>
     {comparing && !moving && <div className="model-comparison">
       {[before, current].map((view, i) => <div key={i}>
-        <strong>{i ? "Now" : "Before"}</strong>
+        <strong>{t(i ? "labNow" : "labBefore")}</strong>
         <p className="model-number">{view.value}</p>
         <p>{addition(view)}</p>
-        <p>{view.remainder} left when divided by 3</p>
+        <p>{t("labLeftWhenDivided", { n: view.remainder })}</p>
       </div>)}
     </div>}
     <Actions id={copy.card} available={!!before} comparing={comparing}
-      reset={() => setNumber(startDigits())}
+      reset={() => setNumber(startDigits(copy))}
       replay={() => setNumber(old => ({ ...old, step: old.step + 1, compare: still ? true : old.compare }))}
       compare={() => setNumber(old => ({ ...old, compare: !(old.compare ?? !!still) }))} />
   </section>;

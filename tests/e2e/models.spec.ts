@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator } from "./english-fixture";
 
 const arraysPath = "learn/arrays/rows-and-tiles/";
 const digitsPath = "learn/digits/adding-digits/";

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, tabPastLanguage, test } from "./english-fixture";
 
 test("keeps keyboard order and focus through clues, validation, editing and return", async ({ page }) => {
   await page.goto("./");
@@ -19,13 +19,13 @@ test("keeps keyboard order and focus through clues, validation, editing and retu
   await expect(shapeGroup.getByRole("radio")).toHaveCount(3);
   await expect(star).toBeChecked();
 
-  await page.keyboard.press("Shift+Tab");
+  await tabPastLanguage(page, "Shift+Tab");
   await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
+  await tabPastLanguage(page, "Shift+Tab");
   await expect(back).toBeFocused();
-  await page.keyboard.press("Tab");
+  await tabPastLanguage(page);
   await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
-  await page.keyboard.press("Tab");
+  await tabPastLanguage(page);
   await expect(star).toBeFocused();
   const focusedRadioOutline = await star.evaluate((node) => {
     const label = node instanceof HTMLInputElement ? node.labels?.[0] : null;
