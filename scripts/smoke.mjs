@@ -27,6 +27,14 @@ try {
       });
       const root = await page.goto(site.href, { timeout: 15000 });
       assert.equal(root?.status(), 200);
+      const picker = page.getByRole("dialog");
+      await picker.getByRole("radio", { name: "English" }).check({ timeout: 10000 });
+      await picker.getByRole("button", { name: "Continue" }).click();
+      await page.getByRole("heading", { name: "Learn", level: 1 }).waitFor({ timeout: 10000 });
+      await page.getByRole("link", { name: "Terms and rules" }).click();
+      await page.locator(".reference-entry").first().waitFor({ timeout: 10000 });
+      assert.equal(await page.locator(".reference-entry").count(), 15);
+      await page.goto(site.href, { timeout: 15000 });
       await page.getByRole("heading", { name: "Math for Kids", level: 1 }).waitFor({ timeout: 10000 });
       await page.getByRole("button", { name: "Preview topics" }).click({ timeout: 5000 });
       await page.getByRole("button", { name: "Hide topics" }).waitFor({ timeout: 5000 });
@@ -91,6 +99,16 @@ try {
         await lab.getByRole("status").filter({ hasText: result }).waitFor({ timeout: 5000 });
         await lab.getByRole("button", { name: "Reset" }).click();
         await lab.getByRole("status").filter({ hasText: initial }).waitFor({ timeout: 5000 });
+      }
+      await page.goto(new URL("review/C06/", site).href, { timeout: 15000 });
+      for (const [name, action, field] of [
+        ["Українська", "Apply", "Твоє слово"], ["Русский", "Застосувати", "Твоё слово"], ["English", "Применить", "Your word"],
+      ]) {
+        await page.locator("#language").click({ timeout: 10000 });
+        await picker.getByRole("radio", { name }).check();
+        await picker.getByRole("button", { name: action }).click();
+        const answer = page.getByRole("textbox", { name: field, exact: true });
+        assert.equal(await answer.inputValue({ timeout: 10000 }), "");
       }
       assert.deepEqual(errors, []);
       const missing = await page.request.get(new URL("media/missing-picture.png", site).href);

@@ -10,12 +10,10 @@ import { useCard } from "../card-session";
 import { Picture } from "../picture";
 import { useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router";
-import type { Workbook } from "../content/publication";
+import { useLanguage, LanguageButton } from "../language";
+import { Reference } from "../reference";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
-
-declare const __WORKBOOK__: Workbook;
-const { paths, study, guide, inventory } = __WORKBOOK__;
 
 const icons = {
   back: "M20 12H4m7-7-7 7 7 7",
@@ -69,17 +67,18 @@ function SymbolFor({ id }: { id: string }) {
 }
 
 function Learn() {
+  const { t, workbook: { paths, study, inventory } } = useLanguage();
   return (
     <>
-      <Title marker="Topic map">Learn</Title>
+      <Title marker={t("Topic map")}>{t("Learn")}</Title>
       <div className="journey-split">
-        <PageLink className="topic-feature" to={paths.topic} id="equal-groups" aria-label="Equal groups and patterns">
+        <PageLink className="topic-feature" to={paths.topic} id="equal-groups" aria-label={t("Equal groups and patterns")}>
           <figure className="journey-figure"><img src={base + study.picture.relativePath} alt=""
             width={study.picture.width} height={study.picture.height} /></figure>
-          <span>Equal groups and patterns <Icon name="next" /></span>
+          <span>{t("Equal groups and patterns")} <Icon name="next" /></span>
         </PageLink>
         <section className="lesson-list">
-          <h2>Inside this topic</h2>
+          <h2>{t("Inside this topic")}</h2>
           {inventory.lessons.map(lesson => (
             <PageLink key={lesson.id} id={lesson.id + "-shortcut"} to={lesson.path} className="lesson-item">
               <SymbolFor id={lesson.id} />
@@ -89,21 +88,23 @@ function Learn() {
           ))}
         </section>
       </div>
+      <PageLink className="reference-link" id="reference" to="/reference">{t("Terms and rules")} <Icon name="next" /></PageLink>
     </>
   );
 }
 
 function Topic() {
+  const { t, workbook: { paths, study, guide } } = useLanguage();
   return (
     <>
-      <Title marker="Topic overview">Equal groups and patterns</Title>
+      <Title marker={t("Topic overview")}>{t("Equal groups and patterns")}</Title>
       <div className="journey-split">
         <Picture picture={study.picture} />
         <section className="study-copy">
-          <h2>Sharing</h2>
+          <h2>{t("Sharing")}</h2>
           <p>{guide.goal}</p>
           <p className="study-note">{guide.prerequisite}</p>
-          <Action to={paths.lesson} id="start-sharing">Start Sharing</Action>
+          <Action to={paths.lesson} id="start-sharing">{t("Start Sharing")}</Action>
         </section>
       </div>
     </>
@@ -111,11 +112,12 @@ function Topic() {
 }
 
 function Lesson() {
+  const { t, workbook: { paths, division, study, guide, inventory } } = useLanguage();
   const { started, dispatch } = useCard();
   return (
     <>
-      <Title marker="Learn · Equal groups and patterns">Sharing</Title>
-      <DivisionLab card={inventory.cards.find(card => card.id === __WORKBOOK__.division.card)!} />
+      <Title marker={t("Learn · Equal groups and patterns")}>{t("Sharing")}</Title>
+      <DivisionLab card={inventory.cards.find(card => card.id === division.card)!} />
       <p className="study-intro">{study.intro}</p>
       <div className="journey-split">
         <Picture picture={study.picture} />
@@ -129,7 +131,7 @@ function Lesson() {
             <p>{study.condition}</p>
             <p>{study.rule}</p>
           </details>
-          <Action to={paths.card} id="try-one">Try one</Action>
+          <Action to={paths.card} id="try-one">{t("Try one")}</Action>
         </section>
       </div>
       <LessonNotes lesson={inventory.lessons[0]} />
@@ -138,6 +140,7 @@ function Lesson() {
 }
 
 function CardLinks({ lesson, inLesson = false }: { lesson: LessonInfo; inLesson?: boolean }) {
+  const { workbook: { paths, inventory } } = useLanguage();
   return (
     <div className="practice-links">
       {inventory.cards.filter(card => card.lesson === lesson.id && !(inLesson && card.path === paths.card))
@@ -159,7 +162,11 @@ function LessonNotes({ lesson }: { lesson: LessonInfo }) {
 }
 
 function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
-  const { runs, dispatch } = usePractice();
+  const { t, workbook: { paths, inventory } } = useLanguage();
+  const { runs, dispatch, cue } = usePractice();
+  useLayoutEffect(() => {
+    cue(lesson.id === "sharing" ? "C06" : lesson.id === "arrays" ? "C11" : "C15");
+  }, [lesson.id, cue]);
   useLayoutEffect(() => {
     for (const card of inventory.cards) {
       const run = runs[card.id];
@@ -167,7 +174,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
         dispatch({ card, index: run.index, action: { type: "consult" } });
       }
     }
-  }, [runs, dispatch, lesson.id]);
+  }, [runs, dispatch, lesson.id, inventory.cards]);
   return <>
     {lesson.id === "arrays" && <ArraysLab />}
     {lesson.id === "digits" && <DigitsLab />}
@@ -175,20 +182,20 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
       <div className="practice-figures">
         {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
       </div>
-      <section className="study-copy"><h2>Look closely</h2><p>{notes.example}</p></section>
+      <section className="study-copy"><h2>{t("Look closely")}</h2><p>{notes.example}</p></section>
     </div>}
     <div className="journey-split lesson-notes">
       <section className="study-copy">
-        <h2>Words to remember</h2>
+        <h2>{t("Words to remember")}</h2>
         <dl>{notes.terms.map(term => <div key={term.name}>
           <dt>{term.name}</dt><dd>{term.meaning}</dd>
         </div>)}</dl>
-        <h2>Rules to remember</h2>
+        <h2>{t("Rules to remember")}</h2>
         {notes.rules.filter(rule => rule.id !== "R2").map(rule =>
           <p className="study-note" key={rule.id}>{rule.text}</p>)}
       </section>
       <section className="practice-group" data-topic={lesson.id}>
-        <h2><SymbolFor id={lesson.id} />Practice</h2>
+        <h2><SymbolFor id={lesson.id} />{t("Practice")}</h2>
         <CardLinks lesson={lesson} inLesson />
       </section>
     </div>
@@ -196,9 +203,10 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
 }
 
 function Review() {
+  const { t, workbook: { inventory } } = useLanguage();
   return (
     <>
-      <Title marker="Practice list">Review</Title>
+      <Title marker={t("Practice list")}>{t("Review")}</Title>
       <div className="practice-list">
         {inventory.lessons.map(lesson => <section key={lesson.id} className="practice-group" data-topic={lesson.id}>
           <h2><SymbolFor id={lesson.id} />{lesson.title}</h2>
@@ -210,6 +218,7 @@ function Review() {
 }
 
 function Rule() {
+  const { t, workbook: { study, guide } } = useLanguage();
   const { started, dispatch } = useCard();
   useLayoutEffect(() => {
     // Forward can revisit an old rule entry after the learner has moved to a fresh case.
@@ -217,7 +226,7 @@ function Rule() {
   }, [started, dispatch]);
   return (
     <>
-      <Title marker="Sharing · Rule">The remainder rule</Title>
+      <Title marker={t("Sharing · Rule")}>{t("The remainder rule")}</Title>
       <p className="study-intro">{study.intro}</p>
       <div className="journey-split">
         <Picture picture={study.picture} />
@@ -232,6 +241,7 @@ function Rule() {
 }
 
 export default function WorkbookPage() {
+  const { t, workbook: { paths, inventory } } = useLanguage();
   const path = normalized(useLocation().pathname);
   const origin = useOrigin();
   const review = path === paths.review || path.startsWith("/review/");
@@ -242,7 +252,7 @@ export default function WorkbookPage() {
     [paths.topic, { page: <Topic />, parent: paths.learn, label: "topics" }],
     [paths.lesson, { page: <Lesson />, parent: fromMap ? paths.learn : paths.topic, label: fromMap ? "topics" : "topic" }],
     [paths.review, { page: <Review />, parent: "/", label: "cover" }],
-    [paths.rule, { page: <Rule />, parent: origin === paths.card ? paths.card : paths.lesson, label: origin === paths.card ? "card" : "Sharing" }],
+    [paths.rule, { page: <Reference path={paths.rule}><Rule /></Reference>, parent: origin === paths.card ? paths.card : origin === "/reference" ? "/reference" : paths.lesson, label: origin === paths.card ? "card" : origin === "/reference" ? "Terms and rules" : "Sharing" }],
     [paths.card, { page: <Card />, parent: fromLesson ? paths.lesson : paths.review, label: fromLesson ? "Sharing" : "Review" }],
   ]);
   const activeCard = inventory.cards.find(card => card.path === path);
@@ -251,7 +261,7 @@ export default function WorkbookPage() {
     if (lesson.path !== paths.lesson || caller) {
       screens.set(lesson.path, {
         page: lesson.path === paths.lesson ? <Lesson /> : <>
-          <Title marker="Learn · Equal groups and patterns">{lesson.title}</Title>
+          <Title marker={t("Learn · Equal groups and patterns")}>{lesson.title}</Title>
           <LessonNotes lesson={lesson} />
         </>,
         parent: caller?.path ?? paths.learn, label: caller ? "card" : "topics",
@@ -265,29 +275,36 @@ export default function WorkbookPage() {
       });
     }
   }
+  if (path === "/reference" || (path.startsWith("/reference/") && path !== paths.rule)) {
+    const caller = inventory.cards.find(card => card.path === origin);
+    const list = path === "/reference";
+    screens.set(path, { page: <Reference path={path} caller={caller} />,
+      parent: caller?.path ?? (list ? paths.learn : "/reference"),
+      label: caller ? "card" : list ? "Learn" : "Terms and rules" });
+  }
   const screen = screens.get(path) ?? {
     parent: review ? paths.review : paths.learn,
     label: review ? "Review" : "topics",
     page: <>
-      <Title marker="Page unavailable">{review ? "Choose another card" : "Choose another topic"}</Title>
-      <p className="study-intro">This page isn’t available in English. Use the link above to find an available page.</p>
+      <Title marker={t("Page unavailable")}>{t(review ? "Choose another card" : "Choose another topic")}</Title>
+      <p className="study-intro">{t("This page isn’t available in English. Use the link above to find an available page.")}</p>
     </>,
   };
 
   return (
     <div className="journey">
       <header className="journey-header">
-        <PageLink id="cover" to="/" aria-label="Math for Kids home"><Icon name="home" /><span>Math for Kids</span></PageLink>
-        <nav aria-label="Workbook">
-          <PageLink id="learn" to={paths.learn} aria-current={review ? undefined : "page"}><Icon name="learn" />Learn</PageLink>
-          <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />Review</PageLink>
+        <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
+        <nav aria-label={t("Workbook")}>
+          <PageLink id="learn" to={paths.learn} aria-current={review ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
+          <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
         </nav>
-        <Settings />
+        <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
         <div className="card-tools">
           <PageLink id="back" className="journey-back" to={screen.parent} back>
-            <Icon name="back" />Back to {screen.label}
+            <Icon name="back" />{t("Back to {{place}}", { place: inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label) })}
           </PageLink>
           {(activeCard || inventory.lessons.some(lesson => lesson.path === path)) && <Pause />}
         </div>

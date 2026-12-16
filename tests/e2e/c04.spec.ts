@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./english-fixture";
 import { base, cardPath, clueA, correctA, expectFigures, heading, questionA, wrongA } from "./c04-fixture";
 
 const reasonA = "Give one of the 5 loose oranges to each of the 4 plates. One orange remains.";

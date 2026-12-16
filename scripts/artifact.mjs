@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
-import { publication } from "../src/content/publication.ts";
+import { editions } from "../src/content/editions.ts";
 import { base, output } from "../site.mjs";
 
 export const buildInventory = join(dirname(output), "client-build.sha256");
@@ -32,7 +32,7 @@ export function revisionMarker() {
 }
 
 /** @param {{ routes: readonly string[], media: readonly string[], steps?: Record<string, string> }} [plan] */
-export function publicationInventory({ routes, media, steps = {} } = publication()) {
+export function publicationInventory({ routes, media, steps = {} } = editions()) {
   const routeEntries = new Set();
   const mediaEntries = new Map();
   const directories = new Map([["assets", "assets"]]);
@@ -72,7 +72,7 @@ export function publicationInventory({ routes, media, steps = {} } = publication
   }
   const stepEntries = new Map(Object.entries(steps));
   for (const [path, bytes] of stepEntries) {
-    if (!/^steps\/(?:[AB]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[AB]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes)\.json$/.test(path) || !bytes) {
+    if (!/^steps\/(?:(?:edition|reference)-(?:en|uk|ru)|(?:(?:uk|ru)-)?(?:[AB]-(?:clue|explanation)|C(?:0[1235-9]|1[0-5])-[AB]-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
       throw new Error("Invalid card step: " + path);
     }
   }

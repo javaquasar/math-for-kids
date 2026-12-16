@@ -4,11 +4,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**English development preview through W09.** In Learn, children can [share oranges](implementation-roadmap.md#interactive-sharing), [arrange tiles and change a digit](implementation-roadmap.md#arrays-and-digits). Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. On C05, C10 and C12, learners can work through the problem by hand before submitting a response. Exploration creates no scored attempt. Attempts last until reload. Language selection, scheduled review and durable progress come later.
+**Development preview through W10.** Children can study in Ukrainian, Russian or English and [look up a term or rule](implementation-roadmap.md#language-selection) in the same language. Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Review offers [15 cards in seven patterns](learning-cards.md#check-inventory), each with two cases. C05, C10 and C12 include space to work by hand. Only the confirmed language preference can survive a reload. Drafts, model state and attempts last for the open session.
 
-The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W10 is the next item and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W11 is the next item and requires separate authorization.
 
 ## Design backlog
 
@@ -16,7 +16,7 @@ The following design work can proceed independently of implementation. Collectio
 
 | Order | Design work | Expected outcome |
 | --- | --- | --- |
-| 1 | [Language selection, Stage 5](language-selection.md) | Design documented. Confirm the first-visit suggestion and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
+| 1 | [Language selection, Stage 5](language-selection.md) | W10 uses a supported browser language as a suggestion on first use. Check the choice with children and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | Design documented. Confirm round limits, retry gap and calendar settings for W11. Review the proposed pace with children during the pilot. |
 | 3 | [Problem practice, Stage 7](problem-practice.md) | Design documented. Review search wording, numeric scope, challenge selection and self-assessment in each pilot language before W12. |
 | 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
@@ -38,7 +38,8 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | English card inventory | W07 | Verify all seven patterns with static figures, exact answer checks, help and a fresh case. |
 | Interactive sharing | W08 | Compare a completed distribution with a hand-built one. Protect the answer on C05 and account for earlier exploration. |
 | Rectangle and digit models | W09 | Verify exact fit and place value, repeat the input checks with interactive controls and inspect every prompt and explanation for answer disclosure. |
-| Language and progress storage | W10–W11 | Single-language sessions, reliable scheduling and recoverable local writes. |
+| Language selection | W10 | Verify the chooser, single-language references, local answer forms, draft restoration and shared mathematics exposure. |
+| Progress storage | W11 | Recover attempts, schedules and preferences across visits. |
 | Practice, progress and pilot review | W12–W14 | Practice and Challenges share problem identity. Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
@@ -135,7 +136,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 5. Language selection
 
-**Design specification** — [Language selection](language-selection.md) follows one lesson in three separate sessions. Seven static studies and four diagrams cover first use, complete views, switching, recovery and evidence. These are design examples awaiting implementation and editorial review.
+**Design specification** — [Language selection](language-selection.md) follows one lesson in three separate sessions. The seven static studies and four diagrams illustrate the design. The [W10 walkthrough](implementation-roadmap.md#language-selection) covers the working preview and its verification requirements.
 
 | Question | Specification |
 | --- | --- |
@@ -144,9 +145,9 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 | What happens to an unfinished answer or a missing edition? | [Switch and return](language-selection.md#switch-and-return) and [unavailable lessons](language-selection.md#when-a-lesson-is-unavailable) |
 | How can a child look up a word during recall? | [Glossary and term practice](language-selection.md#glossary-and-term-practice) and [evidence after a change](language-selection.md#evidence-after-a-change) |
 
-1. Review the Ukrainian, Russian and English editions independently. Check all 15 cards in each language, including neutral and text-bearing figures. Use i18next and react-i18next for the interface with cross-language fallback disabled.
-2. In W10 connect the single chooser, exact language resolution and glossary to lessons and review. Preserve the step and model quantities. Restore only matching drafts and help. Handle cancellation, missing content and delayed responses.
-3. In W11 repeat the switch and return checks with durable preferences, drafts, saved attempts and review queues.
+1. Review the Ukrainian, Russian and English editions independently. Check all 15 cards and both cases in each language, including clues, accepted forms, figures and accessible descriptions. Keep cross-language fallback disabled in i18next and react-i18next.
+2. W10 connects the chooser in Settings, the reference library and the lesson and review sessions. Confirm a language before opening study material. Restore the requested destination or start in Learn. A switch keeps the step and model quantities. Retrieve answer drafts and visible clues for the selected language only.
+3. W10 saves only a confirmed language preference on the device. Exercise a failed save and retry. W11 repeats the switch and return checks with durable learner records and review queues.
 
 **Acceptance** — Run the [Stage 5 checks](language-selection.md#acceptance-checks) in every language and all six switch directions. A child can learn, recognize, recall and review a word using the selected language alone. A missing edition never introduces another language. A switch creates no evidence and cannot erase assistance on a shared mathematics case.
 
@@ -218,7 +219,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | Final route names and shell navigation on narrow and wide layouts | Resolved for the [W04 walkthrough](information-architecture.md#published-walkthrough). Revisit when adding more learner areas. |
 | Versioning strategy for the local store and recovery of pending submissions | W11, before writing durable progress |
 | Pilot model ranges, dense representations and motion timing | W08 uses 0–24 oranges and 1–6 plates. W09 uses 1–36 tiles, proposed rectangles of up to 36 cells and whole numbers from 0 to 999. Review dense layouts and motion with learners before pilot sign-off. |
-| First-visit suggestion, approved local answer forms and review of all three editions | W10, before enabling the [language chooser](language-selection.md#first-visit-and-return) |
+| First visit and accepted forms | W10 uses the [first supported browser preference](language-selection.md#first-visit-and-return) as a suggestion when there is no valid saved choice. Require confirmation and use only the selected edition’s reviewed answer forms. Recheck changes to any edition before publication. |
 | Confirm [pilot settings](spaced-repetition.md#pilot-settings) for round size, new work, retry gap, [recent word cues](spaced-repetition.md#protecting-recall), fresh case supply and local dates | W11, before implementing the versioned policy |
 | Confirm [exact whole-number scope](problem-practice.md#checking-a-number), local search terms, challenge difficulty and [comparison criteria](problem-practice.md#comparing-an-explanation) | W12, before publishing practice examples |
 | Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |

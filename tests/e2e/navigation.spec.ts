@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Response } from "@playwright/test";
+import { expect, test, type Page, type Response } from "./english-fixture";
 
 const projectPath = "/math-for-kids/";
 const learn = { path: "learn/", title: "Learn" };
@@ -163,7 +163,9 @@ test("opens C04 without loading or exposing the clue or correction", async ({ pa
   expect(source).not.toMatch(expectedOption);
   expect(clientCode).not.toMatch(expectedOption);
   expect(requests).toContain(projectPath + "media/a.svg");
-  expect(requests.filter((path) => path.startsWith(projectPath + "steps/"))).toEqual([]);
+  expect(requests.filter((path) => path.startsWith(projectPath + "steps/"))).toEqual([
+    projectPath + "steps/edition-en.json",
+  ]);
   expect(requests).not.toContain(projectPath + "media/a-final.svg");
   expect(requests).not.toContain(projectPath + "media/b.svg");
 });

@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./english-fixture";
 import { base, heading } from "./c04-fixture";
 
 const sharingPath = "learn/sharing/another-round/";

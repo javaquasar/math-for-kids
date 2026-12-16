@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityCard, Button, Feedback, TextField } from "./ui";
 
@@ -16,9 +17,10 @@ function Stamp({ shape }: { shape: Shape }) {
 }
 
 function Sketchbook({ shape, title }: { shape: Shape; title: string }) {
+  const { t } = useLanguage();
   return (
     <figure className="pattern-art">
-      <svg viewBox="0 0 480 306" role="img" aria-label={`Two rows of colorful ${shape.toLowerCase()}s on a sketchbook.`}>
+      <svg viewBox="0 0 480 306" role="img" aria-label={t("art" + shape)}>
         <g strokeLinecap="round" strokeLinejoin="round">
           <g transform="rotate(-5 240 153)">
             <rect x="61" y="52" width="360" height="222" rx="19" fill="#9ad7c8" />
@@ -73,11 +75,16 @@ function usePatternDraft() {
 const Draft = createContext<ReturnType<typeof usePatternDraft> | null>(null);
 
 export function PatternSession({ children }: { children: ReactNode }) {
-  const draft = usePatternDraft();
+  const { locale } = useLanguage();
+  const en = usePatternDraft();
+  const uk = usePatternDraft();
+  const ru = usePatternDraft();
+  const draft = { en, uk, ru }[locale];
   return <Draft.Provider value={draft}>{children}</Draft.Provider>;
 }
 
 export function PatternPreview({ open }: { open: boolean }) {
+  const { t } = useLanguage();
   const draft = useContext(Draft);
   const heading = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -102,15 +109,15 @@ export function PatternPreview({ open }: { open: boolean }) {
     }}>
       <ActivityCard
         headingRef={heading}
-        marker="Workbook preview"
-        title="Make a pattern"
-        question={finished ? "Here’s your finished design." : "Which shape would you like to repeat?"}
+        marker={t("Workbook preview")}
+        title={t("Make a pattern")}
+        question={t(finished ? "Here’s your finished design." : "Which shape would you like to repeat?")}
         illustration={<Sketchbook shape={shape} title={title} />}
         actions={finished ? (
           <Button ref={edit} onClick={() => {
             setFinished(false);
             requestAnimationFrame(() => field.current?.focus());
-          }}>Edit pattern</Button>
+          }}>{t("Edit pattern")}</Button>
         ) : (
           <>
             <Button variant="secondary" aria-expanded={hint} aria-controls="title-hint" onClick={event => {
@@ -118,18 +125,18 @@ export function PatternPreview({ open }: { open: boolean }) {
               setHint(!hint);
               requestAnimationFrame(() => trigger.scrollIntoView({ block: "nearest" }));
             }}>
-              {hint ? "Hide hint" : "Get a hint"}
+              {t(hint ? "Hide hint" : "Get a hint")}
             </Button>
-            <Button type="submit">Finish</Button>
+            <Button type="submit">{t("Finish")}</Button>
           </>
         )}
       >
         {finished ? (
-          <div role="status"><Feedback tone="success">Your pattern is ready.</Feedback></div>
+          <div role="status"><Feedback tone="success">{t("Your pattern is ready.")}</Feedback></div>
         ) : (
           <>
             <fieldset className="pattern-picker">
-              <legend>Choose a shape</legend>
+              <legend>{t("Choose a shape")}</legend>
               <div>
                 {shapes.map(option => (
                   <label key={option}>
@@ -138,14 +145,14 @@ export function PatternPreview({ open }: { open: boolean }) {
                     <svg aria-hidden="true" viewBox="-25 -25 50 50">
                       <Stamp shape={option} />
                     </svg>
-                    {option}
+                    {t(option)}
                   </label>
                 ))}
               </div>
             </fieldset>
             <TextField
               ref={field}
-              label="Pattern title"
+              label={t("Pattern title")}
               autoComplete="off"
               maxLength={32}
               value={title}
@@ -154,10 +161,10 @@ export function PatternPreview({ open }: { open: boolean }) {
                 setTitle(event.target.value);
                 if (event.target.value.trim()) setError(false);
               }}
-              error={error ? "Give your pattern a title." : undefined}
+              error={error ? t("Give your pattern a title.") : undefined}
             />
             <div id="title-hint" role="status" hidden={!hint}>
-              {hint && <Feedback tone="clue">Try &ldquo;{shape} parade&rdquo;.</Feedback>}
+              {hint && <Feedback tone="clue">{t("hint" + shape)}</Feedback>}
             </div>
           </>
         )}

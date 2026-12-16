@@ -7,7 +7,7 @@ type CaseIdentity = {
   revision: number;
   checkId: string;
   skillId: string;
-  locale: "en";
+  locale: "en" | "uk" | "ru";
 };
 
 export type ChoiceCase = CaseIdentity & { optionIds: string[] };

@@ -4,11 +4,13 @@ This document maps the six [learner areas](architecture.md#learner-experience) t
 
 ## Published walkthrough
 
-W07 provides 22 English destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. Settings controls motion. The wider navigation map below describes the full pilot.
+W10 provides 37 shared destinations under the [project prefix](deployment.md#paths-and-direct-visits). The cover remains at `/`. Learn and Review stay visible in the header. The globe and Settings open the language chooser. Settings also controls motion. The wider navigation map below describes the full pilot.
 
 | Address | What opens | Return without a caller |
 | --- | --- | --- |
-| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons | Cover |
+| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Topic map with direct links to all three lessons and the reference library | Cover |
+| [Terms and rules](https://javaquasar.github.io/math-for-kids/reference/) | Search and filter ten terms and five rules in the active language | Learn |
+| [Term detail](https://javaquasar.github.io/math-for-kids/reference/term/remainder/) and [rule detail](https://javaquasar.github.io/math-for-kids/reference/rule/R5/) | Definition or rule, illustration and example. R2 retains its original lesson route. | Terms and rules |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
 | [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and **Try one** for C04 | Topic |
 | [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Arrange tiles, verify a frame and open C10 from the lab. Study four terms and two rules or try C07–C11 | Learn |

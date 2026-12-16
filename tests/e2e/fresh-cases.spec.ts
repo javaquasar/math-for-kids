@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./english-fixture";
 import { base, heading } from "./c04-fixture";
 
 type FreshCase = {
@@ -32,7 +32,7 @@ function button(page: Page, name: string) {
 }
 
 for (const fresh of freshCases) {
-  test(`${fresh.id} replays a reveal and checks the fresh B answer independently`, async ({ page }) => {
+  test(`${fresh.id} replays a reveal and checks B with its applicable assistance history`, async ({ page }) => {
     const path = `review/${fresh.id}/`;
     const phaseRequests: string[] = [];
     page.on("request", (request) => phaseRequests.push(new URL(request.url()).pathname));
@@ -92,7 +92,9 @@ for (const fresh of freshCases) {
       }
     }
     await check.press("Enter");
-    await expect(heading(page, "You got it!")).toBeVisible();
+    // A different picture still asks for the word just shown in the explanation.
+    const recall = ["C06", "C11", "C15"].includes(fresh.id);
+    await expect(heading(page, recall ? "You got it with help!" : "You got it!")).toBeVisible();
     await expect(another).toHaveCount(0);
   });
 }

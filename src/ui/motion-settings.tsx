@@ -1,3 +1,4 @@
+import { useLanguage } from "../language";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "./controls";
 
@@ -7,6 +8,7 @@ type MotionSettingsProps = {
 };
 
 export function MotionSettings({ still, onStillChange }: MotionSettingsProps) {
+  const { t, open } = useLanguage();
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -16,15 +18,15 @@ export function MotionSettings({ still, onStillChange }: MotionSettingsProps) {
             <circle cx="9.5" cy="7" r="2.5" />
             <circle cx="14.5" cy="17" r="2.5" />
           </svg>
-          <span>Settings</span>
+          <span>{t("Settings")}</span>
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="wb-dialog-overlay" />
         <Dialog.Content className="wb-dialog">
-          <Dialog.Title className="wb-dialog-title">Settings</Dialog.Title>
+          <Dialog.Title className="wb-dialog-title">{t("Settings")}</Dialog.Title>
           <Dialog.Description className="wb-dialog-description">
-            This choice resets when you reload. Your device’s reduced-motion preference also turns off transitions.
+            {t("This choice resets when you reload. Your device’s reduced-motion preference also turns off transitions.")}
           </Dialog.Description>
           <label className="wb-motion-option">
             <input
@@ -32,10 +34,11 @@ export function MotionSettings({ still, onStillChange }: MotionSettingsProps) {
               checked={still}
               onChange={(event) => onStillChange(event.currentTarget.checked)}
             />
-            <span>Still steps</span>
+            <span>{t("Still steps")}</span>
           </label>
+          <Button variant="secondary" onClick={open}>{t("Language")}</Button>
           <Dialog.Close asChild>
-            <Button>Close</Button>
+            <Button>{t("Close")}</Button>
           </Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>

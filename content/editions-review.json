@@ -1,0 +1,19 @@
+{
+  "revision": 1,
+  "scope": "interactive-development",
+  "reviewers": [
+    "math-architect",
+    "math-reviewer"
+  ],
+  "files": {
+    "inventory-ru.json": "b65a78ed36ebf8c7894dca041c5ac4fe71ea5be9a8f1bcb1c9fa9f3e7dbe53ef",
+    "labs-ru.json": "8000cd794088ce437a25dc1a66673edb68118c6429719866ec727ddfa5c6945d",
+    "labs-uk.json": "99c7b26538a0b008ebe08ae586006043a2d00ab2ab13613dc8f44dd400dd9d08",
+    "interface-en.json": "e649a3cdc2f7402e69fe3d6f9f9a3004015a70440242cb59eb227b82aaafb4ef",
+    "sharing-uk.json": "34c99971f38bcc7953591d5dcb2a574d25ac26ff3c58ad40265c4961c19991ec",
+    "sharing-ru.json": "11235e84cbce5ed1d67045122de6372a1e89e825dfb7589babca7ed69f46be63",
+    "interface-uk.json": "685a527ea2a9db2edcff93359737219112eeb44c970c933e67848677a9c0b4e7",
+    "interface-ru.json": "752cc9e24ef36b41001366b7ff908df3a07b35610b0033f3382f15f5d27bdc02",
+    "inventory-uk.json": "6b92110876396e3691db1025488626872d4fbbd7e049687ab720011ea1a3ecdd"
+  }
+}

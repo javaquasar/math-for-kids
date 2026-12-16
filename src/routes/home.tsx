@@ -1,3 +1,4 @@
+import { LanguageButton, useLanguage } from "../language";
 import { useEffect, useRef, useState } from "react";
 import workbookIllustration from "../media/workbook-cover.svg";
 import { Button } from "../ui";
@@ -11,6 +12,7 @@ const topics = [
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
   const [preview, setPreview] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const returning = useRef(false);
@@ -34,7 +36,7 @@ export default function Home() {
               <svg className="nav-arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M20 12H4m7-7-7 7 7 7" />
               </svg>
-              Back to cover
+              {t("Back to cover")}
             </Button>
           ) : (
             <div className="workbook-label">
@@ -43,12 +45,12 @@ export default function Home() {
                   <path d="M12 6.5C9.4 4.7 6.9 4.5 3.75 5.2v12.6c3.15-.7 5.65-.5 8.25 1.3 2.6-1.8 5.1-2 8.25-1.3V5.2c-3.15-.7-5.65-.5-8.25 1.3Zm0 0v12.6" />
                 </svg>
               </span>
-              <span><span className="workbook-prefix">The Math </span>Workbook</span>
+              <span><span className="workbook-prefix">{t("The Math")} </span>{t("Workbook")}</span>
             </div>
           )}
           <div className="workbook-options">
-            {!preview && <span className="workbook-edition">Pilot preview</span>}
-            <Settings />
+            {!preview && <span className="workbook-edition">{t("Pilot preview")}</span>}
+            <div className="language-tools"><LanguageButton /><Settings /></div>
           </div>
         </header>
 
@@ -62,23 +64,24 @@ export default function Home() {
 }
 
 function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTry: () => void }) {
+  const { t } = useLanguage();
   const [topicsOpen, setTopicsOpen] = useState(false);
   return (
     <>
       <div className="cover">
         <div className="cover-copy">
-          <h1>Math for <span>Kids</span></h1>
+          <h1>{t("Math for")} <span>{t("Kids")}</span></h1>
           <p className="cover-description">
-            A picture-first workbook for exploring numbers, patterns, and why rules work.
+            {t("A picture-first workbook for exploring numbers, patterns, and why rules work.")}
           </p>
           <div className="cover-actions">
             <PageLink id="explore" to="/learn" className="wb-button explore-link" data-variant="primary">
-              Explore lessons
+              {t("Explore lessons")}
               <svg className="nav-arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h16m-7-7 7 7-7 7" />
               </svg>
             </PageLink>
-            <Button ref={trigger} variant="secondary" onClick={onTry}>Try the workbook</Button>
+            <Button ref={trigger} variant="secondary" onClick={onTry}>{t("Try the workbook")}</Button>
             <Button
               variant="quiet"
               className="topic-toggle"
@@ -87,7 +90,7 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
               aria-controls="workbook-topics"
               onClick={() => setTopicsOpen(!topicsOpen)}
             >
-              {topicsOpen ? "Hide topics" : "Preview topics"}
+              {t(topicsOpen ? "Hide topics" : "Preview topics")}
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                 <path d="m6 9 6 6 6-6" />
               </svg>
@@ -99,10 +102,10 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             aria-labelledby="topics-heading"
             hidden={!topicsOpen}
           >
-            <h2 id="topics-heading">Topics in the workbook</h2>
-            <p>Start with Sharing. More lessons are on the way.</p>
+            <h2 id="topics-heading">{t("Topics in the workbook")}</h2>
+            <p>{t("Start with Sharing. More lessons are on the way.")}</p>
             <ul>
-              {topics.map((topic) => <li key={topic}>{topic}</li>)}
+              {topics.map((topic) => <li key={topic}>{t(topic)}</li>)}
             </ul>
           </section>
         </div>
@@ -122,11 +125,11 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             </svg>
           </span>
           <div>
-            <p>First topic</p>
-            <p>Equal groups and patterns</p>
+            <p>{t("First topic")}</p>
+            <p>{t("Equal groups and patterns")}</p>
           </div>
         </div>
-        <p>For ages 8–12</p>
+        <p>{t("For ages 8–12")}</p>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator } from "./english-fixture";
 
 type CardVisibility = {
   id: string;

@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useLanguage } from "../language";
 import type { Picture } from "../models-session";
 
 function layout(rect: Picture) {
@@ -26,13 +27,17 @@ function point(rect: Picture, id: number, width: number, height: number) {
 export function RectangleBoard({ rect, from, empty, scaleWith }: {
   rect: Picture; from?: Picture; empty?: boolean; scaleWith?: Picture;
 }) {
+  const { t } = useLanguage();
   const box = layout(rect);
   const other = layout(scaleWith ?? from ?? rect);
   const width = Math.max(8, box.width, other.width);
   const height = Math.max(5, box.height, other.height);
   const slots = empty ? rect.product : Math.max(rect.product, rect.supply);
-  const description = empty ? "Empty frame" : rect.supply + " tiles";
-  const label = description + ", " + rect.rows + " rows and " + rect.columns + " columns.";
+  const label = t("labFrameDimensions", {
+    description: empty ? t("labEmptyFrame") : t("labTileCount", { count: rect.supply }),
+    rows: t("labRowCount", { count: rect.rows }),
+    columns: t("labColumnCount", { count: rect.columns }),
+  });
   const offset = (height - box.height) / 2;
   const transform = (picture: Picture, id: number) => {
     const { x, y } = point(picture, id, width, height);

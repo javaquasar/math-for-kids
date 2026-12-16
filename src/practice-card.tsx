@@ -1,7 +1,9 @@
-import { models, useModels } from "./models-session";
+import { useLanguage } from "./language";
+import { WordLookup } from "./reference";
+import { useModels } from "./models-session";
 import { disclosed } from "./learning/model-exposure";
 import { useLocation } from "react-router";
-import { copy, useDivision } from "./division-session";
+import { useDivision } from "./division-session";
 import { DivisionEquation } from "./division-lab";
 import { DivisionBoard, ManualControls } from "./ui/division-board";
 import { distribute, emptyBoard } from "./math/division";
@@ -20,7 +22,8 @@ type Props = { card: CardInfo; lesson: LessonInfo };
 export function PracticeCard({ card, lesson }: Props) {
   const { runs } = usePractice();
   const { lab } = useDivision();
-  const { seen } = useModels();
+  const modelsState = useModels();
+  const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
   const fresh = useLocation().state?.fresh === true;
   const eligible = fresh ? card.cases.findIndex(c => c.distribution
     ? !lab.seen.has(c.distribution) : !disclosed(c.modelKeys, seen)) : 0;
@@ -41,15 +44,21 @@ const titles = {
 
 function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; start: number }) {
   const { lab } = useDivision();
-  const { seen } = useModels();
-  const { runs, dispatch } = usePractice();
+  const modelsState = useModels();
+  const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
+  const { runs, dispatch, cue, recent } = usePractice();
+  const { workbook: { division: { copy }, models }, t } = useLanguage();
   const run = runs[card.id] ?? { ...initialRun, index: start };
   const { phase, index, draft, solution, replay, clueOpen } = run;
   const item = card.cases[index];
   const event = { card, index };
   const miss = phase === "miss";
   const explaining = phase === "explanation";
+  const mode = card.method;
   const result = explaining && !replay ? solution : undefined;
+  useLayoutEffect(() => {
+    if (result && mode === "term") cue(card.id);
+  }, [result, mode, cue, card.id]);
   const [issue, setIssue] = useState<ReturnType<typeof validateDraft>>(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<"hint" | "load" | null>(null);
@@ -57,14 +66,15 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const heading = useRef<HTMLHeadingElement>(null);
   const previous = useRef<string | null>(null);
   const focus = useRef<string | null>(null);
-  const mode = card.method;
   const first = mode === "choice" ? "choice" : mode === "pair" ? "first" : "text";
   const description = [issue && "issue", clueOpen && "clue"].filter(Boolean).join(" ") || undefined;
 
   useLayoutEffect(() => {
     dispatch({ card, index, action: { type: "start" } });
+    if (card.id === "C01") cue("C06");
+    if (card.id === "C08" || card.id === "C09") cue("C11");
     return () => pending.current?.abort();
-  }, [card, index, dispatch]);
+  }, [card, index, dispatch, cue]);
 
   useLayoutEffect(() => {
     if (previous.current !== phase) {
@@ -121,7 +131,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else dispatch({ ...event, action: {
           type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
-          explored: item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen),
+          explored: recent(card.id) || (item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen)),
         } });
       }
     } catch {
@@ -142,7 +152,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   }
 
   const scratch = card.id === "C10" && prompt.scenes[0].kind === "frame"
-    ? { instruction: models.arrays.mark, labels: Array.from({ length: prompt.scenes[0].rows }, (_, i) => "Row " + (i + 1)) }
+    ? { instruction: models.arrays.mark, labels: Array.from({ length: prompt.scenes[0].rows }, (_, i) => t("labRow", { n: i + 1 })) }
     : card.id === "C12" && prompt.scenes[0].kind === "digits"
       ? { instruction: models.digits.mark, labels: [...prompt.scenes[0].numeral] } : null;
   const solved = run.outcome && run.outcome !== "miss";
@@ -152,7 +162,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
     ? { board: emptyBoard(given.outside, given.plates), selected: false } : null;
   const work = run.work ?? initial;
   const solvedBoard = initial && result ? distribute(initial.board.total, initial.board.plates) : null;
-  const mainTitle = miss ? "Not quite yet" : result ? titles[run.outcome ?? "miss"] : prompt.question;
+  const mainTitle = miss ? t("Not quite yet") : result ? t(titles[run.outcome ?? "miss"]) : prompt.question;
   const shared = { disabled: busy, "aria-describedby": description };
   const choiceId = (id: string) => prompt.choices[0]?.id === id ? "choice" : "option-" + id;
   const returnId = mode === "choice" && draft.choice ? choiceId(draft.choice) : first;
@@ -160,13 +170,13 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
 
   return <>
     <div className="journey-title" data-return-scope={item.equivalenceId + phase}>
-      <p>Review · {lesson.title}</p>
+      <p>{t("Review")} · {lesson.title}</p>
       <h1 tabIndex={-1} ref={heading}>{mainTitle}</h1>
     </div>
     <div className="journey-split practice-layout">
       <div className="practice-figures">
         {initial && work ? (
-          <section aria-label="Sharing work" className="division-work">
+          <section aria-label={t("Sharing work")} className="division-work">
             <div className="card-diagram">
               <DivisionBoard board={solvedBoard ?? (replay ? initial : work).board}
                 act={phase === "prompt" && !busy
@@ -177,29 +187,29 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
             {phase === "prompt" && <>
               <p>{copy.working}</p>
               <span className="division-counts" role="status" aria-atomic="true">
-                {work.selected ? copy.selected : work.board.loose + " loose. On plates: " + work.board.counts.join(", ") + "."}
+                {work.selected ? copy.selected : t("labManualCounts", { loose: work.board.loose, plates: work.board.counts.join(", ") })}
               </span>
               <ManualControls work={work} disabled={busy}
                 act={change => dispatch({ ...event, action: { type: "work", initial, change } })} />
               <Button variant="secondary" disabled={busy} onClick={() =>
-                dispatch({ ...event, action: { type: "work", initial, change: { type: "reset" } } })}>Reset</Button>
+                dispatch({ ...event, action: { type: "work", initial, change: { type: "reset" } } })}>{t("Reset")}</Button>
             </>}
           </section>
         ) : scenes.map((scene, i) => <div key={i}>
-          {card.id === "C02" && <h2>Picture {i === 0 ? "A" : "B"}</h2>}
+          {card.id === "C02" && <h2>{t("Picture")} {i === 0 ? "A" : "B"}</h2>}
           <CardFigure scene={scene} regions={card.id === "C01" ? {
             selected: typeof result?.answer === "string" ? result.answer : draft.choice, disabled: busy || phase !== "prompt",
             onSelect: choice => edit("choice", choice),
           } : undefined} />
         </div>)}
-        {scratch && phase === "prompt" && <section className="model-scratch" aria-label="My working">
+        {scratch && phase === "prompt" && <section className="model-scratch" aria-label={t("My working")}>
           <p>{scratch.instruction}</p>
           <div className="division-actions">
             {scratch.labels.map((label, position) => <Button key={position} variant="secondary"
               disabled={busy} aria-pressed={run.marks.includes(position)}
               onClick={() => dispatch({ ...event, action: { type: "mark", position } })}>{label}</Button>)}
             <Button disabled={busy} variant="quiet" onClick={() =>
-              dispatch({ ...event, action: { type: "mark" } })}>Clear marks</Button>
+              dispatch({ ...event, action: { type: "mark" } })}>{t("Clear marks")}</Button>
           </div>
         </section>}
         {card.id === "C03" && !result && scenes[0].kind === "sharing" &&
@@ -209,23 +219,23 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
       <div className="study-copy">
         {explaining ? <>
           {result && <Feedback tone={solved ? "success" : "clue"}><p>{result.reason}</p></Feedback>}
-          {result && previousMiss && <p className="study-note">You tried this one before. Compare the steps.</p>}
+          {result && previousMiss && <p className="study-note">{t("You tried this one before. Compare the steps.")}</p>}
           <div className="card-actions">
             <Button variant={replay ? "primary" : "secondary"}
               onClick={() => dispatch({ ...event, action: { type: "replay" } })}>
-              {replay ? "Show next step" : "Replay"}
+              {t(replay ? "Show next step" : "Replay")}
             </Button>
             {!replay && <>
-              <Button variant="secondary" onClick={retry}>Try again</Button>
+              <Button variant="secondary" onClick={retry}>{t("Try again")}</Button>
               {index + 1 < card.cases.length && <Button
-                onClick={() => dispatch({ ...event, action: { type: "next" } })}>Try another</Button>}
+                onClick={() => dispatch({ ...event, action: { type: "next" } })}>{t("Try another")}</Button>}
             </>}
           </div>
         </> : <>
-          {miss ? <Feedback tone="retry"><p>{run.feedback ?? "Try again, or ask for a hint."}</p></Feedback> : <>
+          {miss ? <Feedback tone="retry"><p>{t(run.feedback ?? (card.id === "C06" ? "Which word names what is left over?" : "Try again, or ask for a hint."))}</p></Feedback> : <>
             {(mode === "term" || mode === "number" || mode === "combined") &&
               <label className="wb-field">
-                <span className="wb-field-label">{fieldLabels[card.id] ?? "Your word"}</span>
+                <span className="wb-field-label">{t(fieldLabels[card.id] ?? "Your word")}</span>
                 <input id="text" className="wb-input" type="text" inputMode={mode === "term" ? "text" : "numeric"}
                   autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false}
                   value={draft.text} {...shared} aria-invalid={issue?.field === "text" || undefined}
@@ -233,43 +243,44 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
               </label>}
             {mode === "pair" && <div className="side-fields">
               {(["first", "second"] as const).map(field => <label key={field} className="wb-field">
-                <span className="wb-field-label">{field === "first" ? "First side" : "Second side"}</span>
+                <span className="wb-field-label">{t(field === "first" ? "First side" : "Second side")}</span>
                 <select id={field} {...shared} className="wb-input" value={draft[field]}
                   onChange={event => edit(field, event.currentTarget.value)}>
-                  <option value="">Choose</option>
+                  <option value="">{t("Choose")}</option>
                   {[1, 2, 3, 4, 5, 6].map(n => <option value={n} key={n}>{n}</option>)}
                 </select>
               </label>)}
             </div>}
             {prompt.choices.length > 0 && <fieldset className="card-choices" disabled={busy}>
-              <legend>{mode === "combined" ? "Does it fit exactly?" : "Choose one"}</legend>
+              <legend>{t(mode === "combined" ? "Does it fit exactly?" : "Choose one")}</legend>
               {prompt.choices.map(option => <label key={option.id}>
                 <input id={choiceId(option.id)} type="radio" name="answer" value={option.id}
                   checked={draft.choice === option.id} {...shared} onChange={() => edit("choice", option.id)} />
                 {option.label}
               </label>)}
             </fieldset>}
-            {issue && <p role="alert" id="issue" className="wb-field-error">{issue.message}</p>}
+            {issue && <p role="alert" id="issue" className="wb-field-error">{t(issue.message)}</p>}
           </>}
           <div className="card-actions">
-            {miss ? <Button disabled={busy} onClick={retry}>Try again</Button> :
-              <Button id="check" disabled={busy || failure === "load"} onClick={() => request("check")}>Check</Button>}
+            {miss ? <Button disabled={busy} onClick={retry}>{t("Try again")}</Button> :
+              <Button id="check" disabled={busy || failure === "load"} onClick={() => request("check")}>{t("Check")}</Button>}
             <Button variant="secondary" id="hint" disabled={busy} aria-expanded={clueOpen}
               onClick={() => clueOpen ? dispatch({ ...event, action: { type: "hide" } }) : request("hint")}>
-              {clueOpen ? "Hide hint" : "Get a hint"}
+              {t(clueOpen ? "Hide hint" : "Get a hint")}
             </Button>
             {(miss || clueOpen) && <Button variant="quiet" id="reveal" disabled={busy || failure === "load"}
-              onClick={() => request("reveal")}>Show why</Button>}
+              onClick={() => request("reveal")}>{t("Show why")}</Button>}
           </div>
-          {busy && <p role="status">Loading…</p>}
+          {mode === "term" && !miss && <WordLookup card={card} index={index} disabled={busy} />}
+          {busy && <p role="status">{t("Loading…")}</p>}
           {failure && <div className="picture-error" role="alert">
-            <p>This step couldn’t load. Your work is still here.</p>
-            <Button id="retry-file" variant="secondary" onClick={() => request(failure)}>Try loading again</Button>
+            <p>{t("This step couldn’t load. Your work is still here.")}</p>
+            <Button id="retry-file" variant="secondary" onClick={() => request(failure)}>{t("Try loading again")}</Button>
           </div>}
           {clueOpen && <Feedback tone="clue">
             <p id="clue" aria-live="polite">{run.clue}</p>
             <PageLink to={lesson.path} id="help" className="journey-back" returnFocusId={miss ? "hint" : returnId}>
-              See the lesson
+              {t("See the lesson")}
             </PageLink>
           </Feedback>}
         </>}

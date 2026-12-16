@@ -1,10 +1,9 @@
 import { createContext, useContext, useReducer, type Dispatch, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
+import { useLanguage } from "./language";
 import { distribute, emptyBoard, giveRound, moveOrange, type Board } from "./math/division";
 
-declare const __WORKBOOK__: Workbook;
-export const lesson = __WORKBOOK__.division;
-export const copy = lesson.copy;
+type Lesson = Workbook["division"];
 type Mode = "explore" | "guided" | "manual";
 export type Work = { board: Board; selected: boolean };
 export type Move = { type: "select" } | { type: "cancel" } | { type: "give" | "take"; plate: number };
@@ -41,11 +40,11 @@ function remember(seen: Set<string>, board: Board) {
   return seen.has(key) ? seen : new Set(seen).add(key);
 }
 
-export function limits(mode: Mode) {
+export function limits(mode: Mode, lesson: Lesson) {
   return mode === "guided" ? [lesson.guided.total, lesson.guided.end] : [0, 24];
 }
 
-function reduce(state: Session, action: Action): Session {
+function reduce(state: Session, action: Action, lesson: Lesson): Session {
   const { board, mode, seen } = state;
   function change(next: Board): Session {
     if (next === board) return state;
@@ -66,7 +65,7 @@ function reduce(state: Session, action: Action): Session {
       if (mode === "manual" || (mode === "guided" && action.field === "plates")) return state;
       const total = board.total + (action.field === "total" ? action.by : 0);
       const plates = board.plates + (action.field === "plates" ? action.by : 0);
-      const [min, max] = limits(mode);
+      const [min, max] = limits(mode, lesson);
       if (total < min || total > max || plates < 1 || plates > 6) return state;
       return change(distribute(total, plates));
     }
@@ -89,7 +88,8 @@ function reduce(state: Session, action: Action): Session {
 
 const Context = createContext<{ lab: Session; send: Dispatch<Action> } | null>(null);
 export function DivisionSession({ children }: { children: ReactNode }) {
-  const [lab, send] = useReducer(reduce, lesson.explore, start =>
+  const { workbook: { division: lesson } } = useLanguage();
+  const [lab, send] = useReducer((state: Session, action: Action) => reduce(state, action, lesson), lesson.explore, start =>
     begin("explore", distribute(start.total, start.plates), new Set()));
   return <Context.Provider value={{ lab, send }}>{children}</Context.Provider>;
 }

@@ -1,10 +1,10 @@
 # Interactive models
 
-**Stage 4 · Working English models and design specification**
+**Stage 4 · Working models and design specification**
 
 An interactive model lets a child change one quantity, predict the effect and use the picture to explain a rule. The pilot has three models. Each uses the same mathematical relationships in Learn, free exploration and a fresh card. The amount of information shown depends on what the child is trying to learn.
 
-The seven original design illustrations are static studies. They show proposed controls, transitions and card states. All figures on this page represent English sessions. The product will use [one selected language throughout](learning-cards.md#one-language-throughout). The English activities use the ranges below. Wider mathematical domains remain valid outside these controls.
+The seven original design illustrations are static studies. They show proposed controls, transitions and card states. The illustrations on this page show English sessions. [W10](language-selection.md#working-language-selection) also provides Ukrainian and Russian controls, descriptions and results. The product uses [one selected language throughout](learning-cards.md#one-language-throughout). The English activities use the ranges below. Wider mathematical domains remain valid outside these controls.
 
 | Model | Child's question | What changes | What to keep fixed for the comparison |
 | --- | --- | --- | --- |

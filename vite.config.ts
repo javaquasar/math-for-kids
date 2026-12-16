@@ -3,13 +3,13 @@ import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import { base } from "./site.mjs";
-import { publication } from "./src/content/publication.ts";
+import { editions } from "./src/content/editions.ts";
 
-const { media, steps, workbook } = publication();
+const { media, steps, workbook, resources } = editions();
 
 export default defineConfig({
   base,
-  define: { __WORKBOOK__: JSON.stringify(workbook) },
+  define: { __EDITIONS__: JSON.stringify(resources), __WORKBOOK__: JSON.stringify(workbook) },
   plugins: [
     tailwindcss(),
     reactRouter(),

@@ -92,6 +92,19 @@ The layout pass checked all 14 new prompts, Review and the two new lessons for h
 
 These results cover static diagrams in the English development preview. Physical keyboards on mobile devices, assistive technology sessions and observations with children remain open. Interactive models and QA06 C follow in W08 and W09.
 
+## Language audit
+
+W10 exercises QA09 on the [three-language preview](language-selection.md#working-language-selection). Run `npm run verify` for the packaged client. Earlier browser suites start with an explicitly confirmed English preference. The new tests also exercise a genuinely empty preference store.
+
+| Check | Evidence |
+| --- | --- |
+| Edition integrity | [Edition tests](../tests/unit/editions.test.ts) verify 45 card variants and both cases per variant. Check local forms, binding to revision and locale, ordered pictures, neutral quantities and missing records. The [review manifest](../content/editions-review.json) pins the development records. |
+| First use and return | [Language browser scenarios](../tests/e2e/language.spec.ts) cover a regional preference, no match, a deep link, reload, six switch directions, local drafts and clues, cancellation, delayed responses and failed loads. |
+| Help and credit | Cancel the C06 lookup, then repeat and show the entry. Only the displayed word affects credit. Reveal C04 in English and answer it in Ukrainian. Check that the selected response is local and help remains shared. |
+| Models and reference | [Supplementary checks](../tests/e2e/language-models.spec.ts) exercise model quantities, response isolation, reference filters, saving a preference and local term recognition. Inspect the [reference view](assets/w10/terms.png) and [narrow Russian prompt](assets/w10/phone.png). |
+
+The project agents reviewed the wording and mathematics for development. Browser accessibility trees and touch emulation do not establish actual speech output or classroom understanding. Native-speaker pilot sign-off, real assistive technology, physical devices and observation with children remain open. Cross-reload learning history and failed attempt writes belong to W11.
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.

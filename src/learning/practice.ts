@@ -10,7 +10,7 @@ type Submission = {
   eventId: string;
   cardId: string;
   revision: number;
-  locale: "en";
+  locale: "en" | "uk" | "ru";
   caseId: string;
   equivalenceId: string;
   method: Method;
