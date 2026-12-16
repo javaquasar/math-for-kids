@@ -15,6 +15,7 @@ import "./card.css";
 import "./inventory.css";
 import "./language.css";
 import "./problems.css";
+import "./progress.css";
 import { DivisionSession } from "./division-session";
 import { PracticeSession } from "./practice-session";
 import { CardSession } from "./card-session";

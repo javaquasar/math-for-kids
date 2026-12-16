@@ -161,6 +161,30 @@ These screenshots show the packaged English client with synthetic input. The fir
 
 Browser checks use local test profiles. They do not measure learning outcomes or replace observation with children and assistive technology.
 
+## My progress
+
+W13 covers QA13 A. Use [the worked example](progress-and-motivation.md#worked-example) to distinguish the simulated calendar from actual learner observations. The [complete scenarios](progress-and-motivation.md#acceptance-checks) include practice-only word exposure, a return from review and a failed save.
+
+| Evidence | What to check |
+| --- | --- |
+| [Learning Engine tests](../tests/unit/skill-progress.test.ts) | Confirm application order, the first qualifying event per achievement, local word histories, the complete 1–5 May example and the number of eligible skills before the round limit. Rebuild stale summaries without resubmitting an answer. |
+| [Skill journeys](../tests/e2e/skill-progress.spec.ts) | Follow an independent answer through an early attempt and a due review. Compare a P02 self-check with automatic evidence, interrupt a write and test recall before and after a word cue. Inspect keyboard return and the two most recent attempts. |
+| [Map and session checks](../tests/e2e/progress-map.spec.ts) | Keep lesson review within the selected lesson across reload. Try a blocked picture, browser Back, a second tab and an outdated review date. The overview, Today and the next committed interval must agree. |
+| [Served client checks](../scripts/smoke.mjs) | Visit and refresh the overview and all 15 opaque skill routes under the project prefix. Check for neutral labels, the absence of fabricated history and a link to the lesson. Run hosted checks only against the deployed SHA. |
+
+### W13 local evidence
+
+These Chromium captures use newly created local test profiles and a simulated calendar.
+
+| View | What the learner can see |
+| --- | --- |
+| [First visit](assets/w13/start.png) | A first lesson and three open topics, without invented achievements. |
+| [Sharing map](assets/w13/map.png) | A self-check with help is ready to revisit. The independent calculation keeps its own date. |
+| [Self-assessment](assets/w13/self.png) | A declared choice and self-check label without the original response. |
+| [Skill history](assets/w13/history.png) and [phone layout](assets/w13/phone.png) | Two confirmed dates, the 11 May return and two different achievements for one skill. |
+
+Browser emulation covers keyboard, touch, reduced motion and narrow layouts. W14 still requires actual device, assistive technology and learner observations. No simulated date establishes retention.
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.

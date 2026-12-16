@@ -84,6 +84,7 @@ type Cue = { day: string; instant: string; gap: string[] };
 export type ReviewChoice = { case: ReviewCase; key: string; kind: "due" | "retry" | "new" | "repeat"; date?: string };
 export type ReviewPosition = { position: number; choice: ReviewChoice };
 export type ReviewRound = {
+  lesson?: string;
   id: string;
   status: "open" | "paused" | "closed";
   policyVersion: number;

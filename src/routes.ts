@@ -10,6 +10,8 @@ export default [
   route("reference/rule/:ruleId", "routes/workbook.tsx", { id: "rule" }),
   route("reference", "routes/workbook.tsx", { id: "reference" }),
   route("reference/term/:termId", "routes/workbook.tsx", { id: "term" }),
+  route("progress", "routes/workbook.tsx", { id: "progress" }),
+  route("progress/skills/:key", "routes/workbook.tsx", { id: "skill" }),
   route("practice", "routes/workbook.tsx", { id: "practice" }),
   route("collections/:collectionId", "routes/workbook.tsx", { id: "collection" }),
   route("problems/:problemId", "routes/workbook.tsx", { id: "problem" }),

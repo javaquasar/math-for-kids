@@ -4,11 +4,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
-**W12 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. Saved progress stays in the current browser profile.
+**W13 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. [My progress](implementation-roadmap.md#my-progress) groups those 15 skills by lesson and links achievements to their evidence. Saved progress stays in the current browser profile.
 
-The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. W12 adds [QA12](quality-assurance.md#practice-and-challenges) for problem practice. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
+The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. W12 adds [QA12](quality-assurance.md#practice-and-challenges) for problem practice. W13 adds [QA13 A](quality-assurance.md#phased-evidence) for the progress map, review return and achievements. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. W13 is the next item and requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. The [W13 boundary](implementation-roadmap.md#my-progress) covers deterministic checks and browser behavior. Later work requires separate authorization.
 
 ## Design backlog
 
@@ -19,9 +19,9 @@ The following design work can proceed independently of implementation. Collectio
 | 1 | [Language selection, Stage 5](language-selection.md) | W10 uses a supported browser language as a suggestion on first use. Check the choice with children and review each edition, including figures, speech and accepted forms, before pilot sign-off. |
 | 2 | [Spaced repetition, Stage 6](spaced-repetition.md) | W11 adopts the versioned pilot defaults. Check whether the pace, gaps and return dates make sense to children during the pilot. |
 | 3 | [Problem practice, Stage 7](problem-practice.md) | W12 uses the original Garden club set. Check the search language, challenge selection and comparison criteria with learners before pilot sign-off. |
-| 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | Design documented. Confirm skill wording and achievement criteria before W13. Use the observation guide and record a pilot decision in W14. |
+| 4 | [Progress and motivation, Stage 8](progress-and-motivation.md) | W13 uses neutral skill labels, localized dates and three event-based achievement rules. Check the wording in each language without revealing a recall answer. |
 | 5 | [Product vision](product-vision.md) | Reconcile the remaining design choices with the pilot outcomes and exclusions. |
-| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. The [six navigation studies](information-architecture.md#navigation-studies) cover Learn, the library, settings and recovery. Verify the live states at W04–W11. |
+| 6 | [Information architecture](information-architecture.md) | Use the [Today and review studies](spaced-repetition.md#today). Use the [practice studies](problem-practice.md#find-a-problem) for search, sets and problems. Use the [progress map](progress-and-motivation.md#skill-map) for skill history and review. The [six navigation studies](information-architecture.md#navigation-studies) cover Learn, the library, settings and recovery. Verify the live states at W04–W13. |
 | 7 | [Data model](data-model.md) | Validate the [exact answer contract](data-model.md#answer-resolution) at W03 and persisted exposure at W11. |
 | 8 | [Quality assurance](quality-assurance.md) | Collect [phased evidence](quality-assurance.md#phased-evidence) for QA06 and QA13 at the assigned work items. |
 | 9 | [Implementation roadmap](implementation-roadmap.md) | Use the [first lesson walkthrough](implementation-readiness.md#first-lesson) and keep W15 separate. |
@@ -41,14 +41,15 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Language selection | W10 | Verify the chooser, single-language references, local answer forms, draft restoration and shared mathematics exposure. |
 | Scheduled review and local storage | W11 | Check one queue, calendar dates, guided rounds, case supply and recovery of pending or committed attempts. |
 | Practice and Challenges | W12 | Keep one problem identity across entry points. Check picture recovery, exact counts, self-assessment and a combined decision. |
-| Progress and pilot review | W13–W14 | Verify the complete learner journey and rehearse recovery on the Pages candidate. |
+| My progress | W13 | Verify all 15 skill details, method labels, dates, achievement eligibility and return focus under QA13 A. |
+| Pilot review | W14 | Verify the complete learner journey and rehearse recovery on the Pages candidate. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
 Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
 
 ### Continuous delivery across milestones
 
-W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions, W11 adds migration compatibility and W12 extends the route and content checks to problems. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
+W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions, W11 adds migration compatibility and W12 extends the route and content checks to problems. W13 adds the progress overview and 15 skill entries to the static route checks. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
 
 ## Pilot scope
 
@@ -188,7 +189,7 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 
 ## 8. Progress and motivation
 
-**Design specification** — [Progress and motivation](progress-and-motivation.md) describes the map, evidence, next actions and observation protocol. Seven static studies and four diagrams illustrate the proposed behavior. Dates and outcomes are examples. Pilot findings are still pending.
+[My progress](progress-and-motivation.md#my-progress) uses the W11 review decisions and the assessment methods established in W12. The overview expands three lessons into 15 skills. Each detail page has a stable public key and a route back to the map. The seven static studies and four diagrams use illustrative dates and outcomes.
 
 | Question | Specification |
 | --- | --- |
@@ -197,11 +198,11 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | How can a child revisit a word without seeing the answer? | [Review and return](progress-and-motivation.md#review-and-return) and [language and privacy](progress-and-motivation.md#language-and-privacy) |
 | What deserves recognition and how can we evaluate the design? | [Achievements](progress-and-motivation.md#achievements), [pilot observation](progress-and-motivation.md#pilot-observation) and [acceptance checks](progress-and-motivation.md#acceptance-checks) |
 
-1. In W13 use confirmed history and Stage 6 eligibility for the overview, all 15 skill rows and the return from review. Keep mathematics separate from the five word skills in the selected language. Preserve the method on every result.
+1. Count available due skills and eligible retries before applying the round limit. Exclude new work and preserve the current round on return. Keep the ten shared mathematics histories separate from the five language-specific word histories.
 2. Connect action-based achievements to their evidence and skill. Check waiting retries, early practice, stale records, interrupted saves, duplicate delivery and language changes. Verify accessible labels before recall.
 3. In W14 observe first use, help, a fresh problem and a delayed return with children aged 8–12. Record anonymous findings and retest revised cases. Keep simulated dates separate from real delayed recall.
 
-**Acceptance** — A child can find a skill to revisit, complete a short review, explain what changed and stop. Record which visual patterns and intervals to keep, revise or investigate before adding another topic. A release decision leaves Stage 9 subject to separate authorization.
+**W13 acceptance** — Apply [QA13 A](quality-assurance.md#phased-evidence) to the [worked example](progress-and-motivation.md#worked-example) and [browser checks](progress-and-motivation.md#acceptance-checks). Verify the most recent result, assessment method, next opportunity and first qualifying event for each achievement. A simulated date establishes scheduled behavior only. Learner observation requires separate evidence.
 
 ## 9. Collection import
 
@@ -223,7 +224,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | First visit and accepted forms | W10 uses the [first supported browser preference](language-selection.md#first-visit-and-return) as a suggestion when there is no valid saved choice. Require confirmation and use only the selected edition’s reviewed answer forms. Recheck changes to any edition before publication. |
 | [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
 | [Practice decisions](problem-practice.md#garden-club-walkthrough) | W12 uses exact nonnegative counts, whole-word search in the active language, an explanation or combined decision for Challenges, and explicit self-assessment of written or paper work. Review these choices with children before pilot sign-off. |
-| Reviewed skill labels, achievement rules and localized dates | W13, before building [My progress](progress-and-motivation.md#my-progress) |
+| Progress labels, dates and recognition | [W13](implementation-roadmap.md#my-progress) uses public keys `s01` through `s15`, localized study dates and [three achievement rules](progress-and-motivation.md#achievements). Changing languages preserves the original study date. |
 | Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
 | Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |

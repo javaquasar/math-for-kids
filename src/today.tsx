@@ -1,16 +1,16 @@
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useQueue } from "./use-queue";
+import { AwardNote, SkillReturn } from "./progress-links";
+import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { base } from "../site.mjs";
 import { useLanguage } from "./language";
 import { useLearner, useProgress } from "./learner";
 import { setPlace, type Profile } from "./storage/learner";
 import { choosePractice, usePractice, type CardInfo } from "./practice-session";
 import { chooseSharing, useCard } from "./card-session";
 import { PageLink } from "./navigation";
-import { prepareStep } from "./step";
 import { Button } from "./ui";
 import { catalog } from "./review-catalog";
-import { buildQueue, cancelReview, finishRound, reserveReview, resumeRound, startRound, studyClock,
+import { buildQueue, cancelReview, resumeRound, studyClock,
   type ReviewChoice } from "./learning/review";
 
 function displayDate(day: string, locale: string) {
@@ -23,86 +23,6 @@ function roundSummary(profile: Profile) {
   const cards = new Set(Object.values(events).filter(event => event.submission.roundId === round?.id)
     .map(event => event.submission.case.cardId));
   return { cards: cards.size, answers: round?.used ?? 0 };
-}
-
-function useQueue() {
-  const { workbook, locale } = useLanguage();
-  const agent = useLearner();
-  const { profile } = useProgress();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [unavailable, setUnavailable] = useState<string[]>([]);
-  const [busy, setBusy] = useState(false);
-  const pending = useRef<AbortController | null>(null);
-  const [, refresh] = useState(0);
-  useEffect(() => {
-    setBusy(false);
-    setUnavailable([]);
-    const update = () => refresh(n => n + 1);
-    window.addEventListener("focus", update);
-    document.addEventListener("visibilitychange", update);
-    const timer = window.setInterval(update, 60000);
-    return () => {
-      pending.current?.abort();
-      pending.current = null;
-      window.removeEventListener("focus", update);
-      document.removeEventListener("visibilitychange", update);
-      clearInterval(timer);
-    };
-  }, [location.key, locale]);
-
-  function queue(old: Profile, topic?: string) {
-    const cases = catalog(workbook, old).map(item =>
-      unavailable.includes(item.cardId) ? { ...item, available: false } : item);
-    return buildQueue(old.review, cases, { clock: studyClock(), locale, topic });
-  }
-  async function begin(topic?: string, next = false) {
-    if (pending.current) return;
-    const controller = new AbortController();
-    const { signal } = controller;
-    pending.current = controller;
-    setBusy(true);
-    const current = agent.read().profile;
-    const candidates = queue(current, topic);
-    const choice = candidates.choices[0];
-    const card = workbook.inventory.cards.find(c => c.id === choice?.case.cardId);
-    try {
-      if (!choice || !card || (next && choice.kind === "new")) {
-        void navigate("/review/");
-        return;
-      }
-      const index = card.id === "C04" ? workbook.prompts.findIndex(p => p.identity.caseId === choice.case.caseId)
-        : card.cases.findIndex(c => c.caseId === choice.case.caseId);
-      if (card.id === "C04") {
-        const image = new Image();
-        image.src = base + workbook.prompts[index].picture.relativePath;
-        await image.decode();
-      } else await prepareStep(card.cases[index].prompt, signal);
-      if (signal.aborted) return;
-      const roundId = crypto.randomUUID();
-      agent.edit(old => {
-        const review = reserveReview(resumeRound(startRound(old.review, roundId)), choice);
-        if (review.round?.active?.choice !== choice) return old;
-        const chosen = card.id === "C04"
-          ? chooseSharing(old, workbook.prompts.map(p => p.identity), index, locale)
-          : choosePractice(old, card, index);
-        return setPlace({ ...chosen, review }, locale, { path: card.path });
-      });
-      if (agent.read().profile.review.round?.active?.choice === choice) {
-        void navigate(card.path + "/", { state: { origin: "/review" } });
-      }
-    } catch {
-      if (!signal.aborted && card) setUnavailable(old => [...old, card.id]);
-    } finally {
-      if (!signal.aborted) { pending.current = null; setBusy(false); }
-    }
-  }
-
-  function end() {
-    agent.edit(old => setPlace({ ...old, review: finishRound(old.review) }, locale));
-    void navigate("/", { state: { finished: true } });
-  }
-  return { profile, queue: queue(profile), begin, end, busy, blocked: unavailable.length > 0 };
 }
 
 export function Today({ compact = false }: { compact?: boolean }) {
@@ -199,7 +119,8 @@ export function CardReview({ card }: { card: CardInfo }) {
   const inRound = !!saved && saved.submission.roundId === round?.id && !!round;
   const done = run && run.phase !== "prompt";
   const status = done && saved?.skill;
-  const upcoming = queue.choices.some(item => item.kind !== "new");
+  const lesson = round?.lesson;
+  const upcoming = queue.choices.some(item => item.kind !== "new" && (!lesson || item.case.topic === lesson));
   useLayoutEffect(() => {
     agent.edit(old => {
       const review = resumeRound(old.review);
@@ -225,11 +146,13 @@ export function CardReview({ card }: { card: CardInfo }) {
   return <div className="round-actions">
     {status && <p role="status">{t("reviewSaved")}{status.due && <> · {t("comeBack")} <time dateTime={status.due}>
       {displayDate(status.due, locale)}</time></>}</p>}
+    {status && saved && <AwardNote eventId={saved.submission.eventId} />}
+    {location.state?.origin?.startsWith("/progress/skills/") && <SkillReturn id="return-skill" />}
     {blocked && <p>{t("skipUnavailable")}</p>}
     {(active || inRound) && <>
-      {round?.status !== "closed" && <Button disabled={busy} id="next-card" onClick={() => {
+      {round?.status !== "closed" && (!lesson || upcoming) && <Button disabled={busy} id="next-card" onClick={() => {
         if (active) agent.edit(old => setPlace({ ...old, review: cancelReview(old.review, true) }, locale));
-        if (upcoming) void begin(undefined, true);
+        if (upcoming) void begin(lesson, true);
         else void navigate("/review/");
       }}>{t("nextCard")}</Button>}
       <Button id="end-round" variant="secondary" onClick={end}>{t("endRound")}</Button>

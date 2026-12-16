@@ -1,3 +1,4 @@
+import { AwardNote, StudyDate } from "./progress-links";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSolution, ProblemSummary } from "./content/problem-schema";
@@ -105,7 +106,7 @@ function Result({ session }: { session: Session }) {
   const { t } = useLanguage();
   if (!decision) return null;
   const { outcome, submission } = decision;
-  return <div role="status" className="garden-outcome">
+  return <><div role="status" className="garden-outcome">
     {submission.declaredChoice ? <>
       <strong>{t("gardenSelf")} · {t("gardenSaved")}</strong>
       <p>{t(ratings[submission.declaredChoice])}</p>
@@ -113,7 +114,9 @@ function Result({ session }: { session: Session }) {
     </> : outcome === "miss" ? <>
       <strong>{t("Not quite yet")}</strong><p>{t(draft.feedback ? feedback[draft.feedback] : "gardenCheckAgain")}</p>
     </> : <strong>{t(success[outcome])}</strong>}
-  </div>;
+    {decision.skill.due && <p>{t("comeBack")} · <StudyDate day={decision.skill.due} /></p>}
+  </div>
+  <AwardNote eventId={submission.eventId} /></>;
 }
 
 type Request = "hint" | "compare" | "reveal" | "check";
