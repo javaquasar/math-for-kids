@@ -109,6 +109,8 @@ Resolve the chosen language and any saved draft in the browser. Preserve the req
 
 ## Hosted checks and recovery
 
+For W14 see the [candidate record](pilot-readiness.md) and [isolated rehearsal](pilot-readiness.md#isolated-recovery). After a local build run `npm run test:e2e -- tests/e2e/release-recovery.spec.ts tests/e2e/pilot-journey.spec.ts`. Preserve the revision environment used for the build. The rehearsal only accepts a loopback server and intercepts requests in a disposable browser context.
+
 After deployment, check the URL reported by Pages with a fresh browser profile. Allow a bounded propagation window, initially five attempts 30 seconds apart. Verify the served revision against the expected SHA before accepting a successful page load.
 
 1. Open the root and confirm the application starts, styles and scripts load and no deployment path is doubled.

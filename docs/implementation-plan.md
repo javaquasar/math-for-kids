@@ -4,11 +4,13 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
+**W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
+
 **W13 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. [My progress](implementation-roadmap.md#my-progress) groups those 15 skills by lesson and links achievements to their evidence. Saved progress stays in the current browser profile.
 
 The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. W12 adds [QA12](quality-assurance.md#practice-and-challenges) for problem practice. W13 adds [QA13 A](quality-assurance.md#phased-evidence) for the progress map, review return and achievements. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
-Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. The [W13 boundary](implementation-roadmap.md#my-progress) covers deterministic checks and browser behavior. Later work requires separate authorization.
+Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. The [W13 boundary](implementation-roadmap.md#my-progress) covers deterministic checks and browser behavior. The [W14 review](implementation-roadmap.md#pilot-readiness) adds an isolated recovery exercise, a live candidate check and genuine learner observations.
 
 ## Design backlog
 
@@ -42,14 +44,16 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Scheduled review and local storage | W11 | Check one queue, calendar dates, guided rounds, case supply and recovery of pending or committed attempts. |
 | Practice and Challenges | W12 | Keep one problem identity across entry points. Check picture recovery, exact counts, self-assessment and a combined decision. |
 | My progress | W13 | Verify all 15 skill details, method labels, dates, achievement eligibility and return focus under QA13 A. |
-| Pilot review | W14 | Verify the complete learner journey and rehearse recovery on the Pages candidate. |
+| Pilot review | W14 | Check the actual candidate on Pages. Rehearse a failed release only in an isolated copy. Observe the first visit and a genuine delayed return. |
 | Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
 
 Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
 
 ### Continuous delivery across milestones
 
-W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions, W11 adds migration compatibility and W12 extends the route and content checks to problems. W13 adds the progress overview and 15 skill entries to the static route checks. W14 requires hosted evidence, a recovery rehearsal and separate learner observations. These obligations span the existing milestones.
+W01 implements the [release path](deployment.md#release-path). A pull request verifies changes. After first activation, a passing current push to `main` deploys automatically. Verify the hosted revision before marking delivery successful. Report a blocked activation separately from a successful build. W03 adds content and illustration checks, W04 adds direct entries, W07 extends the inventory to all 15 card routes, W10 adds all reviewed editions, W11 adds migration compatibility and W12 extends the route and content checks to problems. W13 adds the progress overview and 15 skill entries to the static route checks.
+
+W14 keeps two [delivery checks](quality-assurance.md#delivery-checks) separate. Verify the served SHA and routes on the actual Pages site. Exercise deliberate failure and recovery in a controlled copy with synthetic progress. Never disrupt the public site or clear learner data for a rehearsal. Record both results in the [readiness report](pilot-readiness.md).
 
 ## Pilot scope
 
@@ -200,9 +204,11 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 
 1. Count available due skills and eligible retries before applying the round limit. Exclude new work and preserve the current round on return. Keep the ten shared mathematics histories separate from the five language-specific word histories.
 2. Connect action-based achievements to their evidence and skill. Check waiting retries, early practice, stale records, interrupted saves, duplicate delivery and language changes. Verify accessible labels before recall.
-3. In W14 observe first use, help, a fresh problem and a delayed return with children aged 8–12. Record anonymous findings and retest revised cases. Keep simulated dates separate from real delayed recall.
+3. For W14, use the [QA13 B observation sheet](pilot-observation.md) with children aged 8–12. Record the first visit, actual delay, return and any help used. Keep completed notes private. Retest a revised activity with an unseen equivalent case.
 
 **W13 acceptance** — Apply [QA13 A](quality-assurance.md#phased-evidence) to the [worked example](progress-and-motivation.md#worked-example) and [browser checks](progress-and-motivation.md#acceptance-checks). Verify the most recent result, assessment method, next opportunity and first qualifying event for each achievement. A simulated date establishes scheduled behavior only. Learner observation requires separate evidence.
+
+**W14 acceptance** — Apply the [pilot review criteria](quality-assurance.md#pilot-review) to the identified candidate. Track QA02–QA13 evidence, including QA13 B, alongside physical device checks, real assistive technology sessions and editorial review for each language. Record unresolved risks and retests. Keep the decision open while required evidence is missing.
 
 ## 9. Collection import
 
@@ -225,9 +231,9 @@ Start only after a separate owner request identifies the collection and scope. A
 | [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
 | [Practice decisions](problem-practice.md#garden-club-walkthrough) | W12 uses exact nonnegative counts, whole-word search in the active language, an explanation or combined decision for Challenges, and explicit self-assessment of written or paper work. Review these choices with children before pilot sign-off. |
 | Progress labels, dates and recognition | [W13](implementation-roadmap.md#my-progress) uses public keys `s01` through `s15`, localized study dates and [three achievement rules](progress-and-motivation.md#achievements). Changing languages preserves the original study date. |
-| Observation tasks, release candidate and retest plan | W14, before the [pilot review](progress-and-motivation.md#pilot-observation) |
+| Observation tasks, release candidate and retest plan | Use the [two-visit form](pilot-observation.md) and [readiness report](pilot-readiness.md) to track gaps. The decision remains open pending evidence and retests. |
 | Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
-| Browser store compatibility and recovery rehearsal | W11 for migration checks and W14 for the hosted rehearsal |
+| Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |
