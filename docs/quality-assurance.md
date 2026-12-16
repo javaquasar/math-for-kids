@@ -258,6 +258,8 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Pilot review
 
+The [W14 report](pilot-readiness.md) identifies the release candidate and the evidence still needed. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Keep the [two-visit observation sheet](pilot-observation.md) blank in Git. QA13 B needs real visits.
+
 Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) from the first lesson through a delayed return. Keep simulated dates for navigation tests separate from genuine recall observations. Record what to keep, revise and retest or investigate further before adding a topic. An unobserved task stays unverified.
 
 Observe children in the intended age range using a first lesson, an unseen check and a return visit. Give one goal at a time. Ask “Where would you start?”, “Can you show why that works?” and “What would you practise next?” Wait for the first action before offering a clue.
