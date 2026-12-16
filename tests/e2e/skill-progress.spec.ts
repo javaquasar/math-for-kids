@@ -129,7 +129,10 @@ test("P02 contributes a dated self-check to the shared explanation history", asy
   await page.locator("#problem-text").fill(work);
   await page.locator("#problem-compare").press("Enter");
   await page.locator("#rating-independent").check();
+  // A full navigation can abort the IndexedDB draft write before it commits.
+  await page.locator('[data-save-state="ready"]').waitFor();
   await page.goto(skillPath("04"));
+  await expect(page.locator("#skill-lesson")).toBeVisible();
   await expect(attempts(page)).toHaveCount(0);
   await page.goto("problems/P02/");
   await expect(page.locator("#rating-independent")).toBeChecked();
