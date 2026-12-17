@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дві зустрічі з дитиною</title>
+  <link rel="stylesheet" href="pilot.css">
+  <script defer src="pilot.js"></script>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <p class="kicker">Пам’ятка для дорослого · Вік 8–12 років</p>
+      <h1>Дві зустрічі з дитиною</h1>
+      <p class="intro">Спостерігайте, як дитина користується «Математикою для дітей». Ставте по одному запитанню мовою, яку обрала дитина.</p>
+    </header>
+    <div class="visit-nav">
+      <nav class="visit-links" aria-label="Вибір зустрічі">
+        <a id="open-visit-1" class="control visit-link" href="#visit-1" aria-current="location">Зустріч 1 · Перше знайомство</a>
+        <a id="open-visit-2" class="control visit-link" href="#visit-2">Зустріч 2 · Після перерви</a>
+      </nav>
+      <button id="print" class="control" type="button">Друк обох пам’яток</button>
+    </div>
+    <main class="guide">
+      <div class="visit-panel">
+      <section id="visit-1" class="visit" aria-labelledby="visit-1-title">
+        <h2 id="visit-1-title">Зустріч 1 · Перше знайомство</h2>
+        <p class="visit-intro">Створіть для дитини окремий профіль браузера. Запишіть мову й варіант завдання. Зазначте, коли дитина востаннє працювала з цією темою або отримала підказку.</p>
+        <p class="print-only">Замість імені вкажіть випадковий код. Записуйте, яку допомогу й коли надали. Зберігайте записи в себе, поза Git. Дитина може зупинитися будь-коли.</p>
+        <article data-prompt data-visit="1" aria-labelledby="prompt-1-1">
+          <p class="moment">Початок</p>
+          <h3 id="prompt-1-1" class="prompt-question" tabindex="-1">З чого ти почнеш?</h3>
+          <p class="watch">Дочекайтеся першої дії. Зауважте, чи дитина знаходить урок самостійно.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="1" aria-labelledby="prompt-1-2" hidden>
+          <p class="moment">Розподіл</p>
+          <h3 id="prompt-1-2" class="prompt-question" tabindex="-1">Як зрозуміти, чи вже час завершити розподіл?</h3>
+          <p class="watch">Запитайте після першої самостійної спроби. Зауважте, на що дитина показує і як пояснює рішення. Не підказуйте відповідь чи наступний крок.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="1" aria-labelledby="prompt-1-3" hidden>
+          <p class="moment">Пошук допомоги</p>
+          <h3 id="prompt-1-3" class="prompt-question" tabindex="-1">Де можна пошукати допомогу?</h3>
+          <p class="watch">Запитайте після першої спроби. Зауважте, чи дитина може повернутися до тієї самої роботи. Запишіть, яку допомогу вона отримала.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="1" aria-labelledby="prompt-1-4" hidden>
+          <p class="moment">Нова задача</p>
+          <h3 id="prompt-1-4" class="prompt-question" tabindex="-1">Як ти спробуєш розв’язати цю задачу?</h3>
+          <p class="watch">Оберіть ще не показане завдання схожої складності. Зауважте, які малюнки та кількості використовує дитина.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="1" aria-labelledby="prompt-1-5" hidden>
+          <p class="moment">Порівняння своєї роботи</p>
+          <h3 id="prompt-1-5" class="prompt-question" tabindex="-1">Чому тобі підходить цей варіант?</h3>
+          <p class="watch">Послухайте, чи дитина розрізняє власну оцінку своєї роботи й перевірку відповіді застосунком.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+      </section>
+      <section id="visit-2" class="visit" aria-labelledby="visit-2-title" hidden>
+        <h2 id="visit-2-title">Зустріч 2 · Повернення після перерви</h2>
+        <p class="visit-intro">За можливості відкрийте той самий профіль. Не змінюйте дату на пристрої. Запишіть окремо, скільки часу минуло від першої зустрічі та від останньої вправи чи підказки з цієї теми. Якщо час невідомий, так і зазначте. Вкажіть, що змінилося і яку допомогу отримала дитина.</p>
+        <p class="print-only">Замість імені вкажіть випадковий код. Записуйте, яку допомогу й коли надали. Зберігайте записи в себе, поза Git. Дитина може зупинитися будь-коли.</p>
+        <article data-prompt data-visit="2" aria-labelledby="prompt-2-1" hidden>
+          <p class="moment">Повернення</p>
+          <h3 id="prompt-2-1" class="prompt-question" tabindex="-1">Що ти хочеш повторити далі?</h3>
+          <p class="watch">Зверніть увагу на вибір дитини. Якщо повторювати ще зарано, пропустіть перевірку й позначте, що ви її не спостерігали.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="2" aria-labelledby="prompt-2-2" hidden>
+          <p class="moment">Новий приклад для повторення</p>
+          <h3 id="prompt-2-2" class="prompt-question" tabindex="-1">Як ти спробуєш розв’язати цей новий приклад?</h3>
+          <p class="watch">Дайте новий приклад із тієї самої теми. Зачекайте. Окремо зазначте, чи дитина визначила кількість, назвала термін і пояснила правило. Порівнюйте, як дитина пригадує термін, лише якщо мова не змінилася. Чи бачила або чула дитина слово до відповіді?</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="2" aria-labelledby="prompt-2-3" hidden>
+          <p class="moment">Після повторення</p>
+          <h3 id="prompt-2-3" class="prompt-question" tabindex="-1">Що тут змінилося?</h3>
+          <p class="watch">Зауважте, чи дитина може назвати навичку, в якій відбулася зміна, і визначити, коли до неї повернутися.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="2" aria-labelledby="prompt-2-4" hidden>
+          <p class="moment">Завершення</p>
+          <h3 id="prompt-2-4" class="prompt-question" tabindex="-1">На чому ти хочеш зупинитися сьогодні?</h3>
+          <p class="watch">Дайте дитині закінчити будь-коли. Зауважте, чи вона знаходить момент для завершення самостійно.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+        <article data-prompt data-visit="2" aria-labelledby="prompt-2-5" hidden>
+          <p class="moment">Досягнення, якщо з’явилося</p>
+          <h3 id="prompt-2-5" class="prompt-question" tabindex="-1">За що це досягнення?</h3>
+          <p class="watch">Пропустіть, якщо досягнення не видно. Зауважте, чи дитина може повернутися до відповідної навички й чи їй все ще зручно просити підказку.</p>
+          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+            <span class="note-line"></span><span class="note-line"></span>
+          </div>
+        </article>
+      </section>
+        <nav id="prompt-controls" aria-label="Керування запитаннями">
+          <p class="prompt-position">Запитання <span id="prompt-current">1</span> з <span id="prompt-total">5</span></p>
+          <div class="prompt-buttons">
+            <button type="button" class="control" id="previous" disabled>Назад</button>
+            <button type="button" class="control accent" id="next">Далі</button>
+            <button type="button" class="control" id="stop">Зупинити</button>
+          </div>
+        </nav>
+        <section id="stop-notice" aria-labelledby="stopped" hidden>
+          <h2 id="stopped" tabindex="-1">Запитання приховано</h2>
+          <p>На цьому можна закінчити візит. Покажіть те саме запитання знову, лише якщо дитина хоче продовжити.</p>
+          <button type="button" class="control accent" id="resume">Показати це запитання</button>
+        </section>
+        <noscript><p>Щоб переглядати по одному запитанню, увімкніть JavaScript. Обидві пам’ятки також можна надрукувати з меню браузера.</p></noscript>
+      </div>
+      <aside class="facilitator" aria-labelledby="facilitator-title">
+        <h2 id="facilitator-title">Для дорослого</h2>
+        <h3>Дочекайтеся першої дії</h3>
+        <p>Дайте дитині час діяти самостійно. Нейтральне запитання ставте лише за потреби. Якщо дитина просить допомоги, запишіть, хто й коли допоміг і чи було показано або озвучено слово чи відповідь.</p>
+        <h3>Як вести спостереження</h3>
+        <p>Позначте, що дитина зробила самостійно, після нейтрального запитання чи після підказки. Окремо позначте незавершені завдання й те, чого не спостерігали. Технічні збої записуйте окремо. Дитина може зробити перерву або зупинитися будь-коли.</p>
+        <h3>Зберігайте записи приватно</h3>
+        <p>Використовуйте анонімний код і коротко переказуйте спостереження своїми словами. Не записуйте імен чи дослівних відповідей. Не робіть знімків екрана, аудіо- чи відеозаписів. Заповнені та друковані копії зберігайте приватно, поза Git.</p>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

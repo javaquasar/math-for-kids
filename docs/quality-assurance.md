@@ -224,7 +224,7 @@ Physical phone checks with the software keyboard open, listening with a screen r
 
 ### Stage 4 contrast checks
 
-The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) has a [local comparison report](stage-4-comparison.md). Repeat the checks in Ukrainian, Russian and English using synthetic profiles. Record the revision, locale, case, help and confirmed outcome. Inspect text, pictures, keyboard operation and accessible descriptions before and after each reveal.
+The [Stage 4 design](improvement-plan.md#4-test-understanding-with-contrast-cases) has a [local comparison report](stage-4-comparison.md) and a [publication record](pilot-readiness.md#stage-4-publication). Repeat the checks in Ukrainian, Russian and English using synthetic profiles. Record the revision, locale, case, help and confirmed outcome. Inspect text, pictures, keyboard operation and accessible descriptions before and after each reveal.
 
 | Coverage | Exercise | Expected result |
 | --- | --- | --- |
@@ -312,7 +312,9 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Pilot review
 
-The [W14 report](pilot-readiness.md) identifies the release candidate and the evidence still needed. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Keep the [two-visit observation sheet](pilot-observation.md) blank in Git. QA13 B needs real visits.
+The [W14 report](pilot-readiness.md) identifies the release candidate. Track [Stage 5 evidence](stage-5-evidence.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).
+
+Check the [offline guides](../tests/e2e/pilot-kit.spec.ts) in all three languages. Open each local file without networking and inspect print preview. Verify two visits, a stopping option, room for private notes and no inputs, storage or external requests. Keep the [two-visit observation sheet](pilot-observation.md) and guides blank in Git. These checks leave **QA13 B open**.
 
 Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) from the first lesson through a delayed return. Keep simulated dates for navigation tests separate from genuine recall observations. Record what to keep, revise and retest or investigate further before adding a topic. An unobserved task stays unverified.
 
@@ -320,9 +322,9 @@ Observe children in the intended age range using a first lesson, an unseen check
 
 | Record | Capture |
 | --- | --- |
-| Context | Build or revision, case, selected language, viewport, input method and motion setting. |
-| Observation | First independent action, exact point of hesitation, explanation in the child's own words and help used. |
+| Context | SHA, case, prior exposure, selected language, viewport, input method, motion setting and real intervals since visit 1 and the last relevant cue. |
+| Observation | First action, point of hesitation, explanation in paraphrase and help used. Separate the quantity, term and reason. Track technical barriers separately. |
 | Decision | Expected versus observed behavior, impact, proposed change and relevant QA ID. |
-| Retest | Repeat with an equivalent fresh case. Record whether the difficulty remains. |
+| Retest | After repair, repeat with an unseen equivalent case under comparable conditions. Check for shared cases such as C10 and P03. Compare difficulty and support. |
 
 Keep notes anonymous and separate observed behavior from interpretation. Do not infer recall from copying an exposed label or infer comprehension from a completed animation. Use findings to revise the relevant specification before expanding the curriculum.

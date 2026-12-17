@@ -4,7 +4,7 @@
 
 [Audit and screenshots](experience-audit.md) · [Roadmap](implementation-roadmap.md#pilot-readiness) · [Verification matrix](quality-assurance.md#verification-matrix)
 
-**Stages 1–3 are published.** The [first release](pilot-readiness.md#stage-1-publication) corrected C07, dialog focus and starting a review from My progress. The [second release](pilot-readiness.md#stage-2-publication) addressed the four return issues. The [third release](pilot-readiness.md#stage-3-publication) changed lesson entry, illustrated references and the C05 layout. Stage 4 is a local candidate. Stage 5 still needs real visits.
+**Stages 1–4 are published.** The [first release](pilot-readiness.md#stage-1-publication) corrected C07, dialog focus and starting a review from My progress. The [second release](pilot-readiness.md#stage-2-publication) addressed the four return issues. The [third release](pilot-readiness.md#stage-3-publication) changed lesson entry, illustrated references and the C05 layout. The [fourth release](pilot-readiness.md#stage-4-publication) added teaching comparisons and fresh checks. [Stage 5](stage-5-evidence.md) still needs real visits.
 
 ## Order of work
 
@@ -82,7 +82,7 @@ Capture the revised first viewport and focused response at the four audited widt
 
 ## 4. Test understanding with contrast cases
 
-**Stage 4 status.** Local candidate based on `d1bbdc3`. The [audit](experience-audit.md#teaching-and-assessment) found that a count of correct responses could hide gaps in reasoning. The following decisions keep the existing [skill targets](learning-architecture.md#card-coverage) and separate teaching from independent evidence. See the [local comparison and regression evidence](stage-4-comparison.md).
+**Stage 4 status.** [Published on Pages](pilot-readiness.md#stage-4-publication) at `37ee117`. The [audit](experience-audit.md#teaching-and-assessment) found that a count of correct responses could hide gaps in reasoning. The following decisions keep the existing [skill targets](learning-architecture.md#card-coverage) and separate teaching from independent evidence. See the [local comparison and regression evidence](stage-4-comparison.md).
 
 | Goal | What the learner does | Eligibility and answer format |
 | --- | --- | --- |
@@ -94,13 +94,15 @@ Capture the revised first viewport and focused response at the four audited widt
 | Digits · Compare sums | Add the digits of 356. Compare 234 with 264, 244 with 254 and 324 with 334. Explain how each sum determines divisibility. | Unscored predictions. C12 keeps its zero requirement. C14 retains the error based on the last digit. C15 shows the sum and asks for its name. |
 | C13 · Apply the rule to tickets | Decide which of two ticket supplies can be packed in threes without leftovers. Compare 342 with 372, 352 with 362, 432 with 442 and 542 with 552. | G–J each require a single choice combining a conclusion and a reason about the two sums. Either, both or neither supply can work. |
 
-In each lesson, the learner can expand an optional comparison and receive an explanation immediately after answering. These activities create no review evidence. The seven independent checks follow the original cases in ordinary practice and review. The [candidate inventory](learning-cards.md#contrast-cases) has 97 card cases per language. Use the [Stage 4 checks](quality-assurance.md#stage-4-contrast-checks) to inspect the mathematics, disclosure, review supply and upgrade paths. Apply the existing [freshness rules](spaced-repetition.md#building-the-queue) and review intervals. Learner understanding and transfer still require observation.
+In each lesson, the learner can expand an optional comparison and receive an explanation immediately after answering. These activities create no review evidence. The seven independent checks follow the original cases in ordinary practice and review. The [published inventory](learning-cards.md#contrast-cases) has 97 card cases per language. Use the [Stage 4 checks](quality-assurance.md#stage-4-contrast-checks) to inspect the mathematics, disclosure, review supply and upgrade paths. Apply the existing [freshness rules](spaced-repetition.md#building-the-queue) and review intervals. Learner understanding and transfer still require observation.
 
 ## 5. Decide with learners
 
+**In progress.** The [Stage 5 evidence record](stage-5-evidence.md) separates technical checks from real observations. QA13 B remains open.
+
 1. **Verify the candidate.** Record the SHA, language, viewport, input method and motion settings. Follow the [local checks](deployment.md#local-commands) and the [release criteria](quality-assurance.md#what-counts-as-complete). Use fresh synthetic profiles for automated tests. Keep the pilot separate from a release deployment.
-2. **Observe first use.** Use the [private two-visit sheet](pilot-observation.md) with children aged 8–12. Ask one question at a time in the selected language. Observe which action they choose without coaching, what they point to in the picture, where they seek help and whether they can give a reason on an unseen case. Record help given and allow stopping.
-3. **Observe a real return.** Use the same profile when possible. Record the actual elapsed time and last cue. Ask what to practise next, which skill changed and where to stop. Distinguish finding a quantity, naming a term and explaining a rule. Record independent, prompted and unfinished tasks separately by edition.
+2. **Observe first use.** Use the [private two-visit sheet and printable adult guides](pilot-observation.md#before-each-visit) with children aged 8–12. Ask one question at a time in the selected language. Observe which action they choose without coaching, what they point to in the picture, where they seek help and whether they can give a reason on an unseen case. Record help given and allow stopping.
+3. **Observe a real return.** Use the same profile when possible. Record the actual time since the first visit and since the last relevant practice or cue. Check for previous exposure across routes. Ask what to practise next, which skill changed and where to stop. Distinguish finding a quantity, naming a term and explaining a rule. Record independent, prompted and unfinished tasks separately by edition.
 4. **Decide.** Repeat any failure on a fresh comparable case after repair. Keep a design only when required actions are accessible and the observed reasoning supports its goal. Revise recurring confusion. Record missing languages, devices and return intervals as open. Keep individual notes outside Git. Only anonymized findings belong in the decision record.
 
 For each change, the developer supplies the scoped diff and regression tests, the tester independently repeats the scenario and the reviewer checks the final evidence. No part of this plan starts [W15](implementation-roadmap.md#separate-collection-import).

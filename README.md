@@ -34,9 +34,11 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
-**W14 pilot review is in progress.** Check the [candidate and recovery evidence](docs/pilot-readiness.md) and use the [two-visit observation sheet](docs/pilot-observation.md) for private notes. The public development preview still needs real learner, device, accessibility and editorial review.
+**W14 pilot review is open.** [Stage 4 reached Pages](docs/pilot-readiness.md#stage-4-publication). [Stage 5](docs/stage-5-evidence.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
-See the [W14 learning experience audit](docs/experience-audit.md) and [proposed improvements](docs/improvement-plan.md) for the next pilot review.
+For a two-visit session, use the [blank observation sheet](docs/pilot-observation.md). Open the printable adult guide from a local checkout in the child's chosen language — [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html). Keep completed paper copies private and outside Git.
+
+See the [experience audit](docs/experience-audit.md) and [improvement plan](docs/improvement-plan.md#5-decide-with-learners) for the pilot decisions.
 
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 

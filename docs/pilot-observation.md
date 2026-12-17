@@ -2,53 +2,74 @@
 
 **QA13 B · Blank adult worksheet · Ages 8–12**
 
-Keep one private copy for both visits under a random code. Leave this repository copy blank. Omit names, contact details, exact birth dates, raw answers, screenshots and recordings. Keep completed sheets outside the repository and public reports. Report only anonymous findings and coverage gaps.
+Use one private paper copy for both visits. Keep this template blank in Git. Omit names, contact details, exact birth dates, raw answers, screenshots and recordings. Keep completed sheets outside the repository. Share only anonymous findings and coverage gaps, without session codes.
 
 ## Before each visit
 
-Let the child choose Ukrainian (`uk`), Russian (`ru`) or English (`en`). Give one prompt at a time in that language. The English prompts below are guides for the adult. Let the child pause or stop at any point.
+Let the child choose a language. From a local checkout, open the matching printable guide in a browser via `file://` — [Ukrainian](../tools/pilot/uk.html), [Russian](../tools/pilot/ru.html) or [English](../tools/pilot/en.html). Each guide is a blank, offline resource for the adult with no data entry or storage. Keep it out of the child's view.
 
 | Context | Visit 1 | Visit 2 |
 | --- | --- | --- |
-| Anonymous session code | ____ | ____ |
-| Candidate revision and chosen language | ____ | ____ |
+| Random code for this pair of visits | ____ | ____ |
+| Candidate SHA and chosen language | ____ | ____ |
 | Device, browser, viewport and orientation | ____ | ____ |
 | Input, text size, motion and assistive technology | ____ | ____ |
 
-Wait for the first action. If needed, offer a neutral prompt, then a targeted clue. Record help from the app and the adult, including any visible or spoken answer. Use **independent**, **neutral prompt**, **targeted help**, **unfinished** or **unobserved** for each task. Keep technical failures separate from learner difficulty.
+Give one prompt at a time in the chosen language. The English prompts here are for the adult. Wait for the first action. If needed, offer a neutral prompt and then a targeted clue. Avoid naming a term, pointing to the answer or suggesting a method. Let the child pause or stop at any point.
+
+For each task, mark **independent**, **neutral prompt**, **targeted help**, **unfinished** or **unobserved**. Record any help from the app or adult separately, even on an unfinished task. Include visible and spoken cues. Record technical barriers separately from learner difficulty.
 
 ## Visit 1 · First use and transfer
 
-| Moment and prompt | Screen, case and status | First action, hesitation and help | Brief paraphrase of the child's explanation |
+| Moment and prompt | Screen, case and status | First action, hesitation and help | Brief paraphrase of reasoning |
 | --- | --- | --- | --- |
 | Start. “Where would you begin?” Watch how the child finds a lesson. | ____ | ____ | ____ |
-| Sharing. “Can you show why another round fits?” Then ask where to find help. Watch the return to the same work. | ____ | ____ | ____ |
-| Unseen problem. “Try this one your way.” Watch which figures and quantities the child uses. | ____ | ____ | ____ |
-| Compare work. “How did you decide which choice fits?” Listen for a distinction between self-check and automatic checking. | ____ | ____ | ____ |
+| Sharing. “What would you do next?” Ask how the picture helped them decide. | ____ | ____ | ____ |
+| Help. “Where could you get help?” Watch for a return to the same work. | ____ | ____ | ____ |
+| Unseen problem. “Try this one your way.” Observe which figures and quantities they use. | ____ | ____ | ____ |
+| Compare work. “How did you decide?” Listen for a distinction between self-check and automatic checking. | ____ | ____ | ____ |
 
-Before stopping, note a skill the child actually encountered. For word recall, record the language and whether the term was shown or heard. Leave the answer out.
+Check prior exposure before calling a case fresh. [C10 and P03](problem-practice.md#checking-a-number) share the same mathematics for A (`C10-A`) and B (`C10-B`). A different route, drawing or language does not make the same case unseen. If freshness is uncertain, record it as unknown.
 
-Skill and case ____ · Last cue or help ____ · Return suggested by the app ____
+Skill and case encountered ____ · Last relevant practice or cue ____ · Return suggested by the app ____
 
 ## Visit 2 · Genuine delayed return
 
-Use the same browser profile if available. Record the **actual elapsed time** since the first visit ____ and since the last relevant practice or cue ____. Record any intervening help, language or profile change ____. Mark an unknown interval explicitly. Compare word recall only within the same language. A changed clock or a copied label cannot demonstrate delayed recall.
+Use the same browser profile when possible. Keep the real clock and existing history. Record actual intervals with units. Enter **unknown** for missing information.
 
-| Moment and prompt | Screen, case and status | First action, hesitation and help | Brief paraphrase of the child's explanation |
+- Time since visit 1 ____ · Time since the last relevant practice or cue ____
+- Intervening practice or help ____ · Language, profile or revision changes ____
+
+Compare word recall only within the same language. Record whether a term was shown or spoken before the response. A copied label or simulated date cannot establish delayed recall. If no review is due, record what the child sees and leave the due review unobserved.
+
+| Moment and prompt | Screen, case and status | First action, hesitation and help | Brief paraphrase of reasoning |
 | --- | --- | --- | --- |
-| Return. “What would you practise next?” Observe how the child distinguishes finding a quantity from recalling its name. | ____ | ____ | ____ |
-| Fresh review. Let the child try an unseen case before giving clues. Record whether the word was supplied. | ____ | ____ | ____ |
-| After review. “What changed here?” Then ask where to stop. Watch for the changed skill, next opportunity and stopping point. | ____ | ____ | ____ |
-| Earned achievement, if present. “What did you do to get this?” Watch the return to that skill. Ask whether they still feel free to use a hint. | ____ | ____ | ____ |
+| Return. “What would you practise next?” Observe how the child finds the activity. | ____ | ____ | ____ |
+| Fresh review. Allow an attempt on an unseen case before offering help. | ____ | ____ | ____ |
+| After review. “What changed here?” Look for the changed skill and next opportunity. | ____ | ____ | ____ |
+| Stopping. “Where could you stop?” Observe whether the child can leave comfortably. | ____ | ____ | ____ |
+| Achievement, if earned. “What did you do to get this?” Watch for a return to that skill. Ask how they feel about using a hint. | ____ | ____ | ____ |
+
+## Record separately for each visit
+
+Repeat this block for each skill and case observed. Use the activity's own prompt. Record the outcome and support for each task separately. Leave skills that were never attempted **unobserved**. A correct number alone gives no evidence about the name or reason.
+
+Visit ____ · Language ____ · Skill and case ____ · Freshness ____ · Time since last relevant cue ____
+
+| Task | Outcome and status | App or adult help, including exposed answers |
+| --- | --- | --- |
+| Find the quantity | ____ | ____ |
+| Recall its name | ____ | ____ |
+| Explain the rule or decision | ____ | ____ |
 
 ## Findings and retest
 
-Copy this block for each issue. Use the [release criteria](quality-assurance.md#what-counts-as-complete). Retest on a fresh case of the same skill and comparable difficulty. Keep the language and conditions comparable. Record whether the original difficulty recurs and whether the child now needs less, equal or more help.
+Copy this block for each issue. Apply the [release criteria](quality-assurance.md#what-counts-as-complete). After repair, retest the same skill on an unseen case of comparable difficulty in the same language and similar conditions.
 
 - QA ID and expected behavior ____
 - Observed behavior and impact ____
 - Interpretation, proposed change and responsible role ____
-- Retest revision, new case, support and result ____
+- Retest revision, new case and result ____ · Did the issue recur? ____ · Less, equal or more help? ____
 - Remaining uncertainty and next action ____
 
 ## Coverage still missing
@@ -60,4 +81,4 @@ Copy this block for each issue. Use the [release criteria](quality-assurance.md#
 | Real assistive technology, spoken mathematics and focus return | ____ |
 | Human language, mathematics and figure review by edition | ____ |
 
-Leave unobserved work open. See the [observation guide](progress-and-motivation.md#pilot-observation) and [readiness report](pilot-readiness.md).
+Keep unobserved work open. See the [observation guide](progress-and-motivation.md#pilot-observation) and [Stage 5 evidence](stage-5-evidence.md).
