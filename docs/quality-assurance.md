@@ -358,9 +358,9 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Pilot review
 
-The [W14 report](pilot-readiness.md) identifies the release candidate. Track [Stage 5 evidence](stage-5-evidence.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).
+The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).
 
-Check the [offline guides](../tests/e2e/pilot-kit.spec.ts) in all three languages. Open each local file without networking and inspect print preview. Verify two visits, a stopping option, room for private notes and no inputs, storage or external requests. Keep the [two-visit observation sheet](pilot-observation.md) and guides blank in Git. These checks leave **QA13 B open**.
+Check the [offline guides](../tests/e2e/pilot-kit.spec.ts) in all three languages. Open each local file without networking and inspect print preview. Verify one A4 page per visit, a stopping option, room for private notes and no inputs, storage or external requests. Check both elapsed intervals, the no-review path and the conditions for observing a due C06 before a clue. Keep the [two-visit observation sheet](pilot-observation.md) and guides blank in Git. These checks leave **QA13 B open**.
 
 Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) from the first lesson through a delayed return. Keep simulated dates for navigation tests separate from genuine recall observations. Record what to keep, revise and retest or investigate further before adding a topic. An unobserved task stays unverified.
 

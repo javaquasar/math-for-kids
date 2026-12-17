@@ -1,10 +1,10 @@
 # Stage 5 · Decide with learners
 
-**17 December 2026 · Gather missing evidence.** The [Stage 4 release](pilot-readiness.md#stage-4-publication) is ready for supervised observation. QA13 B remains open for all three languages. Keep the teaching comparisons and intervals provisional. Defer curriculum expansion.
+**17 December 2026 · Gather missing evidence.** This record covers the earlier [Stage 4 release](pilot-readiness.md#stage-4-publication). Use the [M5 session review](m5-session-review.md) for new visits. QA13 B remains open for all three languages. Keep the teaching comparisons and intervals provisional. Defer curriculum expansion.
 
 ## Which build to observe
 
-Before each session, compare the [served revision](https://javaquasar.github.io/math-for-kids/revision.txt) with `37ee11737d464a73f5dde0fdcc39e445072d9ec5`. Record the actual revision privately. If the build changed, identify it separately and repeat affected checks. Use a fresh, separate local browser profile for each participant, especially on shared devices. Reserve it for that child's two visits. Keep technical checks in disposable profiles. Never prefill attempts, advance the clock or clear a returning learner's profile.
+The Stage 5 baseline was `37ee11737d464a73f5dde0fdcc39e445072d9ec5`. Compare the [served revision](https://javaquasar.github.io/math-for-kids/revision.txt) with the [current candidate](m5-session-review.md#published-build) before each session. Record the actual revision privately. If the build changed, identify it separately and repeat affected checks. Use a fresh, separate local browser profile for each participant, especially on shared devices. Reserve it for that child's two visits. Keep technical checks in disposable profiles. Never prefill attempts, advance the clock or clear a returning learner's profile.
 
 1. Open the [two-visit sheet](pilot-observation.md) and choose the matching local adult guide for [Ukrainian](../tools/pilot/uk.html), [Russian](../tools/pilot/ru.html) or [English](../tools/pilot/en.html). Keep the guide separate from the [child's screen](https://javaquasar.github.io/math-for-kids/). Print from the local file if preferred.
 2. Wait for the first action. Use one prompt only when needed. Let the child stop at any point. Track the first attempt and any help separately, including a visible label, spoken clue or worked example.

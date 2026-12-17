@@ -87,6 +87,22 @@ a.control[aria-current] { border-color: var(--ink); background: var(--tint); tex
 
 .visit h2, .facilitator h2, #stopped { margin: 0; line-height: 1.2; }
 .visit-intro { margin-block: 0.55rem 1rem; }
+.visit-context, .return-intervals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.35rem 0.9rem;
+  margin: 0 0 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  color: var(--muted);
+}
+.return-intervals { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.visit-context dt, .return-intervals dt { font-weight: 750; }
+.visit-context dd, .return-intervals dd { margin: 0; }
+.visit-context dd, .interval-blank { min-block-size: 0.8em; border-bottom: 1px solid currentColor; }
+.interval-blank { display: inline-block; inline-size: min(3rem, 100%); }
+
 
 [data-prompt], #stop-notice {
   padding: clamp(10px, 4vw, 1.65rem);
@@ -109,6 +125,9 @@ a.control[aria-current] { border-color: var(--ink); background: var(--tint); tex
   border-block-start: 1px solid var(--rule);
 }
 
+.watch-list { margin: 0.5rem 0 0; padding-inline-start: 1.25em; color: var(--muted); }
+.watch-list > li + li { margin-block-start: 0.25em; }
+
 .prompt-position { margin-block: 0.7rem 0.4rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .facilitator { padding: clamp(0.8rem, 3vw, 1.25rem); background: var(--tint); border-radius: 0.65rem; }
 .facilitator h2 { font-size: 1.1rem; }
@@ -119,24 +138,39 @@ a.control[aria-current] { border-color: var(--ink); background: var(--tint); tex
 @page { size: A4 portrait; margin: 13mm; }
 
 @media print {
-  :root { font: 11pt/1.26 system-ui, sans-serif; color: black; }
+  :root { font: 11pt/1.24 Arial, "Liberation Sans", sans-serif; color: black; }
   body { margin: 0; padding: 0; background: white; color: black; }
   .sheet { max-inline-size: none; margin: 0; background: white; border: 0; box-shadow: none; }
   .masthead, .guide { display: block; padding: 0; }
-  .masthead { border: 0; margin-bottom: 4mm; }
+  .masthead { border: 0; margin-bottom: 2mm; }
   .masthead h1 { font-size: 21pt; margin-block: 0.1em 0; }
   .masthead .intro, .visit-nav, .facilitator, #prompt-controls, #stop-notice, noscript { display: none !important; }
   .visit[hidden], [data-prompt][hidden], .print-only, .print-notes { display: block !important; }
   .visit + .visit { break-before: page; }
   .visit h2 { margin: 0; font-size: 16pt; }
   .visit-intro { margin-block: 1.6mm; }
-  .print-only { margin: 0 0 3mm; }
-  [data-prompt] { padding: 2.3mm 0 0; border: 0; border-top: 0.28mm solid #485b53; border-radius: 0; background: white; break-inside: avoid; }
-  [data-prompt] + [data-prompt] { margin-top: 2.7mm; }
+  .print-only { margin: 0 0 2mm; }
+  .visit-context, .return-intervals {
+    gap: 1.5mm 4mm;
+    margin: 0 0 2.4mm;
+    padding: 0;
+    border: 0;
+    color: black;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  .visit-context { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .return-intervals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit-context dd, .interval-blank { border-bottom-width: 0.2mm; }
+  .interval-blank { inline-size: 15mm; }
+  [data-prompt] { padding: 1.65mm 0 0; border: 0; border-top: 0.28mm solid #485b53; border-radius: 0; background: white; break-inside: avoid; }
+  [data-prompt] + [data-prompt] { margin-top: 1.8mm; }
   .kicker, .moment, .watch { color: black; }
   .kicker, .moment { font-size: 9pt; }
   .prompt-question { font-size: 13pt; margin: 0.15em 0 0.24em; outline: none !important; }
   .watch { padding: 0; border: 0; }
-  .print-notes { margin-top: 1mm; color: #39463f; font-size: 8pt; }
+  .watch-list { margin-block: 0.7mm 0; color: black; }
+  .watch-list > li + li { margin-block-start: 0; }
+  .print-notes { margin-top: 0.6mm; color: #39463f; font-size: 8pt; }
   .note-line { display: block; block-size: 5mm; border-bottom: 0.2mm solid #75837b; }
 }
