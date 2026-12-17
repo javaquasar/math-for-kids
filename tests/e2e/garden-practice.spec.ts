@@ -242,6 +242,7 @@ test("revealing P03 carries assistance back to the equivalent C10 case", async (
   await page.getByRole("textbox", { name: "Product", exact: true }).fill("18");
   await expect(page.locator('[data-save-state="ready"]')).toBeVisible();
   await page.goto("problems/P03/");
+  await expect(page.locator("#problem-reveal")).toBeEnabled();
   await page.locator("#problem-reveal").press("Enter");
   await page.getByRole("dialog").getByRole("button", { name: "Show solution", exact: true }).press("Enter");
   await expect(page.getByRole("dialog")).toHaveCount(0);

@@ -4,7 +4,12 @@ import { caseAssistance, type ReviewCase, type ReviewLocale, type ReviewOutcome,
 export type ProblemRating = "independent" | "assisted" | "miss";
 type Rating = "" | ProblemRating;
 type Fit = "" | "yes" | "no";
-export type FrozenWork = { id: string; text: string; paper: boolean; helped: boolean; exposed: boolean; rating: Rating };
+export type ReflectionPoint = "anotherRound" | "lastRound";
+type Reflection = Partial<Record<ReflectionPoint, boolean>>;
+export type FrozenWork = {
+  id: string; text: string; paper: boolean; helped: boolean; exposed: boolean; rating: Rating;
+  reflection?: Reflection;
+};
 export type ProblemDraft = {
   text: string;
   choice: Fit;
@@ -14,6 +19,7 @@ export type ProblemDraft = {
   exposed: boolean;
   phase: "prompt" | "compare" | "result";
   rating: Rating;
+  reflection?: Reflection;
   frozen: FrozenWork | null;
   comparison: "original" | "revised" | null;
   eventId: string | null;
@@ -26,6 +32,7 @@ export type ProblemAction =
   | { type: "hint" | "rule" | "reveal" | "edit" | "original" | "retry" }
   | { type: "compare"; id: string }
   | { type: "rating"; value: ProblemRating }
+  | { type: "reflect"; point: ReflectionPoint; checked: boolean }
   | { type: "record"; eventId: string; feedback?: ProblemFeedback };
 
 export function emptyProblemDraft(): ProblemDraft {
@@ -37,6 +44,12 @@ export function emptyProblemDraft(): ProblemDraft {
 
 function finished(text: string, paper: boolean) {
   return paper || !!text.trim();
+}
+
+// A reflection belongs to a displayed draft. It is separate from the checked response.
+export function problemReflection(draft: ProblemDraft): Reflection {
+  if (draft.phase !== "compare") return {};
+  return (draft.comparison === "original" ? draft.frozen?.reflection : draft.reflection) ?? {};
 }
 
 export function reduceProblem(state: ProblemDraft, action: ProblemAction): ProblemDraft {
@@ -58,10 +71,20 @@ export function reduceProblem(state: ProblemDraft, action: ProblemAction): Probl
       if (state.phase !== "prompt" || !action.id.trim() || !finished(state.text, state.paper)) return state;
       const { text, paper, helped, exposed } = state;
       const frozen = state.frozen ?? { id: action.id, text, paper, helped, exposed, rating: "" };
-      return { ...state, frozen, phase: "compare", comparison: state.frozen ? "revised" : "original", rating: "" };
+      return { ...state, frozen, phase: "compare", comparison: state.frozen ? "revised" : "original", rating: "", reflection: undefined };
     }
-    case "edit": return state.phase === "compare" ? { ...state, phase: "prompt", comparison: null, rating: "" } : state;
+    case "edit": return state.phase === "compare"
+      ? { ...state, phase: "prompt", comparison: null, rating: "", reflection: undefined } : state;
     case "original": return state.frozen ? { ...state, phase: "compare", comparison: "original" } : state;
+    case "reflect": {
+      if (state.phase !== "compare" || !state.comparison) return state;
+      const previous = problemReflection(state);
+      if ((previous[action.point] ?? false) === action.checked) return state;
+      const reflection = { ...previous, [action.point]: action.checked };
+      return state.comparison === "original"
+        ? state.frozen ? { ...state, frozen: { ...state.frozen, reflection } } : state
+        : { ...state, reflection };
+    }
     case "rating": {
       if (state.phase !== "compare") return state;
       if (state.comparison === "original" && state.frozen) return { ...state, frozen: { ...state.frozen, rating: action.value } };

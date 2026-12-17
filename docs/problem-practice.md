@@ -189,6 +189,8 @@ If the child opens a solution before finishing, mark exposure on this case. If t
 
 ## Optional comparisons
 
+During P02 comparison, pair each verified criterion with a question. Did I show why another full round fits? Did I explain why there are too few seeds to repeat it? A child can mark either, both or neither while comparing their writing or paper drawing. The marks are optional reminders. Never infer a score, select a rating or block a save from them. Preserve them with the relevant comparison. Keep the original and revised versions separate. Only an explicit rating and save records a self-check.
+
 After the P02 self-rating, offer the [two sharing predictions](learning-cards.md#early-contrasts). Keep the original frozen explanation and the one-round check intact. The optional activity never rates the learner's reason.
 
 After the P03 result with its explanation, offer another tray. The original 19 seedlings for 18 spaces leave one outside. The comparison asks the learner to distinguish that situation from too few seedlings. Check the entered capacity and the reasoned fit choice together. The prompt shows the empty tray and all seedlings separately. After submission, place each seedling in one space, mark the gaps and report both empty spaces and seedlings outside, including zero.

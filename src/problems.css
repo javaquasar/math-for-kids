@@ -147,3 +147,27 @@
 .garden-clues { background: var(--workbook-leftover); }
 .garden-outcome, .garden-question { background: var(--workbook-group); color: var(--workbook-group-ink); font-weight: 850; }
 .garden-equation { text-align: center; font-weight: 900; font-size: 1.25rem; }
+
+.garden-reflection-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem;
+  padding: min(2.5vw, .65rem);
+  border-radius: var(--workbook-control-radius);
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+  overflow-wrap: anywhere;
+}
+.garden-reflection-row {
+  border: 1px solid var(--workbook-rule);
+  border-radius: .65rem;
+  background: var(--workbook-paper);
+  color: var(--workbook-ink);
+}
+.garden-reflection-check {
+  align-items: flex-start;
+  border: 0;
+  border-radius: .6rem .6rem 0 0;
+}
+.garden-reflection-check:focus-within { outline-offset: -3px; }
+.garden .garden-reflection-example { padding: .15rem .65rem .65rem; color: var(--workbook-muted); }

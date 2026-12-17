@@ -187,6 +187,42 @@ The Math Engine obtains the digits from base ten and computes their sum $S$. The
 
 **Likely confusion** — If the child relies on the last digit, keep it fixed and change only the tens digit. If they report the digit sum as the quotient, point separately to the sum and to the complete groups of three.
 
+## Explaining a prediction
+
+M4 extends the optional [lesson comparisons](../src/lesson-contrast.tsx). Leave every lesson usable with the comparison closed. Learners can predict, inspect a worked view and reset as often as they like. Derive the explanation from the same quantities as the picture. Preserve the active language, prior help and worked disclosures. None of these controls submits an attempt.
+
+### Sharing
+
+Ask the child to point out what to compare. Four plates already have four oranges each. Ask whether to stop, then how many full rounds can still be given. Show the final board only after both decisions. Let the learner revisit the start and each completed round. Compare the loose oranges with the plate count at each position. The equation accounts for the oranges that started outside.
+
+| Start | After one round | After two rounds | Reason to stop |
+| ---: | ---: | ---: | --- |
+| 3 | — | — | Three cannot supply all four plates. |
+| 4 | 0 | — | Equality allows one complete round. |
+| 5 | 1 | — | One cannot supply all four plates. |
+| 8 | 4 | 0 | The first round leaves exactly enough for another. |
+
+The [round controls](../src/learning/contrast.ts) use the same [full-round move](../src/math/division.ts) as the lab. At each step every plate gains one orange and the loose group loses four. The total stays fixed. The [post-card comparison](learning-cards.md#early-contrasts) remains separate.
+
+### Arrays
+
+In a two-by-four frame, place one tile in each space until the frame is full or the tiles run out. Predict both conditions before seeing the filled picture. Keep contradictory predictions available for discussion. A dashed cell marks a gap and a filled tile in a separate tray marks a spare. Text and the accessible description give both counts, including zeros.
+
+| Tiles | Every space filled? | Every tile used? | Empty spaces | Outside |
+| ---: | --- | --- | ---: | ---: |
+| 7 | No | Yes | 1 | 0 |
+| 8 | Yes | Yes | 0 | 0 |
+| 9 | Yes | No | 0 | 1 |
+
+### Digits
+
+In the [grouping demonstration](../src/digit-proof.tsx), predict what stays loose after grouping a ten and a hundred into threes. Unpack 10 as 9 + 1 and 100 as 99 + 1. Set aside the complete groups. Each hundred and each ten contributes one unit to regroup, while the ones stay as they are. An empty place contributes zero.
+
+- For 102, set aside 99. The remaining 1 + 0 + 2 makes one more three.
+- For 112, set aside 99 and 9. The remaining 1 + 1 + 2 makes one three with one left.
+
+The two numbers end in the same digit. Taking away complete threes cannot change how many units are left after grouping. Ask for the child's explanation before showing choices for a different pair. Keep the sums and decisions hidden until a prediction. A pair shown earlier in the lab is unsuitable for a fresh observation.
+
 ## Learning modes
 
 | Mode | Child's action | What the model may show | Evidence |

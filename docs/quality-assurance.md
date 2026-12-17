@@ -138,6 +138,19 @@ For M2 use clean and returning profiles in English, Ukrainian and Russian. These
 - Restore an earlier draft, reserved case and confirmed outcome. Verify the current wording, original attempt revision, assistance, exposure, language and due date. Include a pre-update worked result that still rules out independent credit.
 - Record finding a quantity, naming it and explaining a decision on [separate occasions](pilot-observation.md#record-separately-for-each-visit). Leave unavailable learner observations open.
 
+## Explaining a decision
+
+**M4 · QA07–QA09, QA12–QA13.** Check [the teaching quantities](interactive-models.md#explaining-a-prediction) in English, Ukrainian and Russian separately. Use keyboard, touch and reduced motion. At 320 CSS pixels with double text, inspect focus, wrapping and access to every action.
+
+| Area | Evidence to collect |
+| --- | --- |
+| [Sharing and Arrays](../tests/e2e/lesson-contrast.spec.ts) | Check all four loose groups and three supplies. Inspect the hidden state after the first decision. Replay 8 → 4 → 0 and back. Compare each board, equation and description. Distinguish a gap from a spare without color. Check [both conditions](../tests/unit/m4-reasoning.test.ts) even for two negative predictions. |
+| [Digits](../tests/e2e/m4-digit-proof.spec.ts) | Verify both predictions precede unpacking, complete groups leave the correct units, the zero place remains visible and the two final counts agree with the notation. Ask for a reason before the pair options. |
+| [P02](../tests/e2e/m4-reflection.spec.ts) | Compare a bare answer, partial work, a complete reason and paper. Check both marks separately, pause, edit and return. Confirm [independent draft state](../tests/unit/m4-self-check.test.ts), the visible method and one outcome only on explicit save. |
+| History | Reopen an older comparison. Inspect current profile, language, attempts and dates. Preserve observed help and equivalent solved cases. Check unchanged round position and awards after optional actions. |
+
+Record [independent transfer](pilot-observation.md#transfer-after-an-explanation) separately from technical checks. Real learner, device and assistive technology coverage remains open.
+
 ## Review and recovery
 
 W11 covers QA10 and QA11. Use [the Stage 6 scenarios](spaced-repetition.md#acceptance-checks) as expected results. Capture the policy version, starting records, clock and time zone with each decision. Keep synthetic fixtures, local browser results and hosted checks distinct.
