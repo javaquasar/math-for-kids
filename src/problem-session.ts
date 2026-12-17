@@ -3,7 +3,7 @@ import type { ProblemSummary } from "./content/problem-schema";
 import type { Locale, Workbook } from "./content/publication";
 import { getProblemCase, problemResponse, emptyProblemDraft, reduceProblem,
   type ProblemDraft, type ProblemAction, type ProblemAttempt, type ProblemFeedback } from "./learning/problems";
-import { caseAssistance, historyKey, recordComparison, recordExposure, studyClock, type StudyClock } from "./learning/review";
+import { caseAssistance, historyKey, recordComparison, recordExposure, recordWorkedResult, studyClock, type StudyClock } from "./learning/review";
 import { problemSubmission, setPlace, type Profile, type Submission } from "./storage/learner";
 import { readSlice, writeSlice, useLearner, useProgress } from "./learner";
 import { rememberOrigin, useTrail } from "./problem-navigation";
@@ -31,7 +31,11 @@ export function problemCase(profile: Profile, book: Workbook, problem: ProblemSu
   const item = getProblemCase(problem, index, locale);
   const equivalent = catalog(book, profile).find(c =>
     c.equivalenceId === item.equivalenceId && c.skillId === item.skillId);
-  return { ...item, explored: equivalent?.explored };
+  const distribution = item.revision === 1 && item.checkId === "P01-check"
+    ? item.equivalenceId === "P01-A" ? "17/5" : item.equivalenceId === "P01-B" ? "15/5" : undefined
+    : undefined;
+  const division = readSlice<{ seen?: Set<string> }>(profile, "division", {});
+  return { ...item, explored: equivalent?.explored || (!!distribution && division.seen instanceof Set && division.seen.has(distribution)) };
 }
 
 export function useProblem(problem: ProblemSummary, rule = false) {
@@ -49,15 +53,27 @@ export function useProblem(problem: ProblemSummary, rule = false) {
   const assisted = history.helped || history.exposed || !!item.explored;
   const decision = draft.eventId ? profile.review.events[draft.eventId] : undefined;
   useLayoutEffect(() => {
-    if (!decision || problem.method === "self-assessment") return;
-    const exposed = decision.outcome !== "miss";
-    if (!exposed && !draft.feedback) return;
+    if (!decision || problem.method === "self-assessment" || !draft.feedback) return;
     agent.edit(old => {
-      const review = recordExposure(old.review, { case: decision.submission.case, clock: studyClock(),
-        helped: !!draft.feedback, exposed });
+      const review = recordExposure(old.review, { case: decision.submission.case, clock: studyClock(), helped: true });
       return review === old.review ? old : { ...old, review };
     });
   }, [decision, draft.feedback, agent, problem.method]);
+
+  const worked = useCallback(() => agent.edit(old => {
+    const current = readSlice<Work>(old, key, emptyProblemDraft());
+    const identity = getProblemCase(problem, index, locale);
+    const clock = studyClock();
+    const comparisonId = current.frozen?.id;
+    let review = old.review;
+    if (comparisonId && (current.phase === "compare" || current.phase === "result")) {
+      review = recordComparison(review, { case: identity, comparisonId, clock });
+    } else {
+      review = recordExposure(review, { case: identity, clock, exposed: true });
+      review = recordWorkedResult(review, { case: identity, clock });
+    }
+    return review === old.review ? old : { ...old, review };
+  }), [agent, index, key, locale, problem]);
   const stamp = "garden-version/" + problem.id + "/" + locale + "/" + file.caseId;
   const changed = readSlice(profile, stamp, key) !== key;
   useLayoutEffect(() => {
@@ -76,11 +92,8 @@ export function useProblem(problem: ProblemSummary, rule = false) {
     if (current === next) return old;
     let review = old.review;
     const identity = getProblemCase(problem, index, locale);
-    if (action.type === "compare" && !current.frozen && next.frozen) {
-      review = recordComparison(review, { case: identity, comparisonId: next.frozen.id, clock });
-    }
     if (action.type === "hint" || action.type === "rule" || action.type === "reveal") {
-      review = recordExposure(review, { case: identity, clock, helped: true, exposed: action.type === "reveal" });
+      review = recordExposure(review, { case: identity, clock, helped: true });
     }
     return writeSlice(writeSlice({ ...old, review }, stamp, key), key, { ...next, lastEdit: clock.instant });
   }), [agent, index, key, locale, problem, stamp]);
@@ -91,7 +104,9 @@ export function useProblem(problem: ProblemSummary, rule = false) {
       const current = readSlice<Work>(old, key, emptyProblemDraft());
       if (current.phase === "result" || current.lastEdit !== draft.lastEdit || problemIndex(old, problem) !== index) return old;
       const saved = { ...reduceProblem(current, { type: "record", eventId: attempt.eventId, feedback }), feedback };
-      pending = problemSubmission(old, key, saved, attempt, item, problemResponse(current), clock);
+      const currentItem = problemCase(old, workbook, problem, index, locale);
+      pending = problemSubmission(old, key, saved, { ...attempt, exposed: attempt.exposed || !!currentItem.explored },
+        currentItem, problemResponse(current), clock);
       return old;
     }, () => pending);
   }
@@ -104,5 +119,5 @@ export function useProblem(problem: ProblemSummary, rule = false) {
   const switched = readSlice(profile, caseKey(problem.id), "") !== "";
   // Receipts describe the original answer. Another activity can change the next review.
   const due = decision && profile.review.skills[historyKey(decision.submission.case)]?.due;
-  return { item, file, index, draft, alternate, switched, history: profile.review, assisted, act, decision, due, submit, another, changed };
+  return { item, file, index, draft, alternate, switched, history: profile.review, assisted, act, decision, due, submit, another, changed, worked };
 }

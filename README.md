@@ -40,6 +40,8 @@ For a two-visit session, use the [blank observation sheet](docs/pilot-observatio
 
 See the [experience audit](docs/experience-audit.md) and [improvement plan](docs/improvement-plan.md#5-decide-with-learners) for the pilot decisions.
 
+The [teaching audit](docs/methodology-audit.md) examines what the 15 skills actually measure. The [proposed work](docs/methodology-plan.md) starts with two reproducible issues in how the site handles previously seen answers.
+
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 
 The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. Importing the separately analyzed collection requires its own approval. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).

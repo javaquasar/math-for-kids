@@ -1,3 +1,4 @@
+import { Step } from "./step";
 import { useLearner, useProgress } from "./learner";
 import { useLocation } from "react-router";
 import { pauseRound, resumeRound } from "./learning/review";
@@ -61,7 +62,10 @@ function Arrangement({ title, frame }: { title: string; frame: Frame }) {
 
 function Explanation({ solution }: { solution: Solution }) {
   const { t } = useLanguage();
-  const { state, dispatch, next, replay, setReplay } = useCard();
+  const { state, dispatch, next, replay, setReplay, worked } = useCard();
+  useLayoutEffect(() => {
+    if (!replay) worked();
+  }, [replay, worked]);
   const { round, events } = useProgress().profile.review;
   const reserved = round?.active?.choice.case.cardId === "C04" ||
     (round?.status === "open" && round.lastEventId && events[round.lastEventId]?.submission.case.cardId === "C04");
@@ -246,7 +250,8 @@ export function Card() {
           {state.phase === "prompt" || replay ? prompt.question : t(state.phase === "miss" ? "Not quite yet" : titles[state.outcome ?? "miss"])}
         </h1>
       </div>
-      {state.phase === "explanation" && solution ? <Explanation solution={solution} /> : <Prompt key={locale} />}
+      {state.phase !== "explanation" ? <Prompt key={locale} /> : solution ? <Explanation solution={solution} /> :
+        <Step<Solution> file={prompt.solution}>{verified => <Explanation solution={verified} />}</Step>}
     </>
   );
 }

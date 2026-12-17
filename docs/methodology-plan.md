@@ -1,0 +1,102 @@
+# Teaching improvement plan
+
+**Plan · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
+
+**M1 is implemented locally.** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2–M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
+
+## The learning sequence to test
+
+```mermaid
+flowchart TD
+    Start["One goal in the chosen language"] --> Predict["Predict before a clue"]
+    Predict --> Model["Point to the relevant quantity or relationship"]
+    Model --> Reason["Give a reason in the child's own words"]
+    Reason --> Check["Check one previously unseen case"]
+    Check -->|Independent| Later["Return after a real delay"]
+    Check -->|Help needed| Help["Show one cue and record the support"]
+    Help --> Guided["Try supported work, then pause or return later"]
+    Guided --> Later
+    Later --> Recall["Recall a name, compute or explain as separate tasks"]
+    Recall --> Decide["Choose the next skill or stop"]
+```
+
+This is a teaching sequence across visits. A learner may stop at any point. Do not require speech recording, typing a proof or completing every step in one sitting. The diagram does not change the [review policy](spaced-repetition.md#pilot-settings). Keep one active edition throughout a task, including feedback, speech and references.
+
+## M1 · Repair independent evidence
+
+**M1 · QA03, QA10–QA13.** The architect specifies which displayed facts answer a later question. The developer implements this in the existing Learning Engine and content records. The tester reproduces [both routes](methodology-audit.md#1-two-routes-disagree-about-prior-help) before and after the change.
+
+| Work item | Change | Required proof |
+| --- | --- | --- |
+| M1a · Worked answers | Inventory worked results across lessons, cards, references and problems. Prefer fresh, non-overlapping quantities for new cases. For legitimate overlap, record which later decision a revealed result supplies. Record actual display or speech, never a background load. | P02 B solution → P01 A and P02 A solution → C05 C cannot earn fresh independent credit on the exposed calculation. An unrelated distribution with the same final number stays eligible. Opening an unanswered prompt does not reveal the result. |
+| M1b · Fresh-card links | Use the same eligibility decision for the lab invitation, destination and final grade. Give a saved run or reserved round its established precedence. Recheck on arrival if history changes. | P03 A reveal → Arrays lab skips C10 A when promising fresh work. Repeat after A+B, after reload, in a second tab and after switching editions. With no fresh case, offer clearly labelled supported practice or a stop. |
+| M1c · Historical evidence | Keep existing event IDs, skill identities and attempts. Define how confirmed prior disclosures can be reconstructed without guessing at missing history. State any remaining uncertainty in the pilot report. | Reopen old profiles and interrupted comparisons. Preserve unrelated due dates, drafts and language-specific cues. Replaying a write adds no second attempt or award. |
+
+Do not merge the skills for computing a remainder and explaining a stopping decision. A disclosed result can constrain later evidence without transferring credit. Preserve P03/C10 equivalence, the exception for comparing one's own work and the existing [recovery contract](spaced-repetition.md#saving-and-recovery). A persistent schema or scheduling change requires its own reviewed migration decision.
+
+## M2 · Sample contrasting decisions early
+
+**Next · QA04–QA10.** Compare one change at a time. First change presentation order with the existing cases. Then revise weak alternatives and add content only where the current bank cannot express the contrast.
+
+| Target | Smallest useful change | Acceptance check |
+| --- | --- | --- |
+| C10 and C13 | Try C10 A, B, G and C13 A, G, H as the first three eligible opportunities on an unused profile. Keep the remaining eligible cases reachable, including the opposite one-sided answer. | On an uninterrupted fresh path the first three include spare, exact and gap for C10, and one, both and neither for C13. Compare direct practice and scheduled review. Under prior exposure, skip ineligible cases. Do not reorder a paused attempt or change the intervals. |
+| C04 and P02 | Keep the current oversized-remainder task. Adapt the [existing unscored comparison](../src/content/contrasts.ts) with 3, 4, 5 and 8 loose oranges for four plates. Collect a stop-or-continue decision before showing the reasons. Ask for the number of rounds separately. | Always choosing No fails on the valid stop. Check the final amounts, objects outside, narration and explanation. The one-round solver must not silently grade the new cases. Review the objective and validator before adding scored variants. |
+| C01 and C09 | Vary the location of loose objects while retaining unambiguous groups. Start both factor statements with the same number and vary the relation. | A fixed screen region or smaller-first rule cannot identify the correct answer across the set. Check the corresponding touch targets and keyboard and spoken choices. |
+| C14 and P03 | Break the alternating numeral pattern. Challenge the use of a last digit even when the conclusion happens to be true. Add a genuinely unseen shortage to the tray comparison. | Ask for a reason before feedback. Verify that too few and too many remain distinguishable in the picture and description. Keep product and exact fit as one submitted outcome. |
+
+Preserve case IDs, previous delivery orders for active drafts, selected language and equivalence groups. Review answer distribution by **delivered order** as well as by case ID. Shuffling alone cannot fix a constant logical answer.
+
+## M3 · Make words and instructions precise
+
+**Can run alongside M2 after M1 · QA03, QA05, QA09.** A mathematics reviewer and an editor for each edition should review the [language findings](methodology-audit.md#4-language-and-answer-format) separately. Each reviewer sees the entire single-language journey.
+
+1. Clarify rounds versus amounts on a plate in C05 B. Explain both conditions for exact fit in C10. Use a question about each class in C13 so no singular answer is implied.
+2. For C11, ask for a name rather than a side length. For C15, use an order-neutral clue. Check the question, progress link, accessible name, glossary return and feedback for premature disclosure.
+3. Propose a common format reminder for numeric-only entries on C06, C11 and C15. Decide whether one final full stop should be ignored for a reviewed form. Test a valid phrase, extra whitespace, case, punctuation, an unrelated word, a word from another edition and an empty response. Preserve language isolation. Never infer a translation from the answer.
+4. Ask a learner to locate a quantity, name it and explain a decision on separate occasions. If a cue supplied the word, keep the attempt supported. Record the three results separately.
+
+**Exit.** All nine term-card and edition combinations follow the reviewed format policy. No format reminder adds a miss, changes a date or supplies the term. Wrong concepts still receive truthful feedback.
+
+## M4 · Explain why and test transfer
+
+**After M2 and M3 · QA07–QA09, QA12–QA13.** Prototype one optional learning interaction per lesson. The following teaching moves use existing concepts. They do not specify new public tasks.
+
+| Lesson | Before revealing the explanation | After the prediction | Independent observation |
+| --- | --- | --- | --- |
+| Sharing | Ask which objects matter for the next round. | Compare the loose amount with the number of groups. Give one to each only if a full round fits, then compare again. | A different arrangement. Can the learner say when to stop and why? |
+| Arrays | Ask whether every space will be occupied and every tile used. | Overlay the frame. Mark an empty space and an outside tile differently, with text as well as shape. | A different capacity and supply. Can the learner distinguish a gap from a spare without trial and error? |
+| Digits | Ask what happens when a ten or hundred is grouped in threes. | Show 10 as 9 + 1 and 100 as 99 + 1. Remove full groups and regroup the remaining units. Include a zero place. | Use previously unseen numerals. Ask why the digit sum works before the options appear. A correct C12 total alone remains numeric evidence. |
+
+For P02, ask learners to compare two parts of their work with the example. Did they show whether another full round fits? Did they explain why the final round is the last one? Allow paper work. Test a bare answer, a complete reason and partial work. Keep the method visible as **Self-check**. Viewing the comparison alone earns no independent result.
+
+**Exit.** Drawing, notation, spoken description and final values agree in every edition. Test at 320 px with double text, with reduced motion, keyboard and touch. Provide a non-drag control. Optional demonstrations add no graded attempts. Relevant clues and exposures still affect later eligibility.
+
+## M5 · Decide from real sessions
+
+Use the [private observation sheet](pilot-observation.md) before and after a repair on comparable unseen work. The old release remains useful for finding navigation and wording problems. Exclude contaminated cases from conclusions about independent recall.
+
+| Visit | What the adult observes | What to keep separate |
+| --- | --- | --- |
+| First | Let the child choose a language and start. Observe the first independent action, use of the picture, request for help and a reason on unfamiliar work. | Independent, neutral prompt, targeted help, unfinished and unobserved. Record technical barriers separately. |
+| Return | Use the same profile when possible and the actual due opportunity. Record both elapsed intervals. Ask what changed, what to practise next and where to stop. | A copied term, a computed value, an explained rule and a self-report are different evidence. If nothing is due, leave that check open. |
+
+The tester checks physical phone input, rotation and a real screen reader. Editors review the three editions independently. The reviewer applies the [release criteria](quality-assurance.md#what-counts-as-complete). The coordinator records only anonymous patterns, affected cases, help and retest outcomes. Keep decisions provisional where a language, device or real return remains unobserved.
+
+## M6 · Future curriculum options
+
+**Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.
+
+| Opportunity | Learner action | New requirement |
+| --- | --- | --- |
+| Construct a number | Change a digit, predict its effect, then explain which alternatives work. | Separate one valid example from a complete answer set. Define leading zero, repetitions, order and duplicates. |
+| Investigate arrangements | Hold the total fixed, change dimensions and rotate a construction. | Distinguish an equivalent rotation from a different solution. A compatible area alone does not establish a tiling. |
+| Reason from a remainder | Compare removing the loose amount with adding enough to finish the next group. | Define direction, minimality and the case where zero change is valid. |
+| Introduce counting | Compare two distinct roles with choosing an unordered pair. Swap the same objects and explain what changed. | Start with visible small sets. Introduce notation only after the learner can explain double counting on a fresh example. |
+| Later visual challenges | Build a configuration, justify a bound or explain why every allowed move preserves a property. | Validate constraints and legal steps. Keep general arguments self-assessed until a suitable evaluation method exists. |
+
+Keep figures attached to their case, edition, phase, step and position. A diagram containing a clue must be accessible without revealing the solution. A missing required diagram blocks grading. Follow [figure ownership](problem-practice.md#figure-ownership-and-recovery) and the [separate collection decision](implementation-roadmap.md#separate-collection-import).
+
+## Handoff for each approved change
+
+The architect records the affected skill, evidence and risk. The developer writes the failing regression first and implements one scoped change. The tester repeats it on a clean and an upgraded profile, then checks the saved outcome. The reviewer inspects the final diff and visible states. Run the [local checks](deployment.md#local-commands) and report technical verification separately from learner observations.

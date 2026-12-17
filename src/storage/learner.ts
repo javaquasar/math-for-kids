@@ -1,3 +1,4 @@
+import { restoreWorkedResults } from "../learning/worked-history";
 import { reconcileReview } from "../learning/progress";
 import Dexie, { type Table } from "dexie";
 import type { Attempt } from "../learning/practice";
@@ -50,7 +51,7 @@ function validate(profile: Profile) {
   if (Object.keys(review.skills).some(key => !Object.hasOwn(restored.skills, key))) {
     throw new Error("Missing confirmed skill history");
   }
-  return { ...profile, review: restored };
+  return { ...profile, review: restoreWorkedResults(restored, profile.slices) };
 }
 
 export class LearnerStore extends Dexie {

@@ -1,11 +1,8 @@
-import { useLearner, useProgress } from "./learner";
-import { hintTerms, nextPracticeIndex, practiceOrder, reviewCase } from "./review-catalog";
+import { useLearner, useProfileRefresh, useProgress } from "./learner";
+import { hintTerms, labEntry, nextPracticeIndex, practiceCase, reviewCase } from "./review-catalog";
 import { useLanguage } from "./language";
 import { WordLookup } from "./reference";
-import { useModels } from "./models-session";
-import { disclosed } from "./learning/model-exposure";
 import { useLocation } from "react-router";
-import { useDivision } from "./division-session";
 import { DivisionEquation } from "./division-lab";
 import { DivisionBoard, ManualControls } from "./ui/division-board";
 import { distribute, emptyBoard } from "./math/division";
@@ -13,7 +10,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { readStep } from "./content/read-step";
 import { validateDraft, type Draft } from "./learning/practice";
-import { caseAssistance, recordExposure, studyClock } from "./learning/review";
+import { caseAssistance, matchesWorkedScenes, recordExposure, recordWorkedResult, studyClock } from "./learning/review";
 import { PageLink } from "./navigation";
 import { initialRun, usePractice, type CardInfo, type LessonInfo } from "./practice-session";
 import { Step } from "./step";
@@ -24,19 +21,25 @@ type Props = { card: CardInfo; lesson: LessonInfo };
 
 export function PracticeCard({ card, lesson }: Props) {
   const { runs } = usePractice();
-  const { lab } = useDivision();
-  const modelsState = useModels();
-  const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
-  const fresh = useLocation().state?.fresh === true;
-  const eligible = fresh && practiceOrder(card).find(i => {
-    const c = card.cases[i];
-    return c.distribution ? !lab.seen.has(c.distribution) : !disclosed(c.modelKeys, seen);
-  });
-  const index = runs[card.id]?.index ?? (eligible || 0);
+  const { workbook } = useLanguage();
+  const { profile } = useProgress();
+  const fromLab = typeof useLocation().state?.fresh === "boolean";
+  useProfileRefresh(fromLab);
+  // Router state records the origin, not a promise that an old choice is still fresh.
+  const current = runs[card.id]?.index;
+  const entry = fromLab ? labEntry(card, workbook, profile, current) : undefined;
+  const index = entry?.index ?? current ?? 0;
   const item = card.cases[index];
-  return <Step<Prompt> file={item.prompt}>{prompt =>
-    <Question key={item.equivalenceId} start={index} card={card} lesson={lesson} prompt={prompt} />
-  }</Step>;
+  const run = runs[card.id];
+  const saved = run?.solution;
+  const repair = run?.phase === "explanation" && !run.replay &&
+    (!Array.isArray(saved?.scenes) || !matchesWorkedScenes(item.equivalenceId, saved.scenes));
+  return <Step<Prompt> file={item.prompt}>{prompt => {
+    const question = (verified?: Solution) =>
+      <Question key={item.equivalenceId} start={index} supported={entry?.mode === "supported"}
+        card={card} lesson={lesson} prompt={prompt} verified={verified} />;
+    return repair ? <Step<Solution> file={item.solution}>{question}</Step> : question();
+  }}</Step>;
 }
 
 const fieldLabels: Record<string, string> = {
@@ -78,10 +81,7 @@ function showSharingWithAnswer(field: HTMLInputElement, question: HTMLElement | 
   });
 }
 
-function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; start: number }) {
-  const { lab } = useDivision();
-  const modelsState = useModels();
-  const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
+function Question({ card, lesson, prompt, start, supported, verified }: Props & { verified?: Solution; prompt: Prompt; start: number; supported: boolean }) {
   const { runs, dispatch, cue, recent } = usePractice();
   const learner = useLearner();
   const { profile } = useProgress();
@@ -96,18 +96,21 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const miss = phase === "miss";
   const explaining = phase === "explanation";
   const mode = card.method;
-  const result = explaining && !replay ? solution : undefined;
+  const result = explaining && !replay ? verified ?? solution : undefined;
   const partialFeedback = miss && !!run.feedback;
+  const revealed = !!result && (run.guided || !run.outcome || run.outcome === "miss");
   const sharedFeedback = card.id === "C10" || card.id === "C05";
   useLayoutEffect(() => {
-    if (!sharedFeedback || (!result && !partialFeedback)) return;
+    if (!result && !(sharedFeedback && partialFeedback)) return;
     learner.edit(old => {
-      const review = recordExposure(old.review, {
-        case: reviewCase(card, index, workbook), clock: studyClock(), helped: partialFeedback, exposed: !!result,
-      });
+      const input = { case: reviewCase(card, index, workbook), clock: studyClock() };
+      const source = sharedFeedback || revealed
+        ? recordExposure(old.review, { ...input, helped: partialFeedback, exposed: !!result })
+        : old.review;
+      const review = result ? recordWorkedResult(source, input) : source;
       return review === old.review ? old : { ...old, review };
     });
-  }, [learner, card, index, workbook, result, partialFeedback, sharedFeedback]);
+  }, [learner, card, index, workbook, result, revealed, partialFeedback, sharedFeedback]);
   useLayoutEffect(() => {
     if (result && mode === "term") cue(card.id);
     if (result && card.locale !== "en" && ((card.id === "C13" && index === 1) || (card.id === "C14" && index === 0))) cue("C15");
@@ -123,10 +126,10 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const description = [issue && "issue", clueOpen && "clue"].filter(Boolean).join(" ") || undefined;
 
   useLayoutEffect(() => {
-    dispatch({ card, index, action: { type: "start" } });
+    dispatch({ card, index, action: { type: "start", supported } });
     for (const term of reviewCase(card, index, workbook).suppliesTerms ?? []) cue(term);
     return () => pending.current?.abort();
-  }, [card, index, dispatch, cue, workbook]);
+  }, [card, index, dispatch, cue, workbook, supported]);
 
   useLayoutEffect(() => {
     if (previous.current !== phase) {
@@ -183,12 +186,13 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
         if (kind === "load") focus.current = miss ? "reveal" : "check";
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else {
-          const sharedHelp = sharedFeedback && caseAssistance(learner.read().profile.review, reviewCase(card, index, workbook));
-          if (sharedHelp && sharedHelp.helped) dispatch({ ...event, action: { type: "consult" } });
+          const latest = learner.read().profile;
+          const target = practiceCase(card, index, workbook, latest);
+          const assistance = caseAssistance(latest.review, target);
+          if (assistance.helped && !run.helped) dispatch({ ...event, action: { type: "consult" } });
           dispatch({ ...event, action: {
             type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
-            explored: !!(sharedHelp && sharedHelp.exposed) || !!run.guided || recent(card.id) ||
-              (item.distribution ? lab.seen.has(item.distribution) : disclosed(item.modelKeys, seen)),
+            explored: assistance.exposed || !!target.explored || !!run.guided || recent(card.id),
           } });
         }
       }

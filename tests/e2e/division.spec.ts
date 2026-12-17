@@ -325,8 +325,20 @@ test("Reset remembers all six shown cases and offers guided practice", async ({ 
   await lab.getByRole("link", { name: "Practise with help" }).click();
   for (const answer of ["3", "0"]) {
     if (answer === "0") await button(page, "Try another").click();
+    await expect(page.getByText("Practice only. This won’t change your review date.", { exact: true })).toBeVisible();
     await page.getByRole("textbox").fill(answer);
     await button(page, "Check").click();
     await expect(heading(page, "You got it with help!")).toBeVisible();
   }
+  await expect(page.locator('[data-save-state="ready"]')).toBeVisible();
+  expect(await page.evaluate(() => new Promise<number>((resolve, reject) => {
+    const open = indexedDB.open("math-for-kids");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction("attempts").objectStore("attempts").count();
+      request.onsuccess = () => { db.close(); resolve(request.result); };
+      request.onerror = () => reject(request.error);
+    };
+  }))).toBe(0);
 });

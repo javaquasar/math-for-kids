@@ -3,10 +3,10 @@ import { motion } from "motion/react";
 import { useLanguage } from "./language";
 import { arrange, factorPairs, frame, maxColumns, rowCounts, turn, type Rectangle } from "./math/arrays";
 import { replaceDigit, type DigitView, type Place } from "./math/digits";
-import { disclosed, numeralKey, rectangleKey } from "./learning/model-exposure";
+import { numeralKey, rectangleKey } from "./learning/model-exposure";
 import { startArray, startDigits, useModels, type Picture } from "./models-session";
-import { PageLink, useStill } from "./navigation";
-import { usePractice } from "./practice-session";
+import { useStill } from "./navigation";
+import { LabCardLink } from "./lab-card-link";
 import { Button } from "./ui";
 import { RectangleBoard } from "./ui/rectangle";
 import "./models.css";
@@ -41,19 +41,13 @@ function useTransitionView(step: number, hasBefore: boolean) {
 function Actions({ id, reset, replay, compare, available, comparing }: {
   id: string; reset: () => void; replay: () => void; compare: () => void; available: boolean; comparing: boolean;
 }) {
-  const { runs } = usePractice();
-  const { seen } = useModels();
   const { t, workbook } = useLanguage();
   const card = workbook.inventory.cards.find(c => c.id === id);
-  const fresh = !runs[id] && card?.cases.some(item => !disclosed(item.modelKeys, seen));
   return <div className="division-actions division-footer">
     <Button variant="secondary" onClick={reset}>{t("labReset")}</Button>
     <Button variant="secondary" disabled={!available} onClick={replay}>{t("labReplay")}</Button>
     <Button variant="secondary" disabled={!available} aria-pressed={comparing} onClick={compare}>{t("labCompare")}</Button>
-    {card && <PageLink to={card.path} id="lab-card" fresh={fresh} className="wb-button journey-action" data-variant="primary">
-      {t(runs[id] ? "labReturnCard" : fresh ? "labFreshCard" : "labHelpCard")}
-      <span aria-hidden="true">→</span>
-    </PageLink>}
+    {card && <LabCardLink card={card} />}
   </div>;
 }
 

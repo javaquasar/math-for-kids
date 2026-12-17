@@ -98,7 +98,7 @@ In each lesson, the learner can expand an optional comparison and receive an exp
 
 ## 5. Decide with learners
 
-**In progress.** The [Stage 5 evidence record](stage-5-evidence.md) separates technical checks from real observations. QA13 B remains open.
+**In progress.** The [Stage 5 evidence record](stage-5-evidence.md) separates technical checks from real observations. QA13 B remains open. See the [teaching audit](methodology-audit.md) and [follow-up plan](methodology-plan.md) before interpreting independent work. Record any previously revealed calculation as prior exposure.
 
 1. **Verify the candidate.** Record the SHA, language, viewport, input method and motion settings. Follow the [local checks](deployment.md#local-commands) and the [release criteria](quality-assurance.md#what-counts-as-complete). Use fresh synthetic profiles for automated tests. Keep the pilot separate from a release deployment.
 2. **Observe first use.** Use the [private two-visit sheet and printable adult guides](pilot-observation.md#before-each-visit) with children aged 8–12. Ask one question at a time in the selected language. Observe which action they choose without coaching, what they point to in the picture, where they seek help and whether they can give a reason on an unseen case. Record help given and allow stopping.
