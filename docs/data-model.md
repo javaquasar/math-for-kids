@@ -188,6 +188,12 @@ Use the [reviewed revision paths](../src/learning/practice-revisions.ts) to resu
 
 The [practice session](../src/practice-session.tsx) discards superseded cached clues and explanations. Request a revised clue on demand. Reload an affected C05 B or C10 explanation when restoring feedback without grading again. Use the current prompt for C13 and the current label for C11. A changed label cannot merge term histories across languages.
 
+### M4 comparison state
+
+Use the existing profile slices. Keep a Sharing replay position with its example and edition. A prior Arrays single prediction keeps its own report until reset. Store the two new decisions separately and withhold the filled frame until both exist. Keep the Digits demonstration separate from the pair's choice and its reveal state. A language change cannot carry an answer or a partial prediction into another edition.
+
+P02's optional reflection marks belong to the comparison in that problem draft. Treat absent fields as unmarked. Keep the original marks with the frozen work and start a revised comparison with blank marks. Preserve the existing help and exposure rules on edits. Keep the attempt payload, queue, case revisions and database version unchanged.
+
 ## Learner records
 
 | Record | Key | Values and invariants |

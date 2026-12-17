@@ -58,6 +58,22 @@ const rows = {
   gardenCompare: ["Compare my work", "Порівняти мою роботу", "Сравнить мою работу"],
   gardenMine: ["My work", "Моя робота", "Моя работа"],
   gardenCompareTitle: ["Check your reasoning", "Перевір свої міркування", "Проверь свои рассуждения"],
+  gardenReflection: ["Self-check", "Самоперевірка", "Самопроверка"],
+  gardenReflectGuide: [
+    "Tick any parts your work shows. Then choose and save your own rating.",
+    "Познач те, що є у твоїй відповіді. Потім оціни свою роботу та збережи вибір.",
+    "Отметь то, что есть в твоём ответе. Затем оцени свою работу и сохрани выбор.",
+  ],
+  gardenReflectAnother: [
+    "Did I show there are enough seeds for one more in each pot?",
+    "Чи видно з моєї роботи, що можна покласти ще по насінині в кожен горщик?",
+    "Видно ли из моей работы, что в каждый горшок можно положить ещё по семени?",
+  ],
+  gardenReflectLast: [
+    "Did I explain why the seeds left over cannot fill another round?",
+    "Чи є пояснення, чому потім насіння не вистачить на нове коло?",
+    "Есть ли объяснение, почему потом семян не хватит на новый круг?",
+  ],
   gardenRating: ["How did you solve it?", "Як вдалося розв’язати?", "Как удалось решить?"],
   gardenIndependent: ["I solved it myself", "Самостійно", "Самостоятельно"],
   gardenAssisted: ["I used a hint", "З підказкою", "С подсказкой"],

@@ -2,7 +2,7 @@
 
 **Plan · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
 
-**M1 was published through [PR 21](https://github.com/javaquasar/math-for-kids/pull/21).** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2 was published through [PR 22](https://github.com/javaquasar/math-for-kids/pull/22). M3 is implemented locally. Learner observation remains open. M4 and M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
+**M1 was published through [PR 21](https://github.com/javaquasar/math-for-kids/pull/21).** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2 was published through [PR 22](https://github.com/javaquasar/math-for-kids/pull/22). M3 reached Pages through [PR 23](https://github.com/javaquasar/math-for-kids/pull/23) and [PR 24](https://github.com/javaquasar/math-for-kids/pull/24). M4 is implemented locally. The [technical checks](quality-assurance.md#explaining-a-decision) cover the interactions. Learner observation remains open for M5. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
 
 ## The learning sequence to test
 
@@ -69,6 +69,8 @@ Preserve case IDs, previous delivery orders for active drafts, selected language
 | Digits | Ask what happens when a ten or hundred is grouped in threes. | Show 10 as 9 + 1 and 100 as 99 + 1. Remove full groups and regroup the remaining units. Include a zero place. | Use previously unseen numerals. Ask why the digit sum works before the options appear. A correct C12 total alone remains numeric evidence. |
 
 For P02, ask learners to compare two parts of their work with the example. Did they show whether another full round fits? Did they explain why the final round is the last one? Allow paper work. Test a bare answer, a complete reason and partial work. Keep the method visible as **Self-check**. Viewing the comparison alone earns no independent result.
+
+**Implemented scope.** The [lesson comparisons](interactive-models.md#explaining-a-prediction) use the existing optional panels and preserve the original scored inventory. [P02 reflection](problem-practice.md#comparing-an-explanation) supports paper and typed work. Use the [observation sheet](pilot-observation.md#transfer-after-an-explanation) for evidence beyond the demonstrations.
 
 **Exit.** Drawing, notation, spoken description and final values agree in every edition. Test at 320 px with double text, with reduced motion, keyboard and touch. Provide a non-drag control. Optional demonstrations add no graded attempts. Relevant clues and exposures still affect later eligibility.
 

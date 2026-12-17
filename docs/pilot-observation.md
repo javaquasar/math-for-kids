@@ -64,6 +64,19 @@ Visit ____ · Language ____ · Skill and case ____ · Freshness ____ · Time sin
 | Recall its name | ____ | ____ | ____ |
 | Explain the rule or decision | ____ | ____ | ____ |
 
+## Transfer after an explanation
+
+Use a different eligible case on a later occasion. Ask before showing choices or giving a method. Mark the result unobserved when no suitable case is available. Record help and prior exposure in the rows above.
+
+| Activity | What to listen for |
+| --- | --- |
+| Sharing | Ask which objects matter for the next round and how the child knows when to stop. |
+| Arrays | Use a new capacity and supply. Ask how the child can tell whether a space or a tile will be left over before moving tiles. |
+| Digits | Choose a pair in which neither numeral has appeared in prior work. Ask why grouping by threes works. A correct total alone gives no explanation. |
+| P02 | Ask the learner to point to each reason on paper or on screen. Distinguish a bare answer, one reason and both reasons. Record the child's self-rating separately. |
+
+Keep these observations private. Demonstrations and synthetic browser checks cannot establish transfer.
+
 ## Findings and retest
 
 Copy this block for each issue. Apply the [release criteria](quality-assurance.md#what-counts-as-complete). After repair, retest the same skill on an unseen case of comparable difficulty in the same language and similar conditions.

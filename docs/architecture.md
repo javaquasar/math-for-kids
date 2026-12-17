@@ -72,6 +72,8 @@ flowchart TD
     H -->|Needs more practice| C
 ```
 
+The [optional comparisons](interactive-models.md#explaining-a-prediction) use the same Math Engine values for pictures, equations and speech. The Learning Engine compares predictions without submitting attempts. Only the learner's explicit P02 rating creates self-assessment evidence. Keep these teaching views outside the queue and preserve the [rules for prior help](spaced-repetition.md#worked-results-and-lab-entry).
+
 During review, ask the learner to apply the idea in a different setting. If a gap appears, return to the relevant visual explanation and preserve the learner's place. After the explanation, offer a fresh check before moving on.
 
 Collections retain the original worksheet or round order and numbering. The same problem can appear in a collection, a topic, and a review session with one shared history.

@@ -5,7 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { WorkbookDialogContent } from "./ui/dialog-content";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSolution, ProblemSummary } from "./content/problem-schema";
-import { checkProblem, problemResponse } from "./learning/problems";
+import { checkProblem, problemReflection, problemResponse, type ReflectionPoint } from "./learning/problems";
 import { studyClock } from "./learning/review";
 import { useLanguage } from "./language";
 import { useProblem } from "./problem-session";
@@ -16,6 +16,10 @@ import { Button } from "./ui";
 
 type Props = { problem: ProblemSummary; catalogue: ProblemCatalogue; summary: ReactNode };
 type Session = ReturnType<typeof useProblem>;
+const reflections = [
+  { point: "anotherRound", id: "reflect-another-round", label: "gardenReflectAnother" },
+  { point: "lastRound", id: "reflect-last-round", label: "gardenReflectLast" },
+] as const satisfies readonly { point: ReflectionPoint; id: string; label: string }[];
 const ratings = { independent: "gardenIndependent", assisted: "gardenAssisted", miss: "gardenMiss" } as const;
 const feedback = { perPot: "gardenPerPot", fitCorrect: "gardenFitRight", capacityCorrect: "gardenCapacityRight" };
 const success = { independent: "You got it!", assisted: "You got it with help!", correction: "You corrected it!" };
@@ -38,14 +42,16 @@ function Reveal({ disabled, open }: { disabled: boolean; open: () => void }) {
   </Dialog.Root>;
 }
 
-function Explanation({ solution, onWorked, children }: { solution: ProblemSolution; onWorked: () => void; children?: ReactNode }) {
+function Explanation({ solution, onWorked, showCriteria, children }: {
+  solution: ProblemSolution; onWorked: () => void; showCriteria: boolean; children?: ReactNode;
+}) {
   const pictures = useFigures(solution.blocks);
   useLayoutEffect(onWorked, [onWorked]);
   return <>
     <ProblemBlocks blocks={solution.blocks} pictures={pictures} />
     {solution.equation && <p className="garden-equation">{solution.equation}</p>}
     <p>{solution.reason}</p>
-    {solution.criteria && <ul>{solution.criteria.map(line => <li key={line}>{line}</li>)}</ul>}
+    {showCriteria && solution.criteria && <ul>{solution.criteria.map(line => <li key={line}>{line}</li>)}</ul>}
     {pictures.ready && children}
   </>;
 }
@@ -86,11 +92,37 @@ function MyWork({ session }: { session: Session }) {
   </div>;
 }
 
-function Compare({ session, clear }: { session: Session; clear: () => void }) {
+function Reflection({ session, criteria }: { session: Session; criteria?: string[] }) {
+  const { t } = useLanguage();
+  const checked = problemReflection(session.draft);
+  return <fieldset id="problem-reflection" className="garden-reflection" aria-describedby="problem-reflection-guide">
+    <legend>{t("gardenReflection")}</legend>
+    <div className="garden-reflection-sheet">
+      <p id="problem-reflection-guide">{t("gardenReflectGuide")}</p>
+      {reflections.map(({ point, id, label }, index) => {
+        const example = criteria?.[index];
+        const description = id + "-example";
+        return <div key={id} className="garden-reflection-row">
+          <label className="garden-option garden-reflection-check">
+            <input id={id} type="checkbox" checked={!!checked[point]} aria-describedby={example ? description : undefined}
+              onChange={event => session.act({ type: "reflect", point, checked: event.currentTarget.checked })} />
+            <span>{t(label)}</span>
+          </label>
+          {example && <p id={description} className="garden-reflection-example">{example}</p>}
+        </div>;
+      })}
+    </div>
+  </fieldset>;
+}
+
+function Compare({ session, clear, save, criteria }: {
+  session: Session; clear: () => void; save: () => void; criteria?: string[];
+}) {
   const { t } = useLanguage();
   const { draft, act, assisted } = session;
   const rating = draft.comparison === "original" ? draft.frozen?.rating : draft.rating;
   return <>
+    <Reflection session={session} criteria={criteria} />
     <fieldset><legend>{t("gardenRating")}</legend>
       {(["independent", "assisted", "miss"] as const).map(value => <label className="garden-option" key={value}>
         <input type="radio" name="rating" id={"rating-" + value} checked={rating === value}
@@ -99,7 +131,7 @@ function Compare({ session, clear }: { session: Session; clear: () => void }) {
     </fieldset>
     {rating === "independent" && (assisted || draft.comparison === "revised") && <p>{t("gardenSelfHelp")}</p>}
     <div className="garden-actions">
-      <Button id="problem-save" type="submit">{t("gardenConfirm")}</Button>
+      <Button id="problem-save" type="button" onClick={save}>{t("gardenConfirm")}</Button>
       <Button variant="secondary" onClick={() => { clear(); act({ type: "edit" }); }}>{t("gardenEdit")}</Button>
     </div>
   </>;
@@ -217,7 +249,7 @@ function Activity({ problem, catalogue, summary, session, prompt }: Props & { se
       </section>
       <form className="garden-answer" onSubmit={e => {
         e.preventDefault();
-        if (!result) void perform(self && !compare ? "compare" : "check");
+        if (!result && !compare) void perform(self ? "compare" : "check");
       }}>
         <h2 id="garden-stage" tabIndex={-1}>{t(compare ? "gardenCompareTitle" : result ? "gardenMine" :
           self ? "gardenReason" : problem.method === "combined" ? "gardenFit" : "gardenNumber")}</h2>
@@ -244,7 +276,10 @@ function Activity({ problem, catalogue, summary, session, prompt }: Props & { se
             </div>}</Step>}
           </>}
           {explain && <Step<ProblemSolution> file={file.solution}>{solution =>
-            <Explanation solution={solution} onWorked={session.worked}>{compare && <Compare session={session} clear={clear} />}</Explanation>}</Step>}
+            <Explanation solution={solution} onWorked={session.worked} showCriteria={!compare}>
+              {compare && <Compare session={session} clear={clear} criteria={solution.criteria}
+                save={() => void perform("check")} />}
+            </Explanation>}</Step>}
           {result && <div className="garden-actions">
             <Button variant="secondary" id="problem-retry" onClick={() => act({ type: "retry" })}>{t("Try again")}</Button>
             {nextProblem && <GardenLink next id="problem-next" focus={"entry-" + nextProblem.id} entryId={next?.id}

@@ -1,3 +1,4 @@
+import { digitProofMessages } from "./digit-proof-messages";
 import { predictionMessages } from "./prediction-messages";
 import { progressMessages } from "./progress-messages";
 import { problemMessages } from "./problem-messages";
@@ -47,7 +48,7 @@ function translator(edition: Edition) {
   void instance.init({
     lng, fallbackLng: false, load: "currentOnly", keySeparator: false, nsSeparator: false,
     initAsync: false, interpolation: { escapeValue: false }, returnEmptyString: false,
-    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng], ...problemMessages[lng], ...progressMessages[lng], ...predictionMessages[lng] } } },
+    resources: { [lng]: { translation: { ...edition.messages, ...labMessages[lng], ...reviewMessages[lng], ...problemMessages[lng], ...progressMessages[lng], ...predictionMessages[lng], ...digitProofMessages[lng] } } },
   });
   return instance;
 }

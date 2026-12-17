@@ -173,6 +173,8 @@ On C01 the loose group appears above the plates in B, D and F and below in A, C 
 | 5 | No | 1 | 5 | 1 |
 | 8 | No | 2 | 6 | 0 |
 
+In the lessons, [M4](interactive-models.md#explaining-a-prediction) adds round selection after both Sharing predictions, splits the frame decision into two predictions and asks for a reason before showing choices for a pair of numerals. Post-card practice keeps its previous controls. A correct C12 total supplies evidence for computation alone.
+
 ## Terms and rules
 
 These are proposed English teaching notes for the [ten meanings and five rules](learning-architecture.md#pilot-inventory). Use them in Learn or a deliberate explanation. Keep answer-bearing definitions out of independent prompts. Authors should write natural equivalents separately in Ukrainian and Russian.

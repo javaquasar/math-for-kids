@@ -3,7 +3,7 @@ import { contrasts } from "../content/contrasts";
 import type { Scene } from "../content/inventory-schema";
 import { frame } from "../math/arrays";
 import { digits } from "../math/digits";
-import type { Board } from "../math/division";
+import { giveRound, inspect, type Board } from "../math/division";
 import { frameResult } from "../math/static";
 import { compareThrees, finishRounds, sumPredictions } from "../math/transfer";
 
@@ -20,18 +20,24 @@ export type Prediction = {
   equation?: string;
 };
 
-function sharing(loose: number): Prediction {
+function sharing(loose: number) {
   const { plates, each } = contrasts.sharing;
   const { before, after, rounds } = finishRounds(plates, each, loose);
+  const boards = [before];
+  for (let i = 0; i < rounds; i++) boards.push(giveRound(boards[i]));
+  const steps = boards.map((board, index) => ({
+    board, canGive: inspect(board) === "round",
+    equation: `${loose} = ${index} × ${plates} + ${board.loose}`,
+  }));
   return {
-    tab: String(loose), question: "contrastRounds", before: [{ board: before }], after: [{ board: after }],
+    steps, tab: String(loose), question: "contrastRounds", before: [{ board: before }], after: [{ board: after }],
     choices: [0, 1, 2],
     correct: rounds, explanation: { key: "contrastAfter", values: { rounds, loose: after.loose, plates } },
-    equation: `${loose} = ${rounds} × ${plates} + ${after.loose}`,
-  };
+    equation: steps[rounds].equation,
+  } satisfies Prediction & { steps: typeof steps };
 }
 
-function tiles(supply: number): Prediction {
+function tiles(supply: number) {
   const { rows, columns } = contrasts.arrays;
   const result = frame(supply, rows, columns);
   return {
@@ -40,7 +46,7 @@ function tiles(supply: number): Prediction {
     choices: [{ key: "contrastGap" }, { key: "contrastExact" }, { key: "contrastSpare" }],
     correct: result.missing ? 0 : result.exact ? 1 : 2,
     equation: `${rows} × ${columns} = ${result.product}`,
-  };
+  } satisfies Prediction;
 }
 
 function numbers(values: readonly number[]): Prediction {
@@ -71,6 +77,14 @@ export function explain(item: Prediction, choice: number, stop?: boolean) {
   const decision = !sharing || stop === (item.correct === 0);
   const answer = sharing ? { key: ["contrastStop", "contrastOne", "contrastTwo"][item.correct] } : item.choices[item.correct];
   return { message: decision && choice === item.correct ? "contrastRight" : "contrastCompare", answer };
+}
+
+// A learner can predict both a gap and a spare. Keep both choices intact for comparison.
+export function explainFit(item: ReturnType<typeof tiles>, spaces?: boolean, tilesUsed?: boolean) {
+  if (spaces === undefined || tilesUsed === undefined) return;
+  const { missing, spare } = item.after[0];
+  const matches = spaces === (missing === 0) && tilesUsed === (spare === 0);
+  return { message: matches ? "contrastRight" : "contrastCompare", answer: item.choices[item.correct] };
 }
 
 export const claims = ["ending", "reason", "neither"] as const;
