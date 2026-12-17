@@ -16,7 +16,7 @@ const freshCases: FreshCase[] = [
   { id: "C03", question: "How many oranges are there in all?", firstExplanation: "Count the extra orange once to get 13.", text: ["Starting total", "14"] },
   { id: "C05", question: "Share 12 oranges equally among 4 plates. How many are left?", firstExplanation: "The 3 left cannot fill another round.", text: ["Oranges left", "0"] },
   { id: "C06", question: "What is the maths word for the number of loose oranges here?", firstExplanation: "The word is remainder.", text: ["Your word", "remainder"] },
-  { id: "C07", question: "Do all the tiles fit into full rows of 4?", firstExplanation: "All 10 tiles form 2 full rows of 5.", choice: "No, some tiles are left outside." },
+  { id: "C07", question: "Do all the tiles fit into full rows of 4?", firstExplanation: "All 10 tiles form 2 full rows of 5.", choice: "No, at least one tile is left outside the full rows." },
   { id: "C08", question: "Which factor pair describes these sides?", firstExplanation: "Both arrangements use 15 tiles.", sides: ["4", "6"] },
   { id: "C09", question: "Which statement is true?", firstExplanation: "We multiply 3 by 7 to make 21.", choice: "20 is a multiple of 5 and 5 is a factor of 20." },
   { id: "C10", question: "Will 20 tiles fit a 4 × 5 frame exactly?", firstExplanation: "One of the 19 tiles stays outside", text: ["Product", "20"], choice: "Yes" },

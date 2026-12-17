@@ -76,7 +76,10 @@ function variation(locale: Locale, card: Card, caseId: typeof reviewCaseIds[numb
     const total = rows * columns + spare;
     if (id === "C07") {
       item.question = replaceNumbers(card.cases[0].question, { 5: columns });
-      item.choices = a.spare ? card.cases[1].choices : card.cases[0].choices;
+      // Keep the claims independent of the diagram and stable across retries.
+      const claims = card.cases[0].choices;
+      item.choices = caseId === "D" || caseId === "E" ? [...claims].reverse() : claims;
+      if (caseId === "F") item.clue = card.cases[0].clue;
       item.answer = frame(total, rows, columns).exact ? "yes" : "no";
       item.reason = reviewCopy(locale, id, { rows, columns, spare });
     } else if (id === "C08") {
@@ -150,6 +153,9 @@ function fingerprint(scenes: Scene[]) {
 export function withReviewCases(data: Inventory) {
   const cards = data.cards.map(card => {
     if (card.id === "C04") return card;
+    if (card.id === "C07" && JSON.stringify(card.cases[0].choices) !== JSON.stringify(card.cases[1].choices)) {
+      throw new Error("C07 requires the same two claims for both starting pictures");
+    }
     const groups = examples[card.id as keyof typeof examples];
     if (!groups) throw new Error("Missing review supply for " + card.id);
     const cases = [...card.cases, ...reviewCaseIds.map((id, i) => {

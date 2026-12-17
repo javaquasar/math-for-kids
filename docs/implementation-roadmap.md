@@ -120,7 +120,7 @@ Use [QA13 A](quality-assurance.md#phased-evidence) for the [dated example](progr
 
 ## Pilot readiness
 
-W14 reviews the W13 learner journey. Use the [readiness report](pilot-readiness.md) to distinguish completed checks from gaps. Pilot sign-off and expansion remain open.
+W14 reviews the W13 learner journey. Use the [readiness report](pilot-readiness.md) to distinguish completed checks from gaps. Pilot sign-off and expansion remain open. The [experience audit](experience-audit.md) and [improvement plan](improvement-plan.md) cover follow-up within this pilot.
 
 | Evidence | What to record |
 | --- | --- |

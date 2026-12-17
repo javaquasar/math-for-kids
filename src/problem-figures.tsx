@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { WorkbookDialogContent } from "./ui/dialog-content";
 import { useEffect, useState } from "react";
 import type { ProblemBlock, ProblemFigure } from "./content/problem-schema";
 import { readBytes } from "./content/read-step";
@@ -75,7 +76,7 @@ function Drawing({ figure, src }: { figure: ProblemFigure; src: string }) {
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="wb-dialog-overlay" />
-          <Dialog.Content className="wb-dialog garden-zoom" aria-describedby={undefined}>
+          <WorkbookDialogContent className="garden-zoom" aria-describedby={undefined}>
             <Dialog.Title className="wb-dialog-title">{figure.caption}</Dialog.Title>
             <div className="garden-actions">
               <Button variant="secondary" disabled={zoom === 1} onClick={() => setZoom(zoom - 0.5)}
@@ -88,7 +89,7 @@ function Drawing({ figure, src }: { figure: ProblemFigure; src: string }) {
             <div className="garden-pan" tabIndex={0} role="region" aria-label={figure.caption}>
               <div style={{ width: zoom * 100 + "%" }}>{image}</div>
             </div>
-          </Dialog.Content>
+          </WorkbookDialogContent>
         </Dialog.Portal>
       </Dialog.Root>
     </figcaption>

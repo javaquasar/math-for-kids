@@ -1,5 +1,5 @@
 {
-  "releaseId": "practice-en-v1",
+  "releaseId": "practice-en-v2",
   "revision": 1,
   "locale": "en",
   "lessons": [
@@ -430,6 +430,7 @@
     },
     {
       "id": "C07",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Rule",
       "skill": "exact-division.explain-zero",
@@ -459,7 +460,7 @@
             },
             {
               "id": "no",
-              "label": "No, some tiles still need a row."
+              "label": "No, at least one tile is left outside the full rows."
             }
           ],
           "clue": "Count the tiles outside the complete rows.",
@@ -480,12 +481,12 @@
           ],
           "choices": [
             {
-              "id": "no",
-              "label": "No, some tiles are left outside."
+              "id": "yes",
+              "label": "Yes, every tile belongs to a full row."
             },
             {
-              "id": "yes",
-              "label": "Yes, the full rows are equally long."
+              "id": "no",
+              "label": "No, at least one tile is left outside the full rows."
             }
           ],
           "clue": "Do the extra tiles make another complete row?",

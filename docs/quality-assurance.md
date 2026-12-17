@@ -185,6 +185,18 @@ These Chromium captures use newly created local test profiles and a simulated ca
 
 Browser emulation covers keyboard, touch, reduced motion and narrow layouts. W14 still requires actual device, assistive technology and learner observations. No simulated date establishes retention.
 
+## Experience regressions
+
+Run `npm run verify` on the candidate. The [original audit](experience-audit.md) remains evidence for W14. Use fresh browser profiles for the following checks.
+
+| Coverage | Packaged or unit check | Expected result |
+| --- | --- | --- |
+| QA03, QA05, QA08, QA09 | [C07 in three editions](../tests/e2e/c07-order.spec.ts) and [queue order](../tests/unit/review-cases.test.ts) | Check the same two claims, tile counts, spoken groups and equation across A, B, D, C, E, F. The loose counts are 0, 2, 3, 0, 0, 1. Retry D and reload E after the draft save completes. Check F's singular wording. Verify C01, C09 and C10 also break the alternating pattern. |
+| QA09, QA10 | [W14 drafts](../tests/e2e/c07-upgrade.spec.ts) and [active reservations](../tests/unit/review.test.ts) | Preserve the decision by ID, original receipts, prior assistance and the old C to D to E continuation, even on a language switch. Never copy a selected response into a new language. Reject mismatched checks and cases. |
+| QA02, QA06, QA12 | [Dialog focus](../tests/e2e/dialog-focus.spec.ts) | At 320 × 480 with 100% and 200% root text, keep the full focus outline inside the viewport and dialog on entry, after Pause finishes saving, and through Tab and Shift+Tab. Escape restores the opener. Cancellation keeps drafts and independent eligibility. |
+
+Repeat with a physical phone and a screen reader. Check that the diagram describes one spare tile on F, content stays in the selected language and the dialog announces its purpose and focused action. Record device, software, edition and result separately.
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.

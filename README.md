@@ -36,6 +36,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **W14 pilot review is in progress.** Check the [candidate and recovery evidence](docs/pilot-readiness.md) and use the [two-visit observation sheet](docs/pilot-observation.md) for private notes. The public development preview still needs real learner, device, accessibility and editorial review.
 
+See the [W14 learning experience audit](docs/experience-audit.md) and [proposed improvements](docs/improvement-plan.md) for the next pilot review.
+
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 
 The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. Importing the separately analyzed collection requires its own approval. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).

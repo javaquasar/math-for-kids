@@ -14,6 +14,8 @@ Keep the nine milestone numbers stable. They group product capabilities. The [im
 
 ## Design backlog
 
+The [W14 experience audit](experience-audit.md) records reproducible issues and design hypotheses. [Stage 1](improvement-plan.md#1-make-assessment-and-keyboard-use-reliable) corrects C07 and dialog focus. Check both on a physical phone and with a screen reader before pilot sessions. The next engineering work is [review continuity](improvement-plan.md#2-make-every-return-predictable). Keep the existing nine milestones and the separate import decision.
+
 The following design work can proceed independently of implementation. Collection material remains outside the repository. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
 | Order | Design work | Expected outcome |

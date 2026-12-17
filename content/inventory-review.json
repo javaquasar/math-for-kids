@@ -1,8 +1,8 @@
 {
-  "releaseId": "practice-en-v1",
+  "releaseId": "practice-en-v2",
   "locale": "en",
   "scope": "interactive-development",
-  "sha256": "f8e48f8616bfebfeeecd48be05c0dc83329d1252420503b9234f6c7a95f40f28",
+  "sha256": "f44a0eede1a78f1a8e7c2bf13500373a017204667876171e57ec2115c17c6b28",
   "reviewers": [
     "math-architect",
     "math-reviewer"

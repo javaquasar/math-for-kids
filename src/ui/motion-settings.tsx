@@ -1,6 +1,7 @@
 import { useLanguage } from "../language";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "./controls";
+import { WorkbookDialogContent } from "./dialog-content";
 
 type MotionSettingsProps = {
   still: boolean;
@@ -23,7 +24,7 @@ export function MotionSettings({ still, onStillChange }: MotionSettingsProps) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="wb-dialog-overlay" />
-        <Dialog.Content className="wb-dialog">
+        <WorkbookDialogContent>
           <Dialog.Title className="wb-dialog-title">{t("Settings")}</Dialog.Title>
           <Dialog.Description className="wb-dialog-description">
             {t("This choice resets when you reload. Your device’s reduced-motion preference also turns off transitions.")}
@@ -40,7 +41,7 @@ export function MotionSettings({ still, onStillChange }: MotionSettingsProps) {
           <Dialog.Close asChild>
             <Button>{t("Close")}</Button>
           </Dialog.Close>
-        </Dialog.Content>
+        </WorkbookDialogContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

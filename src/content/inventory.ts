@@ -45,7 +45,7 @@ const studyFigures = [
 
 export function validateInventory(value: unknown) {
   const data = inventorySchema.parse(value);
-  expectSame([data.locale, data.releaseId], ["en", "practice-en-v1"], "English inventory");
+  expectSame([data.locale, data.releaseId], ["en", "practice-en-v2"], "English inventory");
   for (const [i, lesson] of data.lessons.entries()) {
     expectSame([lesson.id, lesson.step, lesson.terms.map(t => t.name), lesson.rules.map(r => r.id)],
       lessons[i], "Terms and rules for " + lesson.id);
@@ -56,13 +56,14 @@ export function validateInventory(value: unknown) {
   for (const [i, card] of data.cards.entries()) {
     const { id, lesson, pattern, skill, method, links, cases } = card;
     expectSame([id, lesson, pattern, skill, method, links], targets[i], "Card binding " + targets[i][0]);
+    expectSame(card.revision ?? data.revision, id === "C07" ? 2 : 1, id + " activity revision");
     // The pinned Sharing release owns C04, including the two ordered SVG uses.
     expectSame(cases.map(item => item.id), id === "C04" ? [] : ["A", "B"], id + " cases");
     if (cases.length && JSON.stringify(cases[0].scenes) === JSON.stringify(cases[1].scenes)) {
       throw new Error(id + ": fresh case repeats its picture");
     }
     for (const item of cases) {
-      const where = id + "@" + data.revision + "/" + data.locale + "/" + item.id;
+      const where = id + "@" + (card.revision ?? data.revision) + "/" + data.locale + "/" + item.id;
       expectSame(item.equivalenceId, id + "-" + item.id, where + " equivalence");
       const ids = item.choices.map(option => option.id);
       if (new Set(ids).size !== ids.length || new Set(item.choices.map(c => c.label)).size !== ids.length) {
@@ -96,7 +97,7 @@ export function validateInventory(value: unknown) {
 type Defer = (path: string, value: unknown) => { path: string; sha256: string };
 export function publishInventory(root: string, defer: Defer) {
   const manifest = z.strictObject({
-    releaseId: z.literal("practice-en-v1"), locale: z.literal("en"), scope: z.literal("interactive-development"),
+    releaseId: z.literal("practice-en-v2"), locale: z.literal("en"), scope: z.literal("interactive-development"),
     sha256: z.string().regex(/^[0-9a-f]{64}$/),
     reviewers: z.tuple([z.literal("math-architect"), z.literal("math-reviewer")]),
   }).parse(JSON.parse(readFileSync(join(root, "inventory-review.json"), "utf8")));
@@ -112,8 +113,8 @@ export function projectInventory(data: z.infer<typeof reviewInventorySchema>, de
   const lessons = data.lessons.map(({ id, title, caption, step, ...notes }) => ({
     id, title, caption, path: `/learn/${id}/${step}`, notes: defer(`steps/${id}-notes.json`, notes),
   }));
-  const cards = data.cards.map(({ id, lesson, label, method, cases, skill }) => ({
-    id, lesson, label, method, path: "/review/" + id, revision: data.revision, locale: data.locale,
+  const cards = data.cards.map(({ id, lesson, label, method, cases, skill, revision = data.revision }) => ({
+    id, lesson, label, method, path: "/review/" + id, revision, locale: data.locale,
     cases: cases.map(item => {
       const prefix = "steps/" + id + "-" + item.id;
       const solution: Solution = {

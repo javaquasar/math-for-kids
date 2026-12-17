@@ -1,5 +1,5 @@
 import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
-import { hintTerms, reviewCase } from "./review-catalog";
+import { hintTerms, nextPracticeIndex, reviewCase } from "./review-catalog";
 import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
 import { isRecent, recordCue, recordExposure, studyClock, repeatReview } from "./learning/review";
 import { useLanguage } from "./language";
@@ -17,6 +17,7 @@ type Run = {
   index: number;
   guided?: boolean;
   revision?: number;
+  deliveryVersion?: 2;
   identity?: string;
   check?: string;
   phase: "prompt" | "miss" | "explanation";
@@ -37,7 +38,7 @@ type Run = {
 };
 type State = Record<string, Run>;
 export const initialRun: Run = {
-  index: 0, phase: "prompt", draft: emptyDraft, helped: false, exposed: false,
+  index: 0, deliveryVersion: 2, phase: "prompt", draft: emptyDraft, helped: false, exposed: false,
   marks: [], attempts: [], clueOpen: false, replay: false,
 };
 type Action =
@@ -74,10 +75,14 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
     case "reveal": return run.clueOpen || run.phase === "miss"
       ? { ...run, phase: "explanation", exposed: true, clueOpen: false, solution: action.solution } : run;
     case "retry": return run.phase === "prompt" ? run : {
-      ...initialRun, index: run.index, guided: run.guided, hinted: run.hinted, attempts: run.attempts, helped: run.helped, exposed: run.exposed, lookedUp: run.lookedUp,
+      ...initialRun, index: run.index, deliveryVersion: run.deliveryVersion, guided: run.guided, hinted: run.hinted, attempts: run.attempts, helped: run.helped, exposed: run.exposed, lookedUp: run.lookedUp,
     };
-    case "next": return run.phase === "explanation" && run.index + 1 < card.cases.length
-      ? { ...initialRun, index: run.index + 1, attempts: run.attempts } : run;
+    case "next": {
+      const index = nextPracticeIndex(card, run.index, run.deliveryVersion);
+      if (run.phase !== "explanation" || index === undefined) return run;
+      const legacy = !run.deliveryVersion && run.index === 2;
+      return { ...initialRun, index, deliveryVersion: legacy ? undefined : 2, attempts: run.attempts };
+    }
     case "check": {
       if (run.phase !== "prompt") return run;
       const { caseId, equivalenceId } = card.cases[run.index];
@@ -105,23 +110,36 @@ const wordCards = ["C01", "C06", "C08", "C11", "C15"];
 const initialBook: Book = { drafts: {}, current: {} };
 
 function compatible(book: Book, cards: CardInfo[]) {
-  const valid = (id: string, run: Run) => {
-    const card = cards.find(c => c.id === id);
-    return !!card && run.revision === card.revision && run.check === id + "-check" &&
-      !!run.identity && card.cases[run.index]?.equivalenceId === run.identity;
-  };
-  return {
-    current: Object.fromEntries(Object.entries(book.current).filter(([id, run]) => valid(id, run))),
-    drafts: Object.fromEntries(Object.entries(book.drafts).filter(([key, run]) => valid(key.split("/")[1], run))),
-  };
+  function restore(state: State, drafts: boolean) {
+    const restored: State = {};
+    for (const [key, run] of Object.entries(state)) {
+      const [locale, id, index] = drafts ? key.split("/") : [undefined, key];
+      const card = cards.find(c => c.id === id);
+      if (!card || run.check !== id + "-check" || !run.identity ||
+          card.cases[run.index]?.equivalenceId !== run.identity) continue;
+      if (drafts && (!locale || !["en", "uk", "ru"].includes(locale) || index !== String(run.index))) continue;
+      if (run.revision === card.revision) {
+        restored[key] = run;
+      } else if (id === "C07" && card.method === "choice" && run.revision === 1 && card.revision === 2 &&
+          ["", "yes", "no"].includes(run.draft.choice)) {
+        // W14 stored the decision by ID. Keep the evidence, but reopen F's revised hint on demand.
+        const refreshClue = run.identity === "C07-F" ? { clue: undefined, clueOpen: false } : {};
+        restored[key] = { ...run, ...refreshClue, revision: 2 };
+      }
+    }
+    return restored;
+  }
+  return { current: restore(book.current, false), drafts: restore(book.drafts, true) };
 }
 
 function localRun(book: Book, id: string, locale: Locale, index: number) {
   const prior = book.current[id];
   const local = book.drafts[[locale, id, index].join("/")] ?? { ...initialRun, index };
   if (!prior || prior.index !== index) return local;
-  if (wordCards.includes(id)) return local;
-  return { ...local, work: prior.work, marks: prior.marks, attempts: prior.attempts,
+  // A language switch keeps the route, never the other edition's selected answer.
+  const selected = { ...local, deliveryVersion: prior.deliveryVersion };
+  if (wordCards.includes(id)) return selected;
+  return { ...selected, work: prior.work, marks: prior.marks, attempts: prior.attempts,
     helped: prior.helped || local.helped, exposed: prior.exposed || local.exposed };
 }
 

@@ -295,13 +295,17 @@ function compareCases(left: ReviewCase, right: ReviewCase) {
 }
 
 function sameCase(left: ReviewCase, right: ReviewCase) {
-  return left.cardId === right.cardId && left.revision === right.revision && left.checkId === right.checkId &&
+  // A reserved W14 decision still belongs to the same picture and yes/no check.
+  const revisedClaims = left.cardId === "C07" && left.checkId === "C07-check" &&
+    left.revision === 1 && right.revision === 2 && left.equivalenceId === "C07-" + left.caseId &&
+    left.skillId === reviewSkills.C07 && left.scope === "mathematics";
+  return left.cardId === right.cardId && (left.revision === right.revision || revisedClaims) && left.checkId === right.checkId &&
     left.caseId === right.caseId && left.equivalenceId === right.equivalenceId && left.locale === right.locale &&
     historyKey(left) === historyKey(right);
 }
 
 function translatedCase(original: ReviewCase, locale: ReviewLocale, cases: readonly ReviewCase[]) {
-  return cases.find(item => item.available && item.locale === locale && sameCase(item, { ...original, locale }));
+  return cases.find(item => item.available && item.locale === locale && sameCase({ ...original, locale }, item));
 }
 
 function retryStatus(retry: Retry, key: string, round: ReviewRound | null) {
@@ -341,7 +345,7 @@ export function buildQueue(state: ReviewState, cases: readonly ReviewCase[], inp
   }
   const position = round?.active;
   const active = position?.choice.case.locale === input.locale &&
-    cases.some(item => item.available && sameCase(item, position.choice.case)) ? position : null;
+    cases.some(item => item.available && sameCase(position.choice.case, item)) ? position : null;
   const due: ReviewChoice[] = [];
   const newWork: ReviewChoice[] = [];
   const held: HeldReview[] = [];

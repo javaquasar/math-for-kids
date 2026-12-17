@@ -158,6 +158,14 @@ Stage the pending event before applying it. Commit the attempt, updated profile 
 
 Exercise upgrades using **synthetic schema 1** records, including a pending submission and retry history. Verify rollback preserves the old data on failure. Keep this compatibility test separate from the W10 language preference check. Never clear learner data during an upgrade or deployment recovery.
 
+## Practice edition upgrade
+
+The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. Only C07 overrides it with revision 2. Its claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
+
+Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/review-catalog.ts) is independent of those indices. A W14 run already at C or D finishes that part in the old order. A retry or language switch retains its place. Only the matching locale restores the selected option.
+
+[Restore C07 revision 1](../src/practice-session.tsx) only for the matching check and case with an empty, `yes` or `no` selection. Retain prior help and exposure. Drop the cached F clue and load the corrected hint on request. The [review engine](../src/learning/review.ts) accepts the same reserved decision at revision 2. Retain original revisions on prior attempts and pending submissions. A display change alone produces no evidence and changes no due date.
+
 ## Learner records
 
 | Record | Key | Values and invariants |

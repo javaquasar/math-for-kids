@@ -123,6 +123,12 @@ const rows = {
   labSharingScene: ["{{plates}}. {{loose}}.", "{{plates}}. {{loose}}.", "{{plates}}. {{loose}}."],
   labArrayScene: ["Tiles arranged in a rectangle.", "Плитки утворюють прямокутник.", "Плитки образуют прямоугольник."],
   labArraySide: ["A bracket marks the top side.", "Дужка позначає верхню сторону.", "Скобка отмечает верхнюю сторону."],
+  labArraySingle: [
+    "One loose tile sits below the rectangle.",
+    "Під прямокутником лежить одна окрема плитка.",
+    "Под прямоугольником лежит одна отдельная плитка.",
+  ],
+  labLooseTile: ["Loose tile", "Окрема плитка", "Отдельная плитка"],
   labArrayLoose: [
     "Loose tiles sit separately below the rectangle.",
     "Окремі плитки лежать під прямокутником.",
