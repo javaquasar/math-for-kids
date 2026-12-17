@@ -114,6 +114,8 @@ test("Russian C11 recall remains independent after arranging the same rectangle 
   await expect(arrays.getByRole("status")).toContainText("Exact fit");
 
   await page.getByRole("navigation").getByRole("link", { name: "Review", exact: true }).press("Enter");
+  // Navigation moves focus to the new heading before the persistent header is ready for keyboard input.
+  await expect(page.getByRole("heading", { name: "Review", level: 1, exact: true })).toBeFocused();
   await chooseLanguage(page, "ru", "en");
   await page.getByRole("link", { name: "11 Как называется каждое из чисел, которые мы перемножаем?", exact: true }).press("Enter");
   await expect(page.getByRole("heading", {
