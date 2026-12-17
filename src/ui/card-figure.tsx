@@ -124,7 +124,7 @@ function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
   const right = cardWidth - left;
   const arrayBottom = top + rows * tileStep;
   const height = arrayBottom + (spare ? 62 : 14);
-  const description = [t("labArrayScene"), side && t("labArraySide"), spare > 0 && t("labArrayLoose")].filter(Boolean).join(" ");
+  const description = [t("labArrayScene"), side && t("labArraySide"), spare > 0 && t(spare === 1 ? "labArraySingle" : "labArrayLoose")].filter(Boolean).join(" ");
 
   return (
     <figure className="card-diagram" data-scene="array">
@@ -145,7 +145,7 @@ function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
             </div>
           ))}
         </div>
-        {spare > 0 && <div role="group" aria-label={t("labLooseTiles")}>
+        {spare > 0 && <div role="group" aria-label={t(spare === 1 ? "labLooseTile" : "labLooseTiles")}>
           {Array.from({ length: spare }, (_, index) => <p key={index}>{t("labTileOnly")}</p>)}
         </div>}
       </div>

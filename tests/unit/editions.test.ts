@@ -66,7 +66,7 @@ test("publishes 45 locale-bound variants over the same card revisions, cases and
 
     for (const [index, card] of edition.workbook.inventory.cards.entries()) {
       const source = base.workbook.inventory.cards[index];
-      expect(card).toMatchObject({ id: source.id, path: source.path, lesson: source.lesson, locale, revision: 1 });
+      expect(card).toMatchObject({ id: source.id, path: source.path, lesson: source.lesson, locale, revision: card.id === "C07" ? 2 : 1 });
       expect(card.cases.map(item => item.caseId)).toEqual(card.id === "C04" ? [] : ["A", "B", "C", "D", "E", "F"]);
       if (locale !== "en") expect(card.label).not.toBe(source.label);
       for (const [position, item] of card.cases.entries()) {

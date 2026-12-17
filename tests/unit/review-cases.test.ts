@@ -1,4 +1,7 @@
 import { expect, test } from "vitest";
+import { buildQueue, emptyReview, recordExposure, studyClock } from "../../src/learning/review";
+import { reviewCase } from "../../src/review-catalog";
+import type { Prompt, Solution as PracticeSolution } from "../../src/content/inventory-schema";
 import { editions, type Edition } from "../../src/content/editions";
 import type { Solution } from "../../src/content/publication";
 import { completeSharing } from "../../src/math/sharing";
@@ -79,6 +82,33 @@ test("localized variable counts use grammatical wording and retain the working C
       expect(result.reason).toContain(locale === "uk"
         ? "Кількість плиток у повному ряду — " + columns
         : "Количество плиток в полном ряду — " + columns);
+    }
+  }
+});
+
+test("direct and queued choices avoid fixed positions and perfect alternation", () => {
+  const { resources, steps } = editions();
+  const clock = studyClock("2026-12-17T10:00:00Z", "Europe/Malta");
+  for (const resource of Object.values(resources)) {
+    const { workbook }: Edition = JSON.parse(steps[resource.path]);
+    for (const card of workbook.inventory.cards.filter(c => ["C01", "C07", "C09", "C10"].includes(c.id))) {
+      const cases = card.cases.map((_, i) => reviewCase(card, i, workbook));
+      let state = emptyReview();
+      const positions = [];
+      const decisions = [];
+      for (const caseId of ["A", "B", "D", "C", "E", "F"]) {
+        const [next] = buildQueue(state, cases, { clock, locale: card.locale }).choices;
+        expect(next.case.caseId, card.id).toBe(caseId);
+        const item = card.cases.find(c => c.caseId === caseId)!;
+        const prompt: Prompt = JSON.parse(steps[item.prompt.path]);
+        const { answer }: PracticeSolution = JSON.parse(steps[item.solution.path]);
+        const key = typeof answer === "object" && "optionId" in answer ? answer.optionId : answer;
+        decisions.push(key);
+        positions.push(prompt.choices.findIndex(option => option.id === key) + 1);
+        state = recordExposure(state, { case: next.case, clock, helped: false, exposed: true });
+      }
+      expect(positions, card.id).toEqual(card.id === "C07" ? [1, 2, 1, 1, 2, 2] : [2, 1, 1, 2, 2, 1]);
+      if (card.id === "C07") expect(decisions).toEqual(["yes", "no", "no", "yes", "yes", "no"]);
     }
   }
 });

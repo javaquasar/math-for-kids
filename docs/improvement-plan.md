@@ -1,10 +1,10 @@
 # Learning experience improvement plan
 
-**Proposed work after W14 · 17 December 2026**
+**Follow-up after W14 · 17 December 2026**
 
 [Audit and screenshots](experience-audit.md) · [Roadmap](implementation-roadmap.md#pilot-readiness) · [Verification matrix](quality-assurance.md#verification-matrix)
 
-**Start with C07 and keyboard focus.** An answer that contradicts its illustration and an invisible focused action both undermine the pilot. Then repair conflicting dates, review boundaries and language-specific navigation. Test a shorter learning flow only after those paths are reliable. The items below are proposals. The current implementation and curriculum remain unchanged.
+**Start with C07 and keyboard focus.** An answer that contradicts its illustration and an invisible focused action both undermine the pilot. Then repair conflicting dates, review boundaries and language-specific navigation. Test a shorter learning flow only after those paths are reliable. Stage 1 has a local implementation. Stages 2–5 remain proposals.
 
 ## Order of work
 
@@ -19,6 +19,10 @@
 Keep all instructions, explanations, examples, diagrams, accessible names and feedback in one selected language. Use existing stable skill IDs where the objective is unchanged. Review any new objective separately. Never let a display change, a translation or a replay create independent credit.
 
 ## 1. Make assessment and keyboard use reliable
+
+**Stage 1 status.** The [packaged Chromium checks](quality-assurance.md#experience-regressions) cover all 18 C07 variants and four dialogs in each edition. Internal content review covers the three revised editions for development. Physical phone and screen-reader checks remain open. The original [audit](experience-audit.md) describes the W14 baseline.
+
+For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A → B → D → C → E → F. C07 requires Yes, No, No, Yes, Yes, No. The correct positions are 1, 2, 1, 1, 2, 2. Always choosing one position scores 3/6. Alternating Yes and No from Yes scores 4/6. The [compatibility rules](data-model.md#practice-edition-upgrade) preserve existing decisions.
 
 ### C07 · Check the reason behind the choice
 

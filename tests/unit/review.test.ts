@@ -416,3 +416,19 @@ describe("QA10 locale scope and recent cues", () => {
     expect(isRecent(state, "C06", "uk", cueClock)).toBe(false);
   });
 });
+
+it("accepts only the same C07 decision across the wording upgrade in an active round", () => {
+  const old = card("C07", "D");
+  const latest = { ...old, revision: 2 };
+  const state = reserveReview(startRound(emptyReview(), "W14"), choice(old));
+  const active = queue(state, [latest], "12-17").active;
+  expect(active).toEqual(state.round?.active);
+  const event = { clock: day("12-17"), roundId: "W14", position: active!.position, eventId: "decision", outcome: "independent" } as const;
+  for (const wrong of [{ revision: 3 }, { caseId: "C" }, { checkId: "other" }, { equivalenceId: "C07-C" }, { locale: "en" }] as const) {
+    expect(applyReview(state, { ...event, case: { ...latest, ...wrong } }).status).toBe("stale");
+  }
+  const result = applyReview(state, { ...event, case: latest });
+  expect(result.decision?.submission.case.revision).toBe(2);
+  expect(applyReview(result.state, { ...event, case: old }).status).toBe("duplicate");
+  expect(applyReview(state, { ...event, case: old }).decision?.submission.case.revision).toBe(1);
+});

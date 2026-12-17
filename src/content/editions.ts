@@ -35,15 +35,15 @@ function same(left: unknown, right: unknown, label: string) {
 
 // Reviewed languages may change wording and local recall forms, but no other answer or given.
 export function checkInventory(base: Inventory, data: Inventory, locale: Locale) {
-  same([data.releaseId, data.locale], ["practice-" + locale + "-v1", locale], "edition");
+  same([data.releaseId, data.locale], ["practice-" + locale + "-v2", locale], "edition");
   for (const [i, lesson] of data.lessons.entries()) {
     const identity = (item: typeof lesson) =>
       [item.id, item.step, item.terms.length, item.rules.map(r => r.id), item.scenes];
     same(identity(lesson), identity(base.lessons[i]), "lesson");
   }
   for (const [i, card] of data.cards.entries()) {
-    const identity = ({ id, method, skill, pattern, links, lesson, cases }: typeof card) =>
-      [id, method, skill, pattern, links, lesson, cases.map(c =>
+    const identity = ({ id, revision, method, skill, pattern, links, lesson, cases }: typeof card) =>
+      [id, revision, method, skill, pattern, links, lesson, cases.map(c =>
         [c.id, c.equivalenceId, c.scenes, c.choices.map(o => o.id), method === "term" ? null : c.answer])];
     same(identity(card), identity(base.cards[i]), "card " + card.id);
     for (const item of card.cases) {
@@ -75,7 +75,7 @@ export function editions(root = "content") {
   const source = publication(root);
   const bytes = (file: string) => readFileSync(join(root, file), "utf8").replaceAll("\r\n", "\n");
   const pins = z.strictObject({
-    revision: z.literal(1), scope: z.literal("interactive-development"),
+    revision: z.literal(2), scope: z.literal("interactive-development"),
     reviewers: z.tuple([z.literal("math-architect"), z.literal("math-reviewer")]),
     files: z.record(z.string(), z.string().regex(/^[a-f0-9]{64}$/)),
   }).parse(JSON.parse(bytes("editions-review.json")));

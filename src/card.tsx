@@ -10,6 +10,7 @@ import type { Frame, Solution } from "./content/publication";
 import { PageLink } from "./navigation";
 import { Picture } from "./picture";
 import { Button, Feedback } from "./ui";
+import { WorkbookDialogContent } from "./ui/dialog-content";
 import { readStep } from "./content/read-step";
 import { base } from "../site.mjs";
 
@@ -35,13 +36,13 @@ export function Pause() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="wb-dialog-overlay" />
-        <Dialog.Content className="wb-dialog">
+        <WorkbookDialogContent>
           <Dialog.Title className="wb-dialog-title">{t("Take a break")}</Dialog.Title>
           <Dialog.Description className="wb-dialog-description">
             {t(status === "ready" ? "paused" : "saveWorking")}
           </Dialog.Description>
           <Dialog.Close asChild><Button>{t("Resume")}</Button></Dialog.Close>
-        </Dialog.Content>
+        </WorkbookDialogContent>
       </Dialog.Portal>
     </Dialog.Root>
   );

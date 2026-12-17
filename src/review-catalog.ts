@@ -5,6 +5,22 @@ import type { Profile } from "./storage/learner";
 
 type Card = Workbook["inventory"]["cards"][number];
 const words = ["C01", "C06", "C08", "C11", "C15"];
+// Draft keys use the canonical inventory index. Only the presentation order changes.
+export function practiceOrder(card: Card) {
+  const order = card.cases.map((_, index) => index);
+  if (["C01", "C07", "C09", "C10"].includes(card.id) && order.length >= 4) {
+    [order[2], order[3]] = [order[3], order[2]];
+  }
+  return order;
+}
+
+export function nextPracticeIndex(card: Card, index: number, version?: number) {
+  // Finish the old C → D → E path for a W14 draft already on C or D.
+  if (!version && (index === 2 || index === 3)) return index + 1;
+  const order = practiceOrder(card);
+  return order[order.indexOf(index) + 1];
+}
+
 export function hintTerms(card: Card, index: number) {
   if (card.id !== "C13") return [];
   if (card.locale === "en") return index === 1 ? ["C15"] : [];
@@ -22,7 +38,7 @@ export function reviewCase(card: Card, index: number, book: Workbook): ReviewCas
     recallTerm: card.method === "term" ? id : undefined,
     suppliesTerms: id === "C01" ? ["C06"] : ["C08", "C09"].includes(id) ? ["C11"] :
       locale !== "en" && ["C13", "C14"].includes(id) ? ["C15"] : [],
-    available: true, order: Number(id.slice(1)) * 100 + index };
+    available: true, order: Number(id.slice(1)) * 100 + (identity ? index : practiceOrder(card).indexOf(index)) };
 }
 
 export function catalog(book: Workbook, profile: Profile) {

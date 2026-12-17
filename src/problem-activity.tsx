@@ -1,5 +1,6 @@
 import { AwardNote, StudyDate } from "./progress-links";
 import * as Dialog from "@radix-ui/react-dialog";
+import { WorkbookDialogContent } from "./ui/dialog-content";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSolution, ProblemSummary } from "./content/problem-schema";
 import { checkProblem, problemResponse } from "./learning/problems";
@@ -23,14 +24,14 @@ function Reveal({ disabled, open }: { disabled: boolean; open: () => void }) {
     <Dialog.Trigger asChild><Button disabled={disabled} id="problem-reveal" variant="quiet">{t("Show why")}</Button></Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="wb-dialog-overlay" />
-      <Dialog.Content className="wb-dialog">
+      <WorkbookDialogContent>
         <Dialog.Title className="wb-dialog-title">{t("gardenShow")}</Dialog.Title>
         <Dialog.Description>{t("gardenWarning")}</Dialog.Description>
         <div className="garden-actions">
           <Dialog.Close asChild><Button variant="secondary">{t("Cancel")}</Button></Dialog.Close>
           <Dialog.Close asChild><Button onClick={open}>{t("gardenReveal")}</Button></Dialog.Close>
         </div>
-      </Dialog.Content>
+      </WorkbookDialogContent>
     </Dialog.Portal>
   </Dialog.Root>;
 }

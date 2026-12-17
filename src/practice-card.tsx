@@ -1,5 +1,5 @@
 import { useLearner, useProgress } from "./learner";
-import { hintTerms, reviewCase } from "./review-catalog";
+import { hintTerms, nextPracticeIndex, practiceOrder, reviewCase } from "./review-catalog";
 import { useLanguage } from "./language";
 import { WordLookup } from "./reference";
 import { useModels } from "./models-session";
@@ -28,9 +28,11 @@ export function PracticeCard({ card, lesson }: Props) {
   const modelsState = useModels();
   const seen = ["C01", "C06", "C08", "C11", "C15"].includes(card.id) ? modelsState.wordViews : modelsState.seen;
   const fresh = useLocation().state?.fresh === true;
-  const eligible = fresh ? card.cases.findIndex(c => c.distribution
-    ? !lab.seen.has(c.distribution) : !disclosed(c.modelKeys, seen)) : 0;
-  const index = runs[card.id]?.index ?? Math.max(0, eligible);
+  const eligible = fresh && practiceOrder(card).find(i => {
+    const c = card.cases[i];
+    return c.distribution ? !lab.seen.has(c.distribution) : !disclosed(c.modelKeys, seen);
+  });
+  const index = runs[card.id]?.index ?? (eligible || 0);
   const item = card.cases[index];
   return <Step<Prompt> file={item.prompt}>{prompt =>
     <Question key={item.equivalenceId} start={index} card={card} lesson={lesson} prompt={prompt} />
@@ -256,7 +258,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
             </Button>
             {!replay && <>
               <Button variant="secondary" onClick={retry}>{t("Try again")}</Button>
-              {!reserved && index + 1 < card.cases.length && <Button
+              {!reserved && nextPracticeIndex(card, index, run.deliveryVersion) !== undefined && <Button
                 onClick={() => dispatch({ ...event, action: { type: "next" } })}>{t("Try another")}</Button>}
             </>}
           </div>

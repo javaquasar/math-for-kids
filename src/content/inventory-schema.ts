@@ -27,12 +27,12 @@ const lesson = z.strictObject({
   rules: z.array(z.strictObject({ id: text, text })),
 });
 const card = z.strictObject({
-  id: text, lesson: text, pattern: text, skill: text, label: text, method,
+  id: text, revision: z.int().positive().optional(), lesson: text, pattern: text, skill: text, label: text, method,
   links: z.array(text).nonempty(), cases: z.array(example),
 });
 
 export const inventorySchema = z.strictObject({
-  releaseId: z.enum(["practice-en-v1", "practice-uk-v1", "practice-ru-v1"]), revision: z.literal(1), locale: z.enum(["en", "uk", "ru"]),
+  releaseId: z.enum(["practice-en-v2", "practice-uk-v2", "practice-ru-v2"]), revision: z.literal(1), locale: z.enum(["en", "uk", "ru"]),
   lessons: z.array(lesson).length(3),
   cards: z.array(card).length(15),
 });
