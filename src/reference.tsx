@@ -8,6 +8,7 @@ import { usePractice, type CardInfo } from "./practice-session";
 import { recallTerms, type ReferenceItem } from "./reference-index";
 import { Step } from "./step";
 import { Button } from "./ui";
+import { WorkbookDialogContent } from "./ui/dialog-content";
 import { CardFigure } from "./ui/card-figure";
 
 export function WordLookup({ card, index, disabled }: { card: CardInfo; index: number; disabled: boolean }) {
@@ -17,7 +18,13 @@ export function WordLookup({ card, index, disabled }: { card: CardInfo; index: n
     <Dialog.Trigger asChild><Button disabled={disabled} variant="quiet">{t("Look up the word")}</Button></Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="wb-dialog-overlay" />
-      <Dialog.Content className="wb-dialog">
+      <WorkbookDialogContent onCloseAutoFocus={event => {
+        const field = document.getElementById("text");
+        if (field) {
+          event.preventDefault();
+          field.focus();
+        }
+      }}>
         <Dialog.Title className="wb-dialog-title">{t("This will show the word.")}</Dialog.Title>
         <Dialog.Description className="wb-dialog-description">
           {t("You can keep working or see the word and continue with help.")}
@@ -26,9 +33,17 @@ export function WordLookup({ card, index, disabled }: { card: CardInfo; index: n
         <PageLink to={"/reference/term/" + recallTerms[card.id]} id="word-entry" returnFocusId="text"
           role="button" className="wb-button" data-variant="secondary"
           disclosure={[card.locale, card.id, card.revision, index].join("/")}>{t("Show the word")}</PageLink>
-      </Dialog.Content>
+      </WorkbookDialogContent>
     </Dialog.Portal>
   </Dialog.Root>;
+}
+
+// The session synthesizes an empty run for a language that has no saved response.
+// Only a real unfinished local case can require consent or receive lookup help.
+function unfinishedWord(card: CardInfo, runs: ReturnType<typeof usePractice>["runs"]) {
+  const run = runs[card.id];
+  return recallTerms[card.id] && run?.revision === card.revision &&
+    run.identity === card.cases[run.index]?.equivalenceId && run.phase !== "explanation" && !run.lookedUp;
 }
 
 // A failed fetch has not shown the learner a word. Record help only after the
@@ -43,7 +58,7 @@ export function VisibleWords({ ids }: { ids: string }) {
     for (const id of ids.split(" ").filter(Boolean)) {
       const run = runs[id];
       const card = workbook.inventory.cards.find(c => c.id === id);
-      if (card && run && !run.lookedUp) dispatch({ card, index: run.index, action: { type: "lookup" } });
+      if (card && unfinishedWord(card, runs)) dispatch({ card, index: run.index, action: { type: "lookup" } });
     }
   }, [runs, ids, workbook, dispatch]);
   return null;
@@ -71,13 +86,15 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
   const location = useLocation();
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState("");
-  const card = workbook.inventory.cards.find(c => {
-    const run = runs[c.id];
-    return run && run.phase !== "explanation" && !run.lookedUp && recallTerms[c.id] &&
-      (path === "/reference" || suppliedWord(path) === c.id);
-  });
-  const approved = card && location.state?.disclosure === [locale, card.id, card.revision, runs[card.id].index].join("/");
-  const guarded = card && !approved && accepted !== locale + path;
+  const card = workbook.inventory.cards.find(c => unfinishedWord(c, runs) &&
+    (path === "/reference" || suppliedWord(path) === c.id));
+  const consent = card && [locale, card.id, card.revision, runs[card.id].index].join("/");
+  const approved = card && caller === card && location.state?.disclosure === consent;
+  const visit = [location.key, path, consent].join(":");
+  const guarded = card && !approved && accepted !== visit;
+  const { paths } = workbook;
+  const origin = location.state?.origin;
+  const back = caller?.path ?? [paths.learn, paths.lesson, paths.card, "/reference"].find(path => path === origin);
   const filter = filters[locale] ?? empty;
   function change(patch: Partial<Filter>) {
     setFilters(old => ({ ...old, [locale]: { ...filter, ...patch } }));
@@ -86,8 +103,12 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
     <h1 tabIndex={-1}>{t("This will show the word.")}</h1>
     <p>{t("You can keep working or see the word and continue with help.")}</p>
     <div className="division-actions">
-      {cancel ?? <Button onClick={() => void navigate((caller ?? card).path + "/")}>{t("Keep trying")}</Button>}
-      <Button variant="secondary" onClick={() => setAccepted(locale + path)}>{t("Show the word")}</Button>
+      {cancel ?? (back
+        ? <PageLink back id="keep-trying" to={back} role="button" className="wb-button" data-variant="primary">
+          {t("Keep trying")}
+        </PageLink>
+        : <Button onClick={() => void navigate(card.path + "/", { state: { resume: true } })}>{t("Keep trying")}</Button>)}
+      <Button variant="secondary" onClick={() => setAccepted(visit)}>{t("Show the word")}</Button>
     </div>
   </section>;
   if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path) ?? ""} />}{children}</>;

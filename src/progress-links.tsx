@@ -1,10 +1,20 @@
 import { Link, useLocation } from "react-router";
 import { useLanguage } from "./language";
 import { useProgress } from "./learner";
-import { progressView, type ProgressAward } from "./learning/progress";
+import { progressView, type ProgressAward, type ProgressRow } from "./learning/progress";
 import { studyClock } from "./learning/review";
 import { skillPath, progressRoutes } from "./progress-routes";
 import { catalog } from "./review-catalog";
+
+export function LessonRound({ lesson, ready }: { lesson: string; ready: ProgressRow[] }) {
+  const { t, workbook } = useLanguage();
+  const title = workbook.inventory.lessons.find(item => item.id === lesson)?.title;
+  return <div className="lesson-round">
+    <strong>{t("roundLesson", { lesson: title })}</strong>
+    <p>{t("allReady", { n: ready.length })}</p>
+    {ready.length > 0 && ready.every(row => row.topic !== lesson) && <p>{t("otherLesson")}</p>}
+  </div>;
+}
 
 export function StudyDate({ day }: { day: string }) {
   const { locale } = useLanguage();

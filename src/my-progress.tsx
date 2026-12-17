@@ -1,12 +1,12 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { useLanguage } from "./language";
-import { useLearner, useSaved } from "./learner";
+import { useSaved } from "./learner";
 import { latestStatus, type ProgressRow } from "./learning/progress";
 import type { ReviewDecision } from "./learning/review";
 import { PageLink } from "./navigation";
 import { skillPath } from "./progress-routes";
-import { Stamp, StudyDate } from "./progress-links";
+import { LessonRound, Stamp, StudyDate } from "./progress-links";
 import { useQueue } from "./use-queue";
 import { Button } from "./ui";
 
@@ -61,9 +61,10 @@ function ResultLabel({ row }: { row: ProgressRow }) {
   </span>;
 }
 
-function Opportunity({ row }: { row: ProgressRow }) {
+function Opportunity({ row, roundLesson }: { row: ProgressRow; roundLesson?: string }) {
   const { t } = useLanguage();
-  if (row.ready) return <strong className="map-ready">{t("mapNow")}</strong>;
+  if (row.ready) return roundLesson && row.topic !== roundLesson ? <span>{t("mapNext")}</span> :
+    <strong className="map-ready">{t("mapNow")}</strong>;
   if (row.availability === "unavailable") return <span>{t(row.held === "exhausted" ? "noFresh" : "skipUnavailable")}
     {row.due && <> · <StudyDate day={row.due} /></>}</span>;
   if (row.held === "cue") return <span>{t("waitingWord")}</span>;
@@ -71,14 +72,14 @@ function Opportunity({ row }: { row: ProgressRow }) {
   return row.due ? <span>{t("comeBack")} · <StudyDate day={row.due} /></span> : null;
 }
 
-function SkillGroup({ rows, words }: { rows: ProgressRow[]; words: boolean }) {
+function SkillGroup({ rows, words, roundLesson }: { rows: ProgressRow[]; words: boolean; roundLesson?: string }) {
   const { t } = useLanguage();
   return <section className="map-group">
     <h3>{t(words ? "mapWords" : "mapMath")}</h3>
     <ul>{rows.map(row => <li key={row.key}>
       <PageLink id={"skill-" + row.cardId} to={skillPath(row.cardId)} className="map-row">
         <span><strong>{t("skill" + row.cardId)}</strong>
-          <ResultLabel row={row} /><Opportunity row={row} /></span>
+          <ResultLabel row={row} /><Opportunity row={row} roundLesson={roundLesson} /></span>
         <span className="map-arrow" aria-hidden="true">→</span>
       </PageLink>
     </li>)}</ul>
@@ -86,10 +87,10 @@ function SkillGroup({ rows, words }: { rows: ProgressRow[]; words: boolean }) {
 }
 
 function useResume(session: Session, view: View) {
-  const { locale, workbook } = useLanguage();
+  const { workbook } = useLanguage();
   const navigate = useNavigate();
   const { cards, lessons } = workbook.inventory;
-  const place = session.profile.places[locale];
+  const { place } = session;
   const active = view.queue.active?.choice.case.cardId;
   const card = cards.find(c => active ? c.id === active : c.path === place?.path);
   const lesson = !active && lessons.find(l => l.path === place?.path);
@@ -107,11 +108,13 @@ function NextStep({ session, view }: { session: Session; view: View }) {
   const { t, workbook } = useLanguage();
   const { path, label, resume } = useResume(session, view);
   const next = view.queue.choices.find(c => c.kind !== "new");
-  const limited = view.rows.find(row => row.availability === "unavailable" && row.latest);
+  const currentRows = session.lesson ? view.rows.filter(row => row.topic === session.lesson) : view.rows;
+  const limited = currentRows.find(row => row.availability === "unavailable" && row.latest);
   const lesson = workbook.inventory.lessons.find(l => l.id === limited?.topic);
-  const waiting = view.rows.find(row => row.held);
+  const waiting = currentRows.find(row => row.held);
   const first = !view.rows.some(row => row.latest);
-  const date = view.queue.nextDue;
+  const ready = view.rows.filter(row => row.ready);
+  const date = ready.length ? null : view.queue.nextDue;
   const round = session.profile.review.round;
   const open = round && round.status !== "closed";
   const title = path ? "pickUp" : next ? next.kind === "retry" ? "mapFresh" : "timeReview" :
@@ -119,6 +122,7 @@ function NextStep({ session, view }: { session: Session; view: View }) {
   return <section className="map-hero">
     <div><p className="map-eyebrow">{t("today")}</p>
       <h2>{t(title)}</h2>
+      {session.lesson && <LessonRound lesson={session.lesson} ready={ready} />}
       {!path && (next ? <p>{t("skill" + next.case.cardId)} · {t(next.kind === "retry" ? "tryFresh" : "mapReady")}</p> :
         limited ? <p><Opportunity row={limited} /></p> : waiting ? <p><Opportunity row={waiting} /></p> :
         first ? <p>{t("mapFirst")}</p> : date ? <p>{t("comeBack")} · <StudyDate day={date} /></p> : null)}
@@ -129,7 +133,7 @@ function NextStep({ session, view }: { session: Session; view: View }) {
           first || lesson ? <PageLink to={lesson?.path ?? workbook.paths.lesson} id="progress-first" className="wb-button"
             data-variant="primary">{t(lesson ? "mapLesson" : "firstLesson")}</PageLink> :
             <Button id="progress-finish" onClick={session.end}>{t(open ? "endRound" : "finishToday")}</Button>}
-        {open && (path || next || lesson) && <Button variant="secondary" onClick={session.end}>{t("endRound")}</Button>}
+        {open && (path || next || lesson || first) && <Button id="progress-end-round" variant="secondary" onClick={session.end}>{t("endRound")}</Button>}
       </div>
     </div>
     <Penguin />
@@ -145,6 +149,8 @@ function Overview({ session, view }: { session: Session; view: View }) {
   const lesson = lessons.find(l => l.id === selected);
   const rows = view.rows.filter(r => r.topic === selected);
   const next = view.queue.choices.find(c => c.kind !== "new" && c.case.topic === selected);
+  const round = session.profile.review.round;
+  const canStartLesson = !round || round.status === "closed" || session.lesson === selected;
   const latest = view.rows.filter(row => row.latest).sort((a, b) => b.latest!.context.order - a.latest!.context.order)[0];
 
   useLayoutEffect(() => {
@@ -186,14 +192,14 @@ function Overview({ session, view }: { session: Session; view: View }) {
       {lesson && <>
         <div className="map-actions">
           <h2>{lesson.title}</h2>
-          {next && !view.queue.active && <Button id="review-lesson" disabled={session.busy}
+          {next && !view.queue.active && canStartLesson && <Button id="review-lesson" disabled={session.busy}
             onClick={() => session.begin(selected, false, { lesson: selected, cardId: next.case.cardId, mapTop: window.scrollY })}>
             {t("mapReviewGroup")}</Button>}
           <PageLink className="wb-button" data-variant="secondary" id="open-lesson" to={lesson.path}>{t("mapLesson")}</PageLink>
         </div>
         <div className="map-columns">
-          <SkillGroup words={false} rows={rows.filter(r => r.scope === "mathematics")} />
-          <SkillGroup words rows={rows.filter(r => r.scope === "language")} />
+          <SkillGroup words={false} rows={rows.filter(r => r.scope === "mathematics")} roundLesson={session.lesson} />
+          <SkillGroup words rows={rows.filter(r => r.scope === "language")} roundLesson={session.lesson} />
         </div>
       </>}
     </div>
@@ -237,7 +243,7 @@ function Skill({ row, view, session }: { row: ProgressRow; view: View; session: 
   const awards = view.awards.filter(a => a.key === row.key);
   const active = view.queue.active;
   const early = !!row.early;
-  const canTry = !active && (row.ready || early);
+  const canTry = !active && (!session.lesson || session.lesson === row.topic) && (row.ready || early);
   return <>
     <Link to="/progress/" id="back" className="journey-back" replace onClick={() => select(row.topic)}
       state={{ focus: "skill-" + row.cardId, top: state?.mapTop }}>
@@ -247,17 +253,17 @@ function Skill({ row, view, session }: { row: ProgressRow; view: View; session: 
       <h1 tabIndex={-1}>{t("skill" + row.cardId)}</h1></div>
     <section className="map-hero">
       <div><h2><ResultLabel row={row} /></h2>
-        <p><Opportunity row={row} /></p>
+        <p><Opportunity row={row} roundLesson={session.lesson} /></p>
         {active && card?.id !== row.cardId && <p>{t("mapStarted")}</p>}
         <div className="map-actions">
           {card && (active || card.id === row.cardId) ? <Button id="resume-skill" onClick={resume}>{t("resumeCard")}</Button> :
             canTry ? <Button id="review-skill" disabled={session.busy} onClick={() =>
               session.begin(row.topic, false, { cardId: row.cardId, early,
-                lesson: session.profile.review.round?.status !== "closed" && session.profile.review.round?.lesson === row.topic ? row.topic : undefined, mapTop: state?.mapTop })}>
+                mapTop: state?.mapTop })}>
               {t(early ? "mapEarly" : "mapReview")}</Button> : null}
           {lesson && <PageLink id="skill-lesson" className="wb-button" data-variant={canTry || active ? "secondary" : "primary"}
             to={lesson.path}>{t("mapLesson")}</PageLink>}
-          {active && <Button variant="secondary" onClick={session.end}>{t("endRound")}</Button>}
+          {(active || session.lesson) && <Button id="progress-end-round" variant="secondary" onClick={session.end}>{t("endRound")}</Button>}
         </div>
       </div>
       <LessonIcon topic={row.topic} />
@@ -277,18 +283,6 @@ function Skill({ row, view, session }: { row: ProgressRow; view: View; session: 
 
 export function MyProgress({ path }: { path: string }) {
   const { t, locale } = useLanguage();
-  const agent = useLearner();
-  useEffect(() => {
-    // Another tab can confirm an earlier attempt while this map is open.
-    const refresh = () => { if (!document.hidden) void agent.refresh(); };
-    refresh();
-    window.addEventListener("focus", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      window.removeEventListener("focus", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, [agent, path]);
   const session = useQueue();
   const view = session.progress();
   const row = view.rows.find(item => skillPath(item.cardId) === path);

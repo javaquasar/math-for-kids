@@ -15,6 +15,20 @@
 
 The hosted checks visited and reloaded all 16 progress entries, lesson and practice routes, switched languages and checked images without submitting answers. A separate hosted pass confirmed 404 responses for `review/C99/` and `media/missing-picture.png`. Fresh profiles showed an [empty Ukrainian map](assets/w14/uk.png), a [Russian word skill without its answer](assets/w14/ru.png) and the [English C04 picture and choices](assets/w14/en.png). These captures contain no learner history.
 
+## Stage 1 publication
+
+On 17 December 2026, [PR #15](https://github.com/javaquasar/math-for-kids/pull/15) corrected C07 and dialog focus. [PR #16](https://github.com/javaquasar/math-for-kids/pull/16) fixed an immediate review start during navigation from My progress. [Main run 50000655587](https://github.com/javaquasar/math-for-kids/actions/runs/50000655587) passed 2,138 unit tests and 228 Chromium checks.
+
+| Publication record | Verified value |
+| --- | --- |
+| Main and served revision | [`7d3c71513f41a46d8aba15a9bb90e3b29be6fec9`](https://github.com/javaquasar/math-for-kids/commit/7d3c71513f41a46d8aba15a9bb90e3b29be6fec9) |
+| Pages artifact | `17090832807` |
+| Archive SHA-256 | `9312bbd1457af53727efe41fbdb2eb9c2108edf776639ae49f630f2c17b0493a` |
+| Verified client digest | `684020395c93f27216c0d3804c41f38ecb537aed9dadf23c1fe8b52388ac7189` |
+| Hosted check | The revision matched and the Pages smoke check passed at `2026-12-17T07:30:28.024Z`. |
+
+This delivery record covers the development preview. Physical device, screen-reader, editorial and learner evidence remain open. The recovery exercise and verification matrix below describe the original W14 review.
+
 ## Isolated recovery
 
 Use the [local commands](deployment.md#local-commands) and the [release rehearsal](../tests/e2e/release-recovery.spec.ts). Reserve the real site for read-only hosted checks.

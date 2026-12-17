@@ -3,7 +3,7 @@ import type { ProblemSummary } from "./content/problem-schema";
 import type { Locale, Workbook } from "./content/publication";
 import { getProblemCase, problemResponse, emptyProblemDraft, reduceProblem,
   type ProblemDraft, type ProblemAction, type ProblemAttempt, type ProblemFeedback } from "./learning/problems";
-import { caseAssistance, recordComparison, recordExposure, studyClock, type StudyClock } from "./learning/review";
+import { caseAssistance, historyKey, recordComparison, recordExposure, studyClock, type StudyClock } from "./learning/review";
 import { problemSubmission, setPlace, type Profile, type Submission } from "./storage/learner";
 import { readSlice, writeSlice, useLearner, useProgress } from "./learner";
 import { rememberOrigin, useTrail } from "./problem-navigation";
@@ -102,5 +102,7 @@ export function useProblem(problem: ProblemSummary, rule = false) {
   const alternate = readSlice<Work | null>(profile, draftKey(problem, index === 0 ? 1 : 0, locale), null);
 
   const switched = readSlice(profile, caseKey(problem.id), "") !== "";
-  return { item, file, index, draft, alternate, switched, history: profile.review, assisted, act, decision, submit, another, changed };
+  // Receipts describe the original answer. Another activity can change the next review.
+  const due = decision && profile.review.skills[historyKey(decision.submission.case)]?.due;
+  return { item, file, index, draft, alternate, switched, history: profile.review, assisted, act, decision, due, submit, another, changed };
 }

@@ -224,10 +224,14 @@ export function isRecent(state: ReviewState, term: string, locale: ReviewLocale,
   return !!cue && clock.day <= cue.day && cue.gap.length < reviewPolicy.cueGap;
 }
 
-export function startRound(state: ReviewState, id: string): ReviewState {
+export function activeReviewRound(state: ReviewState) {
+  return state.round?.status === "closed" ? null : state.round;
+}
+
+export function startRound(state: ReviewState, id: string, lesson?: string): ReviewState {
   if (state.round && (state.round.status !== "closed" || state.round.id === id)) return state;
   return { ...state, round: {
-    id, status: "open", policyVersion: reviewPolicy.version, used: 0, nextPosition: 1, newKeys: [], returnedKeys: [],
+    id, lesson, status: "open", policyVersion: reviewPolicy.version, used: 0, nextPosition: 1, newKeys: [], returnedKeys: [],
     skippedKeys: [], active: null, lastEventId: null,
   } };
 }
@@ -248,6 +252,7 @@ export function finishRound(state: ReviewState): ReviewState {
 export function reserveReview(state: ReviewState, choice: ReviewChoice): ReviewState {
   const round = state.round;
   if (round?.status !== "open" || round.active || round.used >= reviewPolicy.roundSize || !choice.case.available) return state;
+  if (round.lesson && choice.case.topic !== round.lesson) return state;
   if (choice.key !== historyKey(choice.case) || round.skippedKeys.includes(choice.key)) return state;
   if (!state.skills[choice.key] && round.newKeys.length >= reviewPolicy.newSkills) return state;
   return { ...state, round: { ...round, active: { position: round.nextPosition, choice }, nextPosition: round.nextPosition + 1 } };
@@ -274,7 +279,7 @@ export function switchReview(state: ReviewState, locale: ReviewLocale, cases: re
   const current = round?.active;
   if (!round || !current) return state;
   const item = translatedCase(current.choice.case, locale, cases);
-  if (!item) return cancelReview(state);
+  if (!item || (round.lesson && item.topic !== round.lesson)) return cancelReview(state);
   if (current.choice.case.locale === locale) return state;
   if (item.recallTerm && isRecent(state, item.recallTerm, locale, clock)) return cancelReview(state);
   const key = historyKey(item);
@@ -324,13 +329,14 @@ export type ReviewQueue = {
 };
 
 export function buildQueue(state: ReviewState, cases: readonly ReviewCase[], input: {
-  clock: StudyClock; locale: ReviewLocale; topic?: string;
+  clock: StudyClock; locale: ReviewLocale; topic?: string; lesson?: string; allLessons?: boolean;
 }): ReviewQueue {
-  const round = state.round?.status === "closed" ? null : state.round;
+  const round = activeReviewRound(state);
+  const lesson = input.allLessons ? undefined : round?.lesson ?? input.lesson;
   const remaining = reviewPolicy.roundSize - (round?.used ?? 0);
   const groups = new Map<string, ReviewCase[]>();
   for (const item of cases) {
-    if (item.locale !== input.locale) continue;
+    if (item.locale !== input.locale || (lesson && item.topic !== lesson)) continue;
     const key = historyKey(item);
     const group = groups.get(key) ?? [];
     group.push(item);
@@ -339,13 +345,13 @@ export function buildQueue(state: ReviewState, cases: readonly ReviewCase[], inp
   // Keep the schedule visible when an assessed edition or its media is removed.
   for (const [key, skill] of Object.entries(state.skills)) {
     const item = state.events[skill.lastEventId]?.submission.case;
-    if (!groups.has(key) && item && (item.scope === "mathematics" || item.locale === input.locale)) {
+    if (!groups.has(key) && item && (item.scope === "mathematics" || item.locale === input.locale) && (!lesson || item.topic === lesson)) {
       groups.set(key, [{ ...item, locale: input.locale, available: false }]);
     }
   }
   const position = round?.active;
   const active = position?.choice.case.locale === input.locale &&
-    cases.some(item => item.available && sameCase(position.choice.case, item)) ? position : null;
+    cases.some(item => item.available && (!round?.lesson || item.topic === round.lesson) && sameCase(position.choice.case, item)) ? position : null;
   const due: ReviewChoice[] = [];
   const newWork: ReviewChoice[] = [];
   const held: HeldReview[] = [];
@@ -437,10 +443,11 @@ function nextRound(round: ReviewRound, key: string, eventId: string, newSkill: b
 export function applyReview(state: ReviewState, submission: ReviewSubmission): ReviewResult {
   const { eventId, case: item, clock, roundId, position } = submission;
   if (Object.hasOwn(state.events, eventId)) return { status: "duplicate", state, decision: state.events[eventId] };
-  const open = state.round?.status === "closed" ? null : state.round;
+  const open = activeReviewRound(state);
   const round = roundId === undefined ? null : open;
   if (!item.available || !eventId || ((roundId !== undefined || position !== undefined) &&
-      (round?.status !== "open" || round.id !== roundId || !round.active || round.active.position !== position ||
+      (round?.status !== "open" || round.id !== roundId || (round.lesson && item.topic !== round.lesson) ||
+      !round.active || round.active.position !== position ||
       !sameCase(round.active.choice.case, item)))) return { status: "stale", state, decision: null };
 
   const key = historyKey(item);

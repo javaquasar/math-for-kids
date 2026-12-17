@@ -349,6 +349,7 @@ for (const reveal of [false, true]) {
     } else {
       await button(warning, "Keep trying").press("Enter");
       await expect(warning).toBeHidden();
+      await expect(input).toBeFocused();
     }
     await expect(input).toHaveValue("rema");
     await input.fill("remainder");
@@ -356,3 +357,44 @@ for (const reveal of [false, true]) {
     await expect(heading(page, reveal ? copy.en.assisted : "You got it!")).toBeVisible();
   });
 }
+
+for (const from of locales) for (const to of locales) {
+  if (from === to) continue;
+  test(`an unfinished ${from} word never diverts ${to} glossary navigation`, async ({ page }) => {
+    await page.goto(recallPath);
+    await confirmFirstChoice(page, from);
+    await wordField(page, from).fill(copy[from].draft);
+    await page.locator("#learn").click();
+    await expect(page.locator("#reference")).toBeVisible();
+    await changeLanguage(page, from, to);
+    await page.locator("#reference").click();
+    await expect(page.locator(".reference-entry")).toHaveCount(15);
+    await page.locator("#open-remainder").click();
+    await expect(page.locator(".journey-split")).toBeVisible();
+    await page.locator("#review").click();
+    await page.locator("#open-C06").click();
+    await expect(wordField(page, to)).toHaveValue("");
+    await changeLanguage(page, to, from);
+    await expect(wordField(page, from)).toHaveValue(copy[from].draft);
+    await page.locator('[data-save-state="ready"]').waitFor({ state: "attached" });
+    await page.reload();
+    await expect(wordField(page, from)).toHaveValue(copy[from].draft);
+  });
+}
+
+test("canceling a real glossary warning returns to the referring page without revealing the word", async ({ page }) => {
+  await page.goto(recallPath);
+  await confirmFirstChoice(page, "en");
+  await wordField(page, "en").fill("rema");
+  await page.locator("#learn").click();
+  await page.locator("#reference").click();
+  await button(page, "Keep trying").click();
+  await expect(page.locator("#reference")).toBeFocused();
+  await page.goto("reference/term/remainder/");
+  await button(page, "Keep trying").click();
+  await expect(wordField(page, "en")).toBeFocused();
+  await expect(wordField(page, "en")).toHaveValue("rema");
+  await wordField(page, "en").fill("remainder");
+  await button(page, "Check").click();
+  await expect(heading(page, "You got it!")).toBeVisible();
+});

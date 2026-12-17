@@ -197,6 +197,17 @@ Run `npm run verify` on the candidate. The [original audit](experience-audit.md)
 
 Repeat with a physical phone and a screen reader. Check that the diagram describes one spare tile on F, content stays in the selected language and the dialog announces its purpose and focused action. Record device, software, edition and result separately.
 
+### Stage 2 return checks
+
+The [date and receipt checks](../tests/e2e/progress.spec.ts), [tab and round checks](../tests/e2e/return-queue.spec.ts) and [language transitions](../tests/e2e/language.spec.ts) exercise the local candidate in Chromium. Compare the [recorded failures](experience-audit.md#reproduced-behavior) with the candidate using separate synthetic profiles. For the two-tab check, both tabs share one profile. Record the revision, language, study dates and confirmed attempts for each run.
+
+| Coverage | Exercise | Expected result |
+| --- | --- | --- |
+| A1 · QA10–QA13 A | On 1 May solve P01 A independently with 2. On 2 May use a clue and submit 3 on C05 A. Reopen P01, reload and switch languages. Repeat with a pending save and a later miss on a fresh case. | Once confirmed, P01, C05, Today and skill s05 agree on 3 May. Keep the original 1 May outcome, method and award. While saving, keep the last confirmed schedule. A miss replaces the date with a retry. |
+| A2 · QA10–QA11 | Keep Today or Review open in A. Confirm C05 A with 3 in B on 1 May. Close B and return to A on 4 May. Exercise focus and visibility changes separately, then repeat during a local write and with a pending event. | A shows C05 due without a reload. The single committed attempt changes the schedule once. A late read cannot overwrite an edit or dismiss a pending save. |
+| A3 · QA10, QA13 A | On 1 May solve C05 A and C12 A with 3 and 5 respectively. On 4 May start Sharing from My progress and submit 0 on C05 B. Visit Today, Review, the map and skill s12. Repeat with pause, reload and a waiting retry. | Digits still counts as ready. No guided action starts C12 until the Sharing round ends. Ending it makes C12 selectable in a new round. Preserve the budget and retry gap across navigation. Separate practice uses no round slot. |
+| A4 · QA09–QA11 | Start a partial C06 answer, go to Learn, change language and open Terms and rules. Test all six directions and switch back. Also test a local unfinished check after a clue, a direct link, cancellation, a failed load and a successful reveal. | A foreign draft causes no warning or diversion. The original draft returns intact. A real disclosure warns first. Cancel restores the caller and adds no help. A failed load supplies no word. Displayed words protect local recall even when no draft exists. |
+
 ## Arrays and Digits audit
 
 Run `npm run verify` for the packaged English preview. The [W09 walkthrough](interactive-models.md#working-arrays-and-digits-labs) links to the live routes and shows the production build.
