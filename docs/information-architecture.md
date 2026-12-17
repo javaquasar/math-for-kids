@@ -20,7 +20,8 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
-| Practice · `/practice` | Search the current edition and filter problems by topic, set and pictures | Today |
+| Practice · `/practice` | Open divisibility practice or filter problems by topic, set and pictures | Today |
+| Divisibility tests · `/practice/divisibility` | Choose divisors and an exercise, then check or revisit a solution | Practice or the Digits lesson |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
 | Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |

@@ -1,3 +1,4 @@
+import { DivisibilityLink } from "./divisibility";
 import { useLayoutEffect } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSummary } from "./content/problem-schema";
 import { findProblems, selectChallenge, type ProblemFilters } from "./learning/problems";
@@ -39,6 +40,7 @@ function Search({ catalogue }: { catalogue: ProblemCatalogue }) {
     document.getElementById("problem-search")?.focus();
   }
   return <>
+    <DivisibilityLink />
     <div className="garden-banner">
       <div><h2>{collection.title}</h2><p>{collection.intro}</p></div>
       <GardenLink to={setPath} id="full-set" variant="primary">{t("gardenFull")}</GardenLink>

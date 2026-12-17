@@ -4,6 +4,26 @@
 
 A learner can choose a problem, inspect every picture, try an idea and return from a rule without losing their work. The same problem can appear in a set, a search result and a challenge. Its identity, figures, assistance and evidence travel with it.
 
+## Divisibility practice
+
+Open **Divisibility tests** from Practice or the Digits lesson. The standalone workbook at `/practice/divisibility/` provides extra practice within the current topic. It is separate from Garden club search results and the scheduled card inventory.
+
+| Goal | What to check |
+| --- | --- |
+| Decide | Predict whether a four-digit number passes every selected test. Include both true and false examples. |
+| Select | Choose every matching number from four. A valid subset still needs another choice. |
+| Insert | Supply one working digit. Any valid completion is enough. |
+| Enumerate | Find the complete set of digits. Use one digit in both linked slots and exclude a leading zero. |
+| Adjust | Find the smallest nonnegative increase to reach a common multiple. Accept zero for an exact match. |
+
+The [practice inventory](../src/content/divisibility.ts) supplies six deterministic examples per activity for 16 divisors and eight combinations. That gives 720 prompts in each edition. The four-digit range avoids repeating numerals from the scored Digits cards. For combined tests check every condition, including overlapping divisors such as 4 and 6. The smallest common step in that example is 12.
+
+Open a rule to highlight the relevant ending where applicable. A wrong choice keeps the work editable. A solution shows the tested number and arithmetic for each condition. The [math checks](../src/math/divisibility.ts) and [answer evaluator](../src/learning/divisibility.ts) use the same targets across editions. The browser profile holds the current position and numeric selections by versioned exercise ID. Keep the order and prompts stable within a version. Change the version if a saved answer would acquire a different meaning.
+
+This activity creates no graded attempts, due dates or awards. It cannot establish independent recall. During the pilot, note prior practice before interpreting learner responses.
+
+## Garden club practice
+
 **Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).
 
 ## Garden club walkthrough

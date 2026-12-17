@@ -34,6 +34,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
+Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson for five extra exercise types. These exercises do not change scheduled reviews.
+
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
 For a two-visit session, use the [blank observation sheet](docs/pilot-observation.md). Open the printable adult guide from a local checkout in the child's chosen language — [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html). Keep completed paper copies private and outside Git.

@@ -21,7 +21,7 @@ type Defer = (path: string, value: unknown) => Resource;
 type Place = { id: string; caseId: CaseId };
 type Picture = Pick<ProblemFigure, "description" | "caption">;
 
-export const problemRoutes = ["/practice", "/collections/garden-club", "/challenges", "/problems/P01", "/problems/P02", "/problems/P03"];
+export const problemRoutes = ["/practice", "/practice/divisibility", "/collections/garden-club", "/challenges", "/problems/P01", "/problems/P02", "/problems/P03"];
 
 const curriculum = {
   P01: { cardId: "C05", skillId: "division.find-remainder", method: "number", topic: "sharing", rulePath: "/reference/rule/R2", challenge: false },
