@@ -146,7 +146,7 @@ const invalid: [string, (data: Inventory) => void, RegExp][] = [
     item.question = "Share 12 oranges equally among 2 plates. How many are left?";
     item.scenes = [{ kind: "sharing", plates: 2, each: 0, outside: 12 }];
     item.answer = 0;
-  }, /C05@1\/en\/B/],
+  }, /C05@2\/en\/B/],
   ["unreviewed term form", (data) => { example(data, "C06").answer = ["remainder", "leftover"]; }, /C06@1\/en\/A.*reviewed English forms/],
   ["disclosed term in a clue", (data) => { example(data, "C06").clue = "Consider the remainder."; }, /C06@1\/en\/A.*discloses the term/],
   ["incorrect factor pair", (data) => { example(data, "C08").answer = [2, 5]; }, /C08@1\/en\/A.*picture or answer/],
@@ -155,19 +155,19 @@ const invalid: [string, (data: Inventory) => void, RegExp][] = [
   }, /C09@2\/en\/A.*incorrect product/],
   ["incorrect combined product", (data) => {
     example(data, "C10").answer = { product: 19, optionId: "no" };
-  }, /C10@1\/en\/A.*picture or answer/],
+  }, /C10@2\/en\/A.*picture or answer/],
   ["incorrect fit with correct product", (data) => {
     example(data, "C10").answer = { product: 18, optionId: "yes" };
-  }, /C10@1\/en\/A.*picture or answer/],
+  }, /C10@2\/en\/A.*picture or answer/],
   ["sum computed in a C12 prompt", (data) => {
     example(data, "C12").scenes = [{ kind: "digits", numeral: "203", sum: 5 }];
   }, /C12@1\/en\/A.*addition visibility/],
   ["C13 comparison changes the last digit", (data) => {
     example(data, "C13").scenes[1] = { kind: "digits", numeral: "145" };
-  }, /C13@1\/en\/A.*picture or answer/],
+  }, /C13@2\/en\/A.*picture or answer/],
   ["C15 recall shows an incorrect sum", (data) => {
     example(data, "C15").scenes = [{ kind: "digits", numeral: "401", sum: 6 }];
-  }, /C15@1\/en\/A.*incorrect sum/],
+  }, /C15@2\/en\/A.*incorrect sum/],
 ];
 
 test.each(invalid)("rejects an invalid inventory with %s", (_, mutate, expected) => {

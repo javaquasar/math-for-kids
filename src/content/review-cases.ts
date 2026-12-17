@@ -102,11 +102,8 @@ function variation(locale: Locale, card: Card, caseId: Example["id"], scenes: Sc
     item.question = reviewCopy(locale, "exactFitQuestion", { rows, columns, supply });
     item.answer = { product, optionId: exact ? "yes" : "no" };
     const values = { rows, columns, supply, product, spare };
-    if (caseId <= "F") item.reason = reviewCopy(locale, id, values);
-    else {
-      const result = missing ? "frameShortage" : spare ? "frameSpare" : "frameExact";
-      item.reason = reviewCopy(locale, "frameCapacity", values) + " " + reviewCopy(locale, result, values);
-    }
+    const result = missing ? "frameShortage" : spare ? "frameSpare" : "frameExact";
+    item.reason = reviewCopy(locale, "frameCapacity", values) + " " + reviewCopy(locale, result, values);
   } else if (a.kind === "digits") {
     const left = digits(Number(a.numeral));
     if (id === "C12" || id === "C15") {

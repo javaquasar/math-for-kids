@@ -129,6 +129,15 @@ For M2 use clean and returning profiles in English, Ukrainian and Russian. These
 | QA04, QA05, QA12 | Try the [Sharing predictions](../tests/e2e/lesson-contrast.spec.ts) in the lesson, after C04 and after completing P02. | Neither the choice of whether to stop nor the number of rounds alone earns positive feedback. Check each amount, loose count and announcement. |
 | QA05, QA09, QA12 | Check the [C14 and P03 follow-ups](../tests/e2e/m2-predictions.spec.ts) and [prediction logic](../tests/unit/m2-predictions.test.ts). | Require a reason and a counterexample for C14, and a count and reason for P03. Verify fresh tray selection, gap versus surplus, selected-language feedback, reload and unchanged receipts and review records. |
 
+## Term recall and instructions
+
+**M3 · QA03, QA05, QA09.** Inspect one complete edition at a time. Check C05 B against a full round on four plates. A correct C10 decision must account for both empty places and spare tiles. Try C13 ticket cases with each class alone, both and neither qualifying. Confirm that the question permits all four answers.
+
+- Check all [reviewed forms](../tests/unit/m3-terms.test.ts) on C06, C11 and C15 in each language. Include capitalization, repeated spaces and one final full stop. Reject extra punctuation, unrelated words and forms unique to another edition. Preserve prior help and earlier misses.
+- In the [packaged client](../tests/e2e/m3-terms.spec.ts), inspect the entry link, accessible prompt, field, picture, clue and feedback. Keep the requested term hidden until help or feedback supplies it. With an empty field or a numeral, check the local reminder, focus, unchanged draft, absence of a solution request and unchanged review history. Test a glossary return and a fresh independent answer separately.
+- Restore an earlier draft, reserved case and confirmed outcome. Verify the current wording, original attempt revision, assistance, exposure, language and due date. Include a pre-update worked result that still rules out independent credit.
+- Record finding a quantity, naming it and explaining a decision on [separate occasions](pilot-observation.md#record-separately-for-each-visit). Leave unavailable learner observations open.
+
 ## Review and recovery
 
 W11 covers QA10 and QA11. Use [the Stage 6 scenarios](spaced-repetition.md#acceptance-checks) as expected results. Capture the policy version, starting records, clock and time zone with each decision. Keep synthetic fixtures, local browser results and hosted checks distinct.

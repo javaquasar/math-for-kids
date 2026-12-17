@@ -115,7 +115,7 @@ test("Russian C11 recall remains independent after arranging the same rectangle 
 
   await page.getByRole("navigation").getByRole("link", { name: "Review", exact: true }).press("Enter");
   await chooseLanguage(page, "ru", "en");
-  await page.getByRole("link", { name: "11 Назови число в произведении", exact: true }).press("Enter");
+  await page.getByRole("link", { name: "11 Как называется каждое из чисел, которые мы перемножаем?", exact: true }).press("Enter");
   await expect(page.getByRole("heading", {
     name: "Как называется каждое из чисел, которые мы перемножаем?", level: 1, exact: true,
   })).toBeVisible();

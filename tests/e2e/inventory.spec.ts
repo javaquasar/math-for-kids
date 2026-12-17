@@ -309,17 +309,17 @@ test("C12 hides the sum while C15 shows the sum and hides its name", async ({ pa
     expect(text).toMatch(addition401);
     expect(text).toMatch(sum);
     expect(text).not.toMatch(digitSum);
-    expect(text).not.toContain("The first word names one symbol in a number.");
+    expect(text).not.toContain("Look at the plus signs. What is being added to get the result?");
   }
   await noHorizontalOverflow(page);
   await word.fill("5");
   await button(page, "Check").press("Enter");
-  await expect(page.getByRole("alert")).toHaveText("The number is shown. What is its name?");
+  await expect(page.getByRole("alert")).toHaveText("Type a word or phrase.");
   await expect(word).toBeFocused();
   await promptOnly(page);
   await button(page, "Get a hint").press("Enter");
   await expect(button(page, "Hide hint")).toBeVisible();
-  await expect(page.getByText("The first word names one symbol in a number.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Look at the plus signs. What is being added to get the result?", { exact: false })).toBeVisible();
   for (const text of await learnerText(page)) expect(text).not.toMatch(digitSum);
   await word.fill(" DIGIT   SUM ");
   await button(page, "Check").press("Enter");

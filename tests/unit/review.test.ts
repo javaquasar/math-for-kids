@@ -484,18 +484,18 @@ describe("Lesson-scoped review rounds", () => {
   });
 });
 
-it("keeps a C11 recall seat across the clue change only in the same edition", () => {
+it("keeps a C11 recall seat across the wording changes only in the same edition", () => {
   const old = card("C11", "E");
-  const latest = { ...old, revision: 2 };
+  const latest = { ...old, revision: 3 };
   const state = reserveReview(startRound(emptyReview(), "clue"), choice(old));
   const active = queue(state, [latest], "12-17").active;
   expect(active).toEqual(state.round?.active);
   const event = { clock: day("12-17"), roundId: "clue", position: active!.position, eventId: "word", outcome: "independent" } as const;
-  for (const wrong of [{ revision: 3 }, { caseId: "B" }, { checkId: "other" }, { equivalenceId: "C11-C" }, { locale: "ru" }]) {
+  for (const wrong of [{ revision: 4 }, { caseId: "B" }, { checkId: "other" }, { equivalenceId: "C11-C" }, { locale: "ru" }]) {
     expect(applyReview(state, { ...event, case: { ...latest, ...wrong } as ReviewCase }).status).toBe("stale");
   }
   const saved = applyReview(state, { ...event, case: latest });
-  expect(saved.decision?.submission.case.revision).toBe(2);
+  expect(saved.decision?.submission.case.revision).toBe(3);
   expect(applyReview(saved.state, { ...event, case: old }).status).toBe("duplicate");
   expect(saved.state.skills["vocabulary.factor/uk"].attempts).toBe(1);
 });

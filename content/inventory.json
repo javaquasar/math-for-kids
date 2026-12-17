@@ -332,6 +332,7 @@
     },
     {
       "id": "C05",
+      "revision": 2,
       "lesson": "sharing",
       "pattern": "Method",
       "skill": "division.find-remainder",
@@ -372,8 +373,8 @@
             }
           ],
           "choices": [],
-          "clue": "Make groups of four. Can you use every orange?",
-          "reason": "Three rounds use all 12 oranges. No oranges are left outside, so the answer is 0.",
+          "clue": "Give one orange to each plate in every full round. Can you use every orange?",
+          "reason": "Three full rounds use all 12 oranges. Each plate has three oranges, and none are left outside, so the answer is 0.",
           "answer": 0
         }
       ]
@@ -620,6 +621,7 @@
     },
     {
       "id": "C10",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Method",
       "skill": "factors.verify-pair",
@@ -651,8 +653,8 @@
               "label": "No"
             }
           ],
-          "clue": "Multiply the rows by the places in one row. Compare that number with your supply.",
-          "reason": "Three rows of 6 have 18 places. One of the 19 tiles stays outside, so the fit is not exact.",
+          "clue": "Multiply the rows by the places in one row. Compare that number with your supply. An exact fit leaves no empty places and no spare tiles.",
+          "reason": "Three rows of 6 have 18 places. Every place has one tile. One of the 19 tiles stays outside, so the fit is not exact.",
           "answer": {
             "product": 18,
             "optionId": "no"
@@ -680,8 +682,8 @@
               "label": "No"
             }
           ],
-          "clue": "Compare all the places with the available tiles. There must be no gaps or spares.",
-          "reason": "Four rows of 5 have 20 places. All 20 tiles fit, with no gaps or spare tiles.",
+          "clue": "Compare all the places with the available tiles. An exact fit leaves no empty places and no spare tiles.",
+          "reason": "Four rows of 5 have 20 places. All 20 tiles fit, with no empty places or spare tiles.",
           "answer": {
             "product": 20,
             "optionId": "yes"
@@ -691,11 +693,11 @@
     },
     {
       "id": "C11",
-      "revision": 2,
+      "revision": 3,
       "lesson": "arrays",
       "pattern": "Term recall",
       "skill": "vocabulary.factor",
-      "label": "Name a side",
+      "label": "What do we call each number we multiply?",
       "method": "term",
       "links": [
         "Factor"
@@ -789,6 +791,7 @@
     },
     {
       "id": "C13",
+      "revision": 2,
       "lesson": "digits",
       "pattern": "Rule",
       "skill": "multiple-of-three.explain-test",
@@ -943,6 +946,7 @@
     },
     {
       "id": "C15",
+      "revision": 2,
       "lesson": "digits",
       "pattern": "Term recall",
       "skill": "vocabulary.digit-sum",
@@ -964,7 +968,7 @@
             }
           ],
           "choices": [],
-          "clue": "The first word names one symbol in a number. The second names the result of adding.",
+          "clue": "Look at the plus signs. What is being added to get the result?",
           "reason": "The digit sum is the result of adding every digit. The digit sum of 401 is 5.",
           "answer": [
             "digit sum",

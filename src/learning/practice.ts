@@ -45,17 +45,17 @@ function isFitOption(prompt: Prompt, id: string) {
   return (id === "yes" || id === "no") && isOption(prompt, id);
 }
 
+// A learner may count the objects first. Ask for the name without grading a number.
+const numeral = /^[+−-]?(?:\p{Nd}+(?:[.,]\p{Nd}*)?|[.,]\p{Nd}+)$/u;
+
 export function validateDraft(method: Method, draft: Draft, prompt: Prompt): Validation | null {
   const text = draft.text.trim();
   switch (method) {
     case "choice":
       return isOption(prompt, draft.choice) ? null : { field: "choice", message: "Choose an answer first." };
-    case "term": {
-      if (!text) return { field: "text", message: "Type a word or phrase." };
-      const showsNumber = prompt.scenes.some((scene) => scene.kind === "digits" && scene.sum !== undefined);
-      return showsNumber && Number.isFinite(Number(text))
-        ? { field: "text", message: "The number is shown. What is its name?" } : null;
-    }
+    case "term":
+      return !text || numeral.test(text.replace(/\s+/g, ""))
+        ? { field: "text", message: "Type a word or phrase." } : null;
     case "pair":
       if (!/^[1-6]$/.test(draft.first)) return { field: "first", message: "Choose the first side length." };
       if (!/^[1-6]$/.test(draft.second)) return { field: "second", message: "Choose the second side length." };
@@ -98,7 +98,10 @@ function evaluate({ cardId, method, draft, locale, prompt }: GradeInput, answer:
       if (!Array.isArray(answer) || !answer.length || !answer.every((form) => typeof form === "string")) return null;
       const forms = answer.map((form) => normalizeTerm(form, locale));
       if (forms.includes("")) return null;
-      return { correct: forms.includes(normalizeTerm(draft.text, locale)) };
+      // Only a single sentence-ending full stop is optional. Leave the reviewed forms intact.
+      const response = normalizeTerm(draft.text, locale);
+      const word = response.endsWith(".") ? response.slice(0, -1).trimEnd() : response;
+      return { correct: forms.includes(word) };
     }
     case "pair": {
       if (!Array.isArray(answer) || answer.length !== 2 ||

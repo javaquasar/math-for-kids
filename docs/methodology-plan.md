@@ -2,7 +2,7 @@
 
 **Plan · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
 
-**M1 was published through [PR 21](https://github.com/javaquasar/math-for-kids/pull/21).** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2 is implemented locally. M3–M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
+**M1 was published through [PR 21](https://github.com/javaquasar/math-for-kids/pull/21).** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2 was published through [PR 22](https://github.com/javaquasar/math-for-kids/pull/22). M3 is implemented locally. Learner observation remains open. M4 and M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
 
 ## The learning sequence to test
 
@@ -53,8 +53,8 @@ Preserve case IDs, previous delivery orders for active drafts, selected language
 
 1. Clarify rounds versus amounts on a plate in C05 B. Explain both conditions for exact fit in C10. Use a question about each class in C13 so no singular answer is implied.
 2. For C11, ask for a name rather than a side length. For C15, use an order-neutral clue. Check the question, progress link, accessible name, glossary return and feedback for premature disclosure.
-3. Propose a common format reminder for numeric-only entries on C06, C11 and C15. Decide whether one final full stop should be ignored for a reviewed form. Test a valid phrase, extra whitespace, case, punctuation, an unrelated word, a word from another edition and an empty response. Preserve language isolation. Never infer a translation from the answer.
-4. Ask a learner to locate a quantity, name it and explain a decision on separate occasions. If a cue supplied the word, keep the attempt supported. Record the three results separately.
+3. Use the same [format policy](learning-cards.md#response-rules) on C06, C11 and C15. Request a word or phrase for empty or numeric entries. Accept a single trailing full stop because it ends a sentence without changing the term. Test a valid phrase, extra whitespace, case, punctuation, an unrelated word, a word from another edition and an empty response. Preserve language isolation. Never infer a translation from the answer.
+4. Ask a learner to locate a quantity, name it and explain a decision on separate occasions. If a cue supplied the word, keep the attempt supported. Record the three results separately on the [private observation sheet](pilot-observation.md#record-separately-for-each-visit). The [technical checks](quality-assurance.md#term-recall-and-instructions) cannot establish learner understanding.
 
 **Exit.** All nine term-card and edition combinations follow the reviewed format policy. No format reminder adds a miss, changes a date or supplies the term. Wrong concepts still receive truthful feedback.
 
