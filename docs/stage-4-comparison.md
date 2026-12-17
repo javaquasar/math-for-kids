@@ -1,6 +1,6 @@
 # Stage 4 · When the answer changes
 
-This local candidate follows [Stage 3 on Pages](pilot-readiness.md#stage-3-publication) at `d1bbdc3`. It addresses [A9 and A10](experience-audit.md#teaching-and-assessment). The aim is to see whether a learner can distinguish similar situations. A browser test can verify the response and explanation. Establishing what children understand still needs observation.
+This report records the local comparison against [Stage 3](pilot-readiness.md#stage-3-publication) at `d1bbdc3`. The [Stage 4 publication record](pilot-readiness.md#stage-4-publication) covers the release at `37ee117`. It addresses [A9 and A10](experience-audit.md#teaching-and-assessment). The aim is to see whether a learner can distinguish similar situations. A browser test can verify the response and explanation. Establishing what children understand still needs observation.
 
 ## Three activities without a score
 

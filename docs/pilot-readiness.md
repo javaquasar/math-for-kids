@@ -1,8 +1,10 @@
 # W14 pilot readiness
 
-**16 December 2026 · Gather missing evidence before expanding the curriculum.** The [public preview](https://javaquasar.github.io/math-for-kids/) is available. The [learner pilot](quality-assurance.md#pilot-review) remains open. Use the [two-visit observation sheet](pilot-observation.md) for private notes.
+**17 December 2026 · Gather missing evidence before expanding the curriculum.** See the [current candidate](#stage-4-publication) and [Stage 5 decision](stage-5-evidence.md). The [public preview](https://javaquasar.github.io/math-for-kids/) is available. The [learner pilot](quality-assurance.md#pilot-review) remains open. Use the [two-visit observation sheet](pilot-observation.md) for private notes.
 
 ## Candidate and delivery
+
+This baseline records the W13 candidate at the start of W14 on 16 December 2026.
 
 | Check | Evidence |
 | --- | --- |
@@ -53,7 +55,21 @@ On 17 December 2026, [PR #18](https://github.com/javaquasar/math-for-kids/pull/1
 | Verified client SHA-256 | `3ca498ee2cb3c8525c5618e506dda6f6404bcb9532bfdb492f4db6e875672d7b` (987 files) |
 | Hosted check | Smoke passed at `2026-12-17T10:10:59.258Z`. An independent request for `revision.txt` returned HTTP 200 and the same SHA at `10:11:38.040Z`. |
 
-The pilot decision remains open. The [Stage 4 checks](quality-assurance.md#stage-4-contrast-checks) apply to a separate local candidate.
+The pilot decision remains open. See the [next publication](#stage-4-publication) for the contrast cases.
+
+## Stage 4 publication
+
+On 17 December 2026, [PR #19](https://github.com/javaquasar/math-for-kids/pull/19) delivered the [teaching comparisons](stage-4-comparison.md). [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/50031892605) passed. The merge preserved the tree of `a4d96f8`. [Main verification](https://github.com/javaquasar/math-for-kids/actions/runs/50032747756) passed 2,175 unit tests and 286 Chromium checks before upload.
+
+| Publication record | Verified value |
+| --- | --- |
+| Main and served revision | [`37ee11737d464a73f5dde0fdcc39e445072d9ec5`](https://github.com/javaquasar/math-for-kids/commit/37ee11737d464a73f5dde0fdcc39e445072d9ec5) |
+| Pages artifact | [17104758230](https://github.com/javaquasar/math-for-kids/actions/runs/50032747756/artifacts/17104758230) |
+| Archive SHA-256 | `ee2e73dcf19dc0e564fd09bf787ee27798a1aefb846341eead6f6d2d5d999a6c` matched the downloaded ZIP. |
+| Verified client SHA-256 | `19b3470b33eda373af9307a5abfc30ccc44a00f005189a35a85b5a4f901d75ab` (1,050 files) |
+| Hosted check | Deployment completed at 10:38:51 UTC. Smoke passed at 10:39:07 UTC. An independent [revision request](https://javaquasar.github.io/math-for-kids/revision.txt) returned HTTP 200 and the full merge SHA at 10:39:43 UTC. |
+
+Use the [Stage 5 evidence and decision record](stage-5-evidence.md) for this candidate. The original W14 recovery rehearsal and findings below describe the earlier build.
 
 ## Isolated recovery
 

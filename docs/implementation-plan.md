@@ -16,7 +16,9 @@ Keep the nine milestone numbers stable. They group product capabilities. The [im
 
 The [W14 experience audit](experience-audit.md) records reproducible issues and design hypotheses. [Stage 1](pilot-readiness.md#stage-1-publication), [Stage 2](pilot-readiness.md#stage-2-publication) and [Stage 3](pilot-readiness.md#stage-3-publication) reached Pages. The [local Chromium comparison](stage-3-comparison.md) preserves the Stage 3 measurements.
 
-The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) adds teaching examples and seven scored cases within the existing 15 skills. Run the [contrast checks](quality-assurance.md#stage-4-contrast-checks) in each language. Physical phone, screen-reader, editorial and learner checks remain open. Keep the existing nine milestones and the separate import decision.
+[Stage 4 reached Pages](pilot-readiness.md#stage-4-publication) with teaching examples and seven scored cases within the existing 15 skills. Run the [contrast checks](quality-assurance.md#stage-4-contrast-checks) in each language.
+
+[Stage 5](improvement-plan.md#5-decide-with-learners) prepares the two visits and tracks [verification and gaps](stage-5-evidence.md). QA13 B remains open. Record evidence separately for finding a quantity, recalling its name and explaining a rule. Physical device, assistive technology and editorial reviews also remain open. Keep the existing nine milestones and the separate import decision.
 
 The following design work can proceed independently of implementation. Collection material remains outside the repository. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
