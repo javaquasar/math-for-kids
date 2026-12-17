@@ -1,3 +1,4 @@
+import { generateRound } from "./divisibility-generation";
 import { divisors, matchesEvery, throughNextMultiple, type Divisor } from "../math/divisibility";
 
 export const topics: readonly (readonly Divisor[])[] = [
@@ -5,6 +6,7 @@ export const topics: readonly (readonly Divisor[])[] = [
 ];
 export const modes = ["decide", "pick", "one", "all", "add"] as const;
 export type Mode = typeof modes[number];
+export type Level = 1 | 2 | 3;
 export const roundSize = 6;
 export type Exercise = {
   id: string; ds: readonly Divisor[]; mode: Mode; prompt: string; options: number[];
@@ -62,4 +64,15 @@ export function exercise(ds: readonly Divisor[], mode: Mode, index: number): Exe
   const slots = mode === "one" ? [3] : [[3], [2], [0], [1, 3], [0, 1], [2, 3]][index];
   return { id, ds, mode, prompt: mask(start + (mode === "one" ? 570 : 780) + seed, ds, slots),
     options: digitOptions };
+}
+
+
+export function generateExercise(ds: readonly Divisor[], mode: Mode, index: number, level: Level, seed: number): Exercise {
+  if (!topics.some(topic => topic.length === ds.length && topic.every((divisor, i) => divisor === ds[i])) ||
+    !modes.includes(mode) || !Number.isInteger(index) || index < 0 || index >= roundSize ||
+    ![1, 2, 3].includes(level) || !Number.isSafeInteger(seed) || seed < 1 || seed > 2147483647) {
+    throw new RangeError("Unknown seeded divisibility exercise");
+  }
+  const id = ["v2", ds.join("-"), mode, level, seed, index].join("/");
+  return { id, ds, mode, ...generateRound(ds, mode, level, seed, roundSize)[index] };
 }

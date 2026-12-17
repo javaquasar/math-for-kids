@@ -87,7 +87,9 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 ## Additional practice within the pilot
 
-The owner selected digit construction and simultaneous divisibility tests for optional [practice](problem-practice.md#divisibility-practice). Keep one valid completion separate from a complete set. Only the supplied digit is checked. A correct set alone does not demonstrate a proof of completeness. Record any prior exposure in M5. This extension leaves the M6 topic decision open.
+**D1 · Vary the decisions.** In [divisibility practice](problem-practice.md#divisibility-practice), a learner could use position to predict how many answers to select or how much to add. Vary these outcomes across rounds. Increase the reasoning required by moving a missing digit, linking two places or offering numbers that pass only part of a combined test. Accept any valid digit when one is requested. Check the entire set when all are requested. Finding that set alone gives no evidence that the learner can explain why it is complete.
+
+**D2 · Explain one test at a time.** Let the learner inspect why a rule works, follow a worked example and predict an outcome on a different number. For a group, return to the original exercise with every condition still in force. A prediction after a demonstration is guided practice. Observe transfer on unseen work and record prior help in [M5](m5-session-review.md). The M6 topic decision remains open.
 
 ## M6 · Future curriculum options
 

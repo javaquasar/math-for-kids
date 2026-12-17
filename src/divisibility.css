@@ -30,9 +30,29 @@
 .dv-icon b:last-child { rotate: 10deg; background: #dcf5e9; color: #126950; }
 .dv { max-width: 48rem; margin-inline: auto; }
 .dv .journey-title { margin-block: .5rem 1.2rem; }
-.dv-selectors { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.dv-selectors label, .dv-add { min-width: 0; font-weight: 800; display: grid; gap: .35rem; }
-.dv-selectors select { min-width: 0; width: 100%; font-size: 1rem; text-overflow: ellipsis; }
+.dv-settings { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: .75rem; }
+.dv-selectors { display: contents; }
+@media (max-width: 43rem) {
+  .dv-settings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+}
+.dv-settings label, .dv-add { min-width: 0; font-weight: 800; display: grid; gap: .35rem; }
+.dv-settings label { container-type: inline-size; }
+.dv-field { min-width: 0; display: grid; }
+.dv-field > span { display: none; }
+@container (max-width: 13rem) {
+  .dv-field > * { grid-area: 1 / 1; }
+  .dv-field select { opacity: 0; height: 100%; }
+  .dv-field > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .3rem;
+    pointer-events: none;
+  }
+  .dv-field > span::after { content: "⌄"; }
+  .dv-field select:focus-visible + span { outline: 3px solid var(--workbook-focus); outline-offset: 2px; }
+}
+.dv-settings select { min-width: 0; width: 100%; font-size: 1rem; text-overflow: ellipsis; }
 .dv-steps, .dv-nav, .dv-actions {
   display: flex;
   align-items: center;
@@ -55,7 +75,7 @@
   place-items: center;
   width: min(18%, 1.35em);
   min-height: 1.55em;
-  font-size: clamp(1.875rem, 9vw, 3.2rem);
+  font-size: min(9.5vw, 3.2rem);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   background: var(--workbook-paper);
@@ -104,3 +124,105 @@
 .dv-fail { color: var(--workbook-leftover-ink); background: var(--workbook-leftover); }
 .dv-task .dv-choices .wb-button:disabled { opacity: 1; cursor: default; }
 .dv-task .dv-choices .wb-button:disabled[aria-pressed=false] { color: var(--workbook-muted); border-color: #bac4d3; }
+
+.dv { overflow-wrap: anywhere; }
+.dv-tools, .dv-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-top: .9rem;
+}
+.dv-tools #dv-learn {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-right: auto;
+  background: #e6f5f0;
+  color: #155d50;
+  border-color: #9dcfc0;
+}
+.dv-tools #dv-learn:hover { background: #d3ede6; }
+.dv-tools svg { flex: none; }
+.dv-saved { margin: .4rem 0 0; color: var(--workbook-muted); }
+.dv-lesson {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 1rem;
+  padding: clamp(.6rem, 2.5vw, 1.4rem);
+  border: 1px solid #abd7cb;
+  background: #f0faf6;
+  border-radius: 1.3rem;
+  line-height: 1.5;
+  gap: .9rem;
+}
+.dv-lesson > *, .dv-tools > *, .dv-members > * { max-width: 100%; min-width: 0; }
+.dv-lesson h2, .dv-lesson h3 { margin: 0; line-height: 1.25; }
+.dv-lesson h2 { color: #155d50; font-size: 1.4rem; }
+.dv-lesson h2 span { white-space: nowrap; }
+.dv-lesson h3 { font-size: 1.2rem; }
+.dv-lesson :is(h2,h3):focus-visible { outline: 3px solid var(--workbook-focus); }
+.dv-members { justify-content: center; margin: 0; }
+.dv-lesson .wb-button[aria-pressed=true] {
+  background: var(--workbook-action);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.dv-lesson .dv-rule { margin: 0; font-weight: 700; }
+.dv-proof, .dv-predict, .dv-example { width: 100%; }
+.dv-proof p { text-align: left; margin: 1rem auto 0; max-width: 55ch; }
+.dv-diagram {
+  background: radial-gradient(#bed9e34f 1px, transparent 1.2px) 0 0 / 14px 14px, white;
+  border: 1px solid #c9e5e0;
+  border-radius: 1rem;
+  padding: .9rem min(.8rem, 2vw);
+}
+.dv-proof-number {
+  display: flex;
+  justify-content: center;
+  font-size: min(2.35rem, 10vw);
+  font-weight: 900;
+  gap: .16em;
+}
+.dv-proof-number span {
+  width: 1.38em;
+  border-radius: .26em;
+  color: #394297;
+  background: #ebeeff;
+  border-bottom: .12em solid #bec5fa;
+}
+.dv-proof-number span[data-marked=true] {
+  color: #714206;
+  background: #fff1c8;
+  border-color: #efbf62;
+}
+.dv-proof-number:is([data-kind=ending], [data-kind=seven]) span[data-marked=true] {
+  text-decoration: underline;
+  text-underline-offset: .08em;
+}
+.dv-proof-number small { display: block; font-size: .58em; line-height: 1.2; }
+.dv-steps-math {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.dv-steps-math b {
+  color: #155d50;
+  border-radius: .6rem;
+  background: #e6f5f0;
+  padding: .35rem .55rem;
+  font-variant-numeric: tabular-nums;
+}
+.dv-seven { flex-direction: column; }
+.dv-example, .dv-predict { background: white; border-radius: .9rem; padding: .9rem; }
+.dv-example, .dv-outcome { text-align: left; }
+.dv-example > strong { display: block; margin-top: .7rem; }
+.dv-predict-number { display: block; font-size: 1.8rem; letter-spacing: .12em; margin-top: .6rem; }
+.dv-predict .wb-button { min-width: min(100%, 6rem); max-width: 100%; }
+.dv-outcome { margin: 1rem auto; border-top: 1px solid #c9e5e0; padding-top: 1rem; }

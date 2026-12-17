@@ -34,7 +34,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
-Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson for five extra exercise types. These exercises do not change scheduled reviews.
+**D1 and D2 · Local development.** Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. To explore a rule, open its explanation, predict the result on another number and return to your exercise. Free practice leaves scheduled reviews unchanged.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
