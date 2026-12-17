@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { base } from "../site.mjs";
 import { useLanguage } from "./language";
@@ -24,21 +24,27 @@ export function useQueue() {
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | null>(null);
   const [, refresh] = useState(0);
-  useEffect(() => {
+  // Retire the previous screen's request before the new screen can accept input.
+  useLayoutEffect(() => {
     setBusy(false);
     setUnavailable([]);
+    return () => {
+      pending.current?.abort();
+      pending.current = null;
+    };
+  }, [location.key, locale]);
+
+  useEffect(() => {
     const update = () => refresh(n => n + 1);
     window.addEventListener("focus", update);
     document.addEventListener("visibilitychange", update);
     const timer = window.setInterval(update, 60000);
     return () => {
-      pending.current?.abort();
-      pending.current = null;
       window.removeEventListener("focus", update);
       document.removeEventListener("visibilitychange", update);
       clearInterval(timer);
     };
-  }, [location.key, locale]);
+  }, []);
 
   function casesFor(old: Profile) {
     return catalog(workbook, old).map(item => unavailable.includes(item.cardId) ? { ...item, available: false } : item);
