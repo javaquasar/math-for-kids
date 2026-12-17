@@ -28,8 +28,8 @@ export function restoreWorkedResults(state: ReviewState, slices: Readonly<Record
     const identity = cardId + "-" + "ABCDEF"[Number(index)];
     const item = reviewedWorkedCase(identity, locale);
     const solution = fields(run.solution);
-    // C07 and C11 changed wording. Accept a prior review revision only with the same rendered geometry.
-    const earlier = run.revision === 1 && (cardId === "C07" || cardId === "C11");
+    // The reviewed wording and layout revisions preserve the values in worked views.
+    const earlier = run.revision === 1 && item.revision === 2;
     const saved = earlier ? { ...item, revision: 1 } : item;
     if (!hasRecordedExposure(state, saved) || run.revision !== saved.revision || run.check !== item.checkId || run.identity !== identity ||
       solution.checkId !== item.checkId || solution.skillId !== item.skillId || solution.scope !== item.scope ||

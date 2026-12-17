@@ -160,7 +160,7 @@ Exercise upgrades using **synthetic schema 1** records, including a pending subm
 
 ## Practice edition upgrade
 
-The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. Only C07 overrides it with revision 2. Its claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
+The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. C01, C07, C09 and C11 use revision 2. For C07 the claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
 
 Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/review-catalog.ts) is independent of those indices. A W14 run already at C or D finishes that part in the old order. A retry or language switch retains its place. Only the matching locale restores the selected option.
 
@@ -169,6 +169,14 @@ Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/r
 ### Stage 4 compatibility
 
 C11 advances from revision 1 to 2 in all three editions. The English A, C and E clues now use multiplication. Restore a revision 1 term draft only for the same learner, locale, C11 check, case and equivalence group. Preserve the typed word, assistance, exposure and reserved round position. Discard the cached old clue and load the current wording on request. The upgrade creates no attempt. Preserve the original revision, locale and event ID on past attempts and pending writes.
+
+### M2 delivery and saved answers
+
+The [delivery version](../src/review-catalog.ts) is independent of the content revision. Version 3 starts new runs in the [early contrast order](learning-cards.md#early-contrasts). Keep canonical indices in saved keys. Retain the previous version through retry, language changes and continuation. A version 2 C10 run goes from B to D. A version 2 C13 run goes from A to B. Preserve the existing unversioned C → D → E continuation. A reservation still selects its original case. A new review choice uses the current presentation rank and the unchanged eligibility policy.
+
+C01 changes region placement and C09 changes the wording of alternatives. For matching revision 1 drafts, accept an empty choice or the same semantic option IDs (`loose` and `plates`, or `p` and `q`). Keep prior help, disclosures, event revisions and due dates. The old C09 B and D calculations still protect C10 B and F.
+
+Store optional comparison work by active edition. Keep the lesson, C04 and P02 sharing views separate. A previous single prediction cannot supply two decisions, so start a new sharing view without interpreting the old choice. Retain the child's C14 reason and P03 tray draft across a return. Keep model exposure separate from scored evidence. No database or scheduling version change is required.
 
 Append C10 G–I and C13 G–J after the existing canonical cases. Each addition has its own equivalence group shared across reviewed translations. Keep all earlier case indices and decisions, including the C07 compatibility rule above. P03 A and B still reuse `C10-A` and `C10-B` respectively. A new picture, a changed clue or a different delivery route cannot make an exposed case fresh.
 

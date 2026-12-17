@@ -30,12 +30,16 @@ async function reachContrast(page: Page, locale: string, card: "C10" | "C13", an
   await page.addInitScript(active => localStorage.setItem("math-for-kids.language", active), locale);
   await page.goto(`review/${card}/`);
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
-  for (let earlier = 0; earlier < 6; earlier++) {
+  await revealAndAdvance(page, another, card === "C10" ? 2 : 1);
+  expect(await outcomes(page)).toEqual([]);
+}
+
+async function revealAndAdvance(page: Page, another: string, count: number) {
+  for (let earlier = 0; earlier < count; earlier++) {
     await page.locator("#hint").press("Enter");
     await page.locator("#reveal").press("Enter");
     await page.getByRole("button", { name: another, exact: true }).press("Enter");
   }
-  expect(await outcomes(page)).toEqual([]);
 }
 
 function outcomes(page: Page) {
@@ -61,7 +65,7 @@ const choice = (page: Page, id: string) => page.locator(`main input[type="radio"
 test.use({ viewport: { width: 360, height: 744 }, reducedMotion: "reduce" });
 
 for (const [locale, copy] of Object.entries(editions)) {
-  test(`C10 ${locale} checks all three fit boundaries after the original cases`, async ({ page }) => {
+  test(`C10 ${locale} checks all three fit boundaries along the new order`, async ({ page }) => {
     await reachContrast(page, locale, "C10", copy.another);
     const main = page.getByRole("main");
     const prompt = main.locator('[data-scene="frame"]');
@@ -91,6 +95,7 @@ for (const [locale, copy] of Object.entries(editions)) {
       expected.push(["C10", id, locale, "independent"]);
       expect(await outcomes(page)).toEqual(expected);
       if (id !== "I") await page.getByRole("button", { name: copy.another, exact: true }).press("Enter");
+      if (id === "G") await revealAndAdvance(page, copy.another, 4); // D, C, E, F
     }
     await page.reload();
     await expect(heading(page, copy.correct)).toBeVisible();
@@ -128,6 +133,7 @@ for (const [locale, copy] of Object.entries(editions)) {
       expected.push(["C13", id, locale, "independent"]);
       expect(await outcomes(page)).toEqual(expected);
       if (id !== "J") await page.getByRole("button", { name: copy.another, exact: true }).press("Enter");
+      if (id === "H") await revealAndAdvance(page, copy.another, 5); // B, C, D, E, F
     }
     await page.reload();
     await expect(heading(page, copy.correct)).toBeVisible();

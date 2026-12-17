@@ -128,6 +128,7 @@
   "cards": [
     {
       "id": "C01",
+      "revision": 2,
       "lesson": "sharing",
       "pattern": "Term",
       "skill": "division.recognize-remainder",
@@ -553,6 +554,7 @@
     },
     {
       "id": "C09",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Comparison",
       "skill": "factors.distinguish-multiple",
@@ -579,7 +581,7 @@
           "choices": [
             {
               "id": "q",
-              "label": "21 — множник числа 3, а 3 кратне 21."
+              "label": "3 кратне 21, а 21 — множник числа 3."
             },
             {
               "id": "p",
@@ -609,7 +611,7 @@
             },
             {
               "id": "p",
-              "label": "5 кратне 20, а 20 — множник числа 5."
+              "label": "20 — множник числа 5, а 5 кратне 20."
             }
           ],
           "clue": "Більше число показує, скільки всього предметів у всіх групах.",

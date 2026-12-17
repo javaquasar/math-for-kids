@@ -1,5 +1,5 @@
 import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
-import { hintTerms, nextPracticeIndex, reviewCase } from "./review-catalog";
+import { currentDelivery, hintTerms, nextPracticeCase, practiceEntry, reviewCase, type PracticeDelivery } from "./review-catalog";
 import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
 import { isRecent, recordCue, recordExposure, studyClock, repeatReview } from "./learning/review";
 import { useLanguage } from "./language";
@@ -17,7 +17,7 @@ type Run = {
   index: number;
   guided?: boolean;
   revision?: number;
-  deliveryVersion?: 2;
+  deliveryVersion?: PracticeDelivery;
   identity?: string;
   check?: string;
   phase: "prompt" | "miss" | "explanation";
@@ -38,11 +38,11 @@ type Run = {
 };
 type State = Record<string, Run>;
 export const initialRun: Run = {
-  index: 0, deliveryVersion: 2, phase: "prompt", draft: emptyDraft, helped: false, exposed: false,
+  index: 0, deliveryVersion: currentDelivery, phase: "prompt", draft: emptyDraft, helped: false, exposed: false,
   marks: [], attempts: [], clueOpen: false, replay: false,
 };
 type Action =
-  | { type: "start"; supported?: boolean }
+  | { type: "start"; freshEntry?: boolean; supported?: boolean }
   | { type: "choose" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
   | { type: "mark"; position?: number }
   | { type: "work"; initial: Work; change: Move | { type: "reset" } }
@@ -52,7 +52,7 @@ type Action =
   | { type: "check"; solution: Solution; prompt: Prompt; eventId: string; explored: boolean };
 
 type Event = { card: CardInfo; index: number; action: Action };
-function reduceRun(run: Run, card: CardInfo, action: Action): Run {
+function reduceRun(run: Run, card: CardInfo, action: Action, nextIndex?: number): Run {
   switch (action.type) {
     case "choose": return run;
     case "start": return action.supported && !run.guided ? { ...run, guided: true } : run;
@@ -80,10 +80,9 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
       ...initialRun, index: run.index, deliveryVersion: run.deliveryVersion, guided: run.guided, hinted: run.hinted, attempts: run.attempts, helped: run.helped, exposed: run.exposed, lookedUp: run.lookedUp,
     };
     case "next": {
-      const index = nextPracticeIndex(card, run.index, run.deliveryVersion);
-      if (run.phase !== "explanation" || index === undefined) return run;
-      const legacy = !run.deliveryVersion && run.index === 2;
-      return { ...initialRun, index, deliveryVersion: legacy ? undefined : 2, attempts: run.attempts,
+      if (run.phase !== "explanation" || nextIndex === undefined) return run;
+      const deliveryVersion = run.deliveryVersion ?? (run.index === 2 ? undefined : 2);
+      return { ...initialRun, index: nextIndex, deliveryVersion, attempts: run.attempts,
         guided: card.method === "term" ? undefined : run.guided };
     }
     case "check": {
@@ -127,6 +126,11 @@ function compatible(book: Book, cards: CardInfo[]) {
         // The accepted word and its scope are unchanged. Reload the revised clue on request.
         const changed = ["C11-A", "C11-C", "C11-E"].includes(run.identity) && (!drafts || locale === "en");
         restored[key] = { ...run, revision: 2, ...(changed ? { clue: undefined, clueOpen: false } : {}) };
+      } else if (run.revision === 1 && card.revision === 2 && card.method === "choice" &&
+          ((id === "C01" && ["", "plates", "loose"].includes(run.draft.choice)) ||
+            (id === "C09" && ["", "p", "q"].includes(run.draft.choice)))) {
+        // Presentation changed, while the response IDs and worked result are still the same.
+        restored[key] = { ...run, revision: 2 };
       } else if (id === "C07" && card.method === "choice" && run.revision === 1 && card.revision === 2 &&
           ["", "yes", "no"].includes(run.draft.choice)) {
         // W14 stored the decision by ID. Keep the evidence, but reopen F's revised hint on demand.
@@ -150,7 +154,7 @@ function localRun(book: Book, id: string, locale: Locale, index: number) {
     helped: prior.helped || local.helped, exposed: prior.exposed || local.exposed };
 }
 
-function reducer(book: Book, { card, index, action }: Event): Book {
+function reducer(book: Book, { card, index, action }: Event, nextIndex?: number): Book {
   const { id, locale } = card;
   const prior = book.current[id];
   if (!prior && action.type === "consult") return book;
@@ -158,7 +162,8 @@ function reducer(book: Book, { card, index, action }: Event): Book {
   const cached = localRun(book, id, locale, index);
   const run = cached.revision && (cached.revision !== card.revision || cached.identity !== card.cases[index].equivalenceId)
     ? { ...initialRun, index } : cached;
-  const updated = reduceRun(run, card, action);
+  const updated = reduceRun(run, card, action, nextIndex);
+  if (action.type === "next" && updated === run) return book;
   const key = [locale, id, updated.index].join("/");
   if (action.type !== "choose" && action.type !== "next" && updated === run && book.drafts[key]?.revision === card.revision && !(action.type === "start" && run.guided)) return book;
   return { ...book, drafts: { ...book.drafts, [key]: updated },
@@ -186,7 +191,13 @@ export function PracticeSession({ children }: { children: ReactNode }) {
     let pending: Submission | undefined;
     agent.edit(old => {
       const current = compatible(readSlice(old, "practice", initialBook), workbook.inventory.cards);
-      const next = reducer(current, event);
+      const running = current.current[card.id];
+      const entry = action.type === "start" && action.freshEntry ? practiceEntry(card, workbook, old, running?.index) : undefined;
+      const selected: Event = entry
+        ? { card, index: entry.index, action: { type: "start", supported: entry.mode === "supported" } }
+        : event;
+      const nextIndex = action.type === "next" ? nextPracticeCase(card, index, running?.deliveryVersion, workbook, old) : undefined;
+      const next = reducer(current, selected, nextIndex);
       if (current === next) return old;
       const run = next.current[card.id];
       const item = reviewCase(card, run.index, workbook);

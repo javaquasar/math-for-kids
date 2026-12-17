@@ -8,6 +8,7 @@ type Regions = {
   selected: string | null;
   onSelect: (id: string) => void;
   disabled: boolean;
+  looseFirst?: boolean;
 };
 
 const cardWidth = 360;
@@ -38,6 +39,9 @@ function SharingFigure({ scene, regions, study }: {
     + (study ? " " + t("studyLoose", { count: outside }) : "");
   const perRow = 3;
   const loosePerRow = 8;
+  // Swap the two disjoint hit regions while preserving their labels and the spoken order.
+  const platesTop = regions?.looseFirst && !study ? 172 : 12;
+  const looseTop = regions?.looseFirst && !study ? 12 : 172;
 
   function region(id: "plates" | "loose") {
     if (!regions) return {};
@@ -61,12 +65,12 @@ function SharingFigure({ scene, regions, study }: {
           </g>
         </defs>
         <g {...region("plates")}>
-          <rect className="card-diagram-zone" x="12" y="12" width="336" height="148" rx="18" />
+          <rect className="card-diagram-zone" x="12" y={platesTop} width="336" height="148" rx="18" />
           {Array.from({ length: plates }, (_, index) => {
             const row = Math.floor(index / perRow);
             const rowLength = Math.min(perRow, plates - row * perRow);
             const x = cardWidth / 2 + (index % perRow - (rowLength - 1) / 2) * 102;
-            const y = plates <= perRow ? 85 : 51 + row * 69;
+            const y = platesTop + (plates <= perRow ? 73 : 39 + row * 69);
             return (
               <g key={index} transform={`translate(${x} ${y})`}>
                 <circle cy="3" r="31" fill="#bedbd0" />
@@ -78,12 +82,12 @@ function SharingFigure({ scene, regions, study }: {
           })}
         </g>
         <g {...region("loose")}>
-          <rect className="card-diagram-zone" x="12" y="172" width="336" height="148" rx="18" />
+          <rect className="card-diagram-zone" x="12" y={looseTop} width="336" height="148" rx="18" />
           {Array.from({ length: outside }, (_, index) => {
             const row = Math.floor(index / loosePerRow);
             const rowLength = Math.min(loosePerRow, outside - row * loosePerRow);
             const x = cardWidth / 2 + (index % loosePerRow - (rowLength - 1) / 2) * 30;
-            const y = outside <= loosePerRow ? 246 : 229 + row * 33;
+            const y = looseTop + (outside <= loosePerRow ? 74 : 57 + row * 33);
             return <use key={index} href={orange} x={x} y={y} />;
           })}
         </g>

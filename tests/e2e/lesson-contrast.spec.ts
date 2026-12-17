@@ -14,7 +14,8 @@ for (const locale of ["en", "uk", "ru"]) {
       const box = page.locator(".contrast");
       const toggle = box.locator(".contrast-toggle");
       const tabs = box.locator(".contrast-cases button");
-      const buttons = box.locator(".contrast-choices button");
+      const buttons = box.locator(".contrast-choices:not(.stop-choice) button");
+      const decision = box.locator(".stop-choice button");
       await toggle.tap();
       await expect(tabs).toHaveCount(choices.length);
       for (const [i, response] of choices.entries()) {
@@ -22,7 +23,14 @@ for (const locale of ["en", "uk", "ru"]) {
         const report = box.locator(".contrast-report");
         await expect(report).toHaveCount(0);
         const board = box.getByTestId("division-board");
-        if (lesson === "sharing") await expect(board).toHaveAttribute("data-loose", String([3, 4, 5, 8][i]));
+        if (lesson === "sharing") {
+          await expect(board).toHaveAttribute("data-loose", String([3, 4, 5, 8][i]));
+          await expect(buttons).toHaveCount(0);
+          await decision.nth(response === 0 ? 0 : 1).tap();
+          await expect(report).toHaveCount(0);
+          await expect(buttons).toHaveText(["0", "1", "2"]);
+          await expect(box.locator(".practice-equation")).toHaveCount(0);
+        }
         if (lesson === "arrays") await expect(box.locator('[data-scene="frame"]')).toBeVisible();
         if (lesson === "digits") await expect(box.locator(".card-diagram-equation strong")).toHaveText(i ? ["?", "?"] : ["?"]);
         await buttons.nth(response).tap();
@@ -39,12 +47,13 @@ for (const locale of ["en", "uk", "ru"]) {
           await expect(box.locator(".card-diagram-equation strong")).toHaveText([["14"], ["9", "12"], ["10", "11"], ["9", "10"]][i]);
         }
         await box.locator('[data-variant="quiet"]').press("Enter");
-        await expect(buttons.first()).toBeFocused();
+        await expect((lesson === "sharing" ? decision : buttons).first()).toBeFocused();
         await expect(report).toHaveCount(0);
       }
 
       await page.setViewportSize({ width: 320, height: 640 });
       await page.addStyleTag({ content: "html {font-size: 200% !important}" });
+      if (lesson === "sharing") await decision.last().press("Space");
       await buttons.last().press("Space");
       await expect(box.locator(".contrast-report")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

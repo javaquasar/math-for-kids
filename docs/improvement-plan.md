@@ -22,7 +22,7 @@ Keep all instructions, explanations, examples, diagrams, accessible names and fe
 
 **Stage 1 status.** The [packaged Chromium checks](quality-assurance.md#experience-regressions) cover all 18 C07 variants and four dialogs in each edition. Internal content review covers the three revised editions for development. Physical phone and screen-reader checks remain open. The original [audit](experience-audit.md) describes the W14 baseline.
 
-For new practice runs and fresh review candidates, C01, C07, C09 and C10 start with A → B → D → C → E → F. C07 requires Yes, No, No, Yes, Yes, No. The correct positions are 1, 2, 1, 1, 2, 2. Always choosing one position scores 3/6. Alternating Yes and No from Yes scores 4/6. The [compatibility rules](data-model.md#practice-edition-upgrade) preserve existing decisions.
+In the original Stage 1 delivery order, C01, C07, C09 and C10 start with A → B → D → C → E → F. The [M2 delivery order](learning-cards.md#early-contrasts) moves C10 G earlier on new runs. C07 requires Yes, No, No, Yes, Yes, No. The correct positions are 1, 2, 1, 1, 2, 2. Always choosing one position scores 3/6. Alternating Yes and No from Yes scores 4/6. The [compatibility rules](data-model.md#practice-edition-upgrade) preserve existing decisions.
 
 ### C07 · Check the reason behind the choice
 

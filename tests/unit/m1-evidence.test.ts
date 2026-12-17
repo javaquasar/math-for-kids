@@ -223,6 +223,21 @@ describe("worked totals and multiplication facts", () => {
     expect(caseAssistance(state, card("C03", "A")).exposed).toBe(true);
   });
 
+  it("recovers a revision-one C01 worked result without changing its language scope", () => {
+    const source = card("C01", "C", "uk");
+    const target = problem("P01", 0, "ru");
+    const entry = edition("uk").workbook.inventory.cards.find(card => card.id === "C01")!.cases[2];
+    const solution: Solution = JSON.parse(publication.steps[entry.solution.path]);
+    const old = { ...source, revision: 1 };
+    const prior = recordExposure(emptyReview(), { case: old, clock, exposed: true });
+    const run = { revision: 1, check: old.checkId, identity: old.equivalenceId, index: 2,
+      phase: "explanation", exposed: true, solution };
+    const recovered = restoreWorkedResults(prior, { practice: { drafts: { "uk/C01/2": run } } });
+    expect(caseAssistance(recovered, target).exposed).toBe(true);
+    expect(caseAssistance(recovered, source).exposed).toBe(true);
+    expect(caseAssistance(recovered, card("C01", "C", "en")).fresh).toBe(true);
+  });
+
   it("uses both factors and the product when recovering a worked C09 result", () => {
     for (const [sourceId, targetId] of [["B", "B"], ["D", "F"]] as const) {
       const source = card("C09", sourceId);
@@ -245,6 +260,9 @@ describe("worked totals and multiplication facts", () => {
         phase: "explanation", exposed: true, solution };
       const slices = (draft: unknown) => ({ practice: { drafts: { [`en/C09/${index}`]: draft } } });
       expect(caseAssistance(restoreWorkedResults(past, slices(run)), target).exposed).toBe(true);
+      const saved = { ...source, revision: 1 };
+      const prior = recordExposure(state, { case: saved, clock, exposed: true });
+      expect(caseAssistance(restoreWorkedResults(prior, slices({ ...run, revision: 1 })), target).exposed).toBe(true);
       const sameProduct = { kind: "fact", left: 2, right: fact.product / 2, product: fact.product };
       expect(caseAssistance(restoreWorkedResults(past, slices({ ...run, solution: { ...solution, scenes: [sameProduct] } })), target).fresh).toBe(true);
     }

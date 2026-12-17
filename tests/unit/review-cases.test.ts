@@ -92,7 +92,7 @@ test("direct and queued choices avoid fixed positions and perfect alternation", 
   const clock = studyClock("2026-12-17T10:00:00Z", "Europe/Malta");
   for (const resource of Object.values(resources)) {
     const { workbook }: Edition = JSON.parse(steps[resource.path]);
-    for (const card of workbook.inventory.cards.filter(c => ["C01", "C07", "C09", "C10"].includes(c.id))) {
+    for (const card of workbook.inventory.cards.filter(c => ["C01", "C07", "C09"].includes(c.id))) {
       const cases = card.cases.map((_, i) => reviewCase(card, i, workbook));
       let state = emptyReview();
       const positions = [];
@@ -110,6 +110,26 @@ test("direct and queued choices avoid fixed positions and perfect alternation", 
       }
       expect(positions, card.id).toEqual(card.id === "C07" ? [1, 2, 1, 1, 2, 2] : [2, 1, 1, 2, 2, 1]);
       if (card.id === "C07") expect(decisions).toEqual(["yes", "no", "no", "yes", "yes", "no"]);
+    }
+  }
+});
+
+
+test("ordered queues offer the complete contrast cases across the three editions", () => {
+  const { resources, steps } = editions();
+  const clock = studyClock("2026-12-17T10:00:00Z", "Europe/Malta");
+  for (const resource of Object.values(resources)) {
+    const { workbook }: Edition = JSON.parse(steps[resource.path]);
+    for (const [id, order] of [["C10", "ABGDCEFHI"], ["C13", "AGHBCDEFIJ"], ["C14", "ABDCEF"]]) {
+      const card = workbook.inventory.cards.find(item => item.id === id)!;
+      const choices = card.cases.map((_, index) => reviewCase(card, index, workbook));
+      let state = emptyReview();
+      for (const caseId of order) {
+        const [next] = buildQueue(state, choices, { clock, locale: card.locale }).choices;
+        expect(next.case.caseId, id).toBe(caseId);
+        state = recordExposure(state, { case: next.case, clock, exposed: true });
+      }
+      expect(buildQueue(state, choices, { clock, locale: card.locale }).choices).toHaveLength(0);
     }
   }
 });

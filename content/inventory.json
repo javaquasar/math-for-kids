@@ -128,6 +128,7 @@
   "cards": [
     {
       "id": "C01",
+      "revision": 2,
       "lesson": "sharing",
       "pattern": "Term",
       "skill": "division.recognize-remainder",
@@ -551,6 +552,7 @@
     },
     {
       "id": "C09",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Comparison",
       "skill": "factors.distinguish-multiple",
@@ -577,7 +579,7 @@
           "choices": [
             {
               "id": "q",
-              "label": "21 is a factor of 3 and 3 is a multiple of 21."
+              "label": "3 is a multiple of 21 and 21 is a factor of 3."
             },
             {
               "id": "p",
@@ -607,7 +609,7 @@
             },
             {
               "id": "p",
-              "label": "5 is a multiple of 20 and 20 is a factor of 5."
+              "label": "20 is a factor of 5 and 5 is a multiple of 20."
             }
           ],
           "clue": "The larger number counts all the groups together.",

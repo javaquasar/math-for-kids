@@ -1,3 +1,4 @@
+import { LessonContrast } from "./lesson-contrast";
 import { Step } from "./step";
 import { useLearner, useProgress } from "./learner";
 import { useLocation } from "react-router";
@@ -92,6 +93,7 @@ function Explanation({ solution }: { solution: Solution }) {
           {!reserved && state.caseId !== state.cases.at(-1)?.caseId && <Button onClick={next}>{t("Try another")}</Button>}
         </>}
       </div>
+      {!replay && <LessonContrast lesson="sharing" origin="C04" />}
     </div>
   );
 }

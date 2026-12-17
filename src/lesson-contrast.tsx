@@ -7,17 +7,20 @@ import { CardFigure } from "./ui/card-figure";
 import { DivisionBoard } from "./ui/division-board";
 import "./lesson-contrast.css";
 
-type View = { open: boolean; index: number; choice?: number };
+type View = { open: boolean; index: number; stop?: boolean; choice?: number };
 
-export function LessonContrast({ lesson }: { lesson: string }) {
+export function LessonContrast({ lesson, origin = "lesson" }: { lesson: string; origin?: string }) {
   const { t, locale } = useLanguage();
   const id = useId();
   const firstOption = useRef<HTMLButtonElement>(null);
-  const [view, save] = useSaved<View>("contrast/" + lesson + "/" + locale, { open: false, index: 0 });
+  const sharing = lesson === "sharing";
+  // A v1 choice included its reason and cannot represent either of these two predictions.
+  const key = sharing ? "contrast/sharing/v2/" + origin : "contrast/" + lesson;
+  const [view, save] = useSaved<View>(key + "/" + locale, { open: false, index: 0 });
   if (lesson !== "sharing" && lesson !== "arrays" && lesson !== "digits") return null;
   const { title, choose, items } = comparisons[lesson];
   const item = items[view.index] ?? items[0];
-  const result = view.choice === undefined ? undefined : explain(item, view.choice);
+  const result = view.choice === undefined ? undefined : explain(item, view.choice, view.stop);
   const label = (choice: Prediction["choices"][number]) =>
     typeof choice === "number" ? String(choice) : t(choice.key, { value: choice.value });
   return <section className="contrast" aria-labelledby={id} data-lesson={lesson}>
@@ -43,14 +46,26 @@ export function LessonContrast({ lesson }: { lesson: string }) {
             {result && item.equation && <p className="practice-equation">{item.equation}</p>}
           </div>
           <div className="study-copy">
-            <strong id={id + "-question"}>{t(item.question)}</strong>
-            <div className="contrast-choices" role="group" aria-labelledby={id + "-question"}>
-              {item.choices.map((option, i) => <Button key={i} variant="secondary"
-                ref={i === 0 ? firstOption : undefined} aria-disabled={!!result}
-                aria-pressed={view.choice === i} onClick={() => !result && save({ ...view, choice: i })}>
-                {label(option)}
-              </Button>)}
-            </div>
+            {sharing && <>
+              <strong id={id + "-stop"}>{t("predictStop")}</strong>
+              <div className="contrast-choices stop-choice" role="group" aria-labelledby={id + "-stop"}>
+                {[true, false].map(stop => <Button key={String(stop)} variant="secondary"
+                  ref={stop ? firstOption : undefined} aria-disabled={!!result}
+                  aria-pressed={view.stop === stop} onClick={() => !result && save({ ...view, stop })}>
+                  {t(stop ? "stopHere" : "keepGoing")}
+                </Button>)}
+              </div>
+            </>}
+            {(!sharing || view.stop !== undefined) && <>
+              <strong id={id + "-question"}>{t(item.question)}</strong>
+              <div className="contrast-choices" role="group" aria-labelledby={id + "-question"}>
+                {item.choices.map((option, i) => <Button key={i} variant="secondary"
+                  ref={!sharing && i === 0 ? firstOption : undefined} aria-disabled={!!result}
+                  aria-pressed={view.choice === i} onClick={() => !result && save({ ...view, choice: i })}>
+                  {label(option)}
+                </Button>)}
+              </div>
+            </>}
             <div role="status" aria-atomic="true">
               {result && <div className="contrast-report">
                 <strong>{t(result.message)}</strong>

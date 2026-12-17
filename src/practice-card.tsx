@@ -1,5 +1,6 @@
+import { LastDigitComparison } from "./more-practice";
 import { useLearner, useProfileRefresh, useProgress } from "./learner";
-import { hintTerms, labEntry, nextPracticeIndex, practiceCase, reviewCase } from "./review-catalog";
+import { hintTerms, nextPracticeCase, practiceCase, practiceEntry, reviewCase, usesFreshPracticeOrder } from "./review-catalog";
 import { useLanguage } from "./language";
 import { WordLookup } from "./reference";
 import { useLocation } from "react-router";
@@ -24,10 +25,10 @@ export function PracticeCard({ card, lesson }: Props) {
   const { workbook } = useLanguage();
   const { profile } = useProgress();
   const fromLab = typeof useLocation().state?.fresh === "boolean";
-  useProfileRefresh(fromLab);
-  // Router state records the origin, not a promise that an old choice is still fresh.
+  const freshEntry = fromLab || usesFreshPracticeOrder(card);
+  useProfileRefresh(freshEntry);
   const current = runs[card.id]?.index;
-  const entry = fromLab ? labEntry(card, workbook, profile, current) : undefined;
+  const entry = freshEntry ? practiceEntry(card, workbook, profile, current) : undefined;
   const index = entry?.index ?? current ?? 0;
   const item = card.cases[index];
   const run = runs[card.id];
@@ -36,7 +37,7 @@ export function PracticeCard({ card, lesson }: Props) {
     (!Array.isArray(saved?.scenes) || !matchesWorkedScenes(item.equivalenceId, saved.scenes));
   return <Step<Prompt> file={item.prompt}>{prompt => {
     const question = (verified?: Solution) =>
-      <Question key={item.equivalenceId} start={index} supported={entry?.mode === "supported"}
+      <Question key={item.equivalenceId} start={index} freshEntry={freshEntry}
         card={card} lesson={lesson} prompt={prompt} verified={verified} />;
     return repair ? <Step<Solution> file={item.solution}>{question}</Step> : question();
   }}</Step>;
@@ -81,7 +82,7 @@ function showSharingWithAnswer(field: HTMLInputElement, question: HTMLElement | 
   });
 }
 
-function Question({ card, lesson, prompt, start, supported, verified }: Props & { verified?: Solution; prompt: Prompt; start: number; supported: boolean }) {
+function Question({ card, lesson, prompt, start, freshEntry, verified }: Props & { verified?: Solution; prompt: Prompt; start: number; freshEntry: boolean }) {
   const { runs, dispatch, cue, recent } = usePractice();
   const learner = useLearner();
   const { profile } = useProgress();
@@ -126,10 +127,10 @@ function Question({ card, lesson, prompt, start, supported, verified }: Props & 
   const description = [issue && "issue", clueOpen && "clue"].filter(Boolean).join(" ") || undefined;
 
   useLayoutEffect(() => {
-    dispatch({ card, index, action: { type: "start", supported } });
+    dispatch({ card, index, action: { type: "start", freshEntry } });
     for (const term of reviewCase(card, index, workbook).suppliesTerms ?? []) cue(term);
     return () => pending.current?.abort();
-  }, [card, index, dispatch, cue, workbook, supported]);
+  }, [card, index, dispatch, cue, workbook, freshEntry]);
 
   useLayoutEffect(() => {
     if (previous.current !== phase) {
@@ -261,7 +262,7 @@ function Question({ card, lesson, prompt, start, supported, verified }: Props & 
           {card.id === "C02" && <h2>{t("Picture")} {i === 0 ? "A" : "B"}</h2>}
           <CardFigure scene={scene} regions={card.id === "C01" ? {
             selected: typeof result?.answer === "string" ? result.answer : draft.choice, disabled: busy || phase !== "prompt",
-            onSelect: choice => edit("choice", choice),
+            onSelect: choice => edit("choice", choice), looseFirst: ["B", "D", "F"].includes(item.caseId),
           } : undefined} />
         </div>)}
         {scratch && phase === "prompt" && <section className="model-scratch" aria-label={t("My working")}>
@@ -289,7 +290,7 @@ function Question({ card, lesson, prompt, start, supported, verified }: Props & 
             </Button>
             {!replay && <>
               <Button variant="secondary" onClick={retry}>{t("Try again")}</Button>
-              {!reserved && nextPracticeIndex(card, index, run.deliveryVersion) !== undefined && <Button
+              {!reserved && nextPracticeCase(card, index, run.deliveryVersion, workbook, profile) !== undefined && <Button
                 onClick={() => dispatch({ ...event, action: { type: "next" } })}>{t("Try another")}</Button>}
             </>}
           </div>
@@ -366,5 +367,6 @@ function Question({ card, lesson, prompt, start, supported, verified }: Props & 
         </>}
       </div>
     </Layout>
+    {result && card.id === "C14" && <LastDigitComparison />}
   </>;
 }

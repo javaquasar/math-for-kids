@@ -112,11 +112,22 @@ M1 covers QA03 and QA10–QA13 A. Follow the [worked result rules](spaced-repeti
 | Route | Expected evidence |
 | --- | --- |
 | Compare P02 A with the learner's frozen work, then answer C05 C. Reveal P02 B, reload and answer P01 A in another tab. | The original comparison can still receive its own self-rating. Both supplied calculations are assisted. The unrelated remainder of two remains eligible before its own disclosure. |
-| Open P03 A without revealing. Repeat with a reveal, then both reveals and a change of edition. Enter from Arrays, including a link left open in another tab. | On otherwise clean profiles the first choices are C10 A, B and D respectively. A saved draft or an active reservation keeps its case and slot. Revisiting a lesson can itself count as help. |
+| Open P03 A without revealing. Repeat with a reveal, then both reveals and a change of edition. Enter from Arrays, including a link left open in another tab. | On otherwise clean profiles the first choices in delivery version 3 are C10 A, B and G respectively. Version 2 used D after A and B. A saved draft or an active reservation keeps its case and slot. Revisiting a lesson can itself count as help. |
 | Show every Sharing case, reset the model and follow the supported link. Answer twice using **Try another**. | The practice-only note stays visible. Check feedback and confirm that no attempt, date, round position or award was added. |
 | Reopen an earlier confirmed worked view, an interrupted comparison and an unrelated draft. Retry the same event. | Preserve source decisions, other languages' cues and existing dates. Only matching calculations lose fresh eligibility. A cached file or bare success is insufficient. Verify one receipt per event. |
 
 Use [the browser routes](../tests/e2e/m1-independent.spec.ts), [older profiles](../tests/e2e/worked-history.spec.ts), [guided Sharing](../tests/e2e/division.spec.ts), [selection checks](../tests/unit/lab-entry.test.ts) and [worked evidence checks](../tests/unit/m1-evidence.test.ts). Keep [learner evidence](stage-5-evidence.md#interpreting-earlier-attempts-after-m1) separate.
+
+## Early contrast checks
+
+For M2 use clean and returning profiles in English, Ukrainian and Russian. These are technical acceptance checks. Keep learner observations separate.
+
+| Coverage | Exercise | Expected result |
+| --- | --- | --- |
+| QA04–QA10 | Compare [direct delivery](../tests/e2e/m2-order.spec.ts), [the queue](../tests/unit/review-cases.test.ts) and [older runs](../tests/unit/m2-order.test.ts). | The [new orders](learning-cards.md#early-contrasts) expose all cases once on a clean path. Skip disclosed work, keep reservations and resume older drafts in their original order. |
+| QA05, QA08, QA09 | Tap the upper and lower C01 groups, then select by keyboard. Inspect [both C09 alternatives](../tests/unit/m2-claims.test.ts) in each case. | Named answers and diagrams agree. A fixed region or choosing the statement that starts with the smaller value cannot solve the full set. |
+| QA04, QA05, QA12 | Try the [Sharing predictions](../tests/e2e/lesson-contrast.spec.ts) in the lesson, after C04 and after completing P02. | Neither the choice of whether to stop nor the number of rounds alone earns positive feedback. Check each amount, loose count and announcement. |
+| QA05, QA09, QA12 | Check the [C14 and P03 follow-ups](../tests/e2e/m2-predictions.spec.ts) and [prediction logic](../tests/unit/m2-predictions.test.ts). | Require a reason and a counterexample for C14, and a count and reason for P03. Verify fresh tray selection, gap versus surplus, selected-language feedback, reload and unchanged receipts and review records. |
 
 ## Review and recovery
 

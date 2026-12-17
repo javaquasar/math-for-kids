@@ -5,19 +5,34 @@ import type { Profile } from "./storage/learner";
 
 type Card = Workbook["inventory"]["cards"][number];
 const words = ["C01", "C06", "C08", "C11", "C15"];
-// Draft keys use the canonical inventory index. Only the presentation order changes.
-export function practiceOrder(card: Card) {
+const contrastOrders: Readonly<Partial<Record<string, string>>> = {
+  C10: "ABGDCEFHI", C13: "AGHBCDEFIJ", C14: "ABDCEF",
+};
+export const currentDelivery = 3;
+export type PracticeDelivery = 2 | typeof currentDelivery;
+
+export function usesFreshPracticeOrder(card: Card) {
+  return Object.hasOwn(contrastOrders, card.id);
+}
+
+// Draft keys use the canonical inventory index. The delivery version changes presentation only.
+export function practiceOrder(card: Card, version: PracticeDelivery = currentDelivery) {
   const order = card.cases.map((_, index) => index);
+  const contrast = version === currentDelivery ? contrastOrders[card.id] : undefined;
+  if (contrast) {
+    const preferred = [...contrast].map(id => card.cases.findIndex(item => item.caseId === id)).filter(index => index >= 0);
+    return [...preferred, ...order.filter(index => !preferred.includes(index))];
+  }
   if (["C01", "C07", "C09", "C10"].includes(card.id) && order.length >= 4) {
     [order[2], order[3]] = [order[3], order[2]];
   }
   return order;
 }
 
-export function nextPracticeIndex(card: Card, index: number, version?: number) {
+export function nextPracticeIndex(card: Card, index: number, version?: PracticeDelivery) {
   // Finish the old C → D → E path for a W14 draft already on C or D.
-  if (!version && (index === 2 || index === 3)) return index + 1;
-  const order = practiceOrder(card);
+  if (version === undefined && (index === 2 || index === 3)) return index + 1;
+  const order = practiceOrder(card, version ?? 2);
   return order[order.indexOf(index) + 1];
 }
 
@@ -65,15 +80,26 @@ export function catalog(book: Workbook, profile: Profile) {
     (card.id === "C04" ? book.prompts : card.cases).map((_, index) => practiceCase(card, index, book, profile)));
 }
 
-// Only the three lab destinations use this entry policy. A link never reserves a new round slot.
-export function labEntry(card: Card, book: Workbook, profile: Profile, current?: number) {
+function freshCase(card: Card, index: number, book: Workbook, profile: Profile) {
+  return caseAssistance(profile.review, practiceCase(card, index, book, profile)).fresh;
+}
+
+export function nextPracticeCase(card: Card, index: number, version: PracticeDelivery | undefined, book: Workbook, profile: Profile) {
+  if (version !== currentDelivery || !usesFreshPracticeOrder(card)) return nextPracticeIndex(card, index, version);
+  const order = practiceOrder(card);
+  return order.slice(order.indexOf(index) + 1).find(candidate => freshCase(card, candidate, book, profile));
+}
+
+// Keep saved work and reservations before offering a fresh direct or lab entry.
+export function practiceEntry(card: Card, book: Workbook, profile: Profile, current?: number) {
   if (current !== undefined) return { index: current, mode: "resume" } as const;
   const active = profile.review.round?.active?.choice.case;
   if (active?.cardId === card.id) {
     const index = card.cases.findIndex(c => c.equivalenceId === active.equivalenceId);
     if (index >= 0) return { index, mode: "resume" } as const;
   }
-  const index = practiceOrder(card).find(i =>
-    caseAssistance(profile.review, practiceCase(card, i, book, profile)).fresh);
+  const index = practiceOrder(card).find(i => freshCase(card, i, book, profile));
   return index === undefined ? { index: 0, mode: "supported" } as const : { index, mode: "fresh" } as const;
 }
+
+export { practiceEntry as labEntry };

@@ -237,6 +237,10 @@ test("P01 retries a miss and accepts zero on a fresh case", async ({ page }) => 
 });
 
 test("revealing P03 carries assistance back to the equivalent C10 case", async ({ page }) => {
+  // Keep the existing A draft so this tests transfer of help on a return, not fresh-case selection.
+  await page.goto("review/C10/");
+  await page.getByRole("textbox", { name: "Product", exact: true }).fill("18");
+  await expect(page.locator('[data-save-state="ready"]')).toBeVisible();
   await page.goto("problems/P03/");
   await page.locator("#problem-reveal").press("Enter");
   await page.getByRole("dialog").getByRole("button", { name: "Show solution", exact: true }).press("Enter");
@@ -245,7 +249,7 @@ test("revealing P03 carries assistance back to the equivalent C10 case", async (
   expect(await attempts(page)).toEqual([]);
 
   await page.goto("review/C10/");
-  await page.getByRole("textbox", { name: "Product", exact: true }).fill("18");
+  await expect(page.getByRole("textbox", { name: "Product", exact: true })).toHaveValue("18");
   await page.getByRole("radio", { name: "No", exact: true }).check();
   await button(page, "Check").press("Enter");
   await expect(page.getByRole("heading", { name: "You got it with help!", exact: true })).toBeVisible();

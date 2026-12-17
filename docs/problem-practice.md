@@ -187,6 +187,20 @@ For a drawing, proof or strategy, let the learner type a short explanation or ch
 
 If the child opens a solution before finishing, mark exposure on this case. If the child edits after comparison, preserve the original comparison state and treat the revised answer as helped. A return to the frozen original can finish its pending self-assessment. No second independent attempt can be created from the exposed view. Resuming or canceling comparison never saves a default rating. The app does not automatically judge the correctness of a drawing or proof.
 
+## Optional comparisons
+
+After the P02 self-rating, offer the [two sharing predictions](learning-cards.md#early-contrasts). Keep the original frozen explanation and the one-round check intact. The optional activity never rates the learner's reason.
+
+After the P03 result with its explanation, offer another tray. The original 19 seedlings for 18 spaces leave one outside. The comparison asks the learner to distinguish that situation from too few seedlings. Check the entered capacity and the reasoned fit choice together. The prompt shows the empty tray and all seedlings separately. After submission, place each seedling in one space, mark the gaps and report both empty spaces and seedlings outside, including zero.
+
+| Seedlings | Rows × columns | Capacity | Empty spaces | Outside |
+| ---: | --- | ---: | ---: | ---: |
+| 29 | 5 × 6 | 30 | 1 | 0 |
+| 26 | 4 × 7 | 28 | 2 | 0 |
+| 20 | 3 × 7 | 21 | 1 | 0 |
+
+On first opening, prefer the first tray absent from known model history, including a rotated frame. If all three were seen, identify the revisit as practice. Keep the selected tray through edits and reloads. These original comparisons use the [frame calculation](../src/math/arrays.ts) and [prediction checks](../src/learning/contrast.ts). They add no scored case, attempt, award or review date.
+
 ## Evidence and recovery
 
 ```mermaid
