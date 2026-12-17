@@ -432,3 +432,54 @@ it("accepts only the same C07 decision across the wording upgrade in an active r
   expect(applyReview(result.state, { ...event, case: old }).status).toBe("duplicate");
   expect(applyReview(state, { ...event, case: old }).decision?.submission.case.revision).toBe(1);
 });
+
+describe("Lesson-scoped review rounds", () => {
+  it("keeps all guided choices in the lesson until a deliberate end", () => {
+    let state = submit(emptyReview(), card("C12"), day("04-30"), "digits earlier").state;
+    state = submit(state, card("C05"), day("05-01"), "sharing earlier").state;
+    const digits = card("C12", "B");
+    const sharing = card("C05", "B");
+    const cases = [digits, sharing, card("C04"), card("C14")];
+    const options = { clock: day("05-04"), locale: "uk" as const };
+    expect(buildQueue(state, cases, { ...options, lesson: "sharing" }).choices.map(c => c.case.cardId)).toEqual(["C05"]);
+    state = startRound(state, "sharing", "sharing");
+    // A later click or stale page cannot change an existing round's lesson.
+    expect(startRound(state, "different", "digits")).toBe(state);
+    expect(buildQueue(state, cases, { ...options, lesson: "digits" }).choices.map(c => c.case.cardId)).toEqual(["C05"]);
+    expect(buildQueue(state, cases, { ...options, allLessons: true }).choices.map(c => c.case.cardId)).toEqual(["C12", "C05"]);
+    for (const kind of ["due", "new", "retry", "repeat"] as const) {
+      expect(reserveReview(state, choice(digits, kind))).toBe(state);
+    }
+    state = commit(state, choice(sharing, "due"), options.clock, "sharing finished").state;
+    expect(buildQueue(state, cases, options).choices.map(c => [c.kind, c.case.cardId])).toEqual([["new", "C04"]]);
+    expect(buildQueue(finishRound(state), cases, options).choices.map(c => c.case.cardId)).toEqual(["C12"]);
+    const general = startRound(finishRound(state), "general");
+    expect(buildQueue(general, cases, options).choices[0]?.case.cardId).toBe("C12");
+  });
+
+  it("preserves a paused position, a miss gap and the budget through reload and separate practice", () => {
+    const clock = day("05-01");
+    const first = card("C04");
+    const other = card("C05");
+    const term = card("C06");
+    let state = submit(emptyReview(), card("C05", "B"), day("04-28"), "familiar skill").state;
+    state = startRound(state, "guided", "sharing");
+    state = commit(state, choice(first), clock, "missed", "miss").state;
+    state = commit(state, choice(other, "due"), clock, "first gap step").state;
+    state = reserveReview(state, choice(term));
+    const paused = JSON.parse(JSON.stringify(pauseRound(state))) as ReviewState;
+    expect(paused.round).toMatchObject({ lesson: "sharing", used: 2, status: "paused",
+      active: { choice: { case: { equivalenceId: term.equivalenceId, locale: term.locale } } } });
+    const optional = submit(paused, card("C12"), clock, "optional digits");
+    expect(optional.status).toBe("committed");
+    expect(optional.state.round).toEqual(paused.round);
+    expect(skill(optional.state, first).retry?.gap).toEqual([historyKey(other)]);
+    const active = resumeRound(optional.state);
+    const event = { case: { ...term, topic: "digits" }, clock, eventId: "outside", outcome: "independent" as const,
+      roundId: "guided", position: active.round!.active!.position };
+    expect(applyReview(active, event).status).toBe("stale");
+    const saved = applyReview(active, { ...event, case: term, eventId: "second gap step" }).state;
+    expect(saved.round).toMatchObject({ lesson: "sharing", used: 3 });
+    expect(queue(saved, [card("C04", "B"), card("C12", "B")], "05-01").choices[0]).toMatchObject({ kind: "retry", case: { cardId: "C04" } });
+  });
+});

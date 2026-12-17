@@ -1,4 +1,4 @@
-import { buildQueue, caseAssistance, historyKey, isRecent, reviewPolicy, reviewSkills, type ReviewCase, type ReviewChoice, type ReviewDecision,
+import { activeReviewRound, buildQueue, caseAssistance, historyKey, isRecent, reviewPolicy, reviewSkills, type ReviewCase, type ReviewChoice, type ReviewDecision,
   type ReviewLocale, type ReviewQueue, type ReviewSkill, type ReviewState, type StudyClock } from "./review";
 
 type HeldReason = ReviewQueue["held"][number]["reason"] | "skipped";
@@ -156,9 +156,10 @@ export function progressView(state: ReviewState, cases: readonly ReviewCase[], i
   const events = Object.values(review.events).filter(event => visible(event.submission.case, locale)).sort(compareEvents);
   const histories = byHistory(events);
   const queue = buildQueue(review, cases, input);
-  const choices = new Map(queue.choices.filter(choice => choice.kind !== "new").map(choice => [choice.key, choice]));
-  const held = new Map<string, HeldReason>(queue.held.map(item => [item.key, item.reason]));
-  const round = review.round?.status !== "closed" ? review.round : null;
+  const round = activeReviewRound(review);
+  const overall = round?.lesson ? buildQueue(review, cases, { ...input, allLessons: true }) : queue;
+  const choices = new Map(overall.choices.filter(choice => choice.kind !== "new").map(choice => [choice.key, choice]));
+  const held = new Map<string, HeldReason>(overall.held.map(item => [item.key, item.reason]));
   for (const key of round?.skippedKeys ?? []) held.set(key, "skipped");
 
   const roster = new Map<string, { item: ReviewCase; available: boolean }>();
@@ -193,7 +194,7 @@ export function progressView(state: ReviewState, cases: readonly ReviewCase[], i
     const reason = held.get(key);
     const waiting = !!retry || queue.active?.choice.key === key || (!!due && due <= clock.day);
     const next = availability(ready, reason, due, waiting, available, clock.day);
-    const offered = next === "future" && !round?.active && queue.remaining > 0 && localCases.get(key);
+    const offered = next === "future" && !round?.active && queue.remaining > 0 && (!round?.lesson || item.topic === round.lesson) && localCases.get(key);
     const early = offered && offered.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.caseId.localeCompare(b.caseId) ||
       a.cardId.localeCompare(b.cardId)).find(item => caseAssistance(review, item).fresh &&
       (!item.recallTerm || !isRecent(review, item.recallTerm, locale, clock)));

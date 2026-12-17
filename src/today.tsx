@@ -1,5 +1,5 @@
 import { useQueue } from "./use-queue";
-import { AwardNote, SkillReturn } from "./progress-links";
+import { AwardNote, LessonRound, SkillReturn } from "./progress-links";
 import { type ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useLanguage } from "./language";
@@ -10,8 +10,9 @@ import { chooseSharing, useCard } from "./card-session";
 import { PageLink } from "./navigation";
 import { Button } from "./ui";
 import { catalog } from "./review-catalog";
-import { buildQueue, cancelReview, resumeRound, studyClock,
+import { buildQueue, cancelReview, historyKey, resumeRound, studyClock,
   type ReviewChoice } from "./learning/review";
+import { skillPath } from "./progress-routes";
 
 function displayDate(day: string, locale: string) {
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" })
@@ -27,18 +28,18 @@ function roundSummary(profile: Profile) {
 
 export function Today({ compact = false }: { compact?: boolean }) {
   const { t, workbook, locale } = useLanguage();
-  const { profile, queue, begin, end, busy, blocked } = useQueue();
+  const { profile, progress, queue, place, lesson: roundLesson, begin, end, busy, blocked } = useQueue();
   const navigate = useNavigate();
   const location = useLocation();
   const { round, skills } = profile.review;
   const open = round && round.status !== "closed";
   const finished = !!location.state?.finished && !open;
   const { lessons, cards } = workbook.inventory;
-  const place = profile.places[locale];
   const active = queue.active?.choice.case.cardId;
   const resume = cards.find(c => c.id === active || (!active && c.path === place?.path));
   const problem = !active && place?.path.startsWith("/problems/") ? place : undefined;
   const lesson = !active ? lessons.find(l => l.path === place?.path) : undefined;
+  const ready = roundLesson ? progress().rows.filter(row => row.ready) : [];
   const reviews = queue.choices.filter(c => c.kind !== "new");
   const waiting = queue.held.some(h => h.reason === "gap" || h.reason === "returned");
   const limited = queue.held.filter(h => h.reason === "exhausted" || h.reason === "unavailable");
@@ -62,7 +63,8 @@ export function Today({ compact = false }: { compact?: boolean }) {
       {resume && <p>{t("savedCard")} {resume.id.slice(1)} · {resume.label}</p>}
       {lesson && <p>{lesson.title}</p>}
       {((finished && reviews.length > 0) || waiting) && <p>{t("laterCards")}</p>}
-      {!reviews.length && !resume && queue.nextDue && <p>{t("comeBack")} · <time dateTime={queue.nextDue}>
+      {roundLesson && <LessonRound lesson={roundLesson} ready={ready} />}
+      {!ready.length && !reviews.length && !resume && queue.nextDue && <p>{t("comeBack")} · <time dateTime={queue.nextDue}>
         {displayDate(queue.nextDue, locale)}</time></p>}
       {queue.held.some(h => h.reason === "cue") && <p>{t("waitingWord")}</p>}
       {blocked && <p role="status">{t("skipUnavailable")}</p>}
@@ -71,7 +73,9 @@ export function Today({ compact = false }: { compact?: boolean }) {
         {finished ? null : problem ? <Button id="resume-problem" onClick={() =>
           void navigate(problem.path + "/", { state: { resume: true, origin: problem.origin, top: problem.top } })}>
           {t("gardenResume")}</Button> : resume || lesson ? <Button id="resume-card" onClick={() =>
-          void navigate((resume ?? lesson)!.path + "/", { state: { origin: place?.origin, resume: true, top: place?.top } })}>
+          void navigate((resume ?? lesson)!.path + "/", { state: {
+            origin: place?.origin ?? (active && roundLesson ? skillPath(active) : undefined), resume: true, top: place?.top,
+          } })}>
           {t(resume ? "resumeCard" : "resumeStep")}</Button> :
           reviews.length ? <Button disabled={busy} id="start-review" onClick={() => begin()}>{t("startReview")}</Button>
           : first ? <PageLink id="first-lesson" to={workbook.paths.lesson} className="wb-button" data-variant="primary">
@@ -105,7 +109,7 @@ export function Today({ compact = false }: { compact?: boolean }) {
 
 export function CardReview({ card }: { card: CardInfo }) {
   const { t, locale } = useLanguage();
-  const { profile, queue, end, begin, busy, blocked } = useQueue();
+  const { profile, queue, lesson, end, begin, busy, blocked } = useQueue();
   const agent = useLearner();
   const { runs } = usePractice();
   const { state } = useCard();
@@ -113,23 +117,24 @@ export function CardReview({ card }: { card: CardInfo }) {
   const run = card.id === "C04" ? state : runs[card.id];
   const location = useLocation();
   const { round, events } = profile.review;
-  const active = round?.active?.choice.case.cardId === card.id;
+  const active = queue.active?.choice.case.cardId === card.id;
   const event = run?.attempts.at(-1);
   const saved = event?.locale === locale && event.eventId === profile.last ? events[event.eventId] : undefined;
   const inRound = !!saved && saved.submission.roundId === round?.id && !!round;
   const done = run && run.phase !== "prompt";
-  const status = done && saved?.skill;
-  const lesson = round?.lesson;
-  const upcoming = queue.choices.some(item => item.kind !== "new" && (!lesson || item.case.topic === lesson));
+  const status = done && saved && profile.review.skills[historyKey(saved.submission.case)];
+  const upcoming = queue.choices.some(item => item.kind !== "new");
   useLayoutEffect(() => {
     agent.edit(old => {
-      const review = resumeRound(old.review);
+      const position = old.review.round?.active?.choice.case;
+      const review = position?.cardId === card.id && position.locale === locale && (!lesson || card.lesson === lesson)
+        ? resumeRound(old.review) : old.review;
       if (card.id !== "C04" || state.phase !== "prompt" || old.places[locale]?.path === card.path) {
         return review === old.review ? old : { ...old, review };
       }
       return setPlace({ ...old, review }, locale, { path: card.path, origin: location.state?.origin });
     });
-  }, [agent, card, locale, state.phase, location.state]);
+  }, [agent, card, lesson, locale, state.phase, location.state]);
   useEffect(() => {
     if (!location.state?.resume) return;
     function focus() {
@@ -172,7 +177,7 @@ export function CardEntry({ card, children }: { card: CardInfo; children: ReactN
   const run = card.id === "C04" ? state : runs[card.id];
   const [choice, setChoice] = useState(() => {
     if (run?.phase !== "explanation" || profile.places[locale]?.path === card.path) return;
-    return buildQueue(profile.review, catalog(workbook, profile), { clock: studyClock(), locale })
+    return buildQueue(profile.review, catalog(workbook, profile), { clock: studyClock(), locale, allLessons: true })
       .choices.find(c => c.kind === "due" && c.case.cardId === card.id);
   });
   useLayoutEffect(() => {

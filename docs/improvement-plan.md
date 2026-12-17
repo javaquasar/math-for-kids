@@ -4,7 +4,7 @@
 
 [Audit and screenshots](experience-audit.md) · [Roadmap](implementation-roadmap.md#pilot-readiness) · [Verification matrix](quality-assurance.md#verification-matrix)
 
-**Start with C07 and keyboard focus.** An answer that contradicts its illustration and an invisible focused action both undermine the pilot. Then repair conflicting dates, review boundaries and language-specific navigation. Test a shorter learning flow only after those paths are reliable. Stage 1 has a local implementation. Stages 2–5 remain proposals.
+**Stage 1 is published.** The [Pages verification](pilot-readiness.md#stage-1-publication) covers the C07 and dialog changes and the follow-up fix for starting a review from My progress. Stage 2 is implemented locally. Its [return checks](quality-assurance.md#stage-2-return-checks) cover all four findings. Stages 3–5 remain proposals.
 
 ## Order of work
 
@@ -37,7 +37,7 @@ For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A �
 
 ## 2. Make every return predictable
 
-Each row describes a separate change with its own regression test. Start by reproducing the [recorded sequence](experience-audit.md#reproduced-behavior) on the unmodified candidate.
+**Stage 2 status.** The local candidate addresses A1–A4. Publication is a separate step. For each row, reproduce the [original sequence](experience-audit.md#reproduced-behavior) on the Stage 1 baseline `7d3c715`, then repeat the [return checks](quality-assurance.md#stage-2-return-checks) on the candidate. Keep the W14 audit as the historical comparison.
 
 | Change | Implementation direction | Pass condition |
 | --- | --- | --- |

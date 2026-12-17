@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore,
   type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { LearnerStore, blankProfile, type Change, type Profile, type Submission } from "./storage/learner";
+import { useLocation } from "react-router";
 import { switchReview } from "./learning/review";
 import { catalog } from "./review-catalog";
 import { useLanguage } from "./language";
@@ -15,6 +16,7 @@ class Coordinator {
   private view: View = { status: "opening", profile: blankProfile() };
   private listeners = new Set<() => void>();
   private writing = false;
+  private refreshRequested = false;
   private version = 0;
   read = () => this.view;
   subscribe = (fn: () => void) => {
@@ -36,7 +38,11 @@ class Coordinator {
   };
   refresh = async () => {
     const snapshot = this.view;
-    if (this.writing || !["ready", "stale", "pending"].includes(snapshot.status)) return;
+    if (this.writing) {
+      this.refreshRequested = true;
+      return;
+    }
+    if (!["ready", "stale", "pending"].includes(snapshot.status)) return;
     try {
       const { profile, pending } = await this.db.load();
       if (this.view !== snapshot || this.writing || profile.revision <= this.version) return;
@@ -79,8 +85,16 @@ class Coordinator {
     } catch {
       this.publish({ ...this.view, status: "draftFailed" });
     } finally {
-      this.writing = false;
-      if (this.view.status === "saving") void this.flush();
+      this.finishWrite();
+    }
+  }
+  private finishWrite() {
+    this.writing = false;
+    if (this.view.status === "saving") {
+      void this.flush();
+    } else if (this.refreshRequested) {
+      this.refreshRequested = false;
+      void this.refresh();
     }
   }
   private async deliver(event: Submission) {
@@ -96,7 +110,8 @@ class Coordinator {
     const { event, status } = this.view;
     if (status === "pending" && event) {
       this.publish({ ...this.view, status: "submitting" });
-      void this.deliver(event);
+      this.writing = true;
+      void this.deliver(event).finally(() => this.finishWrite());
     } else if (status === "draftFailed") {
       this.publish({ ...this.view, status: event ? "submitting" : "saving" });
       void this.flush();
@@ -116,6 +131,24 @@ export function useProgress() {
   const agent = useLearner();
   return useSyncExternalStore(agent.subscribe, agent.read, serverSnapshot);
 }
+// Re-read a confirmed profile when a queue or progress page becomes visible.
+// A focus event can arrive between staging a draft and its IndexedDB acknowledgement.
+export function useProfileRefresh(enabled = true) {
+  const agent = useLearner();
+  const { key } = useLocation();
+  useEffect(() => {
+    if (!enabled) return;
+    const refresh = () => { if (!document.hidden) void agent.refresh(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [agent, enabled, key]);
+}
+
 export function LearnerSession({ children }: { children: ReactNode }) {
   const [agent] = useState(() => new Coordinator());
   const { status, event, profile } = useSyncExternalStore(agent.subscribe, agent.read, serverSnapshot);
@@ -130,7 +163,7 @@ export function LearnerSession({ children }: { children: ReactNode }) {
       const review = switchReview(current, locale, catalog(workbook, profile));
       return current === review ? profile : { ...profile, review };
     });
-  }, [agent, ready, workbook, locale]);
+  }, [agent, ready, workbook, locale, profile.review.round?.active]);
   if (status === "opening") return <main role="status">…</main>;
   const failed = status === "draftFailed" || status === "pending" || status === "unavailable";
   return <Context.Provider value={agent}>

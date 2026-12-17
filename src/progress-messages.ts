@@ -33,6 +33,13 @@ const labels = {
   mapSee: ["See my skills", "Мої навички", "Мои навыки"],
   mapFirst: ["After your first answer, you’ll see what you tried and when to come back.", "Після першої відповіді тут буде видно, що ти вже пробуєш і коли варто повернутися.", "После первого ответа здесь будет видно, что ты уже пробуешь и когда стоит вернуться."],
   mapNow: ["Ready now", "Можна повторити", "Можно повторить"],
+  roundLesson: ["This round · {{lesson}}", "Цей раунд · {{lesson}}", "Этот раунд · {{lesson}}"],
+  allReady: ["Ready across all lessons · {{n}}", "Готові до повторення в усіх уроках · {{n}}", "Готовы к повторению во всех уроках · {{n}}"],
+  otherLesson: [
+    "End this round to review another lesson.",
+    "Заверши цей раунд, щоб повторити інший урок.",
+    "Заверши этот раунд, чтобы повторить другой урок.",
+  ],
   mapCount: ["Ready now · {{n}}", "Готові до повторення · {{n}}", "Готовы к повторению · {{n}}"],
   mapFresh: ["Try a new picture", "Спробуй новий малюнок", "Попробуй новый рисунок"],
   mapReady: ["It’s time to try this again.", "Час спробувати ще раз.", "Пора попробовать ещё раз."],

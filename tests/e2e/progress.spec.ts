@@ -462,3 +462,61 @@ test("a hint that supplies a term cannot count toward its own recall gap", async
   await expect(page.getByText(/Practice only/)).toBeVisible();
   expect(await records(page, "attempts")).toHaveLength(3);
 });
+
+test("a saved problem keeps its own result but follows the confirmed shared schedule", async ({ page }) => {
+  const problem = "problems/P01/";
+  const outcome = page.locator(".garden-outcome");
+  const due = outcome.locator("time");
+  await markDate(page, 1);
+  await page.goto(problem);
+  await page.locator("#problem-text").fill("2");
+  await page.locator("#problem-check").click();
+  await expect(due).toHaveAttribute("datetime", "2026-05-04");
+  const [original] = await records(page, "attempts");
+  expect(original.attempt).toMatchObject({ cardId: "P01", outcome: "independent" });
+
+  await markDate(page, 2);
+  await page.goto(c05);
+  await page.locator("#hint").click();
+  await expect(page.locator("#clue")).toBeVisible();
+  await page.locator("#text").fill("3");
+  await interceptWrite(page, "attempts", "abort");
+  await page.locator("#check").click();
+  await expect(page.locator("#retry-save")).toBeVisible();
+  await page.goto(problem);
+  await expect(due).toHaveAttribute("datetime", "2026-05-04");
+  expect(await records(page, "attempts")).toEqual([original]);
+  await page.locator("#retry-save").click();
+  await expect(due).toHaveAttribute("datetime", "2026-05-03");
+  await page.reload();
+  await expect(due).toHaveAttribute("datetime", "2026-05-03");
+  for (const [path, selector] of [[c05, ".round-actions"], ["./", ".today-panel"], ["progress/skills/s05/", "main"]]) {
+    await page.goto(path);
+    await expect(page.locator(selector + ' time[datetime="2026-05-03"]').first()).toBeVisible();
+    await expect(page.locator(selector + ' time[datetime="2026-05-04"]')).toHaveCount(0);
+  }
+  await expect(page.locator('main [data-attempt] time[datetime="2026-05-01"]')).toBeVisible();
+  await page.locator("#language").click();
+  await page.getByRole("radio", { name: "Українська" }).check();
+  await button(page, "Apply").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "uk");
+  await expect(page.locator('main time[datetime="2026-05-03"]').first()).toBeVisible();
+  await page.locator("#language").click();
+  await page.getByRole("radio", { name: "English" }).check();
+  await button(page, "Застосувати").click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  // A fresh miss replaces the date with a retry. The old receipt remains intact.
+  await markDate(page, 3);
+  await page.goto(c05);
+  await expect(heading(page, c05B)).toBeVisible();
+  await page.locator("#text").fill("1");
+  await page.locator("#check").click();
+  await expect(heading(page, "Not quite yet")).toBeVisible();
+  await page.goto(problem);
+  await expect(outcome).toBeVisible();
+  await expect(due).toHaveCount(0);
+  const receipts = await records(page, "attempts");
+  expect(receipts).toHaveLength(3);
+  expect(receipts).toContainEqual(original);
+});

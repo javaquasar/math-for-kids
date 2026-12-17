@@ -103,7 +103,7 @@ function Compare({ session, clear }: { session: Session; clear: () => void }) {
 }
 
 function Result({ session }: { session: Session }) {
-  const { decision, draft } = session;
+  const { decision, draft, due } = session;
   const { t } = useLanguage();
   if (!decision) return null;
   const { outcome, submission } = decision;
@@ -115,7 +115,7 @@ function Result({ session }: { session: Session }) {
     </> : outcome === "miss" ? <>
       <strong>{t("Not quite yet")}</strong><p>{t(draft.feedback ? feedback[draft.feedback] : "gardenCheckAgain")}</p>
     </> : <strong>{t(success[outcome])}</strong>}
-    {decision.skill.due && <p>{t("comeBack")} · <StudyDate day={decision.skill.due} /></p>}
+    {due && <p>{t("comeBack")} · <StudyDate day={due} /></p>}
   </div>
   <AwardNote eventId={submission.eventId} /></>;
 }

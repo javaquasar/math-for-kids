@@ -56,6 +56,12 @@ W11 adopts these [intervals](architecture.md#practice-and-spaced-review), round 
 
 A round is one explicitly started set of guided work. It has a stable session ID. Navigation, refresh, a language switch and Pause preserve its budget. Ending a round or reaching its limit closes it. A later explicit Start creates a new one. These limits govern the guided round. A child can always browse a lesson or practise separately. Scored practice still uses the same history and scheduling rules.
 
+### Lesson rounds
+
+When a learner starts **Review ready skills** for a lesson, keep that lesson with the open or paused round, including between cards. Today, Review and My progress count all eligible due and retry skills once in the active language before applying the round limit. Only the chosen lesson can supply a guided start, resume or continuation in that round. Apply the same restriction to lesson panels, individual skill actions and early practice offered through the round.
+
+If Sharing is finished and Digits is ready, keep the Digits count visible and offer **End this round**. After closure the learner can start a general round. A language change or a visit to a different skill keeps the original lesson, budget and retry gap. Browsing and separate manual practice remain available outside the guided round.
+
 ## Building the queue
 
 ```mermaid
@@ -153,6 +159,8 @@ A check reached from a lesson or another route can satisfy the same due skill. U
 
 ### Calendar and return dates
 
+Use the latest confirmed schedule for the skill wherever a next review is shown, including an older problem result. Keep its saved attempt for the outcome, assessment method, original study date and earned award. While a save is pending, retain the previous confirmed schedule. If a miss replaces a date with a retry, omit the old date. See the [P01 and C05 check](quality-assurance.md#stage-2-return-checks).
+
 Record the submission instant in UTC, the device time zone, the local study date and the policy version. Store the due date as a calendar date. Compare it with the current local date, including equality. Add days by calendar arithmetic. A day with a clock change may have 23 or 25 hours.
 
 - A confirmed assisted response at 23:59 on 1 May is due on 2 May. A submission at 00:01 on 2 May is due on 3 May. A delayed save uses the original submission date.
@@ -217,6 +225,8 @@ sequenceDiagram
 3. **Recover.** If the acknowledgement is lost, look up the event before resubmitting. A committed result wins. A durable pending event can be retried after reload. If the first draft write itself failed, keep the answer in memory, explain that closing the tab can lose it and offer retry. Never promise recovery of data that was never stored.
 4. **Coordinate tabs.** Reuse the pending ID for the same submission. Recheck the active round and card position inside the transaction. When another tab has already advanced that position, refresh the stale view instead of grading it again. Reserve the position for one pending event at a time. A new Try again action opens a new response position. A later legitimate submission has its own ID.
 5. **Upgrade safely.** Preserve event IDs, original locales, dates, retry progress and pending work. Validate the migrated records before resuming. A failed upgrade leaves the prior store intact and offers recovery without silently clearing it. See [learner records](data-model.md#learner-records).
+
+When Today, Review or My progress regains focus or becomes visible, refresh the confirmed profile and the local study day before offering work. Ignore a late read if the learner has since edited the draft or started a write. Recheck after a write finishes. Preserve any pending event and its recovery action.
 
 ## Acceptance checks
 
