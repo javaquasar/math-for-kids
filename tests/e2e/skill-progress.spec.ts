@@ -255,3 +255,25 @@ for (const width of [320, 360, 768, 944]) {
     await expect(skill).toBeInViewport();
   });
 }
+
+test("starting a review as soon as the skill opens survives the map cleanup", async ({ page }) => {
+  await date(page, 1);
+  await page.goto("review/C05/");
+  await submit(page, "Oranges left", "3");
+  await date(page, 4);
+  await page.goto("progress/");
+  await openSharing(page);
+  // Start on the first frame in which the new route offers an enabled action.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      const start = document.querySelector<HTMLButtonElement>("#review-skill:enabled");
+      if (!start) return;
+      observer.disconnect();
+      start.click();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+  await row(page, "C05").press("Enter");
+  await expect(heading(page, "Share 12 oranges equally among 4 plates. How many are left?")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Oranges left" })).toHaveValue("");
+});
