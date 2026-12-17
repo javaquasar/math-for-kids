@@ -1,0 +1,99 @@
+.contrast {
+  margin-block: 1.5rem;
+  background: #f5f4ff;
+  border: 1px solid #c3bfea;
+  border-radius: 1.25rem;
+  container-type: inline-size;
+}
+
+.contrast-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem min(1.25rem, 4vw);
+  border: 0;
+  background: transparent;
+  color: #333978;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.contrast-toggle:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: 1rem;
+}
+
+.contrast-toggle span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  color: white;
+  background: var(--workbook-action);
+}
+
+.contrast-body {
+  padding: 0 min(1.25rem, 4vw) 1rem;
+}
+
+.contrast-cases,
+.contrast-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.contrast-cases > strong {
+  flex: 1 1 100%;
+}
+
+.contrast-task,
+.contrast-picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.contrast-picture {
+  max-width: 26rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.contrast-choices .wb-button {
+  flex: 1 1 auto;
+  background: var(--workbook-paper);
+}
+
+.contrast-choices [aria-disabled="true"] {
+  cursor: default;
+}
+
+.contrast-choices [aria-pressed="true"]:not(:focus-visible) {
+  outline: 2px solid currentColor;
+  background: var(--workbook-secondary);
+}
+
+.contrast-report {
+  display: grid;
+  gap: 0.5rem;
+  background: #dcf4ea;
+  color: #15574e;
+  padding: 0.875rem;
+  border-radius: 0.875rem;
+}
+
+@container (min-width: 42rem) {
+  .contrast-task {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

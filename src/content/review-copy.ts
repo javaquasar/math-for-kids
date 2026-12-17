@@ -73,6 +73,26 @@ const rows = {
     "Місць у рамці — {rows} × {columns} = {product}, плиток — {supply}. Плиток поза рамкою — {spare}.",
     "Мест в рамке — {rows} × {columns} = {product}, плиток — {supply}. Плиток вне рамки — {spare}.",
   ],
+  frameCapacity: [
+    "There are {rows} × {columns} = {product} places and {supply} tiles.",
+    "Місць у рамці — {rows} × {columns} = {product}, плиток — {supply}.",
+    "Мест в рамке — {rows} × {columns} = {product}, плиток — {supply}.",
+  ],
+  frameShortage: [
+    "One place stays empty. {product} − {supply} = 1.",
+    "Одне місце залишається порожнім. {product} − {supply} = 1.",
+    "Одно место остаётся пустым. {product} − {supply} = 1.",
+  ],
+  frameExact: [
+    "Every place has one tile, and no tiles are left outside.",
+    "На кожному місці є плитка. Поза рамкою плиток немає.",
+    "На каждом месте есть плитка. За рамкой плиток нет.",
+  ],
+  frameSpare: [
+    "One tile stays outside. {supply} − {product} = 1.",
+    "Одна плитка залишається поза рамкою. {supply} − {product} = 1.",
+    "Одна плитка остаётся за рамкой. {supply} − {product} = 1.",
+  ],
   C11: [
     "Each number multiplied is a {term}. Here {rows} and {columns} multiply to make {total}.",
     "Кожне з чисел, які множимо, — {term}. Тут {rows} × {columns} = {total}.",

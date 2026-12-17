@@ -166,6 +166,12 @@ Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/r
 
 [Restore C07 revision 1](../src/practice-session.tsx) only for the matching check and case with an empty, `yes` or `no` selection. Retain prior help and exposure. Drop the cached F clue and load the corrected hint on request. The [review engine](../src/learning/review.ts) accepts the same reserved decision at revision 2. Retain original revisions on prior attempts and pending submissions. A display change alone produces no evidence and changes no due date.
 
+### Stage 4 compatibility
+
+C11 advances from revision 1 to 2 in all three editions. The English A, C and E clues now use multiplication. Restore a revision 1 term draft only for the same learner, locale, C11 check, case and equivalence group. Preserve the typed word, assistance, exposure and reserved round position. Discard the cached old clue and load the current wording on request. The upgrade creates no attempt. Preserve the original revision, locale and event ID on past attempts and pending writes.
+
+Append C10 G–I and C13 G–J after the existing canonical cases. Each addition has its own equivalence group shared across reviewed translations. Keep all earlier case indices and decisions, including the C07 compatibility rule above. P03 A and B still reuse `C10-A` and `C10-B` respectively. A new picture, a changed clue or a different delivery route cannot make an exposed case fresh.
+
 ## Learner records
 
 | Record | Key | Values and invariants |

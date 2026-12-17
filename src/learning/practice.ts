@@ -1,3 +1,4 @@
+import { completeSharing } from "../math/sharing";
 import type { Method, Answer, Solution, Prompt } from "../content/inventory-schema";
 
 export type Draft = { text: string; choice: string; first: string; second: string };
@@ -78,12 +79,21 @@ function normalizeTerm(value: string, locale: Submission["locale"]) {
   return value.trim().replace(/\s+/g, " ").toLocaleLowerCase(locale);
 }
 
-function evaluate({ method, draft, locale, prompt }: GradeInput, answer: Answer): Evaluation | null {
+function evaluate({ cardId, method, draft, locale, prompt }: GradeInput, answer: Answer): Evaluation | null {
   switch (method) {
     case "choice":
       return typeof answer === "string" && isOption(prompt, answer) ? { correct: draft.choice === answer } : null;
-    case "number":
-      return typeof answer === "number" && isWhole(answer) ? { correct: Number(draft.text) === answer } : null;
+    case "number": {
+      if (typeof answer !== "number" || !isWhole(answer)) return null;
+      const response = Number(draft.text);
+      if (response === answer) return { correct: true };
+      const scene = prompt.scenes[0];
+      if (cardId === "C05" && scene?.kind === "sharing" && scene.each === 0) {
+        const { each } = completeSharing({ ...scene, total: scene.outside });
+        if (response === each) return { correct: false, feedback: "comparePlate" };
+      }
+      return { correct: false };
+    }
     case "term": {
       if (!Array.isArray(answer) || !answer.length || !answer.every((form) => typeof form === "string")) return null;
       const forms = answer.map((form) => normalizeTerm(form, locale));

@@ -123,7 +123,7 @@ Use the packaged client for reload, keyboard, touch and narrow-layout checks. Re
 
 ### W11 local evidence
 
-The [calendar tests](../tests/unit/review.test.ts) exercise policy 1 with a controlled clock. The [case inventory](../tests/unit/review-cases.test.ts) checks six distinct groups per skill, 90 cases per edition and eight new C04 images. No collection sources are used.
+The [calendar tests](../tests/unit/review.test.ts) exercise policy 1 with a controlled clock. The W11 [case inventory](../tests/unit/review-cases.test.ts) covered six distinct groups per skill, 90 cases per edition and eight new C04 images. See the [Stage 4 checks](#stage-4-contrast-checks) for the expanded supply. No collection sources are used.
 
 The packaged Chromium checks cover the following paths.
 
@@ -221,6 +221,23 @@ The [local Chromium comparison](stage-3-comparison.md) records the measured chan
 | QA02, QA08 | Compare C07 in grayscale before selection, after selection and with keyboard focus. | The idle boundary reaches 3∶1 on adjacent surfaces. Native radio, selected state and focus remain distinct. Retain the Stage 1 choice and ordering checks. |
 
 Physical phone checks with the software keyboard open, listening with a screen reader and observing where a learner would tap remain outstanding. Record these separately from browser geometry.
+
+### Stage 4 contrast checks
+
+The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) has a [local comparison report](stage-4-comparison.md). Repeat the checks in Ukrainian, Russian and English using synthetic profiles. Record the revision, locale, case, help and confirmed outcome. Inspect text, pictures, keyboard operation and accessible descriptions before and after each reveal.
+
+| Coverage | Exercise | Expected result |
+| --- | --- | --- |
+| QA03, QA05, QA09 · C11 | Check A–F. Request the English clue on A, C and E. Try the reviewed local term, a foreign term and an unrelated word. | The clue points to the row count and row length without revealing the word. Accept the active edition’s term only. Reject “divisor” in English. |
+| QA05, QA10 · C05 | Share 11 among four. Submit 2, retry after the feedback and compare with a separate run entering 4. Check blank input and zero. Use 10 among four as a separate grading fixture. | Entering 2 records a miss and prompts a comparison without revealing 3. A correct retry with help stays assisted across reload and language change. Entering 4 gives a generic retry. A blank earns no attempt. For 12 among four accept 0. For 10 among four accept 2 even though it also equals the quotient. |
+| QA07, QA08, QA12 · Sharing | With four plates of four, predict and explain the stop decision for 3, 4, 5 and 8 loose oranges. | Respectively 0, 1, 1 and 2 additional rounds leave 3, 0, 1 and 0 outside. Four loose oranges allow exactly one round. The last arrangement has six per plate. Keep C04’s original checks and P02’s self-assessment. |
+| QA07, QA08 · Arrays lesson | Compare 7, 8 and 9 tiles with the same 2 × 4 frame. | Capacity stays 8. Show one gap, an exact fit and one spare respectively. Keep the 3 × 5 checks separate. |
+| QA05, QA07, QA08 · C10 | Present G, H and I with 14, 15 and 16 tiles. Submit one field, then both. Compare the [frame and explanation](interactive-models.md#card-visibility). | Each product is 15. Expect No, Yes, No with one gap, exact fill and one spare. An incomplete pair keeps the entered field and creates no miss. A complete response yields one outcome. |
+| QA07, QA08 · Digits lesson | Predict the sum for 356. Compare 234 and 264, 244 and 254, then 324 and 334. | The sum is 14. The pairs give 9 and 12 (both), 10 and 11 (neither), then 9 and 10 (first only). |
+| QA03, QA05, QA08, QA09 · C13 | Check the ticket cases G–J using the [planned quantities](improvement-plan.md#4-test-understanding-with-contrast-cases). Reject a conclusion based only on the last digit. Inspect prompts, choices, clues and solutions for recall terms. | Expect both (9, 12), neither (10, 11), first only (9, 10) and second only (11, 12). Keep the sums hidden until explanation. No new recall cue comes from the ticket text. C12 still includes zero, C14 retains its last-digit claim and C15 shows the sum while hiding its name. |
+| QA10–QA13 A · Continuity | Restore a [revision 1 C11 draft](data-model.md#stage-4-compatibility) with help and an active review position. Exercise model exposure, a hint, a miss, a fresh retry and delayed review. Reveal C10 A or B and open the matching P03 case, then reverse the order. | Keep the local draft, help and position. Never present the stale clue. Reject mismatched identities. Preserve shared exposure across equivalent cases. Reaching the end of the supply holds the due skill. A fresh addition restores eligibility without resetting the date. |
+
+In all three lessons, expand the optional comparison and answer. Check that the explanation follows immediately. Confirm that no attempt, award, review date or round position changes. Verify 97 card cases per edition and 15 stable skill targets. Check that the added cases follow the original groups in practice and scheduled review when eligible. Keep the intervals of 3, 7, 14 and 30 days. Review each changed edition and its content pins. Internal review and browser checks cannot establish transfer or delayed recall. Use [QA13 B](#pilot-review) for those observations.
 
 ## Arrays and Digits audit
 

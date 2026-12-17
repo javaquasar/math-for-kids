@@ -4,7 +4,7 @@
 
 [Audit and screenshots](experience-audit.md) · [Roadmap](implementation-roadmap.md#pilot-readiness) · [Verification matrix](quality-assurance.md#verification-matrix)
 
-**Stages 1 and 2 are published.** The [first release](pilot-readiness.md#stage-1-publication) corrected C07, dialog focus and starting a review from My progress. The [second release](pilot-readiness.md#stage-2-publication) addressed the four return issues. Stage 3 is a local candidate. Stages 4 and 5 remain proposals.
+**Stages 1–3 are published.** The [first release](pilot-readiness.md#stage-1-publication) corrected C07, dialog focus and starting a review from My progress. The [second release](pilot-readiness.md#stage-2-publication) addressed the four return issues. The [third release](pilot-readiness.md#stage-3-publication) changed lesson entry, illustrated references and the C05 layout. Stage 4 is a local candidate. Stage 5 still needs real visits.
 
 ## Order of work
 
@@ -22,7 +22,7 @@ Keep all instructions, explanations, examples, diagrams, accessible names and fe
 
 **Stage 1 status.** The [packaged Chromium checks](quality-assurance.md#experience-regressions) cover all 18 C07 variants and four dialogs in each edition. Internal content review covers the three revised editions for development. Physical phone and screen-reader checks remain open. The original [audit](experience-audit.md) describes the W14 baseline.
 
-For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A → B → D → C → E → F. C07 requires Yes, No, No, Yes, Yes, No. The correct positions are 1, 2, 1, 1, 2, 2. Always choosing one position scores 3/6. Alternating Yes and No from Yes scores 4/6. The [compatibility rules](data-model.md#practice-edition-upgrade) preserve existing decisions.
+For new practice runs and fresh review candidates, C01, C07, C09 and C10 start with A → B → D → C → E → F. C07 requires Yes, No, No, Yes, Yes, No. The correct positions are 1, 2, 1, 1, 2, 2. Always choosing one position scores 3/6. Alternating Yes and No from Yes scores 4/6. The [compatibility rules](data-model.md#practice-edition-upgrade) preserve existing decisions.
 
 ### C07 · Check the reason behind the choice
 
@@ -48,7 +48,7 @@ For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A �
 
 ## 3. Shorten the route from the question to the answer
 
-**Stage 3 status.** The [local Chromium comparison](stage-3-comparison.md) records the measured changes. Run the [entry and layout checks](quality-assurance.md#stage-3-entry-and-layout-checks) against the [measured baseline](experience-audit.md#visual-hierarchy-and-navigation). Keep the existing type scale, rounded controls, high-contrast focus, generous touch targets and still-motion option. The proposed changes still need review with learners.
+**Stage 3 status.** [PR #18 reached Pages](pilot-readiness.md#stage-3-publication). The [local Chromium comparison](stage-3-comparison.md) records the measured changes. Keep the [entry and layout checks](quality-assurance.md#stage-3-entry-and-layout-checks) as regressions. The changes still need review with learners.
 
 ```mermaid
 flowchart TD
@@ -82,17 +82,19 @@ Capture the revised first viewport and focused response at the four audited widt
 
 ## 4. Test understanding with contrast cases
 
-These are proposed authoring briefs for the current topic. Keep practice examples and scored checks separate. Use different, reviewed quantities for unseen checks. Preserve the [assessment method](problem-practice.md#comparing-an-explanation) and [cue and freshness rules](spaced-repetition.md#protecting-recall).
+**Stage 4 status.** Local candidate based on `d1bbdc3`. The [audit](experience-audit.md#teaching-and-assessment) found that a count of correct responses could hide gaps in reasoning. The following decisions keep the existing [skill targets](learning-architecture.md#card-coverage) and separate teaching from independent evidence. See the [local comparison and regression evidence](stage-4-comparison.md).
 
-| Priority and goal | Teaching change | Evidence to collect |
+| Goal | What the learner does | Eligibility and answer format |
 | --- | --- | --- |
-| First · C11 vocabulary | Use the row count and row length as the two numbers being multiplied. Ask for the role of each number. Review English A and every case that inherits its clue. | The clue points to multiplication without supplying the term. Test accepted forms per edition and unrelated words. Never ask for a translation. |
-| First · C05 feedback | When the answer equals the amount per plate and differs from the remainder, ask “Did you count what is on one plate or what is outside?” Keep a generic retry for other misses. | For 11 on four plates, entering 2 preserves the miss, gives a useful question and withholds 3. Respect help tracking. Where quotient and remainder coincide, accept the correct value. |
-| Next · Sharing boundary | Keep C04 focused on an oversized remainder. Add a separate contrast with four plates and 3, 4, 5 or 8 loose oranges. Ask when and why to stop. | Expect 0, 1, 1 and 2 additional full rounds, leaving 3, 0, 1 and 0. Check the equality case explicitly. Observe reasoning on a fresh arrangement. A P02 self-check stays self-assessed. |
-| Next · Arrays | Extend the C10 case validator, diagram and explanation to show shortages. Use a 3 × 5 frame with 14, 15 and 16 tiles. | Capacity stays 15. Expect no, yes, no with one gap, exact fill and one spare. Verify counts, speech and one combined result. Preserve shared C10 and P03 case history. |
-| Next · Digits | Keep C12's zero check. Contrast it with a three-nonzero-digit sum. Supplement single-winner comparisons with 234 and 264, then 244 and 254. Add a mixed pair and a new groups-of-three context. | The first pair has sums 9 and 12, both divisible by three. The second has sums 10 and 11, neither divisible. Require a reason beyond the last digit. Keep the sum hidden on C12 and visible on C15, which asks for its name. |
+| C11 · Name a factor | Use row count times row length to identify the role of each number. The English clue changes in A, C and E. | Recall the term in the active language. The [revision change](data-model.md#practice-edition-upgrade) preserves prior help. |
+| C05 · Find the remainder | Enter the number left. If a wrong answer equals the amount per plate, ask which quantity the learner counted. | Keep the miss. A correction after this feedback counts as assisted. Other wrong numbers get the generic retry. |
+| Sharing · Decide when to stop | Start with four oranges on each of four plates. Predict whether another full round fits with 3, 4, 5 or 8 loose oranges. Explain why. | Unscored. The totals 19, 20, 21 and 24 avoid C05’s scored distributions. C04 still tests an oversized remainder. P02 stays [self-assessed](problem-practice.md#comparing-an-explanation). |
+| Arrays · Predict an exact fit | Compare 7, 8 and 9 tiles in a 2 × 4 frame. Identify an empty place, an exact fit and a spare tile. | Unscored. The separate lab still allows exploration with 17, 18 and 19 tiles in a 3 × 6 frame. |
+| C10 · Check a frame | Check a 3 × 5 frame with 14, 15 or 16 tiles. | G–I each require a product and an exact-fit decision for one scored outcome. A and B keep their shared history with P03. |
+| Digits · Compare sums | Add the digits of 356. Compare 234 with 264, 244 with 254 and 324 with 334. Explain how each sum determines divisibility. | Unscored predictions. C12 keeps its zero requirement. C14 retains the error based on the last digit. C15 shows the sum and asks for its name. |
+| C13 · Apply the rule to tickets | Decide which of two ticket supplies can be packed in threes without leftovers. Compare 342 with 372, 352 with 362, 432 with 442 and 542 with 552. | G–J each require a single choice combining a conclusion and a reason about the two sums. Either, both or neither supply can work. |
 
-The current validators deliberately restrict C04, C10 and C12–C14. Before widening any contract, the architect should map each example to its teaching goal, eligibility and answer format. Retain the specialized original checks where the goal differs. Confirm a fresh supply after exposure, hints, misses and delayed reviews. Do not change the intervals based on simulated results.
+In each lesson, the learner can expand an optional comparison and receive an explanation immediately after answering. These activities create no review evidence. The seven independent checks follow the original cases in ordinary practice and review. The [candidate inventory](learning-cards.md#contrast-cases) has 97 card cases per language. Use the [Stage 4 checks](quality-assurance.md#stage-4-contrast-checks) to inspect the mathematics, disclosure, review supply and upgrade paths. Apply the existing [freshness rules](spaced-repetition.md#building-the-queue) and review intervals. Learner understanding and transfer still require observation.
 
 ## 5. Decide with learners
 

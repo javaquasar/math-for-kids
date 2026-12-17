@@ -120,6 +120,10 @@ function compatible(book: Book, cards: CardInfo[]) {
       if (drafts && (!locale || !["en", "uk", "ru"].includes(locale) || index !== String(run.index))) continue;
       if (run.revision === card.revision) {
         restored[key] = run;
+      } else if (id === "C11" && card.method === "term" && run.revision === 1 && card.revision === 2) {
+        // The accepted word and its scope are unchanged. Reload the revised clue on request.
+        const changed = ["C11-A", "C11-C", "C11-E"].includes(run.identity) && (!drafts || locale === "en");
+        restored[key] = { ...run, revision: 2, ...(changed ? { clue: undefined, clueOpen: false } : {}) };
       } else if (id === "C07" && card.method === "choice" && run.revision === 1 && card.revision === 2 &&
           ["", "yes", "no"].includes(run.draft.choice)) {
         // W14 stored the decision by ID. Keep the evidence, but reopen F's revised hint on demand.

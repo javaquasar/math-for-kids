@@ -1,11 +1,18 @@
-import type { Example, Scene } from "../content/inventory-schema.ts";
-import { frame } from "./arrays.ts";
+import type { Example, FrameResult, Scene, Solution } from "../content/inventory-schema.ts";
+import { frame, type Rectangle } from "./arrays.ts";
 import { digits } from "./digits.ts";
 import { completeSharing } from "./sharing.ts";
+import { validateTransfer } from "./transfer.ts";
+
+export const fitContrast = [{ id: "G", supply: 14 }, { id: "H", supply: 15 }, { id: "I", supply: 16 }] as const;
 
 export function exactFit(rows: number, columns: number, supply: number) {
   const { product, spare, missing, exact } = frame(supply, rows, columns);
   return { product, difference: spare - missing, optionId: exact ? "yes" : "no" };
+}
+
+export function frameResult({ rows, columns, product, missing, spare }: Rectangle): FrameResult {
+  return { kind: "frame-result", rows, columns, filled: product - missing, missing, spare };
 }
 
 export function sceneTotal(scene: Extract<Scene, { kind: "sharing" | "array" }>) {
@@ -36,7 +43,7 @@ export function validateScene(scene: Scene) {
 }
 
 // Verify the authored answer before deriving the static explanation from the same quantities.
-export function solveExample(id: string, example: Example): { scenes: Scene[]; equation?: string } {
+export function solveExample(id: string, example: Example): Pick<Solution, "scenes" | "equation"> {
   const { scenes, answer } = example;
   const [a, b] = scenes;
   const requireMatch = (ok: boolean) => { if (!ok) throw new Error("inconsistent picture or answer"); };
@@ -78,11 +85,20 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
     return { scenes };
   }
   if (id === "C10" && a.kind === "frame") {
-    const { product, difference, optionId } = exactFit(a.rows, a.columns, a.supply);
+    const { rows, columns, supply } = a;
+    const rectangle = frame(supply, rows, columns);
+    const { product, missing, spare, exact } = rectangle;
     requireMatch(typeof answer === "object" && "product" in answer && answer.product === product &&
-      answer.optionId === optionId && difference >= 0 && difference <= 5);
-    return { scenes: [{ kind: "array", rows: a.rows, columns: a.columns, spare: difference }],
-      equation: `${a.rows} × ${a.columns} = ${product}` };
+      answer.optionId === (exact ? "yes" : "no"));
+    const equation = `${rows} × ${columns} = ${product}`;
+    const contrast = fitContrast.find(item => item.id === example.id);
+    if (contrast) {
+      requireMatch(rows === 3 && columns === 5 && supply === contrast.supply &&
+        example.choices.length === 2 && example.choices[0].id === "yes" && example.choices[1].id === "no");
+      return { scenes: [frameResult(rectangle)], equation };
+    }
+    requireMatch(example.id <= "F" && missing === 0 && spare <= 5);
+    return { scenes: [{ kind: "array", rows, columns, spare }], equation };
   }
   if (a.kind === "digits" && ["C12", "C13", "C14", "C15"].includes(id)) {
     const additions = scenes.map(scene => {
@@ -95,7 +111,9 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
       const { view } = additions[0];
       requireMatch(answer === view.sum && view.digits.includes(0));
     }
-    if (additions.length === 2) {
+    if (id === "C13" && ["G", "H", "I", "J"].includes(example.id)) {
+      validateTransfer(example);
+    } else if (additions.length === 2) {
       const [{ view: left }, { view: right }] = additions;
       requireMatch(left.ones === right.ones && left.divisible !== right.divisible);
       requireMatch(answer === (left.divisible ? "left" : "right"));

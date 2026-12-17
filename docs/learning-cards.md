@@ -131,13 +131,24 @@ Use the [Stage 1 card IDs and skill targets](learning-architecture.md#card-cover
 | C08 | Select the pair of factors on a rectangle. | Match both dimensions. Accept either order. | Trace one row and one column. |
 | C09 | Choose a true factor and multiple statement. | Get the direction of both relationships right. | Identify the product in a multiplication fact. |
 | C10 | Enter the product and judge a proposed rectangle. | The product and fit decision agree with the available total. | Count one row, then the equal rows. |
-| C11 | Name one number multiplied to make the product. | Produce a reviewed local name for a factor. | Point to a side of the rectangle. |
+| C11 | Name the role of each number in a multiplication. | Produce a reviewed local name for a factor. | Relate the row count and row length to the two numbers being multiplied. |
 | C12 | Enter the sum of all digits, including zero. | Supply the exact sum. | Trace the digits from left to right. |
 | C13 | Choose a divisibility claim with a reason. | Use the digit sums to justify both outcomes. | Compare the two sums with groups of three. |
 | C14 | Repair a decision based on the last digit alone. | Reject the faulty test and choose the correct sum-based reason. | Hold the last digit fixed and vary another. |
 | C15 | Name the value obtained by adding the digits. | Supply the term in the active language. | Cue the meaning of the word without translating it. |
 
 **Coverage** — Six cards belong to `sharing`, five to `arrays` and four to `digits`. C01, C06, C08, C11 and C15 use language-specific histories. The remaining ten checks measure mathematics across equivalent reviewed variants. The attempted language is recorded for every check.
+
+### Contrast cases
+
+The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) keeps six assessed cases on each of 13 cards, nine on C10 and ten on C13. This gives 97 card cases per edition. Count Garden club separately. Lesson predictions earn no credit, use no round slot and change no due date. A displayed term still protects [later recall](spaced-repetition.md#protecting-recall).
+
+| Cases | What the check measures | Validation boundary |
+| --- | --- | --- |
+| C10 G–I | Can the learner distinguish a gap from a spare while checking capacity? | Derive the product and compare supply with capacity. Report missing places or spare tiles as nonnegative counts. A negative difference means empty places. Both response fields are required for one decision. |
+| C13 G–J | Can the learner use both digit sums to decide which ticket supplies make complete packs of three? | Check each number separately. Accept only the reviewed choice with the correct conclusion and sum-based reason. Phrase the prompt, choices, clue and solution without naming a recall target. Retain the single divisible number requirement for C13 A–F and C14 A–F. |
+
+For C05, validate the numeric response and check correctness first. If a wrong number equals the quotient, ask whether the learner counted the oranges on one plate or the oranges outside. Withhold the answer. Preserve the miss and record the feedback as help for that case. Use ordinary retry feedback for other wrong numbers. Never infer a misconception from a single response.
 
 ## Terms and rules
 

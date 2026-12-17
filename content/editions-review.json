@@ -1,19 +1,19 @@
 {
-  "revision": 3,
+  "revision": 4,
   "scope": "interactive-development",
   "reviewers": [
     "math-architect",
     "math-reviewer"
   ],
   "files": {
-    "inventory-ru.json": "4be0ebcb2123a0065a36f394c5e3e060dc076e13ce3c6c8d1d8cd06c138962c8",
+    "inventory-ru.json": "2082b80b3c7313e70a0630dd450a8bd17e40089c1a0092f6cf949023994aaea6",
     "labs-ru.json": "8000cd794088ce437a25dc1a66673edb68118c6429719866ec727ddfa5c6945d",
     "labs-uk.json": "99c7b26538a0b008ebe08ae586006043a2d00ab2ab13613dc8f44dd400dd9d08",
-    "interface-en.json": "ec54f915cb9e3275c0c3872996a2bcebf33f20ed18f1262bf9edf7d3a7705665",
+    "interface-en.json": "a7868bd7996fd89f537a9c95a830e007a6d6fa60eb15359da5ff9c4f09f5b5a4",
     "sharing-uk.json": "34c99971f38bcc7953591d5dcb2a574d25ac26ff3c58ad40265c4961c19991ec",
     "sharing-ru.json": "11235e84cbce5ed1d67045122de6372a1e89e825dfb7589babca7ed69f46be63",
-    "interface-uk.json": "9ee4900cadac568830336ff19f9dc2ec7c36b08248c104c4c7d2c38bff2da1fc",
-    "interface-ru.json": "e7653a750cac5972746d9c957031dadf278f6d957ebf2b78fc93aa6c1be82e36",
-    "inventory-uk.json": "c7854fe13ed5eabcffa3a6f68e7cfe49875d12fa3e0d9b1a04df3cd54e79db22"
+    "interface-uk.json": "4599ff10ef5d7ef8a6b1ff9ce6bc3de2178f469a2ce61b9045aaabc32e9cd624",
+    "interface-ru.json": "7710148bedd4fdd6f66326e317dd8ed1ad0137e42eb5274bc525c9d71f2ed168",
+    "inventory-uk.json": "f4bfd8042fe80c1f27706514793e11be652d74d8eb60f4d92a1a56013706b2aa"
   }
 }

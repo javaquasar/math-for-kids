@@ -7,10 +7,10 @@ import type { Solution } from "../../src/content/publication";
 import { completeSharing } from "../../src/math/sharing";
 import { publicationInventory } from "../../scripts/artifact.mjs";
 
-test("packages six assessable cases for each pilot skill and locale", () => {
+test("packages the original cases and only the reviewed extensions in each locale", () => {
   const release = editions();
   const packaged = publicationInventory(release);
-  const known = ["A", "B", "C", "D", "E", "F"];
+  const known: Record<string, string> = { C04: "ABDEFG", C10: "ABCDEFGHI", C13: "ABCDEFGHIJ" };
 
   for (const resource of Object.values(release.resources)) {
     const { workbook }: Edition = JSON.parse(release.steps[resource.path]);
@@ -18,8 +18,9 @@ test("packages six assessable cases for each pilot skill and locale", () => {
       const cases = card.id === "C04" ? workbook.prompts.map(item => ({
         ...item.identity, clue: item.clue, solution: item.solution,
       })) : card.cases;
-      expect(cases.map(item => item.caseId), card.id).toEqual(card.id === "C04" ? ["A", "B", "D", "E", "F", "G"] : known);
-      expect(new Set(cases.map(item => item.equivalenceId)).size, card.id).toBe(6);
+      const expected = [...(known[card.id] ?? "ABCDEF")];
+      expect(cases.map(item => item.caseId), card.id).toEqual(expected);
+      expect(new Set(cases.map(item => item.equivalenceId)).size, card.id).toBe(expected.length);
       for (const item of cases) {
         expect(packaged.stepEntries.has(item.clue.path)).toBe(true);
         expect(packaged.stepEntries.has(item.solution.path)).toBe(true);

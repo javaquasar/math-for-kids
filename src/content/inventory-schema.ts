@@ -20,7 +20,7 @@ const example = z.strictObject({
   scenes: z.array(scene).min(1).max(2), choices: z.array(z.strictObject({ id: text, label: text })),
   clue: text, reason: text, answer,
 });
-const reviewExample = example.extend({ id: z.enum(["A", "B", "C", "D", "E", "F"]) });
+const reviewExample = example.extend({ id: z.enum(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]) });
 const lesson = z.strictObject({
   id: text, title: text, step: text, caption: text, example: text, scenes: z.array(scene).nonempty(),
   terms: z.array(z.strictObject({ name: text, meaning: text })),
@@ -42,12 +42,16 @@ export const reviewInventorySchema = inventorySchema.extend({
 });
 
 export type Scene = z.infer<typeof scene>;
+// Resolved frames are only produced by the Math Engine for explanations.
+export type FrameResult = { kind: "frame-result"; rows: number; columns: number; filled: number; missing: number; spare: number };
+export type FigureScene = Scene | FrameResult;
 export type Answer = z.infer<typeof answer>;
 export type Example = z.infer<typeof reviewExample>;
 export type Method = z.infer<typeof method>;
 export type Notes = Pick<z.infer<typeof lesson>, "terms" | "rules" | "example" | "scenes">;
 export type Prompt = Pick<Example, "question" | "choices" | "scenes">;
-export type Solution = Pick<Example, "reason" | "answer" | "scenes"> & {
+export type Solution = Pick<Example, "reason" | "answer"> & {
+  scenes: FigureScene[];
   equation?: string;
   skillId: string;
   checkId: string;

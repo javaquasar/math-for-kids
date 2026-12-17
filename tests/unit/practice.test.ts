@@ -159,3 +159,17 @@ test("earlier help carries only to equivalent attempts for the same skill and sc
   expect(grade({ ...right, solution: { ...right.solution, skillId: "unrelated" } })?.attempt.outcome).toBe("independent");
   expect(grade({ ...right, solution: { ...right.solution, scope: "language" } })?.attempt.outcome).toBe("independent");
 });
+
+test.each([
+  [11, "2", "miss", "comparePlate"],
+  [11, "4", "miss", undefined],
+  [11, "3", "independent", undefined],
+  [10, "2", "independent", undefined],
+  [12, "0", "independent", undefined],
+] as const)("C05 compares the role of the entered quantity for %i ÷ 4 and response %s", (outside, text, outcome, cue) => {
+  const prompt: Prompt = { ...sharingPrompt, scenes: [{ kind: "sharing", plates: 4, each: 0, outside }] };
+  const result = grade(submission("number", prompt, outside % 4, { text }));
+  expect(result?.attempt.outcome).toBe(outcome);
+  expect(result?.feedback).toBe(cue);
+  expect(grade(submission("number", prompt, outside, { text }, { cardId: "C03" }))?.feedback).toBeUndefined();
+});

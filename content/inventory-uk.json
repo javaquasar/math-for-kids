@@ -691,6 +691,7 @@
     },
     {
       "id": "C11",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Term recall",
       "skill": "vocabulary.factor",
