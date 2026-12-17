@@ -1,0 +1,57 @@
+import type { Locale } from "./publication";
+
+const editions = { en: 0, uk: 1, ru: 2 };
+const words = {
+  practice: ["Practice", "Тренування", "Тренировка"],
+  combine: ["Combine tests", "Поєднай ознаки", "Объедини признаки"],
+  build: ["Build a number", "Склади число", "Составь число"],
+  activity: ["Choose an activity", "Вибери заняття", "Выбери занятие"],
+  goal: ["Which number?", "Яке число?", "Какое число?"],
+  any: ["Any that works", "Будь-яке відповідне", "Любое подходящее"],
+  smallest: ["Smallest", "Найменше", "Наименьшее"],
+  largest: ["Largest", "Найбільше", "Наибольшее"],
+  anyQ: ["Build a number divisible by #.", "Склади число, що ділиться на #.", "Составь число, которое делится на #."],
+  smallestQ: ["Build the smallest number divisible by #.", "Склади найменше число, що ділиться на #.", "Составь наименьшее число, которое делится на #."],
+  largestQ: ["Build the largest number divisible by #.", "Склади найбільше число, що ділиться на #.", "Составь наибольшее число, которое делится на #."],
+  tiles: ["Tap the tiles in order. Use each tile once, even if digits repeat.", "Натискай картки по черзі. Використай кожну один раз, навіть якщо цифри повторюються.", "Нажимай на карточки по порядку. Используй каждую один раз, даже если цифры повторяются."],
+  tile: ["Tile @, digit #", "Картка @, цифра #", "Карточка @, цифра #"],
+  undo: ["Undo", "На крок назад", "Отменить ход"],
+  clear: ["Clear", "Очистити", "Очистить"],
+  none: ["No solution", "Розв’язку немає", "Решения нет"],
+  partial: ["Use all the tiles or choose “No solution”.", "Використай усі картки або вибери «Розв’язку немає».", "Используй все карточки или выбери «Решения нет»."],
+  invalid: ["Check the tiles and try again.", "Перевір картки та спробуй ще.", "Проверь карточки и попробуй ещё."],
+  possible: ["A number does work. Tap “No solution” again to try another order.", "Відповідне число є. Натисни «Розв’язку немає» ще раз і спробуй інший порядок.", "Подходящее число есть. Нажми «Решения нет» ещё раз и попробуй другой порядок."],
+  smaller: ["It divides evenly. Can you make a smaller one?", "Ділиться! А чи можна скласти менше число?", "Делится! А можно составить число поменьше?"],
+  larger: ["It divides evenly. Can you make a larger one?", "Ділиться! А чи можна скласти більше число?", "Делится! А можно составить число побольше?"],
+  orders: ["Different numbers without a leading zero", "Різні числа без нуля на початку", "Разные числа без нуля в начале"],
+  survivors: ["Also divisible by #", "Діляться ще й на #", "Делятся ещё и на #"],
+  working: ["Divisible by #", "Діляться на #", "Делятся на #"],
+  partition: ["Numbers grouped by last digit", "Числа за останньою цифрою", "Числа по последней цифре"],
+  total: ["Rearranging the tiles never changes the total. It is not divisible by #.", "Як не переставляй картки, отримаєш той самий результат додавання. Він не ділиться на #.", "Как ни переставляй карточки, результат сложения останется тем же. Он не делится на #."],
+  ending: ["No possible ending passes the test for #.", "Жодне можливе закінчення не підходить для ділення на #.", "Ни одно возможное окончание не подходит для деления на #."],
+  row: ["Digits that make the number divisible by #", "Цифри, з якими число ділиться на #", "Цифры, с которыми число делится на #"],
+  endsIn: ["Ending in #", "Закінчуються на #", "Заканчиваются на #"],
+  fraction: ["@ of # work", "Підходить @ із #", "Подходит @ из #"],
+  allOrders: ["Count each number once, even when two identical tiles swap places.", "Кожне число рахуємо один раз, навіть якщо однакові картки поміняти місцями.", "Каждое число считаем один раз, даже если поменять одинаковые карточки местами."],
+  noOrders: ["No arrangement passes every test.", "Жоден порядок не задовольняє всі умови.", "Ни один порядок не подходит под все условия."],
+  step: ["Step", "Крок", "Шаг"],
+  single: ["Choose all digits that make the number divisible by #.", "Вибери всі цифри, з якими число ділиться на #.", "Выбери все цифры, с которыми число делится на #."],
+  together: ["Which digits work in every row?", "Які цифри підходять у кожному рядку?", "Какие цифры подходят в каждой строке?"],
+  mission: ["Divisible by # at once", "Ділиться на # одночасно", "Делится на # одновременно"],
+  both: ["All tests", "Усі ознаки", "Все признаки"],
+  inspect: ["Pick a digit in a row to see why it works or drops out.", "Вибери цифру в рядку й дізнайся, чому вона підходить або відпадає.", "Выбери цифру в строке и узнай, почему она подходит или отпадает."],
+  keep: ["Keep", "Залишаємо", "Оставляем"],
+  remove: ["Cross out", "Викреслюємо", "Вычёркиваем"],
+  combineNow: ["Compare the rows", "Порівняти рядки", "Сравнить строки"],
+  nextTest: ["Test for #", "Перевірити на #", "Проверить на #"],
+  joint: ["Every test passes", "Усі умови виконано", "Все условия выполнены"],
+  digits: ["Digit tiles", "Картки з цифрами", "Карточки с цифрами"],
+  allNumbers: ["Matching numbers", "Відповідні числа", "Подходящие числа"],
+  first: ["Smallest", "Найменше", "Наименьшее"],
+  last: ["Largest", "Найбільше", "Наибольшее"],
+} as const satisfies Record<string, readonly [string, string, string]>;
+
+export function labWording(locale: Locale) {
+  return (key: keyof typeof words, value: string | number = "", other: number | string = "") =>
+    words[key][editions[locale]].replace("#", String(value)).replace("@", String(other));
+}
