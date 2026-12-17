@@ -85,6 +85,10 @@ Use the [private observation sheet](pilot-observation.md) before and after a rep
 
 The tester checks physical phone input, rotation and a real screen reader. Editors review the three editions independently. The reviewer applies the [release criteria](quality-assurance.md#what-counts-as-complete). The coordinator records only anonymous patterns, affected cases, help and retest outcomes. Keep decisions provisional where a language, device or real return remains unobserved.
 
+## Additional practice within the pilot
+
+The owner selected digit construction and simultaneous divisibility tests for optional [practice](problem-practice.md#divisibility-practice). Keep one valid completion separate from a complete set. Only the supplied digit is checked. A correct set alone does not demonstrate a proof of completeness. Record any prior exposure in M5. This extension leaves the M6 topic decision open.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

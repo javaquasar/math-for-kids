@@ -356,6 +356,10 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 - **Pilot release** — Require evidence for the affected scenarios in the release build. Block release on wrong math, incorrect scoring, data loss, an answer leak, mixed languages, a missing essential figure or an inaccessible required action. Record lesser issues with impact and a retest plan.
 - **Import** — QA14 is a separate acceptance decision. A passing pilot does not authorize collection work.
 
+## Divisibility practice
+
+For QA03, QA05, QA09 and QA12, compare each rule with exact division from 0 through 9,999. Enumerate legal completions independently and verify minimum increases, linked slots and complete selections for every [generated prompt](../tests/unit/divisibility.test.ts). Check the [practice flow](../tests/e2e/divisibility.spec.ts) in each language, including keyboard input, retry, rule use, the solution, a return and a restored draft. Confirm that free practice creates no scored attempt. Keep real device checks and human review separate.
+
 ## Pilot review
 
 The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).

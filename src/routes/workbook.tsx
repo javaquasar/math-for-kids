@@ -1,3 +1,4 @@
+import { Divisibility, DivisibilityLink, divisibilityPath } from "../divisibility";
 import { LessonContrast } from "../lesson-contrast";
 import { MyProgress } from "../my-progress";
 import { SkillReturn } from "../progress-links";
@@ -227,6 +228,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
       <section className="study-copy"><h2>{t("Look closely")}</h2><p>{notes.example}</p></section>
     </div>}
     <LessonContrast lesson={lesson.id} />
+    {lesson.id === "digits" && <DivisibilityLink />}
     <div className="journey-split lesson-notes">
       <section className="study-copy">
         <h2 ref={finishJump} id={lesson.id + "-terms"} tabIndex={-1}>{t("Words to remember")}</h2>
@@ -292,7 +294,7 @@ export default function WorkbookPage() {
   const progress = path === "/progress" || path.startsWith("/progress/");
   const review = path === paths.review || path.startsWith("/review/");
   const problemRule = origin?.startsWith("/problems/") && path.startsWith("/reference/rule/");
-  const garden = path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
+  const garden = path === divisibilityPath || path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
     path.startsWith("/problems/") || problemRule;
   const challenge = path === "/challenges" || (path.startsWith("/problems/") && origin === "/challenges") ||
     (problemRule && location.state?.trail?.previous?.path === "/challenges");
@@ -361,7 +363,7 @@ export default function WorkbookPage() {
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
-        {progress ? <MyProgress path={path} /> : garden ? <ProblemArea path={path} /> : <>
+        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <Divisibility /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
           <PageLink id="back" className="journey-back" to={screen.parent} back>
