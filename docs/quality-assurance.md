@@ -105,6 +105,19 @@ W10 exercises QA09 on the [three-language preview](language-selection.md#working
 
 The project agents reviewed the wording and mathematics for development. Browser accessibility trees and touch emulation do not establish actual speech output or classroom understanding. Native-speaker pilot sign-off, real assistive technology, physical devices and observation with children remain open. Cross-reload learning history and failed attempt writes belong to W11.
 
+## Independent evidence
+
+M1 covers QA03 and QA10–QA13 A. Follow the [worked result rules](spaced-repetition.md#worked-results-and-lab-entry). Check the visible response and the saved decision on the same profile.
+
+| Route | Expected evidence |
+| --- | --- |
+| Compare P02 A with the learner's frozen work, then answer C05 C. Reveal P02 B, reload and answer P01 A in another tab. | The original comparison can still receive its own self-rating. Both supplied calculations are assisted. The unrelated remainder of two remains eligible before its own disclosure. |
+| Open P03 A without revealing. Repeat with a reveal, then both reveals and a change of edition. Enter from Arrays, including a link left open in another tab. | On otherwise clean profiles the first choices are C10 A, B and D respectively. A saved draft or an active reservation keeps its case and slot. Revisiting a lesson can itself count as help. |
+| Show every Sharing case, reset the model and follow the supported link. Answer twice using **Try another**. | The practice-only note stays visible. Check feedback and confirm that no attempt, date, round position or award was added. |
+| Reopen an earlier confirmed worked view, an interrupted comparison and an unrelated draft. Retry the same event. | Preserve source decisions, other languages' cues and existing dates. Only matching calculations lose fresh eligibility. A cached file or bare success is insufficient. Verify one receipt per event. |
+
+Use [the browser routes](../tests/e2e/m1-independent.spec.ts), [older profiles](../tests/e2e/worked-history.spec.ts), [guided Sharing](../tests/e2e/division.spec.ts), [selection checks](../tests/unit/lab-entry.test.ts) and [worked evidence checks](../tests/unit/m1-evidence.test.ts). Keep [learner evidence](stage-5-evidence.md#interpreting-earlier-attempts-after-m1) separate.
+
 ## Review and recovery
 
 W11 covers QA10 and QA11. Use [the Stage 6 scenarios](spaced-repetition.md#acceptance-checks) as expected results. Capture the policy version, starting records, clock and time zone with each decision. Keep synthetic fixtures, local browser results and hosted checks distinct.

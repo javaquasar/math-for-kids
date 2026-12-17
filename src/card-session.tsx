@@ -1,8 +1,9 @@
+import { matchesChoiceResult } from "./learning/worked-history";
 import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
 import { reviewCase } from "./review-catalog";
 import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
-import { recordExposure, studyClock, repeatReview } from "./learning/review";
-import { createContext, useContext, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { recordExposure, recordWorkedResult, studyClock, repeatReview } from "./learning/review";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import type { Locale, Solution } from "./content/publication";
 import { initialSession, reduceSession, type Action, type Session, type ChoiceCase } from "./learning/c04";
 import { useLanguage } from "./language";
@@ -56,8 +57,8 @@ function useCardState() {
       if (action.type === "retry" && review.round?.lastEventId && review.round.lastEventId === run.attempts.at(-1)?.eventId) {
         review = repeatReview(review, locale, [item]);
       }
-      if (run.helped || run.exposed) review = recordExposure(review, {
-        case: item, clock: studyClock(), helped: run.helped, exposed: run.exposed,
+      if (run.helped) review = recordExposure(review, {
+        case: item, clock: studyClock(), helped: true,
       });
       const updated = writeSlice({ ...old, review }, "choice", next);
       return setPlace(updated, locale, run.phase === "prompt" ? { path: card.path } : undefined);
@@ -67,16 +68,25 @@ function useCardState() {
   const [extras, setExtras] = useSaved<Record<string, Extras>>("choiceExtras", {});
   const identity = cases.find(item => item.caseId === state.caseId)!;
   const key = [locale, identity.caseId, identity.revision, identity.checkId, identity.equivalenceId].join("/");
-  const { replay = false, clue, solution } = extras[key] ?? {};
+  const { replay = false, clue, solution: saved } = extras[key] ?? {};
+  const solution = matchesChoiceResult(identity.equivalenceId, saved) ? saved : undefined;
   function update(patch: Extras) {
     setExtras(old => ({ ...old, [key]: { ...old[key], ...patch } }));
   }
   useLayoutEffect(() => {
     indices.set("C04", cases.findIndex(c => c.caseId === state.caseId));
   }, [indices, state.caseId, cases]);
+  const worked = useCallback(() => agent.edit(old => {
+    const card = workbook.inventory.cards.find(c => c.id === "C04")!;
+    const item = reviewCase(card, cases.findIndex(entry => entry.caseId === identity.caseId), workbook);
+    const clock = studyClock();
+    const exposed = recordExposure(old.review, { case: item, clock, exposed: true });
+    const review = recordWorkedResult(exposed, { case: item, clock });
+    return review === old.review ? old : { ...old, review };
+  }), [agent, cases, identity, workbook]);
   const prompt = workbook.prompts.find(item => item.identity.caseId === state.caseId);
   if (!prompt) throw new Error("Missing C04 prompt");
-  return { state, dispatch, started, prompt, replay, clue, solution,
+  return { state, dispatch, started, prompt, replay, clue, solution, worked,
     setReplay: (value: boolean) => update({ replay: value }),
     setSolution: (value: Solution) => update({ solution: value }),
     setClue: (value: string) => update({ clue: value }),

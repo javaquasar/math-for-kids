@@ -50,7 +50,9 @@ function response(page: Page) {
 
 async function submitNumber(page: Page, value: string) {
   await response(page).fill(value);
-  await page.locator("#problem-check").press("Enter");
+  const check = page.locator("#problem-check");
+  await expect(check).toBeEnabled();
+  await check.press("Enter");
 }
 
 async function changeLanguage(page: Page, from: string, name: string, apply: string) {

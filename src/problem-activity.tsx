@@ -36,8 +36,9 @@ function Reveal({ disabled, open }: { disabled: boolean; open: () => void }) {
   </Dialog.Root>;
 }
 
-function Explanation({ solution, children }: { solution: ProblemSolution; children?: ReactNode }) {
+function Explanation({ solution, onWorked, children }: { solution: ProblemSolution; onWorked: () => void; children?: ReactNode }) {
   const pictures = useFigures(solution.blocks);
+  useLayoutEffect(onWorked, [onWorked]);
   return <>
     <ProblemBlocks blocks={solution.blocks} pictures={pictures} />
     {solution.equation && <p className="garden-equation">{solution.equation}</p>}
@@ -241,7 +242,7 @@ function Activity({ problem, catalogue, summary, session, prompt }: Props & { se
             </div>}</Step>}
           </>}
           {explain && <Step<ProblemSolution> file={file.solution}>{solution =>
-            <Explanation solution={solution}>{compare && <Compare session={session} clear={clear} />}</Explanation>}</Step>}
+            <Explanation solution={solution} onWorked={session.worked}>{compare && <Compare session={session} clear={clear} />}</Explanation>}</Step>}
           {result && <div className="garden-actions">
             <Button variant="secondary" id="problem-retry" onClick={() => act({ type: "retry" })}>{t("Try again")}</Button>
             {nextProblem && <GardenLink next id="problem-next" focus={"entry-" + nextProblem.id} entryId={next?.id}

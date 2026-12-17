@@ -1,8 +1,8 @@
 # Teaching improvement plan
 
-**Proposal · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
+**Plan · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
 
-**Start with M1.** Make the promise of independent work reliable before interpreting outcomes. M1–M5 describe proposed changes to the current pilot. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
+**M1 is implemented locally.** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2–M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
 
 ## The learning sequence to test
 
@@ -24,9 +24,9 @@ This is a teaching sequence across visits. A learner may stop at any point. Do n
 
 ## M1 · Repair independent evidence
 
-**First change, highest priority · QA03, QA10–QA13.** The architect specifies which displayed facts answer a later question. The developer implements this in the existing Learning Engine and content records. The tester reproduces [both routes](methodology-audit.md#1-two-routes-disagree-about-prior-help) before and after the change.
+**M1 · QA03, QA10–QA13.** The architect specifies which displayed facts answer a later question. The developer implements this in the existing Learning Engine and content records. The tester reproduces [both routes](methodology-audit.md#1-two-routes-disagree-about-prior-help) before and after the change.
 
-| Work item | Proposed change | Required proof |
+| Work item | Change | Required proof |
 | --- | --- | --- |
 | M1a · Worked answers | Inventory worked results across lessons, cards, references and problems. Prefer fresh, non-overlapping quantities for new cases. For legitimate overlap, record which later decision a revealed result supplies. Record actual display or speech, never a background load. | P02 B solution → P01 A and P02 A solution → C05 C cannot earn fresh independent credit on the exposed calculation. An unrelated distribution with the same final number stays eligible. Opening an unanswered prompt does not reveal the result. |
 | M1b · Fresh-card links | Use the same eligibility decision for the lab invitation, destination and final grade. Give a saved run or reserved round its established precedence. Recheck on arrival if history changes. | P03 A reveal → Arrays lab skips C10 A when promising fresh work. Repeat after A+B, after reload, in a second tab and after switching editions. With no fresh case, offer clearly labelled supported practice or a stop. |

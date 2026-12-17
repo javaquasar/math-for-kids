@@ -49,3 +49,9 @@ No individual records belong here. Keep the paper sheets private. Summarize only
 Apply the [release criteria](quality-assurance.md#what-counts-as-complete) to any blocker immediately. For each finding, record the affected QA check, edition, expected behavior, observed pattern, impact and remaining uncertainty. Separate interpretation from observation. The architect maps recurring confusion to a proposed change, the developer repairs it and the tester repeats the scenario on a genuinely unseen equivalent case. Compare help and recurrence. The reviewer checks the evidence before the coordinator records **keep**, **revise and retest** or **gather missing evidence**.
 
 Physical device checks with a software keyboard, screen reader checks of speech and focus, and human review of mathematics, wording and figures remain open in each edition. No pilot decision authorizes [collection import](implementation-roadmap.md#separate-collection-import).
+
+## Interpreting earlier attempts after M1
+
+The [M1 audit](methodology-audit.md#1-two-routes-disagree-about-prior-help) found prior worked answers that the earlier pilot could miss. Keep the published observations above tied to their original build. Record the revision and whether a session starts with a new or returning profile.
+
+M1 preserves previous decisions, dates and awards. A saved comparison or verified reveal can protect a later calculation. An old success receipt alone cannot establish that the explanation appeared. An interrupted or replaced draft may leave no usable record. Mark such prior exposure **unknown** in the facilitator notes. Choose a genuinely different example before drawing conclusions about independent work. Local regression checks supply no learner observations. QA13 B remains open.

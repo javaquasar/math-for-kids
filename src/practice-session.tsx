@@ -42,7 +42,8 @@ export const initialRun: Run = {
   marks: [], attempts: [], clueOpen: false, replay: false,
 };
 type Action =
-  | { type: "start" | "choose" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
+  | { type: "start"; supported?: boolean }
+  | { type: "choose" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
   | { type: "mark"; position?: number }
   | { type: "work"; initial: Work; change: Move | { type: "reset" } }
   | { type: "edit"; field: keyof Draft; value: string }
@@ -53,7 +54,8 @@ type Action =
 type Event = { card: CardInfo; index: number; action: Action };
 function reduceRun(run: Run, card: CardInfo, action: Action): Run {
   switch (action.type) {
-    case "choose": case "start": return run;
+    case "choose": return run;
+    case "start": return action.supported && !run.guided ? { ...run, guided: true } : run;
     case "lookup": return run.lookedUp ? run : { ...run, helped: true, lookedUp: true };
     case "consult": return run.phase === "explanation" || run.helped ? run : { ...run, helped: true };
     case "mark": {
@@ -81,7 +83,8 @@ function reduceRun(run: Run, card: CardInfo, action: Action): Run {
       const index = nextPracticeIndex(card, run.index, run.deliveryVersion);
       if (run.phase !== "explanation" || index === undefined) return run;
       const legacy = !run.deliveryVersion && run.index === 2;
-      return { ...initialRun, index, deliveryVersion: legacy ? undefined : 2, attempts: run.attempts };
+      return { ...initialRun, index, deliveryVersion: legacy ? undefined : 2, attempts: run.attempts,
+        guided: card.method === "term" ? undefined : run.guided };
     }
     case "check": {
       if (run.phase !== "prompt") return run;
@@ -143,7 +146,7 @@ function localRun(book: Book, id: string, locale: Locale, index: number) {
   // A language switch keeps the route, never the other edition's selected answer.
   const selected = { ...local, deliveryVersion: prior.deliveryVersion };
   if (wordCards.includes(id)) return selected;
-  return { ...selected, work: prior.work, marks: prior.marks, attempts: prior.attempts,
+  return { ...selected, guided: prior.guided ?? local.guided, work: prior.work, marks: prior.marks, attempts: prior.attempts,
     helped: prior.helped || local.helped, exposed: prior.exposed || local.exposed };
 }
 
@@ -190,7 +193,8 @@ export function PracticeSession({ children }: { children: ReactNode }) {
       const clock = studyClock();
       const entered = action.type === "start" || action.type === "next";
       const guarded = !!item.recallTerm && isRecent(old.review, item.recallTerm, card.locale, clock);
-      const guided = run.guided && entered && !guarded && !run.helped && !run.exposed ? false : run.guided ?? guarded;
+      const unguardedReturn = item.recallTerm && run.guided && entered && !guarded && !run.helped && !run.exposed;
+      const guided = unguardedReturn ? false : run.guided ?? guarded;
       const saved = { ...run, guided, revision: card.revision, identity: item.equivalenceId, check: item.checkId };
       const key = [card.locale, card.id, run.index].join("/");
       const value = { current: { ...next.current, [card.id]: saved }, drafts: { ...next.drafts, [key]: saved } };
@@ -202,7 +206,7 @@ export function PracticeSession({ children }: { children: ReactNode }) {
           pending = submission(old, "practice", value, attempt, item, run.draft, true);
           return old;
         }
-        // A guarded word has feedback but contributes no evidence or round slot.
+        // A guarded word or exhausted lab offers feedback without a receipt, date change or round slot.
         saved.attempts = run.attempts.slice(0, -1);
         saved.helped = true;
       }
@@ -210,8 +214,10 @@ export function PracticeSession({ children }: { children: ReactNode }) {
       if (action.type === "retry" && review.round?.lastEventId === run.attempts.at(-1)?.eventId && review.round?.lastEventId) {
         review = repeatReview(review, card.locale, [item]);
       }
-      if (saved.helped || saved.exposed) {
-        review = recordExposure(review, { case: item, clock, helped: saved.helped, exposed: saved.exposed });
+      // The explanation can still fail to mount. Its visible result records the reveal.
+      const exposed = saved.exposed && action.type !== "reveal" && action.type !== "check";
+      if (saved.helped || exposed) {
+        review = recordExposure(review, { case: item, clock, helped: saved.helped, exposed });
       }
       const updated = writeSlice({ ...old, review }, "practice", value);
       if (action.type === "consult" || action.type === "lookup" || action.type === "replay") return updated;

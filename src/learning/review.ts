@@ -181,16 +181,16 @@ export function recordComparison(state: ReviewState, input: { case: ReviewCase; 
   const item = input.case;
   const evidence = caseEvidence(state, item);
   if (item.activityKind !== "problem" || !input.comparisonId.trim() || evidence.comparison) return state;
-  return {
+  return recordWorkedResult({
     ...state, evidence: { ...state.evidence, [evidenceKey(item)]: {
       ...evidence, revision: item.revision, checkId: item.checkId, instant: input.clock.instant,
       comparison: { id: input.comparisonId, case: item, finished: false },
     } },
-  };
+  }, input);
 }
 
 export function recordExposure(state: ReviewState, input: {
-  case: ReviewCase; clock: StudyClock; studied?: boolean; helped?: boolean; exposed?: boolean;
+  case: ReviewCase; clock: Pick<StudyClock, "instant">; studied?: boolean; helped?: boolean; exposed?: boolean;
 }): ReviewState {
   const prior = caseEvidence(state, input.case);
   if ((!input.studied || prior.studied) && (!input.helped || prior.helped) && (!input.exposed || prior.exposed)) return state;
@@ -202,6 +202,121 @@ export function recordExposure(state: ReviewState, input: {
       checkId: input.case.checkId, instant: input.clock.instant,
     } },
   };
+}
+
+// Only reviewed worked views of the same total AND divisor supply a later result.
+// This table is directional. Evidence that a target was attempted cannot reveal its source.
+const sharingWorkedTargets: Readonly<Record<string, {
+  targets: readonly string[];
+  scenes?: readonly (readonly [plates: number, each: number, outside: number])[];
+}>> = {
+  "P02-A": { targets: ["C05-C", "C03-B"] },
+  "P02-B": { targets: ["P01-A", "C03-F"] },
+  "C03-A": { scenes: [[3, 4, 1]], targets: ["C05-D"] },
+  "C03-B": { scenes: [[4, 3, 2]], targets: ["C05-C"] },
+  "C03-E": { scenes: [[4, 2, 3]], targets: ["C05-A"] },
+  "C03-F": { scenes: [[5, 3, 2]], targets: ["P01-A"] },
+  "C04-D": { scenes: [[3, 4, 1]], targets: ["C05-D", "C03-A"] },
+  "C02-A": { scenes: [[3, 4, 0], [4, 3, 0]], targets: ["C05-B"] },
+  "C02-D": { scenes: [[3, 5, 0], [5, 3, 0]], targets: ["P01-B"] },
+  "C02-E": { scenes: [[5, 4, 0], [4, 5, 0]], targets: ["C03-D"] },
+  "C05-A": { scenes: [[4, 2, 3]], targets: ["C03-E"] },
+  "C05-C": { scenes: [[4, 3, 2]], targets: ["C03-B"] },
+  "C05-D": { scenes: [[3, 4, 1]], targets: ["C03-A"] },
+  "C01-C": { scenes: [[5, 3, 2]], targets: ["P01-A", "C03-F"] },
+  "C06-D": { scenes: [[5, 3, 2]], targets: ["P01-A", "C03-F"] },
+  "P01-A": { targets: ["C03-F"] },
+};
+
+// These views show capacity and the spare count for a specific pair of sides.
+// A transposed frame uses the same dimensions and supply. A matching product alone does not.
+const arrayWorkedTargets: Readonly<Record<string, {
+  rows: number; columns: number; spare: number; targets: readonly string[];
+}>> = {
+  "C07-B": { rows: 3, columns: 4, spare: 2, targets: ["C05-C", "C03-B"] },
+  "C07-C": { rows: 3, columns: 5, spare: 0, targets: ["C10-H", "P01-B"] },
+  "C07-F": { rows: 4, columns: 3, spare: 1, targets: ["C10-E", "C05-D", "C03-A"] },
+  "C08-A": { rows: 3, columns: 5, spare: 0, targets: ["C10-H"] },
+  "C08-B": { rows: 4, columns: 6, spare: 0, targets: ["C10-F"] },
+  "C08-E": { rows: 5, columns: 4, spare: 0, targets: ["C10-B"] },
+  "C08-F": { rows: 5, columns: 5, spare: 0, targets: ["C10-D"] },
+  "C11-C": { rows: 3, columns: 5, spare: 0, targets: ["C10-H"] },
+  "C11-E": { rows: 5, columns: 5, spare: 0, targets: ["C10-D"] },
+};
+
+const factWorkedTargets: Readonly<Record<string, {
+  left: number; right: number; product: number; target: string;
+}>> = {
+  "C09-B": { left: 4, right: 5, product: 20, target: "C10-B" },
+  "C09-D": { left: 6, right: 4, product: 24, target: "C10-F" },
+};
+
+export function matchesWorkedScenes(identity: string, scenes: readonly unknown[]) {
+  const sharing = sharingWorkedTargets[identity]?.scenes;
+  if (sharing) return scenes.length === sharing.length && sharing.every(([plates, each, outside], index) => {
+    const scene = scenes[index];
+    return !!scene && typeof scene === "object" && "kind" in scene && scene.kind === "sharing" &&
+      "plates" in scene && scene.plates === plates && "each" in scene && scene.each === each &&
+      "outside" in scene && scene.outside === outside;
+  });
+  const array = arrayWorkedTargets[identity];
+  const fact = factWorkedTargets[identity];
+  if (!array && !fact) return true;
+  if (scenes.length !== 1) return false;
+  const [scene] = scenes;
+  if (!scene || typeof scene !== "object" || !("kind" in scene)) return false;
+  if (fact) return scene.kind === "fact" && "left" in scene && "right" in scene && "product" in scene &&
+    scene.left === fact.left && scene.right === fact.right && scene.product === fact.product;
+  if (!array || scene.kind !== "array" ||
+    !("rows" in scene) || !("columns" in scene) || !("spare" in scene)) return false;
+  // Historical views keep the source orientation. For division, columns are the divisor.
+  return scene.spare === array.spare && scene.rows === array.rows && scene.columns === array.columns;
+}
+
+// Identities of the reviewed revision used by live and recovered worked views.
+export function reviewedWorkedCase(identity: string, locale: ReviewLocale): ReviewCase {
+  const [cardId, caseId] = identity.split("-");
+  const activityKind = cardId.startsWith("P") ? "problem" : undefined;
+  const skillId = cardId === "P01" ? reviewSkills.C05 : cardId === "P02" ? reviewSkills.C04 :
+    reviewSkills[cardId as keyof typeof reviewSkills];
+  const revision = cardId === "C07" || cardId === "C11" ? 2 : 1;
+  const term = ["C01", "C06", "C08", "C11"].includes(cardId);
+  const topic = ["C07", "C08", "C09", "C10", "C11"].includes(cardId) ? "arrays" : "sharing";
+  return { cardId, caseId, locale, revision, checkId: cardId === "C04" ? "can-stop" : cardId + "-check",
+    equivalenceId: identity, skillId, scope: term ? "language" : "mathematics",
+    topic, available: true, activityKind };
+}
+
+export function recordWorkedResult(state: ReviewState, input: { case: ReviewCase; clock: Pick<StudyClock, "instant"> }) {
+  const { case: item, clock } = input;
+  const array = arrayWorkedTargets[item.equivalenceId];
+  const fact = factWorkedTargets[item.equivalenceId];
+  const targets = array?.targets ?? (fact ? [fact.target] : sharingWorkedTargets[item.equivalenceId]?.targets);
+  if (!targets) return state;
+  const source = reviewedWorkedCase(item.equivalenceId, item.locale);
+  if (!sameCase(source, item) || source.skillId !== item.skillId || source.scope !== item.scope ||
+    source.activityKind !== item.activityKind) return state;
+  return targets.reduce((review, target) =>
+    recordExposure(review, { case: reviewedWorkedCase(target, item.locale), clock, exposed: true }), state);
+}
+
+export function hasRecordedExposure(state: ReviewState, item: ReviewCase) {
+  const evidence = caseEvidence(state, item);
+  return evidence.exposed && evidence.revision === item.revision && evidence.checkId === item.checkId;
+}
+
+export function restoreProblemComparisons(state: ReviewState) {
+  let review = state;
+  for (const id of ["P02-A", "P02-B"]) {
+    const item = reviewedWorkedCase(id, "en");
+    const evidence = caseEvidence(state, item);
+    // The old compare and reveal paths verified the reviewed explanation before changing phase.
+    if (evidence.revision === item.revision && evidence.checkId === item.checkId &&
+      (evidence.exposed || evidence.comparison)) {
+      review = recordWorkedResult(review, { case: item, clock: { instant: evidence.instant } });
+    }
+  }
+  return review;
 }
 
 export function recordCue(state: ReviewState, input: { term: string; locale: ReviewLocale; clock: StudyClock; eventId?: string }): ReviewState {

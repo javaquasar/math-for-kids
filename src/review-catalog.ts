@@ -1,6 +1,6 @@
 import type { Workbook } from "./content/publication";
-import { reviewSkills, type ReviewCase } from "./learning/review";
-import { disclosed } from "./learning/model-exposure";
+import { caseAssistance, reviewSkills, type ReviewCase } from "./learning/review";
+import { disclosed, sawGroups } from "./learning/model-exposure";
 import type { Profile } from "./storage/learner";
 
 type Card = Workbook["inventory"]["cards"][number];
@@ -46,17 +46,34 @@ export function reviewCase(card: Card, index: number, book: Workbook): ReviewCas
     available: true, order: Number(id.slice(1)) * 100 + (identity ? index : practiceOrder(card).indexOf(index)) };
 }
 
-export function catalog(book: Workbook, profile: Profile) {
+// Resolve the same worked model views for the queue, lab invitation and final check.
+export function practiceCase(card: Card, index: number, book: Workbook, profile: Profile): ReviewCase {
+  const item = reviewCase(card, index, book);
+  const example = card.cases[index];
   const { slices } = profile;
   const division = slices.division as { seen: Set<string> } | undefined;
-  const words = slices.words as Record<string, Set<string>> | undefined;
+  const wordViews = slices.words as Record<string, Set<string>> | undefined;
+  const seen = item.scope === "language" ? wordViews?.[card.locale] : slices.seen as Set<string> | undefined;
+  const shown = card.id === "C03" ? sawGroups(example.modelKeys, division?.seen) :
+    example?.distribution ? division?.seen.has(example.distribution) :
+    seen && disclosed(example?.modelKeys, seen);
+  return shown ? { ...item, explored: true } : item;
+}
+
+export function catalog(book: Workbook, profile: Profile) {
   return book.inventory.cards.flatMap(card =>
-    (card.id === "C04" ? book.prompts : card.cases).map((_, index) => {
-      const item = reviewCase(card, index, book);
-      const example = card.cases[index];
-      const seen = item.scope === "language" ? words?.[card.locale] : slices.seen as Set<string> | undefined;
-      const shown = example?.distribution ? division?.seen.has(example.distribution) :
-        seen && disclosed(example?.modelKeys, seen);
-      return shown ? { ...item, explored: true } : item;
-    }));
+    (card.id === "C04" ? book.prompts : card.cases).map((_, index) => practiceCase(card, index, book, profile)));
+}
+
+// Only the three lab destinations use this entry policy. A link never reserves a new round slot.
+export function labEntry(card: Card, book: Workbook, profile: Profile, current?: number) {
+  if (current !== undefined) return { index: current, mode: "resume" } as const;
+  const active = profile.review.round?.active?.choice.case;
+  if (active?.cardId === card.id) {
+    const index = card.cases.findIndex(c => c.equivalenceId === active.equivalenceId);
+    if (index >= 0) return { index, mode: "resume" } as const;
+  }
+  const index = practiceOrder(card).find(i =>
+    caseAssistance(profile.review, practiceCase(card, i, book, profile)).fresh);
+  return index === undefined ? { index: 0, mode: "supported" } as const : { index, mode: "fresh" } as const;
 }

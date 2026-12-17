@@ -89,6 +89,35 @@ flowchart TD
 
 **Queue example.** Suppose C06 in Ukrainian was missed on 1 May. Shared C04 is due on 1 May and C12 on 2 May. English C01 was due on 30 April. On 2 May a new Ukrainian round offers C06, C04, C12. A new English round from the same starting state offers C01, C04, C12. If the C04 diagram is missing only in English, that round offers C01 and C12. C04 remains due. A resumed C12 draft takes precedence over either list and cannot appear twice.
 
+## Worked results and lab entry
+
+A displayed solution can supply the answer to a later calculation. Mark that calculation exposed when the worked result appears, including the accessible explanation. Loading a file, opening an unanswered question or seeing only a hint does not disclose that result. Help on the current question still counts. A later correct calculation with a supplied answer is assisted. Keep the original skill, attempt and schedule separate. Do not award credit in either direction for the display itself.
+
+| Worked source | Later calculation protected |
+| --- | --- |
+| P02 A, B | C05 C and P01 A respectively. The original frozen comparison keeps its own self-rating. |
+| C01 C, C03 F, C06 D | P01 A (17 shared among 5) |
+| C02 A, D | C05 B and P01 B respectively, including the second picture |
+| C03 A, B, E and C04 D | C05 D, C, A and D respectively |
+| C07 B, C, F | The full rows and leftovers also give C05 C, P01 B and C05 D respectively. |
+| C07 C, C08 A, C11 C | C10 H (3 × 5 with 15 tiles) |
+| C07 F | C10 E (3 × 4 with 13 tiles) |
+| C08 B, E | C10 F and B respectively, including P03 B through its shared identity |
+| C08 F, C11 E | C10 D (5 × 5 with 25 tiles) |
+| C09 B, D | C10 B and F respectively. These facts give both factors and the matching total. |
+| C04 D, C05 D, C07 F | C03 A, reconstructing 13 from the complete groups and leftover |
+| C05 C, P02 A, C07 B | C03 B, reconstructing 14 |
+| C02 E, C05 A | C03 D and E respectively |
+| C01 C, C06 D, P01 A, P02 B | C03 F, reconstructing 17 |
+| Sharing model | The same distribution on C05 or P01. For C03 compare plates, amount on each and leftovers without putting the answer in the prompt data. |
+| P03 A, B and C10 A, B | The two pairs already share mathematical case identities. Preserve the existing two-way protection. |
+
+Apply each row only on an actual worked view. A flag written for a later calculation does not propagate to another row. This inventory covers the reviewed pilot editions. For rectangles, match both side lengths up to rotation and the actual tile supply. A matching remainder, product or digit sum alone is insufficient. The fixed lesson comparisons and reference examples add no further exact calculation matches for these lab destinations. The Digits cards use distinct numerals across activities. Preserve existing model disclosures, including digits. A word card can show mathematics while its vocabulary evidence and cues remain local to the selected language. Recheck this inventory whenever a worked example, identity or revision changes.
+
+For Sharing, Arrays and Digits, retain the current run or a reserved case first. Otherwise take the first eligible case in presentation order. Check the same case history and model views as the review queue. Recompute on arrival and check assistance again before grading. With no fresh case, label the invitation and destination as supported practice. Allow stopping. Feedback in that mode creates no scored attempt, date change, round position or award.
+
+On an older profile, use saved P02 comparison or reveal evidence. For static card explanations require the matching saved worked state, solution and prior exposure. Retain attempt IDs and dates. Do not infer a view from a download or a success receipt alone. See [limits on historical evidence](stage-5-evidence.md#interpreting-earlier-attempts-after-m1). The storage version and interval policy are unchanged.
+
 ## Protecting recall
 
 **W11 pilot setting.** When a recognition prompt, glossary, worked example or spoken explanation supplies the target word, record that presentation for the learner, term and current language. Include explicit text alternatives. Do not retain the word in the queue. Opening a menu or canceling before reveal has no effect. A repeated display of the same view during rendering is one presentation.

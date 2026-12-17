@@ -125,7 +125,7 @@ export function projectInventory(data: z.infer<typeof reviewInventorySchema>, de
       return {
         caseId: item.id, equivalenceId: item.equivalenceId,
         // A completed exploration matches the original givens, never the typed answer.
-        ...(lesson === "sharing" ? {} : { modelKeys: modelKeys(item.scenes) }),
+        ...(lesson === "sharing" && id !== "C03" ? {} : { modelKeys: modelKeys(item.scenes) }),
         distribution: id === "C05" && item.scenes[0].kind === "sharing"
           ? item.scenes[0].outside + "/" + item.scenes[0].plates : undefined,
         prompt: defer(prefix + "-prompt.json", { question: item.question, scenes: item.scenes, choices: item.choices }),

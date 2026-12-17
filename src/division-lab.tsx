@@ -4,8 +4,9 @@ import type { Workbook } from "./content/publication";
 import { limits, useDivision } from "./division-session";
 import { useLanguage } from "./language";
 import { completed, inspect, type Board } from "./math/division";
-import { PageLink, useStill } from "./navigation";
-import { usePractice, type CardInfo } from "./practice-session";
+import { useStill } from "./navigation";
+import type { CardInfo } from "./practice-session";
+import { LabCardLink } from "./lab-card-link";
 import { Button } from "./ui";
 import { DivisionBoard, ManualControls } from "./ui/division-board";
 import "./division.css";
@@ -76,18 +77,6 @@ function Comparison({ board, before, manual }: { board: Board; before: Board; ma
       <p>{manual ? t("labDivisionComparison", { plates: frame.counts.join(", "), loose: frame.loose }) : summary(frame, copy)}</p>
     </div>)}
   </div>;
-}
-
-function NextCard({ card }: { card: CardInfo }) {
-  const { t } = useLanguage();
-  const { lab } = useDivision();
-  const { runs } = usePractice();
-  const run = runs[card.id];
-  const fresh = !run && card.cases.some(item => item.distribution && !lab.seen.has(item.distribution));
-  return <PageLink to={card.path} id="lab-card" aria-describedby="find-left" fresh={fresh} className="wb-button journey-action" data-variant="primary">
-    {t(run ? "labReturnCard" : fresh ? "labFreshCard" : "labHelpCard")}
-    <span aria-hidden="true">→</span>
-  </PageLink>;
 }
 
 export function DivisionLab({ card }: { card: CardInfo }) {
@@ -172,7 +161,7 @@ export function DivisionLab({ card }: { card: CardInfo }) {
     </div>
     <div className="lab-next">
       <strong id="find-left">{t("findLeft")}</strong>
-      <NextCard card={card} />
+      <LabCardLink card={card} describedBy="find-left" />
     </div>
   </section>;
 }
