@@ -14,6 +14,8 @@ Keep the nine milestone numbers stable. They group product capabilities. The [im
 
 ## Design backlog
 
+The [W14 experience audit](experience-audit.md) records reproducible issues and design hypotheses. Follow the [proposed improvement plan](improvement-plan.md) to prioritize assessment, keyboard access and review continuity before comparing new layouts and teaching examples. Keep the existing nine milestones and the separate import decision.
+
 The following design work can proceed independently of implementation. Collection material remains outside the repository. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
 | Order | Design work | Expected outcome |
