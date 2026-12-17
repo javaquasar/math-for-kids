@@ -689,6 +689,7 @@
     },
     {
       "id": "C11",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Term recall",
       "skill": "vocabulary.factor",
@@ -712,7 +713,7 @@
             }
           ],
           "choices": [],
-          "clue": "Think of the name of a number that divides the total exactly.",
+          "clue": "Count the rows and the tiles in one row. What do we call each of the two numbers we multiply?",
           "reason": "Each number is a factor. Both 2 and 5 are factors of 10.",
           "answer": [
             "factor"

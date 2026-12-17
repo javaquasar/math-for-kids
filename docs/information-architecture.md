@@ -115,7 +115,7 @@ The map shows discovery paths. A direct link can enter any published detail scre
 
 ## Screen contracts
 
-For the [Stage 3 candidate](improvement-plan.md#3-shorten-the-route-from-the-question-to-the-answer), offer a single primary first lesson action on Today and on empty Review. Leave the cover link, catalogue and option to finish available. Opening Sharing starts no round. Return to the invoking link on Today, Review, Learn or the topic when known. A direct lesson visit uses the parent in the [route table](#published-walkthrough).
+In the [Stage 3 entry flow](improvement-plan.md#3-shorten-the-route-from-the-question-to-the-answer), offer a single primary first lesson action on Today and on empty Review. Leave the cover link, catalogue and option to finish available. Opening Sharing starts no round. Return to the invoking link on Today, Review, Learn or the topic when known. A direct lesson visit uses the parent in the [route table](#published-walkthrough).
 
 Keep the neutral **Terms and rules** link near the Learn heading. Within Sharing, move focus to the model, guided explanation, terms or practice without leaving the lesson. Preserve the current arrangement, drafts and help. The practice list includes C01–C06. A learner returning from C04 or C05 should reach the link they used, whether in a section or in the list.
 

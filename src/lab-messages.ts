@@ -146,6 +146,11 @@ const rows = {
     "Порожня рамка: {{rows}} і {{columns}}. {{supply}}.",
     "Пустая рамка: {{rows}} и {{columns}}. {{supply}}.",
   ],
+  labFrameResultDescription: [
+    "Frame with {{rows}} and {{columns}}. Tiles placed: {{placed}}. Empty places: {{empty}}. Tiles outside: {{spare}}.",
+    "Рамка: {{rows}} і {{columns}}. Плиток у рамці: {{placed}}. Порожніх місць: {{empty}}. Плиток поза рамкою: {{spare}}.",
+    "Рамка: {{rows}} и {{columns}}. Плиток в рамке: {{placed}}. Пустых мест: {{empty}}. Плиток вне рамки: {{spare}}.",
+  ],
   labFrameDimensions: ["{{description}}, {{rows}} and {{columns}}.", "{{description}}, {{rows}} і {{columns}}.", "{{description}}, {{rows}} и {{columns}}."],
   labTilesToPlace: ["{{tiles}} to place", "Для розміщення: {{tiles}}", "Для размещения: {{tiles}}"],
   labMathBlank: ["a blank", "порожньому місцю", "пропуску"],

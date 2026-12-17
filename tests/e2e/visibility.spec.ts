@@ -19,7 +19,7 @@ const cards: CardVisibility[] = [
   { id: "C08", clue: "Count tiles along the top and down one side.", reason: "There are 3 rows of 5.", hidden: /\b(?:3\s*(?:×|times)\s*5|5\s*(?:×|times)\s*3)\b/i },
   { id: "C09", clue: "Find the product.", reason: "We multiply 3 by 7 to make 21." },
   { id: "C10", clue: "Multiply the rows by the places in one row.", reason: "One of the 19 tiles stays outside", given: /19 tiles/i, hidden: /\b18 places\b|\b1 (?:spare|missing)\b|3\s*(?:×|times)\s*6\s*(?:=|equals)\s*18/i },
-  { id: "C11", clue: "Think of the name of a number that divides the total exactly.", reason: "Each number is a factor.", hidden: /\bfactors?\b/i },
+  { id: "C11", clue: "Count the rows and the tiles in one row. What do we call each of the two numbers we multiply?", reason: "Each number is a factor.", hidden: /\bfactors?\b/i },
   { id: "C12", clue: "Trace the digits from left to right.", reason: "Add 3 to get 5.", given: /2\s*(?:plus|\+)\s*0\s*(?:plus|\+)\s*3/i, hidden: /(?:=|equals|sum is)\s*(?:5|five)\b/i },
   { id: "C13", clue: "Add the digits in each number.", reason: "The sums are 6 and 7.", hidden: /\b(?:6|7|six|seven)\b/i },
   { id: "C14", clue: "Keep the last digit the same.", reason: "The last digit alone cannot decide it.", hidden: /\b(?:6|7|six|seven)\b/i },

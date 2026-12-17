@@ -3,10 +3,11 @@ import { digits } from "../math/digits.ts";
 import { frame } from "../math/arrays.ts";
 import { completeSharing } from "../math/sharing.ts";
 import { modelKeys } from "../learning/model-exposure.ts";
-import { solveExample } from "../math/static.ts";
+import { fitContrast, solveExample } from "../math/static.ts";
 import { inventorySchema, reviewInventorySchema, type Example, type Scene } from "./inventory-schema.ts";
 import type { Locale } from "./publication.ts";
 import { replaceNumbers, reviewCopy } from "./review-copy.ts";
+import { transferCases } from "./transfer.ts";
 
 type Inventory = z.infer<typeof inventorySchema>;
 type Card = Inventory["cards"][number];
@@ -42,7 +43,7 @@ const examples = {
   C15: [sumPicture(603), sumPicture(521), sumPicture(817), sumPicture(402)],
 } satisfies Record<string, Array<Scene | Scene[]>>;
 
-function variation(locale: Locale, card: Card, caseId: typeof reviewCaseIds[number], scenes: Scene[]): Example {
+function variation(locale: Locale, card: Card, caseId: Example["id"], scenes: Scene[]): Example {
   const alternate = caseId === "D" || caseId === "F";
   const { question, choices, clue, answer } = card.cases[alternate ? 1 : 0];
   const item: Example = { id: caseId, equivalenceId: card.id + "-" + caseId, question, choices, clue, answer, scenes, reason: "" };
@@ -101,10 +102,15 @@ function variation(locale: Locale, card: Card, caseId: typeof reviewCaseIds[numb
     item.reason = reviewCopy(locale, id, { left, right, total });
   } else if (a.kind === "frame" && id === "C10") {
     const { rows, columns, supply } = a;
-    const { exact, product, spare } = frame(supply, rows, columns);
+    const { exact, product, spare, missing } = frame(supply, rows, columns);
     item.question = reviewCopy(locale, "exactFitQuestion", { rows, columns, supply });
     item.answer = { product, optionId: exact ? "yes" : "no" };
-    item.reason = reviewCopy(locale, id, { rows, columns, supply, product, spare });
+    const values = { rows, columns, supply, product, spare };
+    if (caseId <= "F") item.reason = reviewCopy(locale, id, values);
+    else {
+      const result = missing ? "frameShortage" : spare ? "frameSpare" : "frameExact";
+      item.reason = reviewCopy(locale, "frameCapacity", values) + " " + reviewCopy(locale, result, values);
+    }
   } else if (a.kind === "digits") {
     const left = digits(Number(a.numeral));
     if (id === "C12" || id === "C15") {
@@ -162,6 +168,10 @@ export function withReviewCases(data: Inventory) {
       const group = groups[i];
       return variation(data.locale, card, id, Array.isArray(group) ? group : [group]);
     })];
+    if (card.id === "C10") {
+      cases.push(...fitContrast.map(({ id, supply }) => variation(data.locale, card, id, [framePicture(3, 5, supply)])));
+    }
+    if (card.id === "C13") cases.push(...transferCases(data.locale));
     if (new Set(cases.map(item => fingerprint(item.scenes))).size !== cases.length) {
       throw new Error("Equivalent picture reused for " + card.id);
     }

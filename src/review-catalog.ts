@@ -21,8 +21,13 @@ export function nextPracticeIndex(card: Card, index: number, version?: number) {
   return order[order.indexOf(index) + 1];
 }
 
+// The ticket prompts, hints and reasons describe adding digits without naming a recall term.
+function isTransfer(card: Card, index: number) {
+  return card.id === "C13" && ["G", "H", "I", "J"].includes(card.cases[index]?.caseId);
+}
+
 export function hintTerms(card: Card, index: number) {
-  if (card.id !== "C13") return [];
+  if (card.id !== "C13" || isTransfer(card, index)) return [];
   if (card.locale === "en") return index === 1 ? ["C15"] : [];
   return index === 1 ? ["C15", "C06"] : ["C06"];
 }
@@ -37,7 +42,7 @@ export function reviewCase(card: Card, index: number, book: Workbook): ReviewCas
     scope: words.includes(id) ? "language" : "mathematics",
     recallTerm: card.method === "term" ? id : undefined,
     suppliesTerms: id === "C01" ? ["C06"] : ["C08", "C09"].includes(id) ? ["C11"] :
-      locale !== "en" && ["C13", "C14"].includes(id) ? ["C15"] : [],
+      locale !== "en" && ["C13", "C14"].includes(id) && !isTransfer(card, index) ? ["C15"] : [],
     available: true, order: Number(id.slice(1)) * 100 + (identity ? index : practiceOrder(card).indexOf(index)) };
 }
 

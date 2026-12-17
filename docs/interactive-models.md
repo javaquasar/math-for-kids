@@ -32,7 +32,7 @@ In Explore the green counts tell how many oranges each plate holds. In manual mo
 
 The Sharing lab offers [C05](https://javaquasar.github.io/math-for-kids/review/C05/) to find how many oranges are left. Offer a fresh case when one is eligible. If none remain, offer practice with help. An open card keeps its case, draft and working arrangement. Returning to the lesson restores the lab.
 
-In the [Stage 3 candidate](quality-assurance.md#stage-3-entry-and-layout-checks), the C05 board stays visible with the manual tools initially closed. The learner can type a number directly or open the tools to give and take back oranges on each plate. Keep the same board, selection and typed answer when the tools close. Escape cancels a selection. Provide a short return to the board from the response area.
+In the [Stage 3 layout](quality-assurance.md#stage-3-entry-and-layout-checks), the C05 board stays visible with the manual tools initially closed. The learner can type a number directly or open the tools to give and take back oranges on each plate. Keep the same board, selection and typed answer when the tools close. Escape cancels a selection. Provide a short return to the board from the response area.
 
 The learner supplies the number. Moving an orange never fills the field or submits an answer. The card has no automatic round, arrangement verdict or completed equation until the explanation. Reset clears the working picture while preserving the field and the help already used. See the [division audit](quality-assurance.md#division-audit).
 
@@ -235,9 +235,11 @@ Use the [card inventory](learning-cards.md#check-inventory) to decide which quan
 | C10 | Tile supply, proposed dimensions and unfilled frame. | Completed product, spare or missing tile count and fit decision. |
 | C11 | A rectangle and a cue pointing to one side. | The requested word in the chosen language. |
 | C12 | Numeral and unsolved addition, including zero. | Computed sum and any divisibility feedback that narrows it. |
-| C13 | Two numerals, unfinished sums and unmarked candidate reasons. | Computed sums, highlighted winner and rule verdict. |
+| C13 | Two numerals, unfinished sums and unmarked candidate reasons, including the ticket context in G–J. | Computed sums, highlighted answers and the rule verdict. |
 | C14 | The learner claim based on the last digit and a comparison case. | Corrected reasoning, final sum and verdict. |
 | C15 | Numeral, addition and result, because the child must name it. | The name of the result, including in glossary previews. |
+
+For [C10 G–I](learning-cards.md#contrast-cases), show the empty 3 × 5 frame and the entire supply separately before checking. In the explanation, show 14 filled places and one empty place, all 15 places filled, or 15 filled places and one tile outside. Keep the outer frame intact in the shortage case. The visible counts and accessible description must agree.
 
 **Worked return path.** A learner enters C10 from an 18-tile exploration. The new check offers 19 tiles and a 3 by 6 frame. The child enters 18, requests a clue and returns to the card. Preserve the product and leave the fit decision unanswered. The clue asks the learner to compare the product with the supply. After a correct submission, show the extra tile. Return assisted evidence only for `factors.verify-pair`. The original 18-tile exploration remains available at its previous step.
 
@@ -338,6 +340,7 @@ These are proposed checks for implementation and pilot review. The static studie
 | Attempt 0 plates, a fractional total or an out-of-range value | Reject the input, explain the limit and preserve the previous valid values. |
 | Arrange 1 tile, 13 tiles and 36 tiles | One pair for 1, only 1 and 13 for the prime, and five unordered pairs for 36 including 6 and 6 once. |
 | Arrange 18 tiles in 4 rows | Four per row, two spare. The arrangement fails the exact-fit test. |
+| Compare 7, 8 and 9 tiles in the guided 2 × 4 frame | The eight places stay fixed. Show one gap, an exact fit and one spare. Keep the response unscored. |
 | Check 17, 18 and 19 tiles against a 3 by 6 frame | Product 18 in all three cases. Expect No, Yes, No for exact fill. Show one empty position, an exact fit and one spare respectively. |
 | Change 132 to 142 and then 162 | Digit sums 6, 7 and 9. Divisibility changes from yes to no and back to yes. |
 | Inspect 0, 407 and 999 | Digit sums 0, 11 and 27. Division by three leaves 0, 2 and 0 respectively. |

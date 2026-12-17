@@ -41,7 +41,19 @@ On 17 December 2026, [PR #17](https://github.com/javaquasar/math-for-kids/pull/1
 | Verified client SHA-256 | `4c5ee22303943e6cf7b2e27f3454cf3510561edfb03fd19413bf28481b495a5e` |
 | Hosted check | The revision matched and the Pages smoke check passed at `2026-12-17T09:23:52.779Z`. |
 
-The pilot decision remains open. The [Stage 3 checks](quality-assurance.md#stage-3-entry-and-layout-checks) apply to a separate local candidate.
+## Stage 3 publication
+
+On 17 December 2026, [PR #18](https://github.com/javaquasar/math-for-kids/pull/18) delivered the [entry and layout changes](stage-3-comparison.md). Both [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/50026706892) and [main verification](https://github.com/javaquasar/math-for-kids/actions/runs/50027582833) passed. The main run covered 2,143 Vitest tests and 265 Chromium checks.
+
+| Publication record | Verified value |
+| --- | --- |
+| Main and served revision | [`d1bbdc397e399f18814080592178569476f9bd2c`](https://github.com/javaquasar/math-for-kids/commit/d1bbdc397e399f18814080592178569476f9bd2c) |
+| Pages artifact | [17103510692](https://github.com/javaquasar/math-for-kids/actions/runs/50027582833/artifacts/17103510692) |
+| Archive SHA-256 | `c2e0e7abd45bd7e5a7022635ff29d1ef7359ab4ee5c95905dd44cee1644ce9fd` |
+| Verified client SHA-256 | `3ca498ee2cb3c8525c5618e506dda6f6404bcb9532bfdb492f4db6e875672d7b` (987 files) |
+| Hosted check | Smoke passed at `2026-12-17T10:10:59.258Z`. An independent request for `revision.txt` returned HTTP 200 and the same SHA at `10:11:38.040Z`. |
+
+The pilot decision remains open. The [Stage 4 checks](quality-assurance.md#stage-4-contrast-checks) apply to a separate local candidate.
 
 ## Isolated recovery
 

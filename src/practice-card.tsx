@@ -98,15 +98,16 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const mode = card.method;
   const result = explaining && !replay ? solution : undefined;
   const partialFeedback = miss && !!run.feedback;
+  const sharedFeedback = card.id === "C10" || card.id === "C05";
   useLayoutEffect(() => {
-    if (card.id !== "C10" || (!result && !partialFeedback)) return;
+    if (!sharedFeedback || (!result && !partialFeedback)) return;
     learner.edit(old => {
       const review = recordExposure(old.review, {
         case: reviewCase(card, index, workbook), clock: studyClock(), helped: partialFeedback, exposed: !!result,
       });
       return review === old.review ? old : { ...old, review };
     });
-  }, [learner, card, index, workbook, result, partialFeedback]);
+  }, [learner, card, index, workbook, result, partialFeedback, sharedFeedback]);
   useLayoutEffect(() => {
     if (result && mode === "term") cue(card.id);
     if (result && card.locale !== "en" && ((card.id === "C13" && index === 1) || (card.id === "C14" && index === 0))) cue("C15");
@@ -182,7 +183,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
         if (kind === "load") focus.current = miss ? "reveal" : "check";
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else {
-          const sharedHelp = card.id === "C10" && caseAssistance(learner.read().profile.review, reviewCase(card, index, workbook));
+          const sharedHelp = sharedFeedback && caseAssistance(learner.read().profile.review, reviewCase(card, index, workbook));
           if (sharedHelp && sharedHelp.helped) dispatch({ ...event, action: { type: "consult" } });
           dispatch({ ...event, action: {
             type: "check", prompt, solution: answer, eventId: crypto.randomUUID(),
@@ -213,7 +214,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
     : card.id === "C12" && prompt.scenes[0].kind === "digits"
       ? { instruction: models.digits.mark, labels: [...prompt.scenes[0].numeral] } : null;
   const last = run.attempts.at(-1);
-  const confirmed = card.id === "C10" && last?.equivalenceId === item.equivalenceId && last.locale === card.locale &&
+  const confirmed = sharedFeedback && last?.equivalenceId === item.equivalenceId && last.locale === card.locale &&
     last.revision === card.revision ? events[last.eventId]?.outcome : undefined;
   const outcome = run.outcome && (confirmed ?? run.outcome);
   const solved = outcome && outcome !== "miss";

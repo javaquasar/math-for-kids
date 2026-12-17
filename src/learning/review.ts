@@ -300,10 +300,11 @@ function compareCases(left: ReviewCase, right: ReviewCase) {
 }
 
 function sameCase(left: ReviewCase, right: ReviewCase) {
-  // A reserved W14 decision still belongs to the same picture and yes/no check.
-  const revisedClaims = left.cardId === "C07" && left.checkId === "C07-check" &&
-    left.revision === 1 && right.revision === 2 && left.equivalenceId === "C07-" + left.caseId &&
-    left.skillId === reviewSkills.C07 && left.scope === "mathematics";
+  // These editorial changes keep the same response, skill and equivalence group.
+  const revisedClaims = left.revision === 1 && right.revision === 2 &&
+    left.checkId === left.cardId + "-check" && left.equivalenceId === left.cardId + "-" + left.caseId &&
+    ((left.cardId === "C07" && left.skillId === reviewSkills.C07 && left.scope === "mathematics") ||
+      (left.cardId === "C11" && left.skillId === reviewSkills.C11 && left.scope === "language"));
   return left.cardId === right.cardId && (left.revision === right.revision || revisedClaims) && left.checkId === right.checkId &&
     left.caseId === right.caseId && left.equivalenceId === right.equivalenceId && left.locale === right.locale &&
     historyKey(left) === historyKey(right);

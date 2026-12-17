@@ -1,7 +1,7 @@
 import { useId } from "react";
 import "./card-figure.css";
 
-import type { Scene } from "../content/inventory-schema";
+import type { FigureScene, FrameResult, Scene } from "../content/inventory-schema";
 import { useLanguage } from "../language";
 
 type Regions = {
@@ -107,18 +107,20 @@ function Tile({ x, y, empty = false }: { x: number; y: number; empty?: boolean }
   );
 }
 
-function TileRows({ rows, columns, top, supply, empty = false }: {
+function TileRows({ rows, columns, top, supply, filled, empty = false }: {
   rows: number;
   columns: number;
   top: number;
   supply?: number;
+  filled?: number;
   empty?: boolean;
 }) {
   return Array.from({ length: rows }, (_, row) => {
     const length = supply === undefined ? columns : Math.min(columns, supply - row * columns);
     const left = (cardWidth - length * tileStep + tileStep - tileSize) / 2;
     return Array.from({ length }, (_, col) =>
-      <Tile key={`${row}-${col}`} x={left + col * tileStep} y={top + row * tileStep} empty={empty} />,
+      <Tile key={`${row}-${col}`} x={left + col * tileStep} y={top + row * tileStep}
+        empty={empty || (filled !== undefined && row * columns + col >= filled)} />,
     );
   });
 }
@@ -192,6 +194,27 @@ function FrameFigure({ scene }: { scene: Extract<Scene, { kind: "frame" }> }) {
   );
 }
 
+function FrameResultFigure({ scene }: { scene: FrameResult }) {
+  const { t } = useLanguage();
+  const { rows, columns, filled, missing, spare } = scene;
+  const top = 27;
+  const bottom = top + rows * tileStep;
+  const description = t("labFrameResultDescription", {
+    rows: t("labRowCount", { count: rows }), columns: t("labColumnCount", { count: columns }),
+    placed: filled, empty: missing, spare,
+  });
+  return <figure className="card-diagram" data-scene="frame-result" role="img" aria-label={description}>
+    <svg viewBox={`0 0 ${cardWidth} ${bottom + (spare ? 62 : 14)}`} aria-hidden="true">
+      <rect className="card-diagram-zone" x="12" y="8" width="336" height={bottom} rx="16" />
+      <TileRows rows={rows} columns={columns} top={top} filled={filled} />
+      {spare > 0 && <>
+        <rect className="card-diagram-loose-tray" x="12" y={bottom + 16} width="336" height="38" rx="12" />
+        <TileRows rows={1} columns={spare} top={bottom + 21} />
+      </>}
+    </svg>
+  </figure>;
+}
+
 function MathTile({ value, marked }: { value: string | number; marked?: boolean }) {
   return (
     <span className="card-diagram-math-tile" data-marked={marked || undefined}>
@@ -239,12 +262,13 @@ function FactFigure({ scene }: { scene: Extract<Scene, { kind: "fact" }> }) {
 }
 
 export function CardFigure({ scene, regions, study }: {
-  scene: Scene; regions?: Regions; study?: { changed?: number };
+  scene: FigureScene; regions?: Regions; study?: { changed?: number };
 }) {
   switch (scene.kind) {
     case "sharing": return <SharingFigure scene={scene} regions={regions} study={!!study} />;
     case "array": return <ArrayFigure scene={scene} study={!!study} />;
     case "frame": return <FrameFigure scene={scene} />;
+    case "frame-result": return <FrameResultFigure scene={scene} />;
     case "digits": return <DigitsFigure scene={scene} changed={study?.changed} />;
     case "fact": return <FactFigure scene={scene} />;
   }

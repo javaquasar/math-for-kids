@@ -75,7 +75,7 @@ export function editions(root = "content") {
   const source = publication(root);
   const bytes = (file: string) => readFileSync(join(root, file), "utf8").replaceAll("\r\n", "\n");
   const pins = z.strictObject({
-    revision: z.literal(3), scope: z.literal("interactive-development"),
+    revision: z.literal(4), scope: z.literal("interactive-development"),
     reviewers: z.tuple([z.literal("math-architect"), z.literal("math-reviewer")]),
     files: z.record(z.string(), z.string().regex(/^[a-f0-9]{64}$/)),
   }).parse(JSON.parse(bytes("editions-review.json")));

@@ -1,3 +1,4 @@
+import { LessonContrast } from "../lesson-contrast";
 import { MyProgress } from "../my-progress";
 import { SkillReturn } from "../progress-links";
 import { ProblemArea } from "../problem-area";
@@ -225,6 +226,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
       </div>
       <section className="study-copy"><h2>{t("Look closely")}</h2><p>{notes.example}</p></section>
     </div>}
+    <LessonContrast lesson={lesson.id} />
     <div className="journey-split lesson-notes">
       <section className="study-copy">
         <h2 ref={finishJump} id={lesson.id + "-terms"} tabIndex={-1}>{t("Words to remember")}</h2>
