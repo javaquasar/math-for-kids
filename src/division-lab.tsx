@@ -84,7 +84,7 @@ function NextCard({ card }: { card: CardInfo }) {
   const { runs } = usePractice();
   const run = runs[card.id];
   const fresh = !run && card.cases.some(item => item.distribution && !lab.seen.has(item.distribution));
-  return <PageLink to={card.path} id="lab-card" fresh={fresh} className="wb-button journey-action" data-variant="primary">
+  return <PageLink to={card.path} id="lab-card" aria-describedby="find-left" fresh={fresh} className="wb-button journey-action" data-variant="primary">
     {t(run ? "labReturnCard" : fresh ? "labFreshCard" : "labHelpCard")}
     <span aria-hidden="true">→</span>
   </PageLink>;
@@ -129,7 +129,7 @@ export function DivisionLab({ card }: { card: CardInfo }) {
     : copy.newPlate.replace("{plates}", String(board.plates));
   const result = solved ? summary(board, copy) : copy.waiting.replace("{loose}", String(board.loose));
   const reason = verdict ? copy[verdict] : manual ? "" : explain(board, copy, before);
-  return <section className="division-lab" aria-label={t("labSharingTitle")} data-moving={moving}>
+  return <section id="sharing-model" tabIndex={-1} className="division-lab" aria-label={t("labSharingTitle")} data-moving={moving}>
     <div className="division-modes">
       {(["explore", "guided", "manual"] as const).map((id, i) => <Button key={id}
         variant={mode === id ? "primary" : "secondary"} aria-pressed={mode === id}
@@ -169,6 +169,9 @@ export function DivisionLab({ card }: { card: CardInfo }) {
       <Button variant="secondary" disabled={!before} onClick={() => send({ type: "replay", still })}>{t("labReplay")}</Button>
       <Button variant="secondary" disabled={!before} aria-expanded={lab.comparison}
         onClick={() => send({ type: "compare" })}>{t("labCompare")}</Button>
+    </div>
+    <div className="lab-next">
+      <strong id="find-left">{t("findLeft")}</strong>
       <NextCard card={card} />
     </div>
   </section>;

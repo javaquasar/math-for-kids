@@ -28,7 +28,7 @@ test("keeps the rule, scroll position and original link through a card visit", a
   await page.setViewportSize({ width: 360, height: 525 });
   await page.goto("learn/sharing/another-round/");
   await page.getByText("The remainder rule").click();
-  const start = page.getByRole("link", { name: "Try one" });
+  const start = page.getByRole("link", { name: "Explain when to stop" });
   await start.scrollIntoViewIfNeeded();
   await start.focus();
   const top = await page.evaluate(() => window.scrollY);
@@ -161,7 +161,7 @@ test("keeps newly focused page headings in view at 200 percent text size", async
   await page.setViewportSize({ width: 320, height: 480 });
   await page.goto("learn/sharing/another-round/");
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-  await page.getByRole("link", { name: "Try one", exact: true }).press("Enter");
+  await page.getByRole("link", { name: "Explain when to stop", exact: true }).press("Enter");
   await expect(heading(page, questionA)).toBeFocused();
   await expect(heading(page, questionA)).toBeInViewport({ ratio: 1 });
   await expectFigures(page, ["a.svg"]);

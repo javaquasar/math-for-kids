@@ -182,6 +182,29 @@
   grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
 }
 
+.division-work-picture {
+  scroll-margin-block-start: 8px;
+}
+
+.division-work-picture:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.division-picture-return {
+  justify-self: start;
+}
+
+.division-work-tools > summary {
+  display: list-item;
+  width: fit-content;
+  list-style-position: inside;
+}
+
+.division-work-tools > .division-work {
+  margin-block-start: 0.75rem;
+}
+
 .division-plates > div {
   display: grid;
   justify-items: center;
@@ -218,6 +241,10 @@
 }
 
 @container (max-width: 35rem) {
+  .division-question {
+    gap: 0.75rem;
+  }
+
   .division-modes .wb-button, .division-footer .wb-button {
     flex: 1 1 auto;
   }

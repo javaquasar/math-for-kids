@@ -11,7 +11,7 @@ const retainedMiss = "Your first try needs another look.";
 
 test("completes independent A, replays its two steps, then checks a fresh B and returns to Sharing", async ({ page }) => {
   await page.goto("learn/sharing/another-round/");
-  const tryOne = page.getByRole("link", { name: "Try one", exact: true });
+  const tryOne = page.getByRole("link", { name: "Explain when to stop", exact: true });
   await tryOne.press("Enter");
   await expect(heading(page, questionA)).toBeFocused();
   await expectFigures(page, ["a.svg"]);
@@ -176,7 +176,7 @@ for (const duringCard of [false, true]) {
     }
     await page.getByText("The remainder rule", { exact: true }).click();
     await expect(page.locator("details")).toHaveAttribute("open", "");
-    await page.getByRole("link", { name: "Try one" }).click();
+    await page.getByRole("link", { name: "Explain when to stop" }).click();
     if (duringCard) await expect(page.getByRole("radio", { name: wrongA })).toBeChecked();
     await page.getByRole("radio", { name: correctA }).check();
     await page.getByRole("button", { name: "Check", exact: true }).click();

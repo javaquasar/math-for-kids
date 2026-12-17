@@ -69,7 +69,7 @@ for (const { width, height, enlarged } of [
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     const link = (name: string) => page.getByRole("link", { name, exact: true });
     const draft = page.getByRole("radio", { name: wrongA, exact: true });
-    await link("Try one").press("Enter");
+    await link("Explain when to stop").press("Enter");
     await keyboardFocus(heading(page, questionA), "A prompt");
     await expectFigures(page, ["a.svg"]);
     await layout(page, "A prompt");
@@ -178,6 +178,6 @@ for (const { width, height, enlarged } of [
     await expectFigures(page, ["b.svg", "b-final.svg"]);
     await layout(page, "B explanation");
     await link("Back to Sharing").press("Enter");
-    await keyboardFocus(link("Try one"), "Return to Sharing");
+    await keyboardFocus(link("Explain when to stop"), "Return to Sharing");
   });
 }

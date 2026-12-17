@@ -47,6 +47,37 @@ const titles = {
   miss: "Let’s look together",
 };
 
+const sharingBoardId = "sharing-work-board";
+
+function showSharingWithAnswer(field: HTMLInputElement, question: HTMLElement | null) {
+  requestAnimationFrame(() => {
+    if (document.activeElement !== field) return;
+    const board = document.getElementById(sharingBoardId)?.getBoundingClientRect();
+    const label = field.closest("label")?.getBoundingClientRect();
+    if (!board || !label) return;
+
+    const inset = 8;
+    const viewport = window.visualViewport;
+    const top = (viewport?.offsetTop ?? 0) + inset;
+    const bottom = top + (viewport?.height ?? innerHeight) - 2 * inset;
+    const height = bottom - top;
+    const returnLink = document.getElementById("sharing-work-return")?.getBoundingClientRect();
+    // Keep the whole question when it fits. On short screens prioritize the
+    // field and a way back to the same picture over the rest of the lesson.
+    let end = returnLink && returnLink.bottom - label.top <= height ? returnLink.bottom : label.bottom;
+    let start = label.top;
+    const pictureEnd = Math.max(end, board.bottom);
+    const pictureStart = Math.min(start, board.top);
+    if (pictureEnd - pictureStart <= height) {
+      end = pictureEnd;
+      const title = question?.getBoundingClientRect();
+      start = title && end - title.top <= height ? title.top : pictureStart;
+    }
+    const distance = start < top ? start - top : Math.max(0, end - bottom);
+    if (distance) window.scrollBy({ top: distance, behavior: "instant" });
+  });
+}
+
 function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; start: number }) {
   const { lab } = useDivision();
   const modelsState = useModels();
@@ -191,6 +222,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
   const initial = card.id === "C05" && given.kind === "sharing"
     ? { board: emptyBoard(given.outside, given.plates), selected: false } : null;
   const work = run.work ?? initial;
+  const Layout = initial ? "section" : "div";
   const solvedBoard = initial && result ? distribute(initial.board.total, initial.board.plates) : null;
   const mainTitle = miss ? t("Not quite yet") : result ? t(titles[outcome ?? "miss"]) : prompt.question;
   const shared = { disabled: busy, "aria-describedby": description };
@@ -204,28 +236,22 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
       <h1 tabIndex={-1} ref={heading}>{mainTitle}</h1>
     </div>
     {run.guided && <p className="study-note">{t("guidedOnly")}</p>}
-    <div className="journey-split practice-layout">
+    <Layout aria-label={initial ? t("Sharing work") : undefined}
+      className={"journey-split practice-layout" + (initial && phase === "prompt" ? " division-question" : "")}>
       <div className="practice-figures">
         {initial && work ? (
-          <section aria-label={t("Sharing work")} className="division-work">
-            <div className="card-diagram">
+          <div>
+            <div className="card-diagram division-work-picture" id={sharingBoardId} role="group" aria-label={t("Picture")} tabIndex={-1}>
               <DivisionBoard board={solvedBoard ?? (replay ? initial : work).board}
                 act={phase === "prompt" && !busy
                   ? change => dispatch({ ...event, action: { type: "work", initial, change } }) : undefined}
                 badges={!!solvedBoard} selected={!explaining && work.selected} />
             </div>
             {solvedBoard && <DivisionEquation board={solvedBoard} />}
-            {phase === "prompt" && <>
-              <p>{copy.working}</p>
-              <span className="division-counts" role="status" aria-atomic="true">
+            {phase === "prompt" && <span className="division-counts" role="status" aria-atomic="true">
                 {work.selected ? copy.selected : t("labManualCounts", { loose: work.board.loose, plates: work.board.counts.join(", ") })}
-              </span>
-              <ManualControls work={work} disabled={busy}
-                act={change => dispatch({ ...event, action: { type: "work", initial, change } })} />
-              <Button variant="secondary" disabled={busy} onClick={() =>
-                dispatch({ ...event, action: { type: "work", initial, change: { type: "reset" } } })}>{t("Reset")}</Button>
-            </>}
-          </section>
+            </span>}
+          </div>
         ) : scenes.map((scene, i) => <div key={i}>
           {card.id === "C02" && <h2>{t("Picture")} {i === 0 ? "A" : "B"}</h2>}
           <CardFigure scene={scene} regions={card.id === "C01" ? {
@@ -270,6 +296,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
                 <input id="text" className="wb-input" type="text" inputMode={mode === "term" ? "text" : "numeric"}
                   autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false}
                   value={draft.text} {...shared} aria-invalid={issue?.field === "text" || undefined}
+                  onFocus={initial ? event => showSharingWithAnswer(event.currentTarget, heading.current) : undefined}
                   onChange={event => edit("text", event.currentTarget.value)} />
               </label>}
             {mode === "pair" && <div className="side-fields">
@@ -282,7 +309,7 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
                 </select>
               </label>)}
             </div>}
-            {prompt.choices.length > 0 && <fieldset className="card-choices" disabled={busy}>
+            {prompt.choices.length > 0 && <fieldset className={"card-choices" + (card.id === "C07" ? " card-choices--contrast" : "")} disabled={busy}>
               <legend>{t(mode === "combined" ? "Does it fit exactly?" : "Choose one")}</legend>
               {prompt.choices.map(option => <label key={option.id}>
                 <input id={choiceId(option.id)} type="radio" name="answer" value={option.id}
@@ -302,6 +329,13 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
             {(miss || clueOpen) && <Button variant="quiet" id="reveal" disabled={busy || failure === "load"}
               onClick={() => request("reveal")}>{t("Show why")}</Button>}
           </div>
+          {initial && !miss && <a id="sharing-work-return" href={"#" + sharingBoardId}
+            className="wb-button division-picture-return" data-variant="quiet" onClick={event => {
+              event.preventDefault();
+              const picture = document.getElementById(sharingBoardId);
+              picture?.focus({ preventScroll: true });
+              picture?.scrollIntoView({ block: "start", behavior: "instant" });
+            }}>{t("labBackToPicture")}</a>}
           {mode === "term" && !miss && <WordLookup card={card} index={index} disabled={busy} />}
           {busy && <p role="status">{t("Loading…")}</p>}
           {failure && <div className="picture-error" role="alert">
@@ -314,8 +348,18 @@ function Question({ card, lesson, prompt, start }: Props & { prompt: Prompt; sta
               {t("See the lesson")}
             </PageLink>
           </Feedback>}
+          {initial && work && !miss && <details className="division-work-tools">
+            <summary id="sharing-work-tools" className="wb-button">{t("labMoveOranges")}</summary>
+            <div className="division-work">
+              <p>{copy.working}</p>
+              <ManualControls work={work} disabled={busy}
+                act={change => dispatch({ ...event, action: { type: "work", initial, change } })} />
+              <Button variant="secondary" disabled={busy} onClick={() =>
+                dispatch({ ...event, action: { type: "work", initial, change: { type: "reset" } } })}>{t("Reset")}</Button>
+            </div>
+          </details>}
         </>}
       </div>
-    </div>
+    </Layout>
   </>;
 }

@@ -13,7 +13,7 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [Terms and rules](https://javaquasar.github.io/math-for-kids/reference/) | Search and filter ten terms and five rules in the active language | Learn |
 | [Term detail](https://javaquasar.github.io/math-for-kids/reference/term/remainder/) and [rule detail](https://javaquasar.github.io/math-for-kids/reference/rule/R5/) | Definition or rule, illustration and example. R2 retains its original lesson route. | Terms and rules |
 | [Equal groups and patterns](https://javaquasar.github.io/math-for-kids/topics/divisibility/) | Topic goal, suggested background and a lesson link | Learn |
-| [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and **Try one** for C04 | Topic |
+| [Sharing](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) | Sharing lab with a link to C05, study S, expandable remainder rule and a decision about stopping in C04 | Topic |
 | [Arrays](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) | Arrange tiles, verify a frame and open C10 from the lab. Study four terms and two rules or try C07–C11 | Learn |
 | [Digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/) | Change one place and open C12 from the lab. Compare 105 and 115, study two terms and the test for three or try C12–C15 | Learn |
 | [Review](https://javaquasar.github.io/math-for-kids/review/) | The same eligible round as Today and fifteen numbered cards grouped by lesson | Today |
@@ -46,8 +46,8 @@ flowchart LR
     Learn --> Topic
     Learn --> Sharing
     Topic --> Sharing
-    Sharing -->|Try one| C04
-    Sharing -->|Sharing lab| C05
+    Sharing -->|Explain when to stop| C04
+    Sharing -->|Find how many are left| C05
     C05 -->|Return to the same arrangement| Sharing
     Learn --> Arrays
     Learn --> Digits
@@ -115,15 +115,19 @@ The map shows discovery paths. A direct link can enter any published detail scre
 
 ## Screen contracts
 
+For the [Stage 3 candidate](improvement-plan.md#3-shorten-the-route-from-the-question-to-the-answer), offer a single primary first lesson action on Today and on empty Review. Leave the cover link, catalogue and option to finish available. Opening Sharing starts no round. Return to the invoking link on Today, Review, Learn or the topic when known. A direct lesson visit uses the parent in the [route table](#published-walkthrough).
+
+Keep the neutral **Terms and rules** link near the Learn heading. Within Sharing, move focus to the model, guided explanation, terms or practice without leaving the lesson. Preserve the current arrangement, drafts and help. The practice list includes C01–C06. A learner returning from C04 or C05 should reach the link they used, whether in a section or in the list.
+
 | Screen and proposed path | First content and main action | Empty state or recovery |
 | --- | --- | --- |
-| Today · `/` | Show one leading action. Resume unfinished work, otherwise start due review, otherwise choose a topic. | On first use, offer the pilot topic. With nothing due, offer exploration or finish for today. |
+| Today · `/` | Resolve a pending save first, then resume unfinished work or start eligible review. | On first use, offer Sharing. With nothing due, offer exploration or finish for today. |
 | Topic map · `/learn` | Show available topics, their connections and a direct link to terms and rules. Open a topic. | Show only published topics in this language. Explain an unavailable link. |
 | Topic · `/topics/:topicId` | Show the goal, suggested prerequisites, lesson order and associated terms. Continue or choose a lesson. | Let the child revisit a prerequisite without locking the chosen lesson. |
 | Lesson · `/learn/:lessonId/:stepId` | Show one step, picture and control. Advance, try a fresh card or ask for help. | If the step has retired, offer the closest valid entry in that lesson. |
 | Terms and rules · `/reference` | Browse by topic and type. Open a definition, visual explanation or rule condition. | Clear a filter with no results. Keep the selected language. |
 | Reference detail · `/reference/:kind/:id` | Use a term or rule ID. Show its diagram, explanation and example. Return to the caller. | For an unavailable explanation, keep the original activity and offer an available same-language alternative. |
-| Review · `/review` | Show the next eligible card, topic and a brief reason for review. Start or resume. | Until scheduling exists, use a clearly labeled practice list. Once scheduled, show a calm completion state. |
+| Review · `/review` | Offer the same eligible work as Today and keep the practice list available. | On first use, suggest Sharing. Keep stopping easy and preserve an active round’s lesson. |
 | Card · `/review/:cardId` | Show one cue, one response and help. Check the answer. | On an invalid ID, offer Review. On an incomplete case, keep the draft and prevent scoring. |
 | Problem catalogue · `/practice` | Offer search, topic, collection and illustration filters. Open a problem or an ordered set. | Keep the query and offer to clear filters. |
 | Collection · `/collections/:collectionId` | Show set title, ordered entries and current position. Continue or choose one. | Mark an unavailable entry in place. Preserve the order of the rest. |

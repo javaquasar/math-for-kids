@@ -53,6 +53,10 @@
   cursor: inherit;
 }
 
+.card-choices--contrast label {
+  border-color: #778494;
+}
+
 .card-choices label:has(:checked),
 .card-choices label:hover {
   border-color: var(--workbook-action);

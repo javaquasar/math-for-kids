@@ -129,7 +129,9 @@ test("C05 keeps the sharing work and restores each language’s answer", async (
   await chooseLanguage(page, "en");
   const englishAnswer = page.getByRole("textbox", { name: "Oranges left", exact: true });
   const board = page.getByTestId("division-board");
+  const tools = page.locator("#sharing-work-tools");
   await englishAnswer.fill("3");
+  await tools.press("Enter");
   await button(page, "Select a loose orange").press("Enter");
   await button(page, "Give to plate 1").press("Enter");
   await expect(board).toHaveAttribute("data-loose", "10");
@@ -139,6 +141,7 @@ test("C05 keeps the sharing work and restores each language’s answer", async (
   await expect(answer).toHaveValue("");
   await expect(board).toHaveAttribute("data-loose", "10");
   await answer.fill("4");
+  if (!await button(page, "Вибрати апельсин поза тарілками").isVisible()) await tools.press("Enter");
   await button(page, "Вибрати апельсин поза тарілками").press("Enter");
   await button(page, "Покласти на тарілку 2").press("Enter");
 

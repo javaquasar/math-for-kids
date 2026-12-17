@@ -134,3 +134,38 @@
 .practice-layout select {
   scroll-margin-block: 8px;
 }
+
+.study-mark {
+  stroke: var(--workbook-action);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.study-mark text {
+  fill: var(--workbook-action);
+  stroke: none;
+  font-size: 24px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+
+.reference-study .card-diagram-math-tile[data-marked] {
+  outline: 3px solid var(--workbook-action);
+  border-radius: 0.45em;
+}
+
+.reference-study mark {
+  color: var(--workbook-action);
+  background: var(--workbook-paper);
+  font-weight: 900;
+  border-bottom: 3px solid;
+  padding-inline: 0.15em;
+}
+
+.study-formula {
+  font-size: 1.3rem;
+  font-weight: 850;
+  text-align: center;
+}

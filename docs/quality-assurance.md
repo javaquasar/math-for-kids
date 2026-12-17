@@ -199,7 +199,7 @@ Repeat with a physical phone and a screen reader. Check that the diagram describ
 
 ### Stage 2 return checks
 
-The [date and receipt checks](../tests/e2e/progress.spec.ts), [tab and round checks](../tests/e2e/return-queue.spec.ts) and [language transitions](../tests/e2e/language.spec.ts) exercise the local candidate in Chromium. Compare the [recorded failures](experience-audit.md#reproduced-behavior) with the candidate using separate synthetic profiles. For the two-tab check, both tabs share one profile. Record the revision, language, study dates and confirmed attempts for each run.
+The [date and receipt checks](../tests/e2e/progress.spec.ts), [tab and round checks](../tests/e2e/return-queue.spec.ts) and [language transitions](../tests/e2e/language.spec.ts) cover the [Stage 2 release](pilot-readiness.md#stage-2-publication). Repeat the [recorded sequences](experience-audit.md#reproduced-behavior) with separate synthetic profiles. For the two-tab check, both tabs share one profile. Record the revision, language, study dates and confirmed attempts for each run.
 
 | Coverage | Exercise | Expected result |
 | --- | --- | --- |
@@ -207,6 +207,20 @@ The [date and receipt checks](../tests/e2e/progress.spec.ts), [tab and round che
 | A2 · QA10–QA11 | Keep Today or Review open in A. Confirm C05 A with 3 in B on 1 May. Close B and return to A on 4 May. Exercise focus and visibility changes separately, then repeat during a local write and with a pending event. | A shows C05 due without a reload. The single committed attempt changes the schedule once. A late read cannot overwrite an edit or dismiss a pending save. |
 | A3 · QA10, QA13 A | On 1 May solve C05 A and C12 A with 3 and 5 respectively. On 4 May start Sharing from My progress and submit 0 on C05 B. Visit Today, Review, the map and skill s12. Repeat with pause, reload and a waiting retry. | Digits still counts as ready. No guided action starts C12 until the Sharing round ends. Ending it makes C12 selectable in a new round. Preserve the budget and retry gap across navigation. Separate practice uses no round slot. |
 | A4 · QA09–QA11 | Start a partial C06 answer, go to Learn, change language and open Terms and rules. Test all six directions and switch back. Also test a local unfinished check after a clue, a direct link, cancellation, a failed load and a successful reveal. | A foreign draft causes no warning or diversion. The original draft returns intact. A real disclosure warns first. Cancel restores the caller and adds no help. A failed load supplies no word. Displayed words protect local recall even when no draft exists. |
+
+### Stage 3 entry and layout checks
+
+The [local Chromium comparison](stage-3-comparison.md) records the measured changes. Repeat the [A6 and A7 comparisons](experience-audit.md#visual-hierarchy-and-navigation) in each language at 320 × 640, 360 × 744, 768 × 944 and 944 × 720 CSS px, with 100% and 200% root text. Wait for fonts and layout to settle. Capture the initial viewport and the focused response separately. Compare the positions of the heading, diagram, labelled field and Check. Inspect horizontal overflow, keyboard order, visible focus and 44 × 44 CSS px targets.
+
+| Coverage | Exercise | Expected result |
+| --- | --- | --- |
+| QA02, QA04 | From a fresh profile, open Sharing from Today and empty Review separately. Repeat from Learn, the topic and a direct URL. Use in-page Back and browser Back. | Each first lesson link takes one action and starts no round. Return restores the known caller, scroll and invoking link. A direct entry has a useful parent. Pending saves, resumes and due work retain priority. |
+| QA04, QA06 | At 360 × 744 and normal text, open Learn. Try all four Sharing section jumps, both featured actions and the practice list. Return from help with a draft. | Terms and rules is in the first Learn viewport. Focus follows each jump. The model and draft survive. C04 asks when to stop, C05 asks how many are left and all six cards are reachable. |
+| QA02, QA06, QA08 | Focus the C05 field with tools closed. Open them, move an orange by keyboard and touch, cancel a selection, collapse, reopen and reset. Try a blank and a valid zero separately. | At 360 × 744 and normal text the whole board, label and field fit together at one scroll position. At 320 px with double text the field stays reachable and the same board is a short jump away. Preserve the typed answer and help. A move never grades or fills the field. |
+| QA06, QA08, QA09 | Open each [reference example](language-selection.md#reference-examples), show its guided step and switch languages. Repeat with unfinished C06, C11 and C15. Inspect prompt text, descriptions and the accessibility tree. | The step changes no attempt, date, award or round position. Protect disclosed words in their own language. Recall prompts omit the answer and study markings. Check cancellation, failed loads and return focus. |
+| QA02, QA08 | Compare C07 in grayscale before selection, after selection and with keyboard focus. | The idle boundary reaches 3∶1 on adjacent surfaces. Native radio, selected state and focus remain distinct. Retain the Stage 1 choice and ordering checks. |
+
+Physical phone checks with the software keyboard open, listening with a screen reader and observing where a learner would tap remain outstanding. Record these separately from browser geometry.
 
 ## Arrays and Digits audit
 

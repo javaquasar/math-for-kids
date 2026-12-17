@@ -8,6 +8,22 @@ export function exactFit(rows: number, columns: number, supply: number) {
   return { product, difference: spare - missing, optionId: exact ? "yes" : "no" };
 }
 
+export function sceneTotal(scene: Extract<Scene, { kind: "sharing" | "array" }>) {
+  return scene.kind === "sharing" ? scene.plates * scene.each + scene.outside
+    : scene.rows * scene.columns + scene.spare;
+}
+
+export function changedAddend(before: string, after: string) {
+  const left = digits(Number(before));
+  const right = digits(Number(after));
+  const index = left.digits.findIndex((digit, i) => digit !== right.digits[i]);
+  if (index < 0 || left.digits.length !== right.digits.length ||
+    left.digits.some((digit, i) => i !== index && digit !== right.digits[i])) {
+    throw new Error("Compare numbers that differ in one place");
+  }
+  return { index, before: left.digits[index], after: right.digits[index], from: left.sum, to: right.sum };
+}
+
 export function validateScene(scene: Scene) {
   if (scene.kind === "fact" && scene.left * scene.right !== scene.product) throw new Error("incorrect product");
   if (scene.kind === "digits" && scene.sum !== undefined && scene.sum !== digits(Number(scene.numeral)).sum) {
@@ -15,7 +31,7 @@ export function validateScene(scene: Scene) {
   }
   if (scene.kind === "sharing") {
     const { plates, each, outside } = scene;
-    completeSharing({ total: plates * each + outside, plates, each, outside });
+    completeSharing({ total: sceneTotal(scene), plates, each, outside });
   }
 }
 
@@ -28,7 +44,7 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
   scenes.forEach(validateScene);
   if (a.kind === "sharing" && ["C01", "C02", "C03", "C05", "C06"].includes(id)) {
     const { plates, each, outside } = a;
-    const total = plates * each + outside;
+    const total = sceneTotal(a);
     const final = completeSharing({ total, plates, each, outside });
     requireMatch(final.each <= 5);
     requireMatch(id === "C05" ? each === 0 && outside > 0 : each > 0 && outside < plates);
@@ -49,7 +65,7 @@ export function solveExample(id: string, example: Example): { scenes: Scene[]; e
     };
   }
   if (a.kind === "array" && ["C07", "C08", "C11"].includes(id)) {
-    const total = a.rows * a.columns + a.spare;
+    const total = sceneTotal(a);
     const { exact } = frame(total, a.rows, a.columns);
     requireMatch(!!a.side === (id === "C11") && a.spare < a.columns);
     if (id === "C07") requireMatch(answer === (exact ? "yes" : "no"));

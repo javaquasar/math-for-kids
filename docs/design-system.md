@@ -74,6 +74,8 @@ Keep diagram roles separate from answer status. A remainder of two can be correc
 
 Use at least 4.5∶1 for instructional text and 3∶1 for essential graphics, control boundaries and focus against adjacent surfaces. Pale dividers carry no information. Use a contrasting edge for a field, selectable tile or other object whose boundary matters. Give focus a 3 px ring with a 2 px gap. On dark fills use a light inner edge.
 
+For [C07](quality-assurance.md#stage-3-entry-and-layout-checks), use a neutral outline around the whole tappable choice row, with at least 3∶1 contrast against the adjacent surfaces. Keep the native radio visible. Show selection with the checked mark and a changed row treatment. Keyboard focus adds a separate ring around the row. Compare all three states in grayscale.
+
 ### Type and space
 
 The mockups use Nunito with Latin and Cyrillic glyphs. Use a system sans serif fallback. Inspect the Ukrainian letters with dots, the apostrophe, Cyrillic descenders, and the difference between zero and capital O after a font change. Keep math notation in a dedicated math face.

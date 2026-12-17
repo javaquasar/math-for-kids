@@ -218,8 +218,14 @@ test("C05 keeps manual work and the answer across hint return and Reset retains 
     await expect(button(work, name)).toHaveCount(0);
   }
 
+  const tools = work.locator("#sharing-work-tools");
+  await expect(button(work, "Select a loose orange")).toBeHidden();
+  await tools.press("Enter");
   await button(work, "Select a loose orange").press("Enter");
   await button(work, "Give to plate 1").press("Enter");
+  await expectBoard(work, 11, [1, 0, 0, 0], 10);
+  await tools.press("Enter");
+  await expect(button(work, "Select a loose orange")).toBeHidden();
   await expectBoard(work, 11, [1, 0, 0, 0], 10);
   await input.fill("3");
   await button(page, "Get a hint").press("Enter");
@@ -234,6 +240,7 @@ test("C05 keeps manual work and the answer across hint return and Reset retains 
   await expect(input).toBeFocused();
   await expect(button(page, "Hide hint")).toBeVisible();
   await expectBoard(work, 11, [1, 0, 0, 0], 10);
+  await tools.press("Enter");
   await button(work, "Reset").press("Enter");
   await expectBoard(work, 11, [0, 0, 0, 0], 11);
   await expect(input).toHaveValue("3");
@@ -284,6 +291,7 @@ test("uses picture taps and keyboard cancellation on C05 without filling or eval
   await loose.tap();
   await work.locator('[data-target="plate-2"]').tap();
   await expectBoard(work, 11, [0, 1, 0, 0], 10);
+  await work.locator("#sharing-work-tools").press("Enter");
   await button(work, "Select a loose orange").press("Enter");
   await button(work, "Give to plate 1").press("Escape");
   await expect(button(work, "Give to plate 1")).toHaveAttribute("aria-disabled", "true");

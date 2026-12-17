@@ -77,7 +77,7 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             {t("A picture-first workbook for exploring numbers, patterns, and why rules work.")}
           </p>
           <div className="cover-actions">
-            <PageLink id="explore" to="/learn" className="wb-button explore-link" data-variant="primary">
+            <PageLink id="explore" to="/learn" className="wb-button explore-link" data-variant="quiet">
               {t("Explore lessons")}
               <svg className="nav-arrow" aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M4 12h16m-7-7 7 7-7 7" />

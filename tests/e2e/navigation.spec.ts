@@ -81,7 +81,7 @@ test("opens C04 from Sharing and restores the trigger on browser and in-app Back
   await expectRoute(page, topic);
   await page.getByRole("link", { name: "Start Sharing" }).press("Enter");
   await expectRoute(page, lesson);
-  const tryOne = page.getByRole("link", { name: "Try one", exact: true });
+  const tryOne = page.getByRole("link", { name: "Explain when to stop", exact: true });
 
   await tryOne.press("Enter");
   await expectRoute(page, card);
@@ -206,7 +206,7 @@ test("keeps the Sharing and C04 navigation readable at QA02 widths and 200% text
     await expectRoute(page, route);
     const main = page.getByRole("main");
     const figure = main.getByRole("img");
-    const continueLink = page.getByRole("link", { name: route === lesson ? "Try one" : "Back to Review" });
+    const continueLink = page.getByRole("link", { name: route === lesson ? "Explain when to stop" : "Back to Review" });
     for (const { width, height, enlarged } of [
       { width: 320, height: 640, enlarged: false },
       { width: 360, height: 720, enlarged: false },

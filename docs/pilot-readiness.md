@@ -29,6 +29,20 @@ On 17 December 2026, [PR #15](https://github.com/javaquasar/math-for-kids/pull/1
 
 This delivery record covers the development preview. Physical device, screen-reader, editorial and learner evidence remain open. The recovery exercise and verification matrix below describe the original W14 review.
 
+## Stage 2 publication
+
+On 17 December 2026, [PR #17](https://github.com/javaquasar/math-for-kids/pull/17) addressed the [four return issues](quality-assurance.md#stage-2-return-checks). [Main run 50019208041](https://github.com/javaquasar/math-for-kids/actions/runs/50019208041) passed 2,141 Vitest tests and 241 Chromium checks.
+
+| Publication record | Verified value |
+| --- | --- |
+| Main and served revision | [`86362e0c8f8f0bbcd429e96108f1477da27120a0`](https://github.com/javaquasar/math-for-kids/commit/86362e0c8f8f0bbcd429e96108f1477da27120a0) |
+| Pages artifact | `17099114180` |
+| Archive SHA-256 | `2767b583f72a3420703451fcebaae0d6f9579d9cfc1732c158f1dbf112cdd67d` |
+| Verified client SHA-256 | `4c5ee22303943e6cf7b2e27f3454cf3510561edfb03fd19413bf28481b495a5e` |
+| Hosted check | The revision matched and the Pages smoke check passed at `2026-12-17T09:23:52.779Z`. |
+
+The pilot decision remains open. The [Stage 3 checks](quality-assurance.md#stage-3-entry-and-layout-checks) apply to a separate local candidate.
+
 ## Isolated recovery
 
 Use the [local commands](deployment.md#local-commands) and the [release rehearsal](../tests/e2e/release-recovery.spec.ts). Reserve the real site for read-only hosted checks.

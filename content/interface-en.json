@@ -163,5 +163,22 @@
   "artCircle": "Two rows of colorful circles on a sketchbook.",
   "hintStar": "Try “Star parade”.",
   "hintTriangle": "Try “Triangle parade”.",
-  "hintCircle": "Try “Circle parade”."
+  "hintCircle": "Try “Circle parade”.",
+  "lessonSections": "In this lesson",
+  "section-model": "Model",
+  "section-example": "Example",
+  "section-terms": "Terms",
+  "section-practice": "Practice",
+  "explainStop": "Explain when to stop",
+  "findLeft": "Find how many are left",
+  "studyLoose": "The loop marks the oranges off the plates. Count them. There are {{count}}.",
+  "studySides": "The left mark shows the number of rows, {{rows}}. The top mark shows how many tiles are in each row, {{columns}}.",
+  "studyAddend": "The middle digit {{digit}} is outlined. The middle number in the addition is underlined.",
+  "studyStep": "Show the step",
+  "studySharingAsk": "How can you count all the oranges without counting one by one?",
+  "studySharingStep": "Multiply to count the oranges on the plates. Then add the ones in the loop.",
+  "studyArrayAsk": "What happens to the total if you turn the rectangle a quarter turn?",
+  "studyArrayStep": "Rows become columns. The number of tiles stays the same.",
+  "studyDigitsAsk": "Compare the two outlined digits. What happens to the result?",
+  "studyDigitsStep": "Only the middle digit changes. Adding {{after}} instead of {{before}} changes the result from {{from}} to {{to}}."
 }

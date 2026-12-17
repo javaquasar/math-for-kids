@@ -4,7 +4,7 @@
 
 [Audit and screenshots](experience-audit.md) · [Roadmap](implementation-roadmap.md#pilot-readiness) · [Verification matrix](quality-assurance.md#verification-matrix)
 
-**Stage 1 is published.** The [Pages verification](pilot-readiness.md#stage-1-publication) covers the C07 and dialog changes and the follow-up fix for starting a review from My progress. Stage 2 is implemented locally. Its [return checks](quality-assurance.md#stage-2-return-checks) cover all four findings. Stages 3–5 remain proposals.
+**Stages 1 and 2 are published.** The [first release](pilot-readiness.md#stage-1-publication) corrected C07, dialog focus and starting a review from My progress. The [second release](pilot-readiness.md#stage-2-publication) addressed the four return issues. Stage 3 is a local candidate. Stages 4 and 5 remain proposals.
 
 ## Order of work
 
@@ -37,7 +37,7 @@ For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A �
 
 ## 2. Make every return predictable
 
-**Stage 2 status.** The local candidate addresses A1–A4. Publication is a separate step. For each row, reproduce the [original sequence](experience-audit.md#reproduced-behavior) on the Stage 1 baseline `7d3c715`, then repeat the [return checks](quality-assurance.md#stage-2-return-checks) on the candidate. Keep the W14 audit as the historical comparison.
+**Stage 2 status.** [Pages verification](pilot-readiness.md#stage-2-publication) passed on `86362e0`. Keep the [original sequences](experience-audit.md#reproduced-behavior) and [return checks](quality-assurance.md#stage-2-return-checks) as regressions when changing the entry experience.
 
 | Change | Implementation direction | Pass condition |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ For new practice runs and fresh review candidates, C01, C07, C09 and C10 use A �
 
 ## 3. Shorten the route from the question to the answer
 
-Prototype on Sharing and C05 first. Preserve the existing type scale, rounded controls, high-contrast focus, generous touch targets and still-motion option. Compare the same language, case and device with the [measured baseline](experience-audit.md#visual-hierarchy-and-navigation).
+**Stage 3 status.** The [local Chromium comparison](stage-3-comparison.md) records the measured changes. Run the [entry and layout checks](quality-assurance.md#stage-3-entry-and-layout-checks) against the [measured baseline](experience-audit.md#visual-hierarchy-and-navigation). Keep the existing type scale, rounded controls, high-contrast focus, generous touch targets and still-motion option. The proposed changes still need review with learners.
 
 ```mermaid
 flowchart TD
@@ -72,9 +72,9 @@ This sketch covers the proposed entry experience. The [queue and save policy](sp
 | Surface | Proposed design | Acceptance and comparison |
 | --- | --- | --- |
 | Today and Review | Give the recommended next step the only filled primary action in its section. Reduce the cover's competing action to a link. On an empty Review page, offer one suggested first lesson and keep stopping easy. | A first-time learner can reach Sharing in one action after language confirmation. In-page Back returns to the actual origin when known. A direct lesson link retains a useful parent. No compulsory round. |
-| Learn and Sharing | Place a neutral **Terms and rules** link near the Learn heading. Group the model, guided explanation, terms and practice with short section links. Distinguish “Find how many are left” from “Explain when to stop.” | At 360 × 744 and normal text the reference entry is visible on Learn. Every card is reachable. If C04 lives outside the list, avoid an unexplained numbering gap. Section jumps preserve focus and drafts. |
+| Learn and Sharing | Place **Terms and rules** beside the Learn heading. Let learners jump to the model, guided explanation, terms or practice. Describe C05 as finding how many are left and C04 as explaining when to stop. | At 360 × 744 and normal text the reference entry is visible on Learn. The Sharing list includes C01–C06 in order. A jump focuses the chosen section and preserves drafts and model state. |
 | C05 on a phone | Keep the question, board and labelled field together. Let a learner choose to work with the oranges. Keep the full set of per-plate controls available by keyboard and touch, with state preserved on collapse. Avoid a fixed bar over the work. | At 360 × 744 with default text and the manual tools closed, show the complete board and answer field together at one scroll position in each language. At 320 px and 200% text keep the focused field reachable and provide a short way back to the same board. Check a real software keyboard. Never fill in the answer automatically. |
-| Terms and rules | Align definition, picture and one annotated example. On the study side, point to the two loose oranges, mark the sides of a rectangle or connect the changed digit to its addend. Use a shape or line as well as color. | The spoken quantities must match the picture. Withhold the annotation and term on recall, including image descriptions. Offer a guided example after disclosure and reserve independent recall for an eligible fresh case. |
+| Terms and rules | Align the definition with an [annotated example](language-selection.md#reference-examples). Offer one guided step on the same page. | The picture, spoken quantities and explanation agree. Showing the step earns no credit. Keep annotations and answer words out of recall prompts and descriptions. Independent recall needs an eligible fresh case. |
 
 For C07, compare the idle choice rows in grayscale with a version using a stronger neutral outline. Keep the native radio, checked state and focus ring distinct. Ask where the learner would tap. If the boundary is needed to identify the control, meet the [3∶1 boundary target](design-system.md#color-and-emphasis).
 
