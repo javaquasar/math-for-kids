@@ -6,21 +6,47 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 ## Divisibility practice
 
-Open **Divisibility tests** from Practice or the Digits lesson. The standalone workbook at `/practice/divisibility/` provides extra practice within the current topic. It is separate from Garden club search results and the scheduled card inventory.
+Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
 | Goal | What to check |
 | --- | --- |
-| Decide | Predict whether a four-digit number passes every selected test. Include both true and false examples. |
+| Decide | Predict whether a number passes every selected test. |
 | Select | Choose every matching number from four. A valid subset still needs another choice. |
 | Insert | Supply one working digit. Any valid completion is enough. |
-| Enumerate | Find the complete set of digits. Use one digit in both linked slots and exclude a leading zero. |
+| Enumerate | Find the complete set of digits. In linked gaps, use the same digit twice. |
 | Adjust | Find the smallest nonnegative increase to reach a common multiple. Accept zero for an exact match. |
 
-The [practice inventory](../src/content/divisibility.ts) supplies six deterministic examples per activity for 16 divisors and eight combinations. That gives 720 prompts in each edition. The four-digit range avoids repeating numerals from the scored Digits cards. For combined tests check every condition, including overlapping divisors such as 4 and 6. The smallest common step in that example is 12.
+A leading gap cannot be zero. A wrong answer stays editable. A hint can highlight the relevant ending. The solution shows the tested number and arithmetic for each condition. The [math checks](../src/math/divisibility.ts) and [answer evaluator](../src/learning/divisibility.ts) use the same values across editions.
 
-Open a rule to highlight the relevant ending where applicable. A wrong choice keeps the work editable. A solution shows the tested number and arithmetic for each condition. The [math checks](../src/math/divisibility.ts) and [answer evaluator](../src/learning/divisibility.ts) use the same targets across editions. The browser profile holds the current position and numeric selections by versioned exercise ID. Keep the order and prompts stable within a version. Change the version if a saved answer would acquire a different meaning.
+### D1 · Six-question rounds
 
-This activity creates no graded attempts, due dates or awards. It cannot establish independent recall. During the pilot, note prior practice before interpreting learner responses.
+Choose a level separately from the activity. Start at level 1. The generator varies the numbers and the positions of correct choices. Decide includes both yes and no answers. In Select, the number of matches varies from one to three. In Adjust, an exact match can appear at different points in the round.
+
+| Level | Numbers | Reasoning to practise |
+| --- | --- | --- |
+| 1 | Four digits from 1,000 to 8,999 | Work with a single gap, nearby alternatives and small increases. |
+| 2 | Five digits | Consider other places, including the first digit. In Enumerate, distinguish a single gap from linked gaps. |
+| 3 | Six digits | Use one digit in both gaps throughout Enumerate. Check plausible near misses against every condition in a group. |
+
+Starting a new round gives six more questions with the same divisors, activity and level. The browser profile keeps the current round and one previous round for that combination. Switching between them restores the position, choices or typed value, hint and feedback. The version, divisors, activity, level, seed and position identify each generated exercise. Reloading or changing language preserves the numbers and option order.
+
+The earlier workbook used a fixed bank of 720 prompts per language. A saved version 1 position or draft reopens the original six examples for that divisor selection and activity. Keep the original question, option order and response together. Starting a new round uses the new generator and preserves the old draft under its original identity.
+
+### D2 · Explore a rule
+
+Open the optional explanation for a divisor. For a group, select one member to study. Follow the visual reasoning, reveal a worked example if useful, then predict whether another number passes that rule. Show the explanation for the prediction only after the learner chooses. Return directly to the same exercise with its draft intact. Generated exercises leave 9,000–9,999 for the panel's examples. Its reveals and predictions are temporary.
+
+| Divisors | Why the test works |
+| --- | --- |
+| 2, 5, 10 | Each full ten divides evenly by the selected divisor. The last digit decides. |
+| 4, 25, 50, 100 | Every complete hundred divides evenly. Keep both ending digits visible, including zeros. |
+| 8 | Every complete thousand divides evenly. Check the last three digits together. |
+| 3, 9 | Replacing each ten, hundred or higher power of ten by one removes a multiple of the divisor. Add the digits to test what remains. |
+| 6, 12, 15, 20 | Check both parts of the corresponding pair (2 and 3, 3 and 4, 3 and 5, or 4 and 5). The two numbers in each pair have no common divisor greater than one. |
+| 7 | Compare the prefix with twice the last digit. Subtracting 21 times the last digit from the number leaves ten times that difference. Since 7 and 10 are coprime, testing the absolute difference is enough. |
+| 11 | Alternating place values contribute like +1 and −1 because 10 is one less than 11. The test passes when the absolute difference between the two totals is a multiple of 11, including zero. |
+
+Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.
 
 ## Garden club practice
 

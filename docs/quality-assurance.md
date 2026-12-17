@@ -358,7 +358,18 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-For QA03, QA05, QA09 and QA12, compare each rule with exact division from 0 through 9,999. Enumerate legal completions independently and verify minimum increases, linked slots and complete selections for every [generated prompt](../tests/unit/divisibility.test.ts). Check the [practice flow](../tests/e2e/divisibility.spec.ts) in each language, including keyboard input, retry, rule use, the solution, a return and a restored draft. Confirm that free practice creates no scored attempt. Keep real device checks and human review separate.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. These are acceptance scenarios for D1 and D2. Record results against the tested revision.
+
+| Area | Required check |
+| --- | --- |
+| D1 generation · QA03, QA05 | Across 24 divisor selections, five activities and three levels, reproduce six distinct questions from a seed. Compare consecutive rounds. Inspect the distribution by position across seeds. Check that positions no longer predict a repeating 2, 1, 3 match count or fixed opening increases of 1 then 0. Check the level-specific gaps and number ranges. Include legal completions and worked values when checking separation from teaching examples. |
+| D1 answers · QA05 | Compare [rule arithmetic](../tests/unit/divisibility.test.ts) with exact division from 0 through 9,999 and on generated five- and six-digit values. Enumerate legal digits independently, including linked gaps and a forbidden leading zero. Check one valid digit, a missing selection, an extra selection, the full set and the smallest increase, including zero and the combined tests for 4 and 6. |
+| D1 recovery · QA04, QA11 | In the [practice flow](../tests/e2e/divisibility.spec.ts), switch levels, start another round and swap back. Reload and verify the same prompt, option order, position and draft. Restore an original version 1 position and answer before starting a new round. Verify that generated questions never inherit old drafts. |
+| D2 reasoning · QA03, QA09 | Inspect all 16 rules, including zero-padded endings, the repeated reduction for 7 and a nonzero multiple of 11 as the alternating difference. Compare the picture, accessible description, arithmetic and verdict. Check each group member separately and return to the combined task with its original conditions. |
+| D2 interaction · QA02, QA12 | Follow `tests/e2e/divisibility-lessons.spec.ts`. Check keyboard focus, touch, reduced motion and 320 CSS pixels at double text size. Keep the prediction result hidden until a choice. On return, preserve the exercise, draft and hint. Test entry from Practice and the Digits lesson. |
+| Both · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
+
+Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 
 ## Pilot review
 
