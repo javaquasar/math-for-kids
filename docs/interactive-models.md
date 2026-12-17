@@ -30,9 +30,11 @@ In Explore the green counts tell how many oranges each plate holds. In manual mo
 
 ![Manual sharing with unequal plates and thirteen oranges still to share](assets/w08/manual.png)
 
-**Try a fresh card** opens [C05](https://javaquasar.github.io/math-for-kids/review/C05/) with a different example if the current session has already shown the first answer. Once both examples have been shown, the lab offers **Practise with help**. An open card keeps its case, draft and working arrangement. Returning to the lesson restores the lab.
+The Sharing lab offers [C05](https://javaquasar.github.io/math-for-kids/review/C05/) to find how many oranges are left. Offer a fresh case when one is eligible. If none remain, offer practice with help. An open card keeps its case, draft and working arrangement. Returning to the lesson restores the lab.
 
-On C05 the child can move oranges and undo a move. The learner supplies the number. The card has no automatic round, arrangement verdict or completed equation until the explanation. Reset clears the working picture while preserving the field and the help already used. See the [division audit](quality-assurance.md#division-audit).
+In the [Stage 3 candidate](quality-assurance.md#stage-3-entry-and-layout-checks), the C05 board stays visible with the manual tools initially closed. The learner can type a number directly or open the tools to give and take back oranges on each plate. Keep the same board, selection and typed answer when the tools close. Escape cancels a selection. Provide a short return to the board from the response area.
+
+The learner supplies the number. Moving an orange never fills the field or submits an answer. The card has no automatic round, arrangement verdict or completed equation until the explanation. Reset clears the working picture while preserving the field and the help already used. See the [division audit](quality-assurance.md#division-audit).
 
 ![Independent C05 with empty numbered plates and a blank answer](assets/w08/check.png)
 

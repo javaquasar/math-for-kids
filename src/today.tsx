@@ -43,7 +43,7 @@ export function Today({ compact = false }: { compact?: boolean }) {
   const reviews = queue.choices.filter(c => c.kind !== "new");
   const waiting = queue.held.some(h => h.reason === "gap" || h.reason === "returned");
   const limited = queue.held.filter(h => h.reason === "exhausted" || h.reason === "unavailable");
-  const first = !compact && !open && !Object.keys(skills).some(key => !key.includes("/") || key.endsWith("/" + locale)) && !place;
+  const first = !open && !Object.keys(skills).some(key => !key.includes("/") || key.endsWith("/" + locale)) && !place;
   const guidedLesson = lessons.find(l => limited.some(h => h.case.topic === l.id && h.reason === "exhausted"));
   const title = finished ? "allDone" : resume || lesson || problem ? "pickUp" : reviews.length ? "timeReview" :
     first ? "newHere" : queue.held.length || open ? "quickReview" : "noDue";
@@ -80,15 +80,15 @@ export function Today({ compact = false }: { compact?: boolean }) {
           reviews.length ? <Button disabled={busy} id="start-review" onClick={() => begin()}>{t("startReview")}</Button>
           : first ? <PageLink id="first-lesson" to={workbook.paths.lesson} className="wb-button" data-variant="primary">
             {t("firstLesson")}</PageLink> : null}
-        {open && <Button id="end-round" variant={reviews.length || resume ? "secondary" : "primary"} onClick={end}>{t("endRound")}</Button>}
-        {!open && !finished && !first && !reviews.length && !resume && !lesson && !problem &&
-          <Button onClick={end}>{t("finishToday")}</Button>}
+        {open && <Button id="end-round" variant={reviews.length || resume || lesson || problem ? "secondary" : "primary"} onClick={end}>{t("endRound")}</Button>}
+        {!open && !finished && (!first || compact) && !reviews.length && !resume && !lesson && !problem &&
+          <Button variant={first ? "secondary" : "primary"} onClick={end}>{t("finishToday")}</Button>}
         {guidedLesson && <PageLink id="guided-lesson" to={guidedLesson.path} className="wb-button" data-variant="secondary">
           {t("withHelp")}</PageLink>}
         {!compact && <PageLink id="today-review" to="/review" className="wb-button" data-variant="secondary">{t("allCards")}</PageLink>}
       </div>
     </div>
-    {first && <div className="today-art" aria-hidden="true">
+    {first && !compact && <div className="today-art" aria-hidden="true">
       {[0, 1, 2].map(n => <span key={n}><i /><i /><i /></span>)}
     </div>}
     {!!reviews.length && !finished && <ol className="review-queue">

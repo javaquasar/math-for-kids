@@ -15,7 +15,7 @@ import { Picture } from "../picture";
 import { useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { useLanguage, LanguageButton } from "../language";
-import { Reference } from "../reference";
+import { Reference, VisibleWords } from "../reference";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
 
@@ -77,7 +77,10 @@ function Learn() {
   const { t, workbook: { paths, study, inventory } } = useLanguage();
   return (
     <>
-      <Title marker={t("Topic map")}>{t("Learn")}</Title>
+      <div className="learn-heading">
+        <Title marker={t("Topic map")}>{t("Learn")}</Title>
+        <PageLink className="reference-link" id="reference" to="/reference">{t("Terms and rules")} <Icon name="next" /></PageLink>
+      </div>
       <div className="journey-split">
         <PageLink className="topic-feature" to={paths.topic} id="equal-groups" aria-label={t("Equal groups and patterns")}>
           <figure className="journey-figure"><img src={base + study.picture.relativePath} alt=""
@@ -95,7 +98,6 @@ function Learn() {
           ))}
         </section>
       </div>
-      <PageLink className="reference-link" id="reference" to="/reference">{t("Terms and rules")} <Icon name="next" /></PageLink>
     </>
   );
 }
@@ -118,14 +120,44 @@ function Topic() {
   );
 }
 
+function focusSection(target: HTMLElement) {
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function finishJump(heading: HTMLHeadingElement | null) {
+  // A slow notes request must not steal focus if the learner has already moved on.
+  const loading = document.activeElement;
+  if (heading && loading instanceof HTMLElement && loading.id === "sharing-notes" &&
+    loading.dataset.pending === heading.id) focusSection(heading);
+}
+
+function LessonSections() {
+  const { t } = useLanguage();
+  function jump(id: string) {
+    const target = document.getElementById("sharing-" + id);
+    if (target) return focusSection(target);
+    const loading = document.getElementById("sharing-notes");
+    if (loading) {
+      loading.dataset.pending = "sharing-" + id;
+      focusSection(loading);
+    }
+  }
+  return <nav className="lesson-sections" aria-label={t("lessonSections")}>
+    {["model", "example", "terms", "practice"].map(id =>
+      <button key={id} type="button" onClick={() => jump(id)}>{t("section-" + id)}</button>)}
+  </nav>;
+}
+
 function Lesson() {
   const { t, workbook: { paths, division, study, guide, inventory } } = useLanguage();
   const { started, dispatch } = useCard();
   return (
     <>
       <Title marker={t("Learn · Equal groups and patterns")}>{t("Sharing")}</Title>
+      <LessonSections />
       <DivisionLab card={inventory.cards.find(card => card.id === division.card)!} />
-      <p className="study-intro">{study.intro}</p>
+      <p id="sharing-example" tabIndex={-1} className="study-intro">{study.intro}</p>
       <div className="journey-split">
         <Picture picture={study.picture} />
         <section className="study-copy">
@@ -138,19 +170,19 @@ function Lesson() {
             <p>{study.condition}</p>
             <p>{study.rule}</p>
           </details>
-          <Action to={paths.card} id="try-one">{t("Try one")}</Action>
+          <Action to={paths.card} id="try-one">{t("explainStop")}</Action>
         </section>
       </div>
-      <LessonNotes lesson={inventory.lessons[0]} />
+      <div id="sharing-notes" tabIndex={-1}><LessonNotes lesson={inventory.lessons[0]} /></div>
     </>
   );
 }
 
-function CardLinks({ lesson, inLesson = false }: { lesson: LessonInfo; inLesson?: boolean }) {
-  const { workbook: { paths, inventory } } = useLanguage();
+function CardLinks({ lesson }: { lesson: LessonInfo }) {
+  const { workbook: { inventory } } = useLanguage();
   return (
     <div className="practice-links">
-      {inventory.cards.filter(card => card.lesson === lesson.id && !(inLesson && card.path === paths.card))
+      {inventory.cards.filter(card => card.lesson === lesson.id)
         .map(card => (
           <PageLink key={card.id} to={card.path} id={"open-" + card.id}>
             <span className="practice-number">{card.id.slice(1)}</span>
@@ -169,11 +201,12 @@ function LessonNotes({ lesson }: { lesson: LessonInfo }) {
 }
 
 function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
-  const { t, workbook: { paths, inventory } } = useLanguage();
-  const { runs, dispatch, cue } = usePractice();
-  useLayoutEffect(() => {
-    cue(lesson.id === "sharing" ? "C06" : lesson.id === "arrays" ? "C11" : "C15");
-  }, [lesson.id, cue]);
+  const { t, locale, workbook: { paths, inventory } } = useLanguage();
+  const { runs, dispatch } = usePractice();
+  // R3 names the remainder in every edition. The Ukrainian and Russian
+  // digits labs also show it in the groups-of-three description.
+  const words = lesson.id === "sharing" ? "C06" : lesson.id === "arrays" ? "C11 C06"
+    : locale === "en" ? "C15" : "C15 C06";
   useLayoutEffect(() => {
     for (const card of inventory.cards) {
       const run = runs[card.id];
@@ -183,6 +216,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
     }
   }, [runs, dispatch, lesson.id, inventory.cards]);
   return <>
+    <VisibleWords ids={words} />
     {lesson.id === "arrays" && <ArraysLab />}
     {lesson.id === "digits" && <DigitsLab />}
     {lesson.path !== paths.lesson && <div className="journey-split">
@@ -193,7 +227,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
     </div>}
     <div className="journey-split lesson-notes">
       <section className="study-copy">
-        <h2>{t("Words to remember")}</h2>
+        <h2 ref={finishJump} id={lesson.id + "-terms"} tabIndex={-1}>{t("Words to remember")}</h2>
         <dl>{notes.terms.map(term => <div key={term.name}>
           <dt>{term.name}</dt><dd>{term.meaning}</dd>
         </div>)}</dl>
@@ -202,8 +236,8 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
           <p className="study-note" key={rule.id}>{rule.text}</p>)}
       </section>
       <section className="practice-group" data-topic={lesson.id}>
-        <h2><SymbolFor id={lesson.id} />{t("Practice")}</h2>
-        <CardLinks lesson={lesson} inLesson />
+        <h2 ref={finishJump} id={lesson.id + "-practice"} tabIndex={-1}><SymbolFor id={lesson.id} />{t("Practice")}</h2>
+        <CardLinks lesson={lesson} />
       </section>
     </div>
   </>;
@@ -261,11 +295,13 @@ export default function WorkbookPage() {
   const challenge = path === "/challenges" || (path.startsWith("/problems/") && origin === "/challenges") ||
     (problemRule && location.state?.trail?.previous?.path === "/challenges");
   const fromLesson = origin === paths.lesson;
-  const fromMap = origin === paths.learn;
+  const entry = origin === "/" ? { parent: "/", label: "cover" }
+    : origin === paths.review ? { parent: paths.review, label: "Review" } : undefined;
+  const map = { parent: paths.learn, label: "topics" };
   const screens = new Map([
     [paths.learn, { page: <Learn />, parent: "/", label: "cover" }],
     [paths.topic, { page: <Topic />, parent: paths.learn, label: "topics" }],
-    [paths.lesson, { page: <Lesson />, parent: fromMap ? paths.learn : paths.topic, label: fromMap ? "topics" : "topic" }],
+    [paths.lesson, { page: <Lesson />, ...(entry ?? (origin === paths.learn ? map : { parent: paths.topic, label: "topic" })) }],
     [paths.review, { page: <Review />, parent: "/", label: "cover" }],
     [paths.rule, { page: <Reference path={paths.rule}><Rule /></Reference>, parent: origin === paths.card ? paths.card : origin === "/reference" ? "/reference" : paths.lesson, label: origin === paths.card ? "card" : origin === "/reference" ? "Terms and rules" : "Sharing" }],
     [paths.card, { page: <Card />, parent: fromLesson ? paths.lesson : paths.review, label: fromLesson ? "Sharing" : "Review" }],
@@ -279,7 +315,7 @@ export default function WorkbookPage() {
           <Title marker={t("Learn · Equal groups and patterns")}>{lesson.title}</Title>
           <LessonNotes lesson={lesson} />
         </>,
-        parent: caller?.path ?? paths.learn, label: caller ? "card" : "topics",
+        ...(caller ? { parent: caller.path, label: "card" } : entry ?? map),
       });
     }
     if (activeCard?.lesson === lesson.id && path !== paths.card) {

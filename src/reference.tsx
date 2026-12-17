@@ -3,6 +3,7 @@ import { useLayoutEffect, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Notes } from "./content/inventory-schema";
 import { useLanguage } from "./language";
+import { changedAddend, sceneTotal } from "./math/static";
 import { PageLink } from "./navigation";
 import { usePractice, type CardInfo } from "./practice-session";
 import { recallTerms, type ReferenceItem } from "./reference-index";
@@ -65,15 +66,62 @@ export function VisibleWords({ ids }: { ids: string }) {
 }
 
 // Rule names and definitions can supply a recall word just as a term entry can.
-function suppliedWord(path: string, titleOnly = false) {
+function suppliedWord(path: string, locale: string, titleOnly = false) {
   const aliases: Record<string, string> = {
     "/reference/rule/R2": "C06", "/reference/term/factor-pair": "C11", "/reference/rule/R4": "C11",
   };
   if (!titleOnly) {
+    // The Ukrainian and Russian definitions explicitly name the remainder.
+    if (locale !== "en") aliases["/reference/term/divisible"] = "C06";
     aliases["/reference/rule/R3"] = "C06";
     aliases["/reference/rule/R5"] = "C15";
   }
   return aliases[path] ?? Object.keys(recallTerms).find(id => path === "/reference/term/" + recallTerms[id]);
+}
+
+function StudyExample({ notes, entry }: { notes: Notes; entry: ReferenceItem }) {
+  const { t } = useLanguage();
+  const [first, second] = notes.scenes;
+  let changed: number | undefined;
+  let prompt: string;
+  let step: string;
+  let formula: ReactNode;
+  if (first.kind === "sharing") {
+    const { plates, each, outside } = first;
+    prompt = t("studySharingAsk");
+    step = t("studySharingStep");
+    formula = <>{plates} × {each} + <mark>{outside}</mark> = {sceneTotal(first)}</>;
+  } else if (first.kind === "array") {
+    const { rows, columns } = first;
+    prompt = t("studyArrayAsk");
+    step = t("studyArrayStep");
+    formula = <>{rows} × {columns} = {columns} × {rows} = {sceneTotal(first)}</>;
+  } else if (first.kind === "digits" && second?.kind === "digits") {
+    const { index, ...difference } = changedAddend(first.numeral, second.numeral);
+    changed = index;
+    prompt = t("studyDigitsAsk");
+    step = t("studyDigitsStep", difference);
+  } else {
+    return <p>{entry.meaning}</p>;
+  }
+  return <section className="reference-study study-copy">
+    <p className="study-note">{entry.meaning}</p>
+    <div className="journey-split">
+      <div className="practice-figures">
+        {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} study={{ changed }} />)}
+      </div>
+      <div className="study-copy">
+        <h2>{t("Example")}</h2>
+        <p>{notes.example}</p>
+        <strong>{prompt}</strong>
+        <details className="study-note">
+          <summary>{t("studyStep")}</summary>
+          <p>{step}</p>
+          {formula && <p className="study-formula">{formula}</p>}
+        </details>
+      </div>
+    </div>
+  </section>;
 }
 
 type Filter = { topic: string; kind: string; search: string };
@@ -87,7 +135,7 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState("");
   const card = workbook.inventory.cards.find(c => unfinishedWord(c, runs) &&
-    (path === "/reference" || suppliedWord(path) === c.id));
+    (path === "/reference" || suppliedWord(path, locale) === c.id));
   const consent = card && [locale, card.id, card.revision, runs[card.id].index].join("/");
   const approved = card && caller === card && location.state?.disclosure === consent;
   const visit = [location.key, path, consent].join(":");
@@ -111,7 +159,7 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
       <Button variant="secondary" onClick={() => setAccepted(visit)}>{t("Show the word")}</Button>
     </div>
   </section>;
-  if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path) ?? ""} />}{children}</>;
+  if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path, locale) ?? ""} />}{children}</>;
   return <Step<ReferenceItem[]> file={reference}>{entries => {
     if (path !== "/reference") {
       const entry = entries.find(e => e.path === path);
@@ -119,16 +167,10 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
       if (!entry || !lesson) return <h1 tabIndex={-1}>{t("Page unavailable")}</h1>;
       return <Step<Notes> file={lesson.notes}>{notes => <>
         {onDisplayed}
-        <VisibleWords ids={suppliedWord(path) ?? ""} />
+        <VisibleWords ids={suppliedWord(path, locale) ?? ""} />
         <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
           <h1 tabIndex={-1}>{entry.name}</h1></div>
-        <div className="journey-split">
-          <div className="practice-figures">
-            {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
-          </div>
-          <section className="study-copy"><p className="study-note">{entry.meaning}</p>
-            <h2>{t("Example")}</h2><p>{notes.example}</p></section>
-        </div>
+        <StudyExample key={path} notes={notes} entry={entry} />
       </>}</Step>;
     }
     const query = filter.search.trim().toLocaleLowerCase(locale);
@@ -155,7 +197,7 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
       {!results.length && <div className="study-copy"><p role="status">{t("No matches yet.")}</p>
         <Button onClick={() => change(empty)}>{t("Clear search")}</Button></div>}
       <VisibleWords ids={Object.keys(recallTerms).filter(id =>
-        results.some(entry => suppliedWord(entry.path, true) === id)).join(" ")} />
+        results.some(entry => suppliedWord(entry.path, locale, true) === id)).join(" ")} />
       <div className="reference-grid">{results.map(entry =>
         <PageLink className="reference-entry" to={entry.path} key={entry.path} data-kind={entry.kind}
           id={"open-" + entry.path.split("/").at(-1)}>

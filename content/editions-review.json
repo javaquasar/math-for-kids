@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "scope": "interactive-development",
   "reviewers": [
     "math-architect",
@@ -9,11 +9,11 @@
     "inventory-ru.json": "4be0ebcb2123a0065a36f394c5e3e060dc076e13ce3c6c8d1d8cd06c138962c8",
     "labs-ru.json": "8000cd794088ce437a25dc1a66673edb68118c6429719866ec727ddfa5c6945d",
     "labs-uk.json": "99c7b26538a0b008ebe08ae586006043a2d00ab2ab13613dc8f44dd400dd9d08",
-    "interface-en.json": "e649a3cdc2f7402e69fe3d6f9f9a3004015a70440242cb59eb227b82aaafb4ef",
+    "interface-en.json": "ec54f915cb9e3275c0c3872996a2bcebf33f20ed18f1262bf9edf7d3a7705665",
     "sharing-uk.json": "34c99971f38bcc7953591d5dcb2a574d25ac26ff3c58ad40265c4961c19991ec",
     "sharing-ru.json": "11235e84cbce5ed1d67045122de6372a1e89e825dfb7589babca7ed69f46be63",
-    "interface-uk.json": "685a527ea2a9db2edcff93359737219112eeb44c970c933e67848677a9c0b4e7",
-    "interface-ru.json": "752cc9e24ef36b41001366b7ff908df3a07b35610b0033f3382f15f5d27bdc02",
+    "interface-uk.json": "9ee4900cadac568830336ff19f9dc2ec7c36b08248c104c4c7d2c38bff2da1fc",
+    "interface-ru.json": "e7653a750cac5972746d9c957031dadf278f6d957ebf2b78fc93aa6c1be82e36",
     "inventory-uk.json": "c7854fe13ed5eabcffa3a6f68e7cfe49875d12fa3e0d9b1a04df3cd54e79db22"
   }
 }

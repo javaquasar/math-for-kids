@@ -22,6 +22,8 @@ const rows = {
   labGiveEach: ["Give one to each", "Покласти по одному на кожну тарілку", "Положить по одному на каждую тарелку"],
   labCheckArrangement: ["Check arrangement", "Перевірити розподіл", "Проверить распределение"],
   labSelectOrange: ["Select a loose orange", "Вибрати апельсин поза тарілками", "Выбрать апельсин вне тарелок"],
+  labMoveOranges: ["Move the oranges", "Переміщуй апельсини", "Перемещай апельсины"],
+  labBackToPicture: ["Back to the picture", "До малюнка", "К рисунку"],
   labPlate: ["Plate {{n}}", "Тарілка {{n}}", "Тарелка {{n}}"],
   labPlateMarker: ["#{{n}}", "№ {{n}}", "№ {{n}}"],
   labGivePlate: ["Give to plate {{n}}", "Покласти на тарілку {{n}}", "Положить на тарелку {{n}}"],

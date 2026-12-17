@@ -23,7 +23,8 @@ const orangePositions = [
   [[-14, -12], [14, -12], [0, 1], [-14, 14], [14, 14]],
 ];
 
-function SharingFigure({ scene, regions }: {
+function SharingFigure({ scene, regions, study }: {
+  study?: boolean;
   scene: Extract<Scene, { kind: "sharing" }>;
   regions?: Regions;
 }) {
@@ -33,7 +34,8 @@ function SharingFigure({ scene, regions }: {
   const plateDescription = each === 0
     ? t("labEmptyPlateCount", { count: plates })
     : t("labPlateScene", { plates: t("labPlateCount", { count: plates }), oranges: t("labOrangeCount", { count: each }) });
-  const description = t("labSharingScene", { plates: plateDescription, loose: t("labLooseOrangeCount", { count: outside }) });
+  const description = t("labSharingScene", { plates: plateDescription, loose: t("labLooseOrangeCount", { count: outside }) })
+    + (study ? " " + t("studyLoose", { count: outside }) : "");
   const perRow = 3;
   const loosePerRow = 8;
 
@@ -85,6 +87,11 @@ function SharingFigure({ scene, regions }: {
             return <use key={index} href={orange} x={x} y={y} />;
           })}
         </g>
+        {study && <g className="study-mark">
+          <rect x={180 - outside * 15 - 5} y="222" width={outside * 30 + 10} height="46" rx="18" />
+          <path d="M180 268v12" />
+          <text x="180" y="306">{outside}</text>
+        </g>}
       </svg>
     </figure>
   );
@@ -116,21 +123,26 @@ function TileRows({ rows, columns, top, supply, empty = false }: {
   });
 }
 
-function ArrayFigure({ scene }: { scene: Extract<Scene, { kind: "array" }> }) {
+function ArrayFigure({ scene, study }: { study?: boolean; scene: Extract<Scene, { kind: "array" }> }) {
   const { t } = useLanguage();
   const { rows, columns, spare, side } = scene;
-  const top = 27;
+  const top = study ? 60 : 27;
   const left = (cardWidth - columns * tileStep + tileStep - tileSize) / 2;
   const right = cardWidth - left;
   const arrayBottom = top + rows * tileStep;
   const height = arrayBottom + (spare ? 62 : 14);
-  const description = [t("labArrayScene"), side && t("labArraySide"), spare > 0 && t(spare === 1 ? "labArraySingle" : "labArrayLoose")].filter(Boolean).join(" ");
+  const description = [t("labArrayScene"), study && t("studySides", { rows, columns }), side && t("labArraySide"), spare > 0 && t(spare === 1 ? "labArraySingle" : "labArrayLoose")].filter(Boolean).join(" ");
 
   return (
     <figure className="card-diagram" data-scene="array">
       <svg viewBox={`0 0 ${cardWidth} ${height}`} role="img" aria-label={description}>
         <rect className="card-diagram-zone" x="12" y="8" width="336" height={arrayBottom} rx="16" />
         <TileRows rows={rows} columns={columns} top={top} />
+        {study && <g className="study-mark">
+          <path d={`M${left} 51v-7H${right}v7 M${left - 8} ${top}h-7V${arrayBottom - 5}h7`} />
+          <text x={cardWidth / 2} y="36">{columns}</text>
+          <text x={left - 36} y={(top + arrayBottom) / 2 + 6}>{rows}</text>
+        </g>}
         {side && <path className="card-diagram-side" d={`M${left} 21v-6h${right - left}v6`} />}
         {spare > 0 && <>
           <rect className="card-diagram-loose-tray" x="12" y={arrayBottom + 16} width="336" height="38" rx="12" />
@@ -180,9 +192,9 @@ function FrameFigure({ scene }: { scene: Extract<Scene, { kind: "frame" }> }) {
   );
 }
 
-function MathTile({ value }: { value: string | number }) {
+function MathTile({ value, marked }: { value: string | number; marked?: boolean }) {
   return (
-    <span className="card-diagram-math-tile">
+    <span className="card-diagram-math-tile" data-marked={marked || undefined}>
       <svg viewBox="0 0 60 60" aria-hidden="true">
         <rect x="3" y="4" width="54" height="53" rx="12" className="card-diagram-tile-shadow" />
         <rect x="3" y="2" width="54" height="53" rx="12" className="card-diagram-tile" />
@@ -192,19 +204,20 @@ function MathTile({ value }: { value: string | number }) {
   );
 }
 
-function DigitsFigure({ scene }: { scene: Extract<Scene, { kind: "digits" }> }) {
+function DigitsFigure({ scene, changed }: { changed?: number; scene: Extract<Scene, { kind: "digits" }> }) {
   const { t } = useLanguage();
   const digits = [...scene.numeral];
   const result = scene.sum ?? t("labMathBlank");
   const equation = t("labAddition", { addends: digits.join(` ${t("labMathPlus")} `), result });
   return (
     <figure className="card-diagram card-diagram-numbers" data-scene="digits"
-      role="img" aria-label={t("labDigitFigure", { numeral: scene.numeral, equation })}>
+      role="img" aria-label={t("labDigitFigure", { numeral: scene.numeral, equation })
+        + (changed !== undefined ? " " + t("studyAddend", { digit: digits[changed] }) : "")}>
       <div className="card-diagram-digit-line" aria-hidden="true">
-        {digits.map((digit, index) => <MathTile key={index} value={digit} />)}
+        {digits.map((digit, index) => <MathTile key={index} value={digit} marked={changed === index} />)}
       </div>
       <div className="card-diagram-equation" aria-hidden="true">
-        {digits.map((digit, index) => <span key={index}>{index === 0 ? digit : "+ " + digit}</span>)}
+        {digits.map((digit, index) => <span key={index}>{index > 0 && "+ "}{changed === index ? <mark>{digit}</mark> : digit}</span>)}
         <span>= <strong>{scene.sum ?? "?"}</strong></span>
       </div>
     </figure>
@@ -225,12 +238,14 @@ function FactFigure({ scene }: { scene: Extract<Scene, { kind: "fact" }> }) {
   );
 }
 
-export function CardFigure({ scene, regions }: { scene: Scene; regions?: Regions }) {
+export function CardFigure({ scene, regions, study }: {
+  scene: Scene; regions?: Regions; study?: { changed?: number };
+}) {
   switch (scene.kind) {
-    case "sharing": return <SharingFigure scene={scene} regions={regions} />;
-    case "array": return <ArrayFigure scene={scene} />;
+    case "sharing": return <SharingFigure scene={scene} regions={regions} study={!!study} />;
+    case "array": return <ArrayFigure scene={scene} study={!!study} />;
     case "frame": return <FrameFigure scene={scene} />;
-    case "digits": return <DigitsFigure scene={scene} />;
+    case "digits": return <DigitsFigure scene={scene} changed={study?.changed} />;
     case "fact": return <FactFigure scene={scene} />;
   }
 }

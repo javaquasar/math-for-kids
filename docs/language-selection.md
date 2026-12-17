@@ -176,6 +176,18 @@ Record a [recent word cue](spaced-repetition.md#protecting-recall) in the active
 
 **Check a word.** Follow the [response rules](learning-cards.md#response-rules). Trim edges, collapse repeated spaces and compare case-insensitively with reviewed local forms. Keep spelling distinctions, including letters and apostrophes. Accept a variant only when listed by the reviewer. Never transliterate, search a second language or infer a new preference from typing. For an English C06 response of “quotient”, point to the loose oranges and ask “Which word names what is left over?” A word valid only elsewhere gets a local retry cue. A blank entry requests input without a score.
 
+### Reference examples
+
+On a reference page, pair the selected definition or rule with its lesson picture. Use a line or shape as well as color. Derive spoken quantities and visible marks from the same scene in the active language.
+
+| Example | What to connect |
+| --- | --- |
+| Sharing | Three plates hold four oranges each. Point to the two loose oranges in 3 × 4 + 2 = 14. |
+| Arrays | Mark four rows vertically and three places across each row. The rectangle contains 4 × 3 = 12 tiles. |
+| Digits | Connect the middle digit to its addend. Changing 105 to 115 changes 1 + 0 + 5 = 6 to 1 + 1 + 5 = 7. |
+
+Offer a guided step on the same reference page after disclosure. It creates no attempt, award, review date or round reservation. Keep the original question, draft and help on return. A displayed answer still counts as a cue. For example, the Ukrainian and Russian definitions of divisibility name the remainder. Check C06 before displaying that detail. The Arrays lesson also shows R3 in every edition. The Ukrainian and Russian Digits models name the remainder when grouping by three. Count those displays as C06 cues in the active language, including for a saved response. Reserve independent recall for an eligible fresh case and keep the term and study markings out of the recall prompt, including image descriptions.
+
 ## Evidence after a change
 
 ```mermaid
