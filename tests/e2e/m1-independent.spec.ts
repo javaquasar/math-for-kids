@@ -26,6 +26,7 @@ function receipts(page: Page) {
 }
 
 async function reveal(page: Page) {
+  await expect(page.locator("#problem-reveal")).toBeEnabled();
   await page.locator("#problem-reveal").press("Enter");
   await page.getByRole("dialog").getByRole("button", { name: "Show solution", exact: true }).press("Enter");
   await expect(page.locator('.garden-answer [data-figure="solution"] img')).toBeVisible();
@@ -33,6 +34,7 @@ async function reveal(page: Page) {
 
 async function gradeProblem(page: Page, number: string) {
   await page.locator("#problem-text").fill(number);
+  await expect(page.locator("#problem-check")).toBeEnabled();
   await page.locator("#problem-check").press("Enter");
 }
 
@@ -47,6 +49,7 @@ test.use({ reducedMotion: "reduce", timezoneId: "UTC" });
 test("P02 B disclosure supplies the calculation for P01 A across reload and tabs", async ({ page, context }) => {
   await page.goto("problems/P02/");
   await page.locator("#problem-text").fill("One more seed per pot uses four. Two left cannot fill a round.");
+  await expect(page.locator("#problem-compare")).toBeEnabled();
   await page.locator("#problem-compare").press("Enter");
   await page.locator("#rating-independent").check();
   await page.locator("#problem-save").press("Enter");
@@ -71,6 +74,7 @@ test("P02 B disclosure supplies the calculation for P01 A across reload and tabs
 test("a P02 A comparison supplies C05 C but does not disqualify an unrelated remainder of two", async ({ page }) => {
   await page.goto("problems/P02/");
   await page.locator("#problem-paper").check();
+  await expect(page.locator("#problem-compare")).toBeEnabled();
   await page.locator("#problem-compare").press("Enter");
   await expect(page.getByText("14 = 4 × 3 + 2", { exact: true })).toBeVisible();
   expect(await receipts(page)).toEqual([]);
@@ -123,6 +127,16 @@ test("the Arrays invitation skips exposed P03 A and preserves a saved C10 draft"
   // Visiting Arrays while holding a draft consults the lesson on that case.
   await expect(heading(page, "You got it with help!")).toBeVisible();
   expect(await receipts(page)).toEqual([record("C10", "B", "assisted", false, "combined")]);
+});
+
+test("a direct C10 entry without a saved draft skips exposed P03 A", async ({ page }) => {
+  await page.goto("problems/P03/");
+  await reveal(page);
+  await page.goto("review/C10/");
+  await expect(heading(page, "Will 20 tiles fit a 4 × 5 frame exactly?")).toBeVisible({ timeout: 2500 });
+  await gradeCard(page, "20", "Yes");
+  await expect(heading(page, "You got it!")).toBeVisible();
+  expect(await receipts(page)).toEqual([record("C10", "B", "independent", true, "combined")]);
 });
 
 test("an already open Arrays invitation rechecks a disclosure saved by another tab", async ({ page, context }) => {
@@ -197,15 +211,15 @@ test("the Arrays invitation skips both exposed P03 cases after a second tab swit
   await other.reload();
   await expect(freshCard(other)).toHaveAccessibleName("Спробувати нову картку");
   await freshCard(other).press("Enter");
-  await expect(other.getByRole("main").getByRole("heading", { level: 1 })).toContainText(/Плиток — 25.*5 × 5/, { timeout: 2500 });
-  await other.locator("#text").fill("25");
-  await other.locator('main input[value="yes"]').check();
+  await expect(other.getByRole("main").getByRole("heading", { level: 1 })).toContainText(/Плиток — 14.*3 × 5/, { timeout: 2500 });
+  await other.locator("#text").fill("15");
+  await other.locator('main input[value="no"]').check();
   await other.locator("#check").press("Enter");
   await expect(heading(other, "Правильно!")).toBeVisible();
   const saved = await receipts(other);
   expect(saved).toHaveLength(2);
   expect(saved).toEqual(expect.arrayContaining([
     record("P03", "A", "assisted", false, "combined"),
-    record("C10", "D", "independent", true, "combined"),
+    record("C10", "G", "independent", true, "combined"),
   ]));
 });

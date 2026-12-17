@@ -152,7 +152,7 @@ const invalid: [string, (data: Inventory) => void, RegExp][] = [
   ["incorrect factor pair", (data) => { example(data, "C08").answer = [2, 5]; }, /C08@1\/en\/A.*picture or answer/],
   ["incorrect multiplication fact", (data) => {
     example(data, "C09").scenes = [{ kind: "fact", left: 3, right: 7, product: 20 }];
-  }, /C09@1\/en\/A.*incorrect product/],
+  }, /C09@2\/en\/A.*incorrect product/],
   ["incorrect combined product", (data) => {
     example(data, "C10").answer = { product: 19, optionId: "no" };
   }, /C10@1\/en\/A.*picture or answer/],

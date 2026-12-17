@@ -449,6 +449,13 @@ test("a hint that supplies a term cannot count toward its own recall gap", async
   await page.goto("review/C13/");
   await page.getByRole("radio", { name: /^Only 132/ }).check();
   await button(page, "Check").click();
+  // Reach B through the two earlier ticket decisions in delivery version 3.
+  for (const id of ["both", "neither"]) {
+    await button(page, "Try another").click();
+    await page.locator(`input[value="${id}"]`).check();
+    await button(page, "Check").click();
+    await expect(heading(page, "You got it!")).toBeVisible();
+  }
   await button(page, "Try another").click();
   await button(page, "Get a hint").click();
   await expect(page.getByText(/split each digit sum/)).toBeVisible();
@@ -460,7 +467,7 @@ test("a hint that supplies a term cannot count toward its own recall gap", async
   await expect(heading(page, "You got it!")).toBeVisible();
   await page.goto("review/C15/");
   await expect(page.getByText(/Practice only/)).toBeVisible();
-  expect(await records(page, "attempts")).toHaveLength(3);
+  expect(await records(page, "attempts")).toHaveLength(5);
 });
 
 test("a saved problem keeps its own result but follows the confirmed shared schedule", async ({ page }) => {

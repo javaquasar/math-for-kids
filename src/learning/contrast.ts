@@ -1,3 +1,4 @@
+import { rectangleKey } from "./model-exposure";
 import { contrasts } from "../content/contrasts";
 import type { Scene } from "../content/inventory-schema";
 import { frame } from "../math/arrays";
@@ -24,7 +25,7 @@ function sharing(loose: number): Prediction {
   const { before, after, rounds } = finishRounds(plates, each, loose);
   return {
     tab: String(loose), question: "contrastRounds", before: [{ board: before }], after: [{ board: after }],
-    choices: [{ key: "contrastStop" }, { key: "contrastOne" }, { key: "contrastTwo" }],
+    choices: [0, 1, 2],
     correct: rounds, explanation: { key: "contrastAfter", values: { rounds, loose: after.loose, plates } },
     equation: `${loose} = ${rounds} × ${plates} + ${after.loose}`,
   };
@@ -65,6 +66,37 @@ export const comparisons = {
   digits: { title: "contrastDigits", choose: "contrastCases", items: contrasts.digits.map(numbers) },
 };
 
-export function explain(item: Prediction, choice: number) {
-  return { message: choice === item.correct ? "contrastRight" : "contrastCompare", answer: item.choices[item.correct] };
+export function explain(item: Prediction, choice: number, stop?: boolean) {
+  const sharing = "board" in item.before[0];
+  const decision = !sharing || stop === (item.correct === 0);
+  const answer = sharing ? { key: ["contrastStop", "contrastOne", "contrastTwo"][item.correct] } : item.choices[item.correct];
+  return { message: decision && choice === item.correct ? "contrastRight" : "contrastCompare", answer };
+}
+
+export const claims = ["ending", "reason", "neither"] as const;
+export type Claim = typeof claims[number];
+
+export function judgeClaim(claim: Claim, candidate: number) {
+  const [a, b] = contrasts.lastDigit.pair;
+  const { left, right, decision } = compareThrees(a, b);
+  const other = contrasts.lastDigit.candidates.map(digits).find(n => n.ones === left.ones && !n.divisible);
+  if (!other || decision !== "both" || left.ones !== right.ones) throw new Error("Invalid last-digit comparison");
+  return { correct: claim === "reason" && candidate === other.value, counterexample: other.value,
+    sums: [left.sum, right.sum, other.sum] };
+}
+
+export const trays = contrasts.trays.map(([supply, rows, columns]) => frame(supply, rows, columns));
+export const fitReasons = ["spare", "exact", "gap"] as const;
+export type FitReason = typeof fitReasons[number];
+
+export function selectTray(seen: ReadonlySet<string>) {
+  const index = trays.findIndex(t => !seen.has(rectangleKey(t.supply, t.rows, t.columns)));
+  return index < 0 ? undefined : index;
+}
+
+export function judgeTray(index: number, count: string, reason?: FitReason) {
+  const tray = trays[index];
+  if (!tray || !/^\d+$/.test(count.trim()) || !reason) return null;
+  const expected = tray.missing ? "gap" : tray.spare ? "spare" : "exact";
+  return { ...tray, correct: Number(count) === tray.product && reason === expected };
 }

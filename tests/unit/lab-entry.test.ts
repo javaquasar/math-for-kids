@@ -19,10 +19,10 @@ describe.each(["en", "uk", "ru"] as const)("lab selection in %s", locale => {
     profile.review = recordExposure(profile.review, { case: first, clock, helped: true });
     expect(labEntry(frame, workbook, profile)).toEqual({ index: 1, mode: "fresh" });
     profile.slices.seen = new Set(frame.cases[1].modelKeys);
-    expect(labEntry(frame, workbook, profile)).toEqual({ index: 3, mode: "fresh" });
+    expect(labEntry(frame, workbook, profile)).toEqual({ index: 6, mode: "fresh" });
     profile.review = applyReview(profile.review, { eventId: "miss", clock, outcome: "miss",
-      case: reviewCase(frame, 3, workbook) }).state;
-    expect(labEntry(frame, workbook, profile)).toEqual({ index: 2, mode: "fresh" });
+      case: reviewCase(frame, 6, workbook) }).state;
+    expect(labEntry(frame, workbook, profile)).toEqual({ index: 3, mode: "fresh" });
     profile.slices.seen = new Set(frame.cases.slice(1).flatMap(c => c.modelKeys ?? []));
     expect(labEntry(frame, workbook, profile)).toEqual({ index: 0, mode: "supported" });
     expect(labEntry(frame, workbook, profile, 4)).toEqual({ index: 4, mode: "resume" });

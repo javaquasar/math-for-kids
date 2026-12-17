@@ -157,9 +157,9 @@ test("C05 preserves the original miss and shared help when the matching case cha
 });
 
 for (const id of ["C10", "C13"]) {
-  test(`${id} reaches a fresh G after revealing all six earlier examples`, async ({ page }) => {
+  test(`${id} reaches a fresh G immediately after its new opening examples`, async ({ page }) => {
     await page.goto("review/" + id + "/");
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < (id === "C10" ? 2 : 1); i++) {
       await page.locator("#hint").click();
       await page.locator("#reveal").click();
       await button(page, "Try another").press("Enter");

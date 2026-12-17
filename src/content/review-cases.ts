@@ -91,14 +91,10 @@ function variation(locale: Locale, card: Card, caseId: Example["id"], scenes: Sc
     }
   } else if (a.kind === "fact" && id === "C09") {
     const { left, right, product: total } = a;
-    // The true option in A refers to the first factor. Alternate the option order without changing its target.
-    const options = card.cases[0].choices.map(option => ({
-      ...option, label: replaceNumbers(option.label, { 3: left, 21: total }),
-    }));
-    item.choices = alternate
-      ? options.map(option => ({ ...option, id: option.id === "p" ? "q" : "p" })).reverse()
-      : options;
-    item.answer = alternate ? "q" : "p";
+    // A starts both claims with a factor. B starts both claims with the product.
+    // Reuse the reviewed phrasing and preserve the meaning of each answer ID within its case.
+    const values: Record<number, number> = alternate ? { 5: left, 20: total } : { 3: left, 21: total };
+    item.choices = choices.map(option => ({ ...option, label: replaceNumbers(option.label, values) }));
     item.reason = reviewCopy(locale, id, { left, right, total });
   } else if (a.kind === "frame" && id === "C10") {
     const { rows, columns, supply } = a;
@@ -156,6 +152,16 @@ function fingerprint(scenes: Scene[]) {
   }).sort().join("|");
 }
 
+function checkFactorClaims(item: Example) {
+  const fact = item.scenes[0];
+  const start = fact.kind === "fact" && String(["A", "C", "E"].includes(item.id) ? fact.left : fact.product);
+  const [first, second] = item.choices;
+  if (!start || item.choices.length !== 2 || first.id !== "q" || second.id !== "p" ||
+    item.choices.some(({ label }) => label.match(/^\d+/)?.[0] !== start)) {
+    throw new Error("Factor claims must begin with the same reviewed value in " + item.equivalenceId);
+  }
+}
+
 export function withReviewCases(data: Inventory) {
   const cards = data.cards.map(card => {
     if (card.id === "C04") return card;
@@ -182,6 +188,7 @@ export function withReviewCases(data: Inventory) {
       }
       try {
         solveExample(card.id, item);
+        if (card.id === "C09") checkFactorClaims(item);
       } catch (error) {
         throw new Error("Invalid review case " + item.equivalenceId, { cause: error });
       }

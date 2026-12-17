@@ -128,6 +128,7 @@
   "cards": [
     {
       "id": "C01",
+      "revision": 2,
       "lesson": "sharing",
       "pattern": "Term",
       "skill": "division.recognize-remainder",
@@ -553,6 +554,7 @@
     },
     {
       "id": "C09",
+      "revision": 2,
       "lesson": "arrays",
       "pattern": "Comparison",
       "skill": "factors.distinguish-multiple",
@@ -579,7 +581,7 @@
           "choices": [
             {
               "id": "q",
-              "label": "21 — множитель числа 3, а 3 кратно 21."
+              "label": "3 кратно 21, а 21 — множитель числа 3."
             },
             {
               "id": "p",
@@ -609,7 +611,7 @@
             },
             {
               "id": "p",
-              "label": "5 кратно 20, а 20 — множитель числа 5."
+              "label": "20 — множитель числа 5, а 5 кратно 20."
             }
           ],
           "clue": "Большее число показывает, сколько всего предметов во всех группах.",

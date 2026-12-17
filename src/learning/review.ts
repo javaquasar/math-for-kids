@@ -273,13 +273,17 @@ export function matchesWorkedScenes(identity: string, scenes: readonly unknown[]
   return scene.spare === array.spare && scene.rows === array.rows && scene.columns === array.columns;
 }
 
+const wordingRevisionScopes: Partial<Record<string, ReviewCase["scope"]>> = {
+  C01: "language", C07: "mathematics", C09: "mathematics", C11: "language",
+};
+
 // Identities of the reviewed revision used by live and recovered worked views.
 export function reviewedWorkedCase(identity: string, locale: ReviewLocale): ReviewCase {
   const [cardId, caseId] = identity.split("-");
   const activityKind = cardId.startsWith("P") ? "problem" : undefined;
   const skillId = cardId === "P01" ? reviewSkills.C05 : cardId === "P02" ? reviewSkills.C04 :
     reviewSkills[cardId as keyof typeof reviewSkills];
-  const revision = cardId === "C07" || cardId === "C11" ? 2 : 1;
+  const revision = wordingRevisionScopes[cardId] ? 2 : 1;
   const term = ["C01", "C06", "C08", "C11"].includes(cardId);
   const topic = ["C07", "C08", "C09", "C10", "C11"].includes(cardId) ? "arrays" : "sharing";
   return { cardId, caseId, locale, revision, checkId: cardId === "C04" ? "can-stop" : cardId + "-check",
@@ -415,11 +419,11 @@ function compareCases(left: ReviewCase, right: ReviewCase) {
 }
 
 function sameCase(left: ReviewCase, right: ReviewCase) {
-  // These editorial changes keep the same response, skill and equivalence group.
+  // Wording and layout changes keep the same response, skill and equivalence group.
   const revisedClaims = left.revision === 1 && right.revision === 2 &&
-    left.checkId === left.cardId + "-check" && left.equivalenceId === left.cardId + "-" + left.caseId &&
-    ((left.cardId === "C07" && left.skillId === reviewSkills.C07 && left.scope === "mathematics") ||
-      (left.cardId === "C11" && left.skillId === reviewSkills.C11 && left.scope === "language"));
+    left.scope === wordingRevisionScopes[left.cardId] &&
+    left.skillId === reviewSkills[left.cardId as keyof typeof reviewSkills] &&
+    left.checkId === left.cardId + "-check" && left.equivalenceId === left.cardId + "-" + left.caseId;
   return left.cardId === right.cardId && (left.revision === right.revision || revisedClaims) && left.checkId === right.checkId &&
     left.caseId === right.caseId && left.equivalenceId === right.equivalenceId && left.locale === right.locale &&
     historyKey(left) === historyKey(right);

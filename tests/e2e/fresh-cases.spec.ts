@@ -3,6 +3,7 @@ import { base, heading } from "./c04-fixture";
 
 type FreshCase = {
   id: string;
+  next?: string;
   question: string;
   firstExplanation: string;
   choice?: string;
@@ -22,7 +23,7 @@ const freshCases: FreshCase[] = [
   { id: "C10", question: "Will 20 tiles fit a 4 × 5 frame exactly?", firstExplanation: "One of the 19 tiles stays outside", text: ["Product", "20"], choice: "Yes" },
   { id: "C11", question: "What is the maths word for one of the numbers multiplied to make this total?", firstExplanation: "Both 2 and 5 are factors of 10.", text: ["Your word", "factor"] },
   { id: "C12", question: "What do the digits of 407 add up to?", firstExplanation: "Start with 2. Adding 0 keeps it at 2.", text: ["Your answer", "11"] },
-  { id: "C13", question: "Which number divides evenly by 3, and why?", firstExplanation: "The sums are 6 and 7.", choice: "Only 204. Its digits add to a multiple of 3, but those of 104 do not." },
+  { id: "C13", next: "G", question: "One class has 342 tickets. Another has 372. Which classes can put all their tickets into packs of three? Choose the answer with its reason.", firstExplanation: "The sums are 6 and 7.", choice: "Both. Adding the digits gives a multiple of 3 each time." },
   { id: "C14", question: "Leo says neither number divides evenly by 3 because both end in 1. Is he right?", firstExplanation: "The last digit alone cannot decide it.", choice: "No. Only the digits of 201 add to a multiple of 3." },
   { id: "C15", question: "What is the maths name for the result shown here?", firstExplanation: "The digit sum of 401 is 5.", text: ["Your word", "digit sum"] },
 ];
@@ -32,7 +33,7 @@ function button(page: Page, name: string) {
 }
 
 for (const fresh of freshCases) {
-  test(`${fresh.id} replays a reveal and checks B with its applicable assistance history`, async ({ page }) => {
+  test(`${fresh.id} replays a reveal and checks its next case with the applicable assistance history`, async ({ page }) => {
     const path = `review/${fresh.id}/`;
     const phaseRequests: string[] = [];
     page.on("request", (request) => phaseRequests.push(new URL(request.url()).pathname));
@@ -71,8 +72,8 @@ for (const fresh of freshCases) {
     await expect(button(page, "Hide hint")).toHaveCount(0);
     await expect(explanation).toHaveCount(0);
     await expect(page.getByRole("radio", { checked: true })).toHaveCount(0);
-    expect(phaseRequests).toContain(base + `steps/${fresh.id}-B-prompt.json`);
-    expect(phaseRequests).not.toContain(base + `steps/${fresh.id}-B-explanation.json`);
+    expect(phaseRequests).toContain(base + `steps/${fresh.id}-${fresh.next ?? "B"}-prompt.json`);
+    expect(phaseRequests).not.toContain(base + `steps/${fresh.id}-${fresh.next ?? "B"}-explanation.json`);
 
     if (fresh.text) {
       const [label, value] = fresh.text;

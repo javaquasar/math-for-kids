@@ -2,7 +2,7 @@
   "releaseId": "practice-en-v2",
   "locale": "en",
   "scope": "interactive-development",
-  "sha256": "1c4f6bdb0b0a4a5d6cae521e7ea00ae3bab9823ebc7f23d054b89e181ff79c6d",
+  "sha256": "d6510af1e50b7ff79cdc6e868276230711b125cfeb65bc2afdffebdca13b6d8f",
   "reviewers": [
     "math-architect",
     "math-reviewer"

@@ -1,3 +1,5 @@
+import { LessonContrast } from "./lesson-contrast";
+import { TrayComparison } from "./more-practice";
 import { AwardNote, StudyDate } from "./progress-links";
 import * as Dialog from "@radix-ui/react-dialog";
 import { WorkbookDialogContent } from "./ui/dialog-content";
@@ -259,6 +261,8 @@ function Activity({ problem, catalogue, summary, session, prompt }: Props & { se
           <Button disabled={disabled} onClick={() => void perform(failed, true)}>{t("Try loading again")}</Button></div>}
       </form>
     </div>
+    {result && explain && self && <LessonContrast lesson="sharing" origin="P02" />}
+    {result && explain && problem.id === "P03" && <TrayComparison />}
   </>;
 }
 

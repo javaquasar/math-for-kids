@@ -150,6 +150,29 @@ The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-c
 
 For C05, validate the numeric response and check correctness first. If a wrong number equals the quotient, ask whether the learner counted the oranges on one plate or the oranges outside. Withhold the answer. Preserve the miss and record the feedback as help for that case. Use ordinary retry feedback for other wrong numbers. Never infer a misconception from a single response.
 
+### Early contrasts
+
+M2 changes what a learner encounters early. The canonical case IDs, targets and review intervals stay the same. Read these rows left to right on a clean profile. Skip previously exposed, helped or assessed examples on a fresh route. Keep a saved attempt or reserved case in place. See [how older runs continue](data-model.md#m2-delivery-and-saved-answers).
+
+| Card | New delivery order | What changes across the first examples |
+| --- | --- | --- |
+| C10 · Check a frame | A → B → G → D → C → E → F → H → I | One tile outside, an exact fit, then one empty place. Submit capacity and fit together. |
+| C13 · Explain the test for three | A → G → H → B → C → D → E → F → I → J | First only, both, neither, then second only. The learner chooses a conclusion with a reason. |
+| C14 · Test a claim | A → B → D → C → E → F | The qualifying number is on the left, right, right, left, left and right. |
+
+On C01 the loose group appears above the plates in B, D and F and below in A, C and E. Pointing to the drawing and selecting a named option must produce the same selection. Keep the spoken quantities independent of screen position. On C09 both claims start with the same number. A, C and E start with a factor. B, D and F start with the product. The learner has to distinguish the two relationships.
+
+**After C14.** The optional question asks whether 153 and 183 divide evenly by three because both end in three. Commit to a reason before choosing a counterexample. Both conclusions are true, since the sums are 9 and 12. The proposed rule fails for 163, whose sum is 10. Show these calculations only after the learner chooses. Preserve the scored decision and keep the comparison in the selected language. Avoid naming the answers to C06 and C15.
+
+**After C04.** The [Sharing comparison](../src/lesson-contrast.tsx) also appears in the lesson and after a P02 result. For four plates with four oranges each, ask whether to stop. Then ask how many more full rounds are possible. Withhold reasons and the final board until both predictions are present. Compare both responses to the same distribution. Always continuing fails on the first row.
+
+| Loose at first | Stop now? | More rounds | Final amount on each plate | Still outside |
+| ---: | --- | ---: | ---: | ---: |
+| 3 | Yes | 0 | 4 | 3 |
+| 4 | No | 1 | 5 | 0 |
+| 5 | No | 1 | 5 | 1 |
+| 8 | No | 2 | 6 | 0 |
+
 ## Terms and rules
 
 These are proposed English teaching notes for the [ten meanings and five rules](learning-architecture.md#pilot-inventory). Use them in Learn or a deliberate explanation. Keep answer-bearing definitions out of independent prompts. Authors should write natural equivalents separately in Ukrainian and Russian.

@@ -2,7 +2,7 @@
 
 **Plan · 17 December 2026** · [Audit and reproductions](methodology-audit.md) · [Current pilot](improvement-plan.md#5-decide-with-learners) · [Assessment rules](learning-architecture.md)
 
-**M1 is implemented locally.** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2–M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
+**M1 was published through [PR 21](https://github.com/javaquasar/math-for-kids/pull/21).** See the [worked results and lab entry rules](spaced-repetition.md#worked-results-and-lab-entry) and [verification scenarios](quality-assurance.md#independent-evidence). M2 is implemented locally. M3–M5 remain proposals. M6 is a separate curriculum decision. This plan authorizes no implementation, collection import or deployment.
 
 ## The learning sequence to test
 
@@ -36,7 +36,7 @@ Do not merge the skills for computing a remainder and explaining a stopping deci
 
 ## M2 · Sample contrasting decisions early
 
-**Next · QA04–QA10.** Compare one change at a time. First change presentation order with the existing cases. Then revise weak alternatives and add content only where the current bank cannot express the contrast.
+**Local implementation · QA04–QA10 and QA12.** The [delivery order](learning-cards.md#early-contrasts) uses the current scored bank. The new [Garden club comparisons](problem-practice.md#optional-comparisons) are unscored. See [verification](quality-assurance.md#early-contrast-checks) and [compatibility](data-model.md#m2-delivery-and-saved-answers). Learner observation is still pending.
 
 | Target | Smallest useful change | Acceptance check |
 | --- | --- | --- |

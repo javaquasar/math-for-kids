@@ -97,3 +97,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.prediction-tray {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contrast-task .study-copy,
+.contrast-body .wb-field,
+.contrast-body .wb-input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contrast-body .wb-button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
