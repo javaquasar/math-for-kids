@@ -12,7 +12,7 @@ const tickets = [
 
 const copy = {
   en: {
-    question: "One class has {a} tickets. Another has {b}. Which classes can put all their tickets into packs of three? Choose the answer with its reason.",
+    question: "One class has {a} tickets. Another has {b}. For each class, decide if all its tickets can go into packs of three. Choose the answer with its reason.",
     clue: "Add the digits of each number. Can you group each result in threes?",
     both: "Both. Adding the digits gives a multiple of 3 each time.",
     neither: "Neither. Adding the digits gives no multiple of 3 in either case.",
@@ -20,7 +20,7 @@ const copy = {
     right: "Only {b}. Its digits add to a multiple of 3, but the digits of {a} do not.",
   },
   uk: {
-    question: "У першому класі квитків — {a}, у другому — {b}. У якому класі можна розкласти всі квитки в пачки по три? Вибери відповідь із поясненням.",
+    question: "У першому класі квитків — {a}, у другому — {b}. Для кожного класу виріши, чи можна розкласти всі його квитки в пачки по три. Вибери відповідь із поясненням.",
     clue: "Додай цифри кожного числа. Чи можна кожен результат поділити на трійки?",
     both: "В обох. Якщо додати цифри, обидва результати кратні 3.",
     neither: "У жодному. Якщо додати цифри, жоден результат не кратний 3.",
@@ -28,7 +28,7 @@ const copy = {
     right: "Лише там, де квитків {b}. Тільки для цього числа додавання цифр дає число, кратне 3.",
   },
   ru: {
-    question: "В первом классе билетов — {a}, во втором — {b}. В каком классе можно разложить все билеты в пачки по три? Выбери ответ с объяснением.",
+    question: "В первом классе билетов — {a}, во втором — {b}. Для каждого класса реши, можно ли разложить все его билеты в пачки по три. Выбери ответ с объяснением.",
     clue: "Сложи цифры каждого числа. Можно ли каждый результат разбить на тройки?",
     both: "В обоих. Если сложить цифры, оба результата кратны 3.",
     neither: "Ни в одном. Если сложить цифры, ни один результат не кратен 3.",

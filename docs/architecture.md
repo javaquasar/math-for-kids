@@ -111,7 +111,7 @@ Apply [card visibility](interactive-models.md#card-visibility) to the question, 
 | C12 | A numeral and its unfinished addition, including zero | The child can add all the digits. |
 | C15 | A numeral, the addition and its result | The child can name the result in the study language. A term error leaves C12 unchanged. |
 
-C01 and C08 check recognition. C06, C11 and C15 check recall. Keep these five skills specific to the study language. Compare a typed term with [reviewed local forms](learning-cards.md#response-rules) after trimming, collapsing repeated spaces and ignoring case. Preserve spelling distinctions. A new picture counts as fresh only when it represents a different [equivalence group](data-model.md#learner-records).
+C01 and C08 check recognition. C06, C11 and C15 check recall. Keep these five skills specific to the study language. The Learning Engine checks for a word before the UI requests a solution. A blank or a numeral gets a local format reminder without an attempt, disclosure or scheduling change. Compare the response with [reviewed local forms](learning-cards.md#response-rules) after trimming, collapsing whitespace, ignoring case and allowing one final full stop. Preserve spelling distinctions. A new picture counts as fresh only when it represents a different [equivalence group](data-model.md#learner-records).
 
 ### Reusable cards and models
 

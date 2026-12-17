@@ -1,3 +1,4 @@
+import { canUpgradePractice, practiceRevision } from "./learning/practice-revisions";
 import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
 import { currentDelivery, hintTerms, nextPracticeCase, practiceEntry, reviewCase, type PracticeDelivery } from "./review-catalog";
 import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
@@ -122,21 +123,28 @@ function compatible(book: Book, cards: CardInfo[]) {
       if (drafts && (!locale || !["en", "uk", "ru"].includes(locale) || index !== String(run.index))) continue;
       if (run.revision === card.revision) {
         restored[key] = run;
-      } else if (id === "C11" && card.method === "term" && run.revision === 1 && card.revision === 2) {
-        // The accepted word and its scope are unchanged. Reload the revised clue on request.
-        const changed = ["C11-A", "C11-C", "C11-E"].includes(run.identity) && (!drafts || locale === "en");
-        restored[key] = { ...run, revision: 2, ...(changed ? { clue: undefined, clueOpen: false } : {}) };
-      } else if (run.revision === 1 && card.revision === 2 && card.method === "choice" &&
-          ((id === "C01" && ["", "plates", "loose"].includes(run.draft.choice)) ||
-            (id === "C09" && ["", "p", "q"].includes(run.draft.choice)))) {
-        // Presentation changed, while the response IDs and worked result are still the same.
-        restored[key] = { ...run, revision: 2 };
-      } else if (id === "C07" && card.method === "choice" && run.revision === 1 && card.revision === 2 &&
-          ["", "yes", "no"].includes(run.draft.choice)) {
-        // W14 stored the decision by ID. Keep the evidence, but reopen F's revised hint on demand.
-        const refreshClue = run.identity === "C07-F" ? { clue: undefined, clueOpen: false } : {};
-        restored[key] = { ...run, ...refreshClue, revision: 2 };
+        continue;
       }
+      const revision = practiceRevision(id);
+      if (!revision || card.method !== revision.method || !canUpgradePractice(id, run.revision, card.revision) ||
+          (revision.choices && run.draft.choice && !revision.choices.includes(run.draft.choice))) continue;
+
+      const sharing = run.identity === "C05-B";
+      const enCache = !drafts || locale === "en";
+      const caseId = card.cases[run.index].caseId;
+      // C, E and all three contrast cases (G–I) reuse A's clue.
+      const fitClue = id === "C10" && (enCache || ["A", "C", "E", "G", "H", "I"].includes(caseId));
+      const fitSolution = id === "C10" && caseId !== "H" && (caseId !== "B" || enCache);
+      const oldFactorClue = id === "C11" && run.revision === 1 && enCache &&
+        ["C11-A", "C11-C", "C11-E"].includes(run.identity);
+      const digitSumClue = id === "C15" && ["A", "C", "E"].includes(caseId);
+      const clueChanged = sharing || fitClue || oldFactorClue || run.identity === "C07-F" || digitSumClue;
+      restored[key] = {
+        ...run,
+        revision: card.revision,
+        ...(clueChanged ? { clue: undefined, clueOpen: false } : {}),
+        ...(sharing || fitSolution ? { solution: undefined } : {}),
+      };
     }
     return restored;
   }

@@ -23,7 +23,7 @@ const freshCases: FreshCase[] = [
   { id: "C10", question: "Will 20 tiles fit a 4 × 5 frame exactly?", firstExplanation: "One of the 19 tiles stays outside", text: ["Product", "20"], choice: "Yes" },
   { id: "C11", question: "What is the maths word for one of the numbers multiplied to make this total?", firstExplanation: "Both 2 and 5 are factors of 10.", text: ["Your word", "factor"] },
   { id: "C12", question: "What do the digits of 407 add up to?", firstExplanation: "Start with 2. Adding 0 keeps it at 2.", text: ["Your answer", "11"] },
-  { id: "C13", next: "G", question: "One class has 342 tickets. Another has 372. Which classes can put all their tickets into packs of three? Choose the answer with its reason.", firstExplanation: "The sums are 6 and 7.", choice: "Both. Adding the digits gives a multiple of 3 each time." },
+  { id: "C13", next: "G", question: "One class has 342 tickets. Another has 372. For each class, decide if all its tickets can go into packs of three. Choose the answer with its reason.", firstExplanation: "The sums are 6 and 7.", choice: "Both. Adding the digits gives a multiple of 3 each time." },
   { id: "C14", question: "Leo says neither number divides evenly by 3 because both end in 1. Is he right?", firstExplanation: "The last digit alone cannot decide it.", choice: "No. Only the digits of 201 add to a multiple of 3." },
   { id: "C15", question: "What is the maths name for the result shown here?", firstExplanation: "The digit sum of 401 is 5.", text: ["Your word", "digit sum"] },
 ];
@@ -96,16 +96,38 @@ for (const fresh of freshCases) {
     // A different picture still asks for the word just shown in the explanation.
     const recall = ["C06", "C11", "C15"].includes(fresh.id);
     await expect(heading(page, recall ? "You got it with help!" : "You got it!")).toBeVisible();
+    if (fresh.id === "C05") {
+      await expect(page.getByText("Three full rounds use all 12 oranges. Each plate has three oranges, and none are left outside, so the answer is 0.",
+        { exact: true })).toBeVisible();
+    }
     await expect(another).toBeVisible();
   });
 }
+
+test("C05 exact-sharing clue describes another full round without supplying zero", async ({ page }) => {
+  await page.goto("review/C05/");
+  const field = page.getByRole("textbox", { name: "Oranges left", exact: true });
+  await field.fill("3");
+  await button(page, "Check").press("Enter");
+  await expect(heading(page, "You got it!")).toBeVisible();
+  await button(page, "Try another").press("Enter");
+  await expect(heading(page, "Share 12 oranges equally among 4 plates. How many are left?")).toBeVisible();
+  await button(page, "Get a hint").press("Enter");
+  await expect(field).toHaveAccessibleDescription("Give one orange to each plate in every full round. Can you use every orange?");
+  await expect(field).toHaveValue("");
+  await expect(page.getByTestId("division-equation")).toHaveCount(0);
+  await field.fill("0");
+  await button(page, "Check").press("Enter");
+  await expect(heading(page, "You got it with help!")).toBeVisible();
+});
 
 test("C10 restores the draft and keyboard focus after consulting Arrays from its hint", async ({ page }) => {
   const card = "review/C10/";
   await page.goto(card);
   const product = page.getByRole("textbox", { name: "Product", exact: true });
   const no = page.getByRole("radio", { name: "No", exact: true });
-  const clue = "Multiply the rows by the places in one row. Compare that number with your supply.";
+  const clue = "Multiply the rows by the places in one row. Compare that number with your supply. An exact fit leaves no empty places and no spare tiles.";
+  await expect(page.getByRole("group", { name: "Does it fit exactly? Every place must have one tile, and none may be left over.", exact: true })).toBeVisible();
   await product.fill("18");
   await no.press("Space");
   await expect(no).toBeChecked();

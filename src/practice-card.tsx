@@ -10,6 +10,7 @@ import { distribute, emptyBoard } from "./math/division";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { readStep } from "./content/read-step";
+import { canUpgradePractice } from "./learning/practice-revisions";
 import { validateDraft, type Draft } from "./learning/practice";
 import { caseAssistance, matchesWorkedScenes, recordExposure, recordWorkedResult, studyClock } from "./learning/review";
 import { PageLink } from "./navigation";
@@ -220,7 +221,8 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
       ? { instruction: models.digits.mark, labels: [...prompt.scenes[0].numeral] } : null;
   const last = run.attempts.at(-1);
   const confirmed = sharedFeedback && last?.equivalenceId === item.equivalenceId && last.locale === card.locale &&
-    last.revision === card.revision ? events[last.eventId]?.outcome : undefined;
+    (last.revision === card.revision || canUpgradePractice(card.id, last.revision, card.revision))
+    ? events[last.eventId]?.outcome : undefined;
   const outcome = run.outcome && (confirmed ?? run.outcome);
   const solved = outcome && outcome !== "miss";
   const scenes = result?.scenes ?? prompt.scenes;

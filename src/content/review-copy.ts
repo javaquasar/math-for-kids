@@ -68,20 +68,15 @@ const rows = {
     "{left} × {right} = {total}. Тому {left} — множник числа {total}, а {total} кратне {left}.",
     "{left} × {right} = {total}. Поэтому {left} — множитель числа {total}, а {total} кратно {left}.",
   ],
-  C10: [
-    "There are {rows} × {columns} = {product} places and {supply} tiles. Subtract the places to see how many tiles stay outside. {supply} − {product} = {spare}.",
-    "Місць у рамці — {rows} × {columns} = {product}, плиток — {supply}. Плиток поза рамкою — {spare}.",
-    "Мест в рамке — {rows} × {columns} = {product}, плиток — {supply}. Плиток вне рамки — {spare}.",
-  ],
   frameCapacity: [
     "There are {rows} × {columns} = {product} places and {supply} tiles.",
     "Місць у рамці — {rows} × {columns} = {product}, плиток — {supply}.",
     "Мест в рамке — {rows} × {columns} = {product}, плиток — {supply}.",
   ],
   frameShortage: [
-    "One place stays empty. {product} − {supply} = 1.",
-    "Одне місце залишається порожнім. {product} − {supply} = 1.",
-    "Одно место остаётся пустым. {product} − {supply} = 1.",
+    "One place stays empty. No tiles are left outside. {product} − {supply} = 1.",
+    "Одне місце залишається порожнім. Поза рамкою плиток немає. {product} − {supply} = 1.",
+    "Одно место остаётся пустым. За рамкой плиток нет. {product} − {supply} = 1.",
   ],
   frameExact: [
     "Every place has one tile, and no tiles are left outside.",
@@ -89,9 +84,9 @@ const rows = {
     "На каждом месте есть плитка. За рамкой плиток нет.",
   ],
   frameSpare: [
-    "One tile stays outside. {supply} − {product} = 1.",
-    "Одна плитка залишається поза рамкою. {supply} − {product} = 1.",
-    "Одна плитка остаётся за рамкой. {supply} − {product} = 1.",
+    "Every place has one tile. One tile stays outside. {supply} − {product} = 1.",
+    "На кожному місці є плитка. Одна плитка залишається поза рамкою. {supply} − {product} = 1.",
+    "На каждом месте есть плитка. Одна плитка остаётся за рамкой. {supply} − {product} = 1.",
   ],
   C11: [
     "Each number multiplied is a {term}. Here {rows} and {columns} multiply to make {total}.",

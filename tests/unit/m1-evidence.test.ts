@@ -297,3 +297,27 @@ describe("worked totals and multiplication facts", () => {
     expect(caseAssistance(restoreWorkedResults(review, slices(stale)), target).fresh).toBe(true);
   });
 });
+
+
+it("restores C05 and C11 calculations across approved revisions with the exact archived worked view", () => {
+  for (const [id, sourceId, previous, proofRevision, targetId, targetCase] of [
+    ["C05", "C", 1, 2, "C03", "B"],
+    ["C11", "C", 2, 1, "C10", "H"],
+  ] as const) {
+    const source = card(id, sourceId, "uk");
+    const target = card(targetId, targetCase, "ru");
+    const { workbook } = edition("uk");
+    const practice = workbook.inventory.cards.find(value => value.id === id)!;
+    const index = practice.cases.findIndex(value => value.caseId === sourceId);
+    const solution = JSON.parse(publication.steps[practice.cases[index].solution.path]);
+    const run = { revision: previous, check: source.checkId, identity: source.equivalenceId, index,
+      phase: "explanation", exposed: true, solution };
+    const record = recordExposure(emptyReview(), { case: { ...source, revision: proofRevision }, clock, exposed: true });
+    const restore = (draft: unknown, locale = "uk") => restoreWorkedResults(record,
+      { practice: { drafts: { [`${locale}/${id}/${index}`]: draft } } });
+    expect(caseAssistance(restore(run), target).exposed).toBe(true);
+    expect(caseAssistance(restore({ ...run, revision: 0 }), target).fresh).toBe(true);
+    expect(caseAssistance(restore({ ...run, revision: 4 }), target).fresh).toBe(true);
+    if (id === "C11") expect(caseAssistance(restore(run, "ru"), target).fresh).toBe(true);
+  }
+});

@@ -4,15 +4,15 @@ import { heading } from "./c04-fixture";
 const oldClue = "Think of the name of a number that divides the total exactly.";
 const revisedClue = "Count the rows and the tiles in one row. What do we call each of the two numbers we multiply?";
 
-async function seedOldEnglishDraft(page: Page) {
+async function seedOldEnglishDraft(page: Page, revision: 1 | 2 = 1) {
   await page.goto("revision.txt");
-  await page.evaluate(clue => new Promise<void>((resolve, reject) => {
+  await page.evaluate(({ clue, revision }) => new Promise<void>((resolve, reject) => {
     localStorage.setItem("math-for-kids.language", "en");
     const open = indexedDB.open("math-for-kids", 10);
     open.onupgradeneeded = () => {
       const db = open.result;
       const run = {
-        index: 0, revision: 1, check: "C11-check", identity: "C11-A", deliveryVersion: 2,
+        index: 0, revision, check: "C11-check", identity: "C11-A", deliveryVersion: 2,
         phase: "prompt", draft: { text: "fact", choice: "", first: "", second: "" }, attempts: [],
         marks: [], helped: true, hinted: true, exposed: false, clueOpen: true, clue, replay: false,
       };
@@ -24,7 +24,7 @@ async function seedOldEnglishDraft(page: Page) {
     };
     open.onerror = () => reject(open.error);
     open.onsuccess = () => { open.result.close(); resolve(); };
-  }), oldClue);
+  }), { clue: revision === 1 ? oldClue : revisedClue, revision });
   await page.goto("review/C11/");
 }
 
@@ -69,6 +69,17 @@ test("C11 refreshes a cached clue using the multiplication roles without supplyi
   await expect(field).toHaveAccessibleDescription(revisedClue);
   await expect(page.getByText(oldClue, { exact: true })).toHaveCount(0);
   expect(await page.getByRole("main").ariaSnapshot()).not.toMatch(/\bfactors?\b/i);
+});
+
+test("C11 keeps revision-two working and its unchanged multiplication clue open", async ({ page }) => {
+  await seedOldEnglishDraft(page, 2);
+  const field = page.getByRole("textbox", { name: "Your word", exact: true });
+  await expect(field).toHaveValue("fact");
+  await expect(page.locator("#hint")).toHaveAttribute("aria-expanded", "true");
+  await expect(field).toHaveAccessibleDescription(revisedClue);
+  await field.fill("factor");
+  await button(page, "Check").press("Enter");
+  await expect(heading(page, "You got it with help!")).toBeVisible();
 });
 
 const editions = {

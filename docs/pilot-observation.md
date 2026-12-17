@@ -52,15 +52,17 @@ Compare word recall only within the same language. Record whether a term was sho
 
 ## Record separately for each visit
 
+For M3, use three separate occasions in the same language. After a sharing attempt, ask how the child decided to stop. Later, on a fresh sharing case with some objects left outside, ask “Can you show me what you counted?” At a genuine return, use a different picture and ask “What do we call the number of objects left outside the groups?” before any clue. If the word appeared or was spoken as a cue, mark recall as supported. Skip any occasion that does not arise.
+
 Repeat this block for each skill and case observed. Use the activity's own prompt. Record the outcome and support for each task separately. Leave skills that were never attempted **unobserved**. A correct number alone gives no evidence about the name or reason.
 
 Visit ____ · Language ____ · Skill and case ____ · Freshness ____ · Time since last relevant cue ____
 
-| Task | Outcome and status | App or adult help, including exposed answers |
-| --- | --- | --- |
-| Find the quantity | ____ | ____ |
-| Recall its name | ____ | ____ |
-| Explain the rule or decision | ____ | ____ |
+| Task | Occasion and case | Outcome and status | App or adult help, including exposed answers |
+| --- | --- | --- | --- |
+| Find the quantity | ____ | ____ | ____ |
+| Recall its name | ____ | ____ | ____ |
+| Explain the rule or decision | ____ | ____ | ____ |
 
 ## Findings and retest
 

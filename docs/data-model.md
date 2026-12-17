@@ -160,7 +160,7 @@ Exercise upgrades using **synthetic schema 1** records, including a pending subm
 
 ## Practice edition upgrade
 
-The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. C01, C07, C09 and C11 use revision 2. For C07 the claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
+The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. By M2, C01, C07, C09 and C11 had reached revision 2. See [M3 compatibility](#m3-compatibility) for the current revisions. For C07 the claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
 
 Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/review-catalog.ts) is independent of those indices. A W14 run already at C or D finishes that part in the old order. A retry or language switch retains its place. Only the matching locale restores the selected option.
 
@@ -179,6 +179,14 @@ C01 changes region placement and C09 changes the wording of alternatives. For ma
 Store optional comparison work by active edition. Keep the lesson, C04 and P02 sharing views separate. A previous single prediction cannot supply two decisions, so start a new sharing view without interpreting the old choice. Retain the child's C14 reason and P03 tray draft across a return. Keep model exposure separate from scored evidence. No database or scheduling version change is required.
 
 Append C10 G–I and C13 G–J after the existing canonical cases. Each addition has its own equivalence group shared across reviewed translations. Keep all earlier case indices and decisions, including the C07 compatibility rule above. P03 A and B still reuse `C10-A` and `C10-B` respectively. A new picture, a changed clue or a different delivery route cannot make an exposed case fresh.
+
+### M3 compatibility
+
+C05, C10, C13 and C15 move from revision 1 to 2. C11 moves from revision 1 or 2 to 3. C06 stays at 1. Its format reminder and optional final full stop are part of the shared [term check](learning-cards.md#response-rules). Accepted word lists, semantic IDs, delivery order, database schema and intervals stay the same. Apply the new rules to future inputs only.
+
+Use the [reviewed revision paths](../src/learning/practice-revisions.ts) to resume the same case and check. Preserve the active seat, delivery version, working, language-specific drafts, assistance, exposure and due dates. Keep original event IDs and revisions on submitted and pending decisions. Continue to honor an earlier confirmed outcome and any [worked result](spaced-repetition.md#worked-results-and-lab-entry) from a compatible revision. Never award fresh credit for an already disclosed result.
+
+The [practice session](../src/practice-session.tsx) discards superseded cached clues and explanations. Request a revised clue on demand. Reload an affected C05 B or C10 explanation when restoring feedback without grading again. Use the current prompt for C13 and the current label for C11. A changed label cannot merge term histories across languages.
 
 ## Learner records
 

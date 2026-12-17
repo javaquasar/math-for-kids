@@ -56,7 +56,8 @@ export function validateInventory(value: unknown) {
   for (const [i, card] of data.cards.entries()) {
     const { id, lesson, pattern, skill, method, links, cases } = card;
     expectSame([id, lesson, pattern, skill, method, links], targets[i], "Card binding " + targets[i][0]);
-    expectSame(card.revision ?? data.revision, ["C01", "C07", "C09", "C11"].includes(id) ? 2 : 1, id + " activity revision");
+    const revision = id === "C11" ? 3 : ["C01", "C05", "C07", "C09", "C10", "C13", "C15"].includes(id) ? 2 : 1;
+    expectSame(card.revision ?? data.revision, revision, id + " activity revision");
     // The pinned Sharing release owns C04, including the two ordered SVG uses.
     expectSame(cases.map(item => item.id), id === "C04" ? [] : ["A", "B"], id + " cases");
     if (cases.length && JSON.stringify(cases[0].scenes) === JSON.stringify(cases[1].scenes)) {

@@ -46,36 +46,25 @@ test.each(["", "  ", "-1", "+0", "0.5", "1e2", "0x2", "1 2", "9007199254740992"]
   },
 );
 
-test("term matching folds whitespace and case while preserving spelling and punctuation", () => {
+test("term matching accepts one final full stop and preserves internal spelling and punctuation", () => {
   const input = submission("term", sharingPrompt, ["amount outside", "loose amount"], { text: "  AMOUNT\t  outside " },
     { cardId: "C06" });
   const result = grade(input);
   expect(result?.attempt).toMatchObject({ cardId: "C06", method: "term", scope: "language", locale: "en", outcome: "independent" });
   expect(result?.attempt).not.toHaveProperty("draft");
   expect(JSON.stringify(result)).not.toMatch(/outside|loose amount/i);
-  for (const text of ["amount outside.", "amoúnt outside", "a different form"]) {
+  for (const text of ["   AMOUNT    outside. ", "loose amount.", "loose amount ."]) {
+    expect(grade({ ...input, draft: { ...emptyDraft, text } })?.attempt.outcome).toBe("independent");
+  }
+  for (const text of ["amount outside..", "amount. outside", "amount outside!", "amoúnt outside", "a different form"]) {
     expect(grade({ ...input, draft: { ...emptyDraft, text } })?.attempt.outcome).toBe("miss");
   }
 });
 
-test("only the shown arithmetic in C15 warrants a numeral-instead-of-term cue", () => {
-  const c15 = submission("term", {
-    question: "What do we call the result?", choices: [], scenes: [{ kind: "digits", numeral: "203", sum: 5 }],
-  }, ["digit sum", "sum of the digits"], { text: " 5 " }, { cardId: "C15" });
-  expect(validateDraft(c15.method, c15.draft, c15.prompt)).toEqual({
-    field: "text", message: "The number is shown. What is its name?",
-  });
-  expect(grade(c15)).toBeNull();
-  const c06 = submission("term", sharingPrompt, ["remainder"], { text: "5" }, { cardId: "C06" });
-  const c11 = submission("term", {
-    question: "What do we call one number in this multiplication?", choices: [],
-    scenes: [{ kind: "array", rows: 3, columns: 4, spare: 0, side: true }],
-  }, ["factor"], { text: "4" }, { cardId: "C11" });
-  for (const input of [c06, c11]) {
-    expect(validateDraft(input.method, input.draft, input.prompt)).toBeNull();
-    expect(grade(input)).toMatchObject({ attempt: { outcome: "miss" } });
-    expect(grade(input)).not.toHaveProperty("feedback");
-  }
+test("the optional final period cannot replace an apostrophe or fix an unrelated word", () => {
+  const input = submission("term", sharingPrompt, ["об’єкт"], { text: "ОБ’ЄКТ." }, { locale: "uk" });
+  expect(grade(input)?.attempt.outcome).toBe("independent");
+  expect(grade({ ...input, draft: { ...emptyDraft, text: "обєкт." } })?.attempt.outcome).toBe("miss");
 });
 
 test("checks exact choice IDs and rejects invalid or unavailable options", () => {

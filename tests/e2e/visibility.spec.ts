@@ -23,7 +23,7 @@ const cards: CardVisibility[] = [
   { id: "C12", clue: "Trace the digits from left to right.", reason: "Add 3 to get 5.", given: /2\s*(?:plus|\+)\s*0\s*(?:plus|\+)\s*3/i, hidden: /(?:=|equals|sum is)\s*(?:5|five)\b/i },
   { id: "C13", clue: "Add the digits in each number.", reason: "The sums are 6 and 7.", hidden: /\b(?:6|7|six|seven)\b/i },
   { id: "C14", clue: "Keep the last digit the same.", reason: "The last digit alone cannot decide it.", hidden: /\b(?:6|7|six|seven)\b/i },
-  { id: "C15", clue: "The first word names one symbol in a number.", reason: "The digit sum of 401 is 5.", given: /4\s*(?:plus|\+)\s*0\s*(?:plus|\+)\s*1\s*(?:equals|=)\s*5/i, hidden: /\b(?:digit[\s-]+sums?|sum of (?:the )?digits)\b/i },
+  { id: "C15", clue: "Look at the plus signs. What is being added to get the result?", reason: "The digit sum of 401 is 5.", given: /4\s*(?:plus|\+)\s*0\s*(?:plus|\+)\s*1\s*(?:equals|=)\s*5/i, hidden: /\b(?:digit[\s-]+sums?|sum of (?:the )?digits)\b/i },
 ];
 
 async function expectConcealed(main: Locator, card: CardVisibility) {

@@ -1,3 +1,4 @@
+import { canUpgradePractice } from "./practice-revisions";
 import { hasRecordedExposure, matchesWorkedScenes, recordWorkedResult, restoreProblemComparisons, reviewedWorkedCase, type ReviewLocale, type ReviewState } from "./review";
 
 function fields(value: unknown): Record<string, unknown> {
@@ -29,9 +30,8 @@ export function restoreWorkedResults(state: ReviewState, slices: Readonly<Record
     const item = reviewedWorkedCase(identity, locale);
     const solution = fields(run.solution);
     // The reviewed wording and layout revisions preserve the values in worked views.
-    const earlier = run.revision === 1 && item.revision === 2;
-    const saved = earlier ? { ...item, revision: 1 } : item;
-    if (!hasRecordedExposure(state, saved) || run.revision !== saved.revision || run.check !== item.checkId || run.identity !== identity ||
+    if (run.revision !== item.revision && !canUpgradePractice(cardId, run.revision, item.revision)) continue;
+    if (!hasRecordedExposure(state, item) || run.check !== item.checkId || run.identity !== identity ||
       solution.checkId !== item.checkId || solution.skillId !== item.skillId || solution.scope !== item.scope ||
       !Array.isArray(solution.scenes) || !solution.scenes.length || !matchesWorkedScenes(identity, solution.scenes)) continue;
     review = recordWorkedResult(review, { case: item, clock: { instant: "" } });

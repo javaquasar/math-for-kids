@@ -1,3 +1,5 @@
+import { canUpgradePractice, practiceRevision } from "./practice-revisions";
+
 export const reviewPolicy = {
   version: 1,
   roundSize: 6,
@@ -273,21 +275,18 @@ export function matchesWorkedScenes(identity: string, scenes: readonly unknown[]
   return scene.spare === array.spare && scene.rows === array.rows && scene.columns === array.columns;
 }
 
-const wordingRevisionScopes: Partial<Record<string, ReviewCase["scope"]>> = {
-  C01: "language", C07: "mathematics", C09: "mathematics", C11: "language",
-};
-
 // Identities of the reviewed revision used by live and recovered worked views.
 export function reviewedWorkedCase(identity: string, locale: ReviewLocale): ReviewCase {
   const [cardId, caseId] = identity.split("-");
   const activityKind = cardId.startsWith("P") ? "problem" : undefined;
   const skillId = cardId === "P01" ? reviewSkills.C05 : cardId === "P02" ? reviewSkills.C04 :
     reviewSkills[cardId as keyof typeof reviewSkills];
-  const revision = wordingRevisionScopes[cardId] ? 2 : 1;
-  const term = ["C01", "C06", "C08", "C11"].includes(cardId);
-  const topic = ["C07", "C08", "C09", "C10", "C11"].includes(cardId) ? "arrays" : "sharing";
-  return { cardId, caseId, locale, revision, checkId: cardId === "C04" ? "can-stop" : cardId + "-check",
-    equivalenceId: identity, skillId, scope: term ? "language" : "mathematics",
+  const revision = practiceRevision(cardId);
+  const scope = revision?.scope ?? (["C06", "C08"].includes(cardId) ? "language" : "mathematics");
+  const topic = ["C07", "C08", "C09", "C10", "C11"].includes(cardId) ? "arrays" :
+    ["C12", "C13", "C14", "C15"].includes(cardId) ? "digits" : "sharing";
+  return { cardId, caseId, locale, revision: revision?.current ?? 1, checkId: cardId === "C04" ? "can-stop" : cardId + "-check",
+    equivalenceId: identity, skillId, scope,
     topic, available: true, activityKind };
 }
 
@@ -306,7 +305,10 @@ export function recordWorkedResult(state: ReviewState, input: { case: ReviewCase
 
 export function hasRecordedExposure(state: ReviewState, item: ReviewCase) {
   const evidence = caseEvidence(state, item);
-  return evidence.exposed && evidence.revision === item.revision && evidence.checkId === item.checkId;
+  // A verified saved display can outlive a compatible revision of its evidence entry.
+  return evidence.exposed && evidence.checkId === item.checkId && (evidence.revision === item.revision ||
+    canUpgradePractice(item.cardId, evidence.revision, item.revision) ||
+    canUpgradePractice(item.cardId, item.revision, evidence.revision));
 }
 
 export function restoreProblemComparisons(state: ReviewState) {
@@ -420,11 +422,12 @@ function compareCases(left: ReviewCase, right: ReviewCase) {
 
 function sameCase(left: ReviewCase, right: ReviewCase) {
   // Wording and layout changes keep the same response, skill and equivalence group.
-  const revisedClaims = left.revision === 1 && right.revision === 2 &&
-    left.scope === wordingRevisionScopes[left.cardId] &&
+  const revisedClaims = canUpgradePractice(left.cardId, left.revision, right.revision) &&
+    left.scope === practiceRevision(left.cardId)?.scope &&
     left.skillId === reviewSkills[left.cardId as keyof typeof reviewSkills] &&
     left.checkId === left.cardId + "-check" && left.equivalenceId === left.cardId + "-" + left.caseId;
-  return left.cardId === right.cardId && (left.revision === right.revision || revisedClaims) && left.checkId === right.checkId &&
+  return left.cardId === right.cardId && left.activityKind === right.activityKind &&
+    (left.revision === right.revision || revisedClaims) && left.checkId === right.checkId &&
     left.caseId === right.caseId && left.equivalenceId === right.equivalenceId && left.locale === right.locale &&
     historyKey(left) === historyKey(right);
 }

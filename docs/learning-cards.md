@@ -109,8 +109,8 @@ In B, three loose oranges exactly fill a round. The empty loop and the final zer
 
 **C15 · VocabularyCard.** The arithmetic is visible because this card asks for the name of the result. In C12 the same illustration must hide the result because the child computes it. This difference is the reason to review artwork in the context of a particular check.
 
-- **Clue** — “The first word names one symbol in a number.” Author a suitable clue within each language. Never assume the answer has the same number of words in all three languages.
-- **Explanation** — Give the term, a short definition and a sentence using the pictured number. If the child enters “5”, acknowledge that the value is shown and ask for its name. Keep the arithmetic history unchanged.
+- **Clue** — “Look at the plus signs. What is being added to get the result?” Point to the operation. Leave the length and order of the phrase open in every language.
+- **Explanation** — Give the term, a short definition and a sentence using the pictured number. If the child enters “5”, ask for a word or phrase before loading the explanation. Keep the arithmetic history unchanged.
 - **Later review** — Use another numeral and the same language. Hide answer-bearing text in the title, field suggestions, image, caption, speech output and glossary preview.
 
 ## Check inventory
@@ -269,7 +269,7 @@ flowchart TD
 
 - **Choice or region** — Store the selected option by stable ID. A tap on an illustrated region and its named keyboard alternative select the same option. Reordering choices or translating a label cannot change the correct ID.
 - **Whole number** — For these pilot cards, accept an unsigned decimal whole number after trimming surrounding spaces. Compare the numeric value, including zero. Ask for correction when the input is empty, fractional or unreadable. See [problem practice](problem-practice.md#checking-a-number) for the exact-count examples and combined decisions.
-- **Term** — Trim surrounding spaces, collapse repeated spaces and compare case-insensitively with reviewed forms for the current locale. Preserve spelling distinctions. Let authors list legitimate variants. Give a same-language retry cue for an unsupported answer. Never search another locale for an acceptable word.
+- **Term** — On C06, C11 and C15, keep a blank or a numeral in the field and request a word or phrase. Keep focus there. Do not fetch a solution, record a miss, add help or change the due date. Recognize decimal digits with optional spacing, a leading sign and up to one decimal point or comma. For words, trim, collapse whitespace and fold case in the selected language. Ignore one final `.` and any space before it. Match only a reviewed form for this case and language. Preserve spelling, apostrophes, internal and repeated punctuation. An unsupported word receives local feedback and counts as a miss.
 - **Reasoning** — Use a reviewed choice combining conclusion and reason, or a single compound check such as C10. Show partial feedback for a correct substep without granting a second skill. Use [the Stage 7 rubric](problem-practice.md#comparing-an-explanation) for open explanations and drawings.
 
 ### One language throughout
