@@ -43,7 +43,8 @@ test("a fresh due review updates C05 history and returns focus to its map row", 
   await openSharing(page);
   await row(page, "C05").press("Enter");
   await expect(page).toHaveURL(/\/progress\/skills\/s05\/$/);
-  await expect(page.getByText("Not tried yet", { exact: true })).toBeVisible();
+  await expect(heading(page, "Find how many are left")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Not tried yet", level: 2, exact: true })).toBeVisible();
   await expect(attempts(page)).toHaveCount(0);
 
   await page.goto("review/C05/");
