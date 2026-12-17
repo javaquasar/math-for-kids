@@ -1,6 +1,6 @@
 # W14 pilot readiness
 
-**17 December 2026 · Gather missing evidence before expanding the curriculum.** See the [current candidate](#stage-4-publication) and [Stage 5 decision](stage-5-evidence.md). The [public preview](https://javaquasar.github.io/math-for-kids/) is available. The [learner pilot](quality-assurance.md#pilot-review) remains open. Use the [two-visit observation sheet](pilot-observation.md) for private notes.
+**17 December 2026 · Gather missing evidence before expanding the curriculum.** See the [current M4 candidate and M5 review](m5-session-review.md) and the earlier [Stage 5 decision](stage-5-evidence.md). The [public preview](https://javaquasar.github.io/math-for-kids/) is available. The [learner pilot](quality-assurance.md#pilot-review) remains open. Use the [two-visit observation sheet](pilot-observation.md) for private notes.
 
 ## Candidate and delivery
 

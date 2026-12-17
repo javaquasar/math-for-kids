@@ -25,74 +25,92 @@
       <div class="visit-panel">
       <section id="visit-1" class="visit" aria-labelledby="visit-1-title">
         <h2 id="visit-1-title">Зустріч 1 · Перше знайомство</h2>
-        <p class="visit-intro">Створіть для дитини окремий профіль браузера. Запишіть мову й варіант завдання. Зазначте, коли дитина востаннє працювала з цією темою або отримала підказку.</p>
-        <p class="print-only">Замість імені вкажіть випадковий код. Записуйте, яку допомогу й коли надали. Зберігайте записи в себе, поза Git. Дитина може зупинитися будь-коли.</p>
+        <p class="visit-intro">Нехай дитина вибере мову й почне в новому профілі. Вона може зупинитися будь-коли. Наприкінці запишіть час останньої вправи або підказки з цієї теми.</p>
+        <p class="print-only">Вкажіть випадковий код, без імен і дослівних відповідей. Тримайте записи приватно, поза Git. Зазначте, хто допоміг, коли й що показав або сказав.</p>
+        <dl class="visit-context" id="visit-1-context">
+          <div><dt>Приватний код</dt><dd aria-hidden="true"></dd></div>
+          <div><dt>Версія сайту (SHA)</dt><dd aria-hidden="true"></dd></div>
+          <div><dt>Варіант і мова</dt><dd aria-hidden="true"></dd></div>
+        </dl>
         <article data-prompt data-visit="1" aria-labelledby="prompt-1-1">
           <p class="moment">Початок</p>
           <h3 id="prompt-1-1" class="prompt-question" tabindex="-1">З чого ти почнеш?</h3>
-          <p class="watch">Дочекайтеся першої дії. Зауважте, чи дитина знаходить урок самостійно.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch">Дочекайтеся першої дії. Зауважте, чи дитина сама знаходить урок і користується малюнком.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="1" aria-labelledby="prompt-1-2" hidden>
           <p class="moment">Розподіл</p>
           <h3 id="prompt-1-2" class="prompt-question" tabindex="-1">Як зрозуміти, чи вже час завершити розподіл?</h3>
-          <p class="watch">Після першої спроби розподілу окремо запишіть, як дитина пояснює рішення. Не називайте величину й не підказуйте наступний крок.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch" data-m4-option="sharing">Після першої спроби зауважте, які предмети дитина врахувала й чому вирішила зупинитися або продовжити. Порівняння способів розподілу — за її бажанням.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="1" aria-labelledby="prompt-1-3" hidden>
           <p class="moment">Пошук допомоги</p>
           <h3 id="prompt-1-3" class="prompt-question" tabindex="-1">Де можна пошукати допомогу?</h3>
-          <p class="watch">Запитайте після першої спроби. Зауважте, чи дитина може повернутися до тієї самої роботи. Запишіть, яку допомогу вона отримала.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch">Після спроби зазначте, чи дитина повернулася до роботи та яку допомогу отримала.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="1" aria-labelledby="prompt-1-4" hidden>
           <p class="moment">Нова задача</p>
           <h3 id="prompt-1-4" class="prompt-question" tabindex="-1">Як ти спробуєш розв’язати цю задачу?</h3>
-          <p class="watch">В іншій новій задачі на розподіл запитайте «Покажеш, що ти рахуєш?» Зауважте, на які предмети вказує дитина. Про назву запитайте іншим разом.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch">Якщо дитина хоче продовжити, дайте незнайомий приклад. Що вона рахує й чому?</p>
+          <ul class="watch-list">
+            <li data-m4-option="arrays"><strong>Ряди плиток.</strong> До переміщення плиток послухайте, як дитина визначає, чи залишиться порожнє місце або зайва плитка.</li>
+            <li data-m4-option="digits"><strong>Цифри.</strong> Візьміть два незнайомі числа. До показу варіантів вислухайте пояснення. Чи може дитина обґрунтувати перевірку подільності на 3 за сумою цифр?</li>
+          </ul>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="1" aria-labelledby="prompt-1-5" hidden>
           <p class="moment">Порівняння своєї роботи</p>
           <h3 id="prompt-1-5" class="prompt-question" tabindex="-1">Чому тобі підходить цей варіант?</h3>
-          <p class="watch">Послухайте, чи дитина розрізняє власну оцінку своєї роботи й перевірку відповіді застосунком.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch" data-m4-option="p02">У P02 треба пояснити, чи можливе ще одне коло й коли зупинитися. До порівняння перегляньте початкову роботу дитини на папері чи екрані. Скільки причин навела дитина? Самооцінку запишіть окремо.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
       </section>
       <section id="visit-2" class="visit" aria-labelledby="visit-2-title" hidden>
         <h2 id="visit-2-title">Зустріч 2 · Повернення після перерви</h2>
-        <p class="visit-intro">За можливості відкрийте той самий профіль. Не змінюйте дату на пристрої. Запишіть окремо, скільки часу минуло від першої зустрічі та від останньої вправи чи підказки з цієї теми. Якщо час невідомий, так і зазначте. Вкажіть, що змінилося і яку допомогу отримала дитина.</p>
-        <p class="print-only">Замість імені вкажіть випадковий код. Записуйте, яку допомогу й коли надали. Зберігайте записи в себе, поза Git. Дитина може зупинитися будь-коли.</p>
+        <p class="visit-intro">За можливості відкрийте той самий профіль тією самою мовою. Не змінюйте час на пристрої. Запишіть, які вправи, допомога чи зміни були відтоді.</p>
+        <p class="print-only">Вкажіть випадковий код, без імен і дослівних відповідей. Тримайте записи приватно, поза Git. Зазначте, хто допоміг, коли й що показав або сказав.</p>
+        <dl class="visit-context" id="visit-2-context">
+          <div><dt>Приватний код</dt><dd aria-hidden="true"></dd></div>
+          <div><dt>Версія сайту (SHA)</dt><dd aria-hidden="true"></dd></div>
+          <div><dt>Варіант і мова</dt><dd aria-hidden="true"></dd></div>
+        </dl>
+        <dl class="return-intervals" id="return-intervals">
+          <div data-interval="visit"><dt>Від першої зустрічі</dt><dd><span class="interval-blank" aria-hidden="true"></span> години, дні або «невідомо»</dd></div>
+          <div data-interval="cue"><dt>Від останньої вправи або підказки з цієї теми</dt><dd><span class="interval-blank" aria-hidden="true"></span> години, дні або «невідомо»</dd></div>
+        </dl>
         <article data-prompt data-visit="2" aria-labelledby="prompt-2-1" hidden>
           <p class="moment">Повернення</p>
           <h3 id="prompt-2-1" class="prompt-question" tabindex="-1">Що ти хочеш повторити далі?</h3>
-          <p class="watch">Зверніть увагу на вибір дитини. Якщо повторювати ще зарано, пропустіть перевірку й позначте, що ви її не спостерігали.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch" data-no-due>Спостерігайте за завданням, яке дитина справді відкрила для повторення. Якщо час повторення ще не настав, пропустіть повторення й позначте, що ви його не спостерігали.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="2" aria-labelledby="prompt-2-2" hidden>
           <p class="moment">Новий приклад для повторення</p>
           <h3 id="prompt-2-2" class="prompt-question" tabindex="-1">Як ти спробуєш розв’язати цей новий приклад?</h3>
-          <p class="watch">Виберіть новий малюнок тією самою мовою. До підказки запитайте «Як у математиці називають кількість предметів, що залишилися поза групами?» Запишіть результат окремо. Якщо підказка містила слово на екрані чи вголос, позначте відповідь як отриману з допомогою.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch" data-c06-gate>Лише якщо настав час повторити C06 і є новий варіант тією самою мовою, придатний для самостійної перевірки, поставте запитання з картки про назву кількості предметів поза групами замість запитання вище. Зробіть це до будь-якої підказки. Якщо слово з’явилося на екрані або прозвучало, позначте пригадування як відповідь із допомогою. Кількість, назву й обґрунтування запишіть окремо.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
         <article data-prompt data-visit="2" aria-labelledby="prompt-2-3" hidden>
           <p class="moment">Після повторення</p>
           <h3 id="prompt-2-3" class="prompt-question" tabindex="-1">Що тут змінилося?</h3>
-          <p class="watch">Зауважте, чи дитина може назвати навичку, в якій відбулася зміна, і визначити, коли до неї повернутися.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <p class="watch" data-confirmed-result>Запитайте лише після підтвердженого результату. Зауважте, чи дитина може назвати навичку, щодо якої щось змінилося, і сказати, коли повернутися до неї.</p>
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
@@ -100,7 +118,7 @@
           <p class="moment">Завершення</p>
           <h3 id="prompt-2-4" class="prompt-question" tabindex="-1">На чому ти хочеш зупинитися сьогодні?</h3>
           <p class="watch">Дайте дитині закінчити будь-коли. Зауважте, чи вона знаходить момент для завершення самостійно.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
@@ -108,7 +126,7 @@
           <p class="moment">Досягнення, якщо з’явилося</p>
           <h3 id="prompt-2-5" class="prompt-question" tabindex="-1">За що це досягнення?</h3>
           <p class="watch">Пропустіть, якщо досягнення не видно. Зауважте, чи дитина може повернутися до відповідної навички й чи їй все ще зручно просити підказку.</p>
-          <div class="print-notes" aria-hidden="true">Спостереження й допомога
+          <div class="print-notes" aria-hidden="true">Варіант, спостереження й допомога
             <span class="note-line"></span><span class="note-line"></span>
           </div>
         </article>
@@ -131,7 +149,7 @@
       <aside class="facilitator" aria-labelledby="facilitator-title">
         <h2 id="facilitator-title">Для дорослого</h2>
         <h3>Дочекайтеся першої дії</h3>
-        <p>Дайте дитині час діяти самостійно. Нейтральне запитання ставте лише за потреби. Якщо дитина просить допомоги, запишіть, хто й коли допоміг і чи було показано або озвучено слово чи відповідь.</p>
+        <p>Тримайте цей посібник поза полем зору дитини. Дочекайтеся першої дії, а за потреби поставте одне нейтральне запитання. Запишіть, хто допоміг, коли й чи дитина бачила або чула слово чи відповідь.</p>
         <h3>Як вести спостереження</h3>
         <p>Позначте, що дитина зробила самостійно, після нейтрального запитання чи після підказки. Окремо позначте незавершені завдання й те, чого не спостерігали. Технічні збої записуйте окремо. Дитина може зробити перерву або зупинитися будь-коли.</p>
         <h3>Зберігайте записи приватно</h3>
