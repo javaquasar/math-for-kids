@@ -1,0 +1,98 @@
+import { useLayoutEffect, useRef } from "react";
+import { useLanguage } from "./language";
+import { useSaved } from "./learner";
+import { Button } from "./ui";
+import { roundSize, topics, type Level } from "./content/divisibility";
+import { buildGoals, type BuildGoal } from "./content/divisibility-lab";
+import { labWording } from "./content/divisibility-lab-copy";
+import { wording } from "./content/divisibility-copy";
+import { Setting } from "./divisibility-controls";
+import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, swapLab,
+  type LabBook, type LabMode, type LabDraft } from "./learning/divisibility-lab-book";
+import { Combine } from "./divisibility-combine";
+import { Builder } from "./divisibility-builder";
+
+type View = "practice" | LabMode;
+export function LabPicker({ view, choose }: { view: View; choose: (v: View) => void }) {
+  const { locale } = useLanguage();
+  const copy = labWording(locale);
+  const icons = {
+    practice: <path d="M5 4h14v16H5zM9 9h6m-6 5h4" />,
+    combine: <><circle cx="8" cy="12" r="6.5" /><circle cx="16" cy="12" r="6.5" /></>,
+    build: <path d="M3 12h8v8H3zm10 0h8v8h-8zM8 3h8v7H8z" />,
+  };
+  return <div className="lab-picker" role="group" aria-label={copy("activity")}>
+    {(["practice", "combine", "build"] as const).map(v =>
+      <Button key={v} id={"dv-" + v} variant="secondary" aria-pressed={view === v} onClick={() => choose(v)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[v]}</svg>
+        {copy(v)}
+      </Button>)}
+  </div>;
+}
+
+export function Lab({ mode }: { mode: LabMode }) {
+  const { locale } = useLanguage();
+  const copy = wording(locale);
+  const lab = labWording(locale);
+  const [book, save] = useSaved<LabBook>("divisibility-lab-v1/" + mode, () => initialLab(mode));
+  const { topic, level, goal } = book;
+  const { index, draft, hasPrevious } = activeLab(book);
+  const q = labExercise(book);
+  const format = (ds: readonly number[]) => new Intl.ListFormat(locale).format(ds.map(String));
+  const target = format(q.ds);
+  const focus = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (focus.current) document.getElementById(focus.current)?.focus();
+    focus.current = null;
+  }, [book]);
+  const go = (next: LabBook, id = "lab-start") => {
+    focus.current = id;
+    save(next);
+  };
+  const update = (changes: Partial<LabDraft>, id?: string) => {
+    focus.current = id ?? null;
+    save(editLab(book, changes));
+  };
+  const props = { target, draft, update };
+  return <div className="dv-lab" data-index={index} data-mode={mode}>
+    <div className="dv-settings">
+      <Setting label={copy("target")} selected={target}>
+        <select id="lab-topic" className="wb-input" value={topic}
+          onChange={event => save({ ...book, topic: Number(event.currentTarget.value) })}>
+          {topics.map((ds, i) => (mode === "build" || ds.length > 1) &&
+            <option value={i} key={i}>{format(ds)}</option>)}
+        </select>
+      </Setting>
+      {mode === "build" && <Setting label={lab("goal")} selected={lab(goal)}>
+        <select id="lab-goal" className="wb-input" value={goal}
+          onChange={event => save({ ...book, goal: event.currentTarget.value as BuildGoal })}>
+          {buildGoals.map(g => <option value={g} key={g}>{lab(g)}</option>)}
+        </select>
+      </Setting>}
+      <Setting label={copy("level")} selected={copy(`level${level}`)}>
+        <select id="lab-level" className="wb-input" value={level}
+          onChange={event => save({ ...book, level: Number(event.currentTarget.value) as Level })}>
+          {([1, 2, 3] as const).map(n => <option value={n} key={n}>{copy(`level${n}`)}</option>)}
+        </select>
+      </Setting>
+    </div>
+    <div className="dv-steps lab-toolbar">
+      <strong id="lab-start" tabIndex={-1} aria-describedby="lab-question">{copy("example")} {index + 1} / {roundSize}</strong>
+      {hasPrevious && <Button id="lab-swap" variant="quiet" onClick={() => go(swapLab(book))}>{copy("swap")}</Button>}
+      <Button id="lab-new" variant="quiet" onClick={() => go(newLab(book))}>
+        <span aria-hidden="true">↻</span>{copy("fresh")}
+      </Button>
+    </div>
+    {hasPrevious && <p className="dv-saved">{copy("saved")}</p>}
+    {"prompt" in q ? <Combine key={q.id} q={q} {...props} /> : <Builder key={q.id} q={q} {...props} />}
+    <div className="dv-nav">
+      <Button id="lab-prev" variant="quiet" disabled={index === 0} onClick={() => go(moveLab(book, index - 1))}>
+        ← {copy("prev")}
+      </Button>
+      {index < roundSize - 1
+        ? <Button id="lab-next" variant="secondary" onClick={() => go(moveLab(book, index + 1))}>{copy("next")} →</Button>
+        : <Button variant="secondary" onClick={() => go(newLab(book))}>{copy("fresh")} →</Button>}
+    </div>
+  </div>;
+}

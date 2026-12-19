@@ -91,6 +91,10 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D2 · Explain one test at a time.** Let the learner inspect why a rule works, follow a worked example and predict an outcome on a different number. For a group, return to the original exercise with every condition still in force. A prediction after a demonstration is guided practice. Observe transfer on unseen work and record prior help in [M5](m5-session-review.md). The M6 topic decision remains open.
 
+**D3 · Combine tests.** Ask which digits work for each divisor separately, then which survive every test. A digit that passes one test and fails another helps distinguish a mistaken rule from a mistaken intersection. Check each whole set even when the final answer is right.
+
+**D4 · Build a number.** Distinguish finding any arrangement from finding the smallest or largest. When a learner thinks none works, ask what rules out the other arrangements. Compare that reasoning with the count of distinct numbers left after each test. The workbook checks a construction or an impossibility claim. It cannot assess the learner's proof.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

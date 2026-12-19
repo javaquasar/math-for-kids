@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. These are acceptance scenarios for D1 and D2. Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1 and D2 alongside D3 and D4. Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -367,7 +367,13 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D1 recovery · QA04, QA11 | In the [practice flow](../tests/e2e/divisibility.spec.ts), switch levels, start another round and swap back. Reload and verify the same prompt, option order, position and draft. Restore an original version 1 position and answer before starting a new round. Verify that generated questions never inherit old drafts. |
 | D2 reasoning · QA03, QA09 | Inspect all 16 rules, including zero-padded endings, the repeated reduction for 7 and a nonzero multiple of 11 as the alternating difference. Compare the picture, accessible description, arithmetic and verdict. Check each group member separately and return to the combined task with its original conditions. |
 | D2 interaction · QA02, QA12 | Follow `tests/e2e/divisibility-lessons.spec.ts`. Check keyboard focus, touch, reduced motion and 320 CSS pixels at double text size. Keep the prediction result hidden until a choice. On return, preserve the exercise, draft and hint. Test entry from Practice and the Digits lesson. |
-| Both · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
+| D3 · QA03, QA05 | For all eight groups, enumerate the legal digits for each divisor independently and compare the intersection. Check a three-divisor case, linked gaps and a leading gap. Every question must have a solution. In `24?2`, verify that 4 survives the test for 6 alone. A selection of just 1 and 7 is incomplete for either divisor alone and correct for the intersection. Match each elimination to its explanation. |
+| D4 · QA03, QA05 | Across 24 selections and three goals, enumerate distinct legal arrangements independently. Check repeated copies, an omitted or reused tile, leading zero, a valid but nonoptimal number and a false impossibility claim. With 0, 1, 1, 2 the counts for 4 then 6 must go from 9 to 2 to 0. Verify the smallest and largest whenever a solution exists. |
+| D3 and D4 · QA04, QA11 | For each level, reproduce six questions from a seed. Verify the four-, five- and six-digit widths and separation from D2 examples. Vary the seed and check that D4 mixes possible and impossible tasks at varying positions. Leave a partial set or tile sequence. Change tabs, settings and D4 goals, start a new round, switch back and reload. Restore each draft on its original question. Preserve earlier Practice work. |
+| D3 and D4 · QA02, QA12 | Enter from Practice and the Digits lesson. Check keyboard and touch at 320 CSS pixels with double text. Complete a task without dragging or relying on color. Verify that controls and accessible text keep solutions hidden until feedback. Check the return path. |
+| All tabs · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
+
+Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibility-lab-book.test.ts` for round recovery and `tests/e2e/divisibility-lab.spec.ts` for the browser scenarios.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 

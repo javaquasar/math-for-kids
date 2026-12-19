@@ -34,7 +34,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
-**D1 and D2 · Local development.** Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. To explore a rule, open its explanation, predict the result on another number and return to your exercise. Free practice leaves scheduled reviews unchanged.
+**D1 and D2 reached Pages** through [PR 28](https://github.com/javaquasar/math-for-kids/pull/28). Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. Explore a rule, predict the result on another number and return to your exercise.
+
+**D3 and D4 · Local development.** In **Combine tests**, find the digits that pass every rule. In **Build a number**, arrange all the tiles or decide that no arrangement works. Both share the workbook with **Practice**. Free practice leaves scheduled reviews unchanged.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

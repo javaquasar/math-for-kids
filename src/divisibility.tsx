@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode, type SetStateAction } from "react";
+import { useLayoutEffect, useRef, useState, type SetStateAction } from "react";
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { PageLink, useOrigin } from "./navigation";
@@ -9,7 +9,11 @@ import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./
 import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { Lesson } from "./divisibility-lesson";
+import { Digits, Setting } from "./divisibility-controls";
+import { Lab, LabPicker } from "./divisibility-lab";
+import type { LabMode } from "./learning/divisibility-lab-book";
 import "./divisibility.css";
+import "./divisibility-lab.css";
 
 export const divisibilityPath = "/practice/divisibility";
 
@@ -21,17 +25,6 @@ export function DivisibilityLink() {
     <span><strong>{copy("title")}</strong>{copy("intro")}</span>
     <span aria-hidden="true">→</span>
   </PageLink>;
-}
-
-function Digits({ text, selected, suffix }: { text: string; selected?: number; suffix: number }) {
-  const { locale } = useLanguage();
-  const gap = wording(locale)("gap");
-  const tiles = Array.from(text, c => c === "?" ? String(selected ?? gap) : c);
-  return <div className="dv-numeral" role="img" aria-label={tiles.join(" ")}>
-    {Array.from(text, (c, i) => <span key={i} aria-hidden="true"
-      className={c === "?" ? "dv-slot" : i >= text.length - suffix ? "dv-tail" : undefined}>
-      {c === "?" ? selected ?? "?" : c}</span>)}
-  </div>;
 }
 
 function Solution({ q, choices }: { q: Exercise; choices: number[] }) {
@@ -123,22 +116,15 @@ export function Divisibility() {
   const origin = useOrigin();
   const lesson = workbook.inventory.lessons.find(l => l.id === "digits" && l.path === origin);
   const copy = wording(locale);
+  const [view, choose] = useSaved<"practice" | LabMode>("divisibility-view-v1", "practice");
   return <div className="dv">
     <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
       ← {lesson?.title ?? t("gardenPractice")}
     </PageLink>
     <div className="journey-title"><p>{copy("practice")}</p><h1 tabIndex={-1}>{copy("title")}</h1></div>
-    <Practice />
+    <LabPicker view={view} choose={choose} />
+    {view === "practice" ? <Practice /> : <Lab key={view} mode={view} />}
   </div>;
-}
-
-function Setting({ label, selected, children }: { label: string; selected: string; children: ReactNode }) {
-  // At high text zoom the native select clips its value. Keep the actual
-  // select as the control, with a wrapping visual label in the same cell.
-  return <label>{label}<span className="dv-field">
-    {children}
-    <span className="wb-input" aria-hidden="true">{selected}</span>
-  </span></label>;
 }
 
 function Practice() {

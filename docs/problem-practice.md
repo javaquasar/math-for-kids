@@ -8,6 +8,8 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
+**Practice** is the default tab, with five activities and optional rule explanations. In local development, **Combine tests** and **Build a number** are two more tabs on this route. The workbook remembers the last tab.
+
 | Goal | What to check |
 | --- | --- |
 | Decide | Predict whether a number passes every selected test. |
@@ -45,6 +47,22 @@ Open the optional explanation for a divisor. For a group, select one member to s
 | 6, 12, 15, 20 | Check both parts of the corresponding pair (2 and 3, 3 and 4, 3 and 5, or 4 and 5). The two numbers in each pair have no common divisor greater than one. |
 | 7 | Compare the prefix with twice the last digit. Subtracting 21 times the last digit from the number leaves ten times that difference. Since 7 and 10 are coprime, testing the absolute difference is enough. |
 | 11 | Alternating place values contribute like +1 and −1 because 10 is one less than 11. The test passes when the absolute difference between the two totals is a multiple of 11, including zero. |
+
+### D3 · Combine tests
+
+Choose one of the eight groups. For each divisor, select all the digits that work and check that set before moving on. Then select the digits common to all the sets. Use the same digit in linked gaps and exclude a leading zero. Every question has at least one joint solution.
+
+The opening example uses `24?2` for 4 and 6. The last two digits form a multiple of 4 for **1, 3, 5, 7, 9**. The number is always even. Its digits add to a multiple of 3 for **1, 4, 7**, so those digits pass the test for 6. Only **1 and 7** pass both tests, giving 2412 and 2472. The explanation marks eliminated digits and shows why each candidate passes or fails. For example, 2442 passes the test for 6 but fails the test for 4.
+
+### D4 · Build a number
+
+Choose a single divisor or a group and a goal for the round — any matching number, the smallest or the largest. Use each tile exactly once. Two tiles showing the same digit are separate copies. Zero cannot go first. If no arrangement works, indicate that there is no solution. Each round mixes possible and impossible tasks.
+
+The explanation counts distinct legal numbers, then shows how many still pass after each successive test. Swapping equal digits leaves the count unchanged. With tiles **0, 1, 1, 2**, six different numbers start with 1 and three start with 2. Of these nine, only **1012** and **1120** pass the test for 4. Either works when any match is allowed. The smallest is 1012 and the largest is 1120. Adding the test for 6 leaves none because the digits always add to 4.
+
+### Returning to a round
+
+D3 and D4 each have six questions per round. Levels 1, 2 and 3 use four, five and six digits respectively. Higher levels of D3 include linked gaps. Each tab keeps its own current and previous rounds for the selected divisors and level. D4 also separates rounds by goal. Starting a new round leaves the previous one available with its position and answers. Reloading or [switching languages](language-selection.md#switch-and-return) preserves the same mathematical work.
 
 Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.
 
