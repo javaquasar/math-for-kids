@@ -21,7 +21,7 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 | Practice · `/practice` | Open divisibility practice or filter problems by topic, set and pictures | Today |
-| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in **Practice**. **Combine tests**, **Build a number**, **Reasoning**, **Mixed practice**, **Full groups**, **All solutions** and [Story problems](problem-practice.md#d9--story-problems) share this route. Reopen the last tab and its draft. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. Skip or return to the same question. | Practice or the Digits lesson |
+| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
 | Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |
@@ -113,6 +113,8 @@ The map shows discovery paths. A direct link can enter any published detail scre
 **Wide layout.** Keep Today, Learn, Review, Practice, Challenges and My progress in the navigation rail. Put the language control and Settings in the header. In a focused activity, keep Back, language and Pause close to the work.
 
 **Narrow layout.** Use a labeled navigation menu for the six areas. Keep the current area and the main action visible. Stack the diagram, response and actions vertically. Never require opening the menu to request help or return from an explanation.
+
+On the divisibility workbook page at widths up to and including `44rem`, **Menu** opens the five main navigation links. Pressing Escape within the open navigation closes it and returns focus to **Menu**. The home link and **To the task** remain available with the menu closed.
 
 ## Screen contracts
 

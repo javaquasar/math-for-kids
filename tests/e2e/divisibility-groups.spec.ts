@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -21,9 +22,7 @@ async function open(page: Page, edition: (typeof editions)[number] = editions[0]
   }, edition[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", edition[0]);
-  const tab = page.locator("#dv-groups");
-  await expect(tab).toHaveAccessibleName(edition[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "groups", edition[1]);
   await expect(task(page)).toBeVisible();
 }
 
@@ -115,11 +114,11 @@ for (const edition of editions) {
 
 test("D7 restores a partial answer, previous round and D6 draft across language and reload", async ({ page }) => {
   await open(page);
-  await page.locator("#dv-mixed").press("Enter");
+  await chooseActivity(page, "mixed");
   const choice = page.locator('.mx-option[data-divisor="2"]');
   await choice.press("Space");
   await expect(choice).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#dv-groups").press("Enter");
+  await chooseActivity(page, "groups");
   const seen = new Set<string>();
   for (let index = 0; index < 6; index++) {
     await expect(task(page)).toHaveAttribute("data-index", String(index));
@@ -155,7 +154,7 @@ test("D7 restores a partial answer, previous round and D6 draft across language 
   await expect(remove(page)).toHaveValue("0");
   await expect(add(page)).toHaveValue("");
   await expect(work(page)).toHaveCount(0);
-  await page.locator("#dv-mixed").press("Enter");
+  await chooseActivity(page, "mixed");
   await expect(choice).toHaveAttribute("aria-pressed", "true");
   await noEvidence(page);
 });

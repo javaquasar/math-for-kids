@@ -148,6 +148,23 @@ try {
           await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
         }
       }
+      // Exercise the deep link and a confirmed draft in this run's disposable browser profile.
+      const trainer = new URL("practice/divisibility/", site).href;
+      const direct = await page.goto(trainer, { timeout: 15000 });
+      assert.equal(direct?.status(), 200);
+      assert.equal(page.url(), trainer);
+      for (const selector of [
+        "#dv-activities", "#dv-mixed", '.mx-option[data-divisor="2"]', "#mixed-explain",
+        '.mx-rule[data-rule="12"]', "#mixed-check", "#followup-start",
+      ]) await page.locator(selector).click({ timeout: 10000 });
+      await page.locator("#followup-heading").waitFor({ timeout: 10000 });
+      await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
+      await page.reload({ timeout: 15000 });
+      await page.locator("#followup-back").click({ timeout: 10000 });
+      await page.locator('.mx-task[data-number="4314"] .mx-retry').waitFor({ timeout: 10000 });
+      assert.equal(await page.locator('.mx-rule[data-rule="12"]').getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator("#followup-start").count(), 0);
+      await page.locator('[data-save-state="ready"]').waitFor({ timeout: 5000 });
       for (const path of progressRoutes) {
         const url = new URL(path.slice(1) + "/", site).href;
         for (const refresh of [false, true]) {

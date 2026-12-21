@@ -1,4 +1,5 @@
-.dv { container: workbook / inline-size; }
+.wb-dialog.dv-picker { width: min(48rem, calc(100% - 32px)); }
+.dv-picker, .dv { container: workbook / inline-size; }
 .lab-picker {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6,7 +7,6 @@
   padding: .35rem;
   background: #edf0fc;
   border-radius: 1.15rem;
-  margin-bottom: 1rem;
 }
 @container workbook (min-width: 40rem) {
   .lab-picker .wb-button { line-height: 1.25; }
@@ -19,8 +19,9 @@
   .lab-picker { grid-template-columns: 1fr; }
   .dv .journey-title h1 { font-size: 1.25rem; }
 }
-.lab-picker .wb-button { border-color: transparent; background: transparent; padding-inline: .5rem; text-align: center; }
+.lab-picker .wb-button { border-color: #737eb8; background: white; padding-inline: .5rem; text-align: center; }
 .lab-picker svg { flex: none; }
+.lab-picker .wb-button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .18em; }
 .lab-picker .wb-button[aria-pressed=true], .dv-lab :is(.lab-digit,#lab-none)[aria-pressed=true] {
   background: var(--workbook-action);
   color: white;
@@ -28,7 +29,6 @@
   box-shadow: 0 2px 3px #20277622;
 }
 .dv-lab :is(.lab-digit,#lab-none)[aria-pressed=true] { text-decoration: underline; text-underline-offset: .15em; }
-.dv-lab[data-mode=combine] .dv-settings { grid-template-columns: repeat(auto-fit,minmax(min(100%, 14rem),1fr)); }
 .dv-lab .lab-toolbar { margin: .55rem 0; gap: .2rem; }
 .lab-toolbar strong { margin-right: auto; }
 .lab-toolbar .wb-button { padding-inline: .4rem; }

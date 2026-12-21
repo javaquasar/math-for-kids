@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D9 alongside [practice after a mistake](problem-practice.md#d10--practice-after-a-mistake). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [D11 recovery and D12 layout](#workbook-recovery-and-layout). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -411,6 +411,46 @@ For D9, use `tests/unit/divisibility-stories.test.ts` for the story conditions a
 For D10, use `tests/unit/divisibility-followup.test.ts` for arithmetic and decisions, `tests/unit/divisibility-followup-book.test.ts` for recovery and clearing, and `tests/e2e/divisibility-followup.spec.ts` for the optional exercise and return.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
+
+### Workbook recovery and layout
+
+Use synthetic profiles and the [D10 audit](divisibility-audit.md) as the baseline. D11 and D12 are local candidates. The rows below specify acceptance checks.
+
+| Area | Required check |
+| --- | --- |
+| D11 saves · QA04, QA11 | For the legacy 1207 draft, wait for the worked view **and** save confirmation. Repeat the acknowledged reload 20 times, covering normal and delayed writes. Require zero lost results. Separately interrupt before confirmation, then fail a controlled write and retry once. Check pending and failed notices, the previous confirmed state and the recovered answer. |
+| D11 two tabs · QA09, QA11 | Open Full groups at 50 in groups of 6 in A and B. Save 2 outside in A, then enter 4 to add in stale B. Reapply in B and reload after confirmation. Expect 2 and 4. Repeat with discard, competing edits to one field and a different question or language. Continue typing after rejection and verify that the next digit cannot enter a different question or modify an accepted answer. While a manual correction is pending or has failed, never present it as saved. Verify the [recovery limits](data-model.md#full-groups-recovery). |
+| D11 focus · QA02, QA04, QA09 | Reveal and retry D1 with the keyboard. Reach an answer before Check. Choose Add on the second D9 story and edit after checking. Require error context at the action group and access to both choices. Return to the entry link in Practice and Digits. Check the heading fallback separately. |
+| D11 delivery · QA04, QA11 | Exercise [direct workbook entry and return](deployment.md#hosted-checks-and-recovery) with the project prefix. Verify restoration of the active D10 exercise and its source answer. Separate local packaged checks from hosted verification. |
+| D12 controls · QA02, QA04, QA09 | Open all eight activities by keyboard and touch. Check the picker closes after selection. Try Apply and Cancel in Practice, Combine tests and Build a number. Restore prior settings, drafts, position, scroll and focus when returning. At widths up to 44rem, check all five links under Menu and return focus to Menu with Escape. Check the jump to the question and reduced motion. |
+| D12 layout · QA02, QA09 | Repeat the [96 baseline measurements](divisibility-audit.md#access-and-readability) with the same initial states. At 360 × 744 and 944 × 720, require the full first Practice answer in all editions at default text size. Aim for at least 18 of 24 first controls visible at 360 × 744. Record exceptions and paired captures. |
+
+Use `tests/e2e/divisibility-recovery.spec.ts` and `tests/e2e/divisibility-layout.spec.ts` alongside the existing workbook suites. Measure control boundaries against adjacent colors (target 3∶1), check the selected state without color, preserve 44 × 44 CSS px targets and require no horizontal page overflow. Check narrow worked views, 200% root text and browser zoom separately. Record physical devices and screen reader checks separately from emulation.
+
+#### Local candidate measurements
+
+**D11.** The 14 workbook recovery scenarios cover all 20 confirmed reloads of the legacy 1207 answer, including 10 deliberately delayed writes. Check the pending announcement only in the trainer. The array model must keep its own result as the only status when checking a frame. Hosted verification is separate.
+
+**D12.** Playwright measured the packaged client in Chromium using the [D10 method](divisibility-audit.md#access-and-readability). Each row covers eight initial activities in three languages. The counts show how often the first answer button or field was fully visible before scrolling.
+
+| Viewport in CSS px | Root text | D10 audit | D12 local |
+| --- | --- | ---: | ---: |
+| 360 × 744 | Default | 0 / 24 | 24 / 24 |
+| 944 × 720 | Default | 7 / 24 | 24 / 24 |
+| 1280 × 800 | Default | 16 / 24 | 24 / 24 |
+| 320 × 640 | 200% | 0 / 24 | 0 / 24 |
+
+The following synthetic Practice captures show the first viewport at 360 × 744. The earlier views show the activity list. The local views show an unanswered question.
+
+| Edition | D10 on Pages | D12 local |
+| --- | --- | --- |
+| English | ![English activity list above the question](assets/divisibility-audit/practice-en-360.png) | ![English question with both answer buttons visible](assets/divisibility-layout/d12-en.png) |
+| Ukrainian | ![Ukrainian activity list above the question](assets/divisibility-layout/d10-uk.png) | ![Ukrainian question with both answer buttons visible](assets/divisibility-layout/d12-uk.png) |
+| Russian | ![Russian activity list above the question](assets/divisibility-layout/d10-ru.png) | ![Russian question with both answer buttons visible](assets/divisibility-layout/d12-ru.png) |
+
+At 360 × 744, the Practice question heading started at 301 CSS px in English, 349 in Ukrainian and 314 in Russian. The first answer ended at 452, 500 and 465 CSS px respectively. At 320 × 640 with enlarged text, **To the task** moves focus to the question heading. The first answer still requires scrolling from the top.
+
+None of the 96 views had horizontal page overflow or a measured target smaller than 44 × 44 CSS px inside `.dv`. The unselected Mixed practice border `#737eb8` gives approximately 3.88∶1 against white and 3.67∶1 against `#f7f8ff`. A separate Chromium run at 200% browser zoom (369 × 401 CSS px, device pixel ratio 2) reached the task heading by keyboard in each of the 24 activity and language combinations. Each heading received focus inside the viewport. The three D1 worked views also fitted horizontally. Physical device and screen reader checks remain open.
 
 ## Pilot review
 

@@ -1,0 +1,25 @@
+.gp-recovery {
+  margin-block-end: 1rem;
+  padding: 0.75em;
+  border: 1px solid currentColor;
+  border-radius: 0.75em;
+  background: var(--workbook-paper, #fffcf2);
+  overflow-wrap: anywhere;
+}
+
+.gp-recovery p {
+  margin-block: 0 0.5em;
+}
+
+.gp-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-block-end: 0.5em;
+}
+
+#groups-recovery-title:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 0.2em;
+  scroll-margin-block: 0.5rem;
+}

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -23,9 +24,7 @@ async function open(page: Page, locale: (typeof editions)[number] = editions[0])
   }, locale[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", locale[0]);
-  const tab = page.locator("#dv-reason");
-  await expect(tab).toHaveAccessibleName(locale[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "reason", locale[1]);
   await expect(page.locator("#reason-check")).toHaveAccessibleName(locale[2]);
 }
 
@@ -57,8 +56,10 @@ for (const locale of editions) {
   test(`D5 ${locale[0]} requires a mistake and its reason before showing the explanation`, async ({ page }) => {
     await open(page, locale);
     await page.addStyleTag({ content: "html { font-size: 200% !important }" });
+    await page.locator("#dv-activities").press("Enter");
     await expect.poll(() => page.locator(".lab-picker").evaluate(el =>
       getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(1);
+    await page.keyboard.press("Escape");
     await expect(mode(page)).toHaveValue("mistake");
     await expect(task(page)).toContainText("4316");
     await expect(task(page)).toHaveAttribute("data-index", "0");
@@ -164,11 +165,11 @@ test("D5 restores independent mode positions, entered reason and an earlier prac
   const method = page.locator("#reason-mode option[value=method]");
   await expect(method).toHaveText(/Choose a method/);
   await expect(mode(page).locator("option")).toHaveCount(5);
-  await page.locator("#dv-practice").press("Enter");
+  await chooseActivity(page, "practice");
   const practice = page.locator(".dv-choices button").first();
   await practice.press("Space");
   await expect(practice).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#dv-reason").press("Enter");
+  await chooseActivity(page, "reason");
   await mode(page).selectOption("method");
   await expect(task(page)).toContainText("2745");
   await choice(page, 1).press("Space");
@@ -198,14 +199,14 @@ test("D5 restores independent mode positions, entered reason and an earlier prac
   await expect(page.locator("#reason-number")).toHaveValue("12");
   await ready(page);
   await page.reload();
-  await expect(page.locator("#dv-reason")).toHaveAccessibleName("Міркуй");
+  await expect(page.locator("#dv-activities")).toContainText("Міркуй");
   await expect(page.locator("#reason-number")).toHaveValue("12");
   await mode(page).selectOption("method");
   await expect(task(page)).toHaveAttribute("data-index", "4");
   await expect(choice(page, 0)).toHaveAttribute("aria-pressed", "true");
   await expect(reason(page, 0)).toHaveAttribute("aria-pressed", "true");
   await expect(work(page)).toHaveCount(0);
-  await page.locator("#dv-practice").press("Enter");
+  await chooseActivity(page, "practice");
   await expect(practice).toHaveAttribute("aria-pressed", "true");
   await noEvidence(page);
 });

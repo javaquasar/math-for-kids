@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -21,9 +22,7 @@ async function open(page: Page, edition: (typeof editions)[number] = editions[0]
   }, edition[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", edition[0]);
-  const tab = page.locator("#dv-stories");
-  await expect(tab).toHaveAccessibleName(edition[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "stories", edition[1]);
   await expect(task(page)).toBeVisible();
 }
 
@@ -189,12 +188,12 @@ test("D9 draws each group of the tile mosaic on its own row at both widths", asy
 
 test("D9 restores an unsolved draft and earlier D8 work across round, language and reload", async ({ page }) => {
   await open(page);
-  await page.locator("#dv-solutions").press("Enter");
+  await chooseActivity(page, "solutions");
   const d8 = page.locator("#solutions-number");
   await d8.fill("1344");
   await d8.press("Enter");
   await d8.fill("1404");
-  await page.locator("#dv-stories").press("Enter");
+  await chooseActivity(page, "stories");
   await act(page, "next");
   await option(page, 4).press("Space");
   await act(page, "remove");
@@ -222,7 +221,7 @@ test("D9 restores an unsolved draft and earlier D8 work across round, language a
   await expect(change(page)).toHaveValue("2");
   await expect(total(page)).toHaveValue("");
   await expect(work(page)).toHaveCount(0);
-  await page.locator("#dv-solutions").press("Enter");
+  await chooseActivity(page, "solutions");
   await expect(page.locator(".sl-chip")).toHaveAttribute("data-value", "1344");
   await expect(d8).toHaveValue("1404");
   await noEvidence(page);

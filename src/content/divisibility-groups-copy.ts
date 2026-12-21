@@ -2,6 +2,13 @@ import type { Locale } from "./publication";
 
 const editions = { en: 0, uk: 1, ru: 2 };
 const words = {
+  notSaved: ["This edit was not saved.", "Цю зміну не збережено.", "Это изменение не сохранилось."],
+  acceptedValue: ["Saved value", "Збережене значення", "Сохранённое значение"],
+  emptyValue: ["Empty", "Порожньо", "Пусто"],
+  alreadyChanged: ["You can discard this edit and keep the saved answer.", "Можеш відкинути цю зміну й залишити збережену відповідь.", "Можешь отменить это изменение и оставить сохранённый ответ."],
+  anotherQuestion: ["You typed this on another question or in another language.", "Ти ввів це в іншому завданні або іншою мовою.", "Ты ввёл это в другом задании или на другом языке."],
+  reapply: ["Use my edit", "Внести мою зміну", "Внести моё изменение"],
+  discard: ["Discard this edit", "Відкинути цю зміну", "Отменить это изменение"],
   title: ["Make full groups of counters", "Склади повні групи з фішок", "Собери полные группы из фишек"],
   total: ["Counters in all", "Усього фішок", "Всего фишек"],
   size: ["In each group", "У кожній групі", "В каждой группе"],

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -22,9 +23,7 @@ async function open(page: Page, edition: (typeof editions)[number] = editions[0]
   }, edition[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", edition[0]);
-  const tab = page.locator("#dv-mixed");
-  await expect(tab).toHaveAccessibleName(edition[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "mixed", edition[1]);
   await expect(page.locator(".mx-task")).toHaveAttribute("data-number", "4314");
 }
 
@@ -194,9 +193,9 @@ test("D10 keeps one unfinished follow-up across tabs, language and reload", asyn
   await act(page, "followup-start");
   const number = (await task(page).getAttribute("data-number"))!;
   await option(page, 2).press("Space");
-  await act(page, "dv-stories");
+  await chooseActivity(page, "stories");
   await expect(page.locator(".st-task")).toBeVisible();
-  await act(page, "dv-mixed");
+  await chooseActivity(page, "mixed");
   await expect(task(page)).toHaveAttribute("data-number", number);
   await expect(option(page, 2)).toHaveAttribute("aria-pressed", "true");
 

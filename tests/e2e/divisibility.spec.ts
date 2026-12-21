@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { configureRound } from "./workbook-controls";
 
 const path = "practice/divisibility/";
 const ready = (page: Page) => expect(page.locator('[data-save-state="ready"]')).toBeVisible();
@@ -67,13 +68,15 @@ for (const [locale, title, workbookTitle, rule, yes, no] of [
     await expect(page.locator(".dv-ok")).toBeFocused();
     await expect(page.locator(".dv-work")).toContainText(start);
     const selects = page.locator(".dv-selectors select");
+    await page.locator("#dv-settings").press("Enter");
     await level(page).selectOption("3");
     await selects.first().selectOption({ value: "19" });
     await selects.last().selectOption("all");
+    const ds = ((await selects.first().locator("option:checked").innerText()).match(/\d+/g) ?? []).map(Number);
+    await page.locator("#dv-apply").press("Enter");
     for (let i = 0; i < 3; i++) await next(page);
     expect(await page.locator(".dv-slot").count()).toBeGreaterThanOrEqual(2);
     const pattern = await numeral(page);
-    const ds = ((await selects.first().locator("option:checked").innerText()).match(/\d+/g) ?? []).map(Number);
     expect(ds).toEqual([4, 6]);
     const valid = completingDigits(pattern, ds);
     expect(valid.length).toBeGreaterThan(0);
@@ -100,14 +103,16 @@ test("complete sets, one witness and the smallest increase are different checks"
   await page.goto(path);
   const selects = page.locator(".dv-selectors select");
   const choices = page.locator(".dv-choices button");
-  await selects.first().selectOption({ value: "3" });
-  await selects.last().selectOption("one");
+  await configureRound(page, async () => {
+    await selects.first().selectOption({ value: "3" });
+    await selects.last().selectOption("one");
+  });
   const witness = completingDigits(await numeral(page), [3]);
   expect(witness.length).toBeGreaterThan(1);
   await choice(page, witness[1]).click();
   await check(page);
   await expect(page.locator(".dv-ok")).toBeVisible();
-  await selects.last().selectOption("pick");
+  await configureRound(page, () => selects.last().selectOption("pick"));
   let values = (await choices.allTextContents()).map(Number);
   for (let i = 0; i < 5 && values.filter(n => n % 3 === 0).length < 2; i++) {
     await next(page);
@@ -121,7 +126,7 @@ test("complete sets, one witness and the smallest increase are different checks"
   for (const n of valid.slice(1)) await choices.nth(values.indexOf(n)).click();
   await check(page);
   await expect(page.locator(".dv-line")).toHaveCount(4);
-  await selects.last().selectOption("add");
+  await configureRound(page, () => selects.last().selectOption("add"));
   const increments: number[] = [];
   for (let i = 0; i < 6; i++) {
     increments.push((3 - Number(await numeral(page)) % 3) % 3);
@@ -160,7 +165,7 @@ test("Digits links to the practice route and reload preserves a revealed solutio
   await page.goto("learn/digits/adding-digits/");
   await page.locator("#divisibility-link").click();
   await expect(page).toHaveURL(/\/practice\/divisibility\/$/);
-  await page.locator(".dv-selectors select").first().selectOption({ value: "14" });
+  await configureRound(page, () => page.locator(".dv-selectors select").first().selectOption({ value: "14" }));
   await page.getByRole("button", { name: "Show the solution" }).click();
   await expect(page.locator(".dv-work")).toContainText("× 7");
   await ready(page);
@@ -176,9 +181,11 @@ test("generated rounds offer 24 topics, five modes, three levels and a reversibl
   await page.addInitScript(() => localStorage.setItem("math-for-kids.language", "en"));
   await page.goto(path);
   const selects = page.locator(".dv-selectors select");
+  await page.locator("#dv-settings").press("Enter");
   await expect(selects.first().locator("option")).toHaveCount(24);
   await expect(selects.last().locator("option")).toHaveCount(5);
   await expect(level(page).locator("option")).toHaveCount(3);
+  await page.locator("#dv-cancel").press("Enter");
   const items = new Set<string>();
   for (let i = 0; i < 6; i++) {
     await expect(page.locator(".dv-steps")).toContainText(`${i + 1} / 6`);
@@ -190,7 +197,7 @@ test("generated rounds offer 24 topics, five modes, three levels and a reversibl
   expect(evenCount).toBeGreaterThanOrEqual(2);
   expect(evenCount).toBeLessThanOrEqual(4);
   for (const [current, width] of [["2", 5], ["3", 6], ["1", 4]] as const) {
-    await level(page).selectOption(current);
+    await configureRound(page, () => level(page).selectOption(current));
     expect(await numeral(page)).toHaveLength(width);
   }
   const position = page.locator(".dv-steps");
@@ -207,6 +214,7 @@ test("generated rounds offer 24 topics, five modes, three levels and a reversibl
   await expect(position).toBeFocused();
   expect(await numeral(page)).not.toBe(first);
   await expect(page.locator(".dv-choices [aria-pressed=true]")).toHaveCount(0);
+  await ready(page);
   await page.reload();
   await page.locator("#dv-previous-round").press("Enter");
   await expect(position).toContainText("2 / 6");
@@ -249,6 +257,7 @@ for (const withPosition of [true, false]) {
       await check(page);
       await expect(page.locator(".dv-ok")).toBeVisible();
     }
+    await ready(page);
     await page.reload();
     await expect(page.locator(".dv-work")).toContainText(withPosition ? "5232" : "1207");
     await page.locator("#dv-new").press("Enter");

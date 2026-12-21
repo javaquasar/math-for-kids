@@ -158,6 +158,14 @@ Stage the pending event before applying it. Commit the attempt, updated profile 
 
 Exercise upgrades using **synthetic schema 1** records, including a pending submission and retry history. Verify rollback preserves the old data on failure. Keep this compatibility test separate from the W10 language preference check. Never clear learner data during an upgrade or deployment recovery.
 
+## Full groups recovery
+
+The browser can show feedback before the write commits. Announce saving in the selected language. After a failed write, keep the current input available for retry. An interrupted page can reopen at the last confirmed state.
+
+If another tab has already saved a change in [Full groups](problem-practice.md#d7--full-groups), show the accepted draft. Keep a rejected numeric edit only in the affected tab’s memory. For successive keystrokes in one field, retain its original confirmed value and the latest proposed value. Identify the field and the rejected input so the learner can reapply or discard it.
+
+On reapply, read the current record again. Require the same editable question, edition and unchanged original field value. Preserve edits to other fields. If the task has been solved or revealed, the field changed or the task or edition differs, allow dismissal only. A second conflict must go through the same checks. Reloading or closing the tab drops the rejected input. Never write it into a term draft, attempt or pending submission.
+
 ## Mixed practice draft
 
 Keep at most one optional `followUp` in the existing `divisibility-mixed-v1` workbook. Bind it to the current checked question and draft. Store only the source ID, reason and extra exercise state (offered or active, selected divisors or yes/no answers, checked and worked flags). Derive the new example from the source and reason. Keep the original answer in its ordinary draft. Store no additional copy, timestamp, error log or counter.

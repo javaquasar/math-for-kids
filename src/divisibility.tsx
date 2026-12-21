@@ -9,6 +9,8 @@ import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./
 import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { Lesson } from "./divisibility-lesson";
+import { labWording } from "./content/divisibility-lab-copy";
+import { RoundSettings } from "./divisibility-settings";
 import { Digits, Setting } from "./divisibility-controls";
 import { Lab, LabPicker, views, type View } from "./divisibility-lab";
 import { Reasoning } from "./divisibility-reasoning";
@@ -17,6 +19,7 @@ import { FullGroups } from "./divisibility-groups";
 import { StoryProblems } from "./divisibility-stories";
 import { AllSolutions } from "./divisibility-solutions";
 import "./divisibility.css";
+import "./learner-saving.css";
 import "./divisibility-lab.css";
 import "./divisibility-reasoning.css";
 import "./divisibility-mixed.css";
@@ -66,9 +69,11 @@ function Task({ q, draft, save }: {
   const { choices, phase, hint, input } = draft;
   const done = phase === "right" || phase === "worked";
   const feedback = useRef<HTMLParagraphElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const completed = useRef(done);
   useLayoutEffect(() => {
     if (done && !completed.current) feedback.current?.focus();
+    if (!done && completed.current) heading.current?.focus();
     completed.current = done;
   }, [done]);
   const single = q.mode === "one" || q.mode === "decide";
@@ -87,7 +92,7 @@ function Task({ q, draft, save }: {
     event.preventDefault();
     if (!done) save(prev => ({ ...prev, phase: assess(q, prev.choices) }));
   }}>
-    <h2 id="dv-question">{ask}</h2>
+    <h2 id="dv-question" ref={heading} tabIndex={-1}>{ask}</h2>
     {q.ds.length > 1 && <p>{copy("both")}</p>}
     {linked && <p>{copy("same")}</p>}
     {q.prompt.startsWith("?") && <p>{copy("leading")}</p>}
@@ -123,19 +128,28 @@ function Task({ q, draft, save }: {
 export function Divisibility() {
   const { locale, workbook, t } = useLanguage();
   const origin = useOrigin();
+  const panel = useRef<HTMLDivElement>(null);
   const lesson = workbook.inventory.lessons.find(l => l.id === "digits" && l.path === origin);
   const copy = wording(locale);
   // Earlier clients must only see tabs they know how to open.
-  const { profile } = useProgress();
+  const { profile, status } = useProgress();
   const [selected, choose] = useSaved<View | null>("divisibility-view-v6", null);
   const oldView = [5, 4, 3, 2, 1].map(version => profile.slices["divisibility-view-v" + version])
     .find((value): value is View => views.some(view => view === value));
   const view = selected ?? oldView ?? "practice";
-  return <div className="dv">
-    <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
-      ← {lesson?.title ?? t("gardenPractice")}
-    </PageLink>
-    <div className="journey-title"><p>{copy("practice")}</p><h1 tabIndex={-1}>{copy("title")}</h1></div>
+  return <div className="dv" ref={panel}>
+    <div role="status" className="learner-save-status" id="save-working">
+      {status === "saving" && <span>{t("saveWorking")}</span>}
+    </div>
+    <div className="dv-shortcuts">
+      <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
+        ← {lesson?.title ?? t("gardenPractice")}
+      </PageLink>
+      <Button id="dv-jump" variant="quiet" onClick={() => panel.current?.querySelector("h2")?.focus()}>
+        {labWording(locale)("jump")} ↓
+      </Button>
+    </div>
+    <div className="journey-title"><h1 tabIndex={-1}>{copy("title")}</h1></div>
     <LabPicker view={view} choose={choose} />
     {view === "practice" && <Practice />}
     {view === "reason" && <Reasoning />}
@@ -144,6 +158,7 @@ export function Divisibility() {
     {view === "solutions" && <AllSolutions />}
     {view === "stories" && <StoryProblems />}
     {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
+    <p className="dv-free">{copy("practice")}</p>
   </div>;
 }
 
@@ -180,45 +195,35 @@ function Practice() {
     learn(!learning);
   };
   return <>
-    <div className="dv-settings">
-      <div className="dv-selectors">
-        <Setting label={copy("target")} selected={list.format(q.ds.map(String))}>
-          <select className="wb-input" value={topic} onChange={event =>
-            save({ ...book, topic: Number(event.currentTarget.value) })}>
-            {(["single", "group"] as const).map(kind => <optgroup key={kind} label={copy(kind)}>
-              {topics.map((ds, k) => (ds.length > 1) === (kind === "group") &&
-                <option value={k} key={k}>{list.format(ds.map(String))}</option>)}
-            </optgroup>)}
+    <RoundSettings current={{ topic, level, mode }}
+      summary={["÷ " + list.format(q.ds.map(String)), copy(mode), copy("level") + " " + level]}
+      apply={settings => save(old => old && { ...old, ...settings })}>
+      {({ topic, level, mode }, edit) => <>
+        <div className="dv-selectors">
+          <Setting label={copy("target")} selected={list.format(topics[topic].map(String))}>
+            <select className="wb-input" value={topic} onChange={event =>
+              edit({ topic: Number(event.currentTarget.value) })}>
+              {(["single", "group"] as const).map(kind => <optgroup key={kind} label={copy(kind)}>
+                {topics.map((ds, k) => (ds.length > 1) === (kind === "group") &&
+                  <option value={k} key={k}>{list.format(ds.map(String))}</option>)}
+              </optgroup>)}
+            </select>
+          </Setting>
+          <Setting label={copy("type")} selected={copy(mode)}>
+            <select className="wb-input" value={mode} onChange={event =>
+              edit({ mode: event.currentTarget.value as Mode })}>
+              {modes.map(m => <option key={m} value={m}>{copy(m)}</option>)}
+            </select>
+          </Setting>
+        </div>
+        <Setting label={copy("level")} selected={copy(`level${level}`)}>
+          <select className="wb-input" id="dv-level" value={level} onChange={event =>
+            edit({ level: Number(event.currentTarget.value) as Level })}>
+            {([1, 2, 3] as const).map(n => <option value={n} key={n}>{copy(`level${n}`)}</option>)}
           </select>
         </Setting>
-        <Setting label={copy("type")} selected={copy(mode)}>
-          <select className="wb-input" value={mode} onChange={event =>
-            save({ ...book, mode: event.currentTarget.value as Mode })}>
-            {modes.map(m => <option key={m} value={m}>{copy(m)}</option>)}
-          </select>
-        </Setting>
-      </div>
-      <Setting label={copy("level")} selected={copy(`level${level}`)}>
-        <select className="wb-input" id="dv-level" value={level} onChange={event =>
-          save({ ...book, level: Number(event.currentTarget.value) as Level })}>
-          {([1, 2, 3] as const).map(n => <option value={n} key={n}>{copy(`level${n}`)}</option>)}
-        </select>
-      </Setting>
-    </div>
-    <div className="dv-tools">
-      <Button id="dv-learn" variant="secondary" aria-expanded={learning} onClick={toggleLesson}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" />
-        </svg>{copy(learning ? "backToTask" : "learn")}
-      </Button>
-      {!learning && <Button variant="quiet" id="dv-new" onClick={() => go(freshRound(book))}>
-        <span aria-hidden="true">↻ </span>{copy("fresh")}
-      </Button>}
-      {!learning && previous && <Button id="dv-previous-round" variant="quiet" onClick={() => go(swapRounds(book))}>
-        {copy("swap")}
-      </Button>}
-    </div>
+      </>}
+    </RoundSettings>
     {learning ? <Lesson key={topic} ds={q.ds} onReturn={toggleLesson} /> : <>
       {previous && <p className="dv-saved">{copy("saved")}</p>}
       <div className="dv-steps" id="dv-start" aria-describedby="dv-question" tabIndex={-1}>
@@ -238,5 +243,19 @@ function Practice() {
             {copy("newMode")} →</Button>}
       </div>
     </>}
+    <div className="dv-tools">
+      <Button id="dv-learn" variant="secondary" aria-expanded={learning} onClick={toggleLesson}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" />
+        </svg>{copy(learning ? "backToTask" : "learn")}
+      </Button>
+      {!learning && <Button variant="quiet" id="dv-new" onClick={() => go(freshRound(book))}>
+        <span aria-hidden="true">↻ </span>{copy("fresh")}
+      </Button>}
+      {!learning && previous && <Button id="dv-previous-round" variant="quiet" onClick={() => go(swapRounds(book))}>
+        {copy("swap")}
+      </Button>}
+    </div>
   </>;
 }
