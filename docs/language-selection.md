@@ -144,6 +144,8 @@ A model slider that sets the number of plates is part of the mathematical scene.
 
 In the unscored [divisibility workbook](problem-practice.md#divisibility-practice), switching languages preserves the tab, position and mathematical work, including saved rounds, selected digit sets and the order of tile copies. In **Reasoning**, restore the same case, numeric input and corresponding choices. In **Mixed practice**, keep the number, options, selected divisors, current step and chosen rule. In **Full groups**, restore each entry to its own field, preserving the distinction between an empty field and zero.
 
+Switching languages during [practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) keeps the offer or active example, number, selections, yes/no answers and feedback stage. Localize the reason, actions, rules and spoken descriptions together. Returning restores the same original choices in the selected language.
+
 In **All solutions**, keep the listed numbers, pending input and **No solutions** choice. A language switch must leave a pending entry in the field. In **Story problems**, preserve the selected sizes, operation and both numeric fields, including a change of zero. Update visible and spoken text together, including units, feedback and diagram descriptions. A switch never checks the answer or reveals a later step.
 
 1. Capture the outgoing state before leaving. Include the revision, check and case in the [draft key](data-model.md#learner-records). Keep access to unsaved work in memory. An unreadable draft needs recovery before an empty draft can overwrite it.

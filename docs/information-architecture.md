@@ -21,7 +21,7 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 | Practice · `/practice` | Open divisibility practice or filter problems by topic, set and pictures | Today |
-| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in **Practice**. **Combine tests**, **Build a number**, **Reasoning**, **Mixed practice**, **Full groups**, **All solutions** and the local [Story problems](problem-practice.md#d9--story-problems) tab share this route. Reopen the last tab and its draft. | Practice or the Digits lesson |
+| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in **Practice**. **Combine tests**, **Build a number**, **Reasoning**, **Mixed practice**, **Full groups**, **All solutions** and [Story problems](problem-practice.md#d9--story-problems) share this route. Reopen the last tab and its draft. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. Skip or return to the same question. | Practice or the Digits lesson |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
 | Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |

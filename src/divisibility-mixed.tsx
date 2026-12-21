@@ -7,22 +7,14 @@ import { roundSize } from "./content/divisibility";
 import { ruleText, wording } from "./content/divisibility-copy";
 import { mixedExercise, type MixedExercise } from "./content/divisibility-mixed";
 import { mixedWording } from "./content/divisibility-mixed-copy";
-import { suffixLength, type Divisor } from "./math/divisibility";
+import { TestResults } from "./divisibility-test-results";
+import { FollowUpOffer, FollowUpTask } from "./divisibility-followup";
+import "./divisibility-followup.css";
 import { gradeMixed, mixedRows, ruleContrast } from "./learning/divisibility-mixed";
 import {
+  activeFollowUp, checkMixed, clearFollowUp, editFollowUp,
   blankMixed, freshMixed, initialMixed, moveMixed, readMixed, swapMixed, updateMixed, type MixedBook, type MixedDraft,
 } from "./learning/divisibility-mixed-book";
-
-function Ending({ number, divisor }: { number: number; divisor: Divisor }) {
-  const { locale } = useLanguage();
-  const length = suffixLength(divisor);
-  if (!length) return null;
-  const digits = String(number);
-  const tail = digits.slice(-length);
-  return <span className="mx-ending" role="img" aria-label={mixedWording(locale)("ending", tail.split("").join(" "))}>
-    {digits.slice(0, -length)}<u>{tail}</u> →
-  </span>;
-}
 
 function Comparison({ q, draft }: { q: MixedExercise; draft: MixedDraft }) {
   const { locale } = useLanguage();
@@ -33,26 +25,7 @@ function Comparison({ q, draft }: { q: MixedExercise; draft: MixedDraft }) {
   return <div className="mx-work">
     <h3>{copy("answer")} · {answer}</h3>
     <p className="mx-principle"><strong>{text("ruleFor", q.target)}</strong> {ruleText(q.target, locale)}</p>
-    <ul role="list">
-      {rows.map(({ divisor, pass, checks }) => {
-        const mismatch = draft.selected.length > 0 && draft.selected.includes(divisor) !== pass;
-        return <li key={divisor} className="mx-row" data-divisor={divisor} data-pass={pass}>
-          <div className="mx-result">
-            <strong>{copy("test").replace("#", String(divisor))}</strong>
-            <b className={pass ? "dv-pass" : "dv-fail"}>{copy(pass ? "yes" : "no")}</b>
-            {mismatch && <em>{text(pass ? "missed" : "extra")}</em>}
-          </div>
-          {checks.map(test => <div key={test.divisor} className="mx-equation">
-            {checks.length > 1 && <b>{copy("test").replace("#", String(test.divisor))}</b>}
-            <Ending number={q.number} divisor={test.divisor} />
-            <span>{test.work}</span>
-            {checks.length > 1 && <strong className={test.pass ? "dv-pass" : "dv-fail"}>
-              {copy(test.pass ? "yes" : "no")}
-            </strong>}
-          </div>)}
-        </li>;
-      })}
-    </ul>
+    <TestResults number={q.number} rows={rows} selected={draft.selected} />
   </div>;
 }
 
@@ -74,15 +47,25 @@ export function MixedPractice() {
     focus.current = null;
   }, [book]);
   const change = (next: MixedBook, target?: string) => {
+    if (next === book) {
+      if (target) document.getElementById(target)?.focus();
+      return;
+    }
     focus.current = target ?? null;
     save(next);
   };
   const edit = (patch: Partial<MixedDraft>, target?: string) => change(updateMixed(book, patch), target);
   const go = (next: MixedBook) => change(next, "mixed-heading");
+  const task = activeFollowUp(book);
+  if (task && book.followUp?.active) {
+    return <FollowUpTask task={task} draft={book.followUp} original={q.number}
+      edit={(patch, target) => change(editFollowUp(book, patch), target)}
+      back={() => go(clearFollowUp(book))} />;
+  }
   const feedback = () => {
     if (stage === "worked") return copy("worked");
     if (!checked) return "";
-    if (stage === "pick") return copy("empty");
+    if (stage === "pick") return selected.length ? "" : copy("empty");
     if (rule === null) return text("chooseRule");
     if (verdict === "missing") return text("missingDivisor", text("edit"));
     if (verdict === "extra") return text("extraDivisor", text("edit"));
@@ -126,7 +109,7 @@ export function MixedPractice() {
           })}
         </div> : <div className="mx-rules" role="group" aria-labelledby="mixed-heading">
           {q.rules.map(d => <Button key={d} variant="secondary" className="mx-rule" data-rule={d}
-            aria-pressed={rule === d} onClick={() => edit({ rule: d })}>
+            aria-pressed={rule === d} onClick={() => { if (d !== rule) edit({ rule: d }); }}>
             <span aria-hidden="true">{rule === d ? "✓" : ""}</span>{ruleText(d, locale)}
           </Button>)}
         </div>}
@@ -134,7 +117,7 @@ export function MixedPractice() {
           {stage === "pick" ? <Button id="mixed-explain" onClick={() => selected.length
             ? edit({ stage: "explain" }, "mixed-heading") : edit({ checked: true }, "mixed-feedback")}>
             {text("explain")} →
-          </Button> : <Button id="mixed-check" onClick={() => edit({ checked: true }, "mixed-feedback")}>
+          </Button> : <Button id="mixed-check" onClick={() => change(checkMixed(book), "mixed-feedback")}>
             {copy("check")}
           </Button>}
           <Button variant="quiet" id="mixed-reveal" onClick={() => edit({ stage: "worked" }, "mixed-feedback")}>
@@ -143,8 +126,12 @@ export function MixedPractice() {
         </div>
       </>}
       <div role="status">{message && <p id="mixed-feedback" tabIndex={-1}
+        aria-describedby={task ? "followup-invite followup-reason" : undefined}
         className={solved ? "mx-success dv-ok" : disclosed ? "mx-guided" : "mx-retry dv-retry"}>{message}</p>}</div>
       {fixSet && editSelection}
+      {task && <FollowUpOffer kind={task.kind}
+        start={() => change(editFollowUp(book, { active: true }), "followup-heading")}
+        skip={() => change(clearFollowUp(book), "mixed-feedback")} />}
       {disclosed && <>
         <Comparison q={q} draft={draft} />
         <Button id="mixed-reset" variant="secondary" onClick={() => edit(blankMixed, "mixed-heading")}>{copy("again")}</Button>
