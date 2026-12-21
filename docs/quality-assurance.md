@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D4 alongside [D5](problem-practice.md#d5--reasoning). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D5 alongside [Mixed practice](problem-practice.md#d6--mixed-practice). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -375,11 +375,16 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D5 counterexamples · QA05 | Check 1 and 999999 against the claim. Reject empty input, zero, a leading zero, a sign, a decimal point, whitespace, non-ASCII digits and 1000000. Distinguish a failed premise from a number that meets the premises and confirms the claim. In the first case, reject 6 and 8 for different reasons. Accept both 4 and 12 and explain the submitted value. |
 | D5 sets and classifications · QA03, QA05 | Enumerate digits independently, including linked gaps and a leading gap. For `31?2` and 4 the legal digits are 1, 3, 5, 7 and 9. Check an omission, an extra digit and a correct set with a faulty reason. For a divisor `d`, inspect the first `d` positive integers with the required ending. Adding `10 × d` repeats the pattern. Verify the classification and the reason. |
 | D5 revisit · QA02, QA04, QA09, QA11 | Check five activities with six fixed cases each. Use keyboard and touch at 320 CSS pixels with double text. Switch cases, activities, tabs and languages, then reload. Recover each draft with the same matched choices or numeric input. Keep errors editable. Check success, reveal and retry separately. Keep the solution out of text and speech before disclosure. |
+| D6 generation · QA03 | Replay multiple seeds and verify six distinct numbers with lengths 4, 4, 5, 5, 6, 6. Check all six distinct candidates by exact division. Require one to five matches. Verify that only one proposed rule works in general. For rules based on multiples, compare a full common period. |
+| D6 decisions · QA05, QA12 | On 4314 select 2, 3 and 6. Only the explicit next step should ask about 12, without giving a verdict. Choose the test for 3 and 4 together. Check a missing divisor, an extra one, an omitted rule and the rule for 15. That rule also rejects 4314, but 36 passes the test for 12 and fails the test for 15. Verify editable feedback, the six comparisons, distinct reveal and success states and a clean retry. |
+| D6 recovery · QA02, QA04, QA09, QA11 | At 320 CSS pixels with double text, use keyboard and touch. Check focus and speech on both steps. Change language and reload with partial choices. Move between questions, start a new round and return to the previous one. Verify each draft, the explanation step and unchanged work on other tabs. |
 | All tabs · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
 
 Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibility-lab-book.test.ts` for round recovery and `tests/e2e/divisibility-lab.spec.ts` for the browser scenarios.
 
 For D5, use `tests/unit/reasoning-arguments.test.ts` and `tests/unit/reasoning.test.ts` for the mathematical cases and `tests/e2e/reasoning.spec.ts` for the workbook interactions.
+
+For D6, use `tests/unit/divisibility-mixed.test.ts` for arithmetic and decisions, `tests/unit/divisibility-mixed-book.test.ts` for round recovery and `tests/e2e/divisibility-mixed.spec.ts` for the two-step interaction.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 

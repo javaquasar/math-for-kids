@@ -8,7 +8,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **Divisibility workbook.** [PR 28](https://github.com/javaquasar/math-for-kids/pull/28) published the three levels of practice (D1) and explanations for 16 divisors (D2). [PR 29](https://github.com/javaquasar/math-for-kids/pull/29) brought **Combine tests** (D3) and **Build a number** (D4) to Pages at `6f65082`.
 
-**D5 · Local development.** [Reasoning](problem-practice.md#d5--reasoning) adds 30 original cases on the same route. Use the [practice checks](quality-assurance.md#divisibility-practice) to verify reasoning choices, numeric counterexamples and separate drafts. The 15 assessed skills and the review policy stay unchanged.
+[PR 30](https://github.com/javaquasar/math-for-kids/pull/30) published the 30 original [Reasoning](problem-practice.md#d5--reasoning) cases (D5) to Pages at `46c7d31`. [Mixed practice](problem-practice.md#d6--mixed-practice) (D6) is in local development. [D7–D10](#divisibility-workbook-plan) are proposals. The 15 assessed skills and the review policy stay unchanged.
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
@@ -17,6 +17,20 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 The [first-lesson audit](quality-assurance.md#first-lesson-audit) covers the original Sharing walkthrough. The [W07 audit](quality-assurance.md#english-inventory-audit) covers the English cards. The [division audit](quality-assurance.md#division-audit) covers W08. W09 extends [QA07](quality-assurance.md#verification-matrix) to the remaining models and applies QA08 to all 15 cards. W10 adds [QA09](language-selection.md#acceptance-checks) across all three editions. W11 adds [QA10 and QA11](quality-assurance.md#review-and-recovery) for scheduling and recovery. W12 adds [QA12](quality-assurance.md#practice-and-challenges) for problem practice. W13 adds [QA13 A](quality-assurance.md#phased-evidence) for the progress map, review return and achievements. See [deployment](deployment.md) for separate build, publication and hosted evidence. Human pilot review and learner observation remain pending. Stage 9 remains a separate owner decision.
 
 Keep the nine milestone numbers stable. They group product capabilities. The [implementation roadmap](implementation-roadmap.md) defines smaller changes, dependencies and exit evidence across those milestones. The [C04 lesson walkthrough](implementation-roadmap.md#first-lesson) remains the reference for help and return. The [W13 boundary](implementation-roadmap.md#my-progress) covers deterministic checks and browser behavior. The [W14 review](implementation-roadmap.md#pilot-readiness) adds an isolated recovery exercise, a live candidate check and genuine learner observations.
+
+## Divisibility workbook plan
+
+The sequence moves from choosing a test to changing a number, finding all solutions and applying the conditions in a story. A later activity can revisit a specific mistake. D6 is in local development. The D7–D10 examples are proposed checks for later, ungraded practice with original material.
+
+| Step | Learning goal and interaction | Acceptance check |
+| --- | --- | --- |
+| D6 · Mixed practice | Choose all matching divisors without a named test in advance. Then justify the test for one candidate. | For 4314, select 2, 3 and 6 from six candidates. Require the rule for 12 even though 12 fails. Check the [two steps and recovery](quality-assurance.md#divisibility-practice) together. |
+| D7 · Remainders and changes | Find what is left. Remove that amount or add the shortfall to the next full group. If the total already fits, both minimum changes are zero. | For 50 grouped in sixes, two remain. Remove two to reach 48 or add four to reach 54. Repeat with 48. Verify minimality in each direction. |
+| D8 · All solutions | Find all values within stated bounds that meet several conditions. Explain how to rule out omissions. | From 1300 through 1460, the numbers ending in 4 and divisible by both 3 and 4 are 1344 and 1404. Enumerate independently. Accept either order. Reject missing, extra or duplicate entries. Also test an empty solution set. |
+| D9 · Story problems | Translate a situation into conditions, choose a direction and interpret the answer in context. | A club has 50 badges. Both packing plans must use every badge, one in packs of four and the other in packs of six. The minimum addition is 10. Check both plans and distinguish the increase from the total of 60. |
+| D10 · Practice after a mistake | Offer a different example targeting a recent workbook mistake. Explain the suggestion and let the learner skip it. Keep this optional practice local and ungraded. | A missed divisor suggests another selection. A wrong rule suggests comparing two tests. A blank response, reveal or reload must not create another mistake. Check the ordinary path with no prior work and verify unchanged scheduled history. |
+
+For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. Before D10, decide which local signals to keep, for how long and how to clear them. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
 ## Design backlog
 

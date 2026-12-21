@@ -142,7 +142,7 @@ sequenceDiagram
 
 A model slider that sets the number of plates is part of the mathematical scene. A field asking for the number left over is an answer draft. Keep the slider value and restore the target language's field. A first visit starts blank with help closed. A saved choice resolves by option ID, never by its position on screen.
 
-In the unscored [divisibility workbook](problem-practice.md#divisibility-practice), switching languages preserves the tab, position and mathematical work, including saved rounds, selected digit sets and the order of tile copies. In **Reasoning**, restore the same case, numeric input and corresponding choices. Display the selected reason in the new language. Refresh visible and spoken text together. A switch never checks the answer.
+In the unscored [divisibility workbook](problem-practice.md#divisibility-practice), switching languages preserves the tab, position and mathematical work, including saved rounds, selected digit sets and the order of tile copies. In **Reasoning**, restore the same case, numeric input and corresponding choices. In **Mixed practice**, keep the number, options, selected divisors, current step and chosen rule. Render visible and spoken text in the new language without disclosing the second step early. A switch never checks the answer.
 
 1. Capture the outgoing state before leaving. Include the revision, check and case in the [draft key](data-model.md#learner-records). Keep access to unsaved work in memory. An unreadable draft needs recovery before an empty draft can overwrite it.
 2. Apply only the latest request for this destination. Canceling, navigating away or choosing a third language invalidates earlier responses, even if a slow figure arrives last.

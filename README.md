@@ -38,7 +38,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D3 and D4 reached Pages** through [PR 29](https://github.com/javaquasar/math-for-kids/pull/29). In **Combine tests**, find the digits that pass every rule. In **Build a number**, arrange all the tiles or decide that no arrangement works.
 
-**D5 · Local development.** The [Reasoning tab](docs/problem-practice.md#d5--reasoning) adds five activities. Find the first mistake, give your own counterexample or choose a reason that covers every case. Each activity has six examples you can revisit. All four workbook tabs leave scheduled reviews unchanged.
+**D5 reached Pages** through [PR 30](https://github.com/javaquasar/math-for-kids/pull/30). The [Reasoning tab](docs/problem-practice.md#d5--reasoning) adds five activities. Find the first mistake, give your own counterexample or choose a reason that covers every case. Each activity has six examples you can revisit.
+
+**D6 · Local development.** In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together. The five workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

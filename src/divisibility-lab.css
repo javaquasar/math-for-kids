@@ -1,14 +1,18 @@
 .dv { container: workbook / inline-size; }
 .lab-picker {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: .35rem;
   padding: .35rem;
   background: #edf0fc;
   border-radius: 1.15rem;
   margin-bottom: 1rem;
 }
-@container workbook (max-width: 44rem) {
+@container workbook (min-width: 44rem) {
+  .lab-picker .wb-button { flex-direction: column; gap: .3rem; line-height: 1.25; }
+}
+@container workbook (width < 44rem) {
+  .lab-picker #dv-mixed { grid-column: 1 / -1; }
   .lab-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-picker svg { display: none; }
 }
