@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9` and [D13](quality-assurance.md#d13-publication) at `b830806`. D14 and D15 are in local development. D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. D16 is in preparation. The delivery experiment remains a proposal. Assessment and collection scope are unchanged.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -16,7 +16,7 @@ A child should be able to resume the right question, make a decision, see exactl
 | [D16 · Observe and decide](#d16-observe-and-decide) | L8, L9 and open usability questions | A pinned candidate and genuine visits | Separate findings for independent work, guided work and return |
 | [Delivery experiment](#delivery-experiment) | R4 | D11 direct smoke | Keep or reject a loading change based on paired measurements |
 
-The order of future releases is a recommendation. D11–D15 and the delivery experiment can be verified with synthetic profiles. Plan observation sessions separately and record the precise revision each time. A change to prompts, guidance or layout between visits limits what can be inferred.
+Synthetic profiles cover D11–D15 release checks. Record the precise revision at each real visit. A change to prompts, guidance or layout between visits limits what can be inferred.
 
 ## D11 Reliable return
 
@@ -112,7 +112,9 @@ Use the [independent solutions and return checks](quality-assurance.md#lesson-pa
 
 ## D16 Observe and decide
 
-Keep the existing [M5 record](m5-session-review.md) tied to its stated build. Use a separate blank workbook record per visit. Record only the release SHA, edition, device class, activity, case key, interval since the first visit and the categories below. Use no names, recordings, screenshots of children, verbatim answers, tracking identifiers or site telemetry.
+**Preparation only.** No learner visits have been reported. Follow the [workbook session guide](divisibility-session-review.md) and [check the blank materials](quality-assurance.md#workbook-observation-kit) separately. Keep the existing [M5 record](m5-session-review.md) tied to its stated build.
+
+Use a separate paper sheet per visit. Record only the release SHA, edition, device class, activity, case key, interval since the first visit and the categories below. Keep completed sheets private. Do not send or commit them. Use no names, recordings, screenshots of children, verbatim answers, tracking identifiers or site telemetry.
 
 | Question | First visit | Later visit on an unseen case | Decision |
 | --- | --- | --- | --- |
