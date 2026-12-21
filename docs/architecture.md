@@ -248,7 +248,9 @@ A future import should preserve each source page reference, the ordered figures,
 
 ## Practice and spaced review
 
-The ungraded [divisibility workbook](problem-practice.md#divisibility-practice) keeps its own drafts in the browser profile. A [Mixed practice](problem-practice.md#d6--mixed-practice) round uses a seed and position to reproduce the question. Keep the selected divisors, explanation step and chosen rule with that question. The Math Engine supplies each test result. The Learning Engine checks the set and rule together. Switching steps, checking, revealing and retrying leave the scheduled queue, attempts and awards unchanged.
+The ungraded [divisibility workbook](problem-practice.md#divisibility-practice) keeps its own drafts in the browser profile. [Mixed practice](problem-practice.md#d6--mixed-practice) and [Full groups](problem-practice.md#d7--full-groups) share the logic for moving between questions and swapping rounds. Keep separate saved data for each tab and preserve the existing D6 format. A seed and position reproduce each question.
+
+Mixed practice retains the divisor set, step and rule. Full groups keeps three separate input values. The Math Engine derives both changes from the original total and supplies the quantities for the diagram and equations. The Learning Engine checks the complete response. Checking, revealing and retrying leave the scheduled queue, attempts and awards unchanged.
 
 [Stage 6 spaced repetition](spaced-repetition.md) defines a single queue for Today and Review. The Learning Engine filters the eligible history keys and orders due work. The session coordinator restores the active position and obtains a complete case. The storage adapter commits each outcome and the corresponding round changes together. See [the dated journey](spaced-repetition.md#worked-learner-journey) and [the recovery sequence](spaced-repetition.md#saving-and-recovery).
 

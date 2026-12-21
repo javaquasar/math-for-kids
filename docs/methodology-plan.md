@@ -99,7 +99,9 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D6 · Mixed practice.** Let the learner choose the applicable tests before naming a candidate to explain. A rule must work for every number, even when the example fails the test. Check the divisor set and the rule together. A correct selection alone cannot establish that the learner can give a proof.
 
-The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes changes to a number, complete solution sets, story problems and optional local practice after mistakes (D7–D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
+**D7 · Full groups.** After the first attempt, ask whether any objects are outside the groups. If so, compare removing those objects with adding just enough to finish another group. Both changes start from the same total. Contrast 50 with 48 in groups of six. When everything already fits, changing nothing works in both directions. The workbook checks the three amounts. Ask separately how the learner knows that a smaller change cannot work.
+
+The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes complete solution sets, story problems and optional local practice after mistakes (D8–D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
 
 ## M6 · Future curriculum options
 

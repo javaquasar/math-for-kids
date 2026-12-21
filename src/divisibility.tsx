@@ -10,13 +10,15 @@ import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { Lesson } from "./divisibility-lesson";
 import { Digits, Setting } from "./divisibility-controls";
-import { Lab, LabPicker, type View } from "./divisibility-lab";
+import { Lab, LabPicker, views, type View } from "./divisibility-lab";
 import { Reasoning } from "./divisibility-reasoning";
 import { MixedPractice } from "./divisibility-mixed";
+import { FullGroups } from "./divisibility-groups";
 import "./divisibility.css";
 import "./divisibility-lab.css";
 import "./divisibility-reasoning.css";
 import "./divisibility-mixed.css";
+import "./divisibility-groups.css";
 
 export const divisibilityPath = "/practice/divisibility";
 
@@ -120,18 +122,22 @@ export function Divisibility() {
   const lesson = workbook.inventory.lessons.find(l => l.id === "digits" && l.path === origin);
   const copy = wording(locale);
   // Earlier clients must only see tabs they know how to open.
-  const [legacy] = useSaved<Exclude<View, "reason" | "mixed">>("divisibility-view-v1", "practice");
-  const [previous] = useSaved<Exclude<View, "mixed"> | null>("divisibility-view-v2", null);
-  const [selected, choose] = useSaved<View | null>("divisibility-view-v3", null);
-  const view = selected ?? previous ?? legacy;
+  const { profile } = useProgress();
+  const [selected, choose] = useSaved<View | null>("divisibility-view-v4", null);
+  const oldView = [3, 2, 1].map(version => profile.slices["divisibility-view-v" + version])
+    .find((value): value is View => views.some(view => view === value));
+  const view = selected ?? oldView ?? "practice";
   return <div className="dv">
     <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
       ← {lesson?.title ?? t("gardenPractice")}
     </PageLink>
     <div className="journey-title"><p>{copy("practice")}</p><h1 tabIndex={-1}>{copy("title")}</h1></div>
     <LabPicker view={view} choose={choose} />
-    {view === "practice" ? <Practice /> : view === "reason" ? <Reasoning />
-        : view === "mixed" ? <MixedPractice /> : <Lab key={view} mode={view} />}
+    {view === "practice" && <Practice />}
+    {view === "reason" && <Reasoning />}
+    {view === "mixed" && <MixedPractice />}
+    {view === "groups" && <FullGroups />}
+    {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
   </div>;
 }
 
