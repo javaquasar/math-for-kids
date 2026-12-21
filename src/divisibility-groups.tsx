@@ -9,7 +9,7 @@ import { groupWording } from "./content/divisibility-groups-copy";
 import { gradeGroups, type GroupGrade, type GroupInput } from "./learning/divisibility-groups";
 import { blankGroups, groupRounds, type GroupDraft } from "./learning/divisibility-groups-book";
 import { groupFacts } from "./math/divisibility-groups";
-import { canReapplyGroupEdit, groupsKey, type GroupEdit } from "./divisibility-groups-recovery";
+import { canReapplyGroupEdit, groupsKey, guidedGroupsKey, type GroupEdit } from "./divisibility-groups-recovery";
 import "./divisibility-recovery.css";
 
 const fields = ["loose", "remove", "add"] as const;
@@ -61,15 +61,17 @@ function GroupSolution({ q }: { q: GroupExercise }) {
   </div>;
 }
 
-export function FullGroups() {
+export function FullGroups({ guided = false }: { guided?: boolean }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const text = groupWording(locale);
-  const [book, save] = useSaved(groupsKey, groupRounds.initial);
+  const [book, save] = useSaved(guided ? guidedGroupsKey : groupsKey, groupRounds.initial);
   const learner = useLearner();
-  const { profile, status, rejectedGroupEdits } = useProgress();
+  const { profile, status, rejectedGroupEdits: allEdits } = useProgress();
+  const rejectedGroupEdits = allEdits.filter(edit => edit.caseId.startsWith("path/") === guided);
   const { seed, index } = book.current;
   const q = groupExercise(seed, index);
+  const caseId = guided ? "path/" + q.id : q.id;
   const draft = groupRounds.read(book);
   const result = draft.checked ? gradeGroups(q, draft) : null;
   const error = result && result.status !== "right" ? result : null;
@@ -90,9 +92,9 @@ export function FullGroups() {
     }
   }, [rejectedGroupEdits]);
   useLayoutEffect(() => {
-    active.current = q.id + "/" + locale;
+    active.current = caseId + "/" + locale;
     return () => { active.current = null; };
-  }, [q.id, locale]);
+  }, [caseId, locale]);
   useLayoutEffect(() => {
     if (focus.current) document.getElementById(focus.current)?.focus();
     focus.current = null;
@@ -115,18 +117,18 @@ export function FullGroups() {
         onChange={event => {
           focus.current = null;
           editedField.current = event.currentTarget;
-          learner.editGroupField({ field: key, value: event.currentTarget.value, caseId: q.id, locale });
+          learner.editGroupField({ field: key, value: event.currentTarget.value, caseId, locale });
         }} />
     </div>;
   }
   return <div className="gp">
-    <div className="dv-steps lab-toolbar">
+    {!guided && <div className="dv-steps lab-toolbar">
       <strong>{copy("example")} {index + 1} / {roundSize}</strong>
       {book.previous && <Button id="groups-swap" variant="quiet" onClick={() => go(groupRounds.swap(book))}>{copy("swap")}</Button>}
       <Button id="groups-new" variant="quiet" onClick={() => go(groupRounds.fresh(book))}>
         <span aria-hidden="true">↻</span>{copy("fresh")}
       </Button>
-    </div>
+    </div>}
     {book.previous && <p className="dv-saved">{copy("saved")}</p>}
     <section className="gp-task dv-task" data-index={index} data-total={q.total} data-size={q.size}>
       <h2 id="groups-heading" tabIndex={-1} aria-describedby="groups-givens">{text("title")}</h2>
@@ -138,7 +140,7 @@ export function FullGroups() {
         <p id="groups-recovery-title" role="status" tabIndex={-1}>{text("notSaved")}</p>
         {rejectedGroupEdits.map(edit => {
           const sameLocale = edit.locale === locale;
-          const sameQuestion = edit.caseId === q.id && sameLocale;
+          const sameQuestion = edit.caseId === caseId && sameLocale;
           const showRejected = sameQuestion || sameLocale && /^[0-9]+$/.test(edit.value);
           const ready = status === "ready" || status === "stale";
           const eligible = ready && sameQuestion && canReapplyGroupEdit(profile, edit);
@@ -190,13 +192,13 @@ export function FullGroups() {
         <Button id="groups-reset" variant="secondary" onClick={() => edit(blankGroups, "groups-heading")}>{copy("again")}</Button>
       </>}
     </section>
-    <div className="dv-nav">
+    {!guided && <div className="dv-nav">
       <Button variant="quiet" id="groups-prev" disabled={!index} onClick={() => go(groupRounds.move(book, index - 1))}>
         ← {copy("prev")}
       </Button>
       {index < roundSize - 1
         ? <Button variant="secondary" id="groups-next" onClick={() => go(groupRounds.move(book, index + 1))}>{copy("next")} →</Button>
         : <Button variant="secondary" id="groups-another" onClick={() => go(groupRounds.fresh(book))}>{copy("fresh")} →</Button>}
-    </div>
+    </div>}
   </div>;
 }

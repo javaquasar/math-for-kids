@@ -113,6 +113,8 @@ Return to the original draft and let the learner decide what to change. Success 
 
 **D14 · Better rounds.** Ask which place controls the answer. For example, any digit can fill `6?90` for divisibility by 10, but only 0 completes `619?`. For [All solutions](problem-practice.md#d8--all-solutions), ask whether widening the range could make an empty answer change. A different first question or a rearranged choice alone cannot establish independent transfer.
 
+**D15 · Apply the idea.** Use the [lesson paths](problem-practice.md#lesson-paths) to separate following a method from choosing one. Can the last digits alone settle the question? Must the smallest total equal the product? Which change is actually possible with the supplies available? Ask for the reasoning after the learner has chosen. Record no inference about independent transfer from a reveal, a repeat or a scripted browser check.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

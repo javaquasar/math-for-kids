@@ -87,7 +87,7 @@ function Proof({ d }: { d: Divisor }) {
   </>;
 }
 
-export function Lesson({ ds, onReturn }: { ds: readonly Divisor[]; onReturn: () => void }) {
+export function Lesson({ ds, onReturn }: { ds: readonly Divisor[]; onReturn?: () => void }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const [d, select] = useState(ds[0]);
@@ -99,6 +99,6 @@ export function Lesson({ ds, onReturn }: { ds: readonly Divisor[]; onReturn: () 
         onClick={() => select(n)}>÷ {n}</Button>)}
     </div>}
     <Proof d={d} key={d} />
-    <Button id="dv-return" variant="quiet" onClick={onReturn}>← {copy("backToTask")}</Button>
+    {onReturn && <Button id="dv-return" variant="quiet" onClick={onReturn}>← {copy("backToTask")}</Button>}
   </section>;
 }

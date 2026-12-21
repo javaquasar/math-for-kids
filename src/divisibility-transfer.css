@@ -1,0 +1,149 @@
+#transfer-task {
+  --transfer-border: #b7c8db;
+  padding: clamp(0.7rem, 3vw, 1.4rem);
+  border: 1px solid var(--transfer-border);
+  border-radius: var(--workbook-inset-radius);
+  background: #f5f8fe;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.transfer-story {
+  padding: min(0.9rem, 3vw);
+  border-radius: 0.75rem;
+  background: #e8f0fc;
+}
+
+.transfer-story h2,
+.transfer-story p,
+.transfer-proof h3 {
+  margin-block: 0 0.55rem;
+}
+
+.transfer-story p {
+  margin-block-end: 0;
+}
+
+.transfer-options {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0.95rem 0 0;
+  padding: 0;
+}
+
+.transfer-options legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 850;
+  max-inline-size: 100%;
+}
+
+.transfer-options > div,
+.transfer-actions,
+.transfer-equations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.transfer-options[data-group="rule"] > div {
+  display: grid;
+  justify-items: start;
+}
+
+.transfer-options .wb-button {
+  background: white;
+  text-align: start;
+}
+
+.transfer-options .wb-button[aria-pressed="true"] {
+  background: var(--workbook-action);
+  color: var(--workbook-on-action);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.transfer-actions,
+.transfer-numbers {
+  margin-block-start: 0.9rem;
+}
+
+.transfer-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.55rem;
+}
+
+.transfer-numbers .wb-input {
+  width: 100%;
+  min-inline-size: 0;
+}
+
+#transfer-task :is(#transfer-heading, #transfer-feedback):focus {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  scroll-margin-block: 0.5rem;
+}
+
+#transfer-feedback,
+.transfer-proof {
+  border-radius: 0.7rem;
+  padding: 0.6em;
+}
+
+#transfer-feedback {
+  background: var(--workbook-retry);
+  color: var(--workbook-retry-ink);
+  font-weight: 800;
+}
+
+#transfer-feedback[data-result="right"] {
+  background: var(--workbook-success);
+  color: var(--workbook-success-ink);
+}
+
+#transfer-feedback[data-result="worked"] {
+  background: var(--workbook-secondary);
+  color: var(--workbook-action);
+}
+
+.transfer-proof {
+  background: var(--workbook-paper);
+  border: 1px solid var(--transfer-border);
+  margin-block: 0.8rem;
+}
+
+.transfer-proof p {
+  margin-block: 0.5em;
+}
+
+.transfer-proof-rows,
+.transfer-equations {
+  margin-block: 0.65em;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-proof-rows > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35em 0.7em;
+  padding: 0.45em;
+  border-bottom: 1px solid var(--workbook-rule);
+}
+
+.transfer-proof-rows b,
+.transfer-equations li {
+  padding: 0.2em 0.4em;
+  border-radius: 0.3em;
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+}
+
+.transfer-proof-rows [data-pass="false"] b {
+  background: var(--workbook-retry);
+  color: var(--workbook-retry-ink);
+}

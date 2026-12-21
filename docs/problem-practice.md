@@ -6,7 +6,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 ## Divisibility practice
 
-Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
+Open **Divisibility tests** from Practice or any of the three lessons. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
 **Practice** is the default activity, with five exercises and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last activity.
 
@@ -24,9 +24,21 @@ A leading gap cannot be zero. A wrong answer stays editable. A hint can highligh
 
 Open the current activity name to see all eight choices. Selecting one closes the picker and restores its question. **To the task** moves keyboard focus to the question. In Practice, Combine tests and Build a number, use **Change** to edit the settings. **Apply** opens the chosen settings with their own round and draft. **Cancel** keeps the original question and answers.
 
-After **Try again** in Practice, focus the question or an answer so that the keyboard reaches the choices before **Check**. For a wrong action in Story problems, return to the whole action group with the error available and both choices reachable. On leaving the workbook, restore the link that opened it from Practice or Digits. Use the page heading if the link is unavailable.
+After **Try again** in Practice, focus the question or an answer so that the keyboard reaches the choices before **Check**. For a wrong action in Story problems, return to the whole action group with the error available and both choices reachable. On leaving the workbook, restore the exact link that opened it from Practice or a lesson. Use the page heading if the link is unavailable.
 
 An answer can appear while saving is still in progress. Wait for confirmation before reloading. If a save fails, keep the page open and retry. In Full groups, review a [rejected entry](data-model.md#full-groups-recovery) before leaving the tab.
+
+### Lesson paths
+
+Open the regular workbook or resume the named activity at the displayed question number out of six. A separate link starts or continues the path for the current lesson. Practice offers all three. Each path keeps [its own place](data-model.md#lesson-path-drafts). Stop at any point without changing the saved round.
+
+| Lesson | Familiar work | A new situation |
+| --- | --- | --- |
+| Digits | Explain why adding digits works for 3. Predict whether a different number passes in D2, try D1, then choose tests without a highlighted ending in D6. An eligible mistake can offer D10. | The two recording counts end in the same digits. Choose a method and decide which collection can fill batches of three. |
+| Arrays | Compare tests for 3 and 4 with tests for 4 and 6. For 4 and 6, intersect digit sets in D3 and arrange all the tiles in D4. | Choose both conditions and find the smallest positive number of lamps that can fill rows of either size. |
+| Sharing | Separate the number in a group from the number of groups in D7. Compare two D9 stories that start with 50 and allow opposite changes. | Use the available lanterns and the option to set some aside to choose the direction and the smallest change. |
+
+Check each final task or explicitly reveal its explanation. A retry revisits the same situation. Neither action records an attempt or awards progress.
 
 ### D1 · Six-question rounds
 
