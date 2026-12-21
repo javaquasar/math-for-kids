@@ -22,7 +22,10 @@ export type MixedBook = Workbook<MixedDraft> & {
 };
 export const blankMixed: MixedDraft = { selected: [], rule: null, stage: "pick", checked: false };
 
-const rounds = workbookRounds(blankMixed);
+const rounds = workbookRounds(blankMixed, (seed, index) => {
+  const q = mixedExercise(seed, index);
+  return JSON.stringify([q.number, q.target, [...q.options].sort()]);
+});
 export const { initial: initialMixed, read: readMixed } = rounds;
 
 export function clearFollowUp(book: MixedBook): MixedBook {

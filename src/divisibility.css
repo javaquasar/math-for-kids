@@ -281,7 +281,9 @@
 .dv-digit-set b { display: block; }
 .dv-digit-proof ul { list-style: none; padding: 0; margin: 0; }
 .dv-digit-proof li { border-top: 1px solid var(--rule); padding-block: .35rem; }
-.dv-digit-proof summary, .fu-comparison summary {
+.dv-fixed-ending { margin-top: .75rem; background: white; border-radius: .75rem; padding: 0 .8rem; text-align: left; }
+.dv-fixed-ending p { padding-bottom: .75rem; }
+.dv-fixed-ending summary, .dv-digit-proof summary, .fu-comparison summary {
   min-height: 44px;
   min-width: 44px;
   cursor: pointer;

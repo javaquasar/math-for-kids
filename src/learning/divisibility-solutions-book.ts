@@ -1,3 +1,4 @@
+import { solutionExercise } from "../content/divisibility-solutions";
 import type { SolutionExercise } from "../content/divisibility-solutions";
 import { workbookRounds } from "./divisibility-workbook";
 
@@ -13,7 +14,10 @@ export type SolutionDraft = {
 export const blankSolutions: SolutionDraft = {
   values: [], input: "", none: false, checked: false, worked: false, adding: false,
 };
-export const solutionRounds = workbookRounds(blankSolutions);
+export const solutionRounds = workbookRounds(blankSolutions, (seed, index) => {
+  const q = solutionExercise(seed, index);
+  return JSON.stringify([q.low, q.high, q.digit, [...q.divisors].sort()]);
+});
 
 type Bounds = Pick<SolutionExercise, "low" | "high">;
 

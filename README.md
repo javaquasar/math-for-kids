@@ -52,7 +52,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D11 and D12 reached Pages** through [PR 36](https://github.com/javaquasar/math-for-kids/pull/36) at `61aa1d9`. In the [workbook](docs/problem-practice.md#choosing-an-activity-and-returning), open the current activity name to see all eight choices. Use **Change** to edit round settings and **To the task** to jump to the question. Wait for saving to finish before reloading. If two tabs edit Full groups, review any rejected entry while the tab is still open. See the [release checks](docs/quality-assurance.md#d11-and-d12-publication).
 
-**D13 · Local development.** [Learn from an answer](docs/divisibility-development-plan.md#d13-learn-from-an-answer) keeps the first prediction visible, compares chosen digits and yes/no answers with the results and explains why some sets of tiles have no solution. These exercises remain ungraded.
+**D13 reached Pages** through [PR 37](https://github.com/javaquasar/math-for-kids/pull/37) at `b830806`. [Learn from an answer](docs/divisibility-development-plan.md#d13-learn-from-an-answer) keeps the first prediction visible, compares chosen digits and yes/no answers with the results and explains why some sets of tiles have no solution. See the [release checks](docs/quality-assurance.md#d13-publication).
+
+**D14 · Local development.** [Better rounds](docs/divisibility-development-plan.md#d14-better-rounds) changes where gaps appear and how choices are ordered, checks new rounds for repeated questions and explains when one divisibility test covers another. Saved work keeps its original questions and choices. The workbook remains ungraded.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

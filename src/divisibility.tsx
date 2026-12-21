@@ -7,7 +7,7 @@ import { topics, type Level, modes, roundSize, type Exercise, type Mode } from "
 import { ruleText, wording } from "./content/divisibility-copy";
 import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./learning/divisibility";
 import { testsFor } from "./math/divisibility";
-import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
+import { activeRounds, changeRound, freshRound, question, selectPractice, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { DigitProof } from "./divisibility-digit-proof";
 import { Lesson } from "./divisibility-lesson";
 import { labWording } from "./content/divisibility-lab-copy";
@@ -112,6 +112,10 @@ function Task({ q, draft, save }: {
       </Button>)}
     </div>}
     <div role="status">{result !== "open" && <p ref={feedback} tabIndex={-1} className={done ? "dv-ok" : "dv-retry"}>{copy(result)}</p>}</div>
+    {done && q.fixedEnding && <details className="dv-fixed-ending">
+      <summary>{copy("whyEvery")}</summary>
+      <p>{copy("sameEnding").replace("@", q.fixedEnding).replace("#", target)}</p>
+    </details>}
     {done && (q.mode === "all" ? <DigitProof q={q} draft={draft} /> : <Solution q={q} choices={choices} />)}
     <div className="dv-actions">
       {done ? <Button key="repeat" onClick={() => save(initial)}>{copy("again")}</Button> :
@@ -167,7 +171,7 @@ function Practice() {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const { profile, status } = useProgress();
-  const [book, save] = useSaved<Book | null>("divisibility-book-v2", null);
+  const [book, save] = useSaved<Book | null>("divisibility-book-v3", null, "divisibility-book-v2");
   const [learning, learn] = useState(false);
   const focus = useRef(false);
   useLayoutEffect(() => {
@@ -198,7 +202,7 @@ function Practice() {
   return <>
     <RoundSettings current={{ topic, level, mode }}
       summary={["÷ " + list.format(q.ds.map(String)), copy(mode), copy("level") + " " + level]}
-      apply={settings => save(old => old && { ...old, ...settings })}>
+      apply={settings => save(old => old && selectPractice(old, settings))}>
       {({ topic, level, mode }, edit) => <>
         <div className="dv-selectors">
           <Setting label={copy("target")} selected={list.format(topics[topic].map(String))}>
@@ -240,7 +244,7 @@ function Practice() {
         <Button variant="quiet" disabled={!index} onClick={() => go(changeRound(book, { index: index - 1 }))}>← {copy("prev")}</Button>
         {index < roundSize - 1
           ? <Button variant="secondary" onClick={() => go(changeRound(book, { index: index + 1 }))}>{copy("next")} →</Button>
-          : <Button variant="secondary" onClick={() => go({ ...book, mode: modes[(modes.indexOf(mode) + 1) % modes.length] })}>
+          : <Button variant="secondary" onClick={() => go(selectPractice(book, { topic, level, mode: modes[(modes.indexOf(mode) + 1) % modes.length] }))}>
             {copy("newMode")} →</Button>}
       </div>
     </>}

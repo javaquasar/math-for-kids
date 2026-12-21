@@ -103,3 +103,11 @@ export function solutionExercise(seed: number, index: number): SolutionExercise 
   while (cases.length <= index) cases.push(makeCase(seed, cases.length, plan[cases.length], cases, draw));
   return { id: ["solutions", "v1", seed, index].join("/"), ...cases[index] };
 }
+
+/** The next contrast is discussion only. It never changes the question's bounds or answer. */
+export function intervalContrast(q: SolutionExercise) {
+  const example = starter[1];
+  if (q.low !== example.low || q.high !== example.high || q.digit !== example.digit ||
+    q.divisors.join() !== example.divisors.join()) return null;
+  return { before: 1344, after: 1404, otherDigit: 5, otherTests: [2, 3] as const };
+}

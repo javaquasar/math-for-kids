@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [D11 recovery and D12 layout](#workbook-recovery-and-layout) and the [D13 explanations](#workbook-explanations). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [recovery and layout](#workbook-recovery-and-layout), [explanations](#workbook-explanations) and [round compatibility](#better-rounds). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -460,7 +460,7 @@ An independent upgrade check used three synthetic D10 profiles. The D1 and D7 dr
 
 ### Workbook explanations
 
-D13 is a local candidate. Run `tests/e2e/divisibility-explanations.spec.ts` and `tests/e2e/divisibility-build-proof.spec.ts` alongside the existing workbook suites. Their matching unit tests check generated cases and arithmetic. Verify [draft compatibility](data-model.md#workbook-explanations) and the following cases in all three editions.
+Run `tests/e2e/divisibility-explanations.spec.ts` and `tests/e2e/divisibility-build-proof.spec.ts` alongside the existing workbook suites. Their matching unit tests check generated cases and arithmetic. Verify [draft compatibility](data-model.md#workbook-explanations) and the following cases in all three editions.
 
 | Area | Acceptance check |
 | --- | --- |
@@ -470,6 +470,68 @@ D13 is a local candidate. Run `tests/e2e/divisibility-explanations.spec.ts` and 
 | D10 · QA05, QA11 | For 4314 choose 2, 3 and 6, then the rule for 15 instead of 12. On 9756 predict No for 12 and Yes for 15, then reveal. Compare each prediction to the opposite result. Repeat with one error, both correct, No plus a blank and both blank. Return to the unchanged 4314 draft without a second offer. Where no ending determines a test, show the calculation directly, such as `9002 = 1286 × 7`. |
 
 For QA02, QA04 and QA09, check keyboard access, enlarged text, reload and all six language switch directions for persistent work. Compare visible and spoken arithmetic. Before success or reveal, keep the D1, D4 and D10 worked comparisons hidden in both channels. Distinguish reveal from success. Preserve the [ungraded boundary](problem-practice.md#evidence-across-the-workbook).
+
+#### D13 publication
+
+[PR 37](https://github.com/javaquasar/math-for-kids/pull/37) merged at `b8308062cd83992422d26ad9a2b283fb66d9d388`. The [main workflow](https://github.com/javaquasar/math-for-kids/actions/runs/50885701001) passed 2,420 unit tests and 435 browser tests. Pages deployed at 20:01:32 UTC on 21 December 2026. Hosted smoke passed at 20:01:50 UTC.
+
+An independent check on the published build used synthetic D12 profiles in English, Ukrainian and Russian. D1 showed the solution without inventing a learner selection for an older reveal. A newly recorded selection survived reload. The D7 draft retained the value 2. D10 distinguished No from an unanswered test. Scheduled review stayed unchanged.
+
+### Better rounds
+
+D14 is in local development. Use `tests/unit/divisibility-better-rounds.test.ts` and `tests/e2e/divisibility-better-rounds.spec.ts` alongside the earlier workbook suites.
+
+| Area | Acceptance check |
+| --- | --- |
+| Upgrade · QA04, QA09, QA11 | Restore pre-D1, D9, D10 and D13 synthetic work. Verify [version selection](data-model.md#workbook-versions), including an implicit D1 or D3 round. Change settings before editing, return, start a new round and swap twice. Compare prompts, semantic choices, order, original digits, feedback, language and positions after reload. Verify the three older records remain intact. Later writes from an older client must leave the new records unchanged. |
+| D1 and D3 · QA03, QA05 | Enumerate legal digits for every mask. For 2, 5 and 10 at level 1, allow at most one all-digit mask in each gap activity. For 100 at all three levels, check for a failing single-zero ending in both decision and selection rounds. Verify each D3 intermediate set and intersection. Keep `24?2` and the joint digits 1 and 7. Compare aligned D1 and D3 opening questions, then record all six positions by group and level. |
+| D5 · QA03, QA09 | Restore an older book and open a new one. Check each method slot pairs with two different reason slots in the new book. Inspect repeated offsets, answer lengths and grammatical cues in each edition. Verify the same decisions after checking, reveal, reload and language changes. |
+| New rounds · QA05, QA11 | Compare every candidate question with all six questions in each saved round after ordinary and swapped starts. Reproduce D7 at 13→14→13→new, D8 at 538 and D9 at 132. Test seed wrap, reordered options, and repeated tile values. Force 32 overlapping candidates. Verify the fewest repeats with the retained round first, then the displaced one, then the earliest tie. |
+| D8 · QA03, QA05, QA09 | Enumerate every integer in each inclusive range. Check all 15 three-divisor combinations for implication among divisors alone. In (2, 3, 4), passing 4 implies passing 2. In (3, 4, 8), passing 8 implies passing 4. For the other 13, confirm that no test follows from the other two alone. Keep D8 worked explanations, including the second starter’s [range comparison](problem-practice.md#d8--all-solutions), hidden in text and speech until success or reveal. |
+
+Preserve the existing review queue, attempts, term evidence and awards.
+
+#### Local generator sample
+
+The D14 rerun used the [audit seeds and arithmetic checks](divisibility-audit.md#arithmetic-and-content-checks). The following checks passed locally. Counts include repeated cases and describe only the sampled generators. Publication and learner outcomes require separate evidence.
+
+| Activity | Coverage |
+| --- | --- |
+| D1 and D2 | 282,960 exercises and 80 teaching records. For 100, all 786 decision and selection rounds across the three levels included a failing number ending in exactly one zero. |
+| D3 and D4 | 18,864 intersections, 40,086 individual digit sets and 24,624 tile sets. |
+| D6–D9 | 24,582 questions per activity. D8 had 8,194 answer sets of each kind (empty, single and multiple). Of the empty cases, 647 retained an implied divisor for the worked explanation. |
+| D10 | 60,012 follow-ups. |
+
+Compare D3 with D1 **Find all digits** at the same group, level and seed. Each cell covers 786 prompts (131 seeds × 6 positions). The first count is a match in the same position, the second a match elsewhere in the corresponding D1 round.
+
+| Divisors | Level 1 | Level 2 | Level 3 |
+| --- | --- | --- | --- |
+| 2, 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 3, 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 3, 4 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 4, 6 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2, 9 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 5, 9 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 4, 9 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2, 3, 5 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The historical audit found 18,078 same-position matches out of 18,864. The local sample found none. Different seeds and actual learner histories can still produce repeats.
+
+A separate sample compared a third round with both saved rounds after ordinary starts and swaps. None of 35,192 comparisons found a repeated question (D1 1,440, D3 96, D4 864 and D6–D9 8,198 each).
+
+#### Local choice and recovery checks
+
+In new D5 books, the six correct method → reason positions are 3→1, 1→3, 2→2, 1→1, 3→2 and 2→3. Each slot and each relative offset occurs twice. For each edition the table shows how often the correct text was longest or shortest in six cases, followed by the largest within-question ratio of longest to shortest text. These checks cover length cues only.
+
+| Text | English | Ukrainian | Russian |
+| --- | --- | --- | --- |
+| Methods | 2 / 2 / 1.24 | 1 / 2 / 1.12 | 2 / 2 / 1.29 |
+| Method reasons | 1 / 2 / 1.18 | 2 / 0 / 1.14 | 2 / 1 / 1.16 |
+| Find every digit reasons | 2 / 2 / 1.17 | 2 / 2 / 1.19 | 2 / 2 / 1.17 |
+
+Use `tests/unit/reasoning-presentation.test.ts` and `tests/e2e/reasoning-version.spec.ts` for the two layouts. The historical fixtures cover 90 localized cases and 480 grading combinations.
+
+A local Chromium check of the built candidate confirmed 57 states using synthetic pre-D1, D9 and D10 profiles across all three editions. These included previous rounds in D1, D3, D8 and D9, a historical incorrect D5 choice and reveal, and D10 No versus an unanswered test.
 
 ## Pilot review
 

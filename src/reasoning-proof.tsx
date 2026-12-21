@@ -1,6 +1,7 @@
 import { useLanguage } from "./language";
-import { classifications, completions, counters, type ReasonMode, type reasonCase } from "./content/reasoning";
+import { classifications, completions, counters, type ReasonMode } from "./content/reasoning";
 import { reasonWords } from "./content/reasoning-copy";
+import type { reasonPresentation } from "./content/reasoning-presentation";
 import { wording } from "./content/divisibility-copy";
 import { solvedResponse } from "./learning/reasoning";
 import { auditDigits, divisionLine } from "./math/reasoning";
@@ -29,7 +30,7 @@ function DigitAudit({ index }: { index: number }) {
 }
 
 export function Proof({ q, mode, index, input }: {
-  q: ReturnType<typeof reasonCase>; mode: ReasonMode; index: number; input: string;
+  q: ReturnType<typeof reasonPresentation>; mode: ReasonMode; index: number; input: string;
 }) {
   const { locale } = useLanguage();
   const lab = reasonWords(locale);
@@ -44,7 +45,7 @@ export function Proof({ q, mode, index, input }: {
       <Equation n={n} d={counters[index].claim} />
     </>}
     {choice !== null && <p className="rs-answer">
-      <strong>{mode === "classify" ? copy("answer") : lab(mode === "method" ? "option" : "step") + " " + (choice + 1)}</strong>
+      <strong>{mode === "classify" ? copy("answer") : lab(mode === "method" ? "option" : "step") + " " + (q.choiceOrder.indexOf(choice) + 1)}</strong>
       <span>{q.lines[choice]}</span>
     </p>}
     {mode === "complete" && <h3>{copy("answer")} · {answer.digits.join(", ")}</h3>}

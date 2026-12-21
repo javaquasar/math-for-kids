@@ -5,8 +5,8 @@ import { Button, TextField } from "./ui";
 import { roundSize } from "./content/divisibility";
 import { wording } from "./content/divisibility-copy";
 import { solutionWording } from "./content/divisibility-solutions-copy";
-import { solutionExercise, type SolutionExercise } from "./content/divisibility-solutions";
-import { solutionRows } from "./math/divisibility-solutions";
+import { intervalContrast, solutionExercise, type SolutionExercise } from "./content/divisibility-solutions";
+import { solutionRows, testRelation } from "./math/divisibility-solutions";
 import { numberChecks } from "./math/divisibility-lab";
 import { gradeSolutions } from "./learning/divisibility-solutions";
 import {
@@ -18,10 +18,23 @@ function SolutionProof({ q }: { q: SolutionExercise }) {
   const copy = wording(locale);
   const text = solutionWording(locale);
   const rows = solutionRows(q.low, q.high, q.digit, q.divisors);
+  const relation = q.divisors.length === 3 ? testRelation(q.divisors) : null;
+  const contrast = intervalContrast(q);
   const answers = rows.filter(row => row.pass).map(row => row.number);
   const test = (divisor: number) => copy("test").replace("#", String(divisor));
   return <div className="sl-work">
     <strong className="sl-answer">{copy("answer")} · {answers.length ? answers.join(", ") : text("none")}</strong>
+    {relation && <div className="sl-insight" data-relation={relation.kind}>
+      {relation.kind === "overlap" ? <div className="sl-overlap">
+        <strong>{relation.stronger} = {relation.times} × {relation.implied}</strong>
+        <p>{text("overlap", relation.stronger, relation.implied)}</p>
+      </div> : <p>{text("independent")}</p>}
+    </div>}
+    {contrast && <div className="sl-insight sl-contrast">
+      <strong>{text("compareTitle")}</strong>
+      <p>{text("adjacent", contrast.before, contrast.after)}</p>
+      <p>{text("contrast", contrast.otherDigit, ...contrast.otherTests)}</p>
+    </div>}
     <h3>{text("proof")}</h3>
     <p>{text("method", rows[0].number, q.digit, rows[rows.length - 1].number)}</p>
     <p>{text(answers.length ? "compare" : "impossible")}</p>

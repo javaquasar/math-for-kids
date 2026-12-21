@@ -5,13 +5,15 @@ import { Button } from "./ui";
 import { Digits, Setting } from "./divisibility-controls";
 import { wording } from "./content/divisibility-copy";
 import { reasonWords } from "./content/reasoning-copy";
-import { caseCount, completions, counters, modes, reasonCase, type ReasonMode } from "./content/reasoning";
+import { caseCount, completions, counters, modes, type ReasonMode } from "./content/reasoning";
 import { digitChoices } from "./math/divisibility-lab";
+import { reasonPresentation, reasoningVersion } from "./content/reasoning-presentation";
 import { gradeReason, initialResponse, type Response } from "./learning/reasoning";
 import { Proof } from "./reasoning-proof";
 
 type Draft = Response & { phase: "open" | "checked" | "worked" };
 type Book = {
+  version?: typeof reasoningVersion;
   mode: ReasonMode;
   positions: Partial<Record<ReasonMode, number>>;
   drafts: Record<string, Draft>;
@@ -22,10 +24,11 @@ export function Reasoning() {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const text = reasonWords(locale);
-  const [book, save] = useSaved<Book>("divisibility-reasoning-v1", { mode: "mistake", positions: {}, drafts: {} });
+  const [book, save] = useSaved<Book>("divisibility-reasoning-v2",
+    { version: reasoningVersion, mode: "mistake", positions: {}, drafts: {} }, "divisibility-reasoning-v1");
   const { mode, positions, drafts } = book;
   const index = positions[mode] ?? 0;
-  const q = reasonCase(mode, index, locale);
+  const q = reasonPresentation(mode, index, locale, book.version);
   const draft = drafts[q.id] ?? empty;
   const { choice, digits, input, reason, phase } = draft;
   const verdict = phase === "checked" ? gradeReason(mode, index, draft) : null;
@@ -70,7 +73,7 @@ export function Reasoning() {
       </Setting>
       <strong>{copy("example")} {index + 1} / {caseCount}</strong>
     </div>
-    <section className="rs-task" data-index={index} data-mode={mode}>
+    <section className="rs-task" data-index={index} data-mode={mode} data-reasoning-version={book.version ?? 1}>
       {mode === "counter" && <strong className="rs-label">{text("claimLabel")}</strong>}
       <h2 tabIndex={-1} id="reason-question">{q.prompt}</h2>
       {pattern && <>
@@ -95,16 +98,16 @@ export function Reasoning() {
             {n}
           </Button>)}
         </div> : <div className="rs-choices" role="group" aria-labelledby="reason-question">
-          {q.lines.map((line, i) => <Button variant="secondary" className="rs-choice" key={i} data-choice={i}
+          {q.choiceOrder.map((i, slot) => <Button variant="secondary" className="rs-choice" key={i} data-choice={i} data-slot={slot + 1}
             aria-pressed={choice === i} onClick={() => edit({ choice: i, reason: choice === i ? reason : null })}>
-            {mode !== "classify" && <b>{i + 1}</b>}{line}
+            {mode !== "classify" && <b>{slot + 1}</b>}{q.lines[i]}
           </Button>)}
         </div>}
         {(choice !== null || digits.length > 0) && <div role="group" className="rs-reasons" aria-labelledby="reason-why">
           <h3 id="reason-why">{text(mode === "complete" ? "exhaustive" : "why")}</h3>
-          {q.reasons.map((line, i) => <Button variant="secondary" className="rs-reason" key={i}
+          {q.reasonOrder.map((i, slot) => <Button variant="secondary" className="rs-reason" key={i} data-slot={slot + 1}
             data-reason={i} aria-pressed={reason === i} onClick={() => edit({ reason: i })}>
-            <span aria-hidden="true">{reason === i ? "✓" : ""}</span>{line}
+            <span aria-hidden="true">{reason === i ? "✓" : ""}</span>{q.reasons[i]}
           </Button>)}
         </div>}
         <div className="dv-actions">

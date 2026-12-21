@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12 reached Pages](quality-assurance.md#d11-and-d12-publication) at `61aa1d9`. D13 is in local development. D14–D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9` and [D13](quality-assurance.md#d13-publication) at `b830806`. D14 is in local development. D15, D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -67,17 +67,17 @@ Follow the [draft contract](data-model.md#workbook-explanations) and the [D13 ch
 
 ## D14 Better rounds
 
-**Compatibility comes first.** Freeze old generators for previously issued rounds. Treat unversioned rounds as their historical format. Pin the generator version with the round for new work. Preserve the fixed legacy bank, semantic option IDs, selected values, current and previous rounds, language and worked state. Snapshot synthetic pre-D1, D9 and D10 profiles before changing generation. Compare the restored prompt, order, choices and feedback after upgrade and a round swap. Never reinterpret an old positional answer under a new order.
+**Compatibility comes first.** Use the [version recorded for each round](data-model.md#workbook-versions) or its historical generator if the field is absent. Preserve the fixed legacy bank, semantic option IDs, selected values, current and previous rounds, language and worked state. Snapshot synthetic pre-D1, D9, D10 and D13 profiles. Compare the restored prompt, order, choices and feedback after upgrade and a round swap. Never reinterpret an old positional answer under a new order.
 
 | Improvement | Verification for newly issued material |
 | --- | --- |
 | Make a gap informative | In each level 1 round for 2, 5 and 10, allow at most one all-digit case per gap activity. Ask why the position cannot change the result. For 100 include at least one failing number ending in a single zero in each “Yes or no?” and “Choose all numbers” round. |
 | Separate a scaffold from fresh practice | Preserve the authored `24?2` introduction. Give D3 an independent sequence. In the aligned D1 and D3 sample report collisions by group and level. Require a different first prompt for each paired new start, except an explicitly linked teaching example. |
 | Remove answer cues | Vary D5 method and reason positions independently and deterministically. For each correct method slot use more than one correct reason slot across the six cases. Check repeated offsets, conspicuously long correct reasons and grammatical cues in all three editions. Retest saved choices after changing language. |
-| Prevent immediate repeats | Compare all six mathematical prompts with the retained round on both ordinary and swap paths. Include values, direction, constraints and response goal in the comparison. Ignore decoration and distractor order. Repeat the D7 seed 13→14→13→new case, D8 starting at 538 and D9 starting at 132. Test seed wrap, a bounded search and an explicit fallback when the pool is exhausted. |
-| Explain redundant conditions | In D8 classify each three-test set as intentional overlap or independent constraints. Show why passing 8 also covers 4 when relevant. Compare the interval 1345–1403 ending in 4 for 3 and 4 with a separate teaching example ending in 5 for 2 and 3. Only the latter is impossible regardless of the interval. Keep the existing range exercise contract. |
+| Prevent immediate repeats | Compare all six mathematical questions in a candidate with all six in each saved round. Ignore decoration and option order. Try up to 32 seeds. Minimize repeats with the current round first, then with the displaced round. Break ties by seed search order. Check D7 at 13→14→13→new, D8 at 538, D9 at 132, seed wrap and a pool with no disjoint candidate. |
+| Explain redundant conditions | In the worked view only, compare the three divisors with each other. Explain when 8 covers 4 or 4 covers 2. A last digit or the interval may impose further restrictions. After success or reveal compare 1345–1403 ending in 4 for tests 3 and 4 with a separate example ending in 5 for 2 and 3. Only the latter is impossible regardless of the interval. Keep the range exercise contract. |
 
-Repeat the [arithmetic sample](divisibility-audit.md#arithmetic-and-content-checks) with independent expected answers. Include the exact D3 intermediate sets and full D8 solution lists in the regression suite. Keep small deterministic regression cases in CI and record the coverage and exceptions of the wider sweep. Check both old and new formats before publishing.
+Repeat the [arithmetic sample](divisibility-audit.md#arithmetic-and-content-checks) with independent expected answers. Include the exact D3 intermediate sets and full D8 solution lists in the [D14 regression checks](quality-assurance.md#better-rounds). Keep small deterministic cases in CI and record the coverage and exceptions of the wider sweep. Check both old and new formats before publishing.
 
 ## D15 Apply the idea
 

@@ -241,14 +241,18 @@ export function readSlice<T>(profile: Profile, key: string, initial: T) {
 export function writeSlice(profile: Profile, key: string, value: unknown): Profile {
   return { ...profile, slices: { ...profile.slices, [key]: value } };
 }
-export function useSaved<T>(key: string, start: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
+// Versioned workbooks can read an earlier edition until the first edit.
+// Only the new key is written, so an older client cannot reinterpret new answers.
+export function useSaved<T>(key: string, start: T | (() => T), legacyKey?: string): [T, Dispatch<SetStateAction<T>>] {
   const [initial] = useState(start);
   const { profile } = useProgress();
   const agent = useLearner();
+  const read = useCallback((source: Profile) =>
+    readSlice(source, key, legacyKey ? readSlice(source, legacyKey, initial) : initial), [key, legacyKey, initial]);
   const change = useCallback((update: SetStateAction<T>) => agent.edit(old => {
-    const previous = readSlice(old, key, initial);
+    const previous = read(old);
     const next = typeof update === "function" ? (update as (before: T) => T)(previous) : update;
     return Object.is(previous, next) ? old : writeSlice(old, key, next);
-  }), [agent, key, initial]);
-  return [readSlice(profile, key, initial), change];
+  }), [agent, key, read]);
+  return [read(profile), change];
 }

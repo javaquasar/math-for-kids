@@ -1,3 +1,4 @@
+import { generateRound } from "./divisibility-generation";
 import { generateExercise, roundSize, topics, type Level } from "./divisibility";
 import { throughNextMultiple, type Divisor } from "../math/divisibility";
 import { digitChoices, hasAssignment } from "../math/divisibility-lab";
@@ -34,9 +35,18 @@ function validate(ds: readonly Divisor[], accepted: readonly (readonly Divisor[]
     !Number.isSafeInteger(seed) || seed < 1 || seed > maxSeed) throw new RangeError("Unknown divisibility lab exercise");
 }
 
-export function splitExercise(ds: readonly Divisor[], index: number, level: Level, seed: number): SplitExercise {
+export function splitExercise(ds: readonly Divisor[], index: number, level: Level, seed: number, generator: 1 | 2 = 1): SplitExercise {
   validate(ds, splitTopics, index, level, seed);
   const starterTopic = level === 1 && ds[0] === 4 && ds[1] === 6;
+  if (generator === 2) {
+    const round = generateRound(ds, "all", level, seed, roundSize, "combine");
+    if (starterTopic && seed === 1) {
+      const duplicate = round.findIndex(q => q.prompt === "24?2");
+      if (duplicate > 0) round[duplicate] = round[0];
+      round[0] = { ...round[0], prompt: "24?2" };
+    }
+    return { id: ["d3", "v2", ds.join("-"), level, seed, index].join("/"), ds, prompt: round[index].prompt };
+  }
   // In the starter topic, odd seeds take the low-number lane and even seeds take the high one.
   const sourceSeed = starterTopic ? (seed % 2 === 0 || seed === maxSeed ? seed - 1 : seed + 1) : seed;
   const make = (position: number) => generateExercise(ds, "all", position, level, sourceSeed).prompt;

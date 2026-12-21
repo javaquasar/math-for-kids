@@ -16,3 +16,12 @@ export function solutionRows(low: number, high: number, digit: number, selected:
   }
   return rows;
 }
+
+/** Compare the divisor tests alone. A required last digit can impose further restrictions. */
+export function testRelation(selected: readonly Divisor[]) {
+  for (const stronger of selected) {
+    const implied = selected.find(d => d !== stronger && stronger % d === 0);
+    if (implied) return { kind: "overlap" as const, stronger, implied, times: stronger / implied };
+  }
+  return { kind: "independent" as const };
+}
