@@ -111,6 +111,8 @@ Return to the original draft and let the learner decide what to change. Success 
 
 **D13 · Learn from an answer.** Use the [worked comparisons](divisibility-development-plan.md#d13-learn-from-an-answer) to ask which decision mattered. In D1 and D4, ask what excludes the remaining possibilities. In D2, keep the first prediction visible while studying the result. In D10, compare predictions with the two results before returning to the original problem. A worked explanation alone cannot establish independent reasoning.
 
+**D14 · Better rounds.** Ask which place controls the answer. For example, any digit can fill `6?90` for divisibility by 10, but only 0 completes `619?`. For [All solutions](problem-practice.md#d8--all-solutions), ask whether widening the range could make an empty answer change. A different first question or a rearranged choice alone cannot establish independent transfer.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

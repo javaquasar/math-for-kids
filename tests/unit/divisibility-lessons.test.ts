@@ -63,7 +63,7 @@ describe("Divisibility rounds", () => {
     expect(question({ ...book, level: 2 }).prompt).toHaveLength(5);
     expect(question({ ...book, topic: 0, mode: "one" }).id).toBe("2/one/1");
     const fresh = freshRound(book);
-    expect(question(fresh).id).toMatch(/^v2\//);
+    expect(question(fresh).id).toMatch(/^v3\//);
     expect(question(swapRounds(fresh))).toEqual(question(book));
     expect(activeRounds(swapRounds(fresh)).current.drafts[3]).toEqual(draft);
     expect(activeRounds(freshRound(fresh)).previous).toEqual(activeRounds(fresh).current);
@@ -73,7 +73,7 @@ describe("Divisibility rounds", () => {
   it("starts from a saved v1 draft even without a position", () => {
     const old = startBook({ "divisibility-v1/3/add/4": { input: "2" } }, 8);
     expect(question(old).id).toBe("3/add/4");
-    expect(question({ ...old, topic: 2 }).id).toMatch(/^v2\//);
+    expect(question({ ...old, topic: 2 }).id).toMatch(/^v3\//);
   });
 
   it("changes the first task and keeps exactly two rounds per selection", () => {

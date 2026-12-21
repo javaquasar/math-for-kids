@@ -56,9 +56,10 @@ function linkedSlots(digits: readonly string[], leading: boolean) {
   return slots;
 }
 
-function missingDigits(bounds: Bounds, period: number, level: Level, all: boolean, size: number, draw: Draw): Question[] {
+function missingDigits(bounds: Bounds, period: number, level: Level, all: boolean, size: number, draw: Draw, focusUnits: boolean): Question[] {
   const width = String(bounds.min).length;
-  const positions = level === 1 ? [1, 2, 2, 3, 3, 3] : Array.from({ length: width - 1 }, (_, index) => index + 1);
+  // Save one fixed ending for reflection. The other five questions require the units digit.
+  const positions = focusUnits ? [1 + draw(2), 3, 3, 3, 3, 3] : level === 1 ? [1, 2, 2, 3, 3, 3] : Array.from({ length: width - 1 }, (_, index) => index + 1);
   const placeOrder = shuffled(positions, draw);
   // The first question retains its leading digit so alternating seed ranges stay visible.
   const leadingCase = level > 1 ? 1 + draw(size - 1) : -1;
@@ -81,14 +82,21 @@ function missingDigits(bounds: Bounds, period: number, level: Level, all: boolea
   });
 }
 
-export function generateRound(ds: readonly Divisor[], mode: Mode, level: Level, seed: number, size: number): Question[] {
-  const draw = seededDraw(seed, ds.join("-"), mode, level);
+export function generateRound(ds: readonly Divisor[], mode: Mode, level: Level, seed: number, size: number,
+  stream: "original" | "practice" | "combine" = "original"): Question[] {
+  const topic = ds.join("-");
+  const draw = seededDraw(seed, stream === "combine" ? "combine/" + topic : topic, mode, level);
   const scale = 10 ** (level + 2);
-  const bounds = seed % 2 === 0 ? { min: scale, max: 5 * scale - 1 }
+  // Opposite leading bands guarantee distinct aligned openings, even at seed wrap.
+  const lower = stream === "combine" ? seed % 2 === 1 : seed % 2 === 0;
+  const bounds = lower ? { min: scale, max: 5 * scale - 1 }
     : { min: 5 * scale, max: (level === 1 ? 9 : 10) * scale - 1 };
   // The first positive common multiple is the period even when divisors share factors.
   const period = throughNextMultiple(1, ds);
-  if (mode === "one" || mode === "all") return missingDigits(bounds, period, level, mode === "all", size, draw);
+  if (mode === "one" || mode === "all") {
+    const focusUnits = stream === "practice" && level === 1 && [2, 5, 10].includes(period);
+    return missingDigits(bounds, period, level, mode === "all", size, draw, focusUnits);
+  }
 
   const pickNumber = numberPicker(bounds, period, draw);
   const nonzero = Array.from({ length: period - 1 }, (_, index) => index + 1);
@@ -103,7 +111,12 @@ export function generateRound(ds: readonly Divisor[], mode: Mode, level: Level, 
 
   const near = nonzero.filter(residue => Math.min(residue, period - residue) <= 2);
   const partial = ds.length > 1 ? nonzero.filter(residue => ds.some(d => residue % d === 0)) : [];
+  let needsSingleZero = stream === "practice" && period === 100;
   const wrong = () => {
+    if (needsSingleZero) {
+      needsSingleZero = false;
+      return (1 + draw(9)) * 10;
+    }
     const pool = level === 1 ? near : partial.length && (level === 3 || draw(2) === 0) ? partial : nonzero;
     return pool[draw(pool.length)];
   };

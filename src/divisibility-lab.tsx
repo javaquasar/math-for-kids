@@ -10,7 +10,7 @@ import { buildGoals, type BuildGoal } from "./content/divisibility-lab";
 import { labWording } from "./content/divisibility-lab-copy";
 import { wording } from "./content/divisibility-copy";
 import { Setting } from "./divisibility-controls";
-import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, swapLab,
+import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, selectLab, swapLab,
   type LabBook, type LabMode, type LabDraft } from "./learning/divisibility-lab-book";
 import { Combine } from "./divisibility-combine";
 import { Builder } from "./divisibility-builder";
@@ -65,7 +65,10 @@ export function Lab({ mode }: { mode: LabMode }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const lab = labWording(locale);
-  const [book, save] = useSaved<LabBook>("divisibility-lab-v1/" + mode, () => initialLab(mode));
+  const [book, save] = useSaved<LabBook>(
+    mode === "combine" ? "divisibility-lab-v2/combine" : "divisibility-lab-v1/build",
+    () => initialLab(mode), mode === "combine" ? "divisibility-lab-v1/combine" : undefined,
+  );
   const { topic, level, goal } = book;
   const { index, draft, hasPrevious } = activeLab(book);
   const q = labExercise(book);
@@ -88,7 +91,7 @@ export function Lab({ mode }: { mode: LabMode }) {
   return <div className="dv-lab" data-index={index} data-mode={mode}>
     <RoundSettings current={{ topic, level, goal }}
       summary={["÷ " + target, ...(mode === "build" ? [lab(goal)] : []), copy("level") + " " + level]}
-      apply={settings => save(old => ({ ...old, ...settings }))}>
+      apply={settings => save(old => selectLab(old, settings))}>
       {({ topic, level, goal }, edit) => <>
         <Setting label={copy("target")} selected={format(topics[topic])}>
           <select id="lab-topic" className="wb-input" value={topic}

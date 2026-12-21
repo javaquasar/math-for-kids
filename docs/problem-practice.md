@@ -38,6 +38,8 @@ Choose a level separately from the activity. Start at level 1. The generator var
 | 2 | Five digits | Consider other places, including the first digit. In Enumerate, distinguish a single gap from linked gaps. |
 | 3 | Six digits | Use one digit in both gaps throughout Enumerate. Check plausible near misses against every condition in a group. |
 
+In new level 1 rounds for 2, 5 and 10, each gap activity has at most one question where every digit works. Use it to explain why moving the gap away from the units leaves the result unchanged. For 100 at every level, include a number ending in a single zero that fails the test in both **Yes or no?** and **Choose all numbers**.
+
 Starting a new round gives six more questions with the same divisors, activity and level. The browser profile keeps the current round and one previous round for that combination. Switching between them restores the position, choices or typed value, hint and feedback. The version, divisors, activity, level, seed and position identify each generated exercise. Reloading or changing language preserves the numbers and option order.
 
 The earlier workbook used a fixed bank of 720 prompts per language. A saved version 1 position or draft reopens the original six examples for that divisor selection and activity. Keep the original question, option order and response together. Starting a new round uses the new generator and preserves the old draft under its original identity.
@@ -62,6 +64,8 @@ Open the optional explanation for a divisor. For a group, select one member to s
 
 Choose one of the eight groups. For each divisor, select all the digits that work and check that set before moving on. Then select the digits common to all the sets. Use the same digit in linked gaps and exclude a leading zero. Every question has at least one joint solution.
 
+New rounds use a separate sequence from **Find all digits**. Keep the introductory example below. Compare [aligned starting prompts](quality-assurance.md#better-rounds) separately from a learner’s actual history.
+
 The opening example uses `24?2` for 4 and 6. The last two digits form a multiple of 4 for **1, 3, 5, 7, 9**. The number is always even. Its digits add to a multiple of 3 for **1, 4, 7**, so those digits pass the test for 6. Only **1 and 7** pass both tests, giving 2412 and 2472. The explanation marks eliminated digits and shows why each candidate passes or fails. For example, 2442 passes the test for 6 but fails the test for 4.
 
 ### D4 · Build a number
@@ -76,9 +80,15 @@ After a correct **No solution** or an explicit reveal, offer a proof the learner
 
 D3 and D4 each have six questions per round. Levels 1, 2 and 3 use four, five and six digits respectively. Higher levels of D3 include linked gaps. Both tabs keep their own current and previous rounds for the selected divisors and level. D4 also separates rounds by goal. Starting a new round leaves the previous one available with its position and answers. Reloading or [switching languages](language-selection.md#switch-and-return) preserves the same mathematical work.
 
+In every generated activity, **New round** compares each of six proposed questions with every question in **both** saved rounds, including after a swap. Reordering choices or rearranging the same tiles alone leaves the task unchanged.
+
+Try up to 32 seeds for a round with no repeats. If none qualifies, minimize matches with the current round, which remains available. Then minimize matches with the round being replaced. Take the earliest candidate if there is still a tie. The comparison covers only these two rounds.
+
 ### D5 · Reasoning
 
 Choose an activity and revisit its six original cases in a fixed order. Each case keeps its own draft. This tab has no generated rounds, levels or divisor selector.
+
+New [Reasoning books](data-model.md#workbook-versions) vary the positions of methods and reasons independently. They also revise wording in **Choose a method** and the reasons in **Find every digit** to reduce length cues. Choose the method that proves the claim and judge the reason on its own merits. The order stays stable when changing language or returning to a saved question.
 
 | Activity | What counts as a correct answer |
 | --- | --- |
@@ -137,6 +147,10 @@ The opening pair asks for numbers ending in 4 and divisible by both 3 and 4.
 | 1345–1403 | 5 numbers from 1354 through 1394 | No solutions |
 
 Feedback distinguishes missing or extra entries and failed conditions. Only a successful check or an explicit reveal shows the full comparison. Start with the first matching ending in range and advance by ten. Show a yes or no for every divisor on every candidate. This accounts for all possible answers, including the case where every candidate fails at least one test.
+
+In the worked view for three divisors, compare the divisors with each other. Explain when one test already covers another. A number divisible by 8 is divisible by 4 because every group of eight splits into two groups of four. Keep all requested checks in the table.
+
+After success or reveal on the second opening question, compare its range with a different restriction. Both 1344 and 1404 end in 4 and pass the tests for 3 and 4, but they lie just outside 1345–1403. A number ending in 5 can never pass the tests for 2 and 3 together because it is odd. Widening the interval cannot help in that case.
 
 Keep a reveal distinct from a correct response. Retry, start a new round or return to the previous round. Each question keeps its own draft through a language change or reload.
 

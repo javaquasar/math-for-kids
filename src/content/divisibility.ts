@@ -10,6 +10,7 @@ export type Level = 1 | 2 | 3;
 export const roundSize = 6;
 export type Exercise = {
   id: string; ds: readonly Divisor[]; mode: Mode; prompt: string; options: number[];
+  fixedEnding?: string;
 };
 
 // Keep the numerals outside the range of the assessed digit cards. Each template
@@ -67,12 +68,15 @@ export function exercise(ds: readonly Divisor[], mode: Mode, index: number): Exe
 }
 
 
-export function generateExercise(ds: readonly Divisor[], mode: Mode, index: number, level: Level, seed: number): Exercise {
+export function generateExercise(ds: readonly Divisor[], mode: Mode, index: number, level: Level, seed: number, generator: 2 | 3 = 2): Exercise {
   if (!topics.some(topic => topic.length === ds.length && topic.every((divisor, i) => divisor === ds[i])) ||
     !modes.includes(mode) || !Number.isInteger(index) || index < 0 || index >= roundSize ||
     ![1, 2, 3].includes(level) || !Number.isSafeInteger(seed) || seed < 1 || seed > 2147483647) {
     throw new RangeError("Unknown seeded divisibility exercise");
   }
-  const id = ["v2", ds.join("-"), mode, level, seed, index].join("/");
-  return { id, ds, mode, ...generateRound(ds, mode, level, seed, roundSize)[index] };
+  const id = ["v" + generator, ds.join("-"), mode, level, seed, index].join("/");
+  const task = generateRound(ds, mode, level, seed, roundSize, generator === 3 ? "practice" : "original")[index];
+  const reflect = generator === 3 && level === 1 && ds.length === 1 && [2, 5, 10].includes(ds[0])
+    && (mode === "one" || mode === "all") && !task.prompt.endsWith("?");
+  return { id, ds, mode, ...task, ...(reflect && { fixedEnding: task.prompt.slice(-1) }) };
 }

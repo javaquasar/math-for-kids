@@ -104,3 +104,15 @@
   .sl-list .sl-chip { padding-inline: .5rem; }
   .sl-row summary { padding-inline: .12rem; }
 }
+
+.sl-insight {
+  background: #f3f5ff;
+  border-inline-start: .25rem solid var(--workbook-action);
+  border-radius: .65rem;
+  padding: .7rem;
+  margin-top: .75rem;
+  line-height: 1.45;
+}
+.sl-insight strong { color: var(--workbook-action); }
+.sl-insight p { margin: 0; }
+.sl-insight * + p { margin-top: .45rem; }
