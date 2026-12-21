@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice) and [Full groups](#d7--full-groups) share this route. The seventh tab, [All solutions](#d8--all-solutions), is in local development. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups) and [All solutions](#d8--all-solutions) share this route. The eighth tab, [Story problems](#d9--story-problems), is in local development. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -125,6 +125,22 @@ The opening pair asks for numbers ending in 4 and divisible by both 3 and 4.
 Feedback distinguishes missing or extra entries and failed conditions. Only a successful check or an explicit reveal shows the full comparison. Start with the first matching ending in range and advance by ten. Show a yes or no for every divisor on every candidate. This accounts for all possible answers, including the case where every candidate fails at least one test.
 
 Keep a reveal distinct from a correct response. Retry, start a new round or return to the previous round. Each question keeps its own draft through a language change or reload.
+
+### D9 · Story problems
+
+Each seeded round has six stories about badges in packs, stickers on pages and tiles in rows. For each theme, one story allows only adding items and another allows only setting some aside. The same positive total must fill either layout completely. Use one size throughout a layout, then regroup all the items using the other size.
+
+Choose the two sizes named in the story from three options. Choose the permitted operation even when the amount is zero. Enter the smallest nonnegative change and the final total separately. Both fields accept one to three ASCII digits, including leading zeros. Check all parts together.
+
+| Opening story | Change and final total | Two ways to use every item |
+| --- | --- | --- |
+| 50 badges, add only | 50 + 10 = 60 | 60 = 15 × 4 = 10 × 6 |
+| 50 badges, set aside only | 50 − 2 = 48 | 48 = 12 × 4 = 8 × 6 |
+| 48 stickers, add only | 48 + 0 = 48 | 48 = 12 × 4 = 8 × 6 |
+
+After success or an explicit reveal, answer in context and show both layouts with diagrams and equations. Every possible final total must be a multiple of the larger size. List those multiples in the permitted direction, including the starting total if it qualifies. Stop at the first one that also fits the smaller size. For the first story, 54 fills packs of six but fails in fours. The next candidate, 60, works for both, so 10 is the least we can add.
+
+Keep a reveal distinct from a correct response. Allow retry, a new round and a return to the previous round. Each story keeps its own draft across reloads and language changes.
 
 ### Evidence across the workbook
 

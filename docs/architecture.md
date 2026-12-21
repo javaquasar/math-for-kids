@@ -248,7 +248,9 @@ A future import should preserve each source page reference, the ordered figures,
 
 ## Practice and spaced review
 
-The ungraded [divisibility workbook](problem-practice.md#divisibility-practice) keeps its own drafts in the browser profile. [Mixed practice](problem-practice.md#d6--mixed-practice), [Full groups](problem-practice.md#d7--full-groups) and [All solutions](problem-practice.md#d8--all-solutions) share the logic for moving between questions and swapping rounds. Keep separate saved data for each tab and preserve existing D6 and D7 drafts. A seed and position reproduce each question.
+The ungraded [divisibility workbook](problem-practice.md#divisibility-practice) keeps its own drafts in the browser profile. [Mixed practice](problem-practice.md#d6--mixed-practice), [Full groups](problem-practice.md#d7--full-groups), [All solutions](problem-practice.md#d8--all-solutions) and [Story problems](problem-practice.md#d9--story-problems) share the logic for moving between questions and swapping rounds. Keep separate saved data for each tab and preserve existing drafts. A seed and position reproduce each question.
+
+Store the last tab in `divisibility-view-v6`. If absent, restore the first valid tab from versions 5 through 1 in descending order, defaulting to Practice. The `divisibility-stories-v1` draft keeps the selected sizes, the operation, the amount changed and the final total with the story. The Math Engine supplies the candidate totals and both layouts. The Learning Engine checks the complete response. Use the same values for drawings, equations and speech.
 
 Mixed practice retains the divisor set, step and rule. Full groups keeps three separate input values. The Math Engine derives both changes from the original total and supplies the quantities for the diagram and equations. The Learning Engine checks each activity's complete response.
 

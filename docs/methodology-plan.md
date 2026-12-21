@@ -103,7 +103,9 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D8 · All solutions.** Ask how the learner knows the search is complete. Start at the first number in range with the required last digit. Adding ten preserves that digit and reaches the very next candidate. Test each candidate against every condition until the next would exceed the upper bound. In the [opening pair](problem-practice.md#d8--all-solutions), narrow the range to exclude the two original solutions and ask why none remain. The workbook checks the submitted set. It cannot assess the learner's explanation.
 
-The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes story problems and optional local practice after mistakes (D9 and D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
+**D9 · Story problems.** Ask what each layout must use and what the story allows the learner to change. In the [opening pair](problem-practice.md#d9--story-problems), the same 50 badges must fit packs of four and, separately, packs of six. Why can we choose 48 only when setting badges aside? When adding, why does 54 fail? Have the learner explain why the first total that fits both plans gives the smallest change. Revisit the 48 stickers and ask why the permitted action is still addition when zero extra stickers are needed.
+
+The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes optional local practice after mistakes (D10). The M5 evidence requirements and the M6 decision remain open.
 
 ## M6 · Future curriculum options
 
