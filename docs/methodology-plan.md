@@ -89,7 +89,7 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D1 · Vary the decisions.** In [divisibility practice](problem-practice.md#divisibility-practice), a learner could use position to predict how many answers to select or how much to add. Vary these outcomes across rounds. Increase the reasoning required by moving a missing digit, linking two places or offering numbers that pass only part of a combined test. Accept any valid digit when one is requested. Check the entire set when all are requested. Finding that set alone gives no evidence that the learner can explain why it is complete.
 
-**D2 · Explain one test at a time.** Let the learner inspect why a rule works, follow a worked example and predict an outcome on a different number. For a group, return to the original exercise with every condition still in force. A prediction after a demonstration is guided practice. Observe transfer on unseen work and record prior help in [M5](m5-session-review.md). The M6 topic decision remains open.
+**D2 · Explain one test at a time.** Let the learner inspect why a rule works, follow a worked example and predict an outcome on a different number. For a group, return to the original exercise with every condition still in force. A prediction after a demonstration is guided practice. Use the [workbook session guide](divisibility-session-review.md) to distinguish prior help from independent use on unseen work.
 
 **D3 · Combine tests.** Ask which digits work for each divisor separately, then which survive every test. A digit that passes one test and fails another helps distinguish a mistaken rule from a mistaken intersection. Check each whole set even when the final answer is right.
 
@@ -114,6 +114,10 @@ Return to the original draft and let the learner decide what to change. Success 
 **D14 · Better rounds.** Ask which place controls the answer. For example, any digit can fill `6?90` for divisibility by 10, but only 0 completes `619?`. For [All solutions](problem-practice.md#d8--all-solutions), ask whether widening the range could make an empty answer change. A different first question or a rearranged choice alone cannot establish independent transfer.
 
 **D15 · Apply the idea.** Use the [lesson paths](problem-practice.md#lesson-paths) to separate following a method from choosing one. Can the last digits alone settle the question? Must the smallest total equal the product? Which change is actually possible with the supplies available? Ask for the reasoning after the learner has chosen. Record no inference about independent transfer from a reveal, a repeat or a scripted browser check.
+
+**D16 · Observe and decide.** No workbook observations are available yet. At the first visit, watch the learner start, try a familiar task and choose whether to use help. At the return, observe resuming saved work separately from choosing a method on an unseen case. Each D15 path has just one final situation. If possible, reserve it for the return. A retry or a translation repeats the same case. If prior exposure is uncertain, leave independent transfer open.
+
+Record the actual delay and support used on the private paper sheet. Distinguish navigation problems from mathematical errors and a skipped exercise from an unsuccessful attempt. Keep [D16 findings](divisibility-development-plan.md#d16-observe-and-decide) separate from [M5](m5-session-review.md), QA13 B and any decision to introduce another topic.
 
 ## M6 · Future curriculum options
 

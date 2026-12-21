@@ -54,9 +54,11 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D13 reached Pages** through [PR 37](https://github.com/javaquasar/math-for-kids/pull/37) at `b830806`. [Learn from an answer](docs/divisibility-development-plan.md#d13-learn-from-an-answer) keeps the first prediction visible, compares chosen digits and yes/no answers with the results and explains why some sets of tiles have no solution. See the [release checks](docs/quality-assurance.md#d13-publication).
 
-**D14 · Local development.** [Better rounds](docs/divisibility-development-plan.md#d14-better-rounds) changes where gaps appear and how choices are ordered, checks new rounds for repeated questions and explains when one divisibility test covers another. Saved work keeps its original questions and choices. The workbook remains ungraded.
+**D14 reached Pages** through [PR 38](https://github.com/javaquasar/math-for-kids/pull/38) at `b2afe6e`. [Better rounds](docs/divisibility-development-plan.md#d14-better-rounds) introduces more varied gaps and choices. The workbook checks new rounds for repeated questions and explains when one divisibility test covers another. Saved work keeps its original questions and choices. The workbook remains ungraded.
 
-**D15 · Local development.** From Practice or a lesson, resume the saved question or [follow a lesson path](docs/problem-practice.md#lesson-paths). Try the same idea in a new setting with recordings, lamps or lanterns. Your regular workbook and scheduled review keep their place.
+**D15 reached Pages** through [PR 39](https://github.com/javaquasar/math-for-kids/pull/39) at `27e91f0`. From Practice or a lesson, resume the saved question or [follow a lesson path](docs/problem-practice.md#lesson-paths). Try the same idea in a new setting with recordings, lamps or lanterns. Your regular workbook and scheduled review keep their place. See the [D14 and D15 release checks](docs/quality-assurance.md#d14-and-d15-publication).
+
+**D16 · Preparing workbook visits.** The [workbook session guide](docs/divisibility-session-review.md) is for adults. Print one blank A4 sheet per visit in the chosen language. Keep completed sheets private and offline. No learner observations are available yet.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

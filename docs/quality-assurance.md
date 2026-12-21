@@ -479,7 +479,7 @@ An independent check on the published build used synthetic D12 profiles in Engli
 
 ### Better rounds
 
-D14 is in local development. Use `tests/unit/divisibility-better-rounds.test.ts` and `tests/e2e/divisibility-better-rounds.spec.ts` alongside the earlier workbook suites.
+Use `tests/unit/divisibility-better-rounds.test.ts` and `tests/e2e/divisibility-better-rounds.spec.ts` alongside the earlier workbook suites. See the [publication record](#d14-and-d15-publication).
 
 | Area | Acceptance check |
 | --- | --- |
@@ -535,7 +535,7 @@ A local Chromium check of the built candidate confirmed 57 states using syntheti
 
 ### Lesson path checks
 
-D15 is a local candidate. Check the [three paths](problem-practice.md#lesson-paths) in English, Ukrainian and Russian. Use the following independent calculations for the familiar and unfamiliar situations.
+Check the [three paths](problem-practice.md#lesson-paths) in English, Ukrainian and Russian. Run the [path](../tests/unit/divisibility-paths.test.ts), [transfer](../tests/unit/divisibility-transfer.test.ts) and [browser checks](../tests/e2e/divisibility-paths.spec.ts). Use the following independent calculations for the familiar and unfamiliar situations.
 
 | Path | Familiar calculation | New situation |
 | --- | --- | --- |
@@ -549,6 +549,23 @@ D15 is a local candidate. Check the [three paths](problem-practice.md#lesson-pat
 | Isolation · QA06, QA09, QA11 | Start with another activity open and a partially answered D10. Change paths, reload and switch editions. Preserve both rounds, settings, original drafts and No versus blank. Check Skip and edits in each copy of D10. Changing regular rounds must leave the path's follow-up intact. |
 | Transfer · QA03, QA05, QA09 | Verify the two decisions in each new situation, an error, a correction, success, explicit reveal and a retry of the same example. Hide the worked answer before success or reveal. Check a D2 prediction by direct division. Keep D2 temporary. |
 | Review · QA05, QA09, QA10 | Pause a lesson review. Compare status, lesson, reserved case, position, dates, attempts and awards before and after the path. With C06, C11 or C15 active, inspect links, text, diagrams, title, accessible names and live feedback for the protected term. Compare against the state after the originating lesson's own word cues. Keep previous assistance intact. |
+
+### D14 and D15 publication
+
+Both pull requests passed verification. The corresponding main workflows verified the merged revisions, deployed them to Pages and passed the hosted smoke checks. All times below are UTC on 21 December 2026.
+
+| Release | Merged revision | Main verification | Deployment | Hosted smoke |
+| --- | --- | --- | --- | --- |
+| D14 · [PR 38](https://github.com/javaquasar/math-for-kids/pull/38) · [PR checks](https://github.com/javaquasar/math-for-kids/actions/runs/50910995025) | `b2afe6e3fd4e6803a192c3604b900ee068abbb71` | [2,439 unit and 442 Chromium tests](https://github.com/javaquasar/math-for-kids/actions/runs/50912070161) | 22:21:37 | 22:21:52 |
+| D15 · [PR 39](https://github.com/javaquasar/math-for-kids/pull/39) · [PR checks](https://github.com/javaquasar/math-for-kids/actions/runs/50912207661) | `27e91f0705a882263048d95566f584c0f5b7e7dd` | [2,448 unit and 448 Chromium tests](https://github.com/javaquasar/math-for-kids/actions/runs/50913566355) | 22:28:42 | 22:29:02 |
+
+Independent Chromium checks matched the served SHA to each merge. On both releases, synthetic D13 profiles retained the D1 question and selection and the D7 draft in English, Ukrainian and Russian. On D15, all three paths opened from Practice. The regular D7 draft stayed separate through reload and resume. The final Arrays task kept its answer hidden before a decision.
+
+### Workbook observation kit
+
+D16 is in preparation. Use the [offline kit test](../tests/e2e/divisibility-kit.spec.ts) with the [adult guide](divisibility-session-review.md). Open each local edition in `tools/divisibility/` without networking. Check one A4 page per visit, one language throughout, a stopping option and space for private paper notes. Verify that the guides have no form inputs, store no answers and send no data. Keep only blank materials in Git.
+
+**Open questions.** Can the learner resume the intended activity, identify the decisive condition after a mistake and choose a method on an unseen task after a real delay? No observations are available yet. Keep repeat attempts and uncertain prior exposure separate from independent work. The kit checks cannot resolve these questions or close [M5](m5-session-review.md), QA13 B or the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options).
 
 ## Pilot review
 
