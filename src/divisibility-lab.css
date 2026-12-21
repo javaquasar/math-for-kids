@@ -1,21 +1,20 @@
 .dv { container: workbook / inline-size; }
 .lab-picker {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: .35rem;
   padding: .35rem;
   background: #edf0fc;
   border-radius: 1.15rem;
   margin-bottom: 1rem;
 }
-@container workbook (min-width: 47rem) {
-  .lab-picker .wb-button { flex-direction: column; gap: .3rem; line-height: 1.25; }
+@container workbook (min-width: 40rem) {
+  .lab-picker .wb-button { grid-column: span 3; line-height: 1.25; }
+  .lab-picker .wb-button:nth-child(n+5) { grid-column: span 4; }
 }
-@container workbook (34rem <= width < 47rem) {
-  .lab-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@container workbook (width < 34rem) {
+@container workbook (width < 40rem) {
   .lab-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-picker #dv-solutions { grid-column: 1 / -1; }
   .lab-picker svg { display: none; }
 }
 @container workbook (max-width: 17rem) {

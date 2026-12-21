@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning) and [Mixed practice](#d6--mixed-practice) share this route. The sixth tab, [Full groups](#d7--full-groups), is in local development. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice) and [Full groups](#d7--full-groups) share this route. The seventh tab, [All solutions](#d8--all-solutions), is in local development. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -106,6 +106,25 @@ Enter how many objects stay outside complete groups, the fewest to remove and th
 Check all three fields together. Each requires a whole number from 0 to 999 written in ASCII digits without leading zeros, signs or spaces. Keep blanks distinct from zero. Let learners edit their answers after feedback on reversed changes, enough loose objects for another group or a change that reaches a multiple but goes farther than necessary.
 
 Only a successful check or an explicit reveal opens the grouping diagram and equations. Show the closest multiple in each direction. When the total already fits, both equations leave it unchanged. Keep a reveal distinct from a correct response. Retry the question, start another round or switch back to the previous round. Restore each question's own draft across reloads and language changes.
+
+### D8 · All solutions
+
+Each seeded round has six questions. Find every four-digit number between the two bounds, including the endpoints. Each answer must end in the given digit and pass every test for the two or three named divisors. There may be one, several or no solutions.
+
+Enter one number at a time from 1000 to 9999 using four ASCII digits. **Add** checks the format, bounds and duplicates. Enter numbers in any order and remove individual entries to correct the list. **Check** includes a valid pending entry, then tests the last digit, divisibility and completeness. Malformed, repeated or out-of-range entries stay in the field for correction and block the check, even if the list is complete.
+
+If nothing fits, leave the list and field empty and choose **No solutions**. A blank response alone is incomplete.
+
+The opening pair asks for numbers ending in 4 and divisible by both 3 and 4.
+
+| Inclusive range | Candidates ending in 4 | Complete answer |
+| --- | --- | --- |
+| 1300–1460 | 16 numbers from 1304 through 1454 | 1344 and 1404 |
+| 1345–1403 | 5 numbers from 1354 through 1394 | No solutions |
+
+Feedback distinguishes missing or extra entries and failed conditions. Only a successful check or an explicit reveal shows the full comparison. Start with the first matching ending in range and advance by ten. Show a yes or no for every divisor on every candidate. This accounts for all possible answers, including the case where every candidate fails at least one test.
+
+Keep a reveal distinct from a correct response. Retry, start a new round or return to the previous round. Each question keeps its own draft through a language change or reload.
 
 ### Evidence across the workbook
 

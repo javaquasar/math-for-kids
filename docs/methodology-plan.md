@@ -101,7 +101,9 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D7 · Full groups.** After the first attempt, ask whether any objects are outside the groups. If so, compare removing those objects with adding just enough to finish another group. Both changes start from the same total. Contrast 50 with 48 in groups of six. When everything already fits, changing nothing works in both directions. The workbook checks the three amounts. Ask separately how the learner knows that a smaller change cannot work.
 
-The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes complete solution sets, story problems and optional local practice after mistakes (D8–D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
+**D8 · All solutions.** Ask how the learner knows the search is complete. Start at the first number in range with the required last digit. Adding ten preserves that digit and reaches the very next candidate. Test each candidate against every condition until the next would exceed the upper bound. In the [opening pair](problem-practice.md#d8--all-solutions), narrow the range to exclude the two original solutions and ask why none remain. The workbook checks the submitted set. It cannot assess the learner's explanation.
+
+The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes story problems and optional local practice after mistakes (D9 and D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
 
 ## M6 · Future curriculum options
 
