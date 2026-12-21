@@ -12,12 +12,13 @@ import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, swapLab,
 import { Combine } from "./divisibility-combine";
 import { Builder } from "./divisibility-builder";
 
-export const views = ["practice", "combine", "build", "reason", "mixed", "groups"] as const;
+export const views = ["practice", "combine", "build", "reason", "mixed", "groups", "solutions"] as const;
 export type View = typeof views[number];
 export function LabPicker({ view, choose }: { view: View; choose: (v: View) => void }) {
   const { locale } = useLanguage();
   const copy = labWording(locale);
   const icons = {
+    solutions: <path d="M3 5l2 2 3-4m3 2h10M3 12l2 2 3-4m3 2h10M3 19l2 2 3-4m3 2h10" />,
     groups: <><rect x="2" y="5" width="13" height="14" rx="3" /><path d="M6 10h1m3 0h1m-5 4h1m3 0h1" />
       <circle cx="20" cy="12" r="2" /></>,
     mixed: <path d="M3 5h3c5 0 7 14 12 14h3m-3-3 3 3-3 3M3 19h3c1.8 0 3.2-1.6 4.5-4M14 9c1.3-2.4 2.5-4 4-4h3m-3-3 3 3-3 3" />,

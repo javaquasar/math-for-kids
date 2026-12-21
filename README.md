@@ -42,7 +42,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D6 reached Pages** through [PR 31](https://github.com/javaquasar/math-for-kids/pull/31). In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together.
 
-**D7 · Local development.** In [Full groups](docs/problem-practice.md#d7--full-groups), find how many objects stay outside complete groups. Starting from the same total each time, find the fewest to remove and the fewest to add. The six workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
+**D7 reached Pages** through [PR 32](https://github.com/javaquasar/math-for-kids/pull/32). In [Full groups](docs/problem-practice.md#d7--full-groups), find how many objects stay outside complete groups. Starting from the same total each time, find the fewest to remove and the fewest to add.
+
+**D8 · Local development.** In [All solutions](docs/problem-practice.md#d8--all-solutions), find every number in a range with the required last digit that passes all the divisibility tests. If none work, choose **No solutions**. The seven workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
