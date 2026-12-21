@@ -1,0 +1,47 @@
+import type { Locale } from "./publication";
+
+const editions = { en: 0, uk: 1, ru: 2 };
+const words = {
+  badges: ["Club badges", "Значки для гуртка", "Значки для клуба"],
+  stickers: ["Sticker album", "Альбом наліпок", "Альбом наклеек"],
+  tiles: ["Tile mosaic", "Мозаїка з плиток", "Мозаика из плиток"],
+  stock: ["To start", "Спочатку", "Сейчас"],
+  badgesStory: ["The club wants two ways to pack all the badges. One uses # badges per bag. The other uses @ per bag. Both ways must fill every bag exactly.", "Усі значки треба розкласти в пакети. За першим планом кладемо по # в кожен пакет, за другим — по @. В обох випадках усі пакети мають бути повні.", "Нужно разложить все значки по пакетам. По первому плану кладём по # в каждый пакет, по второму — по @. В обоих случаях все пакеты должны быть полными."],
+  stickersStory: ["The same stickers must fill whole pages in two different albums. One album has # spaces per page and the other has @. Use all the stickers in each plan.", "Є два альбоми. В один клеїмо по # на сторінку, в інший — по @. У кожному варіанті використай усі наліпки й заповни кожну почату сторінку.", "Для одних и тех же наклеек есть два альбома. В один клеим по # на страницу, в другой — по @. В любом из них нужно использовать все наклейки и заполнить каждую начатую страницу."],
+  tilesStory: ["The same tiles must work for two patterns. One has # tiles in every row. The other has @ in every row. Use all the tiles and leave no gaps in either pattern.", "З тих самих плиток хочемо скласти два різні візерунки. В одному кладемо по # у ряд, в іншому — по @. Для кожного візерунка потрібні всі плитки й лише повні ряди.", "Из одних и тех же плиток хотим сложить два разных узора. В одном кладём по # в ряд, в другом — по @. В каждом узоре нужно использовать все плитки и сделать только полные ряды."],
+  buy: ["You can only buy more. What is the least you need to buy?", "Можна лише докупити. Скільки потрібно докупити щонайменше?", "Можно только докупить. Сколько нужно докупить как минимум?"],
+  save: ["You can only set some aside. Both plans must use everything that remains. What is the least you need to set aside?", "Можна лише відкласти частину. Для кожного способу використай усе, що залишиться. Скільки потрібно відкласти щонайменше?", "Можно только отложить часть. В каждом варианте используй всё, что останется. Сколько нужно отложить как минимум?"],
+  sizes: ["Which two group sizes does the story name?", "Які два розміри груп є в умові?", "Какие два размера групп даны в задаче?"],
+  allowed: ["Which action is allowed?", "Що дозволено зробити?", "Что разрешено сделать?"],
+  add: ["Add", "Додати", "Добавить"],
+  remove: ["Set aside", "Відкласти", "Отложить"],
+  change: ["Smallest change", "Найменша зміна", "На сколько изменить"],
+  total: ["Total to use", "Скільки використаємо", "Сколько используем"],
+  zero: ["If both plans already work, enter 0 for the change.", "Якщо обидва способи вже підходять, впиши 0 у перше поле.", "Если оба способа уже подходят, впиши 0 в первое поле."],
+  edit: ["Edit my answer", "Змінити відповідь", "Изменить ответ"],
+  plans: ["Choose the two sizes in the story. Check each way separately.", "Вибери обидва розміри з умови. Перевір кожен спосіб окремо.", "Выбери оба размера из условия. Проверь каждый способ отдельно."],
+  direction: ["Read the last question again. Which action does it allow?", "Перечитай останнє запитання. Яку дію воно дозволяє?", "Перечитай последний вопрос. Какое действие он разрешает?"],
+  blank: ["Fill in both numbers. An empty box is different from zero.", "Заповни обидва поля. Порожнє поле й нуль — різні речі.", "Заполни оба поля. Пустое поле и ноль — разные вещи."],
+  format: ["Use one to three digits (0–9).", "Введи від однієї до трьох цифр (0–9).", "Введи от одной до трёх цифр (0–9)."],
+  range: ["The total must be between 1 and 999. Check the change too.", "Має вийти від 1 до 999. Перевір також величину зміни.", "Должно получиться от 1 до 999. Проверь и величину изменения."],
+  swapped: ["Check the order. Write the size of the change first, then the total you will use.", "Перевір порядок. Спершу запиши, на скільки зміниться кількість, потім — скільки використаєш.", "Проверь порядок. Сначала запиши, на сколько изменится количество, потом — сколько используешь."],
+  arithmetic: ["Start with # and apply your change. Does it give your total?", "Почни з числа # і виконай вибрану дію. Чи вийде твій підсумок?", "Начни с числа # и выполни выбранное действие. Получится твой итог?"],
+  onePlan: ["That total works for only one plan. Try the other size too.", "Ця кількість підходить лише для одного способу. Перевір інший розмір.", "Это количество подходит только для одного способа. Проверь и другой размер."],
+  neither: ["Try dividing your total by each group size. Both divisions must be exact.", "Поділи отриману кількість на кожен розмір групи. Обидва рази має ділитися націло.", "Раздели итоговое количество на каждый размер группы. Оба раза должно делиться нацело."],
+  closer: ["Both plans work. Can you change the starting amount by less?", "Обидва способи підходять. Чи можна змінити початкову кількість на менше число?", "Оба способа подходят. Получится ли изменить исходное количество на меньшее число?"],
+  bought: ["Buy", "Докупити", "Докупить"],
+  exact: ["Both plans already work. Nothing needs to change.", "Обидва способи вже підходять. Змінювати нічого не треба.", "Оба способа уже подходят. Менять ничего не нужно."],
+  why: ["Why is this the smallest change?", "Чому це найменша зміна?", "Почему это самое маленькое изменение?"],
+  up: ["Starting at #, look upwards for totals divisible by @. Stop at the first one also divisible by %.", "Від числа # рухайся вгору й шукай числа, що діляться на @. Зупинись на першому, яке ділиться також на %.", "Начни с # и двигайся вверх. Среди чисел, которые делятся на @, найди первое, которое делится и на %."],
+  down: ["Starting at #, look downwards for totals divisible by @. Stop at the first one also divisible by %.", "Від числа # рухайся вниз і шукай числа, що діляться на @. Зупинись на першому, яке ділиться також на %.", "Начни с # и двигайся вниз. Среди чисел, которые делятся на @, найди первое, которое делится и на %."],
+  both: ["Two ways to use the same total", "Два способи для тієї самої кількості", "Два способа для одного и того же количества"],
+  bags: ["Bags", "Пакетів", "Пакетов"],
+  pages: ["Pages", "Сторінок", "Страниц"],
+  rows: ["Rows", "Рядів", "Рядов"],
+  perBag: ["Badges per bag", "Значків у пакеті", "Значков в пакете"],
+  perPage: ["Stickers per page", "Наліпок на сторінці", "Наклеек на странице"],
+  perRow: ["Tiles per row", "Плиток у ряду", "Плиток в ряду"],
+} as const satisfies Record<string, readonly [string, string, string]>;
+
+export const storyWording = (locale: Locale) => (key: keyof typeof words, ...values: number[]) =>
+  words[key][editions[locale]].replace(/[#@%]/g, marker => String(values["#@%".indexOf(marker)]));

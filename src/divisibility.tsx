@@ -14,6 +14,7 @@ import { Lab, LabPicker, views, type View } from "./divisibility-lab";
 import { Reasoning } from "./divisibility-reasoning";
 import { MixedPractice } from "./divisibility-mixed";
 import { FullGroups } from "./divisibility-groups";
+import { StoryProblems } from "./divisibility-stories";
 import { AllSolutions } from "./divisibility-solutions";
 import "./divisibility.css";
 import "./divisibility-lab.css";
@@ -21,6 +22,7 @@ import "./divisibility-reasoning.css";
 import "./divisibility-mixed.css";
 import "./divisibility-groups.css";
 import "./divisibility-solutions.css";
+import "./divisibility-stories.css";
 
 export const divisibilityPath = "/practice/divisibility";
 
@@ -125,8 +127,8 @@ export function Divisibility() {
   const copy = wording(locale);
   // Earlier clients must only see tabs they know how to open.
   const { profile } = useProgress();
-  const [selected, choose] = useSaved<View | null>("divisibility-view-v5", null);
-  const oldView = [4, 3, 2, 1].map(version => profile.slices["divisibility-view-v" + version])
+  const [selected, choose] = useSaved<View | null>("divisibility-view-v6", null);
+  const oldView = [5, 4, 3, 2, 1].map(version => profile.slices["divisibility-view-v" + version])
     .find((value): value is View => views.some(view => view === value));
   const view = selected ?? oldView ?? "practice";
   return <div className="dv">
@@ -140,6 +142,7 @@ export function Divisibility() {
     {view === "mixed" && <MixedPractice />}
     {view === "groups" && <FullGroups />}
     {view === "solutions" && <AllSolutions />}
+    {view === "stories" && <StoryProblems />}
     {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
   </div>;
 }
