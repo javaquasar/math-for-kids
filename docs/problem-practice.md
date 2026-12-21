@@ -42,9 +42,11 @@ Starting a new round gives six more questions with the same divisors, activity a
 
 The earlier workbook used a fixed bank of 720 prompts per language. A saved version 1 position or draft reopens the original six examples for that divisor selection and activity. Keep the original question, option order and response together. Starting a new round uses the new generator and preserves the old draft under its original identity.
 
+In **Find all digits**, show the comparison only after success or reveal. Explain why the complete set works and account for excluded digits. For `6?98` with divisors 2 and 3, the ending 8 already works for 2. The known digits add to 23. Of the possible totals 23 through 32, only 24, 27 and 30 work for 3. The missing digit can therefore be 1, 4 or 7. Compare with the [original selection](data-model.md#workbook-explanations) when it is available.
+
 ### D2 · Explore a rule
 
-Open the optional explanation for a divisor. For a group, select one member to study. Follow the visual reasoning, reveal a worked example if useful, then predict whether another number passes that rule. Show the explanation for the prediction only after the learner chooses. Return directly to the same exercise with its draft intact. Generated exercises leave 9,000–9,999 for the panel's examples. Its reveals and predictions are temporary.
+Open the optional explanation for a divisor. For a group, select one member to study. Follow the visual reasoning, reveal a worked example if useful, then predict whether another number passes that rule. The first choice opens the explanation and stays visible. Disable both answers until **Try another number** starts a fresh prediction. Return directly to the same exercise with its draft intact. Generated exercises leave 9,000–9,999 for the panel's examples. Its reveals and predictions are temporary.
 
 | Divisors | Why the test works |
 | --- | --- |
@@ -67,6 +69,8 @@ The opening example uses `24?2` for 4 and 6. The last two digits form a multiple
 Choose a single divisor or a group and a goal for the round — any matching number, the smallest or the largest. Use each tile exactly once. Two tiles showing the same digit are separate copies. Zero cannot go first. If no arrangement works, indicate that there is no solution. Each round mixes possible and impossible tasks.
 
 The explanation counts distinct legal numbers, then shows how many still pass after each successive test. Swapping equal digits leaves the count unchanged. With tiles **0, 1, 1, 2**, six different numbers start with 1 and three start with 2. Of these nine, only **1012** and **1120** pass the test for 4. Either works when any match is allowed. The smallest is 1012 and the largest is 1120. Adding the test for 6 leaves none because the digits always add to 4.
+
+After a correct **No solution** or an explicit reveal, offer a proof the learner can expand. For 11, group arrangements by the digits in alternating places. With **6, 4, 1, 5**, the two totals can be 5 and 11, 6 and 10, or 7 and 9. Their differences are 6, 4 and 2. None is divisible by 11. For 7, group numbers by how many are left after division and let the learner inspect individual calculations. Count each legal number once.
 
 ### Returning to a round
 
@@ -165,6 +169,8 @@ Use the first applicable row below. Choose a number different from the original 
 | Right set, wrong rule | Compare the intended test and the chosen one. The new number passes exactly one. Give a separate yes or no for each. |
 
 Allow checking and correction. Show the rule and calculation for each test after success or explicit reveal. Distinguish a reveal from success. Return at any point with the original choices intact. An error on the extra example never starts another one.
+
+After success or reveal on the two-test comparison, put the learner’s prediction and the result together for each divisor. Mark skipped answers separately from No. Explain what the tests share and which step distinguishes them. For 9756, both the test for 12 and the test for 15 require divisibility by 3. The digits add to 27, so both pass that step. The ending 56 passes the test for 4, but the final 6 fails the test for 5. Thus 9756 works for 12 only.
 
 The [saved offer or example](data-model.md#mixed-practice-draft) survives a language change, tab change or reload. Skip or return to dismiss it. Changing the original response, revealing or resetting it, moving to another Mixed practice question or changing rounds also ends the extra practice.
 

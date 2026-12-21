@@ -109,6 +109,8 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 Return to the original draft and let the learner decide what to change. Success on the extra example carries no scheduled credit. The [workbook plan](implementation-plan.md#divisibility-workbook-plan) leaves the M5 evidence requirements and the M6 decision open.
 
+**D13 · Learn from an answer.** Use the [worked comparisons](divisibility-development-plan.md#d13-learn-from-an-answer) to ask which decision mattered. In D1 and D4, ask what excludes the remaining possibilities. In D2, keep the first prediction visible while studying the result. In D10, compare predictions with the two results before returning to the original problem. A worked explanation alone cannot establish independent reasoning.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

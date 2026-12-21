@@ -158,6 +158,12 @@ Stage the pending event before applying it. Commit the attempt, updated profile 
 
 Exercise upgrades using **synthetic schema 1** records, including a pending submission and retry history. Verify rollback preserves the old data on failure. Keep this compatibility test separate from the W10 language preference check. Never clear learner data during an upgrade or deployment recovery.
 
+## Workbook explanations
+
+D13 keeps the existing round and exercise identities. When revealing **Find all digits**, save the learner’s selection in the optional `originalChoices` field of that draft. Keep the correct set in `choices` so earlier clients can still display the solution. A recorded empty list means no digits were selected. On an older revealed draft without `originalChoices`, the learner’s selection is unknown. Show the valid digits without attributing them to the learner. A correct check can use the submitted `choices` directly. Retry clears the comparison.
+
+D2 holds the first prediction only in the open explanation. D4 derives the proof from the tiles and tests. D10 reads the [existing follow-up](#mixed-practice-draft) answers by divisor. Preserve an explicit `false` as No and a missing value as unanswered. These views create no attempt or durable mistake history.
+
 ## Full groups recovery
 
 The browser can show feedback before the write commits. Announce saving in the selected language. After a failed write, keep the current input available for retry. An interrupted page can reopen at the last confirmed state.

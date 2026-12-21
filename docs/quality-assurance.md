@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [D11 recovery and D12 layout](#workbook-recovery-and-layout). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [D11 recovery and D12 layout](#workbook-recovery-and-layout) and the [D13 explanations](#workbook-explanations). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -414,7 +414,7 @@ Keep physical device checks, screen reader use, human editorial review and evide
 
 ### Workbook recovery and layout
 
-Use synthetic profiles and the [D10 audit](divisibility-audit.md) as the baseline. D11 and D12 are local candidates. The rows below specify acceptance checks.
+Use synthetic profiles and the [D10 audit](divisibility-audit.md) as the baseline. Retain the following checks after the [D11 and D12 release](#d11-and-d12-publication).
 
 | Area | Required check |
 | --- | --- |
@@ -451,6 +451,25 @@ The following synthetic Practice captures show the first viewport at 360 × 744.
 At 360 × 744, the Practice question heading started at 301 CSS px in English, 349 in Ukrainian and 314 in Russian. The first answer ended at 452, 500 and 465 CSS px respectively. At 320 × 640 with enlarged text, **To the task** moves focus to the question heading. The first answer still requires scrolling from the top.
 
 None of the 96 views had horizontal page overflow or a measured target smaller than 44 × 44 CSS px inside `.dv`. The unselected Mixed practice border `#737eb8` gives approximately 3.88∶1 against white and 3.67∶1 against `#f7f8ff`. A separate Chromium run at 200% browser zoom (369 × 401 CSS px, device pixel ratio 2) reached the task heading by keyboard in each of the 24 activity and language combinations. Each heading received focus inside the viewport. The three D1 worked views also fitted horizontally. Physical device and screen reader checks remain open.
+
+#### D11 and D12 publication
+
+[PR 36](https://github.com/javaquasar/math-for-kids/pull/36) reached Pages at `61aa1d9`. The [main workflow](https://github.com/javaquasar/math-for-kids/actions/runs/50876155779) passed 2,407 unit tests and 423 browser tests. The hosted smoke check passed at 19:09:48 UTC on 21 December 2026. The workbook returned HTTP 200 and the served revision matched the merge.
+
+An independent upgrade check used three synthetic D10 profiles. The D1 and D7 drafts survived. In D10, a No prediction stayed distinct from an unanswered test. These results apply to the published D11 and D12 build.
+
+### Workbook explanations
+
+D13 is a local candidate. Run `tests/e2e/divisibility-explanations.spec.ts` and `tests/e2e/divisibility-build-proof.spec.ts` alongside the existing workbook suites. Their matching unit tests check generated cases and arithmetic. Verify [draft compatibility](data-model.md#workbook-explanations) and the following cases in all three editions.
+
+| Area | Acceptance check |
+| --- | --- |
+| D1 · QA03, QA05, QA11 | For `6?98` with 2 and 3, select 1 and 2, then reveal. The chosen set includes an invalid 2 and omits 4 and 7. Account for all ten digits and the valid set 1, 4, 7. Reload after confirmation, retry and restore an older reveal with no recorded selection. Also check a blank reveal, leading zero, linked gaps and a case where every digit works. |
+| D2 · QA02, QA05 | Predict Yes for 9124 and divisor 8. Keep Yes visible alongside `124 = 15 × 8 + 4`. Neither answer can change the verdict. Start another number with no choice. Return to the original exercise with its draft intact. Reloading must not restore the prediction. |
+| D4 · QA03, QA05 | Independently enumerate distinct legal orders. For 6, 4, 1, 5 and divisor 11, expect three groups of eight with differences 6, 4 and 2. For tiles 7, 6, 0, 7 and divisor 7, expect nine numbers. Three leave 1 after division. Two each leave 4, 5 and 6. Inspect the calculations. Include repeated tiles and leading-zero exclusions across four to six digits. |
+| D10 · QA05, QA11 | For 4314 choose 2, 3 and 6, then the rule for 15 instead of 12. On 9756 predict No for 12 and Yes for 15, then reveal. Compare each prediction to the opposite result. Repeat with one error, both correct, No plus a blank and both blank. Return to the unchanged 4314 draft without a second offer. Where no ending determines a test, show the calculation directly, such as `9002 = 1286 × 7`. |
+
+For QA02, QA04 and QA09, check keyboard access, enlarged text, reload and all six language switch directions for persistent work. Compare visible and spoken arithmetic. Before success or reveal, keep the D1, D4 and D10 worked comparisons hidden in both channels. Distinguish reveal from success. Preserve the [ungraded boundary](problem-practice.md#evidence-across-the-workbook).
 
 ## Pilot review
 

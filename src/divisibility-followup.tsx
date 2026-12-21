@@ -1,7 +1,7 @@
 import { useLanguage } from "./language";
 import { Button } from "./ui";
 import { Digits } from "./divisibility-controls";
-import { TestResults } from "./divisibility-test-results";
+import { RuleComparison, TestResults } from "./divisibility-test-results";
 import { wording } from "./content/divisibility-copy";
 import { followUpWording } from "./content/divisibility-followup-copy";
 import { gradeFollowUp, type FollowUp } from "./learning/divisibility-followup";
@@ -40,6 +40,7 @@ export function FollowUpTask({ task, original, draft, edit, back }: TaskProps) {
   const result = checked ? gradeFollowUp(task, selected, answers) : null;
   const solved = result === "right";
   const disclosed = worked || solved;
+  const rows = disclosed ? numberChecks(task.options, task.number) : null;
   function feedback() {
     if (worked) return copy("worked");
     switch (result) {
@@ -91,8 +92,10 @@ export function FollowUpTask({ task, original, draft, edit, back }: TaskProps) {
     </>}
     <div role="status">{message && <p id="followup-feedback" tabIndex={-1}
       className={solved ? "fu-success dv-ok" : worked ? "fu-guided" : "fu-retry dv-retry"}>{message}</p>}</div>
-    {disclosed && <div className="fu-work mx-work">
-      <TestResults number={task.number} rows={numberChecks(task.options, task.number)} selected={selected} followUp />
+    {rows && <div className="fu-work mx-work">
+      {compare
+        ? <RuleComparison number={task.number} rows={rows} answers={answers} />
+        : <TestResults number={task.number} rows={rows} selected={selected} followUp />}
     </div>}
     <div className="fu-return">
       <Button variant="secondary" id="followup-back" onClick={back} aria-describedby="followup-saved">
