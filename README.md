@@ -40,7 +40,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D5 reached Pages** through [PR 30](https://github.com/javaquasar/math-for-kids/pull/30). The [Reasoning tab](docs/problem-practice.md#d5--reasoning) adds five activities. Find the first mistake, give your own counterexample or choose a reason that covers every case. Each activity has six examples you can revisit.
 
-**D6 · Local development.** In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together. The five workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
+**D6 reached Pages** through [PR 31](https://github.com/javaquasar/math-for-kids/pull/31). In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together.
+
+**D7 · Local development.** In [Full groups](docs/problem-practice.md#d7--full-groups), find how many objects stay outside complete groups. Starting from the same total each time, find the fewest to remove and the fewest to add. The six workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

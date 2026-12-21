@@ -1,0 +1,119 @@
+.gp-task { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.gp .dv-saved { margin-bottom: .65rem; }
+.gp-task :is(h2, #groups-feedback):focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: .55rem;
+}
+.gp-givens, .gp-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem auto;
+}
+.gp-givens { max-width: 29rem; }
+.gp-givens > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: .6rem;
+  font-weight: 850;
+  line-height: 1.3;
+  color: var(--workbook-action);
+  background: #e8ebff;
+  border-radius: .95rem;
+  border-bottom: 4px solid #cdd1ee;
+}
+.gp-givens > div + div {
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+  border-color: #b1e2cf;
+}
+.gp-givens b { font-size: 2.45rem; line-height: 1.2; font-weight: 950; }
+.gp-fields { display: grid; gap: .55rem; margin-top: .9rem; }
+.gp-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  background: white;
+  padding: .72rem;
+  border: 1px solid #cdd1ee;
+  border-radius: .9rem;
+  text-align: left;
+}
+.gp-field > span {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  background: #edefff;
+  color: var(--workbook-action);
+  font-weight: 950;
+  font-size: 1.25rem;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+}
+.gp-field[data-field=remove] > span, .gp-paths :first-child > strong, .gp-breakdown b {
+  color: var(--workbook-leftover-ink);
+  background: var(--workbook-leftover);
+}
+.gp-field[data-field=add] > span, .gp-paths :last-child > strong {
+  color: var(--workbook-group-ink);
+  background: var(--workbook-group);
+}
+.gp-field .wb-field { grid-template-columns: minmax(0, 1fr) 5.25rem; align-items: center; }
+.gp-field input { font-weight: 850; text-align: center; font-size: 1.15rem; padding: .3rem; }
+.gp-field:has([aria-invalid=true]) { border-color: var(--workbook-retry-ink); background: var(--workbook-retry); }
+.gp-guided { color: var(--workbook-action); font-weight: 850; }
+.gp-work { margin: .85rem auto; padding: min(4cqi, 1rem); border-radius: 1rem; background: white; }
+.gp-work h3 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+.gp-model { container-type: inline-size; margin: 1rem auto; }
+.gp-model > div { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+.gp-pack {
+  display: flex;
+  align-items: center;
+  gap: .2em;
+  font-size: min(1.05rem, 6cqi);
+  padding: .45em;
+  background: #e1f6ef;
+  border: 1px solid #6ab39d;
+  border-radius: 1em;
+}
+.gp-pack i { width: .84em; height: .84em; border-radius: 50%; background: #127862; }
+.gp-pack[data-full=false] {
+  background: #fff3d6;
+  border: 2px solid #a8580e;
+}
+.gp-pack[data-full=false] i { background: #ac500b; }
+.gp-pack i[data-filled=false] { background: white; border: 1.6px dashed #8a460f; }
+.gp-breakdown { font-size: 1.2rem; font-weight: 800; }
+.gp-breakdown b { padding: .05em .35em; border-radius: .35rem; }
+.gp-paths > div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .32rem;
+  padding: .7rem;
+  border: 1px solid #d5daf5;
+  border-radius: .9rem;
+}
+.gp-paths strong { padding: .2em .6em; border-radius: .65rem; }
+.gp-paths b { font-size: 1.15rem; }
+@container (max-width: 28rem) {
+  .gp-field { gap: .55rem; align-items: start; padding: .6rem; }
+  .gp-field .wb-field { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .gp-field input { max-width: 8rem; }
+  .gp-paths { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 18rem) {
+  .gp-givens { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .gp-givens > div { flex-direction: row; gap: .6rem; text-align: left; }
+  .gp-givens b { font-size: 1.65rem; }
+  .gp-field { grid-template-columns: minmax(0, 1fr); }
+  .gp-field > span { display: none; }
+}
+@container (max-width: 12rem) {
+  .gp-givens > div { flex-direction: column; text-align: center; }
+}

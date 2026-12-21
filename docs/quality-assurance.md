@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D5 alongside [Mixed practice](problem-practice.md#d6--mixed-practice). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D6 alongside [Full groups](problem-practice.md#d7--full-groups). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -378,6 +378,10 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D6 generation · QA03 | Replay multiple seeds and verify six distinct numbers with lengths 4, 4, 5, 5, 6, 6. Check all six distinct candidates by exact division. Require one to five matches. Verify that only one proposed rule works in general. For rules based on multiples, compare a full common period. |
 | D6 decisions · QA05, QA12 | On 4314 select 2, 3 and 6. Only the explicit next step should ask about 12, without giving a verdict. Choose the test for 3 and 4 together. Check a missing divisor, an extra one, an omitted rule and the rule for 15. That rule also rejects 4314, but 36 passes the test for 12 and fails the test for 15. Verify editable feedback, the six comparisons, distinct reveal and success states and a clean retry. |
 | D6 recovery · QA02, QA04, QA09, QA11 | At 320 CSS pixels with double text, use keyboard and touch. Check focus and speech on both steps. Change language and reload with partial choices. Move between questions, start a new round and return to the previous one. Verify each draft, the explanation step and unchanged work on other tabs. |
+| D7 rounds · QA03 | Replay several seeds. In each round, check six distinct pairs of total and group size, two in each size range. Include exact, one left outside and one short in varying positions. Check that consecutive seeds share no pair. A later round can revisit an older pair after a swap, with a separate draft. |
+| D7 arithmetic · QA03, QA05 | Check all 500 combinations of totals 40–89 and group sizes 3–12. Verify that the full groups and loose objects account for the original total and that the loose objects cannot fill another group. Independently search both directions from the starting total for the first multiple, including a change of zero. For 51 in sixes, both changes are 3. |
+| D7 feedback · QA05, QA07 | For 50 in sixes, accept 2, 2, 4. Try swapped changes, 6 left outside, removing 8 or adding 10. Removing all 50 must not earn a message that the groups are full. For 48 in sixes, require three zeros. Check blank fields, leading zeros, signs, spaces, non-ASCII digits and the format boundary at 999 and 1000. Keep drafts editable and withhold the diagram and equations until success or reveal. Match the diagram, equations and speech, including equality at 48. |
+| D7 recovery · QA02, QA04, QA09, QA11 | Use keyboard and touch at 320 CSS pixels with double text. Save a partial draft with zero and a blank. Move through six questions, start a new round, switch back, change language and reload. Check all three field values, focus and localized descriptions. Verify distinct reveal and success states, then retry. Check that neither prompts nor worked views expose the words tested by C06, C11 and C15 through text or speech. Confirm that cue history stays unchanged. |
 | All tabs · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
 
 Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibility-lab-book.test.ts` for round recovery and `tests/e2e/divisibility-lab.spec.ts` for the browser scenarios.
@@ -385,6 +389,8 @@ Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibil
 For D5, use `tests/unit/reasoning-arguments.test.ts` and `tests/unit/reasoning.test.ts` for the mathematical cases and `tests/e2e/reasoning.spec.ts` for the workbook interactions.
 
 For D6, use `tests/unit/divisibility-mixed.test.ts` for arithmetic and decisions, `tests/unit/divisibility-mixed-book.test.ts` for round recovery and `tests/e2e/divisibility-mixed.spec.ts` for the two-step interaction.
+
+For D7, use `tests/unit/divisibility-groups.test.ts` for arithmetic and answer checks and `tests/e2e/divisibility-groups.spec.ts` for the workbook interaction. Run `tests/unit/divisibility-groups-book.test.ts` alongside the D6 round checks. Verify that a saved D6 draft survives a D7 round swap and that starting a new round after a swap advances the seed.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 

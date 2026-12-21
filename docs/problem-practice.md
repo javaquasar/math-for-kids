@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number** and [Reasoning](#d5--reasoning) share this route. The fifth tab, [Mixed practice](#d6--mixed-practice), is in local development. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning) and [Mixed practice](#d6--mixed-practice) share this route. The sixth tab, [Full groups](#d7--full-groups), is in local development. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -91,6 +91,21 @@ Each seeded round has six questions. The first two use four digits, the next two
 **Opening example.** For 4314 the choices are 2, 3, 4, 6, 9 and 12. The number is even and its digits add to 12, so 2, 3 and 6 work. The total 12 is not a multiple of 9. The ending 14 fails the test for 4. To test any number for 12, check **both 3 and 4**. Here only the first of those two tests passes, so 12 stays out of the selected set.
 
 Move between questions without submitting work. Start a new round or return to the previous one. Each question keeps its own draft and step through a reload or language switch. Other workbook tabs retain their work.
+
+### D7 · Full groups
+
+Each seeded round has six questions with totals from 40 to 89. Group sizes start at 3–6 for two questions, then rise to 7–9 and finally 10–12. Compare an exact fit, one object left outside and one object short of another full group.
+
+Enter how many objects stay outside complete groups, the fewest to remove and the fewest to add. Calculate each change from the original total.
+
+| Opening question | Outside | Remove | Add |
+| --- | --- | --- | --- |
+| 50 in groups of 6 | 50 = 8 × 6 + 2, so 2 stay outside | Remove 2 to reach 48 = 8 × 6 | Add 4 to reach 54 = 9 × 6 |
+| 48 in groups of 6 | 48 = 8 × 6, so 0 stay outside | Remove 0 to keep 48 | Add 0 to keep 48 |
+
+Check all three fields together. Each requires a whole number from 0 to 999 written in ASCII digits without leading zeros, signs or spaces. Keep blanks distinct from zero. Let learners edit their answers after feedback on reversed changes, enough loose objects for another group or a change that reaches a multiple but goes farther than necessary.
+
+Only a successful check or an explicit reveal opens the grouping diagram and equations. Show the closest multiple in each direction. When the total already fits, both equations leave it unchanged. Keep a reveal distinct from a correct response. Retry the question, start another round or switch back to the previous round. Restore each question's own draft across reloads and language changes.
 
 ### Evidence across the workbook
 
