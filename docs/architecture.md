@@ -252,7 +252,9 @@ The ungraded [divisibility workbook](problem-practice.md#divisibility-practice) 
 
 Store the last tab in `divisibility-view-v6`. If absent, restore the first valid tab from versions 5 through 1 in descending order, defaulting to Practice. The `divisibility-stories-v1` draft keeps the selected sizes, the operation, the amount changed and the final total with the story. The Math Engine supplies the candidate totals and both layouts. The Learning Engine checks the complete response. Use the same values for drawings, equations and speech.
 
-Mixed practice retains the divisor set, step and rule. Full groups keeps three separate input values. The Math Engine derives both changes from the original total and supplies the quantities for the diagram and equations. The Learning Engine checks each activity's complete response.
+Mixed practice retains the divisor set, step and rule. On a deliberate check of a complete response, the Learning Engine can offer [one optional follow-up](problem-practice.md#d10--practice-after-a-mistake) for the first error. The Math Engine finds a different number meeting the relevant conditions and supplies the rule calculations. Restore the [saved follow-up](data-model.md#mixed-practice-draft) without running another check or changing the original response.
+
+Full groups keeps three separate input values. The Math Engine derives both changes from the original total and supplies the quantities for the diagram and equations. The Learning Engine checks each activity's complete response.
 
 All solutions keeps the list of numbers, the pending field and the explicit empty-set choice with each question. The Math Engine enumerates candidates and their test results. The Learning Engine validates the entries, rejects duplicates and compares the complete set regardless of order. Use the same calculations for the worked view. Across the workbook, checking, revealing and retrying leave the scheduled queue, attempts and awards unchanged.
 

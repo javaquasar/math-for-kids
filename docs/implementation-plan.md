@@ -14,7 +14,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 33](https://github.com/javaquasar/math-for-kids/pull/33) published [All solutions](problem-practice.md#d8--all-solutions) (D8) to Pages at `6f16fc9`.
 
-**D9 · Local development.** [Story problems](problem-practice.md#d9--story-problems) adds ungraded practice choosing the tests and the permitted change in a real-world setting. [D10](#divisibility-workbook-plan) remains a proposal. The 15 assessed skills and the review policy stay unchanged.
+[PR 34](https://github.com/javaquasar/math-for-kids/pull/34) published [Story problems](problem-practice.md#d9--story-problems) (D9) to Pages at `4daa116`.
+
+**D10 · Local development.** [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) offers one optional example inside Mixed practice. The 15 assessed skills and the review policy stay unchanged.
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
@@ -26,7 +28,7 @@ Keep the nine milestone numbers stable. They group product capabilities. The [im
 
 ## Divisibility workbook plan
 
-The sequence moves from choosing a test to changing a number, finding all solutions and applying the conditions in a story. D6–D8 are published. D9 is in local development. D10 proposes optional local practice after a mistake.
+The sequence moves from choosing a test to changing a number, finding all solutions and applying the conditions in a story. D6–D9 are published. D10 builds on the two decisions in D6.
 
 | Step | Learning goal and interaction | Acceptance check |
 | --- | --- | --- |
@@ -34,9 +36,9 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 | D7 · Full groups | Find how many objects remain outside full groups. From the original total, find the minimum to remove and the minimum to add separately. | For 50 in groups of six, the answers are 2, 2 and 4. For 48, all three are zero. Verify [minimality and the worked diagram](quality-assurance.md#divisibility-practice). |
 | D8 · All solutions | Find all four-digit numbers in an inclusive range that have a specified last digit and pass two or three tests. Compare the answer with every candidate. | From 1300 through 1460, only 1344 and 1404 end in 4 and divide evenly by both 3 and 4. Accept either order. From 1345 through 1403, require an explicit empty set. Check [endpoints, duplicates and pending entries](quality-assurance.md#divisibility-practice). |
 | D9 · Story problems | Identify the two group sizes, choose the permitted operation and report the minimum change and positive final total separately. | From 50 badges, add 10 to reach 60 or set aside 2 to leave 48, as the story permits. For 48 stickers, select addition and add 0. Check [both layouts and minimality](quality-assurance.md#divisibility-practice). |
-| D10 · Practice after a mistake | Offer a different example targeting a recent workbook mistake. Explain the suggestion and let the learner skip it. Keep this optional practice local and ungraded. | A missed divisor suggests another selection. A wrong rule suggests comparing two tests. A blank response, reveal or reload must not create another mistake. Check the ordinary path with no prior work and verify unchanged scheduled history. |
+| D10 · Practice after a mistake | When a learner submits a complete but incorrect answer in Mixed practice, explain the error and offer a different number. Let the learner start or skip. | Practise a missed or extra divisor with the same six choices, or compare the intended and chosen tests on a number that passes exactly one. [Verify return and recovery](quality-assurance.md#divisibility-practice) with the original answer intact. |
 
-For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. Before D10, decide which local signals to keep, for how long and how to clear them. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
+For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
 ## Design backlog
 

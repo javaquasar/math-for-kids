@@ -158,6 +158,12 @@ Stage the pending event before applying it. Commit the attempt, updated profile 
 
 Exercise upgrades using **synthetic schema 1** records, including a pending submission and retry history. Verify rollback preserves the old data on failure. Keep this compatibility test separate from the W10 language preference check. Never clear learner data during an upgrade or deployment recovery.
 
+## Mixed practice draft
+
+Keep at most one optional `followUp` in the existing `divisibility-mixed-v1` workbook. Bind it to the current checked question and draft. Store only the source ID, reason and extra exercise state (offered or active, selected divisors or yes/no answers, checked and worked flags). Derive the new example from the source and reason. Keep the original answer in its ordinary draft. Store no additional copy, timestamp, error log or counter.
+
+Restore an existing offer or active exercise across reloads, language changes and workbook tab changes. Ignore a follow-up that no longer matches the source. Never infer an offer from a saved verdict, including one from before D10. Clear the follow-up on skip, return, editing or revealing the original, resetting it, moving to another Mixed practice question, starting a round or swapping rounds. Keep the ordinary drafts under their existing rules. The [exercise](problem-practice.md#d10--practice-after-a-mistake) creates no pending submission or committed attempt.
+
 ## Practice edition upgrade
 
 The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. By M2, C01, C07, C09 and C11 had reached revision 2. See [M3 compatibility](#m3-compatibility) for the current revisions. For C07 the claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.

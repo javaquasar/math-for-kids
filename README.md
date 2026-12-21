@@ -46,7 +46,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D8 reached Pages** through [PR 33](https://github.com/javaquasar/math-for-kids/pull/33). In [All solutions](docs/problem-practice.md#d8--all-solutions), find every number in a range with the required last digit that passes all the divisibility tests. If none work, choose **No solutions**.
 
-**D9 · Local development.** In [Story problems](docs/problem-practice.md#d9--story-problems), find the smallest change that makes the same supply fit two different layouts. Compare two stories about 50 badges. One allows only additions. The other allows setting badges aside. All eight workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
+**D9 reached Pages** through [PR 34](https://github.com/javaquasar/math-for-kids/pull/34). In [Story problems](docs/problem-practice.md#d9--story-problems), find the smallest change that makes the same supply fit two different layouts. Compare two stories about 50 badges. One allows only additions. The other allows setting badges aside.
+
+**D10 · Local development.** [Practice after a mistake](docs/problem-practice.md#d10--practice-after-a-mistake) offers one optional example in **Mixed practice**. Try a different number with the same six divisors or compare two rules. You can skip the example or return to your original answer. All eight workbook tabs leave scheduled reviews unchanged. See the [workbook plan](docs/implementation-plan.md#divisibility-workbook-plan) for D6–D10.
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 

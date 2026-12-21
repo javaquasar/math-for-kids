@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D8 alongside [Story problems](problem-practice.md#d9--story-problems). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D9 alongside [practice after a mistake](problem-practice.md#d10--practice-after-a-mistake). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -390,6 +390,10 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D9 response · QA05, QA12 | Check all parts together. Verify addition of 10 to reach 60, setting aside 2 to leave 48 and addition of 0 to keep 48. Require the permitted operation even for zero. Accept padded zeros within three ASCII digits. Try blanks, a sign, four digits, reversed fields, removing everything and adding 22 to reach the valid but excessive total of 72. Allow correction. |
 | D9 explanation · QA02, QA09 | Keep the worked answer hidden in both text and speech until success or reveal. Verify the units, both diagrams and their equations. Check the first candidate list stops at 60 after rejecting 54, and the next two lists start and stop at 48. Compare reveal with success, then retry. Check keyboard, touch and double text at 320 CSS pixels. |
 | D9 recovery · QA04, QA11 | Restore the last tab from each earlier version with the newer keys absent. Leave different partial drafts in two stories. Switch tabs and language, reload, start a new round and swap back. Preserve the selected sizes, operation, both entries and earlier workbook drafts. |
+| D10 offer · QA05, QA12 | Submit a complete but incorrect answer in Mixed practice. Require one reason and a choice to start or skip. Combine errors and verify the priority order (extra, missing, rule). No new offer on blank or incomplete work, success, reveal, reload, another workbook activity or checking an unchanged response again, including after dismissal. |
+| D10 arithmetic · QA03, QA05 | On 4314 omit 6 or add 4 in separate checks. Independently divide the new number by all six candidates. Require a match on 6 in the first case and failure on 4 in the second. With the right set, choose the rule for 15 instead of 12. Verify a new number distinct from the original and the feedback example, passing exactly one test. Require two explicit answers. |
+| D10 interaction · QA02, QA09 | Try wrong answers, edit, succeed, reveal separately and return mid-task. Verify rules and equations for each row, no early answer in speech and no further offer within the example. Check focus, keyboard, touch and double text at 320 CSS pixels. Return to the unchanged original choices. |
+| D10 recovery · QA04, QA11 | Restore an older checked draft without creating an offer. Ignore a stale offer from a different question or answer. Reload and change language and tabs with an offer, partial answers and worked rows. Test each [clearing action](data-model.md#mixed-practice-draft), including moving away and back and swapping rounds twice. Check for one optional record at most, intact ordinary drafts including D9 and no mistake history. |
 | All tabs · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
 
 Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibility-lab-book.test.ts` for round recovery and `tests/e2e/divisibility-lab.spec.ts` for the browser scenarios.
@@ -403,6 +407,8 @@ For D7, use `tests/unit/divisibility-groups.test.ts` for arithmetic and answer c
 For D8, use `tests/unit/divisibility-solutions.test.ts` for enumeration and answer checks, `tests/unit/divisibility-solutions-book.test.ts` for saved rounds and `tests/e2e/divisibility-solutions.spec.ts` for the workbook interaction.
 
 For D9, use `tests/unit/divisibility-stories.test.ts` for the story conditions and minimum changes and `tests/e2e/divisibility-stories.spec.ts` for the workbook interaction.
+
+For D10, use `tests/unit/divisibility-followup.test.ts` for arithmetic and decisions, `tests/unit/divisibility-followup-book.test.ts` for recovery and clearing, and `tests/e2e/divisibility-followup.spec.ts` for the optional exercise and return.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 

@@ -105,7 +105,9 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D9 · Story problems.** Ask what each layout must use and what the story allows the learner to change. In the [opening pair](problem-practice.md#d9--story-problems), the same 50 badges must fit packs of four and, separately, packs of six. Why can we choose 48 only when setting badges aside? When adding, why does 54 fail? Have the learner explain why the first total that fits both plans gives the smallest change. Revisit the 48 stickers and ask why the permitted action is still addition when zero extra stickers are needed.
 
-The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes optional local practice after mistakes (D10). The M5 evidence requirements and the M6 decision remain open.
+**D10 · Practice after a mistake.** Use [one optional example](problem-practice.md#d10--practice-after-a-mistake) to revisit the decision that went wrong. For a missed or extra divisor, keep the same six tests and change the number. For a rule choice, find a number that separates the two rules. For example, 4314 fails both 12 and 15, so that result alone cannot distinguish the rules. For comparison, 4212 equals 351 × 12 and ends in 2, so it passes 12 and fails 15. Ask for each decision separately before showing the calculations.
+
+Return to the original draft and let the learner decide what to change. Success on the extra example carries no scheduled credit. The [workbook plan](implementation-plan.md#divisibility-workbook-plan) leaves the M5 evidence requirements and the M6 decision open.
 
 ## M6 · Future curriculum options
 

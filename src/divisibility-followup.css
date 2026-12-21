@@ -1,0 +1,59 @@
+.fu-offer {
+  margin: .8rem auto 0;
+  max-width: 34rem;
+  padding: .9rem;
+  background: #e8f7f4;
+  color: #15574b;
+  border: 1px solid #b2ded5;
+  border-radius: 1rem;
+}
+.fu-offer h3 { font-size: 1.15rem; line-height: 1.3; margin: 0; }
+.fu-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.fu-offer .fu-actions { margin-top: .65rem; }
+.fu-offer #followup-start, .fu-test .wb-button { background: white; }
+.fu-task { container-type: inline-size; margin-top: 1.1rem; }
+.fu-task :is(h2, #followup-feedback):focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: .45rem;
+}
+.fu-label {
+  display: inline-block;
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+  padding: .35rem .7rem;
+  margin-bottom: .85rem;
+  border-radius: .7rem;
+}
+.fu-tests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  max-width: 34rem;
+  margin: auto;
+}
+.fu-test { background: white; border-radius: 1rem; border: 0; padding: 0 .75rem .9rem; margin: 0; min-width: 0; }
+.fu-test legend {
+  float: left;
+  width: 100%;
+  padding: .8rem 0 .65rem;
+  font-size: 1.1rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+.fu-test .fu-actions { clear: both; }
+.fu-test .wb-button { flex: 1 1 5rem; padding-inline: .5rem; }
+.fu-test .wb-button[aria-pressed=true] {
+  background: var(--workbook-action);
+  border-color: var(--workbook-action);
+  color: white;
+}
+.fu-guided { font-weight: 850; color: var(--workbook-action); }
+.fu-return { border-top: 1px solid #d5daf5; padding-top: 1rem; margin-top: 1rem; }
+#followup-saved { color: var(--workbook-muted); }

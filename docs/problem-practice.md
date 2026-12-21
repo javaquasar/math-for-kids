@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups) and [All solutions](#d8--all-solutions) share this route. The eighth tab, [Story problems](#d9--story-problems), is in local development. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -92,6 +92,8 @@ Each seeded round has six questions. The first two use four digits, the next two
 
 Move between questions without submitting work. Start a new round or return to the previous one. Each question keeps its own draft and step through a reload or language switch. Other workbook tabs retain their work.
 
+A mistake can lead to [practice after a mistake](#d10--practice-after-a-mistake) within this tab.
+
 ### D7 · Full groups
 
 Each seeded round has six questions with totals from 40 to 89. Group sizes start at 3–6 for two questions, then rise to 7–9 and finally 10–12. Compare an exact fit, one object left outside and one object short of another full group.
@@ -141,6 +143,22 @@ Choose the two sizes named in the story from three options. Choose the permitted
 After success or an explicit reveal, answer in context and show both layouts with diagrams and equations. Every possible final total must be a multiple of the larger size. List those multiples in the permitted direction, including the starting total if it qualifies. Stop at the first one that also fits the smaller size. For the first story, 54 fills packs of six but fails in fours. The next candidate, 60, works for both, so 10 is the least we can add.
 
 Keep a reveal distinct from a correct response. Allow retry, a new round and a return to the previous round. Each story keeps its own draft across reloads and language changes.
+
+### D10 · Practice after a mistake
+
+In Mixed practice only, offer one optional example when a learner checks a complete but incorrect answer. Explain why it might help and let the learner start or skip. Require both a nonempty divisor selection and a rule choice. Blank or incomplete work, a correct answer, reveal, reload and repeated checks of the unchanged answer create no offer.
+
+Use the first applicable row below. Choose a number different from the original and from any worked example in the feedback.
+
+| Error in the original response | New task |
+| --- | --- |
+| Extra divisor | Select all matches from the same six divisors. The new number still fails the extra test. |
+| Missed divisor | Select all matches from the same six. The new number passes the missed test. |
+| Right set, wrong rule | Compare the intended test and the chosen one. The new number passes exactly one. Give a separate yes or no for each. |
+
+Allow checking and correction. Show the rule and calculation for each test after success or explicit reveal. Distinguish a reveal from success. Return at any point with the original choices intact. An error on the extra example never starts another one.
+
+The [saved offer or example](data-model.md#mixed-practice-draft) survives a language change, tab change or reload. Skip or return to dismiss it. Changing the original response, revealing or resetting it, moving to another Mixed practice question or changing rounds also ends the extra practice.
 
 ### Evidence across the workbook
 
