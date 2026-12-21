@@ -10,10 +10,11 @@ import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { Lesson } from "./divisibility-lesson";
 import { Digits, Setting } from "./divisibility-controls";
-import { Lab, LabPicker } from "./divisibility-lab";
-import type { LabMode } from "./learning/divisibility-lab-book";
+import { Lab, LabPicker, type View } from "./divisibility-lab";
+import { Reasoning } from "./divisibility-reasoning";
 import "./divisibility.css";
 import "./divisibility-lab.css";
+import "./divisibility-reasoning.css";
 
 export const divisibilityPath = "/practice/divisibility";
 
@@ -116,14 +117,17 @@ export function Divisibility() {
   const origin = useOrigin();
   const lesson = workbook.inventory.lessons.find(l => l.id === "digits" && l.path === origin);
   const copy = wording(locale);
-  const [view, choose] = useSaved<"practice" | LabMode>("divisibility-view-v1", "practice");
+  // Preserve the last three-tab selection for clients that predate Reasoning.
+  const [legacy] = useSaved<Exclude<View, "reason">>("divisibility-view-v1", "practice");
+  const [selected, choose] = useSaved<View | null>("divisibility-view-v2", null);
+  const view = selected ?? legacy;
   return <div className="dv">
     <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
       ← {lesson?.title ?? t("gardenPractice")}
     </PageLink>
     <div className="journey-title"><p>{copy("practice")}</p><h1 tabIndex={-1}>{copy("title")}</h1></div>
     <LabPicker view={view} choose={choose} />
-    {view === "practice" ? <Practice /> : <Lab key={view} mode={view} />}
+    {view === "practice" ? <Practice /> : view === "reason" ? <Reasoning /> : <Lab key={view} mode={view} />}
   </div>;
 }
 

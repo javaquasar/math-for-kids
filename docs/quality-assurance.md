@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1 and D2 alongside D3 and D4. Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D4 alongside [D5](problem-practice.md#d5--reasoning). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -371,9 +371,15 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D4 · QA03, QA05 | Across 24 selections and three goals, enumerate distinct legal arrangements independently. Check repeated copies, an omitted or reused tile, leading zero, a valid but nonoptimal number and a false impossibility claim. With 0, 1, 1, 2 the counts for 4 then 6 must go from 9 to 2 to 0. Verify the smallest and largest whenever a solution exists. |
 | D3 and D4 · QA04, QA11 | For each level, reproduce six questions from a seed. Verify the four-, five- and six-digit widths and separation from D2 examples. Vary the seed and check that D4 mixes possible and impossible tasks at varying positions. Leave a partial set or tile sequence. Change tabs, settings and D4 goals, start a new round, switch back and reload. Restore each draft on its original question. Preserve earlier Practice work. |
 | D3 and D4 · QA02, QA12 | Enter from Practice and the Digits lesson. Check keyboard and touch at 320 CSS pixels with double text. Complete a task without dragging or relying on color. Verify that controls and accessible text keep solutions hidden until feedback. Check the return path. |
+| D5 arguments · QA03, QA05 | Check each step and method independently. Include a true conclusion with a faulty argument. Require the first error or the sole sound method and its matching reason. A first selection opens reasons without giving a verdict. Reject a correct choice paired with a wrong reason. |
+| D5 counterexamples · QA05 | Check 1 and 999999 against the claim. Reject empty input, zero, a leading zero, a sign, a decimal point, whitespace, non-ASCII digits and 1000000. Distinguish a failed premise from a number that meets the premises and confirms the claim. In the first case, reject 6 and 8 for different reasons. Accept both 4 and 12 and explain the submitted value. |
+| D5 sets and classifications · QA03, QA05 | Enumerate digits independently, including linked gaps and a leading gap. For `31?2` and 4 the legal digits are 1, 3, 5, 7 and 9. Check an omission, an extra digit and a correct set with a faulty reason. For a divisor `d`, inspect the first `d` positive integers with the required ending. Adding `10 × d` repeats the pattern. Verify the classification and the reason. |
+| D5 revisit · QA02, QA04, QA09, QA11 | Check five activities with six fixed cases each. Use keyboard and touch at 320 CSS pixels with double text. Switch cases, activities, tabs and languages, then reload. Recover each draft with the same matched choices or numeric input. Keep errors editable. Check success, reveal and retry separately. Keep the solution out of text and speech before disclosure. |
 | All tabs · QA09, QA10, QA13 | Change language with a draft open. Verify the same arithmetic, one language throughout and no exposed term answers. Compare attempts, review dates, scheduled round position and awards before and after practice, reveal, retry and reload. All must stay unchanged. |
 
 Use `tests/unit/divisibility-lab.test.ts` for mathematics, `tests/unit/divisibility-lab-book.test.ts` for round recovery and `tests/e2e/divisibility-lab.spec.ts` for the browser scenarios.
+
+For D5, use `tests/unit/reasoning-arguments.test.ts` and `tests/unit/reasoning.test.ts` for the mathematical cases and `tests/e2e/reasoning.spec.ts` for the workbook interactions.
 
 Keep physical device checks, screen reader use, human editorial review and evidence of [transfer](pilot-observation.md#transfer-after-an-explanation) separate from automated checks.
 

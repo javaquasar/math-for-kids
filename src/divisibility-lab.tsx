@@ -12,17 +12,18 @@ import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, swapLab,
 import { Combine } from "./divisibility-combine";
 import { Builder } from "./divisibility-builder";
 
-type View = "practice" | LabMode;
+export type View = "practice" | LabMode | "reason";
 export function LabPicker({ view, choose }: { view: View; choose: (v: View) => void }) {
   const { locale } = useLanguage();
   const copy = labWording(locale);
   const icons = {
+    reason: <><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M8 8a2 2 0 1 1 3 2l-1 1m0 2h.01" /></>,
     practice: <path d="M5 4h14v16H5zM9 9h6m-6 5h4" />,
     combine: <><circle cx="8" cy="12" r="6.5" /><circle cx="16" cy="12" r="6.5" /></>,
     build: <path d="M3 12h8v8H3zm10 0h8v8h-8zM8 3h8v7H8z" />,
   };
   return <div className="lab-picker" role="group" aria-label={copy("activity")}>
-    {(["practice", "combine", "build"] as const).map(v =>
+    {(["practice", "combine", "build", "reason"] as const).map(v =>
       <Button key={v} id={"dv-" + v} variant="secondary" aria-pressed={view === v} onClick={() => choose(v)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[v]}</svg>

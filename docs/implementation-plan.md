@@ -6,7 +6,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
-**Divisibility workbook.** [PR 28](https://github.com/javaquasar/math-for-kids/pull/28) published the three levels of practice (D1) and explanations for 16 divisors (D2). [D3 and D4](problem-practice.md#divisibility-practice) are in local development on the same route. They add combining digit sets and arranging tiles under divisibility constraints. Use the [practice checks](quality-assurance.md#divisibility-practice) to verify each tab and its saved rounds. The workbook uses original material and leaves the 15 assessed skills and review policy intact.
+**Divisibility workbook.** [PR 28](https://github.com/javaquasar/math-for-kids/pull/28) published the three levels of practice (D1) and explanations for 16 divisors (D2). [PR 29](https://github.com/javaquasar/math-for-kids/pull/29) brought **Combine tests** (D3) and **Build a number** (D4) to Pages at `6f65082`.
+
+**D5 · Local development.** [Reasoning](problem-practice.md#d5--reasoning) adds 30 original cases on the same route. Use the [practice checks](quality-assurance.md#divisibility-practice) to verify reasoning choices, numeric counterexamples and separate drafts. The 15 assessed skills and the review policy stay unchanged.
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
