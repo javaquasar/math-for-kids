@@ -1,12 +1,12 @@
 # Divisibility workbook development plan
 
-**Proposal after the [D1–D10 audit](divisibility-audit.md).** D10 at `171a445` is the published baseline. D11–D16 below describe future work. No implementation, release, assessment change or collection import is approved by this document.
+**Local development after the [D1–D10 audit](divisibility-audit.md).** D10 at `171a445` is the published baseline. D11 and D12 are in progress. The [verification criteria](quality-assurance.md#workbook-recovery-and-layout) apply to the local candidate. D13–D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
 ## Release sequence
 
-| Proposed slice | Finding IDs | Dependency | Exit evidence |
+| Slice | Finding IDs | Dependency | Exit evidence |
 | --- | --- | --- | --- |
 | [D11 · Reliable return](#d11-reliable-return) | R1, R2, R3, U3 | D10 | Delayed save, two-tab, keyboard and hosted return checks |
 | [D12 · First question](#d12-first-question) | U1, U2, U4 | D11 focus and recovery | Paired layout measurements, navigation and contrast checks |
@@ -27,7 +27,7 @@ The release order is a recommendation. D12 layout design and D13 content review 
 | Legacy 1207 draft, normal and delayed writes | Keep the response visible. Announce a pending save without claiming success. Reload after confirmation restores the worked result. Repeat the acknowledgement path 20 times with no misses. |
 | Delay the transaction, fail it, then retry | If interrupted before confirmation, reopening may show the last committed version. Never label pending work saved. Show a recoverable failure while the page remains open. Retry writes once and keeps the answer. Preserve any previous confirmed result. |
 | D7 at 50 in groups of 6, two tabs | Save 2 outside in A, then enter 4 to add in stale B. Show the accepted state and identify the unaccepted input. Offer an explicit reapply or discard action in B for the same task. Revalidate on reapply. Reload after confirmation must show 2 and 4. |
-| Conflicting edits to the same field or a changed round | Keep the accepted value visible. Never attach rejected input to another question, language-specific term draft or assessment event. Announce the conflict and allow dismissal. Keep recovery data transient. |
+| Conflicting edits to the same field, a different task or another edition | Show the accepted value and allow dismissal only. [Recheck the task, edition and field](data-model.md#full-groups-recovery) before reapplying any rejected entry. Keep it in memory in the affected browser tab only. |
 | Keyboard correction | D1 reveal → retry reaches the question or first choice. Tab order includes the answer before Check. In D9, focus the operation group with the error context, keeping both choices reachable. Returning to Practice or Digits restores the originating link when present, with a heading fallback. |
 
 **Delivery checks.** Exercise the packaged trainer directly under its project prefix. In a clean synthetic profile open Mixed practice, give a complete wrong answer, start the optional example, reload after confirmation and return to the original choices. Add a short hosted route and return check to the existing smoke suite. Confirm the served SHA separately. Retain minimal failure diagnostics for synthetic runs under the project's [delivery rules](deployment.md). Exclude diagnostics from the public site. Never use a learner profile for smoke tests.
@@ -36,7 +36,7 @@ The release order is a recommendation. D12 layout design and D13 content review 
 
 ## D12 First question
 
-The [initial phone layout](divisibility-audit.md#access-and-readability) places the whole activity picker and settings before the problem. Keep the page title and a clear way back. Replace the open picker with an expandable activity choice. Summarize the divisor, activity, level and position in one compact section with a Change action. Restore the last task when the section closes. Make settings reachable without clearing a draft.
+The [initial phone layout](divisibility-audit.md#access-and-readability) places the whole activity picker and settings before the problem. Keep the title and a clear way back. Use the current activity name to open the picker. Choosing one of the eight activities closes the picker and restores that activity’s question. In Practice, Combine tests and Build a number, show a settings summary with **Change**. This opens a separate dialog. **Apply** opens the selected configuration. **Cancel** keeps the original task and draft. Keep a keyboard jump to the question before the settings.
 
 | Order at 360 × 744 | Proposed English example |
 | --- | --- |
@@ -46,7 +46,7 @@ The [initial phone layout](divisibility-audit.md#access-and-readability) places 
 | 4. Support | Check · Explore the rule · Show the solution |
 | 5. Continue | Previous and next question, round controls and a short free-practice note |
 
-Use the localized equivalents in each edition. Keep all eight activities discoverable, preserve the ungraded status and leave navigation available. Avoid reducing type or target size. At enlarged text provide a keyboard-accessible jump to the question before the settings.
+Use localized controls in each edition. Preserve the ungraded status, type size and touch targets. Both Practice and Digits continue to reopen the last activity. Guidance about which activity to try from a lesson remains part of the D15 proposal.
 
 - Repeat the audit's 96 measurements on the same initial states. At 360 × 744 and 944 × 720 with default text, fit the full first answer for the default Practice question in all three editions. Across the 24 activity and language combinations at 360 × 744, aim for at least 18 fully visible first controls, up from zero. Record exceptions for longer prompts and preserve their complete meaning.
 - At every size, keep zero horizontal page overflow and targets at least 44 × 44 CSS px. Check 200% root text, actual browser zoom, keyboard focus, reduced motion and a narrow worked example separately. Measure boundaries needed to identify choices against adjacent colors with a target of at least 3∶1. Retain text and check marks for selected states.

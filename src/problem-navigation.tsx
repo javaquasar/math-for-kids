@@ -61,7 +61,8 @@ export function useGardenFocus(ready = true) {
     const frame = requestAnimationFrame(() => {
       const heading = document.querySelector<HTMLElement>("main h1");
       if (heading) document.title = heading.innerText + " · " + t("Math for Kids");
-      if (document.activeElement?.closest("header")) return;
+      // PageLink already restored its own origin before this Garden callback ran.
+      if (document.activeElement?.closest("header, #divisibility-link")) return;
       const element = target ? document.getElementById(target) : null;
       if (element && top != null) window.scrollTo({ top, behavior: "instant" });
       (element ?? heading)?.focus({ preventScroll: true });

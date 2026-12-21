@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -20,9 +21,7 @@ async function open(page: Page, edition: (typeof editions)[number] = editions[0]
   }, edition[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", edition[0]);
-  const tab = page.locator("#dv-solutions");
-  await expect(tab).toHaveAccessibleName(edition[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "solutions", edition[1]);
   await expect(task(page)).toBeVisible();
 }
 
@@ -165,10 +164,10 @@ for (const edition of editions) {
 
 test("D8 restores a list, pending text and D7 draft across rounds, language and reload", async ({ page }) => {
   await open(page);
-  await page.locator("#dv-groups").press("Enter");
+  await chooseActivity(page, "groups");
   const d7 = page.locator("#groups-loose");
   await d7.fill("0");
-  await page.locator("#dv-solutions").press("Enter");
+  await chooseActivity(page, "solutions");
   await input(page).fill("1404");
   await input(page).press("Enter");
   await input(page).fill("1344");
@@ -204,7 +203,7 @@ test("D8 restores a list, pending text and D7 draft across rounds, language and 
   await expect(none(page)).toHaveAttribute("aria-pressed", "true");
   await expect(input(page)).toHaveValue("");
   await expect(chips(page)).toHaveCount(0);
-  await page.locator("#dv-groups").press("Enter");
+  await chooseActivity(page, "groups");
   await expect(d7).toHaveValue("0");
   await noEvidence(page);
 });

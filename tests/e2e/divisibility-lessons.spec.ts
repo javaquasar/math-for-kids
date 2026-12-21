@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { configureRound } from "./workbook-controls";
 
 const editions = {
   en: { yes: "Yes", no: "No", rule: /last digit/i },
@@ -80,17 +81,19 @@ for (const [locale, copy] of Object.entries(editions)) {
     await expect(page.locator(".dv-work")).toHaveCount(0);
     expect(await review(page)).toEqual(originalReview);
 
+    await page.locator("#dv-settings").press("Enter");
     const singles = await topic.locator("optgroup").first().locator("option").evaluateAll(options =>
       options.map(element => ({ index: (element as HTMLOptionElement).value, divisor: element.textContent!.trim() })));
     expect(singles).toHaveLength(16);
+    await page.locator("#dv-cancel").press("Enter");
     for (const { index, divisor } of singles) {
-      await topic.selectOption({ value: index });
+      await configureRound(page, () => topic.selectOption({ value: index }));
       if (!(await lesson.isVisible())) await teach.press("Enter");
       await expect(lesson).toHaveAttribute("data-divisor", divisor);
       await expect(proof).toBeVisible();
       await expect(proof).toContainText(/\S/);
     }
-    await topic.selectOption({ value: "19" });
+    await configureRound(page, () => topic.selectOption({ value: "19" }));
     if (!(await lesson.isVisible())) await teach.press("Enter");
     const members = page.locator(".dv-members button[data-divisor]");
     await expect(members).toHaveCount(2);
@@ -108,7 +111,7 @@ for (const [locale, copy] of Object.entries(editions)) {
     await expect(lesson.locator(".dv-outcome")).toContainText(/\S/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.locator("#dv-return").press("Enter");
-    await topic.selectOption({ value: "0" });
+    await configureRound(page, () => topic.selectOption({ value: "0" }));
     await ready(page);
     await page.reload();
     await expect(task).toHaveAccessibleName([...start].join(" "));

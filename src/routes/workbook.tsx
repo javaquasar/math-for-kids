@@ -14,12 +14,14 @@ import { CardFigure } from "../ui/card-figure";
 import { Card, Pause } from "../card";
 import { useCard } from "../card-session";
 import { Picture } from "../picture";
-import { useLayoutEffect, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { useLanguage, LanguageButton } from "../language";
 import { Reference, VisibleWords } from "../reference";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
+import { Button } from "../ui";
+import { labWording } from "../content/divisibility-lab-copy";
 
 const icons = {
   progress: "M5 19v-5m7 5V9m7 10V4",
@@ -286,6 +288,24 @@ function Rule() {
   );
 }
 
+function WorkbookNav({ compact, children }: { compact: boolean; children: ReactNode }) {
+  const { t, locale } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  return <>
+    {compact && <Button variant="secondary" id="dv-menu" ref={trigger}
+      aria-expanded={expanded} aria-controls="workbook-nav" onClick={() => setExpanded(!expanded)}>
+      {labWording(locale)("menu")}
+    </Button>}
+    <nav id="workbook-nav" aria-label={t("Workbook")} onKeyDown={event => {
+      if (event.key === "Escape" && expanded) {
+        setExpanded(false);
+        trigger.current?.focus();
+      }
+    }}>{children}</nav>
+  </>;
+}
+
 export default function WorkbookPage() {
   const { t, workbook: { paths, inventory } } = useLanguage();
   const location = useLocation();
@@ -350,7 +370,7 @@ export default function WorkbookPage() {
     <div className="journey">
       <header className="journey-header">
         <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
-        <nav aria-label={t("Workbook")}>
+        <WorkbookNav compact={path === divisibilityPath} key={path === divisibilityPath ? "trainer" : "site"}>
           <PageLink id="learn" to={paths.learn} aria-current={review || garden || progress ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
           <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
           <PageLink id="practice" to="/practice" aria-current={garden && !challenge ? "page" : undefined}>
@@ -359,7 +379,7 @@ export default function WorkbookPage() {
             <Icon name="challenges" />{t("gardenChallenges")}</PageLink>
           <PageLink id="my-progress" to="/progress" aria-current={progress ? "page" : undefined}>
             <Icon name="progress" />{t("myProgress")}</PageLink>
-        </nav>
+        </WorkbookNav>
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">

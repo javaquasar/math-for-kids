@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity, configureRound } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = {
@@ -26,9 +27,7 @@ async function open(page: Page, locale: keyof typeof editions, view: "combine" |
     await expect(page).toHaveURL(/\/practice\/divisibility\/$/);
   }
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
-  const tab = page.locator(`#dv-${view}`);
-  await expect(tab).toHaveAccessibleName(editions[locale][view]);
-  await tab.press("Enter");
+  await chooseActivity(page, view, editions[locale][view]);
   await expect(lab(page)).toBeVisible();
   await expect(page.locator("#lab-check")).toHaveAccessibleName(editions[locale].check);
 }
@@ -99,7 +98,9 @@ for (const locale of ["en", "uk", "ru"] as const) {
     await fitNarrow(page);
     const initial = await pattern(page);
     expect(initial).toBe("24?2");
-    expect(await page.locator("#lab-topic option").count()).toBe(8);
+    await page.locator("#dv-settings").press("Enter");
+    await expect(page.locator("#lab-topic option")).toHaveCount(8);
+    await page.locator("#dv-cancel").press("Enter");
     const sets = [[4], [6], [4, 6]].map(ds => completing(initial!, ds));
     expect(sets[2]).toEqual(sets[0].filter(n => sets[1].includes(n)));
     await expect(page.locator(".lab-row")).toHaveCount(0);
@@ -119,7 +120,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
       if (step === 1) {
         await ready(page);
         await page.reload();
-        if (!(await lab(page).isVisible())) await page.locator("#dv-combine").press("Enter");
+        if (!(await lab(page).isVisible())) await chooseActivity(page, "combine");
         await expect(stage(page)).toHaveAttribute("data-step", "1");
         await expect(page.locator('.lab-digit[aria-pressed="true"]')).toHaveCount(expected.length);
         await expect(page.locator('.lab-row[data-divisor="4"]')).toBeVisible();
@@ -155,11 +156,13 @@ for (const locale of ["en", "uk", "ru"] as const) {
     await fitNarrow(page);
     const topic = page.locator("#lab-topic");
     const goal = page.locator("#lab-goal");
+    await page.locator("#dv-settings").press("Enter");
     await expect(topic.locator("option")).toHaveCount(24);
     await expect(goal.locator("option")).toHaveCount(3);
     await topic.selectOption({ value: "3" }); // Divisibility by 3
+    await page.locator("#dv-apply").press("Enter");
     for (const kind of ["any", "smallest", "largest"] as const) {
-      await goal.selectOption({ value: kind });
+      await configureRound(page, () => goal.selectOption({ value: kind }));
       await expect(page.locator(".lab-builder")).toHaveAttribute("data-goal", kind);
       let solved = false;
       let impossible = false;
@@ -224,7 +227,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
 
 test("D4 explains cumulative filtering of distinct arrangements for a divisor group", async ({ page }) => {
   await open(page, "en", "build", "learn/digits/adding-digits/");
-  await page.locator("#lab-topic").selectOption({ value: "19" });
+  await configureRound(page, () => page.locator("#lab-topic").selectOption({ value: "19" }));
   let possible = false;
   let impossible = false;
   for (let index = 0; index < 6; index++) {
@@ -269,7 +272,7 @@ test("lab rounds recover their own choices after a new round, switch of language
   await expect(lab(page)).toHaveAttribute("data-index", "1");
   await expect(page.locator(".lab-pattern")).toHaveAttribute("data-pattern", second!);
   await expect(digit(page, firstPossible)).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#dv-build").press("Enter");
+  await chooseActivity(page, "build");
   const initialTiles = await tilesShown(page);
   const firstTile = initialTiles.find(n => n !== 0)!;
   await tile(page, firstTile).first().press("Space");
@@ -285,7 +288,7 @@ test("lab rounds recover their own choices after a new round, switch of language
   await expect(page.locator("html")).toHaveAttribute("lang", "uk");
   await expect(page.locator(".lab-number")).toHaveAttribute("data-value", String(firstTile));
   expect(await tilesShown(page)).toEqual(initialTiles);
-  await page.locator("#dv-combine").press("Enter");
+  await chooseActivity(page, "combine");
   await expect(lab(page)).toHaveAttribute("data-index", "1");
   await expect(page.locator(".lab-pattern")).toHaveAttribute("data-pattern", second!);
   await expect(digit(page, firstPossible)).toHaveAttribute("aria-pressed", "true");

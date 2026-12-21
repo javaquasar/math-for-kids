@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useLanguage } from "./language";
-import { useSaved } from "./learner";
+import { useLearner, useProgress, useSaved } from "./learner";
 import { Button, TextField } from "./ui";
 import { roundSize } from "./content/divisibility";
 import { wording } from "./content/divisibility-copy";
@@ -9,6 +9,8 @@ import { groupWording } from "./content/divisibility-groups-copy";
 import { gradeGroups, type GroupGrade, type GroupInput } from "./learning/divisibility-groups";
 import { blankGroups, groupRounds, type GroupDraft } from "./learning/divisibility-groups-book";
 import { groupFacts } from "./math/divisibility-groups";
+import { canReapplyGroupEdit, groupsKey, type GroupEdit } from "./divisibility-groups-recovery";
+import "./divisibility-recovery.css";
 
 const fields = ["loose", "remove", "add"] as const;
 const fieldNames = { loose: "outside", remove: "minus", add: "plus" } as const;
@@ -63,7 +65,9 @@ export function FullGroups() {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const text = groupWording(locale);
-  const [book, save] = useSaved("divisibility-groups-v1", groupRounds.initial);
+  const [book, save] = useSaved(groupsKey, groupRounds.initial);
+  const learner = useLearner();
+  const { profile, status, rejectedGroupEdits } = useProgress();
   const { seed, index } = book.current;
   const q = groupExercise(seed, index);
   const draft = groupRounds.read(book);
@@ -72,6 +76,23 @@ export function FullGroups() {
   const solved = result?.status === "right";
   const disclosed = solved || draft.worked;
   const focus = useRef<string | null>(null);
+  const active = useRef<string | null>(null);
+  const editedField = useRef<HTMLInputElement | null>(null);
+  const priorRejections = useRef<readonly GroupEdit[]>([]);
+  useLayoutEffect(() => {
+    const field = editedField.current;
+    const rejectedActiveField = field && rejectedGroupEdits.some(edit =>
+      !priorRejections.current.includes(edit) && field.id === "groups-" + edit.field);
+    priorRejections.current = rejectedGroupEdits;
+    if (rejectedActiveField && (document.activeElement === field ||
+        !field.isConnected && document.activeElement === document.body)) {
+      document.getElementById("groups-recovery-title")?.focus();
+    }
+  }, [rejectedGroupEdits]);
+  useLayoutEffect(() => {
+    active.current = q.id + "/" + locale;
+    return () => { active.current = null; };
+  }, [q.id, locale]);
   useLayoutEffect(() => {
     if (focus.current) document.getElementById(focus.current)?.focus();
     focus.current = null;
@@ -91,7 +112,11 @@ export function FullGroups() {
       <TextField id={"groups-" + key} label={text(key)} inputMode="numeric" autoComplete="off"
         value={draft[key]} maxLength={16} aria-invalid={invalid}
         aria-describedby={invalid ? "groups-givens groups-feedback" : "groups-givens groups-instruction"}
-        onChange={event => edit({ [key]: event.currentTarget.value })} />
+        onChange={event => {
+          focus.current = null;
+          editedField.current = event.currentTarget;
+          learner.editGroupField({ field: key, value: event.currentTarget.value, caseId: q.id, locale });
+        }} />
     </div>;
   }
   return <div className="gp">
@@ -109,6 +134,34 @@ export function FullGroups() {
         <div><span>{text("total")}</span><b>{q.total}</b></div>
         <div><span>{text("size")}</span><b>{q.size}</b></div>
       </div>
+      {rejectedGroupEdits.length > 0 && <section id="groups-recovery" className="gp-recovery" aria-labelledby="groups-recovery-title">
+        <p id="groups-recovery-title" role="status" tabIndex={-1}>{text("notSaved")}</p>
+        {rejectedGroupEdits.map(edit => {
+          const sameLocale = edit.locale === locale;
+          const sameQuestion = edit.caseId === q.id && sameLocale;
+          const showRejected = sameQuestion || sameLocale && /^[0-9]+$/.test(edit.value);
+          const ready = status === "ready" || status === "stale";
+          const eligible = ready && sameQuestion && canReapplyGroupEdit(profile, edit);
+          const stay = () => active.current === edit.caseId + "/" + edit.locale;
+          const focusQuestion = () => document.getElementById("groups-heading")?.focus();
+          return <div key={edit.caseId + edit.locale + edit.field} data-rejected-field={edit.field}>
+            {showRejected && <p>{text(edit.field)} · <b data-rejected-value>{edit.value || text("emptyValue")}</b></p>}
+            {!sameQuestion && <p>{text("anotherQuestion")}</p>}
+            {ready && sameQuestion && <p>{text("acceptedValue")} · <b data-accepted-value>{draft[edit.field] || text("emptyValue")}</b></p>}
+            {ready && sameQuestion && !eligible && <p>{text("alreadyChanged")}</p>}
+            <div className="gp-recovery-actions">
+              {eligible && <Button variant="secondary" data-reapply-field={edit.field} onClick={() => {
+                focusQuestion();
+                void learner.reapplyGroupEdit(edit, stay);
+              }}>{text("reapply")}</Button>}
+              <Button variant="quiet" data-discard-field={edit.field} onClick={() => {
+                focusQuestion();
+                learner.discardGroupEdit(edit);
+              }}>{text("discard")}</Button>
+            </div>
+          </div>;
+        })}
+      </section>}
       {!disclosed && <form onSubmit={event => {
         event.preventDefault();
         edit({ checked: true }, "groups-feedback");

@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last tab.
+**Practice** is the default activity, with five exercises and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last activity.
 
 | Goal | What to check |
 | --- | --- |
@@ -19,6 +19,14 @@ Open **Divisibility tests** from Practice or the Digits lesson. The workbook at 
 | Adjust | Find the smallest nonnegative increase to reach a common multiple. Accept zero for an exact match. |
 
 A leading gap cannot be zero. A wrong answer stays editable. A hint can highlight the relevant ending. The solution shows the tested number and arithmetic for each condition. The [math checks](../src/math/divisibility.ts) and [answer evaluator](../src/learning/divisibility.ts) use the same values across editions.
+
+### Choosing an activity and returning
+
+Open the current activity name to see all eight choices. Selecting one closes the picker and restores its question. **To the task** moves keyboard focus to the question. In Practice, Combine tests and Build a number, use **Change** to edit the settings. **Apply** opens the chosen settings with their own round and draft. **Cancel** keeps the original question and answers.
+
+After **Try again** in Practice, focus the question or an answer so that the keyboard reaches the choices before **Check**. For a wrong action in Story problems, return to the whole action group with the error available and both choices reachable. On leaving the workbook, restore the link that opened it from Practice or Digits. Use the page heading if the link is unavailable.
+
+An answer can appear while saving is still in progress. Wait for confirmation before reloading. If a save fails, keep the page open and retry. In Full groups, review a [rejected entry](data-model.md#full-groups-recovery) before leaving the tab.
 
 ### D1 · Six-question rounds
 

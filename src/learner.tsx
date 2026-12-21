@@ -6,14 +6,21 @@ import { switchReview } from "./learning/review";
 import { catalog } from "./review-catalog";
 import { useLanguage } from "./language";
 import { Button } from "./ui";
+import { canReapplyGroupEdit, groupFieldDraft, groupsKey, latestGroupEdits, sameGroupField,
+  type GroupEdit, type GroupField } from "./divisibility-groups-recovery";
+import { groupRounds } from "./learning/divisibility-groups-book";
 
 type Status = "opening" | "ready" | "saving" | "submitting" | "draftFailed" | "pending" | "unavailable" | "stale";
-type View = { status: Status; profile: Profile; event?: Submission };
+type Snapshot = { status: Status; profile: Profile; event?: Submission };
+type View = Snapshot & { rejectedGroupEdits: readonly GroupEdit[] };
 
 // One writer per tab. Edits render immediately, but feedback waits for a receipt.
 class Coordinator {
   private db = new LearnerStore();
-  private view: View = { status: "opening", profile: blankProfile() };
+  private confirmed = blankProfile();
+  private view: View = { status: "opening", profile: this.confirmed, rejectedGroupEdits: [] };
+  private groupEdits: GroupEdit[] = [];
+  private rejectedGroupEdits: GroupEdit[] = [];
   private listeners = new Set<() => void>();
   private writing = false;
   private refreshRequested = false;
@@ -23,17 +30,20 @@ class Coordinator {
     this.listeners.add(fn);
     return () => { this.listeners.delete(fn); };
   };
-  private publish(view: View) {
-    this.view = view;
+  private publish(view: Snapshot) {
+    this.view = { ...view, rejectedGroupEdits: this.rejectedGroupEdits };
     this.listeners.forEach(fn => fn());
   }
   open = async (conflict = false) => {
     try {
       const { profile, pending } = await this.db.load();
+      if (conflict) this.rejectGroupEdits();
+      this.confirmed = profile;
       this.version = profile.revision;
       this.publish({ profile, event: pending, status: pending ? "pending" : conflict ? "stale" : "ready" });
     } catch {
-      this.publish({ ...this.view, status: "unavailable" });
+      if (conflict) this.rejectGroupEdits();
+      this.publish({ profile: this.confirmed, status: "unavailable" });
     }
   };
   refresh = async () => {
@@ -46,6 +56,7 @@ class Coordinator {
     try {
       const { profile, pending } = await this.db.load();
       if (this.view !== snapshot || this.writing || profile.revision <= this.version) return;
+      this.confirmed = profile;
       this.version = profile.revision;
       this.publish({ profile, event: pending, status: pending ? "pending" : "ready" });
     } catch {
@@ -54,13 +65,55 @@ class Coordinator {
     }
   };
   edit = (change: Change, submit?: (profile: Profile) => Submission | undefined) => {
+    this.stage(change, submit);
+  };
+  private stage(change: Change, submit?: (profile: Profile) => Submission | undefined, groupEdit?: GroupEdit) {
     const { profile, status } = this.view;
     if (!["ready", "saving", "stale"].includes(status)) return;
     const updated = change(profile);
     const event = submit?.(updated);
     if (!event && updated === profile) return;
+    if (groupEdit) this.groupEdits.push(groupEdit);
     this.publish({ status: event ? "submitting" : "saving", profile: updated, event });
     void this.flush();
+  }
+  editGroupField = (edit: GroupField) => {
+    const task = groupFieldDraft(this.view.profile, edit.caseId);
+    if (!task || task.draft[edit.field] === edit.value) return;
+    this.stage(profile => writeSlice(profile, groupsKey, groupRounds.edit(task.book, { [edit.field]: edit.value })),
+      undefined, { ...edit, before: task.draft[edit.field] });
+  };
+  private rejectGroupEdits() {
+    const rejected = latestGroupEdits(this.groupEdits);
+    this.groupEdits = [];
+    this.rejectedGroupEdits = [
+      ...this.rejectedGroupEdits.filter(edit => !rejected.some(next => sameGroupField(edit, next))),
+      ...rejected,
+    ];
+  }
+  discardGroupEdit = (edit: GroupEdit) => {
+    if (!this.rejectedGroupEdits.includes(edit)) return;
+    this.rejectedGroupEdits = this.rejectedGroupEdits.filter(value => value !== edit);
+    this.publish(this.view);
+  };
+  reapplyGroupEdit = async (edit: GroupEdit, stillHere: () => boolean) => {
+    const snapshot = this.view;
+    if (this.writing || !["ready", "stale"].includes(snapshot.status) ||
+        !stillHere() || !this.rejectedGroupEdits.includes(edit)) return false;
+    try {
+      const { profile, pending } = await this.db.load();
+      if (this.view !== snapshot || this.writing || !stillHere()) return false;
+      this.confirmed = profile;
+      this.version = profile.revision;
+      const apply = !pending && canReapplyGroupEdit(profile, edit);
+      if (apply) this.rejectedGroupEdits = this.rejectedGroupEdits.filter(value => value !== edit);
+      this.publish({ profile, event: pending, status: pending ? "pending" : "stale" });
+      if (apply) this.editGroupField(edit);
+      return apply;
+    } catch {
+      if (this.view === snapshot) this.publish({ ...snapshot, status: "unavailable" });
+      return false;
+    }
   };
   private async flush() {
     if (this.writing) return;
@@ -68,17 +121,21 @@ class Coordinator {
     try {
       while (true) {
         const { profile, event } = this.view;
+        const confirming = this.groupEdits.length;
         if (!await this.db.save(profile, this.version, event)) {
           await this.open(true);
           return;
         }
         this.version++;
+        // Later keystrokes may be waiting in the next snapshot.
+        this.groupEdits.splice(0, confirming);
+        this.confirmed = { ...profile, revision: this.version };
         if (event) {
           await this.deliver(event);
           return;
         }
         if (profile === this.view.profile && !this.view.event) {
-          this.publish({ profile: { ...profile, revision: this.version }, status: "ready" });
+          this.publish({ profile: this.confirmed, status: "ready" });
           return;
         }
       }
@@ -100,6 +157,7 @@ class Coordinator {
   private async deliver(event: Submission) {
     try {
       const profile = await this.db.commit(event.eventId);
+      this.confirmed = profile;
       this.version = profile.revision;
       this.publish({ profile, status: "ready" });
     } catch {
@@ -119,7 +177,7 @@ class Coordinator {
   };
 }
 // Static rendering cannot read a browser profile. Hydration opens IndexedDB first.
-const preview: View = { status: "ready", profile: blankProfile() };
+const preview: View = { status: "ready", profile: blankProfile(), rejectedGroupEdits: [] };
 const serverSnapshot = () => preview;
 const Context = createContext<Coordinator | null>(null);
 export function useLearner() {

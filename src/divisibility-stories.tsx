@@ -95,7 +95,7 @@ export function StoryProblems() {
     focus.current = target ?? null;
     save(old => storyRounds.edit(old, changes));
   };
-  const correction = error?.field === "direction" ? "stories-add" : "stories-" + error?.field;
+  const correction = error?.field === "direction" ? "story-direction" : "stories-" + error?.field;
   return <div className="st">
     <div className="dv-steps lab-toolbar">
       <strong>{copy("example")} {index + 1} / {roundSize}</strong>
@@ -131,7 +131,8 @@ export function StoryProblems() {
               </Button>;
             })}</div>
           </fieldset>
-          <fieldset>
+          <fieldset id="story-direction" tabIndex={-1}
+            aria-describedby={error?.field === "direction" ? "stories-feedback" : undefined}>
             <legend>{text("allowed")}</legend>
             <div>{(["add", "remove"] as const).map(action => <Button variant="secondary" id={"stories-" + action}
               key={action} aria-pressed={draft.direction === action} onClick={() => edit({ direction: action })}>

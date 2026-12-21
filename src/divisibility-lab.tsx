@@ -1,3 +1,6 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { WorkbookDialogContent } from "./ui/dialog-content";
+import { RoundSettings } from "./divisibility-settings";
 import { useLayoutEffect, useRef } from "react";
 import { useLanguage } from "./language";
 import { useSaved } from "./learner";
@@ -28,14 +31,34 @@ export function LabPicker({ view, choose }: { view: View; choose: (v: View) => v
     combine: <><circle cx="8" cy="12" r="6.5" /><circle cx="16" cy="12" r="6.5" /></>,
     build: <path d="M3 12h8v8H3zm10 0h8v8h-8zM8 3h8v7H8z" />,
   };
-  return <div className="lab-picker" role="group" aria-label={copy("activity")}>
-    {views.map(v =>
-      <Button key={v} id={"dv-" + v} variant="secondary" aria-pressed={view === v} onClick={() => choose(v)}>
+  return <Dialog.Root>
+    <Dialog.Trigger asChild>
+      <Button id="dv-activities" variant="secondary" aria-label={copy("activity") + " · " + copy(view)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[v]}</svg>
-        {copy(v)}
-      </Button>)}
-  </div>;
+          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[view]}</svg>
+        <span>{copy(view)}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </Button>
+    </Dialog.Trigger>
+    <Dialog.Portal>
+      <Dialog.Overlay className="wb-dialog-overlay" />
+      <WorkbookDialogContent className="dv-dialog dv-picker" aria-describedby={undefined}>
+        <Dialog.Title className="wb-dialog-title">{copy("activity")}</Dialog.Title>
+        <div className="lab-picker">
+          {views.map(v => <Dialog.Close key={v} asChild>
+            <Button id={"dv-" + v} variant="secondary" aria-pressed={view === v} onClick={() => choose(v)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[v]}</svg>
+              {copy(v)}
+            </Button>
+          </Dialog.Close>)}
+        </div>
+        <Dialog.Close asChild><Button variant="quiet">{copy("cancel")}</Button></Dialog.Close>
+      </WorkbookDialogContent>
+    </Dialog.Portal>
+  </Dialog.Root>;
 }
 
 export function Lab({ mode }: { mode: LabMode }) {
@@ -63,27 +86,31 @@ export function Lab({ mode }: { mode: LabMode }) {
   };
   const props = { target, draft, update };
   return <div className="dv-lab" data-index={index} data-mode={mode}>
-    <div className="dv-settings">
-      <Setting label={copy("target")} selected={target}>
-        <select id="lab-topic" className="wb-input" value={topic}
-          onChange={event => save({ ...book, topic: Number(event.currentTarget.value) })}>
-          {topics.map((ds, i) => (mode === "build" || ds.length > 1) &&
-            <option value={i} key={i}>{format(ds)}</option>)}
-        </select>
-      </Setting>
-      {mode === "build" && <Setting label={lab("goal")} selected={lab(goal)}>
-        <select id="lab-goal" className="wb-input" value={goal}
-          onChange={event => save({ ...book, goal: event.currentTarget.value as BuildGoal })}>
-          {buildGoals.map(g => <option value={g} key={g}>{lab(g)}</option>)}
-        </select>
-      </Setting>}
-      <Setting label={copy("level")} selected={copy(`level${level}`)}>
-        <select id="lab-level" className="wb-input" value={level}
-          onChange={event => save({ ...book, level: Number(event.currentTarget.value) as Level })}>
-          {([1, 2, 3] as const).map(n => <option value={n} key={n}>{copy(`level${n}`)}</option>)}
-        </select>
-      </Setting>
-    </div>
+    <RoundSettings current={{ topic, level, goal }}
+      summary={["÷ " + target, ...(mode === "build" ? [lab(goal)] : []), copy("level") + " " + level]}
+      apply={settings => save(old => ({ ...old, ...settings }))}>
+      {({ topic, level, goal }, edit) => <>
+        <Setting label={copy("target")} selected={format(topics[topic])}>
+          <select id="lab-topic" className="wb-input" value={topic}
+            onChange={event => edit({ topic: Number(event.currentTarget.value) })}>
+            {topics.map((ds, i) => (mode === "build" || ds.length > 1) &&
+              <option value={i} key={i}>{format(ds)}</option>)}
+          </select>
+        </Setting>
+        {mode === "build" && <Setting label={lab("goal")} selected={lab(goal)}>
+          <select id="lab-goal" className="wb-input" value={goal}
+            onChange={event => edit({ goal: event.currentTarget.value as BuildGoal })}>
+            {buildGoals.map(g => <option value={g} key={g}>{lab(g)}</option>)}
+          </select>
+        </Setting>}
+        <Setting label={copy("level")} selected={copy(`level${level}`)}>
+          <select id="lab-level" className="wb-input" value={level}
+            onChange={event => edit({ level: Number(event.currentTarget.value) as Level })}>
+            {([1, 2, 3] as const).map(n => <option value={n} key={n}>{copy(`level${n}`)}</option>)}
+          </select>
+        </Setting>
+      </>}
+    </RoundSettings>
     <div className="dv-steps lab-toolbar">
       <strong id="lab-start" tabIndex={-1} aria-describedby="lab-question">{copy("example")} {index + 1} / {roundSize}</strong>
       {hasPrevious && <Button id="lab-swap" variant="quiet" onClick={() => go(swapLab(book))}>{copy("swap")}</Button>}

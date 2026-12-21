@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
@@ -21,9 +22,7 @@ async function open(page: Page, edition: (typeof editions)[number] = editions[0]
   }, edition[0]);
   await page.goto(route);
   await expect(page.locator("html")).toHaveAttribute("lang", edition[0]);
-  const tab = page.locator("#dv-mixed");
-  await expect(tab).toHaveAccessibleName(edition[1]);
-  await tab.press("Enter");
+  await chooseActivity(page, "mixed", edition[1]);
   await expect(task(page)).toBeVisible();
 }
 
@@ -130,11 +129,11 @@ for (const edition of editions) {
 
 test("D6 swaps a six-item round and preserves separate drafts through a language switch and reload", async ({ page }) => {
   await open(page);
-  await page.locator("#dv-practice").press("Enter");
+  await chooseActivity(page, "practice");
   const practice = page.locator(".dv-choices button").first();
   await practice.press("Space");
   await expect(practice).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#dv-mixed").press("Enter");
+  await chooseActivity(page, "mixed");
   const seen = new Set<string>();
   for (const [i, width] of [4, 4, 5, 5, 6, 6].entries()) {
     await expect(task(page)).toHaveAttribute("data-index", String(i));
@@ -173,7 +172,7 @@ test("D6 swaps a six-item round and preserves separate drafts through a language
   await expect(work(page)).toHaveCount(0);
   await act(page, "edit");
   await expect(option(page, chosenOption)).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#dv-practice").press("Enter");
+  await chooseActivity(page, "practice");
   await expect(practice).toHaveAttribute("aria-pressed", "true");
   await noEvidence(page);
 });

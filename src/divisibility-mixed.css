@@ -15,7 +15,7 @@
 .mx-grid .mx-option, .mx-rules .mx-rule {
   background: white;
   color: var(--workbook-ink);
-  border-color: #b6bfee;
+  border-color: #737eb8;
   border-radius: .9rem;
   font-variant-numeric: tabular-nums;
 }

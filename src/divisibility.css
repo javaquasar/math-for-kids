@@ -29,12 +29,50 @@
 .dv-icon b:nth-child(2) { rotate: 0deg; translate: 0 -4px; background: #fff1ca; color: #854508; }
 .dv-icon b:last-child { rotate: 10deg; background: #dcf5e9; color: #126950; }
 .dv { max-width: 48rem; margin-inline: auto; }
-.dv .journey-title { margin-block: .5rem 1.2rem; }
-.dv-settings { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: .75rem; }
-.dv-selectors { display: contents; }
-@media (max-width: 43rem) {
-  .dv-settings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.dv .journey-title { margin: 0 0 .65rem; }
+.dv .journey-title h1 { margin-top: 0; }
+#dv-menu { display: none; }
+@media (max-width: 44rem) {
+  #dv-menu { display: inline-flex; padding-inline: .5rem; }
+  #dv-menu ~ .language-tools .wb-button { padding-inline: .3rem; }
+  #dv-menu[aria-expanded=false] + nav { display: none; }
+  #dv-menu + nav { flex-basis: 100%; }
+  .journey-header:has(#dv-menu) { margin-bottom: .5rem; }
+  .journey-paper:has(.dv) { padding-top: .5rem; }
 }
+.dv-shortcuts, #dv-activities, #dv-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+}
+.dv-shortcuts .wb-button { padding-inline: .35rem; }
+#dv-activities, #dv-settings { width: 100%; text-align: left; }
+#dv-activities {
+  background: #edf0fc;
+  border-color: #737eb8;
+  color: var(--workbook-action);
+}
+#dv-activities span, #dv-settings span { flex: 1 1 6rem; }
+#dv-activities svg { flex: none; width: 1.35rem; height: 1.35rem; }
+#dv-activities:hover { background: #e2e7ff; }
+#dv-settings { padding: .35rem; text-decoration: none; }
+#dv-settings span { color: var(--workbook-ink); }
+#dv-settings strong { text-decoration: underline; text-underline-offset: .2em; }
+.dv .dv-free { margin-top: 1rem; color: var(--workbook-group-ink); font-weight: 750; }
+.dv :is(h2, #story-direction):focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: .4rem;
+}
+.wb-dialog.dv-dialog { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.dv-dialog .dv-actions { margin-top: 0; }
+.dv-dialog .dv-settings { grid-template-columns: minmax(0, 1fr); }
+.dv-dialog .wb-button { max-width: 100%; }
+.dv-dialog .dv-field span { min-width: 0; }
+.dv-settings { display: grid; gap: .75rem; }
+.dv-selectors { display: contents; }
 .dv-settings label, .dv-add { min-width: 0; font-weight: 800; display: grid; gap: .35rem; }
 .dv-settings label { container-type: inline-size; }
 .dv-field { min-width: 0; display: grid; }
@@ -61,7 +99,7 @@
   justify-content: space-between;
   margin-top: 1rem;
 }
-.dv-steps { font-weight: 800; margin: 1.15rem 0 .6rem; color: var(--workbook-muted); }
+.dv-steps { font-weight: 800; margin: .45rem 0 .6rem; color: var(--workbook-muted); }
 .dv-steps:focus-visible { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
 .dv-steps span { display: flex; gap: 5px; }
 .dv-steps i { width: .65rem; height: .65rem; border-radius: .6rem; background: #c5cbdb; }
@@ -69,7 +107,7 @@
 .dv-task { background: #f7f8ff; padding: clamp(.7rem, 2.5vw, 1.6rem); border: 1px solid #d5daf5; border-radius: 1.3rem; text-align: center; }
 .dv-task h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); margin: 0; line-height: 1.25; }
 .dv-task p { margin: .55rem 0 0; line-height: 1.4; }
-.dv-numeral { display: flex; justify-content: center; gap: min(.55rem, 1.4vw); margin: 1.1rem auto; }
+.dv-numeral { display: flex; justify-content: center; gap: min(.55rem, 1.4vw); margin: .85rem auto; }
 .dv-numeral span {
   display: grid;
   place-items: center;
