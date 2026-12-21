@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9` and [D13](quality-assurance.md#d13-publication) at `b830806`. D14 is in local development. D15, D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9` and [D13](quality-assurance.md#d13-publication) at `b830806`. D14 and D15 are in local development. D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -46,7 +46,7 @@ The [initial phone layout](divisibility-audit.md#access-and-readability) places 
 | 4. Support | Check · Explore the rule · Show the solution |
 | 5. Continue | Previous and next question, round controls and a short free-practice note |
 
-Use localized controls in each edition. Preserve the ungraded status, type size and touch targets. Both Practice and Digits continue to reopen the last activity. Guidance about which activity to try from a lesson remains part of the D15 proposal.
+Use localized controls in each edition. Preserve the ungraded status, type size and touch targets. Keep the existing route to the last activity alongside the [D15 lesson paths](#d15-apply-the-idea).
 
 - Repeat the audit's 96 measurements on the same initial states. At 360 × 744 and 944 × 720 with default text, fit the full first answer for the default Practice question in all three editions. Across the 24 activity and language combinations at 360 × 744, aim for at least 18 fully visible first controls, up from zero. Record exceptions for longer prompts and preserve their complete meaning.
 - At every size, keep zero horizontal page overflow and targets at least 44 × 44 CSS px. Check 200% root text, actual browser zoom, keyboard focus, reduced motion and a narrow worked example separately. Measure boundaries needed to identify choices against adjacent colors with a target of at least 3∶1. Retain text and check marks for selected states.
@@ -81,14 +81,14 @@ Repeat the [arithmetic sample](divisibility-audit.md#arithmetic-and-content-chec
 
 ## D15 Apply the idea
 
-Offer a choice to resume a saved round or try a related activity from a lesson. Show the saved activity and position. Never silently replace work when the learner follows a lesson link. The routes below are optional teaching paths, with no locks or new progress scores.
+Practice offers [all three paths](problem-practice.md#lesson-paths). Each lesson offers its own path. Both entry points also let learners open the regular workbook or resume the named activity at its saved position. All choices lead to `/practice/divisibility/`. Paths are optional and have no locks or scores.
 
 ```mermaid
 flowchart TD
-    Open[Open workbook] --> Saved{Saved activity?}
+    Open[Lesson or Practice] -->|Regular workbook| Saved{Saved activity?}
     Saved -->|Resume| Return[Restore question and draft]
-    Saved -->|Choose a path| Path[Choose a lesson connection]
-    Saved -->|First visit| Path
+    Open -->|Lesson path| Path[Try a related idea]
+    Saved -->|First visit| Regular[Open workbook]
     Path --> Digits[Digits and the test for 3]
     Path --> Arrays[Arrays and two conditions]
     Path --> Sharing[Sharing and complete groups]
@@ -108,7 +108,7 @@ flowchart TD
 - **Arrays.** Compare 3 and 4 with 4 and 6. Twelve passes both pairs, yet 12 is not divisible by 24. Ask why multiplying the two divisors works for the first pair and fails as a general rule for the second.
 - **Sharing.** Distinguish the size of each group from the number of groups. After the paired D9 stories, use a newly authored situation with different quantities and a constraint that implies which change is allowed. Check that the story has a unique interpretation and a smallest feasible change.
 
-For each path, review one familiar and one structurally different item with an independent solution. Use one language per visit. Run fresh and returning profiles with a different activity open, a paused scheduled review and a partial D10 example. Respect the [existing dismissal rules](problem-practice.md#d10--practice-after-a-mistake). Check that a contextual link cannot expose an active recall answer in text, graphics or speech.
+Use the [independent solutions and return checks](quality-assurance.md#lesson-path-checks) in each edition. Preserve [D10 dismissal rules](problem-practice.md#d10--practice-after-a-mistake) within each copy of Mixed practice. Leave the scheduled review state unchanged and protect active recall. Evidence from genuine visits belongs to D16.
 
 ## D16 Observe and decide
 

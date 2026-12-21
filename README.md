@@ -56,6 +56,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D14 · Local development.** [Better rounds](docs/divisibility-development-plan.md#d14-better-rounds) changes where gaps appear and how choices are ordered, checks new rounds for repeated questions and explains when one divisibility test covers another. Saved work keeps its original questions and choices. The workbook remains ungraded.
 
+**D15 · Local development.** From Practice or a lesson, resume the saved question or [follow a lesson path](docs/problem-practice.md#lesson-paths). Try the same idea in a new setting with recordings, lamps or lanterns. Your regular workbook and scheduled review keep their place.
+
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
 For a two-visit session, use the [blank observation sheet](docs/pilot-observation.md). Open the printable adult guide from a local checkout in the child's chosen language — [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html). Keep completed paper copies private and outside Git.

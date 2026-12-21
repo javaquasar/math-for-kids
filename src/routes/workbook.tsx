@@ -230,7 +230,7 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
       <section className="study-copy"><h2>{t("Look closely")}</h2><p>{notes.example}</p></section>
     </div>}
     <LessonContrast lesson={lesson.id} />
-    {lesson.id === "digits" && <DivisibilityLink />}
+    <DivisibilityLink lesson={lesson.id} />
     <div className="journey-split lesson-notes">
       <section className="study-copy">
         <h2 ref={finishJump} id={lesson.id + "-terms"} tabIndex={-1}>{t("Words to remember")}</h2>

@@ -182,6 +182,16 @@ The [repeat check](problem-practice.md#returning-to-a-round) compares mathematic
 
 Reasoning (D5) records the layout version once for the whole book. Existing unversioned books retain the old layout for every case, including unanswered ones. New books use version 2. Store choices and reasons by their original meaning. Use the same mapping for display, checking, worked answers and return in all languages.
 
+## Lesson path drafts
+
+The link carries `workbookPath` in the navigation state. Reloading that history entry restores the path. Opening `/practice/divisibility/` directly opens the regular workbook. Never infer a path from the previous page alone.
+
+Use the stable lesson ID (`digits`, `arrays` or `sharing`) across languages. Store the current step in `divisibility-path-v1/<path>` and the response to the final situation in `divisibility-transfer-v1/<path>`. The D2 prediction lasts only while that explanation is open.
+
+Store each exercise under `divisibility-path-v1/work/<activity>`. Use `practice` for the D1 all-digits question on 3 (level 1, seed 1, generator 3) and `mixed` for D6 and its optional D10. Arrays uses `combine` and `build`. Sharing uses `groups` and `stories`. Each holds one exercise except `stories`, which keeps both directions.
+
+Read the regular activity and position from saved work, including [earlier versions](#workbook-versions). Neither opening a path nor leaving it changes the regular workbook view, settings, current or previous round, or [Mixed practice follow-up](#mixed-practice-draft). Apply the same dismissal rules to the path's own follow-up. Neither copy can dismiss the other. Keep these records outside attempts, review, awards and word histories.
+
 ## Workbook explanations
 
 D13 keeps the existing round and exercise identities. When revealing **Find all digits**, save the learner’s selection in the optional `originalChoices` field of that draft. Keep the correct set in `choices` so earlier clients can still display the solution. A recorded empty list means no digits were selected. On an older revealed draft without `originalChoices`, the learner’s selection is unknown. Show the valid digits without attributing them to the learner. A correct check can use the submitted `choices` directly. Retry clears the comparison.

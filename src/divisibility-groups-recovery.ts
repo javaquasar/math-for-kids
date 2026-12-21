@@ -5,6 +5,7 @@ import { groupRounds } from "./learning/divisibility-groups-book";
 import type { Profile } from "./storage/learner";
 
 export const groupsKey = "divisibility-groups-v1";
+export const guidedGroupsKey = "divisibility-path-v1/work/groups";
 export type GroupField = {
   caseId: string;
   locale: Locale;
@@ -18,13 +19,15 @@ export function sameGroupField(a: GroupField, b: GroupField) {
 }
 
 export function groupFieldDraft(profile: Profile, caseId: string) {
-  const book = profile.slices[groupsKey] as ReturnType<typeof groupRounds.initial> | undefined ?? groupRounds.initial();
+  const guided = caseId.startsWith("path/");
+  const key = guided ? guidedGroupsKey : groupsKey;
+  const book = profile.slices[key] as ReturnType<typeof groupRounds.initial> | undefined ?? groupRounds.initial();
   const { seed, index } = book.current;
   const question = groupExercise(seed, index);
-  if (question.id !== caseId) return null;
+  if ((guided ? "path/" + question.id : question.id) !== caseId) return null;
   const draft = groupRounds.read(book);
   if (draft.worked || draft.checked && gradeGroups(question, draft).status === "right") return null;
-  return { book, draft };
+  return { book, draft, key };
 }
 
 export function canReapplyGroupEdit(profile: Profile, edit: GroupEdit) {

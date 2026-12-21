@@ -15,8 +15,8 @@ import { activeLab, editLab, initialLab, labExercise, moveLab, newLab, selectLab
 import { Combine } from "./divisibility-combine";
 import { Builder } from "./divisibility-builder";
 
-export const views = ["practice", "combine", "build", "reason", "mixed", "groups", "solutions", "stories"] as const;
-export type View = typeof views[number];
+import { views, type View } from "./learning/divisibility-paths";
+
 export function LabPicker({ view, choose }: { view: View; choose: (v: View) => void }) {
   const { locale } = useLanguage();
   const copy = labWording(locale);
@@ -61,13 +61,13 @@ export function LabPicker({ view, choose }: { view: View; choose: (v: View) => v
   </Dialog.Root>;
 }
 
-export function Lab({ mode }: { mode: LabMode }) {
+export function Lab({ mode, guided = false }: { mode: LabMode; guided?: boolean }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const lab = labWording(locale);
   const [book, save] = useSaved<LabBook>(
-    mode === "combine" ? "divisibility-lab-v2/combine" : "divisibility-lab-v1/build",
-    () => initialLab(mode), mode === "combine" ? "divisibility-lab-v1/combine" : undefined,
+    guided ? "divisibility-path-v1/work/" + mode : mode === "combine" ? "divisibility-lab-v2/combine" : "divisibility-lab-v1/build",
+    () => initialLab(mode), !guided && mode === "combine" ? "divisibility-lab-v1/combine" : undefined,
   );
   const { topic, level, goal } = book;
   const { index, draft, hasPrevious } = activeLab(book);
@@ -89,7 +89,7 @@ export function Lab({ mode }: { mode: LabMode }) {
   };
   const props = { target, draft, update };
   return <div className="dv-lab" data-index={index} data-mode={mode}>
-    <RoundSettings current={{ topic, level, goal }}
+    {!guided && <RoundSettings current={{ topic, level, goal }}
       summary={["÷ " + target, ...(mode === "build" ? [lab(goal)] : []), copy("level") + " " + level]}
       apply={settings => save(old => selectLab(old, settings))}>
       {({ topic, level, goal }, edit) => <>
@@ -113,23 +113,23 @@ export function Lab({ mode }: { mode: LabMode }) {
           </select>
         </Setting>
       </>}
-    </RoundSettings>
-    <div className="dv-steps lab-toolbar">
+    </RoundSettings>}
+    {!guided && <div className="dv-steps lab-toolbar">
       <strong id="lab-start" tabIndex={-1} aria-describedby="lab-question">{copy("example")} {index + 1} / {roundSize}</strong>
       {hasPrevious && <Button id="lab-swap" variant="quiet" onClick={() => go(swapLab(book))}>{copy("swap")}</Button>}
       <Button id="lab-new" variant="quiet" onClick={() => go(newLab(book))}>
         <span aria-hidden="true">↻</span>{copy("fresh")}
       </Button>
-    </div>
+    </div>}
     {hasPrevious && <p className="dv-saved">{copy("saved")}</p>}
     {"prompt" in q ? <Combine key={q.id} q={q} {...props} /> : <Builder key={q.id} q={q} {...props} />}
-    <div className="dv-nav">
+    {!guided && <div className="dv-nav">
       <Button id="lab-prev" variant="quiet" disabled={index === 0} onClick={() => go(moveLab(book, index - 1))}>
         ← {copy("prev")}
       </Button>
       {index < roundSize - 1
         ? <Button id="lab-next" variant="secondary" onClick={() => go(moveLab(book, index + 1))}>{copy("next")} →</Button>
         : <Button variant="secondary" onClick={() => go(newLab(book))}>{copy("fresh")} →</Button>}
-    </div>
+    </div>}
   </div>;
 }

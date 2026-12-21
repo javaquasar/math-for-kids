@@ -3,6 +3,7 @@ import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { PageLink, useOrigin } from "./navigation";
 import { Button } from "./ui";
+import { pathExercise } from "./content/divisibility-paths";
 import { topics, type Level, modes, roundSize, type Exercise, type Mode } from "./content/divisibility";
 import { ruleText, wording } from "./content/divisibility-copy";
 import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./learning/divisibility";
@@ -13,7 +14,11 @@ import { Lesson } from "./divisibility-lesson";
 import { labWording } from "./content/divisibility-lab-copy";
 import { RoundSettings } from "./divisibility-settings";
 import { Digits, Setting } from "./divisibility-controls";
-import { Lab, LabPicker, views, type View } from "./divisibility-lab";
+import { Lab, LabPicker } from "./divisibility-lab";
+import { useLocation } from "react-router";
+import { isPath, savedWorkbook, type View } from "./learning/divisibility-paths";
+import { LearningPath } from "./divisibility-path";
+export { DivisibilityLink, divisibilityPath } from "./divisibility-path";
 import { Reasoning } from "./divisibility-reasoning";
 import { MixedPractice } from "./divisibility-mixed";
 import { FullGroups } from "./divisibility-groups";
@@ -27,18 +32,6 @@ import "./divisibility-mixed.css";
 import "./divisibility-groups.css";
 import "./divisibility-solutions.css";
 import "./divisibility-stories.css";
-
-export const divisibilityPath = "/practice/divisibility";
-
-export function DivisibilityLink() {
-  const { locale } = useLanguage();
-  const copy = wording(locale);
-  return <PageLink to={divisibilityPath} id="divisibility-link" className="dv-entry">
-    <span className="dv-icon" aria-hidden="true"><b>2</b><b>3</b><b>5</b></span>
-    <span><strong>{copy("title")}</strong>{copy("intro")}</span>
-    <span aria-hidden="true">→</span>
-  </PageLink>;
-}
 
 function Solution({ q, choices }: { q: Exercise; choices: number[] }) {
   const { locale } = useLanguage();
@@ -134,14 +127,15 @@ export function Divisibility() {
   const { locale, workbook, t } = useLanguage();
   const origin = useOrigin();
   const panel = useRef<HTMLDivElement>(null);
-  const lesson = workbook.inventory.lessons.find(l => l.id === "digits" && l.path === origin);
+  const lesson = workbook.inventory.lessons.find(l => l.path === origin);
   const copy = wording(locale);
   // Earlier clients must only see tabs they know how to open.
   const { profile, status } = useProgress();
-  const [selected, choose] = useSaved<View | null>("divisibility-view-v6", null);
-  const oldView = [5, 4, 3, 2, 1].map(version => profile.slices["divisibility-view-v" + version])
-    .find((value): value is View => views.some(view => view === value));
-  const view = selected ?? oldView ?? "practice";
+  const [, choose] = useSaved<View | null>("divisibility-view-v6", null);
+  const position = savedWorkbook(profile.slices);
+  const view = position?.view ?? "practice";
+  const { state } = useLocation();
+  const path = isPath(state?.workbookPath) ? state.workbookPath : null;
   return <div className="dv" ref={panel}>
     <div role="status" className="learner-save-status" id="save-working">
       {status === "saving" && <span>{t("saveWorking")}</span>}
@@ -155,16 +149,23 @@ export function Divisibility() {
       </Button>
     </div>
     <div className="journey-title"><h1 tabIndex={-1}>{copy("title")}</h1></div>
-    <LabPicker view={view} choose={choose} />
-    {view === "practice" && <Practice />}
-    {view === "reason" && <Reasoning />}
-    {view === "mixed" && <MixedPractice />}
-    {view === "groups" && <FullGroups />}
-    {view === "solutions" && <AllSolutions />}
-    {view === "stories" && <StoryProblems />}
-    {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
+    {path ? <LearningPath key={path} path={path} position={position} practice={<PathPractice />} /> : <>
+      <LabPicker view={view} choose={choose} />
+      {view === "practice" && <Practice />}
+      {view === "reason" && <Reasoning />}
+      {view === "mixed" && <MixedPractice />}
+      {view === "groups" && <FullGroups />}
+      {view === "solutions" && <AllSolutions />}
+      {view === "stories" && <StoryProblems />}
+      {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
+    </>}
     <p className="dv-free">{copy("practice")}</p>
   </div>;
+}
+
+function PathPractice() {
+  const [draft, save] = useSaved<Draft>("divisibility-path-v1/work/practice", initial);
+  return <Task q={pathExercise()} draft={draft} save={save} />;
 }
 
 function Practice() {

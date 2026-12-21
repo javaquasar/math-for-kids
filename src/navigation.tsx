@@ -150,9 +150,10 @@ type PageLinkProps = Omit<ComponentProps<typeof Link>, "to" | "state"> & {
   returnFocusId?: string;
   fresh?: boolean;
   disclosure?: string;
+  workbookPath?: string;
 };
 
-export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, ...props }: PageLinkProps) {
+export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, workbookPath, ...props }: PageLinkProps) {
   const session = useContext(Session);
   const navigate = useNavigate();
   const location = useLocation();
@@ -177,6 +178,6 @@ export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, ...pr
   }
   return (
     <Link {...props} id={id} to={to === "/" ? "/" : to + "/"} onClick={follow}
-      replace={back} state={back ? null : { origin, key: location.key, fresh, disclosure }} />
+      replace={back} state={back ? null : { origin, key: location.key, fresh, disclosure, ...(workbookPath && { workbookPath }) }} />
   );
 }

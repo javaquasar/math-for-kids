@@ -6,7 +6,7 @@ import { switchReview } from "./learning/review";
 import { catalog } from "./review-catalog";
 import { useLanguage } from "./language";
 import { Button } from "./ui";
-import { canReapplyGroupEdit, groupFieldDraft, groupsKey, latestGroupEdits, sameGroupField,
+import { canReapplyGroupEdit, groupFieldDraft, latestGroupEdits, sameGroupField,
   type GroupEdit, type GroupField } from "./divisibility-groups-recovery";
 import { groupRounds } from "./learning/divisibility-groups-book";
 
@@ -80,7 +80,7 @@ class Coordinator {
   editGroupField = (edit: GroupField) => {
     const task = groupFieldDraft(this.view.profile, edit.caseId);
     if (!task || task.draft[edit.field] === edit.value) return;
-    this.stage(profile => writeSlice(profile, groupsKey, groupRounds.edit(task.book, { [edit.field]: edit.value })),
+    this.stage(profile => writeSlice(profile, task.key, groupRounds.edit(task.book, { [edit.field]: edit.value })),
       undefined, { ...edit, before: task.draft[edit.field] });
   };
   private rejectGroupEdits() {

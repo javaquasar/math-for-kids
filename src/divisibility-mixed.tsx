@@ -29,11 +29,11 @@ function Comparison({ q, draft }: { q: MixedExercise; draft: MixedDraft }) {
   </div>;
 }
 
-export function MixedPractice() {
+export function MixedPractice({ guided = false }: { guided?: boolean }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const text = mixedWording(locale);
-  const [book, save] = useSaved<MixedBook>("divisibility-mixed-v1", initialMixed);
+  const [book, save] = useSaved<MixedBook>(guided ? "divisibility-path-v1/work/mixed" : "divisibility-mixed-v1", initialMixed);
   const { seed, index } = book.current;
   const q = mixedExercise(seed, index);
   const draft = readMixed(book);
@@ -81,13 +81,13 @@ export function MixedPractice() {
     {text("edit")}
   </Button>;
   return <div className="mx">
-    <div className="dv-steps lab-toolbar">
+    {!guided && <div className="dv-steps lab-toolbar">
       <strong>{copy("example")} {index + 1} / {roundSize}</strong>
       {book.previous && <Button id="mixed-swap" variant="quiet" onClick={() => go(swapMixed(book))}>{copy("swap")}</Button>}
       <Button id="mixed-new" variant="quiet" onClick={() => go(freshMixed(book))}>
         <span aria-hidden="true">↻</span>{copy("fresh")}
       </Button>
-    </div>
+    </div>}
     {book.previous && <p className="dv-saved">{text("kept")}</p>}
     <section className="dv-task mx-task" data-index={index} data-number={q.number}>
       <h2 id="mixed-heading" tabIndex={-1} aria-describedby="mixed-number">
@@ -137,13 +137,13 @@ export function MixedPractice() {
         <Button id="mixed-reset" variant="secondary" onClick={() => edit(blankMixed, "mixed-heading")}>{copy("again")}</Button>
       </>}
     </section>
-    <div className="dv-nav">
+    {!guided && <div className="dv-nav">
       <Button variant="quiet" id="mixed-prev" disabled={!index} onClick={() => go(moveMixed(book, index - 1))}>
         ← {copy("prev")}
       </Button>
       {index < roundSize - 1
         ? <Button variant="secondary" id="mixed-next" onClick={() => go(moveMixed(book, index + 1))}>{copy("next")} →</Button>
         : <Button variant="secondary" id="mixed-another" onClick={() => go(freshMixed(book))}>{copy("fresh")} →</Button>}
-    </div>
+    </div>}
   </div>;
 }

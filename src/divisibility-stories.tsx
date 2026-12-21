@@ -70,11 +70,11 @@ function StorySolution({ q }: { q: StoryExercise }) {
   </div>;
 }
 
-export function StoryProblems() {
+export function StoryProblems({ guided = false }: { guided?: boolean }) {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const text = storyWording(locale);
-  const [book, save] = useSaved("divisibility-stories-v1", storyRounds.initial);
+  const [book, save] = useSaved(guided ? "divisibility-path-v1/work/stories" : "divisibility-stories-v1", storyRounds.initial);
   const { seed, index } = book.current;
   const q = storyExercise(seed, index);
   const draft = storyRounds.read(book);
@@ -97,14 +97,15 @@ export function StoryProblems() {
   };
   const correction = error?.field === "direction" ? "story-direction" : "stories-" + error?.field;
   return <div className="st">
-    <div className="dv-steps lab-toolbar">
+    {!guided && <div className="dv-steps lab-toolbar">
       <strong>{copy("example")} {index + 1} / {roundSize}</strong>
       {book.previous && <Button id="stories-swap" variant="quiet" onClick={() => go(storyRounds.swap(book))}>{copy("swap")}</Button>}
       <Button id="stories-new" variant="quiet" onClick={() => go(storyRounds.fresh(book))}>
         <span aria-hidden="true">↻</span>{copy("fresh")}
       </Button>
-    </div>
+    </div>}
     {book.previous && <p className="dv-saved">{copy("saved")}</p>}
+    {guided && <strong className="dp-story-count">{copy("example")} {index + 1} / 2</strong>}
     <section className="st-task dv-task" data-index={index} data-start={q.start} data-theme={q.theme}>
       <div className="st-story">
         <StoryArt theme={q.theme} />
@@ -172,9 +173,9 @@ export function StoryProblems() {
       <Button variant="quiet" id="stories-prev" disabled={!index} onClick={() => go(storyRounds.move(book, index - 1))}>
         ← {copy("prev")}
       </Button>
-      {index < roundSize - 1
+      {index < (guided ? 2 : roundSize) - 1
         ? <Button variant="secondary" id="stories-next" onClick={() => go(storyRounds.move(book, index + 1))}>{copy("next")} →</Button>
-        : <Button variant="secondary" id="stories-another" onClick={() => go(storyRounds.fresh(book))}>{copy("fresh")} →</Button>}
+        : !guided && <Button variant="secondary" id="stories-another" onClick={() => go(storyRounds.fresh(book))}>{copy("fresh")} →</Button>}
     </div>
   </div>;
 }

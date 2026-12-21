@@ -358,7 +358,7 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 
 ## Divisibility practice
 
-Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [recovery and layout](#workbook-recovery-and-layout), [explanations](#workbook-explanations) and [round compatibility](#better-rounds). Record results against the tested revision.
+Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [recovery and layout](#workbook-recovery-and-layout), [explanations](#workbook-explanations), [round compatibility](#better-rounds) and [lesson paths](#lesson-path-checks). Record results against the tested revision.
 
 | Area | Required check |
 | --- | --- |
@@ -532,6 +532,23 @@ In new D5 books, the six correct method → reason positions are 3→1, 1→3, 2
 Use `tests/unit/reasoning-presentation.test.ts` and `tests/e2e/reasoning-version.spec.ts` for the two layouts. The historical fixtures cover 90 localized cases and 480 grading combinations.
 
 A local Chromium check of the built candidate confirmed 57 states using synthetic pre-D1, D9 and D10 profiles across all three editions. These included previous rounds in D1, D3, D8 and D9, a historical incorrect D5 choice and reveal, and D10 No versus an unanswered test.
+
+### Lesson path checks
+
+D15 is a local candidate. Check the [three paths](problem-practice.md#lesson-paths) in English, Ukrainian and Russian. Use the following independent calculations for the familiar and unfamiliar situations.
+
+| Path | Familiar calculation | New situation |
+| --- | --- | --- |
+| Digits | 9,432 = 3 × 3,144. Replacing a ten, hundred or thousand with one removes 9, 99 or 999. In `514?` only 2, 5 and 8 give a multiple of 3. Of the six D6 choices for 4,314 only 2, 3 and 6 pass. Test 12 by checking both 3 and 4. | Both counts end in 24. Adding the digits gives 17 for 5,624 and 18 for 5,724. Only 5,724 fills batches of three (1,908 batches). |
+| Arrays | 12 passes 3 and 4 and also 4 and 6. The second pair shares 2, so 24 would count that 2 twice. For `24?2`, the common digits for 4 and 6 are 1 and 7. The tiles 7, 3, 6, 5 can form 5,736 = 12 × 478. | For rows of 6 or 9, try positive multiples of 9. Nine fails the test for 6. Eighteen gives three rows of six or two of nine. Both 27 and 54 fill rows of nine, but 27 fails the other test and 54 is too large to be minimal. |
+| Sharing | 20 makes four groups of five. 50 gives eight full groups of six with two outside. Remove 2 or add 4 for groups of six alone. The nearest totals meeting both 4 and 6 are 48 and 60. Set aside 2 or add 10 as permitted. | Only 67 lanterns are available. The first lower multiple of 6, 66, fails the test for 4. Set aside 7 to keep 60, enough for 15 shelves of four or 10 of six. Adding 5 would require extra supply. |
+
+| Area | Acceptance check |
+| --- | --- |
+| Entry · QA02, QA04, QA06 | From Practice and each lesson check first entry, ordinary resume and explicit path choice. Verify the saved activity and position for all eight views, including legacy records. Test keyboard activation, focus on return, direct entry, reload, narrow screens and enlarged text. |
+| Isolation · QA06, QA09, QA11 | Start with another activity open and a partially answered D10. Change paths, reload and switch editions. Preserve both rounds, settings, original drafts and No versus blank. Check Skip and edits in each copy of D10. Changing regular rounds must leave the path's follow-up intact. |
+| Transfer · QA03, QA05, QA09 | Verify the two decisions in each new situation, an error, a correction, success, explicit reveal and a retry of the same example. Hide the worked answer before success or reveal. Check a D2 prediction by direct division. Keep D2 temporary. |
+| Review · QA05, QA09, QA10 | Pause a lesson review. Compare status, lesson, reserved case, position, dates, attempts and awards before and after the path. With C06, C11 or C15 active, inspect links, text, diagrams, title, accessible names and live feedback for the protected term. Compare against the state after the originating lesson's own word cues. Keep previous assistance intact. |
 
 ## Pilot review
 
