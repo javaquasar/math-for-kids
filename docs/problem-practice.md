@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. In local development, **Combine tests** and **Build a number** are two more tabs on this route. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests** and **Build a number** use the same route. The fourth tab, [Reasoning](#d5--reasoning), is in local development. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -62,7 +62,25 @@ The explanation counts distinct legal numbers, then shows how many still pass af
 
 ### Returning to a round
 
-D3 and D4 each have six questions per round. Levels 1, 2 and 3 use four, five and six digits respectively. Higher levels of D3 include linked gaps. Each tab keeps its own current and previous rounds for the selected divisors and level. D4 also separates rounds by goal. Starting a new round leaves the previous one available with its position and answers. Reloading or [switching languages](language-selection.md#switch-and-return) preserves the same mathematical work.
+D3 and D4 each have six questions per round. Levels 1, 2 and 3 use four, five and six digits respectively. Higher levels of D3 include linked gaps. Both tabs keep their own current and previous rounds for the selected divisors and level. D4 also separates rounds by goal. Starting a new round leaves the previous one available with its position and answers. Reloading or [switching languages](language-selection.md#switch-and-return) preserves the same mathematical work.
+
+### D5 · Reasoning
+
+Choose an activity and revisit its six original cases in a fixed order. Each case keeps its own draft. This tab has no generated rounds, levels or divisor selector.
+
+| Activity | What counts as a correct answer |
+| --- | --- |
+| Find the mistake | Identify the first flawed step and choose the reason it fails. A later error may follow from that step. |
+| Give a counterexample | Enter a positive integer that meets every premise and makes the conclusion false. Accept any such number from 1 to 999,999, written with ASCII digits 0–9 and no leading zero. |
+| Find every digit | Select all permitted digits and choose a reason that rules out every other digit. Repeat the same digit in linked gaps and exclude a leading zero. |
+| Always, sometimes or never? | Consider all positive integers ending in the given digit. Choose a classification and a reason. A reason for *sometimes* must show both a passing and a failing example. For *always* or *never*, the reason must cover every case. |
+| Choose a method | Select the only sound method and the reason it works. A lucky result alone cannot justify the method. |
+
+For example, 4316 is even and its final two digits form a multiple of 4. Neither observation establishes divisibility by 3. Its digits add to 14, so 4316 fails the test for 6. In the method example, 2745 ends in 5 and its digits add to 18. Those checks establish divisibility by both 5 and 3, hence by 15.
+
+In the four choice activities, making a selection reveals the reasons without marking the answer. Check the answer and reason together. The counterexample uses only the number field. Errors stay editable. A correct answer or an explicit reveal opens the explanation. Keep a revealed solution distinct from a successful check and offer a retry. The workbook accepts no free-form proofs.
+
+### Evidence across the workbook
 
 Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.
 

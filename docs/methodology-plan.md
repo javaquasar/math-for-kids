@@ -95,6 +95,8 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D4 · Build a number.** Distinguish finding any arrangement from finding the smallest or largest. When a learner thinks none works, ask what rules out the other arrangements. Compare that reasoning with the count of distinct numbers left after each test. The workbook checks a construction or an impossibility claim. It cannot assess the learner's proof.
 
+**D5 · Reasoning.** A correct conclusion can follow a faulty step. Ask which step first fails and why. For a general claim, distinguish one counterexample from an argument covering all cases. Let the learner revisit the same example after an explanation. The workbook checks selected reasons and numeric counterexamples. It cannot assess an original proof. Treat a repeated case as practice and use unseen work for observations of transfer.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.

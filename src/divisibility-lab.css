@@ -1,11 +1,20 @@
+.dv { container: workbook / inline-size; }
 .lab-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .35rem;
   padding: .35rem;
   background: #edf0fc;
   border-radius: 1.15rem;
   margin-bottom: 1rem;
+}
+@container workbook (max-width: 44rem) {
+  .lab-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-picker svg { display: none; }
+}
+@container workbook (max-width: 17rem) {
+  .lab-picker { grid-template-columns: 1fr; }
+  .dv .journey-title h1 { font-size: 1.25rem; }
 }
 .lab-picker .wb-button { border-color: transparent; background: transparent; padding-inline: .5rem; text-align: center; }
 .lab-picker svg { flex: none; }
