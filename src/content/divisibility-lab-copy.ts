@@ -2,6 +2,7 @@ import type { Locale } from "./publication";
 
 const editions = { en: 0, uk: 1, ru: 2 };
 const words = {
+  mixed: ["Mixed practice", "Змішане тренування", "Смешанная тренировка"],
   reason: ["Reasoning", "Міркуй", "Рассуждай"],
   practice: ["Practice", "Тренування", "Тренировка"],
   combine: ["Combine tests", "Поєднай ознаки", "Объедини признаки"],

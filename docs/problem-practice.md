@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or the Digits lesson. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests** and **Build a number** use the same route. The fourth tab, [Reasoning](#d5--reasoning), is in local development. The workbook remembers the last tab.
+**Practice** is the default tab, with five activities and optional rule explanations. **Combine tests**, **Build a number** and [Reasoning](#d5--reasoning) share this route. The fifth tab, [Mixed practice](#d6--mixed-practice), is in local development. The workbook remembers the last tab.
 
 | Goal | What to check |
 | --- | --- |
@@ -79,6 +79,18 @@ Choose an activity and revisit its six original cases in a fixed order. Each cas
 For example, 4316 is even and its final two digits form a multiple of 4. Neither observation establishes divisibility by 3. Its digits add to 14, so 4316 fails the test for 6. In the method example, 2745 ends in 5 and its digits add to 18. Those checks establish divisibility by both 5 and 3, hence by 15.
 
 In the four choice activities, making a selection reveals the reasons without marking the answer. Check the answer and reason together. The counterexample uses only the number field. Errors stay editable. A correct answer or an explicit reveal opens the explanation. Keep a revealed solution distinct from a successful check and offer a retry. The workbook accepts no free-form proofs.
+
+### D6 · Mixed practice
+
+Each seeded round has six questions. The first two use four digits, the next two five digits and the last two six digits.
+
+1. Choose all matching divisors from six candidates. Between one and five will match. No test is selected in advance.
+2. After selecting at least one divisor, move to the explanation step without a verdict. The workbook now names one candidate and offers three rules. Choose the rule that works for that divisor in general, whether or not the current number passes.
+3. Check both choices together. Correct an error in the draft or reveal the solution. A successful check and a reveal have distinct feedback. The worked view shows each of the six candidates alongside its rule calculation. Retry to start the question again.
+
+**Opening example.** For 4314 the choices are 2, 3, 4, 6, 9 and 12. The number is even and its digits add to 12, so 2, 3 and 6 work. The total 12 is not a multiple of 9. The ending 14 fails the test for 4. To test any number for 12, check **both 3 and 4**. Here only the first of those two tests passes, so 12 stays out of the selected set.
+
+Move between questions without submitting work. Start a new round or return to the previous one. Each question keeps its own draft and step through a reload or language switch. Other workbook tabs retain their work.
 
 ### Evidence across the workbook
 

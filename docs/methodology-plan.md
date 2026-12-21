@@ -97,6 +97,10 @@ The tester checks physical phone input, rotation and a real screen reader. Edito
 
 **D5 · Reasoning.** A correct conclusion can follow a faulty step. Ask which step first fails and why. For a general claim, distinguish one counterexample from an argument covering all cases. Let the learner revisit the same example after an explanation. The workbook checks selected reasons and numeric counterexamples. It cannot assess an original proof. Treat a repeated case as practice and use unseen work for observations of transfer.
 
+**D6 · Mixed practice.** Let the learner choose the applicable tests before naming a candidate to explain. A rule must work for every number, even when the example fails the test. Check the divisor set and the rule together. A correct selection alone cannot establish that the learner can give a proof.
+
+The [workbook plan](implementation-plan.md#divisibility-workbook-plan) proposes changes to a number, complete solution sets, story problems and optional local practice after mistakes (D7–D10). These proposals stay within divisibility. They leave the M5 evidence requirements and the M6 decision open.
+
 ## M6 · Future curriculum options
 
 **Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.
