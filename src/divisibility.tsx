@@ -8,6 +8,7 @@ import { ruleText, wording } from "./content/divisibility-copy";
 import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./learning/divisibility";
 import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
+import { DigitProof } from "./divisibility-digit-proof";
 import { Lesson } from "./divisibility-lesson";
 import { labWording } from "./content/divisibility-lab-copy";
 import { RoundSettings } from "./divisibility-settings";
@@ -111,7 +112,7 @@ function Task({ q, draft, save }: {
       </Button>)}
     </div>}
     <div role="status">{result !== "open" && <p ref={feedback} tabIndex={-1} className={done ? "dv-ok" : "dv-retry"}>{copy(result)}</p>}</div>
-    {done && <Solution q={q} choices={choices} />}
+    {done && (q.mode === "all" ? <DigitProof q={q} draft={draft} /> : <Solution q={q} choices={choices} />)}
     <div className="dv-actions">
       {done ? <Button key="repeat" onClick={() => save(initial)}>{copy("again")}</Button> :
         <Button key="check" type="submit">{copy("check")}</Button>}

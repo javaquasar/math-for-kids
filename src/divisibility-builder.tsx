@@ -1,10 +1,10 @@
 import { useLanguage } from "./language";
 import { Button } from "./ui";
 import { LabActions, Trace, type LabProps } from "./divisibility-lab-actions";
-import { ruleText, wording } from "./content/divisibility-copy";
+import { wording } from "./content/divisibility-copy";
 import { labWording } from "./content/divisibility-lab-copy";
 import type { BuildExercise } from "./content/divisibility-lab";
-import { blockingRule } from "./math/divisibility-lab";
+import { ImpossibleBuildProof } from "./divisibility-build-proof";
 import { assessBuild, buildAnswer, buildChecks, numberChecks } from "./learning/divisibility-lab";
 
 type Answer = ReturnType<typeof buildAnswer>;
@@ -12,14 +12,9 @@ function Reasoning({ q, result, witness }: { q: BuildExercise; result: Answer; w
   const { locale } = useLanguage();
   const lab = labWording(locale);
   const copy = wording(locale);
-  const block = witness === null ? blockingRule(q.tiles, q.ds) : null;
   return <div className="lab-work">
     <strong data-witness={witness ?? "none"}>{witness === null ? lab("noOrders") : copy("answer") + " · " + witness}</strong>
-    {block && <div className="lab-trace">
-      <b>{lab(block.kind, block.divisor)}</b>
-      {block.work && <p>{block.work}</p>}
-      <p>{ruleText(block.divisor, locale)}</p>
-    </div>}
+    {witness === null && <ImpossibleBuildProof q={q} />}
     {witness !== null && numberChecks(q.ds, witness).map(rule =>
       <div key={rule.divisor} className="lab-trace">
         <b>{lab("working", rule.divisor)}</b><Trace checks={rule.checks} />
@@ -34,13 +29,15 @@ function Reasoning({ q, result, witness }: { q: BuildExercise; result: Answer; w
       <span>{lab("first")} <b>{result.minimum}</b></span>
       <span>{lab("last")} <b>{result.maximum}</b></span>
     </div>}
-    <p>{lab("allOrders")}</p>
-    <h3>{lab("partition")}</h3>
-    {result.endings.map(({ digit, legal, passing }) => <div className="lab-ending" key={digit}>
-      <span>{lab("endsIn", digit)}</span>
-      <meter min={0} max={legal || 1} value={passing} aria-hidden="true" />
-      <strong>{lab("fraction", legal, passing)}</strong>
-    </div>)}
+    {witness !== null && <>
+      <p>{lab("allOrders")}</p>
+      <h3>{lab("partition")}</h3>
+      {result.endings.map(({ digit, legal, passing }) => <div className="lab-ending" key={digit}>
+        <span>{lab("endsIn", digit)}</span>
+        <meter min={0} max={legal || 1} value={passing} aria-hidden="true" />
+        <strong>{lab("fraction", legal, passing)}</strong>
+      </div>)}
+    </>}
   </div>;
 }
 

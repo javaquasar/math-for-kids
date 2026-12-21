@@ -1,3 +1,4 @@
+import { splitAnswer } from "./divisibility-lab";
 import type { Exercise } from "../content/divisibility";
 import { checkRule, suffixLength, testsFor, matchesEvery, throughNextMultiple } from "../math/divisibility";
 
@@ -25,6 +26,7 @@ export function assess(q: Exercise, choices: number[]) {
 
 export type Draft = {
   choices: number[];
+  originalChoices?: number[];
   input: string;
   hint: boolean;
   phase: "open" | "worked" | ReturnType<typeof assess>;
@@ -51,7 +53,30 @@ export function workedExample(q: Exercise, choices: number[]) {
 }
 
 export function reveal(q: Exercise, prev: Draft): Draft {
+  if (prev.phase === "worked") return prev;
   const valid = solutions(q);
+  // Older clients display the revealed set from choices. Keep the child's set separately.
+  if (q.mode === "all") return { ...prev, phase: "worked", choices: valid, originalChoices: [...prev.choices] };
   return { ...prev, phase: "worked", choices: valid,
     input: q.mode === "add" ? String(valid[0]) : "" };
+}
+
+export function digitProof(q: Exercise, draft: Draft) {
+  const { rows, joint, sets } = splitAnswer(q);
+  // An old reveal contains only the solution. A recorded empty selection is different.
+  const source = draft.phase === "worked" ? draft.originalChoices : draft.choices;
+  const original = source && rows.filter(row => source.includes(row.digit)).map(row => row.digit);
+  const legalCount = rows.filter(row => row.number !== null).length;
+  return {
+    original,
+    valid: joint,
+    invariant: sets.find(set => set.digits.length === legalCount)?.divisor,
+    missing: original?.length ? joint.filter(d => !original.includes(d)) : [],
+    extra: original?.filter(d => !joint.includes(d)) ?? [],
+    rows: rows.map(row => ({
+      ...row,
+      chosen: original?.includes(row.digit),
+      outcome: row.number === null ? "leading" : joint.includes(row.digit) ? "pass" : "fail",
+    })),
+  };
 }

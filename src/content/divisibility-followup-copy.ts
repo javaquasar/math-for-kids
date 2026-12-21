@@ -15,10 +15,15 @@ const words = {
   more: ["Your choices fit. Test the other numbers too.", "Твій вибір підходить. Перевір і решту чисел.", "Выбранные числа подходят. Проверь и остальные."],
   fewer: ["Check your choices again. At least one does not fit.", "Перевір вибрані числа ще раз. Принаймні одне не підходить.", "Проверь выбранные числа ещё раз. Хотя бы одно не подходит."],
   recheck: ["Test each divisor separately. Do both of your answers fit?", "Перевір кожен дільник окремо. Чи підходять обидві відповіді?", "Проверь каждый делитель отдельно. Подходят ли оба ответа?"],
+  shared: ["Both rules need divisibility by #. This number passes that test.", "За обома ознаками число має ділитися на #. Цю перевірку воно проходить.", "Для обоих признаков число должно делиться на #. Эту проверку оно проходит."],
+  contrast: ["Which check makes the difference?", "Яка перевірка вирішальна?", "Какая проверка решающая?"],
+  passes: ["@ is divisible by #.", "@ ділиться на #.", "@ делится на #."],
+  fails: ["@ is not divisible by #.", "@ не ділиться на #.", "@ не делится на #."],
+  calculations: ["See the calculation", "Переглянути обчислення", "Посмотреть вычисления"],
   result: ["How the tests work", "Як працюють ознаки", "Как работают признаки"],
   back: ["Back to #", "Повернутися до #", "Вернуться к #"],
   saved: ["Your original answer stays in place. Going back clears this extra exercise.", "Твоя перша відповідь залишиться. Коли повернешся, ця вправа зникне.", "Твой первый ответ сохранится. Когда вернёшься, этот пример исчезнет."],
 } as const satisfies Record<string, readonly [string, string, string]>;
 
-export const followUpWording = (locale: Locale) => (key: keyof typeof words, value?: number) =>
-  words[key][editions[locale]].replace("#", String(value));
+export const followUpWording = (locale: Locale) => (key: keyof typeof words, value?: number, operand = "") =>
+  words[key][editions[locale]].replace("#", String(value)).replace("@", operand);

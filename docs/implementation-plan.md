@@ -18,6 +18,10 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 35](https://github.com/javaquasar/math-for-kids/pull/35) published D10 to Pages at `171a445`. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) offers one optional example inside Mixed practice. The 15 assessed skills and the review policy stay unchanged.
 
+[PR 36](https://github.com/javaquasar/math-for-kids/pull/36) published [workbook recovery and layout improvements](quality-assurance.md#d11-and-d12-publication) (D11 and D12) to Pages at `61aa1d9`.
+
+**D13 · Local development.** [Learn from an answer](divisibility-development-plan.md#d13-learn-from-an-answer) revises the explanations in D1, D2, D4 and D10. The [acceptance checks](quality-assurance.md#workbook-explanations) cover original choices, guided predictions, impossible arrangements and comparison of two tests.
+
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
 **W13 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. [My progress](implementation-roadmap.md#my-progress) groups those 15 skills by lesson and links achievements to their evidence. Saved progress stays in the current browser profile.
@@ -40,7 +44,7 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 
 For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
-The [D1–D10 audit](divisibility-audit.md) records the published baseline. D11 and D12 are in local development. Use the [recovery and layout checks](quality-assurance.md#workbook-recovery-and-layout) to evaluate the candidate against that baseline. Later work in the [development plan](divisibility-development-plan.md) remains proposed.
+The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [development plan](divisibility-development-plan.md) connects the findings to D11–D13 and later proposals.
 
 ## Design backlog
 
@@ -267,7 +271,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
 | [Practice decisions](problem-practice.md#garden-club-walkthrough) | W12 uses exact nonnegative counts, whole-word search in the active language, an explanation or combined decision for Challenges, and explicit self-assessment of written or paper work. Review these choices with children before pilot sign-off. |
 | Progress labels, dates and recognition | [W13](implementation-roadmap.md#my-progress) uses public keys `s01` through `s15`, localized study dates and [three achievement rules](progress-and-motivation.md#achievements). Changing languages preserves the original study date. |
-| [Workbook after D10](divisibility-development-plan.md) | D11 covers saving and keyboard return. D12 covers reaching the first question and changing activities. Review the evidence before further changes. Additional targeted exercises need evidence of a recurring difficulty. Keep assessment changes, curriculum expansion and imports separate. |
+| [Workbook after D10](divisibility-development-plan.md) | Review the D13 comparisons in each edition before changing question generation. Additional targeted exercises need evidence of a recurring difficulty. Keep assessment changes, curriculum expansion and imports separate. |
 | Observation tasks, release candidate and retest plan | Use the [two-visit form](pilot-observation.md) and [readiness report](pilot-readiness.md) to track gaps. The decision remains open pending evidence and retests. |
 | Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |

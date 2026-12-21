@@ -57,3 +57,24 @@
 .fu-guided { font-weight: 850; color: var(--workbook-action); }
 .fu-return { border-top: 1px solid #d5daf5; padding-top: 1rem; margin-top: 1rem; }
 #followup-saved { color: var(--workbook-muted); }
+
+.fu-comparison > strong { display: block; line-height: 1.4; }
+.fu-comparison dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  margin: .55rem 0;
+  gap: .5rem;
+}
+.fu-comparison dl > div {
+  padding: .45rem .65rem;
+  border-radius: .75rem;
+  background: #edf0fc;
+  font-weight: 750;
+}
+.fu-comparison dl > div + div {
+  background: var(--workbook-group);
+  color: var(--workbook-group-ink);
+}
+.fu-comparison dd { margin: 0; font-weight: 900; font-size: 1.15rem; }
+.fu-decision { font-weight: 750; }
+.fu-comparison .mx-row { padding-bottom: .35rem; }

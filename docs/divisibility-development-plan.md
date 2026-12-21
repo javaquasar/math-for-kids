@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Local development after the [D1–D10 audit](divisibility-audit.md).** D10 at `171a445` is the published baseline. D11 and D12 are in progress. The [verification criteria](quality-assurance.md#workbook-recovery-and-layout) apply to the local candidate. D13–D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12 reached Pages](quality-assurance.md#d11-and-d12-publication) at `61aa1d9`. D13 is in local development. D14–D16 and the delivery experiment remain proposals. Assessment and collection scope are unchanged.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -16,7 +16,7 @@ A child should be able to resume the right question, make a decision, see exactl
 | [D16 · Observe and decide](#d16-observe-and-decide) | L8, L9 and open usability questions | A pinned candidate and genuine visits | Separate findings for independent work, guided work and return |
 | [Delivery experiment](#delivery-experiment) | R4 | D11 direct smoke | Keep or reject a loading change based on paired measurements |
 
-The release order is a recommendation. D12 layout design and D13 content review can proceed together after D11. D11–D15 and the delivery experiment can be verified with synthetic profiles. Plan observation sessions now and record the precise revision each time. A change to prompts, guidance or layout between visits limits what can be inferred.
+The order of future releases is a recommendation. D11–D15 and the delivery experiment can be verified with synthetic profiles. Plan observation sessions separately and record the precise revision each time. A change to prompts, guidance or layout between visits limits what can be inferred.
 
 ## D11 Reliable return
 
@@ -54,16 +54,16 @@ Use localized controls in each edition. Preserve the ungraded status, type size 
 
 ## D13 Learn from an answer
 
-Use [the published examples](divisibility-audit.md#what-the-worked-answer-should-teach) as regression cases. Put one useful observation first and let the child expand the proof. Keep visible and spoken arithmetic derived from the same values. Show complete answers only after success or an explicit reveal.
+Use [the audited examples](divisibility-audit.md#what-the-worked-answer-should-teach) as regression cases. Put one useful observation first and let the child expand the proof. Derive visible and spoken arithmetic from the same values. Show worked answers in D1, D4 and D10 only after success or explicit reveal. A D2 prediction opens its own guided explanation immediately after the first choice.
 
-| Where | Proposed interaction | Acceptance check |
+| Where | Local design | Acceptance check |
 | --- | --- | --- |
 | D10 comparison | Put “Your answer”, “Result” and a short reason together for each test. On 9756 show that both tests need 3, then compare the ending for 4 with the final digit for 5. | Test both predictions reversed, one wrong, both right and partial or blank reveal. Preserve No as a real answer. Distinguish unanswered from No. On return keep the original 4314 response. No chained offer. |
-| D2 prediction | Keep the initial prediction visible once the explanation opens. Let the child try another number or make an explicitly guided correction. | On 9124 for 8, Yes followed by No cannot appear as unaided success. Try another clears the prediction. Leaving the explanation preserves the exercise. |
+| D2 prediction | Keep the first prediction visible and disable both answers until **Try another number**. | On 9124 for 8, choose Yes. Check that the calculation explains why it fails and No cannot replace the prediction. Another number starts unanswered. Leaving the explanation preserves the exercise. |
 | D1 “Find all digits” | Compare the child's set with the valid set. Explain the missing and excluded digits using a pattern or an expandable digit table. | On `6?98` account for all ten possibilities. Also test a leading gap, linked gaps and a case where every legal digit works. A legacy reveal with no original response must never fabricate one. |
-| D4 impossible | For 11 show alternating place sums. For 7 offer a grouped, inspectable calculation when no shortcut applies. | Verify that groups cover each distinct legal arrangement once, including duplicate tiles and zero. Match the independent count and the displayed conclusion. |
+| D4 impossible | Group arrangements for 11 by the digits in alternating places. For 7 group them by the amount left after division and let the learner inspect each calculation. | Verify that groups cover each distinct legal arrangement once, including duplicate tiles and zero. Match the independent count and the displayed conclusion. |
 
-Keep only the data needed for the current exercise under its existing lifetime. Review the [draft contract](data-model.md) before changing any stored shape. Test partial, checked, revealed and corrected views across reloads and all six language switch directions wherever those states persist. Respect D2's temporary lifetime. No results feed the review queue.
+Follow the [draft contract](data-model.md#workbook-explanations) and the [D13 checks](quality-assurance.md#workbook-explanations) for existing and new work. Exercise all six language switch directions and reload each persistent state. D2 predictions stay temporary. No results feed the review queue.
 
 ## D14 Better rounds
 

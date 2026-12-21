@@ -1,0 +1,102 @@
+.d4-impossible-proof {
+  margin-block: 0.8rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.d4-impossible-proof summary {
+  min-block-size: 44px;
+  padding: 0.55em 0.4em;
+  color: var(--workbook-action);
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.d4-impossible-proof summary:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}
+
+.d4-observation {
+  padding: 0.65em;
+  border-inline-start: 4px solid #38856b;
+  border-radius: 0.45rem;
+  background: #e7f5ef;
+  color: #145748;
+}
+
+.d4-observation p,
+.d4-sums p {
+  margin-block: 0.25em 0;
+}
+
+#d4-proof {
+  padding: 0.25em 0.4em;
+  border: 1px solid #9faac8;
+  border-radius: 0.8rem;
+}
+
+#d4-proof > p {
+  padding-inline: 0.4em;
+}
+
+.d4-proof-groups,
+.d4-members {
+  margin-block: 0.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.d4-proof-group {
+  margin-block: 0.45rem;
+  padding: 0.45em;
+  border: 1px solid #c5cee2;
+  border-radius: 0.6rem;
+  background: #f3f6fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.d4-group-summary,
+.d4-sums,
+.d4-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 0.75em;
+}
+
+.d4-group-summary {
+  justify-content: space-between;
+}
+
+.d4-sums {
+  margin-block: 0.5em;
+}
+
+.d4-sums p {
+  flex: 1 0 100%;
+}
+
+.d4-candidate {
+  margin-block: 0.25em;
+  padding-inline: 0.3em;
+  border-radius: 0.4rem;
+  background: white;
+}
+
+.d4-candidate-trace .dv-test {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 0.65em;
+  padding: 0.2em;
+}
+
+.d4-pages {
+  align-items: center;
+}
+
+.d4-pages [aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}

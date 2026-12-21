@@ -22,7 +22,11 @@ function Predict({ d }: { d: Divisor }) {
   const [index, setIndex] = useState<number | null>(null);
   const [answer, setAnswer] = useState<boolean | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => { heading.current?.focus(); }, [index]);
+  const outcome = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (answer === null) heading.current?.focus();
+    else outcome.current?.focus();
+  }, [index, answer]);
   if (index === null) return <Button id="dv-try" onClick={() =>
     setIndex(crypto.getRandomValues(new Uint8Array(1))[0] % 4)}>{copy("tryIt")} →</Button>;
   const number = prediction(d, index);
@@ -33,13 +37,15 @@ function Predict({ d }: { d: Divisor }) {
     <div className="dv-actions">
       {(["yes", "no"] as const).map(key =>
         <Button id={"dv-" + key} key={key} variant="secondary" aria-pressed={answer === (key === "yes")}
-          onClick={() => setAnswer(key === "yes")}>{copy(key)}</Button>)}
+          disabled={answer !== null} onClick={() => setAnswer(key === "yes")}>{copy(key)}</Button>)}
     </div>
-    <div role="status">{result && <div className="dv-outcome" data-correct={result.correct}>
-      <strong>{copy(result.correct ? "right" : "think")} {number} · {copy(result.pass ? "fits" : "fails")}</strong>
+    {result && <div className="dv-outcome" ref={outcome} tabIndex={-1} data-correct={result.correct}>
+      <strong>{copy(result.correct ? "right" : "think")}</strong>
+      <p>{copy("prediction")} · <b>{copy(answer ? "yes" : "no")}</b></p>
+      <p>{copy("result")} · <b>{copy(result.pass ? "yes" : "no")}</b></p>
       <Checks checks={result.checks} />
-    </div>}</div>
-    {result && <Button variant="secondary" onClick={() => {
+    </div>}
+    {result && <Button id="dv-another" variant="secondary" onClick={() => {
       setAnswer(null);
       setIndex(index + 1);
     }}>{copy("another")} →</Button>}
