@@ -1,0 +1,90 @@
+.journey a.dv-entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(.55rem, 2vw, 1.2rem);
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #edf5ff;
+  color: var(--workbook-ink);
+  border: 1px solid #c1d9f3;
+  border-radius: 1.1rem;
+  line-height: 1.45;
+}
+.dv-entry strong { display: block; color: var(--workbook-action); font-size: 1.2rem; }
+.dv-entry:hover strong { text-decoration: underline; }
+.dv-entry > span:last-child { margin-left: auto; font-size: 1.5rem; }
+.dv-icon { display: flex; padding: 5px; }
+.dv-icon b {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 2rem;
+  background: #fff;
+  color: var(--workbook-action);
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  rotate: -10deg;
+  font-size: 1.1rem;
+}
+.dv-icon b:nth-child(2) { rotate: 0deg; translate: 0 -4px; background: #fff1ca; color: #854508; }
+.dv-icon b:last-child { rotate: 10deg; background: #dcf5e9; color: #126950; }
+.dv { max-width: 48rem; margin-inline: auto; }
+.dv .journey-title { margin: 0 0 .65rem; }
+.dv .journey-title h1 { margin-top: 0; }
+#dv-menu { display: none; }
+@media (max-width: 44rem) {
+  #dv-menu { display: inline-flex; padding-inline: .5rem; }
+  #dv-menu ~ .language-tools .wb-button { padding-inline: .3rem; }
+  #dv-menu[aria-expanded=false] + nav { display: none; }
+  #dv-menu + nav { flex-basis: 100%; }
+  .journey-header:has(#dv-menu) { margin-bottom: .5rem; }
+  .journey-paper:has(.dv) { padding-top: .5rem; }
+}
+.dp-entry { overflow-wrap: anywhere; }
+.dp-entry { margin: 1rem 0 1.5rem; }
+.dp-entry .dv-entry > span:nth-child(2), .dp-entry a > span { min-width: 0; }
+.dp-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+  margin-top: .55rem;
+}
+[data-path="digits"] { --dp-ink: #274c9b; --dp-paper: #edf4ff; }
+[data-path="arrays"] { --dp-ink: #773c05; --dp-paper: #fff3d4; }
+[data-path="sharing"] { --dp-ink: #11614d; --dp-paper: #ddf7ed; }
+.journey .dp-links a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--dp-ink);
+  font-weight: 750;
+}
+.dp-links svg { flex: none; }
+.journey .dp-links a {
+  min-height: 48px;
+  padding: .6rem .75rem;
+  background: var(--dp-paper);
+  border: 1px solid transparent;
+  border-radius: .9rem;
+  line-height: 1.35;
+}
+.journey .dp-links a:hover { border-color: currentColor; }
+.dp-links a span:last-child { margin-left: auto; }
+.dv-shortcuts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+}
+.dv-shortcuts .wb-button { padding-inline: .35rem; }
+.dv-load { margin: 1rem 0; overflow-wrap: anywhere; }
+#dv-load-error { margin-bottom: .85rem; }
+#dv-load-error:focus { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
+
+@media (max-width: 44rem) {
+  .dp-entry .dv-icon { display: none; }
+}
+@media (max-width: 35rem) {
+  .dv-entry .dv-icon { display: none; }
+}

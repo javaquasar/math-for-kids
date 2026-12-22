@@ -6,9 +6,8 @@ import { switchReview } from "./learning/review";
 import { catalog } from "./review-catalog";
 import { useLanguage } from "./language";
 import { Button } from "./ui";
-import { canReapplyGroupEdit, groupFieldDraft, latestGroupEdits, sameGroupField,
-  type GroupEdit, type GroupField } from "./divisibility-groups-recovery";
-import { groupRounds } from "./learning/divisibility-groups-book";
+import { latestGroupEdits, sameGroupField, type GroupEdit, type GroupField,
+  type ResolveGroupField } from "./learning/divisibility-group-edits";
 
 type Status = "opening" | "ready" | "saving" | "submitting" | "draftFailed" | "pending" | "unavailable" | "stale";
 type Snapshot = { status: Status; profile: Profile; event?: Submission };
@@ -77,11 +76,10 @@ class Coordinator {
     this.publish({ status: event ? "submitting" : "saving", profile: updated, event });
     void this.flush();
   }
-  editGroupField = (edit: GroupField) => {
-    const task = groupFieldDraft(this.view.profile, edit.caseId);
-    if (!task || task.draft[edit.field] === edit.value) return;
-    this.stage(profile => writeSlice(profile, task.key, groupRounds.edit(task.book, { [edit.field]: edit.value })),
-      undefined, { ...edit, before: task.draft[edit.field] });
+  editGroupField = (edit: GroupField, resolve: ResolveGroupField) => {
+    const field = resolve(this.view.profile, edit);
+    if (!field || field.before === edit.value) return;
+    this.stage(field.change, undefined, { ...edit, before: field.before });
   };
   private rejectGroupEdits() {
     const rejected = latestGroupEdits(this.groupEdits);
@@ -96,7 +94,7 @@ class Coordinator {
     this.rejectedGroupEdits = this.rejectedGroupEdits.filter(value => value !== edit);
     this.publish(this.view);
   };
-  reapplyGroupEdit = async (edit: GroupEdit, stillHere: () => boolean) => {
+  reapplyGroupEdit = async (edit: GroupEdit, stillHere: () => boolean, resolve: ResolveGroupField) => {
     const snapshot = this.view;
     if (this.writing || !["ready", "stale"].includes(snapshot.status) ||
         !stillHere() || !this.rejectedGroupEdits.includes(edit)) return false;
@@ -105,10 +103,11 @@ class Coordinator {
       if (this.view !== snapshot || this.writing || !stillHere()) return false;
       this.confirmed = profile;
       this.version = profile.revision;
-      const apply = !pending && canReapplyGroupEdit(profile, edit);
+      const field = pending ? null : resolve(profile, edit);
+      const apply = field !== null && field.before === edit.before;
       if (apply) this.rejectedGroupEdits = this.rejectedGroupEdits.filter(value => value !== edit);
       this.publish({ profile, event: pending, status: pending ? "pending" : "stale" });
-      if (apply) this.editGroupField(edit);
+      if (apply) this.stage(field.change, undefined, edit);
       return apply;
     } catch {
       if (this.view === snapshot) this.publish({ ...snapshot, status: "unavailable" });

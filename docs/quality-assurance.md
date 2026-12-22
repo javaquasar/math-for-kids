@@ -563,9 +563,22 @@ Independent Chromium checks matched the served SHA to each merge. On both releas
 
 ### Workbook observation kit
 
-D16 is in preparation. Use the [offline kit test](../tests/e2e/divisibility-kit.spec.ts) with the [adult guide](divisibility-session-review.md). Open each local edition in `tools/divisibility/` without networking. Check one A4 page per visit, one language throughout, a stopping option and space for private paper notes. Verify that the guides have no form inputs, store no answers and send no data. Keep only blank materials in Git.
+[PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published D16 at `aaf6e5faa575014e78736ee14950f0b607eaff9d`. The [main run](https://github.com/javaquasar/math-for-kids/actions/runs/50919535793) passed 2,448 unit and 451 Chromium tests. Deployment completed at 23:01:29 UTC on 21 December 2026 and the hosted smoke check passed at 23:01:43 UTC. The blank guides remain outside the Pages client. The original paper templates identify the D15 baseline. Always check the served revision and keep observations separate by build.
+
+Use the [offline kit test](../tests/e2e/divisibility-kit.spec.ts) with the [adult guide](divisibility-session-review.md). Open each local edition in `tools/divisibility/` without networking. Check one A4 page per visit, one language throughout, a stopping option and space for private paper notes. Verify that the guides have no form inputs, store no answers and send no data. Keep only blank materials in Git.
 
 **Open questions.** Can the learner resume the intended activity, identify the decisive condition after a mistake and choose a method on an unseen task after a real delay? No observations are available yet. Keep repeat attempts and uncertain prior exposure separate from independent work. The kit checks cannot resolve these questions or close [M5](m5-session-review.md), QA13 B or the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options).
+
+### Workbook delivery checks
+
+Run the [D17 browser tests](../tests/e2e/divisibility-delivery.spec.ts) on the packaged client under the project prefix. Keep timing comparisons outside CI. Use the [paired experiment](divisibility-delivery.md) for measurements and the [D17 criteria](divisibility-development-plan.md#delivery-experiment) for the adoption decision.
+
+| Check | Expected result |
+| --- | --- |
+| QA04 · Entry | Fresh Practice, Digits and Review visits can reach their normal controls without a request for the trainer module. Direct entry loads it and restores a confirmed answer on refresh. |
+| QA06 · Navigation | The title and Back link remain available when loading is slow. A completed load stays on the intended question. Returning to the lesson or Practice restores focus to the initiating link, including after resuming the lesson from Today. |
+| QA09 · Localized feedback | Use English, Ukrainian and Russian separately across pending, error and restored views. Check the current language, reachable controls and readable feedback at narrow widths. |
+| QA11 · Recovery | Fail the exercise script and stylesheet separately. An explicit retry with connectivity restored opens the selected step and draft. Back remains an exit. Preserve the regular workbook, a partial D10 and a paused review. No attempt or award is created by loading. |
 
 ## Pilot review
 

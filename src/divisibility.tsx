@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState, type SetStateAction } from "react";
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
-import { PageLink, useOrigin } from "./navigation";
 import { Button } from "./ui";
 import { pathExercise } from "./content/divisibility-paths";
 import { topics, type Level, modes, roundSize, type Exercise, type Mode } from "./content/divisibility";
@@ -11,21 +10,18 @@ import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, selectPractice, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { DigitProof } from "./divisibility-digit-proof";
 import { Lesson } from "./divisibility-lesson";
-import { labWording } from "./content/divisibility-lab-copy";
 import { RoundSettings } from "./divisibility-settings";
 import { Digits, Setting } from "./divisibility-controls";
 import { Lab, LabPicker } from "./divisibility-lab";
 import { useLocation } from "react-router";
 import { isPath, savedWorkbook, type View } from "./learning/divisibility-paths";
 import { LearningPath } from "./divisibility-path";
-export { DivisibilityLink, divisibilityPath } from "./divisibility-path";
 import { Reasoning } from "./divisibility-reasoning";
 import { MixedPractice } from "./divisibility-mixed";
 import { FullGroups } from "./divisibility-groups";
 import { StoryProblems } from "./divisibility-stories";
 import { AllSolutions } from "./divisibility-solutions";
 import "./divisibility.css";
-import "./learner-saving.css";
 import "./divisibility-lab.css";
 import "./divisibility-reasoning.css";
 import "./divisibility-mixed.css";
@@ -124,31 +120,16 @@ function Task({ q, draft, save }: {
 }
 
 export function Divisibility() {
-  const { locale, workbook, t } = useLanguage();
-  const origin = useOrigin();
-  const panel = useRef<HTMLDivElement>(null);
-  const lesson = workbook.inventory.lessons.find(l => l.path === origin);
+  const { locale } = useLanguage();
   const copy = wording(locale);
   // Earlier clients must only see tabs they know how to open.
-  const { profile, status } = useProgress();
+  const { profile } = useProgress();
   const [, choose] = useSaved<View | null>("divisibility-view-v6", null);
   const position = savedWorkbook(profile.slices);
   const view = position?.view ?? "practice";
   const { state } = useLocation();
   const path = isPath(state?.workbookPath) ? state.workbookPath : null;
-  return <div className="dv" ref={panel}>
-    <div role="status" className="learner-save-status" id="save-working">
-      {status === "saving" && <span>{t("saveWorking")}</span>}
-    </div>
-    <div className="dv-shortcuts">
-      <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
-        ← {lesson?.title ?? t("gardenPractice")}
-      </PageLink>
-      <Button id="dv-jump" variant="quiet" onClick={() => panel.current?.querySelector("h2")?.focus()}>
-        {labWording(locale)("jump")} ↓
-      </Button>
-    </div>
-    <div className="journey-title"><h1 tabIndex={-1}>{copy("title")}</h1></div>
+  return <>
     {path ? <LearningPath key={path} path={path} position={position} practice={<PathPractice />} /> : <>
       <LabPicker view={view} choose={choose} />
       {view === "practice" && <Practice />}
@@ -160,7 +141,7 @@ export function Divisibility() {
       {(view === "combine" || view === "build") && <Lab key={view} mode={view} />}
     </>}
     <p className="dv-free">{copy("practice")}</p>
-  </div>;
+  </>;
 }
 
 function PathPractice() {

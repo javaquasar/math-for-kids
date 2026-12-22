@@ -347,6 +347,29 @@ flowchart TD
 
 Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks activation, versions and future synchronization.
 
+### Divisibility workbook loading
+
+D17 keeps the regular entry and the three [lesson paths](problem-practice.md#lesson-paths) on the existing route. A link needs the localized activity label and saved position. Reading that summary must never create an exercise, advance a generator, consume a draft or change review evidence. Keep the exercise controls, checks, worked examples and their styles behind the workbook request. The [delivery comparison](divisibility-delivery.md) checks both the savings elsewhere and the cost of a direct visit.
+
+```mermaid
+flowchart TD
+    Lesson[Lesson or Practice] --> Choice[Open regular workbook or a lesson path]
+    Choice --> Shell[Localized title and Back link]
+    Direct[Direct workbook URL] --> Shell
+    Shell --> Load[Request exercise module]
+    Load -->|Ready| State[Read saved activity or selected path]
+    State --> Task[Display the question and its draft]
+    Load -->|Failed| Error[Explain the failure and offer retry]
+    Error -->|Retry| Check{Profile settled and document reachable?}
+    Check -->|Yes| Reload[Reload with the return point]
+    Reload --> Shell
+    Check -->|No| Error
+    Shell -->|Back| Return[Restore the origin or open Practice]
+    Error -->|Back| Return
+```
+
+The navigation session owns the return target. On explicit retry it temporarily stores a navigation bookmark in session storage. Only a matching origin and history key can restore the bookmark. A return from the workbook to a resumed lesson takes precedence over that lesson's earlier pause position. The learner store owns confirmed answers and conflict recovery. A module request cannot mark an answer, produce an attempt or dismiss optional follow-up work. When a pending request completes after navigation, the destination keeps focus. Support a direct visit and recovery within the project prefix without adding a route, service worker or storage schema.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).

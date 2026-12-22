@@ -1,3 +1,4 @@
+import { navigationLabels } from "./divisibility-navigation-copy";
 import type { Locale } from "./publication";
 
 const editions = { en: 0, uk: 1, ru: 2 };
@@ -8,7 +9,7 @@ const words = {
   rule: ["The rule you chose tests a different divisor. Try both tests on the same new number.", "Вибрана ознака стосується іншого дільника. Перевір одне нове число за обома ознаками.", "Выбранный признак относится к другому делителю. Проверь одно новое число по обоим признакам."],
   start: ["Try it", "Спробувати", "Попробовать"],
   skip: ["Skip", "Пропустити", "Пропустить"],
-  label: ["Extra practice", "Ще приклад", "Ещё пример"],
+  label: navigationLabels.label,
   select: ["Choose all the divisors of this number from the list.", "Вибери зі списку всі дільники цього числа.", "Выбери из списка все делители этого числа."],
   compare: ["Check this number two ways.", "Перевір число двома способами.", "Проверь число двумя способами."],
   both: ["Choose Yes or No for each test.", "Вибери «Так» або «Ні» для кожної ознаки.", "Выбери «Да» или «Нет» для каждого признака."],

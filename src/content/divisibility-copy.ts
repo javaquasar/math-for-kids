@@ -1,11 +1,12 @@
+import { navigationLabels } from "./divisibility-navigation-copy";
 import type { Locale } from "./publication";
 import type { Divisor } from "../math/divisibility";
 
 type Line = readonly [string, string, string];
 const index = { en: 0, uk: 1, ru: 2 };
 const words = {
-  title: ["Divisibility tests", "Ознаки подільності", "Признаки делимости"],
-  intro: ["Pick a rule, fill the gaps or try several divisors together.", "Обери правило, заповни пропуски або спробуй кілька дільників разом.", "Выбери правило, заполни пропуски или попробуй несколько делителей сразу."],
+  title: navigationLabels.title,
+  intro: navigationLabels.intro,
   practice: ["Free practice · No grades or review dates", "Тренування без оцінок і дат повторення", "Тренировка без оценок и дат повторения"],
   target: ["Divisors", "Дільники", "Делители"],
   single: ["One divisor", "Один дільник", "Один делитель"],
