@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](#delivery-experiment) has a [local candidate](divisibility-delivery.md#local-results) awaiting publication. [D18–D23](#workbook-priorities) remain proposals.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. The [D18–D23 sequence](#workbook-priorities) has owner approval.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -126,19 +126,19 @@ Report counts with denominators, actual time between visits, assistance and miss
 
 ## Workbook priorities
 
-Only D17 has a local implementation in this sequence. Address reliability, wording and access before extending the teaching tools. D16 questions about resuming work, learning from mistakes and choosing a method remain open. Technical checks can identify barriers, but only real visits can answer those questions.
+Address reliability, wording and access before extending the teaching tools. D16 questions about resuming work, learning from mistakes and choosing a method remain open. Technical checks can identify barriers, but only real visits can answer those questions.
 
 | Priority | Stage | Depends on |
 | --- | --- | --- |
-| Current | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
-| Next | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
+| Published | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
+| Audited | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
 | Next | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
 | Next | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
 | Later | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
 | Later | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
 | Design only | [D23 · Future import architecture](#d23-future-import-architecture) | Existing content model, revision policy and figure ownership rules |
 
-Use the [QA matrix](quality-assurance.md#verification-matrix) for the checks below. D18–D23 require separate approval before implementation. These proposals leave the 15 assessed skills, scheduled reviews and curriculum unchanged.
+Use the [QA matrix](quality-assurance.md#verification-matrix) for the checks below. Keep D18–D23 in separate commits. These stages leave the 15 assessed skills, scheduled reviews and curriculum unchanged.
 
 ### Delivery experiment
 
@@ -151,6 +151,8 @@ Under `/math-for-kids/`, exercise direct entry, a path from a lesson, regular re
 Adopt the split only if Practice, Digits and Review each avoid loading workbook exercise code and transfer fewer total bytes, the workbook stays usable under the project prefix and its median time to first interaction is at most 110% of baseline. Repeat noisy measurements before deciding. If the criteria fail, keep the previous loading behavior and record the reason.
 
 ### D18 Generator audit
+
+The [audit record](divisibility-generators.md) gives the sampled seeds, boundary counts, exceptions and replay checks.
 
 **Deliverable (QA03, QA05, QA11).** Produce a reproducible case matrix and a minimal regression example for each confirmed defect. Extend the [D14 sample](quality-assurance.md#better-rounds) with independent enumeration, direct division and bounded searches. Record generator version, seed, settings, position, expected and actual answers and coverage counts.
 

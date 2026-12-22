@@ -28,7 +28,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the [D16 workbook observation materials](divisibility-session-review.md) at `aaf6e5f`. No learner observations have been reported. Keep workbook decisions separate from M5, QA13 B and the M6 curriculum decision.
 
-**D17 · Local candidate.** The [measurement report](divisibility-delivery.md) supports keeping on-demand loading under the [acceptance criteria](divisibility-development-plan.md#delivery-experiment). Publication and hosted checks are pending.
+[PR 41](https://github.com/javaquasar/math-for-kids/pull/41) published [on-demand workbook loading](divisibility-delivery.md) at `eb43a3b`. See the [release checks](quality-assurance.md#d17-publication).
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
@@ -52,14 +52,14 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 
 For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
-The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) sets priorities, dependencies and checks for D17–D23. D17 has a local implementation. D18–D23 remain proposals.
+The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) sets priorities, dependencies and checks for D17–D23. D17 is published. D18–D23 are approved as separate work items.
 
 | Priority | Work | Expected result |
 | --- | --- | --- |
-| Current | D17 · Site loading | Compare four cold entries and verify recovery if the workbook fails to load. |
-| Next | D18 · Generator audit, D19 · English, Ukrainian and Russian editorial review, D20 · Mobile and accessibility checks | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
-| Teaching proposals | D21 · Interactive visual library, D22 · Recall rules and formulas | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
-| Design proposal | D23 · Future import architecture | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
+| Published | D17 · Site loading | Compare four cold entries and verify recovery if the workbook fails to load. |
+| Verification | [D18 · Generator audit](divisibility-generators.md), D19 · English, Ukrainian and Russian editorial review, D20 · Mobile and accessibility checks | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
+| Teaching | D21 · Interactive visual library, D22 · Recall rules and formulas | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
+| Design only | D23 · Future import architecture | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
 
 ## Design backlog
 
@@ -286,7 +286,7 @@ Start only after a separate owner request identifies the collection and scope. A
 | [Pilot settings](spaced-repetition.md#pilot-settings) | W11 uses six committed answers, at most two new skills, two distinct intervening skills and local midnight. Check the separate [word cue rule](spaced-repetition.md#protecting-recall) and [fresh case supply](spaced-repetition.md#building-the-queue) before pilot review. |
 | [Practice decisions](problem-practice.md#garden-club-walkthrough) | W12 uses exact nonnegative counts, whole-word search in the active language, an explanation or combined decision for Challenges, and explicit self-assessment of written or paper work. Review these choices with children before pilot sign-off. |
 | Progress labels, dates and recognition | [W13](implementation-roadmap.md#my-progress) uses public keys `s01` through `s15`, localized study dates and [three achievement rules](progress-and-motivation.md#achievements). Changing languages preserves the original study date. |
-| [Workbook after D10](divisibility-development-plan.md) | Keep the [D17 local change](divisibility-delivery.md#local-results) and confirm recovery on publication. D18–D23 remain proposals. The [D16 checks](quality-assurance.md#workbook-observation-kit) cover the blank kit. Leave additional D7–D9 help open until a recurring difficulty and a reviewed contrasting task justify it. Assessment changes, curriculum expansion and imports need separate decisions. |
+| [Workbook after D10](divisibility-development-plan.md) | Keep the [D17 loading checks](quality-assurance.md#workbook-delivery-checks) for all workbook changes. The [D16 checks](quality-assurance.md#workbook-observation-kit) cover the blank kit. Leave additional D7–D9 help open until a recurring difficulty and a reviewed contrasting task justify it. Assessment changes, curriculum expansion and imports need separate decisions. |
 | Observation tasks, release candidate and retest plan | Use the [two-visit form](pilot-observation.md) and [readiness report](pilot-readiness.md) to track gaps. The decision remains open pending evidence and retests. |
 | Public repository and public Pages site approved by the owner | Resolved in W01. GitHub Actions publishes through the main-only github-pages environment. |
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |

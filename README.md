@@ -60,7 +60,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D16 published the adult materials** through [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) at `aaf6e5f`. Use the [workbook session guide](docs/divisibility-session-review.md) and print one blank A4 sheet per visit in the chosen language. Keep completed sheets private and offline. No learner observations have been reported.
 
-**D17 · Local candidate.** Practice, Digits and Review now open without the workbook exercises. The [local comparison](docs/divisibility-delivery.md) records transfer costs and recovery checks. The [D17–D23 plan](docs/divisibility-development-plan.md#workbook-priorities) also outlines future checks, teaching tools and design work for a possible import. D18–D23 remain proposals.
+**D17 published on Pages** through [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) at `eb43a3b`. Practice, Digits and Review open without the workbook exercises. See the [paired comparison](docs/divisibility-delivery.md), [D18 generator audit](docs/divisibility-generators.md) and [D17–D23 plan](docs/divisibility-development-plan.md#workbook-priorities).
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
