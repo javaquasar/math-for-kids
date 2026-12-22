@@ -1,0 +1,67 @@
+.dw-number-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 45%)), 1fr));
+  gap: .65rem;
+  align-items: end;
+}
+.dw-number-fields input {
+  width: min(100%, 6rem);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dw-explore { display: grid; gap: .55rem; justify-items: start; }
+#dw-tray-panel > * + * { margin-block-start: .5rem; }
+.dw-puzzle .wb-button[aria-pressed=true] {
+  background: var(--dw-strong);
+  border-color: var(--dw-strong);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.dw-tray-figure {
+  display: grid;
+  gap: .4rem;
+  margin: 0;
+  padding: .5rem;
+  background: white;
+  border-radius: .65rem;
+}
+.dw-trays, .dw-tray, .dw-loose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+  align-items: center;
+}
+.dw-trays { gap: .4rem; }
+.dw-tray, .dw-loose {
+  min-width: 0;
+  border: 2px solid #477a6d;
+  border-radius: .45rem;
+  background: #e4f4ec;
+  padding: .24rem;
+}
+.dw-loose { background: #fff6d8; border-color: #926b35; border-style: dashed; }
+.dw-trays i {
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-radius: 50%;
+  background: #236657;
+}
+.dw-loose i { background: #825416; }
+.dw-equation { font-weight: 850; font-variant-numeric: tabular-nums; }
+.dw-work-rows { padding-inline-start: 1.15em; margin: 0; }
+.dw-work-rows li + li { margin-block-start: .45rem; }
+.dw #dw-feedback:empty { display: none; }
+.dw #dw-feedback:focus-visible { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
+
+@media (max-width: 420px) {
+  .dw-puzzle[data-case^="division-"] { padding-inline: 12px; }
+  .dw-puzzle[data-case^="division-"] :is(.dw-worked, .dw-hint, #dw-feedback) { padding-inline: 10px; }
+  .dw-puzzle[data-case^="division-"] .dw-tray-figure { padding-inline: 4px; }
+  .dw-puzzle[data-case^="division-"],
+  .dw-puzzle[data-case^="division-"] :is(.wb-button, .wb-field),
+  .dw-puzzle[data-case^="division-"] + .dw-case-nav .wb-button {
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}

@@ -619,6 +619,7 @@ Use the [workbook plan](divisibility-development-plan.md) and an independent ari
 - **D24** Enumerate both positions independently. Reject an initial zero, allow zero elsewhere and include repeated digits when valid. Try a duplicate, a valid subset, a set containing an invalid number and the exact set in a different order. Check that the explanation covers all conditions.
 - **D25** Enumerate the legal strings of the requested length. Check repeated digits, required digits, a forbidden initial zero, undo and the difference between a valid candidate and the requested extreme. For a list, compare the complete set.
 - **D26** Check both the premise and the conclusion on each proposed example. A number outside the premise proves nothing. A single supporting example cannot justify a universal claim. Match the explanation to a general argument or a valid counterexample.
+- **D27** Verify the grouping picture independently against the total, group size and number outside the groups. Check reconstruction, the boundary at one full group and the closest changes in both directions. For an exact division, check whether any change is needed.
 
 ## Pilot review
 
