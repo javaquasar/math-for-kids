@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. The [D18–D23 sequence](#workbook-priorities) has owner approval.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. The [D18–D23 sequence](#workbook-priorities) covers three verification stages, two study tools and an import design. Physical-device checks, human editorial review and the D16 visits remain open.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -193,6 +193,8 @@ See the [retrieve and apply flow](problem-practice.md#d22--retrieve-and-apply) a
 Check a correct response, a plausible misconception, a blank, help, reveal, retry and return in each edition. Before disclosure inspect headings, diagrams, speech and accessible labels. Protect active C06, C11 and C15 recall under the [existing cue rules](spaced-repetition.md#protecting-recall). A reveal or repeat cannot establish independent recall. Any change to grading, intervals or achievements requires a separate decision.
 
 ### D23 Future import architecture
+
+The [design walkthrough](divisibility-import-design.md) traces one invented problem, both placements, ordered illustrations and rollback. It leaves the running pilot unchanged.
 
 **Design deliverable.** Describe how the [data model](data-model.md#authored-records) could preserve provenance, stable identities, revisions, language variants and [figure ownership](problem-practice.md#figure-ownership-and-recovery). Use invented records only. Leave the external collection untouched.
 

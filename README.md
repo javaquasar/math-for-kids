@@ -62,6 +62,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D17 published on Pages** through [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) at `eb43a3b`. Practice, Digits and Review open without the workbook exercises. See the [paired comparison](docs/divisibility-delivery.md), [D18 generator audit](docs/divisibility-generators.md) and [D17–D23 plan](docs/divisibility-development-plan.md#workbook-priorities).
 
+**D18–D23 · Workbook release.** From Practice, open Divisibility tests. Choose [Why does it work?](docs/problem-practice.md#d21--compare-examples) and then Compare numbers to explore 36 examples across 16 divisors. Choose [Try from memory](docs/problem-practice.md#d22--retrieve-and-apply) to reconstruct a relationship or recall a rule before applying it. Both sessions leave assessed progress unchanged. See [edition checks](docs/divisibility-editorial.md), [mobile coverage](docs/quality-assurance.md#d20-mobile-access) and the [design for a possible future import](docs/divisibility-import-design.md). The pilot has no dependency on that collection.
+
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
 
 For a two-visit session, use the [blank observation sheet](docs/pilot-observation.md). Open the printable adult guide from a local checkout in the child's chosen language — [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html). Keep completed paper copies private and outside Git.

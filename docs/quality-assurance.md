@@ -604,6 +604,14 @@ No repair was needed for this browser sample. A resized viewport approximates lo
 
 For the next physical check record the build, OS, browser, input method, assistive technology, edition, viewport and failing step. On a phone, open the software keyboard in Full groups, rotate and reach the next field. With speech enabled, check the question, numeric field label, selection state and settled feedback once each. Repeat the failure and return on a touch device. Device and screen reader results remain pending.
 
+### Workbook study and import boundaries
+
+- D19 checks the [three editions](divisibility-editorial.md) in isolation and all six switch directions. Preserve the selected conditions, quantities and unfinished input.
+- D21 exercises each [visual comparison](../tests/e2e/divisibility-visual.spec.ts) in each edition. Check the original prediction, pass and fail branches, the component tests for 12, the accessible diagram and keyboard return.
+- D22 checks [retrieval and application](../tests/e2e/divisibility-recall.spec.ts). Keep the answer out of visible text and the accessibility tree before disclosure. Check a blank, a misconception, help, comparison, new quantities, another try and a subject or language switch.
+- For both activities [compare the complete stored record](../tests/e2e/workbook-study.ts) before and after the visit. Include the 15-skill review state, award evidence, language-scoped term queues, saved practice and pending writes. Use the existing D17 cold-entry tests and rerun the D20 matrix on the packaged release.
+- D23 is a [design walkthrough](divisibility-import-design.md). Check its links, diagrams, rollback examples, missing-edition behavior and ownership rules. The existing build must still work without external sources. No QA14 reconciliation or import has been performed.
+
 ## Pilot review
 
 The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).

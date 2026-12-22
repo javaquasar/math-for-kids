@@ -52,14 +52,14 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 
 For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
-The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) sets priorities, dependencies and checks for D17–D23. D17 is published. D18–D23 are approved as separate work items.
+The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) sets priorities, dependencies and checks for D17–D23. D17 is published. D18–D23 are tracked as separate changes. See the [release checks](quality-assurance.md#workbook-study-and-import-boundaries).
 
 | Priority | Work | Expected result |
 | --- | --- | --- |
 | Published | D17 · Site loading | Compare four cold entries and verify recovery if the workbook fails to load. |
-| Verification | [D18 · Generator audit](divisibility-generators.md), D19 · English, Ukrainian and Russian editorial review, D20 · Mobile and accessibility checks | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
-| Teaching | D21 · Interactive visual library, D22 · Recall rules and formulas | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
-| Design only | D23 · Future import architecture | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
+| Verification | [D18 · Generator audit](divisibility-generators.md), [D19 · English, Ukrainian and Russian editorial review](divisibility-editorial.md), [D20 · Mobile and accessibility checks](quality-assurance.md#d20-mobile-access) | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
+| Teaching | [D21 · Interactive visual library](problem-practice.md#d21--compare-examples), [D22 · Recall rules and formulas](problem-practice.md#d22--retrieve-and-apply) | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
+| Design only | [D23 · Future import architecture](divisibility-import-design.md) | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
 
 ## Design backlog
 

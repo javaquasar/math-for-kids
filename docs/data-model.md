@@ -64,6 +64,8 @@ Read an arrow as a lookup or a contribution to a result. The tables specify card
 
 ## Authored records
 
+The [D23 example](divisibility-import-design.md#one-problem-in-two-places) applies these ownership and revision rules to a possible future package. The example changes no accepted schema or storage version.
+
 | Record | Fields and types | Constraints |
 | --- | --- | --- |
 | Package | schemaVersion integer, releaseId ID, record references list | Reject unsupported versions and duplicate identities before publishing. |

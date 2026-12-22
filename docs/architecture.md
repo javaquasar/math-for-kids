@@ -370,6 +370,14 @@ flowchart TD
 
 The navigation session owns the return target. On explicit retry it temporarily stores a navigation bookmark in session storage. Only a matching origin and history key can restore the bookmark. A return from the workbook to a resumed lesson takes precedence over that lesson's earlier pause position. The learner store owns confirmed answers and conflict recovery. A module request cannot mark an answer, produce an attempt or dismiss optional follow-up work. When a pending request completes after navigation, the destination keeps focus. Support a direct visit and recovery within the project prefix without adding a route, service worker or storage schema.
 
+### Workbook study boundaries
+
+D21 comparisons and D22 retrieval run inside the on-demand workbook. The Math Engine derives checks and totals. The Learning Engine determines what can be shown at each step. Localized content supplies examples, prompts and figure descriptions. Keep the assigned exercise separate from temporary study state and [preserve the existing learner record](data-model.md#lesson-path-drafts).
+
+### Optional problem package
+
+The [D23 design](divisibility-import-design.md) separates editorial references, owned figures, immutable problem revisions and catalogue placements. A candidate would have to resolve the entire selected graph and pass verification before delivery. The current build reads only approved pilot inputs. W15 requires separate authorization before any collection access or import.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
