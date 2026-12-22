@@ -4,6 +4,8 @@ import { RoundSettings } from "./divisibility-settings";
 import { useLayoutEffect, useRef } from "react";
 import { useLanguage } from "./language";
 import { useSaved } from "./learner";
+import { useWorkshopNavigation } from "./navigation";
+import { workshopWords } from "./content/divisibility-workshop";
 import { Button } from "./ui";
 import { roundSize, topics, type Level } from "./content/divisibility";
 import { buildGoals, type BuildGoal } from "./content/divisibility-lab";
@@ -20,6 +22,8 @@ import { views, type View } from "./learning/divisibility-paths";
 export function LabPicker({ view, choose }: { view: View; choose: (v: View) => void }) {
   const { locale } = useLanguage();
   const copy = labWording(locale);
+  const { openWorkshop } = useWorkshopNavigation();
+  const workshopOpened = useRef(false);
   const icons = {
     stories: <path d="M12 6q-4-4-10-1v14q6-3 10 1 4-4 10-1V5q-6-3-10 1v14M5 9h3m8 0h3m-14 4h3m8 0h3" />,
     solutions: <path d="M3 5l2 2 3-4m3 2h10M3 12l2 2 3-4m3 2h10M3 19l2 2 3-4m3 2h10" />,
@@ -44,7 +48,11 @@ export function LabPicker({ view, choose }: { view: View; choose: (v: View) => v
     </Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="wb-dialog-overlay" />
-      <WorkbookDialogContent className="dv-dialog dv-picker" aria-describedby={undefined}>
+      <WorkbookDialogContent className="dv-dialog dv-picker" aria-describedby={undefined}
+        onCloseAutoFocus={event => {
+          if (workshopOpened.current) event.preventDefault();
+          workshopOpened.current = false;
+        }}>
         <Dialog.Title className="wb-dialog-title">{copy("activity")}</Dialog.Title>
         <div className="lab-picker">
           {views.map(v => <Dialog.Close key={v} asChild>
@@ -55,6 +63,17 @@ export function LabPicker({ view, choose }: { view: View; choose: (v: View) => v
             </Button>
           </Dialog.Close>)}
         </div>
+        <Dialog.Close asChild>
+          <Button id="dv-workshop" variant="secondary" onClick={() => {
+            workshopOpened.current = true;
+            openWorkshop();
+          }}>
+            <span className="dw-picker-label">
+              <strong>{workshopWords(locale).title}</strong>{workshopWords(locale).invitation}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Button>
+        </Dialog.Close>
         <Dialog.Close asChild><Button variant="quiet">{copy("cancel")}</Button></Dialog.Close>
       </WorkbookDialogContent>
     </Dialog.Portal>

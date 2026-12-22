@@ -3,10 +3,11 @@ import { useProgress } from "./learner";
 import { PageLink } from "./navigation";
 import { roundSize } from "./content/divisibility-topics";
 import { trainerWords } from "./content/divisibility-navigation-copy";
+import { workshopWords } from "./content/divisibility-workshop";
 import { paths, savedWorkbook, type Path, type SavedPosition } from "./learning/divisibility-paths";
 import "./divisibility-entry.css";
 
-import { divisibilityPath } from "./divisibility-route";
+import { divisibilityPath, workshopPath } from "./divisibility-route";
 
 export function Position({ position }: { position: SavedPosition }) {
   const { locale } = useLanguage();
@@ -33,6 +34,7 @@ export function DivisibilityLink({ lesson }: { lesson?: string }) {
   const { profile } = useProgress();
   const position = savedWorkbook(profile.slices);
   const text = trainerWords(locale);
+  const workshop = workshopWords(locale);
   return <div className="dp-entry">
     <PageLink to={divisibilityPath} id="divisibility-link" className="dv-entry">
       <span className="dv-icon" aria-hidden="true"><b>2</b><b>3</b><b>5</b></span>
@@ -46,5 +48,10 @@ export function DivisibilityLink({ lesson }: { lesson?: string }) {
           <Badge path={path} /><span>{text(path)}</span><span aria-hidden="true">→</span>
         </PageLink>)}
     </div>
+    {!lesson && <PageLink to={divisibilityPath} workbookPath={workshopPath} id="dv-workshop-link" className="dv-entry">
+      <span className="dv-icon" aria-hidden="true"><b>2</b><b>?</b><b>4</b></span>
+      <span><strong>{workshop.title}</strong>{workshop.invitation}</span>
+      <span aria-hidden="true">→</span>
+    </PageLink>}
   </div>;
 }

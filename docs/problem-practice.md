@@ -226,6 +226,12 @@ After success or reveal on the two-test comparison, put the learner’s predicti
 
 The [saved offer or example](data-model.md#mixed-practice-draft) survives a language change, tab change or reload. Skip or return to dismiss it. Changing the original response, revealing or resetting it, moving to another Mixed practice question or changing rounds also ends the extra practice.
 
+### Divisibility workshop
+
+Open the workshop from Practice or from the workbook activity chooser. Pick a puzzle, try an answer and check it. A hint suggests a next step. A worked answer explains the solution even if the learner cannot finish. Try again clears just that puzzle. Changing the puzzle keeps unfinished work. Return to the regular workbook to continue the question that was open before the visit.
+
+- **D24 · Two missing digits.** Enter the digits independently. They may be equal. Add a number to the list or select a number to remove it. Start a number with a nonzero digit. Look for every match, including cases with more than one test. If none can fit, choose that answer explicitly. The check distinguishes an incomplete list from one containing a number that fails a test. Compare the results with the arithmetic in the worked answer.
+
 ### Evidence across the workbook
 
 Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.

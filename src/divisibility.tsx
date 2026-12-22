@@ -18,6 +18,8 @@ import { Lab, LabPicker } from "./divisibility-lab";
 import { useLocation } from "react-router";
 import { isPath, savedWorkbook, type View } from "./learning/divisibility-paths";
 import { LearningPath } from "./divisibility-path";
+import { DivisibilityWorkshop } from "./divisibility-workshop";
+import { workshopPath } from "./divisibility-route";
 import { Reasoning } from "./divisibility-reasoning";
 import { MixedPractice } from "./divisibility-mixed";
 import { FullGroups } from "./divisibility-groups";
@@ -131,8 +133,17 @@ export function Divisibility() {
   const view = position?.view ?? "practice";
   const { state } = useLocation();
   const path = isPath(state?.workbookPath) ? state.workbookPath : null;
+  useLayoutEffect(() => {
+    if (!state?.workshopReturn) return;
+    const frame = requestAnimationFrame(() => {
+      const current = document.activeElement;
+      if (current === document.body || current?.id === "dv-title") document.getElementById("dv-activities")?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [state]);
   return <>
-    {path ? <LearningPath key={path} path={path} position={position} practice={<PathPractice />} /> : <>
+    {state?.workbookPath === workshopPath ? <DivisibilityWorkshop />
+      : path ? <LearningPath key={path} path={path} position={position} practice={<PathPractice />} /> : <>
       <LabPicker view={view} choose={choose} />
       {view === "practice" && <Practice />}
       {view === "reason" && <Reasoning />}

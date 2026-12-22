@@ -5,7 +5,7 @@ import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { MotionSettings } from "./ui";
 
-import { divisibilityPath } from "./divisibility-route";
+import { divisibilityPath, workshopPath } from "./divisibility-route";
 
 type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean; scope: string | null };
 type SessionState = {
@@ -116,7 +116,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     const saved = action === "POP" && history.current.get(location.key);
     const returning = saved && saved.path === path;
     const trainerReturn = returning && (path === "/practice" || path.startsWith("/learn/")) &&
-      (saved.id === "divisibility-link" || saved.id.startsWith("dv-path-"));
+      (saved.id === "divisibility-link" || saved.id === "dv-workshop-link" || saved.id.startsWith("dv-path-"));
     if (!trainerReturn && location.state?.resume && path.startsWith("/learn/")) {
       const top = location.state.top;
       if (heading) heading.focus({ preventScroll: true });
@@ -197,6 +197,31 @@ export function Settings() {
 
 export function normalized(path: string) {
   return path.replace(/\/$/, "") || "/";
+}
+
+export function useWorkshopNavigation() {
+  const session = useContext(Session);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openWorkshop = () => {
+    session?.remember({
+      id: "dv-activities", top: window.scrollY, path: divisibilityPath, ruleOpen: false, scope: returnScope(),
+    });
+    void navigate(divisibilityPath + "/", {
+      state: { origin: divisibilityPath, key: location.key, workbookPath: workshopPath },
+    });
+  };
+  const leaveWorkshop = () => {
+    const { origin, key } = location.state ?? {};
+    if (origin === divisibilityPath && session?.canReturn(key, origin)) {
+      void navigate(-1);
+      return;
+    }
+    void navigate(divisibilityPath + "/", {
+      replace: true, state: origin === divisibilityPath ? { workshopReturn: true } : origin ? { origin, key } : null,
+    });
+  };
+  return { openWorkshop, leaveWorkshop };
 }
 
 export function useOrigin() {
