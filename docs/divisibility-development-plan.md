@@ -133,7 +133,7 @@ Address reliability, wording and access before extending the teaching tools. D16
 | Published | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
 | Audited | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
 | Reviewed in code | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
-| Next | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
+| Browser checked | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
 | Later | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
 | Later | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
 | Design only | [D23 · Future import architecture](#d23-future-import-architecture) | Existing content model, revision policy and figure ownership rules |
@@ -169,6 +169,8 @@ See the [three edition reviews](divisibility-editorial.md), including the correc
 For each edition record the case, wording issue, proposed correction and independent review status. Recheck all six language switch directions, with the same quantities and draft. Reject mixed wording, lost conditions and answer cues in any channel. Keep human review pending wherever only automated checks exist.
 
 ### D20 Mobile and accessible use
+
+The [browser matrix](quality-assurance.md#d20-mobile-access) records the first-answer checks, return and remaining device work.
 
 **Deliverable (QA02, QA04, QA08, QA09).** Extend the [layout checks](quality-assurance.md#workbook-recovery-and-layout) to all eight activities, the three paths, loading failures and return. Record the build, edition, viewport, input method and failing step. Cover 320, 360, 768 and 944 CSS pixels, 200% text, rotation, the software keyboard, touch, keyboard alone, reduced motion and grayscale.
 

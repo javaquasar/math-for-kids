@@ -588,6 +588,22 @@ Run the [D17 browser tests](../tests/e2e/divisibility-delivery.spec.ts) on the p
 
 Reproduce the [D18 matrix](divisibility-generators.md) for QA03, QA05 and QA11. Keep existing generated identities, replay and mathematical results stable. Reproduce a mismatch before changing an algorithm. Preserve every published version needed to restore saved work.
 
+### D20 mobile access
+
+Run `npm run build` and `npx playwright test tests/e2e/divisibility-accessibility.spec.ts`. On the packaged D19 client at `3ff70df`, all nine [D20 checks](../tests/e2e/divisibility-accessibility.spec.ts) passed under the project prefix. The test names and assertions identify the language, zoom, task and failing step when a regression occurs.
+
+| Input or setting | Exercise | Browser result |
+| --- | --- | --- |
+| Keyboard, reduced motion | English, Ukrainian and Russian at 100% and 200% root text size. Use 320 × 640, 360 × 744, 768 × 1024 and 944 × 720 CSS pixels. | Across 264 combinations of eight activities and three path transfer tasks, the task shortcut reached the heading. Tab reached the named first answer. Its focus indicator was visible and its centre unobstructed. Enabled targets measured at least 44 × 44 CSS pixels. No page overflow. |
+| Touch emulation | 320 × 640 at 200% in each edition | All 33 first responses activated or accepted focus. Tile buttons provide a non-dragging alternative. |
+| Resize while editing | Ukrainian Full groups, 768 × 1024 to 944 × 768, then 320 × 640 and 320 × 320 | A typed 2 survived. Focus and the next response remained accessible when the available height shrank. |
+| Grayscale, English | Select 2 in Mixed practice. Open and close a solution row for 1304. Submit a blank Full groups form. | A check mark and pressed state identified selection. The disclosure worked by keyboard and touch. One settled nonempty update reached the task status region. |
+| Failed stylesheet | Russian Arrays link at 320 × 420 with 200% text | The error was visible and focused. Back returned focus to the originating link. |
+
+No repair was needed for this browser sample. A resized viewport approximates loss of vertical space. It cannot reproduce a phone's actual keyboard. A single DOM update does not establish how many announcements a screen reader makes.
+
+For the next physical check record the build, OS, browser, input method, assistive technology, edition, viewport and failing step. On a phone, open the software keyboard in Full groups, rotate and reach the next field. With speech enabled, check the question, numeric field label, selection state and settled feedback once each. Repeat the failure and return on a touch device. Device and screen reader results remain pending.
+
 ## Pilot review
 
 The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).
