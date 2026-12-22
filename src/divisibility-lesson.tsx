@@ -5,6 +5,8 @@ import type { Divisor, RuleCheck } from "./math/divisibility";
 import { demonstration, prediction } from "./math/divisibility-lessons";
 import { explain } from "./learning/divisibility-prediction";
 import { Button } from "./ui";
+import { VisualLibrary } from "./divisibility-library";
+import { libraryWording } from "./content/divisibility-library";
 
 function Checks({ checks }: { checks: RuleCheck[] }) {
   const { locale } = useLanguage();
@@ -91,14 +93,23 @@ export function Lesson({ ds, onReturn }: { ds: readonly Divisor[]; onReturn?: ()
   const { locale } = useLanguage();
   const copy = wording(locale);
   const [d, select] = useState(ds[0]);
-  return <section className="dv-lesson" data-divisor={d}>
-    <h2 id="dv-heading" tabIndex={-1}>{copy("learn")} <span>· ÷ {d}</span></h2>
-    {ds.length > 1 && <div className="dv-members" role="group" aria-label={copy("choose")}>
-      <strong>{copy("choose")}</strong>
-      {ds.map(n => <Button key={n} data-divisor={n} variant="secondary" aria-pressed={n === d}
-        onClick={() => select(n)}>÷ {n}</Button>)}
-    </div>}
-    <Proof d={d} key={d} />
+  const [library, showLibrary] = useState(false);
+  const comparison = libraryWording(locale);
+  return <section className="dv-lesson" data-divisor={library ? undefined : d}>
+    <h2 id="dv-heading" tabIndex={-1}>{copy("learn")} {!library && <span>· ÷ {d}</span>}</h2>
+    {onReturn && <Button id="dv-visual-library" variant="secondary" aria-expanded={library}
+      aria-controls={library ? "dv-library" : undefined} onClick={() => showLibrary(!library)}>
+      {comparison(library ? "close" : "open")}
+    </Button>}
+    <div className="dl-ordinary" hidden={library}>
+      {ds.length > 1 && <div className="dv-members" role="group" aria-label={copy("choose")}>
+        <strong>{copy("choose")}</strong>
+        {ds.map(n => <Button key={n} data-divisor={n} variant="secondary" aria-pressed={n === d}
+          onClick={() => select(n)}>÷ {n}</Button>)}
+      </div>}
+      <Proof d={d} key={d} />
+    </div>
+    {onReturn && library && <VisualLibrary initialRule={d} />}
     {onReturn && <Button id="dv-return" variant="quiet" onClick={onReturn}>← {copy("backToTask")}</Button>}
   </section>;
 }

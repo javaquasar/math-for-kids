@@ -72,6 +72,17 @@ Open the optional explanation for a divisor. For a group, select one member to s
 | 7 | Compare the prefix with twice the last digit. Subtracting 21 times the last digit from the number leaves ten times that difference. Since 7 and 10 are coprime, testing the absolute difference is enough. |
 | 11 | Alternating place values contribute like +1 and −1 because 10 is one less than 11. The test passes when the absolute difference between the two totals is a multiple of 11, including zero. |
 
+### D21 · Compare examples
+
+In the regular workbook choose **Why does it work?** and open the visual library. Its selector covers all 16 divisors, independently of round settings. The Digits path keeps its original focus on 3. Switching the study example never changes the assigned exercise.
+
+1. Choose a divisor and a number. Predict whether the number passes. Keep the verdict, calculation and their accessible descriptions out of the interface until the learner checks the prediction.
+2. On disclosure, show which digits matter and how the calculation follows from them. Mark success and failure with text. Keep the original prediction visible for comparison. Each divisor has a passing example and a failing one.
+3. For 12, compare the two conditions independently. 24 passes both, 18 passes only the test for 3 and 20 passes only the test for 4. A single successful check cannot decide the result.
+4. Predict again, choose another example or return to the same draft. A repeat is practice. It creates no evidence for a skill or a word.
+
+The [visual checks](../tests/e2e/divisibility-visual.spec.ts) exercise the regular entry, comparison and return. Study data stays in the lazy workbook module. Use a static view for every decision and provide keyboard and touch access to the same examples.
+
 ### D3 · Combine tests
 
 Choose one of the eight groups. For each divisor, select all the digits that work and check that set before moving on. Then select the digits common to all the sets. Use the same digit in linked gaps and exclude a leading zero. Every question has at least one joint solution.
