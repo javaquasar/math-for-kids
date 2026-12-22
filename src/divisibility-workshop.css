@@ -16,7 +16,7 @@
   background: linear-gradient(115deg, #123f37, #246054);
 }
 .dw-header > div { flex: 1 1 15rem; }
-.dw-header h2 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.15rem); line-height: 1.2; }
+.dw-header h2 { margin: 0; font-size: clamp(1.35rem, 4vw, 2.15rem); line-height: 1.2; overflow-wrap: normal; hyphens: auto; }
 .dw-header p { margin: .4rem 0 0; }
 .dw-header h2:focus-visible { outline-color: #ffdd8d; }
 .dw-mark { display: flex; padding: .3rem .6rem; font-size: clamp(1rem, 6vw, 1.8rem); }
@@ -97,6 +97,14 @@
 .dw-answer-list .wb-button { padding-inline: .5rem; }
 .dw-solutions { font-variant-numeric: tabular-nums; font-weight: 850; }
 .dw-solutions li { padding: .3rem .55rem; background: #e4f4ec; border-radius: .5rem; }
+.dw-solutions [data-extreme=true] { color: white; background: var(--dw-strong); }
+.dw-constructor-tools { display: flex; flex-wrap: wrap; gap: .45rem; }
+.dw-constructor-tools [id^="dw-constructor-digit-"] {
+  min-width: 44px;
+  padding-inline: .5rem;
+  font-size: 1.15rem;
+  font-weight: 850;
+}
 .dw-hint { padding: .7rem; background: var(--workbook-leftover); color: var(--workbook-leftover-ink); border-radius: .65rem; }
 .dw-worked summary { cursor: pointer; min-height: 44px; align-content: center; }
 .dw .dv-test > span { flex-basis: 12rem; }
@@ -119,7 +127,14 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .dw-topics .wb-button { height: 100%; padding-inline: .4rem; line-height: 1.2; text-align: center; }
+  .dw-topics .wb-button {
+    height: 100%;
+    padding-inline: .35rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
 }
 .journey a#dv-workshop-link { background: #e7f7ee; border-color: #86a79c; }
 #dv-workshop-link strong { color: #12443c; }

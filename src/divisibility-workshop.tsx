@@ -5,10 +5,11 @@ import { useWorkshopNavigation } from "./navigation";
 import { workshopWords } from "./content/divisibility-workshop";
 import { workshopStorage } from "./workshop-cases";
 import { MissingDigits } from "./workshop-missing-digits";
+import { NumberConstructor } from "./workshop-constructor";
 import { Button } from "./ui";
 import "./divisibility-workshop.css";
 
-const topics = { d24: MissingDigits };
+const topics = { d24: MissingDigits, d25: NumberConstructor };
 const topicIds = Object.keys(topics) as (keyof typeof topics)[];
 
 export function DivisibilityWorkshop() {

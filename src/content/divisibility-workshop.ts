@@ -16,6 +16,7 @@ const workshop = {
     retry: "Try again",
     worked: "How to find every answer",
     d24: "Two missing digits",
+    d25: "Build numbers",
   },
   uk: {
     title: "Майстерня подільності",
@@ -32,6 +33,7 @@ const workshop = {
     retry: "Спробувати ще раз",
     worked: "Як знайти всі відповіді",
     d24: "Дві пропущені цифри",
+    d25: "Складай числа",
   },
   ru: {
     title: "Мастерская делимости",
@@ -48,6 +50,7 @@ const workshop = {
     retry: "Попробовать ещё раз",
     worked: "Как найти все ответы",
     d24: "Две пропущенные цифры",
+    d25: "Составляй числа",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

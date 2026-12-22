@@ -617,6 +617,7 @@ For the next physical check record the build, OS, browser, input method, assisti
 Use the [workbook plan](divisibility-development-plan.md) and an independent arithmetic oracle for each activity. Try each edition separately. Start from Practice and the open workbook, then return to the original question. Keep regular answers, settings, lesson paths, pending writes, the 15 assessed skills and language-specific queues intact. Check a narrow viewport and keyboard focus. Change question and language, reload and return to a partial answer. Check that hints, revealing a solution and trying again affect only the intended case.
 
 - **D24** Enumerate both positions independently. Reject an initial zero, allow zero elsewhere and include repeated digits when valid. Try a duplicate, a valid subset, a set containing an invalid number and the exact set in a different order. Check that the explanation covers all conditions.
+- **D25** Enumerate the legal strings of the requested length. Check repeated digits, required digits, a forbidden initial zero, undo and the difference between a valid candidate and the requested extreme. For a list, compare the complete set.
 
 ## Pilot review
 
