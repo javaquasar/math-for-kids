@@ -1,3 +1,4 @@
+import "./divisibility-loader";
 import { LearnerSession } from "./learner";
 import "./today.css";
 import { LanguageProvider } from "./language";

@@ -1,53 +1,10 @@
-.journey a.dv-entry {
-  display: flex;
-  align-items: center;
-  gap: clamp(.55rem, 2vw, 1.2rem);
-  margin: 1rem 0;
-  padding: 1rem;
-  background: #edf5ff;
-  color: var(--workbook-ink);
-  border: 1px solid #c1d9f3;
-  border-radius: 1.1rem;
-  line-height: 1.45;
-}
-.dv-entry strong { display: block; color: var(--workbook-action); font-size: 1.2rem; }
-.dv-entry:hover strong { text-decoration: underline; }
-.dv-entry > span:last-child { margin-left: auto; font-size: 1.5rem; }
-.dv-icon { display: flex; padding: 5px; }
-.dv-icon b {
-  display: grid;
-  place-items: center;
-  width: 1.45rem;
-  height: 2rem;
-  background: #fff;
-  color: var(--workbook-action);
-  border: 1px solid currentColor;
-  border-radius: .4rem;
-  rotate: -10deg;
-  font-size: 1.1rem;
-}
-.dv-icon b:nth-child(2) { rotate: 0deg; translate: 0 -4px; background: #fff1ca; color: #854508; }
-.dv-icon b:last-child { rotate: 10deg; background: #dcf5e9; color: #126950; }
-.dv { max-width: 48rem; margin-inline: auto; }
-.dv .journey-title { margin: 0 0 .65rem; }
-.dv .journey-title h1 { margin-top: 0; }
-#dv-menu { display: none; }
-@media (max-width: 44rem) {
-  #dv-menu { display: inline-flex; padding-inline: .5rem; }
-  #dv-menu ~ .language-tools .wb-button { padding-inline: .3rem; }
-  #dv-menu[aria-expanded=false] + nav { display: none; }
-  #dv-menu + nav { flex-basis: 100%; }
-  .journey-header:has(#dv-menu) { margin-bottom: .5rem; }
-  .journey-paper:has(.dv) { padding-top: .5rem; }
-}
-.dv-shortcuts, #dv-activities, #dv-settings {
+#dv-activities, #dv-settings {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .25rem .6rem;
 }
-.dv-shortcuts .wb-button { padding-inline: .35rem; }
 #dv-activities, #dv-settings { width: 100%; text-align: left; }
 #dv-activities {
   background: #edf0fc;
@@ -143,7 +100,6 @@
 .dv-work p { margin-top: .1rem; }
 .dv-line { padding-top: .6rem; margin-top: .6rem; border-top: 1px solid var(--rule); }
 @media (max-width: 35rem) {
-  .dv-entry .dv-icon { display: none; }
   .dv-task .dv-actions .wb-button { flex: 1 1 7rem; }
   .dv-rule { display: grid; gap: .2rem; }
 }

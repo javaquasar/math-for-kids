@@ -1,5 +1,5 @@
-import { activeLab, type LabBook } from "./divisibility-lab-book";
-import { activeRounds, startBook, type Book } from "./divisibility-rounds";
+import { activeLab, type LabBook } from "./divisibility-lab-state";
+import { activeRounds, startBook, type Book } from "./divisibility-practice-state";
 import type { MixedBook } from "./divisibility-mixed-book";
 
 export const views = ["practice", "combine", "build", "reason", "mixed", "groups", "solutions", "stories"] as const;

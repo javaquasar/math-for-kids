@@ -1,17 +1,18 @@
+import { navigationLabels } from "./divisibility-navigation-copy";
 import type { Locale } from "./publication";
 
 const editions = { en: 0, uk: 1, ru: 2 };
 const words = {
-  stories: ["Story problems", "Сюжетні задачі", "Сюжетные задачи"],
-  solutions: ["All solutions", "Усі розв’язки", "Все решения"],
-  groups: ["Full groups", "Повні групи", "Полные группы"],
-  mixed: ["Mixed practice", "Змішане тренування", "Смешанная тренировка"],
-  reason: ["Reasoning", "Міркуй", "Рассуждай"],
-  practice: ["Practice", "Тренування", "Тренировка"],
-  combine: ["Combine tests", "Поєднай ознаки", "Объедини признаки"],
-  build: ["Build a number", "Склади число", "Составь число"],
-  menu: ["Menu", "Меню", "Меню"],
-  jump: ["To the task", "До завдання", "К заданию"],
+  stories: navigationLabels.stories,
+  solutions: navigationLabels.solutions,
+  groups: navigationLabels.groups,
+  mixed: navigationLabels.mixed,
+  reason: navigationLabels.reason,
+  practice: navigationLabels.practice,
+  combine: navigationLabels.combine,
+  build: navigationLabels.build,
+  menu: navigationLabels.menu,
+  jump: navigationLabels.jump,
   change: ["Change", "Змінити", "Изменить"],
   settings: ["Set up your round", "Налаштуй тренування", "Настрой тренировку"],
   cancel: ["Cancel", "Скасувати", "Отмена"],

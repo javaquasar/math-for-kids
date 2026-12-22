@@ -1,3 +1,4 @@
+import { navigationLabels } from "./divisibility-navigation-copy";
 import type { Locale } from "./publication";
 
 import { generateExercise } from "./divisibility";
@@ -12,12 +13,12 @@ export const beadTrays = { count: 4, each: 5 } as const;
 
 const editions = { en: 0, uk: 1, ru: 2 };
 const words = {
-  digits: ["The test for 3", "Ознака подільності на 3", "Признак делимости на 3"],
-  arrays: ["Two conditions", "Дві умови", "Два условия"],
-  sharing: ["Making full groups", "Складаємо повні групи", "Собираем полные группы"],
-  resume: ["Continue", "Продовжити", "Продолжить"],
-  open: ["Open workbook", "Відкрити тренажер", "Открыть тренажёр"],
-  routes: ["Try a short path", "Спробуй короткий маршрут", "Попробуй короткий маршрут"],
+  digits: navigationLabels.digits,
+  arrays: navigationLabels.arrays,
+  sharing: navigationLabels.sharing,
+  resume: navigationLabels.resume,
+  open: navigationLabels.open,
+  routes: navigationLabels.routes,
   intro: ["Explore", "Досліди", "Исследуй"],
   practice: ["Find the digits", "Знайди цифри", "Найди цифры"],
   mixed: ["Pick the tests", "Вибери ознаки", "Выбери признаки"],

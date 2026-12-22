@@ -1,4 +1,6 @@
-import { Divisibility, DivisibilityLink, divisibilityPath } from "../divisibility";
+import { DivisibilityPage } from "../divisibility-page";
+import { DivisibilityLink } from "../divisibility-entry";
+import { divisibilityPath } from "../divisibility-route";
 import { LessonContrast } from "../lesson-contrast";
 import { MyProgress } from "../my-progress";
 import { SkillReturn } from "../progress-links";
@@ -21,7 +23,7 @@ import { Reference, VisibleWords } from "../reference";
 import { normalized, PageLink, Settings, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
 import { Button } from "../ui";
-import { labWording } from "../content/divisibility-lab-copy";
+import { trainerWords } from "../content/divisibility-navigation-copy";
 
 const icons = {
   progress: "M5 19v-5m7 5V9m7 10V4",
@@ -295,7 +297,7 @@ function WorkbookNav({ compact, children }: { compact: boolean; children: ReactN
   return <>
     {compact && <Button variant="secondary" id="dv-menu" ref={trigger}
       aria-expanded={expanded} aria-controls="workbook-nav" onClick={() => setExpanded(!expanded)}>
-      {labWording(locale)("menu")}
+      {trainerWords(locale)("menu")}
     </Button>}
     <nav id="workbook-nav" aria-label={t("Workbook")} onKeyDown={event => {
       if (event.key === "Escape" && expanded) {
@@ -383,7 +385,7 @@ export default function WorkbookPage() {
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
-        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <Divisibility /> : garden ? <ProblemArea path={path} /> : <>
+        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
           <PageLink id="back" className="journey-back" to={screen.parent} back>

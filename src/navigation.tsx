@@ -5,14 +5,18 @@ import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Link, useLocation, useNavigate, useNavigationType } from "react-router";
 import { MotionSettings } from "./ui";
 
+import { divisibilityPath } from "./divisibility-route";
+
 type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean; scope: string | null };
 type SessionState = {
   still: boolean;
   setStill: (value: boolean) => void;
   remember: (point: ReturnPoint) => void;
   canReturn: (key: string, path: string) => boolean;
+  storeReturnForReload: (key: unknown, origin: unknown) => void;
 };
 const Session = createContext<SessionState | null>(null);
+const trainerReturnKey = "math-for-kids.trainer-return";
 
 function returnScope() {
   return document.querySelector<HTMLElement>("main [data-return-scope]")?.dataset.returnScope ?? null;
@@ -46,6 +50,22 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   const history = useRef(new Map<string, ReturnPoint>());
   const location = useLocation();
   const action = useNavigationType();
+  useLayoutEffect(() => {
+    if (normalized(location.pathname) !== divisibilityPath) return;
+    try {
+      const raw = sessionStorage.getItem(trainerReturnKey);
+      if (!raw) return;
+      sessionStorage.removeItem(trainerReturnKey);
+      const entry = JSON.parse(raw) as { key?: string; point?: ReturnPoint };
+      if (typeof entry.key === "string" && entry.key === location.state?.key &&
+          entry.point?.path === location.state?.origin && typeof entry.point?.id === "string" &&
+          Number.isFinite(entry.point.top)) {
+        history.current.set(entry.key, entry.point);
+      }
+    } catch {
+      // Back still has its ordinary origin link when session storage is disabled.
+    }
+  }, [location.pathname, location.state]);
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
@@ -93,14 +113,16 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
-    if (location.state?.resume && path.startsWith("/learn/")) {
+    const saved = action === "POP" && history.current.get(location.key);
+    const returning = saved && saved.path === path;
+    const trainerReturn = returning && (path === "/practice" || path.startsWith("/learn/")) &&
+      (saved.id === "divisibility-link" || saved.id.startsWith("dv-path-"));
+    if (!trainerReturn && location.state?.resume && path.startsWith("/learn/")) {
       const top = location.state.top;
       if (heading) heading.focus({ preventScroll: true });
       if (typeof top === "number") window.scrollTo({ top, behavior: "instant" });
       return;
     }
-    const saved = action === "POP" && history.current.get(location.key);
-    const returning = saved && saved.path === path;
     if (returning && saved.scope === returnScope()) {
       const rule = document.querySelector<HTMLDetailsElement>(".study-note");
       if (rule instanceof HTMLDetailsElement) rule.open = saved.ruleOpen;
@@ -112,6 +134,26 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     }
     window.scrollTo({ top: 0, behavior: "instant" });
     if (heading && (returning || (path !== "/" && location.key !== "default"))) restoreFocus(heading);
+    // The practice catalogue and lesson notes can fetch after a document retry.
+    // Wait for the originating link only while focus stays where it landed.
+    if (trainerReturn) {
+      const paper = document.querySelector("main");
+      if (!paper) return;
+      const fallback = document.activeElement;
+      const observer = new MutationObserver(() => {
+        if (document.activeElement !== fallback) {
+          observer.disconnect();
+          return;
+        }
+        const target = document.getElementById(saved.id);
+        if (!target) return;
+        window.scrollTo({ top: saved.top, behavior: "instant" });
+        restoreFocus(target);
+        observer.disconnect();
+      });
+      observer.observe(paper, { childList: true, subtree: true });
+      return () => observer.disconnect();
+    }
   }, [location.key, location.pathname, location.state, action]);
 
   return (
@@ -119,10 +161,29 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
       still, setStill,
       remember: point => history.current.set(location.key, point),
       canReturn: (key, path) => history.current.get(key)?.path === path,
+      storeReturnForReload: (key, origin) => {
+        if (typeof key !== "string") return;
+        const point = history.current.get(key);
+        if (!point || point.path !== origin) return;
+        try {
+          sessionStorage.setItem(trainerReturnKey, JSON.stringify({ key, point }));
+        } catch {
+          // A storage restriction should not block an explicit retry.
+        }
+      },
     }}>
       <div data-still={still}>{children}</div>
     </Session.Provider>
   );
+}
+
+export function useReloadWithReturn() {
+  const session = useContext(Session);
+  const { state } = useLocation();
+  return () => {
+    session?.storeReturnForReload(state?.key, state?.origin);
+    window.location.reload();
+  };
 }
 
 export function useStill() {

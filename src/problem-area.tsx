@@ -1,4 +1,4 @@
-import { DivisibilityLink } from "./divisibility";
+import { DivisibilityLink } from "./divisibility-entry";
 import { useLayoutEffect } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSummary } from "./content/problem-schema";
 import { findProblems, selectChallenge, type ProblemFilters } from "./learning/problems";

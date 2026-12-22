@@ -9,7 +9,8 @@ import { groupWording } from "./content/divisibility-groups-copy";
 import { gradeGroups, type GroupGrade, type GroupInput } from "./learning/divisibility-groups";
 import { blankGroups, groupRounds, type GroupDraft } from "./learning/divisibility-groups-book";
 import { groupFacts } from "./math/divisibility-groups";
-import { canReapplyGroupEdit, groupsKey, guidedGroupsKey, type GroupEdit } from "./divisibility-groups-recovery";
+import { canReapplyGroupEdit, groupsKey, guidedGroupsKey, resolveGroupField } from "./divisibility-groups-recovery";
+import type { GroupEdit } from "./learning/divisibility-group-edits";
 import "./divisibility-recovery.css";
 
 const fields = ["loose", "remove", "add"] as const;
@@ -117,7 +118,7 @@ export function FullGroups({ guided = false }: { guided?: boolean }) {
         onChange={event => {
           focus.current = null;
           editedField.current = event.currentTarget;
-          learner.editGroupField({ field: key, value: event.currentTarget.value, caseId, locale });
+          learner.editGroupField({ field: key, value: event.currentTarget.value, caseId, locale }, resolveGroupField);
         }} />
     </div>;
   }
@@ -154,7 +155,7 @@ export function FullGroups({ guided = false }: { guided?: boolean }) {
             <div className="gp-recovery-actions">
               {eligible && <Button variant="secondary" data-reapply-field={edit.field} onClick={() => {
                 focusQuestion();
-                void learner.reapplyGroupEdit(edit, stay);
+                void learner.reapplyGroupEdit(edit, stay, resolveGroupField);
               }}>{text("reapply")}</Button>}
               <Button variant="quiet" data-discard-field={edit.field} onClick={() => {
                 focusQuestion();
