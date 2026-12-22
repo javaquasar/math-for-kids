@@ -22,6 +22,7 @@ The [worked learner journey](learning-architecture.md#worked-learner-journey) is
 ## Pilot boundaries
 
 - The first topic is **Divisibility and remainders**. The [pilot inventory](learning-architecture.md#pilot-inventory) covers three lessons, ten meanings, five rules, three models and fifteen cards. Count each semantic item once across language variants.
+- The owner approved [Math puzzles](implementation-plan.md#math-workshop) for free practice in counting, logic and geometry. These activities leave the 15 assessed skills and their scheduled reviews unchanged.
 - A session uses Ukrainian, Russian or English throughout. Keep recognition and recall histories specific to the selected language. Share mathematical evidence only across reviewed equivalent cases.
 - Support independent use on a narrow phone, a tablet and a keyboard. Preserve meaning without animation, dragging, color or sound. Use the [workbook design](design-system.md#visual-foundations).
 - Keep progress local to the current browser profile. Explain that another device will not automatically have the same history. Accounts, a server, synchronization, offline installation and remote analytics are outside the pilot.
@@ -33,4 +34,4 @@ Observe the first action before coaching. Ask the child to find help, explain a 
 
 Treat a leaked answer, a misleading mathematical picture, lost work on a supported return path or a language change that alters credit as a release issue. Investigate repeated hesitation even when the final answer is correct. Use the [Stage 8 observation guide](progress-and-motivation.md#pilot-observation) alongside the [quality plan](quality-assurance.md#pilot-review) to record and retest a finding. Ask children what an achievement represents and whether they still feel comfortable using a hint.
 
-Before adding another topic, review the evidence for comprehension, recall, transfer and independent navigation. Record which decisions worked, which need revision and which remain untested. Completion counts alone cannot establish that the learner understood the rule.
+Before adding another assessed topic, review the evidence for comprehension, recall, transfer and independent navigation. Record which decisions worked, which need revision and which remain untested. Completion counts alone cannot establish that the learner understood the rule.

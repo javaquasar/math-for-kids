@@ -4,6 +4,9 @@ import { useLanguage } from "./language";
 import { Button } from "./ui";
 
 type Props = {
+  idPrefix?: string;
+  questionId?: string;
+  workedHeading?: "h3" | "h4";
   result: string | null;
   feedback: ReactNode;
   done: boolean;
@@ -20,34 +23,36 @@ type Props = {
 export function WorkshopResponse(props: Props) {
   const { locale } = useLanguage();
   const words = workshopWords(locale);
+  const id = (part: string) => (props.idPrefix ?? "dw") + "-" + part;
+  const WorkedHeading = props.workedHeading ?? "h4";
   const feedback = useRef<HTMLDivElement>(null);
   const worked = useRef<HTMLHeadingElement>(null);
   return <>
-    <div id="dw-feedback" ref={feedback} data-result={props.result ?? undefined}
+    <div id={id("feedback")} ref={feedback} data-result={props.result ?? undefined}
       className={props.result ? (props.done ? "dv-ok" : "dv-retry") : undefined}
       tabIndex={-1} role="status">{props.feedback}</div>
     <div className="dw-actions">
-      {!props.done && <Button id="dw-check" onClick={() => {
+      {!props.done && <Button id={id("check")} onClick={() => {
         props.onCheck();
         requestAnimationFrame(() => feedback.current?.focus());
       }}>{words.check}</Button>}
-      {(props.done || props.result) && <Button id="dw-retry" variant={props.done ? "primary" : "secondary"}
+      {(props.done || props.result) && <Button id={id("retry")} variant={props.done ? "primary" : "secondary"}
         onClick={() => {
           props.onRetry();
-          document.getElementById("dw-question")?.focus();
+          document.getElementById(props.questionId ?? "dw-question")?.focus();
         }}>{words.retry}</Button>}
       {!props.done && <>
-        <Button id="dw-hint" variant="secondary" aria-expanded={props.hintOpen} aria-controls="dw-hint-text"
+        <Button id={id("hint")} variant="secondary" aria-expanded={props.hintOpen} aria-controls={id("hint-text")}
           onClick={props.onHint}>{props.hintOpen ? words.hideHint : words.hint}</Button>
-        <Button id="dw-show" variant="quiet" onClick={() => {
+        <Button id={id("show")} variant="quiet" onClick={() => {
           props.onReveal();
           requestAnimationFrame(() => worked.current?.focus());
         }}>{words.show}</Button>
       </>}
     </div>
-    <p id="dw-hint-text" className="dw-hint" hidden={!props.hintOpen || props.done}>{props.hint}</p>
-    {props.done && <div id="dw-worked" className="dw-worked">
-      <h4 tabIndex={-1} ref={worked}>{props.workedTitle}</h4>
+    <p id={id("hint-text")} className="dw-hint" hidden={!props.hintOpen || props.done}>{props.hint}</p>
+    {props.done && <div id={id("worked")} className="dw-worked">
+      <WorkedHeading tabIndex={-1} ref={worked}>{props.workedTitle}</WorkedHeading>
       {props.children}
     </div>}
   </>;

@@ -376,6 +376,12 @@ D21 comparisons and D22 retrieval run inside the on-demand workbook. The Math En
 
 The [workshop](problem-practice.md#divisibility-workshop) shares the workbook route and its lazy loading boundary. Navigation selects the workshop independently of lesson paths. The topic chooser and puzzle controls read [practice drafts](data-model.md#workshop-drafts) without replacing the open workbook. A topic registers a localized label and a view. Its content records identify the cases, the Math Engine enumerates candidates or derives quantities, and the Learning Engine checks the proposed answers. Views render the results and forward edits. [Workshop checks](quality-assurance.md#workshop-checks) cover both entry points and the return to practice.
 
+### Math puzzles
+
+[Free puzzles](problem-practice.md#math-puzzles) have their own route under Practice. The client can load them on a direct visit without opening the divisibility workbook. Keep the route in the published inventory so a refresh works under the Pages prefix. Resolve each diagram, prompt and accessible label from the same case in the selected edition.
+
+The activity owns the controls and focus. The Math Engine derives legal arrangements and the Learning Engine checks the proposal and selects feedback. Localized content supplies the explanation. Save [puzzle drafts](data-model.md#math-puzzle-drafts) independently of both assessed work and the divisibility workshop. Keep [release checks](quality-assurance.md#math-puzzle-checks) separate from the pending learner observations.
+
 ### Optional problem package
 
 The [D23 design](divisibility-import-design.md) separates editorial references, owned figures, immutable problem revisions and catalogue placements. A candidate would have to resolve the entire selected graph and pass verification before delivery. The current build reads only approved pilot inputs. W15 requires separate authorization before any collection access or import.

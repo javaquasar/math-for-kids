@@ -30,7 +30,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) published [on-demand workbook loading](divisibility-delivery.md) at `eb43a3b`. See the [release checks](quality-assurance.md#d17-publication).
 
-[PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published D18–D23 at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The [six workshop activities](divisibility-development-plan.md#workbook-expansion) are implemented. Verify the release separately on [GitHub Pages](deployment.md#release-path). D30–D32 remain proposals.
+[PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published D18–D23 at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The [six workshop activities](divisibility-development-plan.md#workbook-expansion) are implemented. Verify the release separately on [GitHub Pages](deployment.md#release-path).
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
@@ -67,7 +67,17 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 
 [D24–D29](divisibility-development-plan.md#interaction-and-mathematical-checks) add 28 original puzzles to [free practice](problem-practice.md#divisibility-workshop). Four puzzles each cover independent digit gaps, number construction, logical consequences and grouping. Five explore sums and products. Seven combine conditions. Run the [workshop checks](quality-assurance.md#workshop-checks) with each edition. Preserve the 15 assessed skills and the existing review policy.
 
-[Future topics D30–D32](divisibility-development-plan.md#future-topics) cover combinations, logic grids and geometry. Implementation of those topics and any access to the external collection remain outside this sequence.
+## Math workshop
+
+The owner approved [D30–D32](divisibility-development-plan.md#math-workshop) as free practice. Open [Math puzzles](problem-practice.md#math-puzzles) from Practice at `/practice/puzzles/`. A separate route lets the learner leave a divisibility puzzle unfinished, work on a different topic and return to both drafts.
+
+| Step | Dependency | Acceptance |
+| --- | --- | --- |
+| D30 · Combinations and order | W04 direct entry, W10 languages, W11 saving and W12 Practice | Compare choosing two objects with assigning two roles. Find every valid pair. Restore a saved selection after reload. |
+| D31 · Logic grids | D30 navigation and per-case drafts | Revise a mark and explain a deduction. Check that the clues determine exactly one complete assignment. |
+| D32 · Geometry | D30 controls and drafts, integrated after D31 | Cut a figure, turn and place its pieces and check the whole target. Accept every legal construction, including one made entirely by keyboard. |
+
+Keep a separate commit and [verification record](quality-assurance.md#math-puzzle-checks) for each step. Supply at least four original cases per step, each in English, Ukrainian and Russian. Keep all 15 assessed skills and the review schedule unchanged. [M5 observations](m5-session-review.md), the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options) and [W15 import](implementation-roadmap.md#separate-collection-import) remain separate.
 
 ## Design backlog
 
@@ -129,7 +139,7 @@ Start with **Divisibility and remainders**. The first complete learning path sho
 | Interactive models | 3 models covering equal grouping, factor pairs, and divisibility patterns |
 | Review cards | 15 distinct cards covering all seven card types |
 
-Count each item once across Ukrainian, Russian, and English. A translated variant shares the original ID. Use newly authored material for the pilot. The original proposal covered 12–15 cards across divisibility and combinatorics. The current pilot concentrates 15 cards on one topic so the full learning and review cycle can be evaluated first. Combinatorics is the next candidate topic after the pilot review.
+Count each item once across Ukrainian, Russian, and English. A translated variant shares the original ID. Use newly authored material for the pilot. The original proposal covered 12–15 cards across divisibility and combinatorics. The current pilot concentrates 15 cards on one topic so the full learning and review cycle can be evaluated first. Combinatorics remains a candidate for an assessed topic after the pilot review.
 
 ## 1. Learning architecture
 

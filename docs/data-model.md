@@ -200,6 +200,12 @@ The [workshop](problem-practice.md#divisibility-workshop) uses the existing save
 
 Store numeric work, selections and the interaction phase. Keep a blank field distinct from zero and an intentional empty answer. Rebuild feedback and hints in the selected language. Only equivalent mathematics can share work across editions. Any language-specific response belongs to its own edition. These keys supply no evidence for assessments or scheduling.
 
+## Math puzzle drafts
+
+[Free puzzles](problem-practice.md#math-puzzles) use the saved practice store under `puzzles-v1`. Remember the current topic and each topic’s position by stable IDs. Store the editable work and disclosure state for each topic and case separately. An item in a pair retains its identity when its label changes language. Rebuild text and diagrams in the selected edition. Only share equivalent, language-independent choices across editions.
+
+Retry clears the active puzzle. A move to another puzzle, a language switch or an ordinary return must not reset an unfinished case. A change to the meaning of the solution requires a new case ID. These drafts have no attempt, due date, award or term evidence.
+
 ## Workbook explanations
 
 D13 keeps the existing round and exercise identities. When revealing **Find all digits**, save the learner’s selection in the optional `originalChoices` field of that draft. Keep the correct set in `choices` so earlier clients can still display the solution. A recorded empty list means no digits were selected. On an older revealed draft without `originalChoices`, the learner’s selection is unknown. Show the valid digits without attributing them to the learner. A correct check can use the submitted `choices` directly. Retry clears the comparison.

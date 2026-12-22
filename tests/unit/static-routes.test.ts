@@ -69,6 +69,7 @@ test("packages only approved files and detects any drift in the artifact", () =>
   expect(existsSync(join(output, "steps", "uk-C06-A-prompt.json"))).toBe(true);
   expect(existsSync(join(output, "steps", "reference-ru.json"))).toBe(true);
   expect(readFileSync(join(output, "reference", "term", "factor", "index.html"), "utf8")).toBe(shell);
+  expect(readFileSync(join(output, "practice", "puzzles", "index.html"), "utf8")).toBe(shell);
   expect(existsSync(join(output, "sharing.json"))).toBe(false);
   expect(existsSync(join(output, "client-build.sha256"))).toBe(false);
 

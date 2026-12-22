@@ -1,0 +1,44 @@
+.puzzles-topics, .puzzles-case-nav {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  margin-block: .65rem;
+}
+.puzzles-topics .wb-button[aria-pressed=true], .puzzles-mode .wb-button[aria-pressed=true] {
+  background: var(--puzzles-strong);
+  border-color: var(--puzzles-strong);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.puzzles-case-nav > p { margin: 0 auto 0 0; color: var(--workbook-muted); font-weight: 850; }
+.puzzles-case-count { white-space: nowrap; }
+.puzzles .wb-button { max-inline-size: 100%; min-inline-size: 44px; }
+.puzzles .wb-input { min-inline-size: 0; min-block-size: 44px; }
+.puzzle-activity {
+  --dw-line: var(--puzzles-line);
+  --dw-paper: var(--puzzles-light);
+  --dw-ink: var(--puzzles-ink);
+  --dw-strong: var(--puzzles-strong);
+}
+.puzzle-activity h2 { margin: 0; line-height: 1.2; font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.puzzle-activity :is(h2, h3, h4, [role=status]):focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+}
+.puzzle-activity [data-result]:is(.dv-ok, .dv-retry) {
+  padding: .65rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+}
+.puzzle-activity .dv-ok { color: #145844; background: #e2f5ea; }
+.puzzle-activity .dv-retry { color: #713e0e; background: #fff1d2; }
+@media (max-width: 24rem) {
+  .puzzles .puzzle-activity { padding-inline: 12px; }
+  .puzzle-activity :is(.dw-worked, .dw-answers, .dw-hint, [data-result]:is(.dv-ok, .dv-retry)) {
+    min-inline-size: 0;
+    padding-inline: 10px;
+  }
+  .puzzles .wb-button { padding-inline: 10px; }
+}
