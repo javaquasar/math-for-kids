@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { workshopWords } from "./content/divisibility-workshop";
 import { useLanguage } from "./language";
 import { Button } from "./ui";
@@ -28,14 +28,20 @@ export function WorkshopResponse(props: Props) {
   const WorkedHeading = props.workedHeading ?? "h4";
   const feedback = useRef<HTMLDivElement>(null);
   const worked = useRef<HTMLHeadingElement>(null);
+  const [focus, requestFocus] = useState<{ target: "feedback" | "worked"; from: Element | null } | null>(null);
+  useLayoutEffect(() => {
+    if (focus && (document.activeElement === focus.from || document.activeElement === document.body)) {
+      (focus.target === "feedback" ? feedback : worked).current?.focus();
+    }
+  }, [focus]);
   return <>
     <div id={id("feedback")} ref={feedback} data-result={props.result ?? undefined}
       className={props.result ? (props.done ? "dv-ok" : "dv-retry") : undefined}
       tabIndex={-1} role="status">{props.feedback}</div>
     <div className="dw-actions">
       {!props.done && <Button id={id("check")} onClick={() => {
+        requestFocus({ target: "feedback", from: document.activeElement });
         props.onCheck();
-        requestAnimationFrame(() => feedback.current?.focus());
       }}>{words.check}</Button>}
       {(props.done || props.result) && <Button id={id("retry")} variant={props.done ? "primary" : "secondary"}
         onClick={() => {
@@ -46,8 +52,8 @@ export function WorkshopResponse(props: Props) {
         <Button id={id("hint")} variant="secondary" aria-expanded={props.hintOpen} aria-controls={id("hint-text")}
           onClick={props.onHint}>{props.hintLabel ?? (props.hintOpen ? words.hideHint : words.hint)}</Button>
         <Button id={id("show")} variant="quiet" onClick={() => {
+          requestFocus({ target: "worked", from: document.activeElement });
           props.onReveal();
-          requestAnimationFrame(() => worked.current?.focus());
         }}>{words.show}</Button>
       </>}
     </div>

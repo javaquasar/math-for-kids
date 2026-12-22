@@ -1,8 +1,15 @@
 import { editions } from "../src/content/editions.ts";
+import { geometryCases } from "../src/content/puzzle-geometry.ts";
 import { logicGridCases } from "../src/content/puzzle-logic-grid.ts";
+import { findConstruction } from "../src/math/puzzle-geometry.ts";
 import { validateLogicGrid } from "../src/math/puzzle-logic-grid.ts";
 
 try {
+  for (const puzzle of geometryCases) {
+    if (!findConstruction(puzzle.source, puzzle.target)) {
+      throw new Error(puzzle.id + ": no valid construction");
+    }
+  }
   for (const puzzle of logicGridCases) {
     try {
       validateLogicGrid(puzzle);

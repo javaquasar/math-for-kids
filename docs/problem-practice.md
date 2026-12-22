@@ -257,6 +257,12 @@ Each row needs one match. Each column can be used once. Read the clues and mark 
 
 Check the full assignment against every clue. A complete set of positive matches is enough. You do not have to cross out every other cell. A failed check should identify a conflict and let you repair it. Use the worked explanation to trace the deductions.
 
+### D32 · Cut and rearrange
+
+Select the cells for the first piece. The remaining cells make the second piece. Cut along the boundary. Both pieces need at least one cell and each must stay connected along edges. Touching only at a corner is insufficient.
+
+Turn and place the pieces to cover the target. Select a target cell to preview a move. Place the piece or cancel the preview before checking. Each piece must keep its shape. Every target cell needs exactly one layer and no part of either piece can extend outside the outline. Two pieces can have the right total area and still overlap. Change a placement or go back to revise the cut. The worked answer shows one legal construction. Another exact cover is equally valid.
+
 ## Garden club practice
 
 **Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).

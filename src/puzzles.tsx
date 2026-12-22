@@ -3,12 +3,13 @@ import { useSaved } from "./learner";
 import { puzzlesWords } from "./content/puzzles-copy";
 import { PairsPuzzle } from "./puzzle-pairs";
 import { LogicGrid } from "./puzzle-logic-grid";
+import { GeometryPuzzles } from "./puzzle-geometry";
 import { puzzlesStorage } from "./puzzle-cases";
 import { Button } from "./ui";
 import "./divisibility-workshop.css";
 import "./puzzles.css";
 
-const topics = { combinations: PairsPuzzle, "logic-grid": LogicGrid };
+const topics = { combinations: PairsPuzzle, "logic-grid": LogicGrid, geometry: GeometryPuzzles };
 type Topic = keyof typeof topics;
 const topicIds = Object.keys(topics) as Topic[];
 

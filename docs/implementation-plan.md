@@ -69,7 +69,7 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 
 ## Math workshop
 
-The owner approved [D30–D32](divisibility-development-plan.md#math-workshop) as free practice. Open [Math puzzles](problem-practice.md#math-puzzles) from Practice at `/practice/puzzles/`. A separate route lets the learner leave a divisibility puzzle unfinished, work on a different topic and return to both drafts.
+[D30–D32](divisibility-development-plan.md#math-workshop) provide twelve original puzzles across three free practice topics. Open [Math puzzles](problem-practice.md#math-puzzles) from Practice at `/practice/puzzles/`. A separate route lets the learner leave a divisibility puzzle unfinished, work on a different topic and return to both drafts.
 
 | Step | Dependency | Acceptance |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ The owner approved [D30–D32](divisibility-development-plan.md#math-workshop) a
 | D31 · Logic grids | D30 navigation and per-case drafts | Revise a mark and explain a deduction. Check that the clues determine exactly one complete assignment. |
 | D32 · Geometry | D30 controls and drafts, integrated after D31 | Cut a figure, turn and place its pieces and check the whole target. Accept every legal construction, including one made entirely by keyboard. |
 
-Keep a separate commit and [verification record](quality-assurance.md#math-puzzle-checks) for each step. Supply at least four original cases per step, each in English, Ukrainian and Russian. Keep all 15 assessed skills and the review schedule unchanged. [M5 observations](m5-session-review.md), the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options) and [W15 import](implementation-roadmap.md#separate-collection-import) remain separate.
+Each step has a separate commit and [verification record](quality-assurance.md#math-puzzle-checks). Each topic has four cases, each in English, Ukrainian and Russian. Keep all 15 assessed skills and the review schedule unchanged. [M5 observations](m5-session-review.md), the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options) and [W15 import](implementation-roadmap.md#separate-collection-import) remain separate.
 
 ## Design backlog
 
