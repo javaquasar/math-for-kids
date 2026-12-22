@@ -623,6 +623,26 @@ Use the [workbook plan](divisibility-development-plan.md) and an independent ari
 - **D28** Compare each intermediate and final value against direct arithmetic. Enumerate all permitted missing values in the product cases. Distinguish an empty set from a set containing zero and reject an incomplete set.
 - **D29** Enumerate the stated positive domain, including both endpoints. Check each candidate against both conditions. Include 1 when valid. Distinguish all matches from an interval minimum or maximum. Verify equal offsets, different offsets and an impossible pairing.
 
+### Math puzzle checks
+
+Use the [D30–D32 plan](divisibility-development-plan.md#math-workshop) and [practice contract](problem-practice.md#math-puzzles). Verify a direct visit, a refresh under the project prefix and a return to the Practice entry. Exercise the keyboard and touch controls in English, Ukrainian and Russian. Check 44 px targets, focus, non-color cues, narrow layouts and 200% text. Inspect each initial diagram and its accessible equivalent for premature answers. Check a hint, a mistaken attempt, a correction, the worked answer and retry.
+
+Save a partial answer and change language in all six directions. Verify the same mathematical work with newly localized labels. Switch cases, reload and return to the draft. Check that existing practice, the 15 assessed skills, submitted attempts, queued reviews, language-specific terms and awards remain intact. Distinguish Chromium emulation from physical devices and assistive technology.
+
+- **D30** Enumerate distinct assignments independently. Compare each unordered pair with both role assignments. Try a repeated item, an exact duplicate, a reversed duplicate, an incomplete list and a complete list in a different order. Check that swapping changes the result only when the roles differ.
+- **D31** Enumerate the permutations for each grid independently. Require a unique solution. Remove a decisive clue or add a contradiction to test ambiguous and impossible records. Exercise all three marks, two matches in one row or column, an incomplete grid, a complete assignment that violates a clue and the correct solution. Check that revising a mark preserves unrelated work.
+- **D32** Check both parts of the cut for edge connectivity, area and source coverage. Enumerate legal rotations and placements independently. Reject an empty piece, a disconnected selection, cells outside the outline, overlap and incomplete coverage. Accept alternate exact covers. Check that a preview cannot replace an explicit placement, even when either version would fit. Check a change of cut and recovery after a turn or a placement. Complete a construction by keyboard and again by touch. Compare every worked diagram with the cell sets used for checking.
+
+Check each step against its independent tests before the cumulative run.
+
+| Step | Mathematical evidence | Browser evidence |
+| --- | --- | --- |
+| D30 | [Unordered teams and ordered roles](../tests/unit/puzzles-d30.test.ts) | [Direct links, recovery, comparison and saved selections](../tests/e2e/puzzles-d30.spec.ts) |
+| D31 | [Unique matching, invalid clues and incomplete answers](../tests/unit/puzzles-d31.test.ts) | [Grid controls, corrections and deductions](../tests/e2e/puzzles-d31.spec.ts) |
+| D32 | [Cuts, rotations and exact coverage](../tests/unit/puzzles-d32.test.ts) | [Construction, correction and return](../tests/e2e/puzzles-d32.spec.ts) |
+
+Automated results describe the packaged client on the tested revision. Record the [hosted check](deployment.md#release-path) separately. Neither run establishes whether a child can transfer the idea to a new problem.
+
 ## Pilot review
 
 The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).

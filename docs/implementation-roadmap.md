@@ -100,6 +100,8 @@ Record the [review and recovery evidence](quality-assurance.md#review-and-recove
 
 ## Practice and Challenges
 
+The [D30–D32 extension](divisibility-development-plan.md#math-workshop) adds [Math puzzles](problem-practice.md#math-puzzles) to the Practice entry points. Use the same learner store and the [puzzle checks](quality-assurance.md#math-puzzle-checks). Keep this optional work independent of P01–P03, the 15 assessed skills and the collection import decision.
+
 W12 depends on the W11 learner store and review policy. [Garden club](problem-practice.md#garden-club-walkthrough) adds three original problems, each with cases A and B in Ukrainian, Russian and English. Practice, the full set and Challenges open the same problem IDs. Keep the route back to the caller separate from the answer draft and the evidence key.
 
 - **P01** uses two ordered figures and checks an exact count against `division.find-remainder`. Test a broken second figure and a trip to R2 with a draft.

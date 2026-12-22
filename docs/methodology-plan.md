@@ -117,11 +117,21 @@ Return to the original draft and let the learner decide what to change. Success 
 
 **D16 · Observe and decide.** No workbook observations are available yet. At the first visit, watch the learner start, try a familiar task and choose whether to use help. At the return, observe resuming saved work separately from choosing a method on an unseen case. Each D15 path has just one final situation. If possible, reserve it for the return. A retry or a translation repeats the same case. If prior exposure is uncertain, leave independent transfer open.
 
-Record the actual delay and support used on the private paper sheet. Distinguish navigation problems from mathematical errors and a skipped exercise from an unsuccessful attempt. Keep [D16 findings](divisibility-development-plan.md#d16-observe-and-decide) separate from [M5](m5-session-review.md), QA13 B and any decision to introduce another topic.
+Record the actual delay and support used on the private paper sheet. Distinguish navigation problems from mathematical errors and a skipped exercise from an unsuccessful attempt. Keep [D16 findings](divisibility-development-plan.md#d16-observe-and-decide) separate from [M5](m5-session-review.md), QA13 B and any decision to assess another topic.
+
+## Reasoning in free practice
+
+The owner approved [D30–D32](divisibility-development-plan.md#math-workshop) for optional practice. Use the puzzles to invite an explanation. The automatic check can verify the construction or selection. It cannot establish how the child reasoned.
+
+- **D30 · Combinations.** Swap the same two children. Ask what changes when one is captain and the other navigates. Ask how the learner knows the list includes every team or assignment before introducing counting notation.
+- **D31 · Logic grids.** Ask which clue rules out one cell and which choice that forces next. Clear a mark and let the learner rebuild the argument. A filled grid alone gives no evidence that the learner can explain a deduction.
+- **D32 · Geometry.** Ask what stays the same when a piece turns. Have the learner point to both a gap and an overlap in a failed arrangement and explain why counting squares alone missed the mistake.
+
+Keep these drafts and checks separate from the 15 assessed skills. A solved puzzle changes no review date and supplies no evidence for [M5](m5-session-review.md) or QA13 B.
 
 ## M6 · Future curriculum options
 
-**Separate decision after pilot review.** Reuse the interaction pattern before introducing another topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.
+**Separate decision after pilot review.** Review evidence of learning before adding an assessed topic. Choose one option and author original material with a clear objective. Do not put an unfamiliar response type into a scheduled round until its grading and recovery rules are reviewed.
 
 | Opportunity | Learner action | New requirement |
 | --- | --- | --- |

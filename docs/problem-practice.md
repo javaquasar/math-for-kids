@@ -241,6 +241,28 @@ Open the workshop from Practice or from the workbook activity chooser. Pick a pu
 
 Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.
 
+## Math puzzles
+
+Open **Math puzzles** from Practice or visit `/practice/puzzles/` directly. Use one language throughout the activity. Try an answer, ask for a hint and check the reasoning in the worked solution. Another try starts the current puzzle again. Moving on keeps the [saved work](data-model.md#math-puzzle-drafts) for a return. Results stay outside the assessed lessons and scheduled reviews.
+
+### D30 · Does order matter?
+
+Choose two different objects. With two separate jobs, swapping the objects changes who does what. With one team, swapping the same members gives the same team. Build the whole list and check for omissions. A duplicate cannot stand in for a missing answer.
+
+For example, three objects give six ways to assign two jobs. Each team appears twice among those six assignments, once in each order. Pair the opposite orders to see the three different teams. Then reason through another case before counting it.
+
+### D31 · Logic grids
+
+Each row needs one match. Each column can be used once. Read the clues and mark a possible match, rule it out or clear a mark. A blank cell means you have not decided. Keep your other marks when you change one cell. Look for a row or column with a single remaining choice.
+
+Check the full assignment against every clue. A complete set of positive matches is enough. You do not have to cross out every other cell. A failed check should identify a conflict and let you repair it. Use the worked explanation to trace the deductions.
+
+### D32 · Cut and rearrange
+
+Select the cells for the first piece. The remaining cells make the second piece. Cut along the boundary. Both pieces need at least one cell and each must stay connected along edges. Touching only at a corner is insufficient.
+
+Turn and place the pieces to cover the target. Select a target cell to preview a move. Place the piece or cancel the preview before checking. Each piece must keep its shape. Every target cell needs exactly one layer and no part of either piece can extend outside the outline. Two pieces can have the right total area and still overlap. Change a placement or go back to revise the cut. The worked answer shows one legal construction. Another exact cover is equally valid.
+
 ## Garden club practice
 
 **Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).

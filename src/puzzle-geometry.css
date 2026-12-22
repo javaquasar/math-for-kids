@@ -1,0 +1,201 @@
+.geometry-activity {
+  --geometry-line: #566580;
+  --geometry-ink: #25364f;
+  --geometry-paper: #f7f9ff;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.geometry-activity .dw-worked {
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: clamp(7px, 2.4vw, 14px);
+}
+
+.geometry-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  min-inline-size: 0;
+  align-items: start;
+}
+
+.geometry-panel {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  min-inline-size: 0;
+  gap: .55rem;
+  padding: clamp(6px, 2vw, 14px);
+  border: 1px solid var(--dw-line);
+  border-radius: .7rem;
+  color: var(--geometry-ink);
+  background: white;
+}
+
+.geometry-activity .geometry-panel :is(h3, h4) {
+  font-size: 1.08rem;
+  overflow-wrap: break-word;
+}
+
+.geometry-actions, .geometry-piece-tray {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  max-inline-size: 100%;
+}
+
+.geometry-activity .wb-button {
+  min-block-size: 44px;
+  overflow-wrap: anywhere;
+}
+
+.geometry-activity .geometry-actions [data-piece] {
+  border-color: var(--geometry-line);
+}
+
+.geometry-activity .geometry-actions [aria-pressed=true] {
+  border-color: var(--dw-strong);
+  color: white;
+  background: var(--dw-strong);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.geometry-activity .geometry-help {
+  font-size: .9rem;
+}
+
+.geometry-notice:not(:empty) {
+  padding: .3em .55em;
+  border-inline-start: 3px solid #8a5316;
+  color: #663b0b;
+  background: #fff3d4;
+  overflow-wrap: anywhere;
+}
+
+.geometry-notice:empty, .geometry-activity [role=status]:empty {
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.geometry-board {
+  --geometry-tile: 36px;
+  --geometry-axis: 20px;
+  --geometry-gap: 2px;
+  display: grid;
+  grid-template-columns: var(--geometry-axis) repeat(var(--geometry-columns), minmax(0, 1fr));
+  inline-size: min(100%, calc(var(--geometry-axis) + (var(--geometry-tile) + var(--geometry-gap)) * var(--geometry-columns)));
+  align-items: center;
+  gap: var(--geometry-gap);
+}
+
+.geometry-board[role=group] {
+  --geometry-tile: 44px;
+  grid-template-columns: var(--geometry-axis) repeat(var(--geometry-columns), var(--geometry-tile));
+}
+
+.geometry-board[data-small] {
+  --geometry-tile: 28px;
+  --geometry-axis: 0px;
+  grid-template-columns: repeat(var(--geometry-columns), minmax(0, 1fr));
+}
+
+.geometry-axis {
+  color: #475675;
+  font-size: .68rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.geometry-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0;
+  color: var(--geometry-ink);
+  font: inherit;
+  font-size: min(.9rem, 19px);
+  font-weight: 850;
+  line-height: 1;
+}
+
+button.geometry-cell {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.geometry-cell[data-inside=true] {
+  background: #e8edfb;
+  border-color: var(--geometry-line);
+}
+
+[data-board=target] .geometry-cell[data-inside=false] {
+  border-style: dotted;
+  border-color: #687087;
+  background: repeating-linear-gradient(135deg, #fff 0 4px, #edf0f7 4px 6px);
+}
+
+.geometry-cell[data-piece="1"] {
+  color: #253866;
+  background: #c8d8ff;
+  border-color: #304777;
+}
+
+.geometry-cell[data-piece="2"] {
+  color: #144e43;
+  background: #b6e3d6;
+  border-color: #246457;
+}
+
+.geometry-cell[data-overlap=true],
+[data-board=target] .geometry-cell[data-inside=false][data-piece] {
+  color: #752f18;
+  background: repeating-linear-gradient(135deg, #ffe8d0 0 5px, #f8d2b2 5px 8px);
+  border: 2px double #8c472e;
+}
+
+.geometry-cell[data-preview=true] {
+  outline: 2px dashed #34488a;
+  outline-offset: -4px;
+}
+
+.geometry-preview-marker, .geometry-anchor-marker {
+  position: absolute;
+  color: #253866;
+  font-size: .68em;
+  line-height: 1;
+}
+
+.geometry-preview-marker {
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  padding: 2px;
+  background: white;
+}
+
+.geometry-anchor-marker {
+  inset-block-end: 2px;
+  inset-inline-start: 3px;
+  font-size: 1em;
+}
+
+.geometry-cell:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.geometry-steps {
+  margin: 0;
+  padding-inline-start: 1.3em;
+}

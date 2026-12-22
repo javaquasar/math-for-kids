@@ -1,6 +1,8 @@
 import { DivisibilityPage } from "../divisibility-page";
 import { DivisibilityLink } from "../divisibility-entry";
 import { divisibilityPath } from "../divisibility-route";
+import { PuzzlesPage } from "../puzzles-page";
+import { puzzlesPath } from "../puzzles-route";
 import { LessonContrast } from "../lesson-contrast";
 import { MyProgress } from "../my-progress";
 import { SkillReturn } from "../progress-links";
@@ -316,7 +318,9 @@ export default function WorkbookPage() {
   const progress = path === "/progress" || path.startsWith("/progress/");
   const review = path === paths.review || path.startsWith("/review/");
   const problemRule = origin?.startsWith("/problems/") && path.startsWith("/reference/rule/");
-  const garden = path === divisibilityPath || path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
+  const puzzles = path === puzzlesPath;
+  const compact = path === divisibilityPath || puzzles;
+  const garden = puzzles || path === divisibilityPath || path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
     path.startsWith("/problems/") || problemRule;
   const challenge = path === "/challenges" || (path.startsWith("/problems/") && origin === "/challenges") ||
     (problemRule && location.state?.trail?.previous?.path === "/challenges");
@@ -372,7 +376,7 @@ export default function WorkbookPage() {
     <div className="journey">
       <header className="journey-header">
         <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
-        <WorkbookNav compact={path === divisibilityPath} key={path === divisibilityPath ? "trainer" : "site"}>
+        <WorkbookNav compact={compact} key={compact ? path : "site"}>
           <PageLink id="learn" to={paths.learn} aria-current={review || garden || progress ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
           <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
           <PageLink id="practice" to="/practice" aria-current={garden && !challenge ? "page" : undefined}>
@@ -385,7 +389,7 @@ export default function WorkbookPage() {
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
-        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : garden ? <ProblemArea path={path} /> : <>
+        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
           <PageLink id="back" className="journey-back" to={screen.parent} back>

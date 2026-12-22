@@ -20,7 +20,8 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
-| Practice · `/practice` | Open divisibility practice or filter problems by topic, set and pictures | Today |
+| Practice · `/practice` | Open math puzzles, start divisibility practice or filter problems by topic, set and pictures | Today |
+| [Math puzzles](problem-practice.md#math-puzzles) · `/practice/puzzles/` | Choose a topic and puzzle, try an answer, ask for a hint or inspect a worked solution. Restore saved work on reload. | Return to Practice. Restore the launch link when returning to the same catalogue visit. |
 | [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |

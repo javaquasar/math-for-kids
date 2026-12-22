@@ -1,0 +1,63 @@
+.puzzles {
+  --puzzles-ink: #3d2860;
+  --puzzles-line: #b6a4d5;
+  --puzzles-light: #faf6ff;
+  --puzzles-strong: #563981;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+}
+.journey a.puzzles-link, .puzzles-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding: clamp(.85rem, 3vw, 1.65rem);
+  border-radius: 1.15rem;
+}
+.journey a.puzzles-link {
+  min-block-size: 44px;
+  margin: 0 0 1.3rem;
+  color: #3d2860;
+  background: #f3ebff;
+  border: 1px solid #b6a4d5;
+}
+.puzzles-link strong { display: block; font-size: 1.18em; }
+.puzzles-link:hover strong { text-decoration: underline; }
+.puzzles-link > span:nth-child(2) { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.puzzles-hero {
+  justify-content: space-between;
+  margin-block: .4rem 1rem;
+  color: #fffaf3;
+  background: linear-gradient(115deg, #36224f, #604191);
+}
+.puzzles-hero > div { flex: 1 1 15rem; min-inline-size: 0; }
+.puzzles-hero h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2.2rem); line-height: 1.16; }
+.puzzles-hero h1:focus-visible { outline-color: #ffe193; }
+.puzzles-hero p { margin: .45rem 0 0; }
+.puzzles-mark { display: flex; padding: .2rem; }
+.puzzles-mark > b {
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  min-height: 1.58em;
+  border-radius: .32em;
+  border: 1px solid currentColor;
+  background: #eadeff;
+  color: #57317e;
+  rotate: -9deg;
+}
+.puzzles-mark > b:nth-child(2) { z-index: 1; background: #ffe6a4; color: #6b4407; rotate: 0deg; translate: 0 -.19em; }
+.puzzles-mark > b:last-child { background: #d7f0e2; color: #215745; rotate: 9deg; }
+.puzzles-load { margin-block: 1rem; }
+.puzzles-load [tabindex]:focus { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
+@media (max-width: 33rem) {
+  .puzzles-link .puzzles-mark, .puzzles-hero .puzzles-mark { display: none; }
+}
+@media (max-width: 24rem) {
+  .puzzles-hero { padding-inline: 12px; }
+  .puzzles-hero h1 { font-size: 1.15rem; }
+  .puzzles :is(h1, h2, h3, .wb-button) { hyphens: auto; }
+  .puzzles .journey-back { flex-wrap: nowrap; gap: 8px; }
+  .journey:has(.puzzles) .language-tools .wb-button { gap: 6px; padding-inline: 3px; }
+}

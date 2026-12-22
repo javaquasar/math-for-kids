@@ -1,3 +1,4 @@
+import { puzzlesPath } from "../puzzles-route.ts";
 import { progressRoutes } from "../progress-routes.ts";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -89,7 +90,7 @@ export function editions(root = "content") {
   const generatedMedia: Record<string, string> = {};
   const english = dictionary.parse(reviewed("interface-en.json"));
   const resources = {} as Record<Locale, Resource>;
-  const routes = new Set([...source.routes, "/reference", ...problemRoutes, ...progressRoutes]);
+  const routes = new Set([...source.routes, "/reference", ...problemRoutes, puzzlesPath, ...progressRoutes]);
   function defer(path: string, value: unknown) {
     const body = JSON.stringify(value);
     source.steps[path] = body;

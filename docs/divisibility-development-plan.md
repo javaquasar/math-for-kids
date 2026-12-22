@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. [PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published [D18–D23](#workbook-priorities) at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The next approved work is [D24–D29](#workbook-expansion). Physical-device checks, human editorial review and the D16 visits remain open.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. [PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published [D18–D23](#workbook-priorities) at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). [D24–D29](#workbook-expansion) cover divisibility. The owner has approved [D30–D32](#math-workshop) as separate free practice. Physical-device checks, human editorial review and the D16 visits remain open.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -231,13 +231,42 @@ D24 introduces the shared entry, case selection, answer, feedback and return con
 
 For each step record the revision, case, edition, expected and actual answers, browser dimensions, input method and evidence of return. Run the [local checks](deployment.md#local-commands) and inspect the packaged client. Retest any discrepancy before accepting the step. Keep physical-device, screen reader, editorial and learner observations separate from automated evidence. The [shared release gate](#shared-release-gate) applies throughout.
 
-### Future topics
+## Math workshop
 
-D30 would introduce combinations and the effect of order. D31 would let learners mark and revise possibilities in interactive logic grids. D32 would let them construct shapes and dissect and rearrange figures. These are future proposals only. Leave their implementation to a separate [curriculum decision](methodology-plan.md#m6--future-curriculum-options). Use only original material throughout. The [D23 design](#d23-future-import-architecture) grants no source access or import approval.
+The owner approved the three proposed topics for [Math puzzles](problem-practice.md#math-puzzles). Open this activity from Practice at `/practice/puzzles/`. Keep the [divisibility workshop](#workbook-expansion) on its existing route. Learners can choose any available topic without finishing an earlier one. The [M6 decision](methodology-plan.md#m6--future-curriculum-options) still governs adding assessed topics. The [D23 design](#d23-future-import-architecture) grants no collection access or import approval.
+
+Deliver D30, D31 and D32 in separate commits. D30 introduces the entry, topic and case selection, help, feedback and saved drafts. Integrate the next two topics in sequence because they share these controls and language records. Author at least four distinct cases per topic. Each case has one stable identity across English, Ukrainian and Russian. The examples below illustrate acceptance. Check the actual cases independently.
+
+### D30 Combinations and order
+
+Show a small set of distinct objects. Let the learner choose pairs and see which choices they have already made. Compare a team of two with a captain and a navigator chosen from the same three children. Swapping the children leaves the team unchanged and gives each a different job in the second task.
+
+With A, B and C, the teams are AB, AC and BC. The role assignments are AB, BA, AC, CA, BC and CB, with the captain first. Exclude AA, BB and CC in both tasks. Compare the complete set in any listing order. AB, BA and AC still miss team BC. A correct count alone cannot show that every pair is present.
+
+### D31 Logic grids
+
+Let the learner mark a match, rule it out or clear the cell. Keep the row, column and current mark identifiable without color. Allow corrections. Check one match per row and column and every stated clue. Explain the deduction that forces a match or rules one out. Independently enumerate assignments and reject authored cases with zero or multiple solutions.
+
+Three children each take a different kite marked with a star, moon or sun. A takes the star. B rules out the moon. Only the sun remains for B, leaving the moon for C. Swapping B and C still uses every kite once but breaks the second clue. Removing that clue leaves two solutions.
+
+### D32 Geometry
+
+Let the learner make a cut in a source figure, then select, turn and place the resulting pieces to construct a target. Check that the cut partitions the source and each piece keeps its shape under the permitted moves. Accept any arrangement that uses every piece exactly once and covers every target cell exactly once with no cells outside. A matching area alone is insufficient.
+
+Cut a two-by-two square down the middle into two upright dominoes. Turn both a quarter turn to build a single row of four cells. Either piece can go first. Covering cells 1–2 and 2–3 uses the right total area but overlaps at 2 and leaves 4 empty. Reject that arrangement and allow a correction. Provide keyboard and tap controls for every operation, including cutting and rotating, without requiring a drag.
+
+### Checks for all three topics
+
+Use the [Math puzzle checks](quality-assurance.md#math-puzzle-checks) and the [shared release gate](#shared-release-gate) at each step.
+
+- **QA03, QA05, QA07.** Derive legal pairs, assignments and placements in the Math Engine. Check the proposed response in the Learning Engine. Explain the failed condition, keep the work editable and reserve the worked solution for success or deliberate reveal.
+- **QA04, QA06, QA11.** Check direct entry under the project prefix, return focus and reload after saving. Isolate drafts by stable topic and case IDs. Restore selections, marks and pieces by semantic identity, independent of translated labels and display order. Visit another case, change language and return. Preserve the mathematical work and the existing workbook and lesson drafts.
+- **QA02, QA08, QA09.** Test each edition and all six switch directions. Use only the selected language for instructions, clues, diagrams, accessible names, feedback and solutions. Check visible keyboard focus, touch targets of at least 44 × 44 CSS pixels and usable controls at 320 CSS pixels with 200% text. Keep every operation available without motion or color.
+- **QA10, QA11, QA13 A.** Compare a synthetic profile before and after a mistake, correction, reveal, retry and return. Leave the 15 assessed skills, attempts, dates, term queues, review round and awards unchanged. Record the revision, case, language, input method, viewport, expected and actual outcome and restored draft.
 
 ## Shared release gate
 
-1. The architect maps the slice to the [workbook contract](problem-practice.md#divisibility-practice), [QA matrix](quality-assurance.md#verification-matrix) and data model. The developer implements only the authorized slice. The tester derives independent expected results. The reviewer checks the same tree and records unresolved risks.
+1. The architect maps the slice to the relevant [workbook](problem-practice.md#divisibility-practice) or [Math puzzles](problem-practice.md#math-puzzles) contract, [QA matrix](quality-assurance.md#verification-matrix) and data model. The developer implements only the authorized slice. The tester derives independent expected results. The reviewer checks the same tree and records unresolved risks.
 2. Keep the Math Engine responsible for calculations, the Learning Engine responsible for decisions and reviewed content responsible for teaching language. Verify Ukrainian, Russian and English separately across controls, explanations, diagrams and speech. Do not mix languages or add translation drills.
 3. Compare the 15 assessed skills, attempts, due dates, achievements and term queues before and after free practice. They must be unchanged. Preserve published identities. Use only newly authored material. [Collection import](implementation-roadmap.md#separate-collection-import) requires separate authorization.
 4. For implementation run [local verification](deployment.md#local-commands), inspect the packaged client and record remaining physical device, screen reader and editorial checks. For an authorized release, report pull request checks, main verification, deployed SHA and hosted smoke separately.
