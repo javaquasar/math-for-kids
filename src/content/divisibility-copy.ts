@@ -46,7 +46,7 @@ const words = {
   allQ: ["Find every digit that makes this number divisible by #.", "Знайди всі цифри, з якими число ділиться на #.", "Найди все цифры, с которыми число делится на #."],
   same: ["Use the same digit in both gaps.", "В обидва віконця став ту саму цифру.", "В оба окошка ставь одну и ту же цифру."],
   leading: ["The first digit cannot be zero.", "Перша цифра не може бути нулем.", "Первая цифра не может быть нулём."],
-  addQ: ["What is the least you can add to make this number divisible by #?", "Скільки найменше треба додати, щоб число ділилося на #?", "Сколько нужно прибавить, чтобы число делилось на #? Найди наименьшее число."],
+  addQ: ["What is the smallest amount you can add to make this number divisible by #?", "Скільки щонайменше треба додати, щоб число ділилося на #?", "Сколько нужно прибавить как минимум, чтобы число делилось на #?"],
   zero: ["If it already works, enter 0.", "Якщо вже ділиться, введи 0.", "Если уже делится, введи 0."],
   gap: ["blank", "віконце", "окошко"],
   both: ["Every test must pass.", "Мають виконуватись усі умови.", "Должны выполняться все условия."],

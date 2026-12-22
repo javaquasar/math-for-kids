@@ -132,7 +132,7 @@ Address reliability, wording and access before extending the teaching tools. D16
 | --- | --- | --- |
 | Published | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
 | Audited | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
-| Next | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
+| Reviewed in code | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
 | Next | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
 | Later | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
 | Later | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
@@ -161,6 +161,8 @@ The [audit record](divisibility-generators.md) gives the sampled seeds, boundary
 - Replay legacy and current versions, swaps and seed wrap. Compare both saved rounds. Confirm the same answers after reload. Report uncovered combinations explicitly. Resolve or flag every mismatch before relying on an affected case for teaching.
 
 ### D19 Editorial review
+
+See the [three edition reviews](divisibility-editorial.md), including the correction to the D3 intersection, all six switch directions and outstanding fluent-speaker checks.
 
 **Deliverable (QA03, QA09).** Keep an [editorial review](language-selection.md#editorial-review) for English, Ukrainian and Russian separately. Review each activity, explanation, path and transfer case from prompt through retry, including hints, spoken mathematics, diagrams, errors and return controls. Check the meaning of “all”, “either layout” and “smallest change” against the same worked arithmetic. Check inflections around zero, one and several objects.
 

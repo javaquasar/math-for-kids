@@ -4,7 +4,7 @@ const editions = { en: 0, uk: 1, ru: 2 };
 const words = {
   ending: ["Check the ending #", "Перевір закінчення #", "Проверь окончание #"],
   review: ["How each test works", "Як працює кожна ознака", "Как работает каждый признак"],
-  pick: ["Choose every number that divides the number on the cards evenly.", "На що ділиться це число? Вибери всі варіанти.", "На что делится это число? Выбери все варианты."],
+  pick: ["Choose all the numbers in the list that divide the number on the cards exactly.", "Вибери зі списку всі числа, на які ділиться число з карток.", "Выбери из списка все числа, на которые делится число на карточках."],
   explain: ["Choose a rule", "Вибрати правило", "Выбрать правило"],
   question: ["Which rule always tells you whether a number is divisible by #?", "Яке правило завжди допоможе визначити, чи ділиться число на #?", "Какое правило всегда позволяет определить, делится ли число на #?"],
   edit: ["Change my choices", "Змінити вибір", "Изменить выбор"],
