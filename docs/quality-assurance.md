@@ -621,6 +621,7 @@ Use the [workbook plan](divisibility-development-plan.md) and an independent ari
 - **D26** Check both the premise and the conclusion on each proposed example. A number outside the premise proves nothing. A single supporting example cannot justify a universal claim. Match the explanation to a general argument or a valid counterexample.
 - **D27** Verify the grouping picture independently against the total, group size and number outside the groups. Check reconstruction, the boundary at one full group and the closest changes in both directions. For an exact division, check whether any change is needed.
 - **D28** Compare each intermediate and final value against direct arithmetic. Enumerate all permitted missing values in the product cases. Distinguish an empty set from a set containing zero and reject an incomplete set.
+- **D29** Enumerate the stated positive domain, including both endpoints. Check each candidate against both conditions. Include 1 when valid. Distinguish all matches from an interval minimum or maximum. Verify equal offsets, different offsets and an impossible pairing.
 
 ## Pilot review
 

@@ -20,6 +20,7 @@ const workshop = {
     d26: "Always or sometimes?",
     d27: "Packing trays",
     d28: "Add and multiply",
+    d29: "Two conditions",
   },
   uk: {
     title: "Майстерня подільності",
@@ -40,6 +41,7 @@ const workshop = {
     d26: "Завжди чи іноді?",
     d27: "Фішки в лотках",
     d28: "Додавання й множення",
+    d29: "Дві умови",
   },
   ru: {
     title: "Мастерская делимости",
@@ -60,6 +62,7 @@ const workshop = {
     d26: "Всегда или иногда?",
     d27: "Фишки в лотках",
     d28: "Сложение и умножение",
+    d29: "Два условия",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

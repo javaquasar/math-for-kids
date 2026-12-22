@@ -30,7 +30,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) published [on-demand workbook loading](divisibility-delivery.md) at `eb43a3b`. See the [release checks](quality-assurance.md#d17-publication).
 
-[PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published D18–D23 at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The [next six workbook activities](divisibility-development-plan.md#workbook-expansion) are approved for sequential implementation. D30–D32 remain proposals.
+[PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published D18–D23 at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The [six workshop activities](divisibility-development-plan.md#workbook-expansion) are implemented. Verify the release separately on [GitHub Pages](deployment.md#release-path). D30–D32 remain proposals.
 
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
@@ -63,9 +63,9 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 | Teaching | [D21 · Interactive visual library](problem-practice.md#d21--compare-examples), [D22 · Recall rules and formulas](problem-practice.md#d22--retrieve-and-apply) | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
 | Design only | [D23 · Future import architecture](divisibility-import-design.md) | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
 
-### Next workbook activities
+### Divisibility workshop
 
-Implement [D24–D29 in order](divisibility-development-plan.md#interaction-and-mathematical-checks). Begin with independent digit gaps, then add a number constructor, logical consequences and counterexamples, interactive division, remainders of sums and products, and problems with several conditions. Reuse the same free practice area from Practice and the workbook activity dialog. Apply the [design and QA checks](divisibility-development-plan.md#shared-design-and-verification) at each step. Preserve the 15 assessed skills and the existing review policy.
+[D24–D29](divisibility-development-plan.md#interaction-and-mathematical-checks) add 28 original puzzles to [free practice](problem-practice.md#divisibility-workshop). Four puzzles each cover independent digit gaps, number construction, logical consequences and grouping. Five explore sums and products. Seven combine conditions. Run the [workshop checks](quality-assurance.md#workshop-checks) with each edition. Preserve the 15 assessed skills and the existing review policy.
 
 [Future topics D30–D32](divisibility-development-plan.md#future-topics) cover combinations, logic grids and geometry. Implementation of those topics and any access to the external collection remain outside this sequence.
 

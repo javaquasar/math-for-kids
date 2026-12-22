@@ -235,6 +235,7 @@ Open the workshop from Practice or from the workbook activity chooser. Pick a pu
 - **D26 · Always or sometimes.** Decide whether every positive whole number satisfying the starting conditions also passes the last test. For a universal claim, select an explanation that works for every such number. For a claim with exceptions, provide a number that passes all the starting tests and fails the last one. Compare a counterexample with a number that passes all tests.
 - **D27 · Grouping.** Pack objects into equal trays. Decide how many full trays fit and how many objects stay outside. From the same starting total, find the smallest number to add and the smallest number to remove so that all trays are full. Compare other tray sizes. In the reverse puzzle use the full trays and loose objects to recover the total.
 - **D28 · Sums and products.** Use the two counts shown outside the trays to predict what stays outside for a sum or product. Combine the two counts and form full groups again. Compare addition and multiplication using the same inputs. For a missing value, check every possibility from zero to one below the group size. Several answers can work. A single answer of zero is different from no answer.
+- **D29 · Several conditions.** Find the positive divisors two numbers share. Then look for totals in a closed interval that meet two grouping conditions. Both endpoints count. Sometimes every matching total is needed, sometimes just the smallest or largest. Check how changing one condition can make a solution impossible.
 
 ### Evidence across the workbook
 
