@@ -8,10 +8,11 @@ import { MissingDigits } from "./workshop-missing-digits";
 import { NumberConstructor } from "./workshop-constructor";
 import { DivisibilityLogic } from "./workshop-logic";
 import { WorkshopDivision } from "./workshop-division";
+import { WorkshopOperations } from "./workshop-operations";
 import { Button } from "./ui";
 import "./divisibility-workshop.css";
 
-const topics = { d24: MissingDigits, d25: NumberConstructor, d26: DivisibilityLogic, d27: WorkshopDivision };
+const topics = { d24: MissingDigits, d25: NumberConstructor, d26: DivisibilityLogic, d27: WorkshopDivision, d28: WorkshopOperations };
 const topicIds = Object.keys(topics) as (keyof typeof topics)[];
 
 export function DivisibilityWorkshop() {

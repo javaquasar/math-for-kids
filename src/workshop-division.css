@@ -55,12 +55,12 @@
 .dw #dw-feedback:focus-visible { outline: 3px solid var(--workbook-focus); outline-offset: 3px; }
 
 @media (max-width: 420px) {
-  .dw-puzzle[data-case^="division-"] { padding-inline: 12px; }
-  .dw-puzzle[data-case^="division-"] :is(.dw-worked, .dw-hint, #dw-feedback) { padding-inline: 10px; }
-  .dw-puzzle[data-case^="division-"] .dw-tray-figure { padding-inline: 4px; }
-  .dw-puzzle[data-case^="division-"],
-  .dw-puzzle[data-case^="division-"] :is(.wb-button, .wb-field),
-  .dw-puzzle[data-case^="division-"] + .dw-case-nav .wb-button {
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]) { padding-inline: 12px; }
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]) :is(.dw-worked, .dw-answers, .dw-hint, #dw-feedback) { padding-inline: 10px; }
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]) .dw-tray-figure { padding-inline: 4px; }
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]),
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]) :is(.wb-button, .wb-field),
+  .dw-puzzle:is([data-case^="division-"], [data-case^="operations-"]) + .dw-case-nav .wb-button {
     overflow-wrap: normal;
     hyphens: auto;
   }
