@@ -374,6 +374,8 @@ The navigation session owns the return target. On explicit retry it temporarily 
 
 D21 comparisons and D22 retrieval run inside the on-demand workbook. The Math Engine derives checks and totals. The Learning Engine determines what can be shown at each step. Localized content supplies examples, prompts and figure descriptions. Keep the assigned exercise separate from temporary study state and [preserve the existing learner record](data-model.md#lesson-path-drafts).
 
+The [workshop](problem-practice.md#divisibility-workshop) shares the workbook route and its lazy loading boundary. Navigation selects the workshop independently of lesson paths. The topic chooser and puzzle controls read [practice drafts](data-model.md#workshop-drafts) without replacing the open workbook. A topic registers a localized label and a view. Its content records identify the cases, the Math Engine enumerates candidates or derives quantities, and the Learning Engine checks the proposed answers. Views render the results and forward edits. [Workshop checks](quality-assurance.md#workshop-checks) cover both entry points and the return to practice.
+
 ### Optional problem package
 
 The [D23 design](divisibility-import-design.md) separates editorial references, owned figures, immutable problem revisions and catalogue placements. A candidate would have to resolve the entire selected graph and pass verification before delivery. The current build reads only approved pilot inputs. W15 requires separate authorization before any collection access or import.

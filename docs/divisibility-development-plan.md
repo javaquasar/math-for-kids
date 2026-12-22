@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. The [D18–D23 sequence](#workbook-priorities) covers three verification stages, two study tools and an import design. Physical-device checks, human editorial review and the D16 visits remain open.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. [PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published [D18–D23](#workbook-priorities) at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The next approved work is [D24–D29](#workbook-expansion). Physical-device checks, human editorial review and the D16 visits remain open.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -199,6 +199,41 @@ The [design walkthrough](divisibility-import-design.md) traces one invented prob
 **Design deliverable.** Describe how the [data model](data-model.md#authored-records) could preserve provenance, stable identities, revisions, language variants and [figure ownership](problem-practice.md#figure-ownership-and-recovery). Use invented records only. Leave the external collection untouched.
 
 Walk through one problem in two placements, a shared diagram with ordered steps, a missing edition, a conflicting revision and a repeated submission of the same records. The design must show how to reject invalid references, avoid duplicate identities, preserve progress, recover from a failed update and run the pilot with no imported material. List unresolved decisions. Source access, content transfer, an importer and QA14 reconciliation all remain outside D23. [W15](implementation-roadmap.md#separate-collection-import) requires separate owner authorization identifying the sources and scope.
+
+## Workbook expansion
+
+**D24 through D29 are implemented in the [workshop](problem-practice.md#divisibility-workshop).** The baseline is `v0.1.0`. Use the [workshop checks](quality-assurance.md#workshop-checks) for release verification. These activities extend [W12 practice](implementation-roadmap.md#practice-and-challenges) within Divisibility and remainders. Each row builds on the previous delivery. This order applies to development. Learners can choose any available activity without earning points or unlocking a level.
+
+### Interaction and mathematical checks
+
+The examples below are original acceptance cases. Use independent calculations to check the cases shipped in each edition.
+
+| Step | What the learner does | What to verify |
+| --- | --- | --- |
+| D24 · Independent gaps | Fill two places separately and find every number that passes the tests. Changing one place leaves the other intact. Equal digits are allowed. | For `2AB` divisible by 25, accept exactly 200, 225, 250 and 275 in any order. A linked control would miss 225, 250 and 275. For a two-digit `AB`, exclude 00. Preserve [linked gaps in D3](problem-practice.md#d3--combine-tests). |
+| D25 · Construct numbers | Apply the same complete-list rule as D24. Build from allowed digits under explicit repetition and required-digit rules. Ask for the smallest, the largest or every solution. | With 0, 2 and 5 available for reuse, find three-digit numbers ending in 0 that contain 5. The full list is 250, 500, 520 and 550. The extremes are 250 and 550. Reject 220 and a leading zero. Preserve the existing one-use tile exercise. |
+| D26 · Logical consequences | Decide whether a conclusion always follows. Explain a valid implication or enter a counterexample and check it against every condition. | A number divisible by 6 and 8 must be divisible by 24. It need not divide evenly by 48. Accept 24 as a counterexample to the second claim. Reject 12 because it fails the premise and 48 because it satisfies the conclusion. One supporting example cannot establish a universal claim. |
+| D27 · Division with a remainder | Change the grouping and compare complete groups and loose objects. Find the fewest to remove or add from the same start. Reconstruct the total from the group size, count and loose objects. | With 38 objects in groups of 7, show five groups and three outside. Remove three to reach 35 or add four to reach 42. Check 7 × 5 + 3 = 38. Reject four groups and ten outside as unfinished. At 35 both changes are zero. |
+| D28 · Sums and products | Use D27 grouping to predict how many stay outside when totals are added or multiplied. Find missing values within the stated range. | Grouping 10 objects in sixes leaves 4 outside. Grouping 14 leaves 2. Their sum leaves 0 and their product leaves 2. For 2 × □ leaving 2, both 1 and 4 work in the range 0–5. Require all answers when asked. |
+| D29 · Several conditions | Find common divisors and common multiples. Combine tests and offsets in a stated interval. Compare each candidate with every condition. | For 12 and 18 the positive common divisors are 1, 2, 3 and 6. In 1–80 the common multiples are 36 and 72. Requiring two left over in both groupings gives 2, 38 and 74. Requiring two left over for 12 and three for 18 is impossible because the first total is even and the second must be odd. |
+
+### Shared design and verification
+
+D24 introduces the shared entry, case selection, answer, feedback and return controls. Add each subsequent activity to the same extension. Integrate changes to the activity list, navigation, shared drafts and language records in sequence. Keep calculations in the Math Engine, answer decisions in the Learning Engine and teaching copy in localized content. Follow the [design system](design-system.md#layout-and-focus) and [verification matrix](quality-assurance.md#verification-matrix).
+
+| Area | Acceptance criteria for every step |
+| --- | --- |
+| Entry and return · QA04, QA06, QA11 | Open the extension from Practice and the workbook activity dialog. Keep [on-demand loading](architecture.md#divisibility-workbook-loading), the old workbook position, lesson paths and paused review intact. Switch cases, return and restore each draft independently. Exercise Back, focus return and reload after a confirmed save. Check the [D17 failure and retry paths](quality-assurance.md#workbook-delivery-checks). |
+| Checking · QA03, QA05, QA07 | State the allowed digits, bounds and requested answer clearly. Distinguish blank input from zero and an explicit empty set. Compare complete lists without regard to order. A duplicate cannot stand in for a missing solution. Retain the proposed answer, explain a failed condition and allow correction. Keep worked answers out of the initial challenge. Match the diagram, arithmetic and spoken explanation. |
+| Languages and recall · QA08, QA09 | Keep a draft per case. Preserve position, phase and language-independent numeric work on a switch, as in [the existing workbook](problem-practice.md#d3--combine-tests). Restore language-dependent responses only in their own edition. Render all wording, number formats and feedback in the selected language. Test English, Ukrainian and Russian independently and in all six switch directions. Keep [C06, C11 and C15](spaced-repetition.md#protecting-recall) free of term cues in titles, prompts, examples, diagrams, accessible names and speech, including after reveal. No language fallback. |
+| Access · QA02, QA08 | Keep the question and its controls together. Follow the [D20 matrix](quality-assurance.md#d20-mobile-access) at 320, 360, 768 and 944 CSS pixels and 200% text. Check visible keyboard focus, touch targets of at least 44 × 44 CSS pixels, alternatives to dragging, reduced motion and legible results without color. |
+| Free practice · QA10, QA11, QA13 A | Compare a synthetic profile before and after a mistake, success, reveal, retry and return. Only the intended practice state and chosen language may change. Leave all 15 skill histories, attempts, dates, term queues, review round and awards unchanged. |
+
+For each step record the revision, case, edition, expected and actual answers, browser dimensions, input method and evidence of return. Run the [local checks](deployment.md#local-commands) and inspect the packaged client. Retest any discrepancy before accepting the step. Keep physical-device, screen reader, editorial and learner observations separate from automated evidence. The [shared release gate](#shared-release-gate) applies throughout.
+
+### Future topics
+
+D30 would introduce combinations and the effect of order. D31 would let learners mark and revise possibilities in interactive logic grids. D32 would let them construct shapes and dissect and rearrange figures. These are future proposals only. Leave their implementation to a separate [curriculum decision](methodology-plan.md#m6--future-curriculum-options). Use only original material throughout. The [D23 design](#d23-future-import-architecture) grants no source access or import approval.
 
 ## Shared release gate
 

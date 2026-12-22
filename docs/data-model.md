@@ -194,6 +194,12 @@ Store each exercise under `divisibility-path-v1/work/<activity>`. Use `practice`
 
 Read the regular activity and position from saved work, including [earlier versions](#workbook-versions). Neither opening a path nor leaving it changes the regular workbook view, settings, current or previous round, or [Mixed practice follow-up](#mixed-practice-draft). Apply the same dismissal rules to the path's own follow-up. Neither copy can dismiss the other. Keep these records outside attempts, review, awards and word histories.
 
+## Workshop drafts
+
+The [workshop](problem-practice.md#divisibility-workshop) uses the existing saved practice store. Under `divisibility-workshop-v1`, `topic` identifies the selected activity. Each activity saves its current case ID at `<topic>/position` and its work at `<topic>/<case-id>`. Keep these IDs stable across editions and reorderings. Use a new case ID if a change would alter the mathematical meaning of an answer.
+
+Store numeric work, selections and the interaction phase. Keep a blank field distinct from zero and an intentional empty answer. Rebuild feedback and hints in the selected language. Only equivalent mathematics can share work across editions. Any language-specific response belongs to its own edition. These keys supply no evidence for assessments or scheduling.
+
 ## Workbook explanations
 
 D13 keeps the existing round and exercise identities. When revealing **Find all digits**, save the learner’s selection in the optional `originalChoices` field of that draft. Keep the correct set in `choices` so earlier clients can still display the solution. A recorded empty list means no digits were selected. On an older revealed draft without `originalChoices`, the learner’s selection is unknown. Show the valid digits without attributing them to the learner. A correct check can use the submitted `choices` directly. Retry clears the comparison.

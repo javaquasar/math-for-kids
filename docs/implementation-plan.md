@@ -30,6 +30,8 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) published [on-demand workbook loading](divisibility-delivery.md) at `eb43a3b`. See the [release checks](quality-assurance.md#d17-publication).
 
+[PR 42](https://github.com/javaquasar/math-for-kids/pull/42) published D18–D23 at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). The [six workshop activities](divisibility-development-plan.md#workbook-expansion) are implemented. Verify the release separately on [GitHub Pages](deployment.md#release-path). D30–D32 remain proposals.
+
 **Teaching improvements.** [M1–M4](methodology-plan.md) reached Pages. Use the [M5 materials](m5-session-review.md) to observe [lesson predictions](interactive-models.md#explaining-a-prediction), [self-check](problem-practice.md#comparing-an-explanation) and a real return. Keep learner observations separate from [browser verification](quality-assurance.md#explaining-a-decision).
 
 **W13 development preview.** [Today and Review](implementation-roadmap.md#scheduled-review-and-recovery) share a queue. Learners can resume a draft, start a short round or browse the [15 cards in seven patterns](learning-cards.md#check-inventory). Learn offers [Sharing](implementation-roadmap.md#interactive-sharing), [Arrays and Digits](implementation-roadmap.md#arrays-and-digits). Lessons, [references](implementation-roadmap.md#language-selection) and cards use Ukrainian, Russian or English. [Practice and Challenges](implementation-roadmap.md#practice-and-challenges) add three Garden club problems linked to existing skills. [My progress](implementation-roadmap.md#my-progress) groups those 15 skills by lesson and links achievements to their evidence. Saved progress stays in the current browser profile.
@@ -52,7 +54,7 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 
 For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
 
-The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) sets priorities, dependencies and checks for D17–D23. D17 is published. D18–D23 are tracked as separate changes. See the [release checks](quality-assurance.md#workbook-study-and-import-boundaries).
+The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) records the dependencies and checks for the published D17–D23 work. See the [release checks](quality-assurance.md#workbook-study-and-import-boundaries).
 
 | Priority | Work | Expected result |
 | --- | --- | --- |
@@ -60,6 +62,12 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 | Verification | [D18 · Generator audit](divisibility-generators.md), [D19 · English, Ukrainian and Russian editorial review](divisibility-editorial.md), [D20 · Mobile and accessibility checks](quality-assurance.md#d20-mobile-access) | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
 | Teaching | [D21 · Interactive visual library](problem-practice.md#d21--compare-examples), [D22 · Recall rules and formulas](problem-practice.md#d22--retrieve-and-apply) | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
 | Design only | [D23 · Future import architecture](divisibility-import-design.md) | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
+
+### Divisibility workshop
+
+[D24–D29](divisibility-development-plan.md#interaction-and-mathematical-checks) add 28 original puzzles to [free practice](problem-practice.md#divisibility-workshop). Four puzzles each cover independent digit gaps, number construction, logical consequences and grouping. Five explore sums and products. Seven combine conditions. Run the [workshop checks](quality-assurance.md#workshop-checks) with each edition. Preserve the 15 assessed skills and the existing review policy.
+
+[Future topics D30–D32](divisibility-development-plan.md#future-topics) cover combinations, logic grids and geometry. Implementation of those topics and any access to the external collection remain outside this sequence.
 
 ## Design backlog
 

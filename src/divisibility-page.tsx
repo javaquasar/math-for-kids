@@ -4,6 +4,8 @@ import { useLearner, useProgress } from "./learner";
 import { PageLink, useOrigin, useReloadWithReturn } from "./navigation";
 import { Button } from "./ui";
 import { trainerWords } from "./content/divisibility-navigation-copy";
+import { workshopWords } from "./content/divisibility-workshop";
+import { divisibilityPath } from "./divisibility-route";
 import { readTrainer, readTrainerOnServer, startTrainer, subscribeToTrainer } from "./divisibility-loader";
 import "./divisibility-entry.css";
 import "./learner-saving.css";
@@ -59,6 +61,7 @@ function TrainerError() {
 export function DivisibilityPage() {
   const { locale, workbook, t } = useLanguage();
   const origin = useOrigin();
+  const internal = origin === divisibilityPath;
   const lesson = workbook.inventory.lessons.find(item => item.path === origin);
   const { status } = useProgress();
   const panel = useRef<HTMLDivElement>(null);
@@ -71,10 +74,14 @@ export function DivisibilityPage() {
       {status === "saving" && <span>{t("saveWorking")}</span>}
     </div>
     <div className="dv-shortcuts">
-      <PageLink to={lesson?.path ?? "/practice"} id="back" className="journey-back" back>
-        ← {lesson?.title ?? t("gardenPractice")}
-      </PageLink>
-      {trainer.kind === "ready" && <Button id="dv-jump" variant="quiet" onClick={() => panel.current?.querySelector("h2")?.focus()}>
+      {(!internal || trainer.kind !== "ready") && <PageLink to={internal ? divisibilityPath : lesson?.path ?? "/practice"}
+        id="back" className="journey-back" back>
+        ← {internal ? workshopWords(locale).back : lesson?.title ?? t("gardenPractice")}
+      </PageLink>}
+      {trainer.kind === "ready" && <Button id="dv-jump" variant="quiet" onClick={() => {
+        const node = panel.current;
+        (node?.querySelector<HTMLElement>("#dw-question") ?? node?.querySelector("h2"))?.focus();
+      }}>
         {copy("jump")} ↓
       </Button>}
     </div>

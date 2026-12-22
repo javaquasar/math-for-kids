@@ -612,6 +612,17 @@ For the next physical check record the build, OS, browser, input method, assisti
 - For both activities [compare the complete stored record](../tests/e2e/workbook-study.ts) before and after the visit. Include the 15-skill review state, award evidence, language-scoped term queues, saved practice and pending writes. Use the existing D17 cold-entry tests and rerun the D20 matrix on the packaged release.
 - D23 is a [design walkthrough](divisibility-import-design.md). Check its links, diagrams, rollback examples, missing-edition behavior and ownership rules. The existing build must still work without external sources. No QA14 reconciliation or import has been performed.
 
+### Workshop checks
+
+Use the [workbook plan](divisibility-development-plan.md) and an independent arithmetic oracle for each activity. Try each edition separately. Start from Practice and the open workbook, then return to the original question. Keep regular answers, settings, lesson paths, pending writes, the 15 assessed skills and language-specific queues intact. Check a narrow viewport and keyboard focus. Change question and language, reload and return to a partial answer. Check that hints, revealing a solution and trying again affect only the intended case.
+
+- **D24** Enumerate both positions independently. Reject an initial zero, allow zero elsewhere and include repeated digits when valid. Try a duplicate, a valid subset, a set containing an invalid number and the exact set in a different order. Check that the explanation covers all conditions.
+- **D25** Enumerate the legal strings of the requested length. Check repeated digits, required digits, a forbidden initial zero, undo and the difference between a valid candidate and the requested extreme. For a list, compare the complete set.
+- **D26** Check both the premise and the conclusion on each proposed example. A number outside the premise proves nothing. A single supporting example cannot justify a universal claim. Match the explanation to a general argument or a valid counterexample.
+- **D27** Verify the grouping picture independently against the total, group size and number outside the groups. Check reconstruction, the boundary at one full group and the closest changes in both directions. For an exact division, check whether any change is needed.
+- **D28** Compare each intermediate and final value against direct arithmetic. Enumerate all permitted missing values in the product cases. Distinguish an empty set from a set containing zero and reject an incomplete set.
+- **D29** Enumerate the stated positive domain, including both endpoints. Check each candidate against both conditions. Include 1 when valid. Distinguish all matches from an interval minimum or maximum. Verify equal offsets, different offsets and an impossible pairing.
+
 ## Pilot review
 
 The [W14 report](pilot-readiness.md) identifies the release candidate. Keep [Stage 5 evidence](stage-5-evidence.md) separate from the [M5 record](m5-session-review.md) by revision. Run the [three first-visit journeys](../tests/e2e/pilot-journey.spec.ts) in separate synthetic profiles and the [recovery rehearsal](../tests/e2e/release-recovery.spec.ts) on loopback. Repeat the [scored C10 and C13 checks](../tests/e2e/contrast-locales.spec.ts) in Ukrainian and Russian alongside the [English checks](../tests/e2e/contrast-cards.spec.ts).
