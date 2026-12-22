@@ -2,12 +2,13 @@ import { useLanguage } from "./language";
 import { useSaved } from "./learner";
 import { puzzlesWords } from "./content/puzzles-copy";
 import { PairsPuzzle } from "./puzzle-pairs";
+import { LogicGrid } from "./puzzle-logic-grid";
 import { puzzlesStorage } from "./puzzle-cases";
 import { Button } from "./ui";
 import "./divisibility-workshop.css";
 import "./puzzles.css";
 
-const topics = { combinations: PairsPuzzle };
+const topics = { combinations: PairsPuzzle, "logic-grid": LogicGrid };
 type Topic = keyof typeof topics;
 const topicIds = Object.keys(topics) as Topic[];
 

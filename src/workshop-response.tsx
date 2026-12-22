@@ -10,7 +10,8 @@ type Props = {
   result: string | null;
   feedback: ReactNode;
   done: boolean;
-  hint: string;
+  hint: ReactNode;
+  hintLabel?: string;
   hintOpen: boolean;
   onHint: () => void;
   onCheck: () => void;
@@ -43,7 +44,7 @@ export function WorkshopResponse(props: Props) {
         }}>{words.retry}</Button>}
       {!props.done && <>
         <Button id={id("hint")} variant="secondary" aria-expanded={props.hintOpen} aria-controls={id("hint-text")}
-          onClick={props.onHint}>{props.hintOpen ? words.hideHint : words.hint}</Button>
+          onClick={props.onHint}>{props.hintLabel ?? (props.hintOpen ? words.hideHint : words.hint)}</Button>
         <Button id={id("show")} variant="quiet" onClick={() => {
           props.onReveal();
           requestAnimationFrame(() => worked.current?.focus());

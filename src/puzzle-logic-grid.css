@@ -1,0 +1,102 @@
+.logic-puzzle { grid-template-columns: minmax(0, 1fr); }
+.logic-clues {
+  display: grid;
+  gap: .45rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--puzzles-line);
+  border-radius: .65rem;
+  background: #eedeff;
+}
+.logic-clues ol, .logic-deductions { margin: 0; padding-inline-start: 1.5em; }
+.logic-clues li + li, .logic-deductions li + li { margin-block-start: .25em; }
+.logic-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.logic-legend li { display: flex; align-items: center; gap: .3em; }
+.logic-legend li > span {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  border: 1px solid var(--puzzles-line);
+  border-radius: .28em;
+  font-weight: 850;
+  background: var(--logic-paper, white);
+  color: var(--logic-ink, var(--puzzles-ink));
+}
+.logic-grid {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-spacing: 3px;
+  max-inline-size: 36rem;
+}
+.logic-grid caption { text-align: start; font-weight: 850; padding-inline-start: 3px; margin-block-end: .3rem; }
+.logic-grid th {
+  padding: .32rem .15rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  background: #eedeff;
+  border-radius: .3rem;
+}
+.logic-grid th > span { display: block; }
+.logic-grid td { padding: 0; }
+.logic-grid :is(th[scope=row], th:first-child) { width: 25%; }
+.logic-grid .wb-button {
+  inline-size: 100%;
+  padding: 0;
+  min-block-size: 44px;
+  border-radius: .35rem;
+  font-size: 1.35rem;
+  background: var(--logic-paper, white);
+  color: var(--logic-ink, var(--puzzles-ink));
+  border-color: var(--puzzles-line);
+}
+.logic-grid .wb-button:not(:disabled):hover { border-color: var(--logic-ink, var(--puzzles-ink)); }
+.logic-grid .wb-button:disabled { opacity: 1; }
+.logic-puzzle [data-mark=yes] { --logic-paper: #def4e8; --logic-ink: #125542; }
+.logic-puzzle [data-mark=no] { --logic-paper: #fff0d9; --logic-ink: #773c10; }
+.logic-worked-matches { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 0; }
+.logic-worked-matches div { padding: .4rem .55rem; background: #eedeff; border-radius: .4rem; }
+.logic-worked-matches dt { font-weight: 850; }
+.logic-worked-matches dd { margin-inline-start: 0; }
+.logic-puzzle #logic-feedback p + p { margin-block-start: .25em; font-weight: 850; }
+.logic-puzzle #logic-feedback:empty { display: none; }
+.logic-column-key, .logic-grid th > .logic-column-number { display: none; }
+@media (max-width: 24rem) {
+  .logic-clues { padding-inline: 10px; }
+  .logic-column-key { display: block; }
+  .logic-column-key p { font-weight: 850; }
+  .logic-column-key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .65rem;
+    padding: 0;
+    margin: .25rem 0 0;
+    list-style: none;
+  }
+  .logic-column-key li { display: flex; align-items: baseline; gap: .35em; min-inline-size: 0; max-inline-size: 100%; }
+  .logic-column-key b {
+    padding-inline: .35em;
+    border-radius: .28em;
+    background: #eedeff;
+    color: var(--puzzles-ink);
+  }
+  .logic-grid th { padding-inline: 2px; font-size: .79rem; }
+  .logic-grid :is(th[scope=row], th:first-child) { width: 35%; }
+  .logic-grid th > .logic-column-number { display: block; }
+  .logic-grid th > .logic-column-icon { display: none; }
+  .logic-column-name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

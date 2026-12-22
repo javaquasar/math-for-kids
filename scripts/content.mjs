@@ -1,6 +1,15 @@
 import { editions } from "../src/content/editions.ts";
+import { logicGridCases } from "../src/content/puzzle-logic-grid.ts";
+import { validateLogicGrid } from "../src/math/puzzle-logic-grid.ts";
 
 try {
+  for (const puzzle of logicGridCases) {
+    try {
+      validateLogicGrid(puzzle);
+    } catch (error) {
+      throw new Error(puzzle.id + ": " + error.message, { cause: error });
+    }
+  }
   const { routes, media, workbook, resources, steps } = editions();
   const { workbook: english, problems } = JSON.parse(steps[resources.en.path]);
   const garden = JSON.parse(steps[problems.path]);

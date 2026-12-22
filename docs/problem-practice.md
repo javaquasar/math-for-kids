@@ -251,6 +251,12 @@ Choose two different objects. With two separate jobs, swapping the objects chang
 
 For example, three objects give six ways to assign two jobs. Each team appears twice among those six assignments, once in each order. Pair the opposite orders to see the three different teams. Then reason through another case before counting it.
 
+### D31 · Logic grids
+
+Each row needs one match. Each column can be used once. Read the clues and mark a possible match, rule it out or clear a mark. A blank cell means you have not decided. Keep your other marks when you change one cell. Look for a row or column with a single remaining choice.
+
+Check the full assignment against every clue. A complete set of positive matches is enough. You do not have to cross out every other cell. A failed check should identify a conflict and let you repair it. Use the worked explanation to trace the deductions.
+
 ## Garden club practice
 
 **Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).

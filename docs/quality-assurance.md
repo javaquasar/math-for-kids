@@ -630,6 +630,7 @@ Use the [D30–D32 plan](divisibility-development-plan.md#math-workshop) and [pr
 Save a partial answer and change language in all six directions. Verify the same mathematical work with newly localized labels. Switch cases, reload and return to the draft. Check that existing practice, the 15 assessed skills, submitted attempts, queued reviews, language-specific terms and awards remain intact. Distinguish Chromium emulation from physical devices and assistive technology.
 
 - **D30** Enumerate distinct assignments independently. Compare each unordered pair with both role assignments. Try a repeated item, an exact duplicate, a reversed duplicate, an incomplete list and a complete list in a different order. Check that swapping changes the result only when the roles differ.
+- **D31** Enumerate the permutations for each grid independently. Require a unique solution. Remove a decisive clue or add a contradiction to test ambiguous and impossible records. Exercise all three marks, two matches in one row or column, an incomplete grid, a complete assignment that violates a clue and the correct solution. Check that revising a mark preserves unrelated work.
 
 ## Pilot review
 
