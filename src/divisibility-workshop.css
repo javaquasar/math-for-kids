@@ -47,7 +47,8 @@
   align-items: center;
   gap: .45rem;
 }
-.dw-topics .wb-button[aria-pressed=true], #dw-none[aria-pressed=true] {
+.dw-topics .wb-button[aria-pressed=true], #dw-none[aria-pressed=true],
+.dw-decisions .wb-button[aria-pressed=true], .dw-reasons .wb-button[aria-pressed=true] {
   background: var(--dw-strong);
   border-color: var(--dw-strong);
   color: white;
@@ -99,6 +100,9 @@
 .dw-solutions li { padding: .3rem .55rem; background: #e4f4ec; border-radius: .5rem; }
 .dw-solutions [data-extreme=true] { color: white; background: var(--dw-strong); }
 .dw-constructor-tools { display: flex; flex-wrap: wrap; gap: .45rem; }
+.dw-reasons { display: grid; gap: .45rem; }
+.dw-reasons .wb-button { justify-content: flex-start; text-align: left; }
+.dw-counterexample { width: min(100%, 14rem); }
 .dw-constructor-tools [id^="dw-constructor-digit-"] {
   min-width: 44px;
   padding-inline: .5rem;

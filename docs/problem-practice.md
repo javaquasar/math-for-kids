@@ -232,6 +232,7 @@ Open the workshop from Practice or from the workbook activity chooser. Pick a pu
 
 - **D24 · Two missing digits.** Enter the digits independently. They may be equal. Add a number to the list or select a number to remove it. Start a number with a nonzero digit. Look for every match, including cases with more than one test. If none can fit, choose that answer explicitly. The check distinguishes an incomplete list from one containing a number that fails a test. Compare the results with the arithmetic in the worked answer.
 - **D25 · Number construction.** Build a number one digit at a time. Tiles can be used again. Check the length, the required digits and every divisibility test. Undo a choice to try another ending. For a smallest or largest number, a candidate that passes every test might still have a better alternative. For the list puzzle, keep every match.
+- **D26 · Always or sometimes.** Decide whether every positive whole number satisfying the starting conditions also passes the last test. For a universal claim, select an explanation that works for every such number. For a claim with exceptions, provide a number that passes all the starting tests and fails the last one. Compare a counterexample with a number that passes all tests.
 
 ### Evidence across the workbook
 

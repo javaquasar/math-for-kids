@@ -17,6 +17,7 @@ const workshop = {
     worked: "How to find every answer",
     d24: "Two missing digits",
     d25: "Build numbers",
+    d26: "Always or sometimes?",
   },
   uk: {
     title: "Майстерня подільності",
@@ -34,6 +35,7 @@ const workshop = {
     worked: "Як знайти всі відповіді",
     d24: "Дві пропущені цифри",
     d25: "Складай числа",
+    d26: "Завжди чи іноді?",
   },
   ru: {
     title: "Мастерская делимости",
@@ -51,6 +53,7 @@ const workshop = {
     worked: "Как найти все ответы",
     d24: "Две пропущенные цифры",
     d25: "Составляй числа",
+    d26: "Всегда или иногда?",
   },
 } satisfies Record<Locale, Record<string, string>>;
 
