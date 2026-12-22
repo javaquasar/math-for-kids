@@ -9,6 +9,8 @@ import { assess, highlightedSuffix, reveal, workedExample, type Draft } from "./
 import { testsFor } from "./math/divisibility";
 import { activeRounds, changeRound, freshRound, question, selectPractice, startBook, swapRounds, type Book } from "./learning/divisibility-rounds";
 import { DigitProof } from "./divisibility-digit-proof";
+import { Recall } from "./divisibility-recall";
+import { recallWords } from "./content/divisibility-recall";
 import { Lesson } from "./divisibility-lesson";
 import { RoundSettings } from "./divisibility-settings";
 import { Digits, Setting } from "./divisibility-controls";
@@ -155,6 +157,7 @@ function Practice() {
   const { profile, status } = useProgress();
   const [book, save] = useSaved<Book | null>("divisibility-book-v3", null, "divisibility-book-v2");
   const [learning, learn] = useState(false);
+  const [recalling, recall] = useState(false);
   const focus = useRef(false);
   useLayoutEffect(() => {
     if (!book && (status === "ready" || status === "stale")) {
@@ -165,8 +168,8 @@ function Practice() {
   useLayoutEffect(() => {
     if (!focus.current) return;
     focus.current = false;
-    document.getElementById(learning ? "dv-heading" : "dv-start")?.focus();
-  }, [book, learning]);
+    document.getElementById(recalling ? "rc-heading" : learning ? "dv-heading" : "dv-start")?.focus();
+  }, [book, learning, recalling]);
   if (!book) return <div role="status">…</div>;
   const { topic, mode, level } = book;
   const { current: { index, drafts }, previous } = activeRounds(book);
@@ -177,6 +180,11 @@ function Practice() {
     focus.current = true;
     save(next);
   };
+  const toggleRecall = () => {
+    focus.current = true;
+    recall(!recalling);
+  };
+  if (recalling) return <Recall onReturn={toggleRecall} />;
   const toggleLesson = () => {
     focus.current = true;
     learn(!learning);
@@ -231,6 +239,9 @@ function Practice() {
       </div>
     </>}
     <div className="dv-tools">
+      {!learning && <Button id="dv-recall" variant="secondary" onClick={toggleRecall}>
+        {recallWords(locale)("open")}
+      </Button>}
       <Button id="dv-learn" variant="secondary" aria-expanded={learning} onClick={toggleLesson}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">

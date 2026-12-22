@@ -1,6 +1,6 @@
 # Divisibility workbook development plan
 
-**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](#delivery-experiment) has a [local candidate](divisibility-delivery.md#local-results) awaiting publication. [D18–D23](#workbook-priorities) remain proposals.
+**Progress since the [D1–D10 audit](divisibility-audit.md).** [D11 and D12](quality-assurance.md#d11-and-d12-publication) reached Pages at `61aa1d9`, [D13](quality-assurance.md#d13-publication) at `b830806` and [D14 and D15](quality-assurance.md#d14-and-d15-publication) at `b2afe6e` and `27e91f0` respectively. [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) published the D16 adult materials at `aaf6e5f`. [D17](quality-assurance.md#d17-publication) reached Pages at `eb43a3b`. The [D18–D23 sequence](#workbook-priorities) covers three verification stages, two study tools and an import design. Physical-device checks, human editorial review and the D16 visits remain open.
 
 A child should be able to resume the right question, make a decision, see exactly why it worked and test that idea on a different case. Start by protecting the work already on screen. Improve explanations and question variety before adding another activity.
 
@@ -126,19 +126,19 @@ Report counts with denominators, actual time between visits, assistance and miss
 
 ## Workbook priorities
 
-Only D17 has a local implementation in this sequence. Address reliability, wording and access before extending the teaching tools. D16 questions about resuming work, learning from mistakes and choosing a method remain open. Technical checks can identify barriers, but only real visits can answer those questions.
+Address reliability, wording and access before extending the teaching tools. D16 questions about resuming work, learning from mistakes and choosing a method remain open. Technical checks can identify barriers, but only real visits can answer those questions.
 
 | Priority | Stage | Depends on |
 | --- | --- | --- |
-| Current | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
-| Next | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
-| Next | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
-| Next | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
-| Later | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
-| Later | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
+| Published | [D17 · Site loading](#delivery-experiment) | Published D16 client and the D11–D15 return paths |
+| Audited | [D18 · Generator audit](#d18-generator-audit) | D14 generator versions and D15 exercise choices |
+| Reviewed in code | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
+| Browser checked | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
+| Implemented | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
+| Implemented | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
 | Design only | [D23 · Future import architecture](#d23-future-import-architecture) | Existing content model, revision policy and figure ownership rules |
 
-Use the [QA matrix](quality-assurance.md#verification-matrix) for the checks below. D18–D23 require separate approval before implementation. These proposals leave the 15 assessed skills, scheduled reviews and curriculum unchanged.
+Use the [QA matrix](quality-assurance.md#verification-matrix) for the checks below. Keep D18–D23 in separate commits. These stages leave the 15 assessed skills, scheduled reviews and curriculum unchanged.
 
 ### Delivery experiment
 
@@ -152,6 +152,8 @@ Adopt the split only if Practice, Digits and Review each avoid loading workbook 
 
 ### D18 Generator audit
 
+The [audit record](divisibility-generators.md) gives the sampled seeds, boundary counts, exceptions and replay checks.
+
 **Deliverable (QA03, QA05, QA11).** Produce a reproducible case matrix and a minimal regression example for each confirmed defect. Extend the [D14 sample](quality-assurance.md#better-rounds) with independent enumeration, direct division and bounded searches. Record generator version, seed, settings, position, expected and actual answers and coverage counts.
 
 - Cover all 24 D1 selections, five activities, three levels and six positions. Include linked gaps, a forbidden leading zero, all legal digits, exact fits and single-zero misses for 100.
@@ -160,11 +162,15 @@ Adopt the split only if Practice, Digits and Review each avoid loading workbook 
 
 ### D19 Editorial review
 
+See the [three edition reviews](divisibility-editorial.md), including the correction to the D3 intersection, all six switch directions and outstanding fluent-speaker checks.
+
 **Deliverable (QA03, QA09).** Keep an [editorial review](language-selection.md#editorial-review) for English, Ukrainian and Russian separately. Review each activity, explanation, path and transfer case from prompt through retry, including hints, spoken mathematics, diagrams, errors and return controls. Check the meaning of “all”, “either layout” and “smallest change” against the same worked arithmetic. Check inflections around zero, one and several objects.
 
 For each edition record the case, wording issue, proposed correction and independent review status. Recheck all six language switch directions, with the same quantities and draft. Reject mixed wording, lost conditions and answer cues in any channel. Keep human review pending wherever only automated checks exist.
 
 ### D20 Mobile and accessible use
+
+The [browser matrix](quality-assurance.md#d20-mobile-access) records the first-answer checks, return and remaining device work.
 
 **Deliverable (QA02, QA04, QA08, QA09).** Extend the [layout checks](quality-assurance.md#workbook-recovery-and-layout) to all eight activities, the three paths, loading failures and return. Record the build, edition, viewport, input method and failing step. Cover 320, 360, 768 and 944 CSS pixels, 200% text, rotation, the software keyboard, touch, keyboard alone, reduced motion and grayscale.
 
@@ -172,17 +178,23 @@ Verify targets of at least 44 × 44 CSS pixels, no horizontal page overflow, vis
 
 ### D21 Visual library
 
+The [comparison activity](problem-practice.md#d21--compare-examples) covers all 16 tests with 36 authored examples.
+
 **Deliverable (QA03, QA07–QA09).** Build on [D2](problem-practice.md#d2--explore-a-rule) to make all 16 divisibility tests available for interactive study. For each, connect a visual change to its calculation, invite a prediction and explain one passing and one failing example. For 12, contrast 24 with 18 and 20. Both tests pass for 24, only 3 works for 18 and only 4 works for 20.
 
 Verify each example by direct division. Match the diagram, arithmetic and accessible description after each change. Require keyboard and touch operation, a still view and return to the original draft. Keep study examples separate from independent work and preserve the D17 loading checks.
 
 ### D22 Recall rules and formulas
 
+See the [retrieve and apply flow](problem-practice.md#d22--retrieve-and-apply) and its disclosure and evidence boundaries.
+
 **Deliverable (QA05, QA08–QA10).** Offer ungraded retrieval before showing a rule, formula or worked example. Ask the learner to reconstruct the missing relationship, then use it on a different number. For example, recall how to reconstruct a total from complete groups and leftover objects, then calculate a new total. Review the prompt for clues. Choosing a listed rule shows recognition. Calculating correctly on its own does not show that the learner recalled the rule.
 
 Check a correct response, a plausible misconception, a blank, help, reveal, retry and return in each edition. Before disclosure inspect headings, diagrams, speech and accessible labels. Protect active C06, C11 and C15 recall under the [existing cue rules](spaced-repetition.md#protecting-recall). A reveal or repeat cannot establish independent recall. Any change to grading, intervals or achievements requires a separate decision.
 
 ### D23 Future import architecture
+
+The [design walkthrough](divisibility-import-design.md) traces one invented problem, both placements, ordered illustrations and rollback. It leaves the running pilot unchanged.
 
 **Design deliverable.** Describe how the [data model](data-model.md#authored-records) could preserve provenance, stable identities, revisions, language variants and [figure ownership](problem-practice.md#figure-ownership-and-recovery). Use invented records only. Leave the external collection untouched.
 

@@ -569,6 +569,10 @@ Use the [offline kit test](../tests/e2e/divisibility-kit.spec.ts) with the [adul
 
 **Open questions.** Can the learner resume the intended activity, identify the decisive condition after a mistake and choose a method on an unseen task after a real delay? No observations are available yet. Keep repeat attempts and uncertain prior exposure separate from independent work. The kit checks cannot resolve these questions or close [M5](m5-session-review.md), QA13 B or the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options).
 
+### D17 publication
+
+[PR 41](https://github.com/javaquasar/math-for-kids/pull/41) passed [pull request verification](https://github.com/javaquasar/math-for-kids/actions/runs/50933160159). The [main workflow](https://github.com/javaquasar/math-for-kids/actions/runs/50934247976) verified, published and checked `eb43a3bf49a9eda793d8b2252df47048da91ad7f`. The [local timing report](divisibility-delivery.md) measures synthetic cold visits. The hosted check verifies the revision, routes and recovery. No child session was observed.
+
 ### Workbook delivery checks
 
 Run the [D17 browser tests](../tests/e2e/divisibility-delivery.spec.ts) on the packaged client under the project prefix. Keep timing comparisons outside CI. Use the [paired experiment](divisibility-delivery.md) for measurements and the [D17 criteria](divisibility-development-plan.md#delivery-experiment) for the adoption decision.
@@ -579,6 +583,34 @@ Run the [D17 browser tests](../tests/e2e/divisibility-delivery.spec.ts) on the p
 | QA06 · Navigation | The title and Back link remain available when loading is slow. A completed load stays on the intended question. Returning to the lesson or Practice restores focus to the initiating link, including after resuming the lesson from Today. |
 | QA09 · Localized feedback | Use English, Ukrainian and Russian separately across pending, error and restored views. Check the current language, reachable controls and readable feedback at narrow widths. |
 | QA11 · Recovery | Fail the exercise script and stylesheet separately. An explicit retry with connectivity restored opens the selected step and draft. Back remains an exit. Preserve the regular workbook, a partial D10 and a paused review. No attempt or award is created by loading. |
+
+### Workbook generator audit
+
+Reproduce the [D18 matrix](divisibility-generators.md) for QA03, QA05 and QA11. Keep existing generated identities, replay and mathematical results stable. Reproduce a mismatch before changing an algorithm. Preserve every published version needed to restore saved work.
+
+### D20 mobile access
+
+Run `npm run build` and `npx playwright test tests/e2e/divisibility-accessibility.spec.ts`. On the packaged D19 client at `3ff70df`, all nine [D20 checks](../tests/e2e/divisibility-accessibility.spec.ts) passed under the project prefix. The test names and assertions identify the language, zoom, task and failing step when a regression occurs.
+
+| Input or setting | Exercise | Browser result |
+| --- | --- | --- |
+| Keyboard, reduced motion | English, Ukrainian and Russian at 100% and 200% root text size. Use 320 × 640, 360 × 744, 768 × 1024 and 944 × 720 CSS pixels. | Across 264 combinations of eight activities and three path transfer tasks, the task shortcut reached the heading. Tab reached the named first answer. Its focus indicator was visible and its centre unobstructed. Enabled targets measured at least 44 × 44 CSS pixels. No page overflow. |
+| Touch emulation | 320 × 640 at 200% in each edition | All 33 first responses activated or accepted focus. Tile buttons provide a non-dragging alternative. |
+| Resize while editing | Ukrainian Full groups, 768 × 1024 to 944 × 768, then 320 × 640 and 320 × 320 | A typed 2 survived. Focus and the next response remained accessible when the available height shrank. |
+| Grayscale, English | Select 2 in Mixed practice. Open and close a solution row for 1304. Submit a blank Full groups form. | A check mark and pressed state identified selection. The disclosure worked by keyboard and touch. One settled nonempty update reached the task status region. |
+| Failed stylesheet | Russian Arrays link at 320 × 420 with 200% text | The error was visible and focused. Back returned focus to the originating link. |
+
+No repair was needed for this browser sample. A resized viewport approximates loss of vertical space. It cannot reproduce a phone's actual keyboard. A single DOM update does not establish how many announcements a screen reader makes.
+
+For the next physical check record the build, OS, browser, input method, assistive technology, edition, viewport and failing step. On a phone, open the software keyboard in Full groups, rotate and reach the next field. With speech enabled, check the question, numeric field label, selection state and settled feedback once each. Repeat the failure and return on a touch device. Device and screen reader results remain pending.
+
+### Workbook study and import boundaries
+
+- D19 checks the [three editions](divisibility-editorial.md) in isolation and all six switch directions. Preserve the selected conditions, quantities and unfinished input.
+- D21 exercises each [visual comparison](../tests/e2e/divisibility-visual.spec.ts) in each edition. Check the original prediction, pass and fail branches, the component tests for 12, the accessible diagram and keyboard return.
+- D22 checks [retrieval and application](../tests/e2e/divisibility-recall.spec.ts). Keep the answer out of visible text and the accessibility tree before disclosure. Check a blank, a misconception, help, comparison, new quantities, another try and a subject or language switch.
+- For both activities [compare the complete stored record](../tests/e2e/workbook-study.ts) before and after the visit. Include the 15-skill review state, award evidence, language-scoped term queues, saved practice and pending writes. Use the existing D17 cold-entry tests and rerun the D20 matrix on the packaged release.
+- D23 is a [design walkthrough](divisibility-import-design.md). Check its links, diagrams, rollback examples, missing-edition behavior and ownership rules. The existing build must still work without external sources. No QA14 reconciliation or import has been performed.
 
 ## Pilot review
 
