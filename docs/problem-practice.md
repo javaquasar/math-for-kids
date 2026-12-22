@@ -83,6 +83,21 @@ In the regular workbook choose **Why does it work?** and open the visual library
 
 The [visual checks](../tests/e2e/divisibility-visual.spec.ts) exercise the regular entry, comparison and return. Study data stays in the lazy workbook module. Use a static view for every decision and provide keyboard and touch access to the same examples.
 
+### D22 · Retrieve and apply
+
+**Try from memory** opens directly from regular practice before a learner asks for the D2 explanation. A learner may also study first. No outcome here changes the estimate of what the learner can recall independently.
+
+| Moment | Total in groups | Divisibility test |
+| --- | --- | --- |
+| Retrieve | For three boxes of five and two loose pencils, supply both operations in the order shown. Keep the result hidden. | Select a divisor and state the test aloud or on paper. The site does not capture speech or written text. |
+| Compare | Accept a multiplication sign followed by addition. A blank needs both signs. A different relationship prompts another look. | Compare the learner's own wording with the complete rule. Self-comparison cannot establish whether the spoken answer was correct. |
+| Apply | Move to four boxes of six and one loose pencil. Remove the earlier equation. The new total is 25. | Decide whether another number passes. Show the result and the arithmetic for every required test. |
+| Revisit | Start with new quantities. Keep a direct route back to the original exercise. | Change the example on retry, even after revealing the rule. |
+
+A hint supports reasoning without giving an operation. Explicit disclosure makes the example guided. A retry or a reveal earns no credit. No mathematical result is reported as successful terminology recall. Keep the original exercise and any active term draft intact. Display a single language at a time. A language switch starts a new temporary turn and preserves the reminder that a topic has been studied during this visit. With help open, four signs are also available as touch buttons. This assisted input does not establish unaided recall.
+
+The [browser checks](../tests/e2e/divisibility-recall.spec.ts) inspect headings, accessible names, calculations, blank and incorrect responses, help, reveal, retry and return. The [unit checks](../tests/unit/divisibility-recall.test.ts) compare all 16 pairs with direct division. Protect [term recall](spaced-repetition.md#protecting-recall) in prompts, controls, feedback and accessible descriptions.
+
 ### D3 · Combine tests
 
 Choose one of the eight groups. For each divisor, select all the digits that work and check that set before moving on. Then select the digits common to all the sets. Use the same digit in linked gaps and exclude a leading zero. Every question has at least one joint solution.

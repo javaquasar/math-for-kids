@@ -135,7 +135,7 @@ Address reliability, wording and access before extending the teaching tools. D16
 | Reviewed in code | [D19 · Editorial review](#d19-editorial-review) | Verified mathematical cases from D18 and the three current editions |
 | Browser checked | [D20 · Mobile and accessible use](#d20-mobile-and-accessible-use) | D12 layout, D17 loading states and D19 wording |
 | Implemented | [D21 · Visual library](#d21-visual-library) | D2 explanations, D18 arithmetic and D19–D20 checks |
-| Later | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
+| Implemented | [D22 · Recall rules and formulas](#d22-recall-rules-and-formulas) | Reviewed D21 rules and the existing recall protections |
 | Design only | [D23 · Future import architecture](#d23-future-import-architecture) | Existing content model, revision policy and figure ownership rules |
 
 Use the [QA matrix](quality-assurance.md#verification-matrix) for the checks below. Keep D18–D23 in separate commits. These stages leave the 15 assessed skills, scheduled reviews and curriculum unchanged.
@@ -185,6 +185,8 @@ The [comparison activity](problem-practice.md#d21--compare-examples) covers all 
 Verify each example by direct division. Match the diagram, arithmetic and accessible description after each change. Require keyboard and touch operation, a still view and return to the original draft. Keep study examples separate from independent work and preserve the D17 loading checks.
 
 ### D22 Recall rules and formulas
+
+See the [retrieve and apply flow](problem-practice.md#d22--retrieve-and-apply) and its disclosure and evidence boundaries.
 
 **Deliverable (QA05, QA08–QA10).** Offer ungraded retrieval before showing a rule, formula or worked example. Ask the learner to reconstruct the missing relationship, then use it on a different number. For example, recall how to reconstruct a total from complete groups and leftover objects, then calculate a new total. Review the prompt for clues. Choosing a listed rule shows recognition. Calculating correctly on its own does not show that the learner recalled the rule.
 

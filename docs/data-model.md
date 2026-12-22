@@ -196,7 +196,7 @@ Read the regular activity and position from saved work, including [earlier versi
 
 D13 keeps the existing round and exercise identities. When revealing **Find all digits**, save the learner’s selection in the optional `originalChoices` field of that draft. Keep the correct set in `choices` so earlier clients can still display the solution. A recorded empty list means no digits were selected. On an older revealed draft without `originalChoices`, the learner’s selection is unknown. Show the valid digits without attributing them to the learner. A correct check can use the submitted `choices` directly. Retry clears the comparison.
 
-D2 holds the first prediction only in the open explanation. D4 derives the proof from the tiles and tests. D10 reads the [existing follow-up](#mixed-practice-draft) answers by divisor. Preserve an explicit `false` as No and a missing value as unanswered. These views create no attempt or durable mistake history.
+D2 holds the first prediction only in the open explanation. D21 comparison choices and D22 practice responses live only in their open study views. Changing subject or edition in D22 clears the temporary response. Retain the reminder about a previously seen solution or hint for each subject until the view closes. Do not write study results, dictated speech or a self-assessment to learner storage. D4 derives the proof from the tiles and tests. D10 reads the [existing follow-up](#mixed-practice-draft) answers by divisor. Preserve an explicit `false` as No and a missing value as unanswered. These views create no attempt or durable mistake history.
 
 ## Full groups recovery
 
