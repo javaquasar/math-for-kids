@@ -114,7 +114,7 @@ test("C12 offers the unseen numeral after exploring the other case", async ({ pa
 
 test("C12 labels fully explored practice", async ({ page }) => {
   await page.goto(digits);
-  for (const value of ["203", "407", "320", "608", "507", "802"]) {
+  for (const value of ["203", "407", "320", "608", "507", "802", "540", "906", "709", "805", "470", "260"]) {
     const [hundreds, tens, ones] = [...value];
     for (const control of ["Hundreds", hundreds, "Tens", tens, "Ones", ones]) await press(page, control);
     await expect(page.getByTestId("numeral")).toHaveAttribute("data-value", value);

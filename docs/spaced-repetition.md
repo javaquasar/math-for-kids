@@ -39,7 +39,7 @@ A missed word returns before two scheduled calculations. The preview keeps the w
 | --- | --- | --- |
 | [360 px queue](assets/w11/phone.png) | [Resume the same card](assets/w11/resume.png) | [One saved answer and work left for later](assets/w11/finish.png) |
 
-[Review cases](../src/content/review-cases.ts) extend A and B with four parameter variations in each language. [Sharing](../src/content/sharing-review.ts) keeps C for the original guided example and uses D through G for its new assessed cases. Its eight new neutral SVGs use the same starting and completed quantities as the explanations. The first six groups are finite. Additional early practice or disclosure can use up this supply before a later due date.
+[Review cases](../src/content/review-cases.ts) extend A and B with four parameter variations in each language. Cases K–P add [six more on every card](learning-cards.md#later-variants). [Sharing](../src/content/sharing-review.ts) keeps C for the original guided example and uses D through G for its new assessed cases. Its eight new neutral SVGs use the same starting and completed quantities as the explanations. K–P add nine more pictures in the same style. The supply is finite. Additional early practice or disclosure can use up this supply before a later due date.
 
 ## Pilot settings
 
@@ -104,6 +104,9 @@ A displayed solution can supply the answer to a later calculation. Mark that cal
 | C07 F | C10 E (3 × 4 with 13 tiles) |
 | C08 B, E | C10 F and B respectively, including P03 B through its shared identity |
 | C08 F, C11 E | C10 D (5 × 5 with 25 tiles) |
+| C08 L, C11 M | C10 L (5 × 6 with 30 tiles) |
+| C08 P, C11 P | C10 O (2 × 3 with 6 tiles) |
+| C11 K, O | C10 B and F respectively |
 | C09 B, D | C10 B and F respectively. These facts give both factors and the matching total. |
 | C04 D, C05 D, C07 F | C03 A, reconstructing 13 from the complete groups and leftover |
 | C05 C, P02 A, C07 B | C03 B, reconstructing 14 |

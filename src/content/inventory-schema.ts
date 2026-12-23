@@ -20,7 +20,7 @@ const example = z.strictObject({
   scenes: z.array(scene).min(1).max(2), choices: z.array(z.strictObject({ id: text, label: text })),
   clue: text, reason: text, answer,
 });
-const reviewExample = example.extend({ id: z.enum(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]) });
+const reviewExample = example.extend({ id: z.enum(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"]) });
 const lesson = z.strictObject({
   id: text, title: text, step: text, caption: text, example: text, scenes: z.array(scene).nonempty(),
   terms: z.array(z.strictObject({ name: text, meaning: text })),

@@ -15,7 +15,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
   const { workbook } = load<Edition>(release.resources[locale].path);
   const get = (id: string) => workbook.inventory.cards.find(card => card.id === id)!;
 
-  test(`C11 across all six cases asks for a multiplication role in ${locale}`, () => {
+  test(`C11 across all cases asks for a multiplication role in ${locale}`, () => {
     const term = { en: "factor", uk: "множник", ru: "множитель" }[locale];
     for (const item of get("C11").cases) {
       const clue = load<string>(item.clue.path);
@@ -33,7 +33,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
     const card = get("C13");
     expect(nextPracticeIndex(card, 5, 2)).toBe(6);
     const targets = ["both", "neither", "left", "right"];
-    for (const [i, item] of card.cases.slice(6).entries()) {
+    for (const [i, item] of card.cases.slice(6, 10).entries()) {
       const prompt = load<Prompt>(item.prompt.path);
       const solution = load<Solution>(item.solution.path);
       const labels = prompt.choices.map(option => option.label);
@@ -53,7 +53,8 @@ for (const locale of ["en", "uk", "ru"] as const) {
       const clock = studyClock("2026-04-03T10:00:00Z", "UTC");
       const later = studyClock("2026-04-06T10:00:00Z", "UTC");
       const keys = new Set(id === "C10" ? [rectangleKey(14, 5, 3)] : [numeralKey(342), numeralKey(372)]);
-      const cases = card.cases.map((c, i) => ({ ...reviewCase(card, i, workbook), explored: disclosed(c.modelKeys, keys) }));
+      // Bound the supply to the contrast release so exhaustion stays reachable.
+      const cases = card.cases.slice(0, id === "C10" ? 9 : 10).map((c, i) => ({ ...reviewCase(card, i, workbook), explored: disclosed(c.modelKeys, keys) }));
       expect(cases[6].explored).toBe(true);
       let state = applyReview(emptyReview(), { eventId: "first", clock, case: cases[0], outcome: "independent" }).state;
       for (const item of cases.slice(1, 6)) state = recordExposure(state, { case: item, exposed: true, clock });

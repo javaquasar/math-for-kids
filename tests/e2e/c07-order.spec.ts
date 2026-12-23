@@ -24,6 +24,7 @@ const editions = {
 const pictures = [
   ["A", 2, 5, 0], ["B", 3, 4, 2], ["D", 4, 4, 3],
   ["C", 3, 5, 0], ["E", 2, 6, 0], ["F", 4, 3, 1],
+  ["K", 3, 6, 0], ["L", 4, 5, 3], ["M", 2, 6, 5], ["N", 3, 3, 0], ["O", 5, 4, 1], ["P", 5, 5, 3],
 ] as const;
 
 for (const [locale, copy] of Object.entries(editions)) {
@@ -36,7 +37,7 @@ for (const [locale, copy] of Object.entries(editions)) {
     const next = main.getByRole("button", { name: copy.next, exact: true });
     const positions = [];
     for (const [id, rows, columns, spare] of pictures) {
-      const first = id === "D" || id === "E" ? "no" : "yes";
+      const first = ["D", "E", "L", "N", "O"].includes(id) ? "no" : "yes";
       const decision = spare ? "no" : "yes";
       positions.push(first === decision ? 1 : 2);
       const verifyChoices = async () => {
@@ -73,9 +74,9 @@ for (const [locale, copy] of Object.entries(editions)) {
       const equation = `${rows} × ${columns}${spare ? " + " + spare : ""} = ${rows * columns + spare}`;
       await expect(main.locator(".practice-equation")).toHaveText(equation);
       if (id === "F") await expect(main.getByText(copy.spare, { exact: false })).toBeVisible();
-      else await next.click();
+      if (id !== "P") await next.click();
     }
     await expect(next).toHaveCount(0);
-    expect(positions).toEqual([1, 2, 1, 1, 2, 2]);
+    expect(positions).toEqual([1, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1, 2]);
   });
 }

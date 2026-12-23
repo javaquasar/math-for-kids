@@ -10,7 +10,7 @@ import { publicationInventory } from "../../scripts/artifact.mjs";
 test("packages the original cases and only the reviewed extensions in each locale", () => {
   const release = editions();
   const packaged = publicationInventory(release);
-  const known: Record<string, string> = { C04: "ABDEFG", C10: "ABCDEFGHI", C13: "ABCDEFGHIJ" };
+  const known: Record<string, string> = { C04: "ABDEFGKLMNOP", C10: "ABCDEFGHIKLMNOP", C13: "ABCDEFGHIJKLMNOP" };
 
   for (const resource of Object.values(release.resources)) {
     const { workbook }: Edition = JSON.parse(release.steps[resource.path]);
@@ -18,7 +18,7 @@ test("packages the original cases and only the reviewed extensions in each local
       const cases = card.id === "C04" ? workbook.prompts.map(item => ({
         ...item.identity, clue: item.clue, solution: item.solution,
       })) : card.cases;
-      const expected = [...(known[card.id] ?? "ABCDEF")];
+      const expected = [...(known[card.id] ?? "ABCDEFKLMNOP")];
       expect(cases.map(item => item.caseId), card.id).toEqual(expected);
       expect(new Set(cases.map(item => item.equivalenceId)).size, card.id).toBe(expected.length);
       for (const item of cases) {
@@ -32,7 +32,7 @@ test("packages the original cases and only the reviewed extensions in each local
 test("generated C04 figures correspond to the same canonical sharing values in all editions", () => {
   const release = editions();
   const packaged = publicationInventory(release);
-  expect(Object.keys(release.generatedMedia).filter(path => path.startsWith("media/c04-"))).toHaveLength(8);
+  expect(Object.keys(release.generatedMedia).filter(path => path.startsWith("media/c04-"))).toHaveLength(17);
   expect(packaged.generatedMedia).toEqual(release.generatedMedia);
   for (const resource of Object.values(release.resources)) {
     const edition: Edition = JSON.parse(release.steps[resource.path]);
@@ -40,7 +40,7 @@ test("generated C04 figures correspond to the same canonical sharing values in a
       const solution: Solution = JSON.parse(release.steps[prompt.solution.path]);
       expect(solution.before.picture).toEqual(prompt.picture);
       expect(solution.after.values).toEqual(completeSharing(solution.before.values));
-      expect(solution.after.values.each).toBe(solution.before.values.each + 1);
+      expect(solution.after.values.each).toBe(solution.before.values.each + (solution.expectedOptionId === "stop" ? 0 : 1));
       expect(solution.after.values.outside).toBeLessThan(solution.after.values.plates);
 
       for (const { picture, values } of [solution.before, solution.after]) {
@@ -120,7 +120,7 @@ test("ordered queues offer the complete contrast cases across the three editions
   const clock = studyClock("2026-12-17T10:00:00Z", "Europe/Malta");
   for (const resource of Object.values(resources)) {
     const { workbook }: Edition = JSON.parse(steps[resource.path]);
-    for (const [id, order] of [["C10", "ABGDCEFHI"], ["C13", "AGHBCDEFIJ"], ["C14", "ABDCEF"]]) {
+    for (const [id, order] of [["C10", "ABGDCEFHIKLMNOP"], ["C13", "AGHBCDEFIJKLMNOP"], ["C14", "ABDCEFKLMNOP"]]) {
       const card = workbook.inventory.cards.find(item => item.id === id)!;
       const choices = card.cases.map((_, index) => reviewCase(card, index, workbook));
       let state = emptyReview();

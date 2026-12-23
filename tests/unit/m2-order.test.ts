@@ -17,7 +17,7 @@ const transfer = card("C13");
 
 describe("versioned practice delivery", () => {
   it("keeps canonical indices and historical continuation with the three new orders", () => {
-    for (const [id, order] of [["C10", "ABGDCEFHI"], ["C13", "AGHBCDEFIJ"], ["C14", "ABDCEF"]]) {
+    for (const [id, order] of [["C10", "ABGDCEFHIKLMNOP"], ["C13", "AGHBCDEFIJKLMNOP"], ["C14", "ABDCEFKLMNOP"]]) {
       const item = card(id);
       expect(practiceOrder(item).map(index => item.cases[index].caseId).join("")).toBe(order);
     }
