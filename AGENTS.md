@@ -66,5 +66,5 @@ Use Node from `.nvmrc` and the npm lockfile. Run `npm ci`, `npx playwright insta
 ## Before finishing
 
 - Check the applicable acceptance criteria. For documentation verify links, anchors, diagrams, referenced images and the changed file list. For implementation run the relevant documented checks and inspect visible states. Never claim a test or learner observation that has not happened.
-- Update the relevant specifications and plan with approved changes. Record unresolved product and technical decisions in the [decision list](docs/implementation-plan.md#decisions-for-implementation). Keep design, implementation and verification status distinct.
+- Update the relevant specifications and plan with approved changes. Record what reached the site in the [changelog](CHANGELOG.md). Keep the [README](README.md) to what the site offers now. Record unresolved product and technical decisions in the [decision list](docs/implementation-plan.md#decisions-for-implementation). Keep design, implementation and verification status distinct.
 - Review the scoped diff before committing. Report the work completed, checks and outcomes, remaining limitations and any decisions made without explicit guidance. Include commit and remote status when publication was requested.

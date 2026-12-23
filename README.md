@@ -1,84 +1,37 @@
 # Math for Kids
 
-Math for Kids is a learning site in development for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
+A free learning site about **divisibility and remainders** for children roughly 8–12 years old. Children look at a picture, try an interactive model, then practise and recall the idea later. The site works in Ukrainian, Russian and English. Each lesson, card and review stays in the one chosen language.
 
-The first pilot will cover **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
+**[Open the site](https://javaquasar.github.io/math-for-kids/)** · [What changed](CHANGELOG.md) · [Releases](https://github.com/javaquasar/math-for-kids/releases)
 
-## Start here
+This is a public pilot. There is no account. Progress stays in the browser on that device, and clearing site data can remove it.
 
-Read [project instructions](AGENTS.md) and the [product vision](docs/product-vision.md) first. The [implementation plan](docs/implementation-plan.md#delivery-status) distinguishes the development preview from later milestones.
+## What is on the site now
 
-After choosing a language, open [Today](https://javaquasar.github.io/math-for-kids/) to resume work or see what is due. [Review](https://javaquasar.github.io/math-for-kids/review/) uses the same queue and keeps the full catalogue of 15 cards. A guided round allows up to six submitted answers, including at most two new skills. You can stop earlier. The workbook cover and pattern activity remain below Today.
-
-Start in [Learn](https://javaquasar.github.io/math-for-kids/learn/) for illustrated notes on ten terms and five rules. In the [Sharing lab](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/), change 14 oranges to 15 and compare the two distributions. Use **Share by hand** to make your own groups or [open C05](https://javaquasar.github.io/math-for-kids/review/C05/) to practise without a worked answer. [C04](https://javaquasar.github.io/math-for-kids/review/C04/) asks when to stop. Choose a reason, check it and compare both drawings. See the [walkthrough](docs/interactive-models.md#working-sharing-lab) and [first-lesson audit](docs/quality-assurance.md#first-lesson-audit).
-
-W09 adds the [Arrays lab](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) and [Digits lab](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/). Try 17 tiles in a 3 × 6 frame, or change 132 to 142 and compare the groups of three. Each lab links to a fresh check when one is available. See the [walkthrough](docs/interactive-models.md#working-arrays-and-digits-labs) and [verification notes](docs/quality-assurance.md#arrays-and-digits-audit).
-
-W10 adds **Ukrainian, Russian and English** throughout the [lessons](https://javaquasar.github.io/math-for-kids/learn/), [reference library](https://javaquasar.github.io/math-for-kids/reference/) and [review cards](https://javaquasar.github.io/math-for-kids/review/). Confirm a language before starting. Change it with the globe or Settings. The model stays in place and the chosen language has its own answers and clues. See the [walkthrough](docs/language-selection.md#working-language-selection) and [QA09 checks](docs/quality-assurance.md#language-audit).
-
-W11 adds [scheduled review and recovery](docs/spaced-repetition.md#today). Saved drafts, help and attempts belong to this browser profile. Clearing site data can remove them. A different browser or device has its own history. If a save fails, keep the tab open and retry. The [QA10 and QA11 checks](docs/quality-assurance.md#review-and-recovery) cover dates, case supply, reloads and duplicate submissions.
-
-W12 adds [Practice and Challenges](docs/problem-practice.md#garden-club-walkthrough). In the English catalogue, search for **seeds** and open the full **Garden club** set. The three original problems ask you to share seeds, explain when to stop and decide whether a tray fits exactly. You can compare a written or paper explanation with an example and record your own assessment. See the [QA12 checks](docs/quality-assurance.md#practice-and-challenges).
-
-W13 adds [My progress](docs/progress-and-motivation.md#my-progress) at `/progress/`. Expand Sharing, Arrays or Digits and choose a skill to see recent work, how it was checked and when to practise again. The 15 skills include five word skills with separate histories for each language. [Achievements](docs/progress-and-motivation.md#achievements) link to the skills that earned them. Only confirmed results count.
-
-| When you need to… | Read |
+| Section | What a child can do there |
 | --- | --- |
-| Find a screen, entry point or return path | [Information architecture](docs/information-architecture.md) |
-| Define identity, fields, media ownership and progress | [Data model](docs/data-model.md) |
-| Select a development task and its prerequisites | [Implementation roadmap](docs/implementation-roadmap.md) |
-| Understand CI/CD, static URLs and release recovery | [Deployment](docs/deployment.md) and [ADR 0002](docs/adr/0002-github-actions-and-pages.md) |
-| Verify a change and record evidence | [Quality assurance](docs/quality-assurance.md) |
+| [Today](https://javaquasar.github.io/math-for-kids/) | Continue saved work or start a short round of up to six answers with what is due. |
+| [Learn](https://javaquasar.github.io/math-for-kids/learn/) | Read three illustrated lessons and use their labs: [share oranges](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/), [fill a frame with tiles](https://javaquasar.github.io/math-for-kids/learn/arrays/rows-and-tiles/) and [add digits](https://javaquasar.github.io/math-for-kids/learn/digits/adding-digits/). |
+| [Review](https://javaquasar.github.io/math-for-kids/review/) | Practise 15 cards, one for each skill. A card comes back on a later day, sooner after a mistake or help. |
+| [Practice](https://javaquasar.github.io/math-for-kids/practice/) | Choose an activity from the list below. |
+| [Challenges](https://javaquasar.github.io/math-for-kids/challenges/) | Solve the harder Garden club problems and compare an explanation with an example. |
+| [My progress](https://javaquasar.github.io/math-for-kids/progress/) | See recent work and the next review date for each skill, with achievements. Only confirmed results count. |
+| [Reference](https://javaquasar.github.io/math-for-kids/reference/) | Look up ten terms and five rules. |
 
-Use the [implementation readiness review](docs/implementation-readiness.md) for the first lesson, outstanding decisions and audit outcomes. The [four project agents](docs/implementation-agents.md) cover architecture, development, verification and independent review.
+### Practice activities
 
-## Delivery status
+- **[Divisibility tests](docs/problem-practice.md#divisibility-practice)** is a workbook with eight kinds of exercise, from checking one rule to finding every solution in a range. It explains the tests for 16 divisors. It also has two study sessions, [Why does it work?](docs/problem-practice.md#d21--compare-examples) and [Try from memory](docs/problem-practice.md#d22--retrieve-and-apply).
+- **[Divisibility workshop](docs/problem-practice.md#divisibility-workshop)** has 28 original puzzles in six topics, such as filling two gaps, proving a claim and packing trays.
+- **[Math puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/)** has 12 puzzles about [pairs and order, logic grids and cutting shapes](docs/problem-practice.md#math-puzzles).
+- **[Garden club](docs/problem-practice.md#garden-club-walkthrough)** has three illustrated problems about sharing and planting seeds.
 
-**D1 and D2 reached Pages** through [PR 28](https://github.com/javaquasar/math-for-kids/pull/28). Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. Explore a rule, predict the result on another number and return to your exercise.
+The workbook, the workshop and the puzzles save drafts but give no grades. They do not change review dates or progress.
 
-**D3 and D4 reached Pages** through [PR 29](https://github.com/javaquasar/math-for-kids/pull/29). In **Combine tests**, find the digits that pass every rule. In **Build a number**, arrange all the tiles or decide that no arrangement works.
+## Pilot status
 
-**D5 reached Pages** through [PR 30](https://github.com/javaquasar/math-for-kids/pull/30). The [Reasoning tab](docs/problem-practice.md#d5--reasoning) adds five activities. Find the first mistake, give your own counterexample or choose a reason that covers every case. Each activity has six examples you can revisit.
+The site is ready to try. What is still missing is evidence from people: observed first visits and later returns, checks on physical devices and with assistive technology, and human language review. The [M5 review](docs/m5-session-review.md) tracks this work.
 
-**D6 reached Pages** through [PR 31](https://github.com/javaquasar/math-for-kids/pull/31). In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together.
-
-**D7 reached Pages** through [PR 32](https://github.com/javaquasar/math-for-kids/pull/32). In [Full groups](docs/problem-practice.md#d7--full-groups), find how many objects stay outside complete groups. Starting from the same total each time, find the fewest to remove and the fewest to add.
-
-**D8 reached Pages** through [PR 33](https://github.com/javaquasar/math-for-kids/pull/33). In [All solutions](docs/problem-practice.md#d8--all-solutions), find every number in a range with the required last digit that passes all the divisibility tests. If none work, choose **No solutions**.
-
-**D9 reached Pages** through [PR 34](https://github.com/javaquasar/math-for-kids/pull/34). In [Story problems](docs/problem-practice.md#d9--story-problems), find the smallest change that makes the same supply fit two different layouts. Compare two stories about 50 badges. One allows only additions. The other allows setting badges aside.
-
-**D10 reached Pages** through [PR 35](https://github.com/javaquasar/math-for-kids/pull/35) at `171a445`. [Practice after a mistake](docs/problem-practice.md#d10--practice-after-a-mistake) offers one optional example in **Mixed practice**. Try a different number with the same six divisors or compare two rules. You can skip the example or return to your original answer. All eight [workbook activities](docs/implementation-plan.md#divisibility-workbook-plan) leave scheduled reviews unchanged.
-
-**D11 and D12 reached Pages** through [PR 36](https://github.com/javaquasar/math-for-kids/pull/36) at `61aa1d9`. In the [workbook](docs/problem-practice.md#choosing-an-activity-and-returning), open the current activity name to see all eight choices. Use **Change** to edit round settings and **To the task** to jump to the question. Wait for saving to finish before reloading. If two tabs edit Full groups, review any rejected entry while the tab is still open. See the [release checks](docs/quality-assurance.md#d11-and-d12-publication).
-
-**D13 reached Pages** through [PR 37](https://github.com/javaquasar/math-for-kids/pull/37) at `b830806`. [Learn from an answer](docs/divisibility-development-plan.md#d13-learn-from-an-answer) keeps the first prediction visible, compares chosen digits and yes/no answers with the results and explains why some sets of tiles have no solution. See the [release checks](docs/quality-assurance.md#d13-publication).
-
-**D14 reached Pages** through [PR 38](https://github.com/javaquasar/math-for-kids/pull/38) at `b2afe6e`. [Better rounds](docs/divisibility-development-plan.md#d14-better-rounds) introduces more varied gaps and choices. The workbook checks new rounds for repeated questions and explains when one divisibility test covers another. Saved work keeps its original questions and choices. The workbook remains ungraded.
-
-**D15 reached Pages** through [PR 39](https://github.com/javaquasar/math-for-kids/pull/39) at `27e91f0`. From Practice or a lesson, resume the saved question or [follow a lesson path](docs/problem-practice.md#lesson-paths). Try the same idea in a new setting with recordings, lamps or lanterns. Your regular workbook and scheduled review keep their place. See the [D14 and D15 release checks](docs/quality-assurance.md#d14-and-d15-publication).
-
-**D16 published the adult materials** through [PR 40](https://github.com/javaquasar/math-for-kids/pull/40) at `aaf6e5f`. Use the [workbook session guide](docs/divisibility-session-review.md) and print one blank A4 sheet per visit in the chosen language. Keep completed sheets private and offline. No learner observations have been reported.
-
-**D17 published on Pages** through [PR 41](https://github.com/javaquasar/math-for-kids/pull/41) at `eb43a3b`. Practice, Digits and Review open without the workbook exercises. See the [paired comparison](docs/divisibility-delivery.md), [D18 generator audit](docs/divisibility-generators.md) and [D17–D23 plan](docs/divisibility-development-plan.md#workbook-priorities).
-
-**D18–D23 reached Pages** through [PR 42](https://github.com/javaquasar/math-for-kids/pull/42) at `e315d96` ([v0.1.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.1.0)). From Practice, open Divisibility tests. Choose [Why does it work?](docs/problem-practice.md#d21--compare-examples) and then Compare numbers to explore 36 examples across 16 divisors. Choose [Try from memory](docs/problem-practice.md#d22--retrieve-and-apply) to reconstruct a relationship or recall a rule before applying it. Both sessions leave assessed progress unchanged. See [edition checks](docs/divisibility-editorial.md), [mobile coverage](docs/quality-assurance.md#d20-mobile-access) and the [design for a possible future import](docs/divisibility-import-design.md). The pilot has no dependency on that collection.
-
-**[Divisibility workshop](docs/problem-practice.md#divisibility-workshop).** Open Practice and choose Divisibility workshop, or use the activity chooser inside Divisibility tests. Try 28 original puzzles across six topics. Fill two gaps, build a number, prove a claim or break it, pack trays, work with sums and products, and meet two conditions. Each puzzle has a hint, a worked solution and a saved draft. The workshop leaves grades and scheduled reviews unchanged. See the [D24–D29 plan](docs/divisibility-development-plan.md#workbook-expansion).
-
-**[Math puzzles](docs/problem-practice.md#math-puzzles).** Open Practice and choose Math puzzles, or [go directly to the puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/). Compare pairs and roles, swap two objects and discover when the order changes the answer. Mark and revise a logic grid to find the only assignment that fits the clues. Cut a figure into two pieces, turn them and fit them into a new outline. See the [D30–D32 plan](docs/divisibility-development-plan.md#math-workshop).
-
-**W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
-
-For a two-visit session, use the [blank observation sheet](docs/pilot-observation.md). Open the printable adult guide from a local checkout in the child's chosen language — [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html). Keep completed paper copies private and outside Git.
-
-See the [experience audit](docs/experience-audit.md) and [improvement plan](docs/improvement-plan.md#5-decide-with-learners) for the pilot decisions.
-
-The [teaching audit](docs/methodology-audit.md) examines what the 15 skills actually measure. The [proposed work](docs/methodology-plan.md) starts with two reproducible issues in how the site handles previously seen answers.
-
-[Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
-
-The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. Importing the separately analyzed collection requires its own approval. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
+To watch a child use the site, print the adult guide from a local checkout in [Ukrainian](tools/pilot/uk.html), [Russian](tools/pilot/ru.html) or [English](tools/pilot/en.html), and the [blank observation sheet](docs/pilot-observation.md). The divisibility workbook has [its own guide](docs/divisibility-session-review.md). Keep completed sheets private and outside Git.
 
 ## Run locally
 
@@ -93,31 +46,28 @@ npm run preview
 
 Open `http://127.0.0.1:4173/math-for-kids/`. For live development run `npm run dev` and follow the Vite URL with the project prefix. See [local commands](docs/deployment.md#local-commands) for the individual checks and Linux setup.
 
-## Diagrams
+Pull requests are only verified. A passing push to `main` publishes the same tested site to GitHub Pages and checks it there. See the [release path](docs/deployment.md#release-path) and [recent runs](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml).
 
-- [Specification map](docs/architecture.md#how-the-specifications-fit-together), [site navigation](docs/information-architecture.md#navigation-map) and [record relationships](docs/data-model.md#relationships) connect the learner experience to delivery.
+## Documentation
 
-- [Learning flow](docs/architecture.md#learning-flow) follows a learner from core concepts to independent practice, review, and challenges.
-- [Component diagram](docs/architecture.md#component-diagram) shows how the interface, learning and math engines, content, and storage work together.
-- [Pilot diagrams](docs/learning-architecture.md#concept-map) cover prerequisites, [content relationships](docs/learning-architecture.md#content-relationships), the [lesson journey](docs/learning-architecture.md#lesson-journey), [review decisions](docs/learning-architecture.md#review-decisions), and [saving an attempt](docs/learning-architecture.md#recording-an-attempt).
-- [Design diagrams](docs/design-system.md#layout-and-focus) show reading order, [help and retry paths](docs/design-system.md#help-and-feedback), and [localized illustrations](docs/design-system.md#languages-and-illustrations).
-- [Card diagrams](docs/learning-cards.md#entry-and-navigation) cover navigation, [help and return](docs/learning-cards.md#help-and-return), [media references](docs/learning-cards.md#content-and-media) and [publication checks](docs/learning-cards.md#publication-checks).
-- [Model diagrams](docs/interactive-models.md#calculation-and-controls) show guided sharing, [learning modes](docs/interactive-models.md#learning-modes), [component responsibilities](docs/interactive-models.md#component-responsibilities) and [rapid input during motion](docs/interactive-models.md#state-and-interruption).
+Read the [project instructions](AGENTS.md) and [product vision](docs/product-vision.md) first. The documentation is in English.
 
-## Project documents
+| Question | Document |
+| --- | --- |
+| What is planned and in what order? | [Implementation plan](docs/implementation-plan.md), [roadmap](docs/implementation-roadmap.md) and [readiness review](docs/implementation-readiness.md) |
+| How is the site built? | [Architecture](docs/architecture.md), [technology stack](docs/technology-stack.md) and [ADR 0001](docs/adr/0001-pilot-technology-stack.md) |
+| What does each skill and card check? | [Learning architecture](docs/learning-architecture.md) and [learning cards](docs/learning-cards.md) |
+| How do the lesson models work? | [Interactive models](docs/interactive-models.md) |
+| When does a card come back? | [Spaced repetition](docs/spaced-repetition.md) |
+| How do languages stay separate? | [Language selection](docs/language-selection.md) |
+| How do problems and the workbook work? | [Problem practice](docs/problem-practice.md) and the [workbook plan](docs/divisibility-development-plan.md) |
+| What does progress show? | [Progress and motivation](docs/progress-and-motivation.md) |
+| Where is each screen, and how should it look? | [Information architecture](docs/information-architecture.md) and [design system](docs/design-system.md) |
+| What is stored? | [Data model](docs/data-model.md) |
+| How is a change checked and published? | [Quality assurance](docs/quality-assurance.md), [deployment](docs/deployment.md) and [ADR 0002](docs/adr/0002-github-actions-and-pages.md) |
+| What did the audits find? | [Experience audit](docs/experience-audit.md), [improvement plan](docs/improvement-plan.md), [teaching audit](docs/methodology-audit.md) and [proposed work](docs/methodology-plan.md) |
+| Who does what in team work? | [Project agents](docs/implementation-agents.md) |
 
-- [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
-- [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).
-- [Stage 3 learning cards](docs/learning-cards.md) pairs [seven questions with their visual explanations](docs/learning-cards.md#seven-visual-examples) and specifies [all 15 pilot checks](docs/learning-cards.md#check-inventory).
-- [Stage 4 interactive models](docs/interactive-models.md) illustrates [sharing](docs/interactive-models.md#division-model), [factor pairs](docs/interactive-models.md#factor-pair-model) and [divisibility by three](docs/interactive-models.md#divisibility-model). See [what stays hidden on each card](docs/interactive-models.md#card-visibility).
-- [Stage 5 language selection](docs/language-selection.md) shows [first use](docs/language-selection.md#first-visit-and-return), [one lesson in three separate sessions](docs/language-selection.md#one-lesson-in-three-separate-sessions), [a switch with a draft](docs/language-selection.md#switch-and-return) and [glossary help during recall](docs/language-selection.md#glossary-and-term-practice).
-- [Stage 6 spaced repetition](docs/spaced-repetition.md) shows [Today](docs/spaced-repetition.md#today), [a missed word returning](docs/spaced-repetition.md#after-a-miss), [the calendar](docs/spaced-repetition.md#review-decisions) and [recovery after a failed save](docs/spaced-repetition.md#saving-and-recovery).
-- [Stage 7 problem practice](docs/problem-practice.md) follows the Garden club set from [search](docs/problem-practice.md#find-a-problem) to [a problem with two required pictures](docs/problem-practice.md#read-the-problem-with-its-figures), [visual help](docs/problem-practice.md#hints-and-visual-rules) and [comparison with a worked solution](docs/problem-practice.md#comparing-an-explanation).
-- [Stage 8 progress and motivation](docs/progress-and-motivation.md) connects [the skill map](docs/progress-and-motivation.md#skill-map) to [a review and return](docs/progress-and-motivation.md#review-and-return), [earned achievements](docs/progress-and-motivation.md#achievements) and [the pilot observation guide](docs/progress-and-motivation.md#pilot-observation).
-- [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [term practice](docs/architecture.md#term-practice).
-- [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
-- [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
-- [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.
-- [Agent instructions](AGENTS.md) record the project-wide rules. Write documentation and plans in English.
+The [specification map](docs/architecture.md#how-the-specifications-fit-together) shows how these documents fit together.
 
-The analyzed problem collection and its media stay outside this repository until the owner requests a separate import.
+The site uses only original material. A separately analyzed problem collection stays outside this repository until the owner requests an import.
