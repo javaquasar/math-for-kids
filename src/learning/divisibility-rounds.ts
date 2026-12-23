@@ -13,7 +13,7 @@ function update(book: Book, pair: Pair): Book {
 export function selectPractice(book: Book, selection: Selection): Book {
   const pinned = update(book, activeRounds(book));
   const next = { ...pinned, ...selection };
-  return next.groups[key(next)] ? next : update(next, { current: blank(book.seed, 3), latest: book.seed });
+  return next.groups[key(next)] ? next : update(next, { current: blank(book.seed, 4), latest: book.seed });
 }
 
 export function changeRound(book: Book, change: Partial<Pick<Round, "index" | "drafts">>) {
@@ -39,9 +39,9 @@ export function freshRound(book: Book) {
     // A pick task is the same collection in any display order.
     return JSON.stringify([q.ds, q.mode, q.prompt || [...q.options].sort()]);
   });
-  const seed = nextRoundSeed(latest, prompts(current), candidate => prompts(blank(candidate, 3)),
+  const seed = nextRoundSeed(latest, prompts(current), candidate => prompts(blank(candidate, 4)),
     previous && prompts(previous));
-  return update(book, { current: blank(seed, 3), previous: current, latest: seed });
+  return update(book, { current: blank(seed, 4), previous: current, latest: seed });
 }
 
 export function swapRounds(book: Book) {

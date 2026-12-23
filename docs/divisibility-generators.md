@@ -18,6 +18,13 @@ The trace filter adjusts output only. Each trace line records activity, version,
 
 The 17 seeds are 1, 2, 3, 5, 8, 13, 14, 21, 33, 91, 128, 132, 538, 4096, 2147483645, 2147483646 and 2147483647. Seed 0 denotes the original fixed D1 bank. Check all six positions of each sampled configuration.
 
+## Later generator versions
+
+The counts below record the D18 run. Practice v4 and Build a number v2 followed it. The matrix now also covers all 36,720 sampled v4 cases and the 918 v2 cases for 7. For the other selections v2 repeats the v1 tiles.
+
+- Practice v4 allows one question per gap round where every legal digit works. In v3 such questions could fill a whole level 2 or 3 round for 2, 5 or 10.
+- Build a number v2 gives every set of tiles for 7 a solution. A short reason exists for impossible sets for 11, but for 7 the learner could only check every arrangement.
+
 ## Case counts
 
 | Generator | Coverage | Cases |

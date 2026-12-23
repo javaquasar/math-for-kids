@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { generateExercise, topics } from "../../src/content/divisibility";
 import { groupExercise } from "../../src/content/divisibility-groups";
-import { splitExercise } from "../../src/content/divisibility-lab";
+import { buildExercise, buildGoals, splitExercise } from "../../src/content/divisibility-lab";
 import { solutionExercise } from "../../src/content/divisibility-solutions";
 import { storyExercise } from "../../src/content/divisibility-stories";
 import { groupRounds } from "../../src/learning/divisibility-groups-book";
 import { splitAnswer } from "../../src/learning/divisibility-lab";
+import { initialLab, labExercise, newLab, selectLab, swapLab, type LabBook } from "../../src/learning/divisibility-lab-book";
+import { hasAssignment } from "../../src/math/divisibility-lab";
 import { gradeSolutions } from "../../src/learning/divisibility-solutions";
 import { solutionRounds } from "../../src/learning/divisibility-solutions-book";
 import { storyRounds } from "../../src/learning/divisibility-stories-book";
@@ -138,5 +140,54 @@ describe("D14 mathematical identities across ordinary, swap and wrap transitions
         return `${start}/${sizes.toSorted((a, b) => a - b).join("-")}/${direction}`;
       });
     }
+  });
+});
+
+describe("Informative rounds in D1 generator 4 and D4 generator 2", () => {
+  const levels = [1, 2, 3] as const;
+  const sample = [...Array.from({ length: 40 }, (_, i) => i + 1), 538, maxSeed - 1, maxSeed];
+  const everyLegal = (pattern: string, tests: readonly number[]) =>
+    matches(pattern, tests).length === (pattern.startsWith("?") ? 9 : 10);
+
+  it("asks at most one question per round where every legal digit works, for all topics and levels", () => {
+    for (const ds of topics) for (const mode of ["one", "all"] as const) for (const level of levels) for (const seed of sample) {
+      const prompts = indices.map(i => generateExercise(ds, mode, i, level, seed, 4).prompt);
+      const context = `${ds}/${mode}/${level}/${seed}`;
+      expect(new Set(prompts).size, context).toBe(6);
+      expect(prompts.every(prompt => matches(prompt, ds).length > 0), context).toBe(true);
+      expect(prompts.filter(prompt => everyLegal(prompt, ds)).length, context).toBeLessThanOrEqual(1);
+      if (level > 1) expect(prompts.some(prompt => prompt.startsWith("?")), context).toBe(true);
+      const linked = prompts.filter(prompt => prompt.split("?").length > 2).length;
+      expect(linked, context).toBe(mode === "one" || level === 1 ? 0 : level === 2 ? 3 : 6);
+    }
+  });
+
+  it("gives every set of tiles for 7 a solution and leaves the other topics as they were", () => {
+    for (const goal of buildGoals) for (const level of levels) for (const seed of sample) {
+      const sets = indices.map(i => buildExercise([7], goal, i, level, seed, 2).tiles);
+      expect(sets.every(tiles => hasAssignment(tiles, [7])), `${goal}/${level}/${seed}`).toBe(true);
+      expect(new Set(sets.map(tiles => tiles.toSorted().join())).size).toBe(6);
+    }
+    for (const ds of topics.filter(topic => topic.join() !== "7")) for (const goal of buildGoals) for (const i of indices) {
+      expect(buildExercise(ds, goal, i, 2, 13, 2).tiles).toEqual(buildExercise(ds, goal, i, 2, 13).tiles);
+    }
+  });
+
+  it("reopens an issued impossible set for 7 and uses the newer generator only for new rounds", () => {
+    const topic = topics.findIndex(ds => ds.join() === "7");
+    const impossible = indices.find(i => !hasAssignment(buildExercise([7], "any", i, 1, 1).tiles, [7]))!;
+    const old: LabBook = { mode: "build", topic, level: 1, goal: "any", rounds: {
+      "build/7/1/any": { current: { seed: 1, index: impossible, drafts: {} }, latest: 1 },
+    } };
+    const issued = labExercise(old);
+    expect(issued).toEqual(buildExercise([7], "any", impossible, 1, 1));
+    const fresh = newLab(old);
+    expect(labExercise(fresh).id).toMatch(/^d4\/v2\//);
+    expect(labExercise(swapLab(fresh))).toEqual(issued);
+    const implicit: LabBook = { ...old, rounds: {} };
+    const away = selectLab(implicit, { topic: 0, level: 1, goal: "any" });
+    expect(labExercise(away).id).toMatch(/^d4\/v2\//);
+    expect(labExercise(selectLab(away, { topic, level: 1, goal: "any" }))).toEqual(labExercise(implicit));
+    expect(labExercise(selectLab(initialLab("build"), { topic, level: 1, goal: "any" })).id).toMatch(/^d4\/v2\//);
   });
 });

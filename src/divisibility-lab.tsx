@@ -85,8 +85,8 @@ export function Lab({ mode, guided = false }: { mode: LabMode; guided?: boolean 
   const copy = wording(locale);
   const lab = labWording(locale);
   const [book, save] = useSaved<LabBook>(
-    guided ? "divisibility-path-v1/work/" + mode : mode === "combine" ? "divisibility-lab-v2/combine" : "divisibility-lab-v1/build",
-    () => initialLab(mode), !guided && mode === "combine" ? "divisibility-lab-v1/combine" : undefined,
+    guided ? "divisibility-path-v1/work/" + mode : "divisibility-lab-v2/" + mode,
+    () => initialLab(mode), guided ? undefined : "divisibility-lab-v1/" + mode,
   );
   const { topic, level, goal } = book;
   const { index, draft, hasPrevious } = activeLab(book);

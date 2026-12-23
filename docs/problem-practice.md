@@ -50,7 +50,7 @@ Choose a level separately from the activity. Start at level 1. The generator var
 | 2 | Five digits | Consider other places, including the first digit. In Enumerate, distinguish a single gap from linked gaps. |
 | 3 | Six digits | Use one digit in both gaps throughout Enumerate. Check plausible near misses against every condition in a group. |
 
-In new level 1 rounds for 2, 5 and 10, each gap activity has at most one question where every digit works. Use it to explain why moving the gap away from the units leaves the result unchanged. For 100 at every level, include a number ending in a single zero that fails the test in both **Yes or no?** and **Choose all numbers**.
+In new rounds, each gap activity has at most one question where every legal digit works, for every selection and level. Use it to explain why moving the gap away from the digits that decide the test leaves the result unchanged. At levels 2 and 3 only the question with a gap in the first digit may be of this kind. For 100 at every level, include a number ending in a single zero that fails the test in both **Yes or no?** and **Choose all numbers**.
 
 Starting a new round gives six more questions with the same divisors, activity and level. The browser profile keeps the current round and one previous round for that combination. Switching between them restores the position, choices or typed value, hint and feedback. The version, divisors, activity, level, seed and position identify each generated exercise. Reloading or changing language preserves the numbers and option order.
 
@@ -108,11 +108,11 @@ The opening example uses `24?2` for 4 and 6. The last two digits form a multiple
 
 ### D4 · Build a number
 
-Choose a single divisor or a group and a goal for the round — any matching number, the smallest or the largest. Use each tile exactly once. Two tiles showing the same digit are separate copies. Zero cannot go first. If no arrangement works, indicate that there is no solution. Each round mixes possible and impossible tasks.
+Choose a single divisor or a group and a goal for the round — any matching number, the smallest or the largest. Use each tile exactly once. Two tiles showing the same digit are separate copies. Zero cannot go first. If no arrangement works, indicate that there is no solution. Each round mixes possible and impossible tasks, except for 7. Showing that no arrangement is a multiple of 7 means checking them all, so every new set of tiles for 7 has a solution. A saved round keeps its original tiles.
 
 The explanation counts distinct legal numbers, then shows how many still pass after each successive test. Swapping equal digits leaves the count unchanged. With tiles **0, 1, 1, 2**, six different numbers start with 1 and three start with 2. Of these nine, only **1012** and **1120** pass the test for 4. Either works when any match is allowed. The smallest is 1012 and the largest is 1120. Adding the test for 6 leaves none because the digits always add to 4.
 
-After a correct **No solution** or an explicit reveal, offer a proof the learner can expand. For 11, group arrangements by the digits in alternating places. With **6, 4, 1, 5**, the two totals can be 5 and 11, 6 and 10, or 7 and 9. Their differences are 6, 4 and 2. None is divisible by 11. For 7, group numbers by how many are left after division and let the learner inspect individual calculations. Count each legal number once.
+After a correct **No solution** or an explicit reveal, offer a proof the learner can expand. For 11, group arrangements by the digits in alternating places. With **6, 4, 1, 5**, the two totals can be 5 and 11, 6 and 10, or 7 and 9. Their differences are 6, 4 and 2. None is divisible by 11. For an impossible set for 7 in an earlier saved round, group numbers by how many are left after division and let the learner inspect individual calculations. Count each legal number once.
 
 ### Returning to a round
 
