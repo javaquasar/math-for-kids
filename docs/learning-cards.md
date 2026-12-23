@@ -141,14 +141,31 @@ Use the [Stage 1 card IDs and skill targets](learning-architecture.md#card-cover
 
 ### Contrast cases
 
-The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) keeps six assessed cases on each of 13 cards, nine on C10 and ten on C13. This gives 97 card cases per edition. Count Garden club separately. Lesson predictions earn no credit, use no round slot and change no due date. A displayed term still protects [later recall](spaced-repetition.md#protecting-recall).
+The [Stage 4 candidate](improvement-plan.md#4-test-understanding-with-contrast-cases) kept six assessed cases on each of 13 cards, nine on C10 and ten on C13. [Six later cases per card](#later-variants) bring the supply to 12 on each of 13 cards, 15 on C10 and 16 on C13. This gives 187 card cases per edition. Count Garden club separately. Lesson predictions earn no credit, use no round slot and change no due date. A displayed term still protects [later recall](spaced-repetition.md#protecting-recall).
 
 | Cases | What the check measures | Validation boundary |
 | --- | --- | --- |
 | C10 G–I | Can the learner distinguish a gap from a spare while checking capacity? | Derive the product and compare supply with capacity. Report missing places or spare tiles as nonnegative counts. A negative difference means empty places. Both response fields are required for one decision. |
-| C13 G–J | Can the learner use both digit sums to decide which ticket supplies make complete packs of three? | Check each number separately. Accept only the reviewed choice with the correct conclusion and sum-based reason. Phrase the prompt, choices, clue and solution without naming a recall target. Retain the single divisible number requirement for C13 A–F and C14 A–F. |
+| C13 G–J | Can the learner use both digit sums to decide which ticket supplies make complete packs of three? | Check each number separately. Accept only the reviewed choice with the correct conclusion and sum-based reason. Phrase the prompt, choices, clue and solution without naming a recall target. Retain the single divisible number requirement for the other C13 cases and all C14 cases. |
 
 For C05, validate the numeric response and check correctness first. If a wrong number equals the quotient, ask whether the learner counted the oranges on one plate or the oranges outside. Withhold the answer. Preserve the miss and record the feedback as help for that case. Use ordinary retry feedback for other wrong numbers. Never infer a misconception from a single response.
+
+### Later variants
+
+Cases K–P add six pictures or numbers to every card in each language. They follow the published cases, so saved positions and drafts keep their meaning. Skills, checks and review intervals are unchanged. The [case builder](../src/content/review-cases.ts) and [fixed tasks](../src/math/case-tasks.ts) hold the givens.
+
+| Cases | What they add |
+| --- | --- |
+| C01 K–P | L, N and P ask which oranges are **not** part of the remainder. The other three keep the original question. |
+| C02 K–P | The pictures no longer swap two counts. K and O ask which picture needs more oranges for one more round. |
+| C04 K–P | K, M and P are finished arrangements, so stopping is correct. L, N and O allow one more round. A finished arrangement shows one picture in its explanation. |
+| C05 K–P | K and M ask for the smallest number of oranges to take away. L, N and P ask for the smallest number to add. O leaves none outside. |
+| C07 K–P | Two exact arrangements and four with spare tiles. |
+| C10 K–P | K, N and P leave one empty place. M leaves one spare tile. L and O fit exactly. |
+| C14 K–P | L, M and P use the claim about a final 1. K, N and O keep the claim about a final 3. |
+| Other cards | New quantities for the same question. |
+
+On C05 L, N and P, a wrong answer equal to the leftover amount gets its own feedback. Record it as help, like the feedback for a quotient.
 
 ### Early contrasts
 
@@ -156,11 +173,11 @@ M2 changes what a learner encounters early. The canonical case IDs, targets and 
 
 | Card | New delivery order | What changes across the first examples |
 | --- | --- | --- |
-| C10 · Check a frame | A → B → G → D → C → E → F → H → I | One tile outside, an exact fit, then one empty place. Submit capacity and fit together. |
-| C13 · Explain the test for three | A → G → H → B → C → D → E → F → I → J | First only, both, neither, then second only. The learner chooses a conclusion with a reason. |
-| C14 · Test a claim | A → B → D → C → E → F | The qualifying number is on the left, right, right, left, left and right. |
+| C10 · Check a frame | A → B → G → D → C → E → F → H → I, then K–P | One tile outside, an exact fit, then one empty place. Submit capacity and fit together. |
+| C13 · Explain the test for three | A → G → H → B → C → D → E → F → I → J, then K–P | First only, both, neither, then second only. The learner chooses a conclusion with a reason. |
+| C14 · Test a claim | A → B → D → C → E → F, then K–P | The qualifying number is on the left, right, right, left, left and right. |
 
-On C01 the loose group appears above the plates in B, D and F and below in A, C and E. Pointing to the drawing and selecting a named option must produce the same selection. Keep the spoken quantities independent of screen position. On C09 both claims start with the same number. A, C and E start with a factor. B, D and F start with the product. The learner has to distinguish the two relationships.
+On C01 the loose group appears above the plates in B, D, F, L, M and P and below in the other cases. Pointing to the drawing and selecting a named option must produce the same selection. Keep the spoken quantities independent of screen position. On C09 both claims start with the same number. A, C, E, K, N and O start with a factor. B, D, F, L, M and P start with the product. The learner has to distinguish the two relationships.
 
 **After C14.** The optional question asks whether 153 and 183 divide evenly by three because both end in three. Commit to a reason before choosing a counterexample. Both conclusions are true, since the sums are 9 and 12. The proposed rule fails for 163, whose sum is 10. Show these calculations only after the learner chooses. Preserve the scored decision and keep the comparison in the selected language. Avoid naming the answers to C06 and C15.
 
@@ -273,6 +290,10 @@ flowchart TD
 - **Whole number** — For these pilot cards, accept an unsigned decimal whole number after trimming surrounding spaces. Compare the numeric value, including zero. Ask for correction when the input is empty, fractional or unreadable. See [problem practice](problem-practice.md#checking-a-number) for the exact-count examples and combined decisions.
 - **Term** — On C06, C11 and C15, keep a blank or a numeral in the field and request a word or phrase. Keep focus there. Do not fetch a solution, record a miss, add help or change the due date. Recognize decimal digits with optional spacing, a leading sign and up to one decimal point or comma. For words, trim, collapse whitespace and fold case in the selected language. Ignore one final `.` and any space before it. Match only a reviewed form for this case and language. Preserve spelling, apostrophes, internal and repeated punctuation. An unsupported word receives local feedback and counts as a miss.
 - **Reasoning** — Use a reviewed choice combining conclusion and reason, or a single compound check such as C10. Show partial feedback for a correct substep without granting a second skill. Use [the Stage 7 rubric](problem-practice.md#comparing-an-explanation) for open explanations and drawings.
+
+### Spelling slips
+
+On C06, C11 and C15 one letter can be missing, extra or wrong, or two neighbouring letters can be swapped. Ask the child to check the spelling and return focus to the field. Do not show the word, the reviewed form or the position of the slip. Record no attempt, miss, help or date change. The child still has to write a reviewed form, so a corrected answer can count as independent. The [Learning Engine](../src/learning/practice.ts) compares the entry with every reviewed form in the active language. Grade two or more wrong letters, another word and another language's term as usual.
 
 ### One language throughout
 

@@ -1,4 +1,4 @@
-export type CaseId = "A" | "B" | "D" | "E" | "F" | "G";
+export type CaseId = "A" | "B" | "D" | "E" | "F" | "G" | "K" | "L" | "M" | "N" | "O" | "P";
 
 type CaseIdentity = {
   caseId: CaseId;

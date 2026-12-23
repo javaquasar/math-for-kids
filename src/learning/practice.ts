@@ -1,3 +1,4 @@
+import { sharingTask } from "../math/case-tasks";
 import { completeSharing } from "../math/sharing";
 import type { Method, Answer, Solution, Prompt } from "../content/inventory-schema";
 
@@ -79,7 +80,36 @@ function normalizeTerm(value: string, locale: Submission["locale"]) {
   return value.trim().replace(/\s+/g, " ").toLocaleLowerCase(locale);
 }
 
-function evaluate({ cardId, method, draft, locale, prompt }: GradeInput, answer: Answer): Evaluation | null {
+// Only a single sentence-ending full stop is optional. Leave the reviewed forms intact.
+function typedTerm(text: string, locale: Submission["locale"]) {
+  const response = normalizeTerm(text, locale);
+  return response.endsWith(".") ? response.slice(0, -1).trimEnd() : response;
+}
+
+// One letter is missing, extra or wrong, or two neighbours are swapped.
+function oneLetterAway(typed: string, form: string) {
+  const a = [...typed];
+  const b = [...form];
+  if (typed === form || Math.abs(a.length - b.length) > 1) return false;
+  let start = 0;
+  while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
+  const rest = (word: string[], from: number) => word.slice(from).join("");
+  if (a.length > b.length) return rest(a, start + 1) === rest(b, start);
+  if (a.length < b.length) return rest(a, start) === rest(b, start + 1);
+  return rest(a, start + 1) === rest(b, start + 1) ||
+    (a[start] === b[start + 1] && a[start + 1] === b[start] && rest(a, start + 2) === rest(b, start + 2));
+}
+
+// A near spelling returns to the field without an attempt. The learner still has to write the reviewed form.
+export function checkSpelling(method: Method, draft: Draft, answer: Answer, locale: Submission["locale"]): Validation | null {
+  if (method !== "term" || !Array.isArray(answer)) return null;
+  const word = typedTerm(draft.text, locale);
+  const forms = answer.map(form => normalizeTerm(String(form), locale));
+  return !forms.includes(word) && forms.some(form => oneLetterAway(word, form))
+    ? { field: "text", message: "checkSpelling" } : null;
+}
+
+function evaluate({ cardId, caseId, method, draft, locale, prompt }: GradeInput, answer: Answer): Evaluation | null {
   switch (method) {
     case "choice":
       return typeof answer === "string" && isOption(prompt, answer) ? { correct: draft.choice === answer } : null;
@@ -89,8 +119,10 @@ function evaluate({ cardId, method, draft, locale, prompt }: GradeInput, answer:
       if (response === answer) return { correct: true };
       const scene = prompt.scenes[0];
       if (cardId === "C05" && scene?.kind === "sharing" && scene.each === 0) {
-        const { each } = completeSharing({ ...scene, total: scene.outside });
-        if (response === each) return { correct: false, feedback: "comparePlate" };
+        const { each, outside } = completeSharing({ ...scene, total: scene.outside });
+        const task = sharingTask(caseId);
+        if (task === "add" && response === outside) return { correct: false, feedback: "addNotLeft" };
+        if (task === "left" && response === each) return { correct: false, feedback: "comparePlate" };
       }
       return { correct: false };
     }
@@ -98,10 +130,7 @@ function evaluate({ cardId, method, draft, locale, prompt }: GradeInput, answer:
       if (!Array.isArray(answer) || !answer.length || !answer.every((form) => typeof form === "string")) return null;
       const forms = answer.map((form) => normalizeTerm(form, locale));
       if (forms.includes("")) return null;
-      // Only a single sentence-ending full stop is optional. Leave the reviewed forms intact.
-      const response = normalizeTerm(draft.text, locale);
-      const word = response.endsWith(".") ? response.slice(0, -1).trimEnd() : response;
-      return { correct: forms.includes(word) };
+      return { correct: forms.includes(typedTerm(draft.text, locale)) };
     }
     case "pair": {
       if (!Array.isArray(answer) || answer.length !== 2 ||

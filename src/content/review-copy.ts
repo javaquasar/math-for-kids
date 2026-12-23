@@ -28,6 +28,66 @@ const rows = {
     "Апельсинів — {total}, тарілок — {plates}. Розклади апельсини порівну на ці тарілки. Скільки залишиться?",
     "Апельсинов — {total}, тарелок — {plates}. Разложи апельсины поровну на эти тарелки. Сколько останется?",
   ],
+  roundNeedQuestion: [
+    "Add one more orange to every plate. Which picture needs more oranges for that?",
+    "На кожну тарілку треба покласти ще по одному апельсину. Для якого малюнка їх потрібно більше?",
+    "На каждую тарелку нужно положить ещё по одному апельсину. Для какого рисунка их нужно больше?",
+  ],
+  platesPair: [
+    "Picture A has {plates} plates with {each} on each. Picture B has {otherPlates} plates with {otherEach} on each.",
+    "На малюнку A тарілок — {plates}, апельсинів на кожній — {each}. На малюнку B тарілок — {otherPlates}, апельсинів на кожній — {otherEach}.",
+    "На рисунке A тарелок — {plates}, апельсинов на каждой — {each}. На рисунке B тарелок — {otherPlates}, апельсинов на каждой — {otherEach}.",
+  ],
+  sharedQuestion: [
+    "Which oranges are not part of the remainder?",
+    "Які апельсини не входять до остачі?",
+    "Какие апельсины не входят в остаток?",
+  ],
+  sharedClue: [
+    "First find the oranges that could not make a whole round. The question asks about the others.",
+    "Спочатку знайди апельсини, яких не вистачило на повне коло. Запитують про решту.",
+    "Сначала найди апельсины, которых не хватило на полный круг. Спрашивают про остальные.",
+  ],
+  sharedReason: [
+    "The remainder is the number of oranges outside the plates. Here it is {outside}. The oranges on the plates are already shared equally.",
+    "Апельсинів поза тарілками — {outside}. Це остача. Апельсини на тарілках уже розкладено порівну.",
+    "Апельсинов вне тарелок — {outside}. Это остаток. Апельсины на тарелках уже разложены поровну.",
+  ],
+  removeQuestion: [
+    "There are {total} oranges and {plates} plates. What is the smallest number of oranges to take away so the rest can be shared equally?",
+    "Апельсинів — {total}, тарілок — {plates}. Яку найменшу кількість апельсинів треба прибрати, щоб решту розкласти порівну?",
+    "Апельсинов — {total}, тарелок — {plates}. Какое наименьшее количество апельсинов нужно убрать, чтобы остальные разложить поровну?",
+  ],
+  removeReason: [
+    "The full rounds use {shared} oranges. The number left outside is {outside}. Take those away, and the rest are shared equally.",
+    "Апельсинів на тарілках — {shared}, поза тарілками — {outside}. Прибери ті, що поза тарілками, і решту буде розкладено порівну.",
+    "Апельсинов на тарелках — {shared}, вне тарелок — {outside}. Убери те, что вне тарелок, и остальные будут разложены поровну.",
+  ],
+  addQuestion: [
+    "There are {total} oranges and {plates} plates. What is the smallest number of oranges to add so they can all be shared equally?",
+    "Апельсинів — {total}, тарілок — {plates}. Яку найменшу кількість апельсинів треба додати, щоб усі розкласти порівну?",
+    "Апельсинов — {total}, тарелок — {plates}. Какое наименьшее количество апельсинов нужно добавить, чтобы все разложить поровну?",
+  ],
+  addClue: [
+    "Make all the full rounds first. In the next round, how many plates would not get an orange?",
+    "Спочатку зроби всі повні кола. Скільком тарілкам не вистачить апельсина в наступному колі?",
+    "Сначала сделай все полные круги. Скольким тарелкам не хватит апельсина в следующем круге?",
+  ],
+  addReason: [
+    "After the full rounds, the number left outside is {outside}. Another round needs {plates}. {plates} − {outside} = {answer}.",
+    "Після повних кіл апельсинів поза тарілками — {outside}. Для ще одного кола потрібно {plates}. {plates} − {outside} = {answer}.",
+    "После полных кругов апельсинов вне тарелок — {outside}. Для ещё одного круга нужно {plates}. {plates} − {outside} = {answer}.",
+  ],
+  stopChoice: [
+    "Yes. There are too few oranges outside for one more round.",
+    "Так, апельсинів поза тарілками замало для ще одного кола.",
+    "Да, апельсинов вне тарелок не хватит на ещё один круг.",
+  ],
+  stopReason: [
+    "Compare the loose oranges with the number of plates. With {outside} loose and {plates} plates, there are not enough for another full round.",
+    "Порівняй кількість апельсинів поза тарілками з кількістю тарілок. Апельсинів поруч — {outside}, тарілок — {plates}. На ще одне повне коло не вистачає.",
+    "Сравни количество апельсинов вне тарелок с количеством тарелок. Апельсинов рядом — {outside}, тарелок — {plates}. На ещё один полный круг не хватает.",
+  ],
   exactFitQuestion: [
     "Will {supply} tiles fit a {rows} × {columns} frame exactly?",
     "Плиток — {supply}. Чи заповнять вони рамку {rows} × {columns} без порожніх місць і зайвих плиток?",

@@ -2,15 +2,23 @@ import type { Locale, Solution, Workbook } from "./publication.ts";
 import type { Resource } from "./read-step.ts";
 import { reviewCopy } from "./review-copy.ts";
 import { sharingDiagram, sharingDiagramSize } from "./sharing-diagram.ts";
+import { addedCaseIds } from "../math/case-tasks.ts";
 import { completeSharing, type Arrangement } from "../math/sharing.ts";
 
 // The original guided lesson already owns C04 case C.
-const sharingReviewIds = ["D", "E", "F", "G"] as const;
+const sharingReviewIds = ["D", "E", "F", "G", ...addedCaseIds] as const;
 const proposals: Arrangement[] = [
   { total: 13, plates: 3, each: 3, outside: 4 },
   { total: 15, plates: 4, each: 2, outside: 7 },
   { total: 18, plates: 5, each: 2, outside: 8 },
   { total: 21, plates: 5, each: 3, outside: 6 },
+  // From K, half of the pictures are finished, so "keep sharing" is not always right.
+  { total: 14, plates: 5, each: 2, outside: 4 },
+  { total: 12, plates: 5, each: 1, outside: 7 },
+  { total: 19, plates: 4, each: 4, outside: 3 },
+  { total: 7, plates: 2, each: 2, outside: 3 },
+  { total: 23, plates: 5, each: 3, outside: 8 },
+  { total: 11, plates: 3, each: 3, outside: 2 },
 ];
 
 export function appendSharingReview(
@@ -31,19 +39,25 @@ export function appendSharingReview(
   for (const [index, proposal] of proposals.entries()) {
     const final = completeSharing(proposal);
     const group = [proposal.total, proposal.plates].join("/");
-    if (known.has(group) || final.each - proposal.each !== 1) {
-      throw new Error("Review C04 requires a fresh sharing group with one more round");
+    const caseId = sharingReviewIds[index];
+    const added = addedCaseIds.some(id => id === caseId);
+    const rounds = final.each - proposal.each;
+    if (known.has(group) || (rounds !== 1 && !(added && rounds === 0))) {
+      throw new Error("Review C04 requires a fresh sharing group with at most one more round");
     }
     known.add(group);
-    const caseId = sharingReviewIds[index];
     const path = "media/c04-" + caseId.toLowerCase();
     const prefix = "steps/" + (locale === "en" ? "" : locale + "-") + caseId;
     const before = picture(path + ".svg", proposal);
-    const after = picture(path + "-final.svg", final);
-    const choices = index % 2 ? [...first.choices].reverse() : first.choices;
+    const after = rounds ? picture(path + "-final.svg", final) : before;
+    // The original "equal" option gives a reason that never justifies stopping.
+    const round = first.choices.find(choice => choice.id === firstSolution.expectedOptionId)!;
+    const conclusions = [round, { id: "stop", label: reviewCopy(locale, "stopChoice", {}) }];
+    const choices = added ? (caseId === "M" || caseId === "N" ? conclusions.reverse() : conclusions)
+      : index % 2 ? [...first.choices].reverse() : first.choices;
     const solution: Solution = {
-      expectedOptionId: firstSolution.expectedOptionId,
-      reason: reviewCopy(locale, "C04", proposal),
+      expectedOptionId: rounds ? firstSolution.expectedOptionId : "stop",
+      reason: reviewCopy(locale, rounds ? "C04" : "stopReason", proposal),
       stoppingReason: firstSolution.stoppingReason,
       before: { picture: before, values: proposal },
       after: { picture: after, values: final },

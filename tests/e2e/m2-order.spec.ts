@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { heading } from "./c04-fixture";
 
 const orders = {
-  C10: ["A", "B", "G", "D", "C", "E", "F", "H", "I"],
-  C13: ["A", "G", "H", "B", "C", "D", "E", "F", "I", "J"],
-  C14: ["A", "B", "D", "C", "E", "F"],
+  C10: ["A", "B", "G", "D", "C", "E", "F", "H", "I", ..."KLMNOP"],
+  C13: ["A", "G", "H", "B", "C", "D", "E", "F", "I", "J", ..."KLMNOP"],
+  C14: ["A", "B", "D", "C", "E", "F", ..."KLMNOP"],
 };
 const copy = {
   en: { another: "Try another", correct: "You got it!" },
@@ -26,7 +26,7 @@ for (const [card, expected] of Object.entries(orders)) {
     await locale(page, "en");
     const prompts: string[] = [];
     page.on("request", request => {
-      const match = new URL(request.url()).pathname.match(new RegExp(`/steps/${card}-([A-J])-prompt\\.json$`));
+      const match = new URL(request.url()).pathname.match(new RegExp(`/steps/${card}-([A-P])-prompt\\.json$`));
       if (match) prompts.push(match[1]);
     });
     await page.goto(`review/${card}/`);

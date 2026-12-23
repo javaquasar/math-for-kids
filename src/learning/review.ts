@@ -242,8 +242,14 @@ const arrayWorkedTargets: Readonly<Record<string, {
   "C08-B": { rows: 4, columns: 6, spare: 0, targets: ["C10-F"] },
   "C08-E": { rows: 5, columns: 4, spare: 0, targets: ["C10-B"] },
   "C08-F": { rows: 5, columns: 5, spare: 0, targets: ["C10-D"] },
+  "C08-L": { rows: 5, columns: 6, spare: 0, targets: ["C10-L"] },
+  "C08-P": { rows: 3, columns: 2, spare: 0, targets: ["C10-O"] },
   "C11-C": { rows: 3, columns: 5, spare: 0, targets: ["C10-H"] },
   "C11-E": { rows: 5, columns: 5, spare: 0, targets: ["C10-D"] },
+  "C11-K": { rows: 4, columns: 5, spare: 0, targets: ["C10-B"] },
+  "C11-M": { rows: 5, columns: 6, spare: 0, targets: ["C10-L"] },
+  "C11-O": { rows: 4, columns: 6, spare: 0, targets: ["C10-F"] },
+  "C11-P": { rows: 3, columns: 2, spare: 0, targets: ["C10-O"] },
 };
 
 const factWorkedTargets: Readonly<Record<string, {

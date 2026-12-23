@@ -11,8 +11,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { readStep } from "./content/read-step";
 import { canUpgradePractice } from "./learning/practice-revisions";
-import { validateDraft, type Draft } from "./learning/practice";
+import { checkSpelling, validateDraft, type Draft } from "./learning/practice";
 import { caseAssistance, matchesWorkedScenes, recordExposure, recordWorkedResult, studyClock } from "./learning/review";
+import { sharingTask, usesSecondWording } from "./math/case-tasks";
 import { PageLink } from "./navigation";
 import { initialRun, usePractice, type CardInfo, type LessonInfo } from "./practice-session";
 import { Step } from "./step";
@@ -188,6 +189,12 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
         if (kind === "load") focus.current = miss ? "reveal" : "check";
         else if (kind === "reveal") dispatch({ ...event, action: { type: "reveal", solution: answer } });
         else {
+          const spelling = checkSpelling(mode, draft, answer.answer, card.locale);
+          if (spelling) {
+            focus.current = spelling.field;
+            setIssue(spelling);
+            return;
+          }
           const latest = learner.read().profile;
           const target = practiceCase(card, index, workbook, latest);
           const assistance = caseAssistance(latest.review, target);
@@ -264,7 +271,7 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
           {card.id === "C02" && <h2>{t("Picture")} {i === 0 ? "A" : "B"}</h2>}
           <CardFigure scene={scene} regions={card.id === "C01" ? {
             selected: typeof result?.answer === "string" ? result.answer : draft.choice, disabled: busy || phase !== "prompt",
-            onSelect: choice => edit("choice", choice), looseFirst: ["B", "D", "F"].includes(item.caseId),
+            onSelect: choice => edit("choice", choice), looseFirst: usesSecondWording(item.caseId),
           } : undefined} />
         </div>)}
         {scratch && phase === "prompt" && <section className="model-scratch" aria-label={t("My working")}>
@@ -300,7 +307,7 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
           {miss ? <Feedback tone="retry"><p>{t(run.feedback ?? (card.id === "C06" ? "Which word names what is left over?" : "Try again, or ask for a hint."))}</p></Feedback> : <>
             {(mode === "term" || mode === "number" || mode === "combined") &&
               <label className="wb-field">
-                <span className="wb-field-label">{t(fieldLabels[card.id] ?? "Your word")}</span>
+                <span className="wb-field-label">{t(card.id === "C05" && sharingTask(item.caseId) !== "left" ? "Your answer" : fieldLabels[card.id] ?? "Your word")}</span>
                 <input id="text" className="wb-input" type="text" inputMode={mode === "term" ? "text" : "numeric"}
                   autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false}
                   value={draft.text} {...shared} aria-invalid={issue?.field === "text" || undefined}

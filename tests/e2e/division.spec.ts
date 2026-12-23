@@ -303,7 +303,7 @@ test("uses picture taps and keyboard cancellation on C05 without filling or eval
   await expect(heading(page, c05A)).toBeVisible();
 });
 
-test("Reset remembers all six shown cases and offers guided practice", async ({ page }) => {
+test("Reset remembers all shown cases and offers guided practice", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(sharingPath);
   const lab = sharingLab(page);
@@ -315,6 +315,12 @@ test("Reset remembers all six shown cases and offers guided practice", async ({ 
     [["Remove one orange", "Remove one plate"], 13, 3, 4, 1],
     [["Add one orange", "Add one orange", "Add one orange"], 16, 3, 5, 1],
     [["Add one plate", "Add one plate"], 16, 5, 3, 1],
+    [["Remove one plate"], 16, 4, 4, 0],
+    [["Remove one orange", "Remove one orange", "Remove one orange", "Remove one orange", "Remove one orange", "Remove one orange"], 10, 4, 2, 2],
+    [["Add one orange", "Add one plate"], 11, 5, 2, 1],
+    [["Remove one orange", "Remove one orange"], 9, 5, 1, 4],
+    [["Remove one orange", "Remove one orange"], 7, 5, 1, 2],
+    [["Remove one plate", "Remove one plate"], 7, 3, 2, 1],
   ] as const) {
     for (const control of controls) await button(lab, control).press("Enter");
     await expectDistribution(lab, total, plates, each, loose);

@@ -71,6 +71,7 @@ function Explanation({ solution }: { solution: Solution }) {
   const reserved = round?.active?.choice.case.cardId === "C04" ||
     (round?.status === "open" && round.lastEventId && events[round.lastEventId]?.submission.case.cardId === "C04");
   const { outside, plates } = solution.after.values;
+  const another = solution.after.values.each > solution.before.values.each;
   const solved = state.outcome !== null && state.outcome !== "miss";
   const first = state.attempts.find(attempt => attempt.caseId === state.caseId);
   return (
@@ -78,7 +79,7 @@ function Explanation({ solution }: { solution: Solution }) {
       {first?.outcome === "miss" && <p className="study-note">{t("Your first try needs another look.")}</p>}
       <div className="card-frames" aria-live="polite">
         <Arrangement title={t("At the start")} frame={solution.before} />
-        {!replay && <Arrangement title={t("After one more round")} frame={solution.after} />}
+        {!replay && another && <Arrangement title={t("After one more round")} frame={solution.after} />}
       </div>
       {!replay && <Feedback tone={solved ? "success" : "clue"}>
         <p>{solution.reason}</p>
@@ -242,7 +243,8 @@ export function Card() {
   }, [stage, started, prompt, state.caseId, state.phase]);
   const titles = {
     independent: "You got it!", assisted: "You got it with help!",
-    correction: "You corrected it!", miss: "One more round",
+    correction: "You corrected it!",
+    miss: solution && solution.after.values.each === solution.before.values.each ? "Let’s look together" : "One more round",
   };
   return (
     <>

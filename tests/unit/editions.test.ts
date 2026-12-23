@@ -68,7 +68,7 @@ test("publishes 45 locale-bound variants over the same card revisions, cases and
       const source = base.workbook.inventory.cards[index];
       expect(card).toMatchObject({ id: source.id, path: source.path, lesson: source.lesson, locale, revision: card.id === "C11" ? 3 : ["C01", "C05", "C07", "C09", "C10", "C13", "C15"].includes(card.id) ? 2 : 1 });
       const extra = card.id === "C10" ? "GHI" : card.id === "C13" ? "GHIJ" : "";
-      expect(card.cases.map(item => item.caseId)).toEqual(card.id === "C04" ? [] : [..."ABCDEF" + extra]);
+      expect(card.cases.map(item => item.caseId)).toEqual(card.id === "C04" ? [] : [..."ABCDEF" + extra + "KLMNOP"]);
       if (locale !== "en") expect(card.label).not.toBe(source.label);
       for (const [position, item] of card.cases.entries()) {
         const english = source.cases[position];
@@ -105,12 +105,14 @@ test("C04 preserves the ordered neutral SVGs, exact options and phase-local desc
   for (const locale of locales) {
     const edition = readResource<Edition>(steps, resources[locale]);
     const prompts = edition.workbook.prompts;
-    expect(prompts.map(({ identity }) => identity.caseId)).toEqual(["A", "B", "D", "E", "F", "G"]);
+    expect(prompts.map(({ identity }) => identity.caseId)).toEqual([..."ABDEFGKLMNOP"]);
     for (const [index, prompt] of prompts.entries()) {
       const base = english.workbook.prompts[index];
       const code = prompt.identity.caseId.toLowerCase();
       const name = index < 2 ? code : "c04-" + code;
-      const expected = [`media/${name}.svg`, `media/${name}-final.svg`];
+      // A finished arrangement reuses its picture instead of drawing one more round.
+      const finished = ["K", "M", "P"].includes(prompt.identity.caseId);
+      const expected = [`media/${name}.svg`, `media/${name}${finished ? "" : "-final"}.svg`];
       expect(prompt.identity).toEqual({ ...base.identity, locale });
       expect(prompt.choices.map(({ id }) => id)).toEqual(base.identity.optionIds);
       expect(prompt.picture.relativePath).toBe(expected[0]);

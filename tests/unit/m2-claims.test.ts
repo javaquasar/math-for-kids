@@ -24,7 +24,7 @@ test.each(locales)("%s C09 holds the leading value fixed and varies the relation
     const starts = prompt.choices.map(option => Number(option.label.match(/^\d+/)?.[0]));
     expect(starts[0], item.caseId).toBe(starts[1]);
     expect(prompt.choices.map(option => option.id)).toEqual(["q", "p"]);
-    expect(solution.answer).toBe(["A", "C", "E"].includes(item.caseId) ? "p" : "q");
+    expect(solution.answer).toBe(["A", "C", "E", "K", "N", "O"].includes(item.caseId) ? "p" : "q");
     const beginsWithProduct = starts[0] === fact.product;
     for (const option of prompt.choices) {
       const values = option.label.match(/\d+/g)?.map(Number);
@@ -45,8 +45,8 @@ test.each(locales)("%s C09 holds the leading value fixed and varies the relation
       smallerFirst.push(item.caseId);
     }
   }
-  expect(smallerFirst).toEqual(["A", "C", "E"]);
-  expect(productFirst).toEqual(["B", "D", "F"]);
+  expect(smallerFirst).toEqual(["A", "C", "E", "K", "N", "O"]);
+  expect(productFirst).toEqual(["B", "D", "F", "L", "M", "P"]);
   expect(card.revision).toBe(2);
 });
 

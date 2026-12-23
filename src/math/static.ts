@@ -1,6 +1,7 @@
 import type { Example, FrameResult, Scene, Solution } from "../content/inventory-schema.ts";
 import { frame, type Rectangle } from "./arrays.ts";
 import { digits } from "./digits.ts";
+import { addedCaseIds, recognizesShared, sharingAnswer, sharingTask, usesSecondWording } from "./case-tasks.ts";
 import { completeSharing } from "./sharing.ts";
 import { validateTransfer } from "./transfer.ts";
 
@@ -55,16 +56,22 @@ export function solveExample(id: string, example: Example): Pick<Solution, "scen
     const final = completeSharing({ total, plates, each, outside });
     requireMatch(final.each <= 5);
     requireMatch(id === "C05" ? each === 0 && outside > 0 : each > 0 && outside < plates);
-    if (id === "C01") requireMatch(outside > 0 && answer === "loose");
+    if (id === "C01") requireMatch(outside > 0 && answer === (recognizesShared(example.id) ? "plates" : "loose"));
     if (id === "C02") {
       if (b?.kind !== "sharing") throw new Error("missing second distribution");
-      requireMatch(b.plates * b.each === total && b.outside === 0 && outside === 0 && a.plates !== b.plates);
-      const role = ["A", "C", "E"].includes(example.id) ? "plates" : "each";
+      // The original pairs swap the two counts. The added pairs only need both counts to differ.
+      const swapped = b.plates === each && b.each === plates;
+      requireMatch(b.each > 0 && b.outside === 0 && outside === 0 && a.plates !== b.plates && each !== b.each &&
+        (swapped || addedCaseIds.some(caseId => caseId === example.id)));
+      const role = usesSecondWording(example.id) ? "each" : "plates";
       requireMatch(answer === (a[role] > b[role] ? "left" : "right"));
       return { scenes };
     }
     if (id === "C03") requireMatch(answer === total);
-    if (id === "C05") requireMatch(answer === final.outside);
+    if (id === "C05") {
+      const task = sharingTask(example.id);
+      requireMatch(answer === sharingAnswer(task, final) && (task === "left" || final.outside > 0));
+    };
     if (id === "C06") requireMatch(outside > 0);
     return {
       scenes: [{ kind: "sharing", plates, each: final.each, outside: final.outside }],
@@ -81,7 +88,7 @@ export function solveExample(id: string, example: Example): Pick<Solution, "scen
     return { scenes, equation: `${a.rows} × ${a.columns}${a.spare ? " + " + a.spare : ""} = ${total}` };
   }
   if (id === "C09" && a.kind === "fact") {
-    requireMatch(answer === (["A", "C", "E"].includes(example.id) ? "p" : "q"));
+    requireMatch(answer === (usesSecondWording(example.id) ? "q" : "p"));
     return { scenes };
   }
   if (id === "C10" && a.kind === "frame") {
@@ -95,6 +102,10 @@ export function solveExample(id: string, example: Example): Pick<Solution, "scen
     if (contrast) {
       requireMatch(rows === 3 && columns === 5 && supply === contrast.supply &&
         example.choices.length === 2 && example.choices[0].id === "yes" && example.choices[1].id === "no");
+      return { scenes: [frameResult(rectangle)], equation };
+    }
+    if (addedCaseIds.some(caseId => caseId === example.id)) {
+      requireMatch(missing <= 1 && spare <= 1);
       return { scenes: [frameResult(rectangle)], equation };
     }
     requireMatch(example.id <= "F" && missing === 0 && spare <= 5);

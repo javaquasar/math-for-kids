@@ -230,7 +230,7 @@ Restore an existing offer or active exercise across reloads, language changes an
 
 The practice releases `practice-en-v2`, `practice-uk-v2` and `practice-ru-v2` keep the default activity revision at 1. By M2, C01, C07, C09 and C11 had reached revision 2. See [M3 compatibility](#m3-compatibility) for the current revisions. For C07 the claims and F clue changed. The same picture, skill, check, equivalence group and Yes/No decision remain valid. The [reviewed edition pins](../content/editions-review.json) and [English pin](../content/inventory-review.json) cover the updated sources.
 
-Keep canonical indices A–F in the stored draft keys. [Delivery order](../src/review-catalog.ts) is independent of those indices. A W14 run already at C or D finishes that part in the old order. A retry or language switch retains its place. Only the matching locale restores the selected option.
+Keep canonical indices in the stored draft keys. Append new cases after every published one, as K–P do on each card. [Delivery order](../src/review-catalog.ts) is independent of those indices. A W14 run already at C or D finishes that part in the old order. A retry or language switch retains its place. Only the matching locale restores the selected option.
 
 [Restore C07 revision 1](../src/practice-session.tsx) only for the matching check and case with an empty, `yes` or `no` selection. Retain prior help and exposure. Drop the cached F clue and load the corrected hint on request. The [review engine](../src/learning/review.ts) accepts the same reserved decision at revision 2. Retain original revisions on prior attempts and pending submissions. A display change alone produces no evidence and changes no due date.
 

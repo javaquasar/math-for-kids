@@ -17,7 +17,7 @@ describe.each(["en", "uk", "ru"] as const)("C10 fit contrasts in %s", locale => 
   const card = workbook.inventory.cards.find(card => card.id === "C10")!;
 
   it("keeps A–F and publishes a phase-safe prompt and exact worked frame for G–I", () => {
-    expect(card.cases.map(item => item.caseId)).toEqual(["A", "B", "C", "D", "E", "F", "G", "H", "I"]);
+    expect(card.cases.map(item => item.caseId)).toEqual(["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M", "N", "O", "P"]);
     expect(card.cases.slice(0, 6).map(item => JSON.parse(steps[item.solution.path]).scenes[0].kind)).toEqual(Array(6).fill("array"));
     const catalogue: ProblemCatalogue = JSON.parse(steps[problems.path]);
     expect(catalogue.problems.find(problem => problem.id === "P03")?.cases.map(item => item.equivalenceId)).toEqual(["C10-A", "C10-B"]);

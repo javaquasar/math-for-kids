@@ -181,6 +181,8 @@
   "studyDigitsAsk": "Compare the two outlined digits. What happens to the result?",
   "studyDigitsStep": "Only the middle digit changes. Adding {{after}} instead of {{before}} changes the result from {{from}} to {{to}}.",
   "comparePlate": "Did you count what is on one plate or what is outside?",
+  "addNotLeft": "That is how many are left outside. How many more would one full round need?",
+  "checkSpelling": "Almost. Check the spelling.",
   "contrastSharing": "When should we stop?",
   "contrastArrays": "One space too few?",
   "contrastDigits": "Can the last digit tell us?",
