@@ -14,6 +14,8 @@ import type { Locale, Workbook } from "./content/publication";
 import { readStep, type Resource } from "./content/read-step";
 import type { ReferenceItem } from "./reference-index";
 import type { Edition } from "./content/editions";
+import type { LibraryEdition } from "./content/library";
+import { libraryPath } from "./library-route";
 import { labMessages } from "./lab-messages";
 import { prepareStep } from "./step";
 import { Button } from "./ui/controls";
@@ -54,7 +56,7 @@ function translator(edition: Edition) {
 }
 
 type Context = {
-  workbook: Workbook; locale: Locale; reference: Resource; problems: Resource; open: () => void;
+  workbook: Workbook; locale: Locale; reference: Resource; problems: Resource; library?: Resource; open: () => void;
   cases: Map<string, number>;
 };
 const Language = createContext<Context | null>(null);
@@ -118,9 +120,9 @@ export function ActiveEdition({ edition, open, cases, children }: {
   edition: Edition; open: () => void; cases: Map<string, number>; children: ReactNode;
 }) {
   const instance = useMemo(() => translator(edition), [edition]);
-  const { locale, workbook, reference } = edition;
+  const { locale, workbook, reference, problems, library } = edition;
   return <I18nextProvider i18n={instance}>
-    <Language.Provider value={{ locale, workbook, reference, problems: edition.problems, open, cases }}>{children}</Language.Provider>
+    <Language.Provider value={{ locale, workbook, reference, problems, library, open, cases }}>{children}</Language.Provider>
   </I18nextProvider>;
 }
 
@@ -209,6 +211,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         const catalogue = await prepareStep<ProblemCatalogue>(edition.problems, signal);
         const example = await prepareStep<ProblemPrompt>(catalogue.rule, signal);
         await checkFigures(example.blocks, signal);
+      } else if (active?.library && destination === libraryPath) {
+        if (!edition.library) throw new Error("Missing problem library edition");
+        const bank = await prepareStep<LibraryEdition>(edition.library, signal);
+        if (bank.locale !== choice) throw new Error("Problem library language mismatch");
       } else await prepare(edition, destination, cases, signal);
       if (!list && path.startsWith("/reference") && typeof origin === "string" && (origin.startsWith("/review/") || origin.startsWith("/problems/"))) {
         await prepare(edition, origin, cases, signal);
@@ -220,7 +226,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setNotice(strings[choice]["Language changed"]);
       if (path !== destination) void navigate(destination + "/", { replace: true });
     } catch {
-      if (!signal.aborted) setFailure(loaded ? "lesson" : "edition");
+      if (!signal.aborted) setFailure(loaded && destination !== libraryPath ? "lesson" : "edition");
     } finally {
       if (request.current === controller) { request.current = null; setBusy(false); }
     }

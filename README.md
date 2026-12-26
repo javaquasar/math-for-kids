@@ -66,6 +66,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Divisibility workshop](docs/problem-practice.md#divisibility-workshop).** Open Practice and choose Divisibility workshop, or use the activity chooser inside Divisibility tests. Try 28 original puzzles across six topics. Fill two gaps, build a number, prove a claim or break it, pack trays, work with sums and products, and meet two conditions. Each puzzle has a hint, a worked solution and a saved draft. The workshop leaves grades and scheduled reviews unchanged. See the [D24–D29 plan](docs/divisibility-development-plan.md#workbook-expansion).
 
+**[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 118 rewritten problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
+
 **[Math puzzles](docs/problem-practice.md#math-puzzles).** Open Practice and choose Math puzzles, or [go directly to the puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/). Compare pairs and roles, swap two objects and discover when the order changes the answer. Mark and revise a logic grid to find the only assignment that fits the clues. Cut a figure into two pieces, turn them and fit them into a new outline. See the [D30–D32 plan](docs/divisibility-development-plan.md#math-workshop).
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
@@ -78,7 +80,7 @@ The [teaching audit](docs/methodology-audit.md) examines what the 15 skills actu
 
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 
-The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. Importing the separately analyzed collection requires its own approval. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
+The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. The [W15 scope](docs/implementation-roadmap.md#separate-collection-import) covers adaptations only. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
 
 ## Run locally
 

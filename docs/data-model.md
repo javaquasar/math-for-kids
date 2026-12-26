@@ -200,6 +200,12 @@ The [workshop](problem-practice.md#divisibility-workshop) uses the existing save
 
 Store numeric work, selections and the interaction phase. Keep a blank field distinct from zero and an intentional empty answer. Rebuild feedback and hints in the selected language. Only equivalent mathematics can share work across editions. Any language-specific response belongs to its own edition. These keys supply no evidence for assessments or scheduling.
 
+## Problem library drafts
+
+W15 uses the existing local practice store. Under `library-v1`, `place` holds the active semantic ID and `filters` holds topic, level, picture choice and a separate query per locale. `case/M093`, for example, stores a digit string, a Boolean or an empty value together with the hint, invalid input and editing, checked or revealed state. Zero and No are answers. Neither means blank. Only the equivalent mathematical draft is shared between editions. Resolve feedback and explanations in the selected language. A retry clears just this case.
+
+Revision 1 binds each ID to the same question, givens and answer across three editions. Reordering the library preserves work. A material change to the givens or the requested decision requires a new identity or an explicit revision and migration decision. Never reuse an ID for an unrelated exercise. No library action creates an assessment attempt or scheduled review.
+
 ## Math puzzle drafts
 
 [Free puzzles](problem-practice.md#math-puzzles) use the saved practice store under `puzzles-v1`. Remember the current topic and each topic’s position by stable IDs. Store the editable work and disclosure state for each topic and case separately. An item in a pair retains its identity when its label changes language. Rebuild text and diagrams in the selected edition. Only share equivalent, language-independent choices across editions.

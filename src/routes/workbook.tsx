@@ -3,6 +3,8 @@ import { DivisibilityLink } from "../divisibility-entry";
 import { divisibilityPath } from "../divisibility-route";
 import { PuzzlesPage } from "../puzzles-page";
 import { puzzlesPath } from "../puzzles-route";
+import { LibraryPage } from "../library-page";
+import { libraryPath } from "../library-route";
 import { LessonContrast } from "../lesson-contrast";
 import { MyProgress } from "../my-progress";
 import { SkillReturn } from "../progress-links";
@@ -319,8 +321,9 @@ export default function WorkbookPage() {
   const review = path === paths.review || path.startsWith("/review/");
   const problemRule = origin?.startsWith("/problems/") && path.startsWith("/reference/rule/");
   const puzzles = path === puzzlesPath;
-  const compact = path === divisibilityPath || puzzles;
-  const garden = puzzles || path === divisibilityPath || path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
+  const library = path === libraryPath;
+  const compact = path === divisibilityPath || puzzles || library;
+  const garden = compact || path === "/practice" || path === "/challenges" || path.startsWith("/collections/") ||
     path.startsWith("/problems/") || problemRule;
   const challenge = path === "/challenges" || (path.startsWith("/problems/") && origin === "/challenges") ||
     (problemRule && location.state?.trail?.previous?.path === "/challenges");
@@ -389,7 +392,7 @@ export default function WorkbookPage() {
         <div className="language-tools"><LanguageButton /><Settings /></div>
       </header>
       <main className="journey-paper">
-        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : garden ? <ProblemArea path={path} /> : <>
+        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : library ? <LibraryPage /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
           <PageLink id="back" className="journey-back" to={screen.parent} back>

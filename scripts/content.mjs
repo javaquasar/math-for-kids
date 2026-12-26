@@ -22,6 +22,8 @@ try {
   const garden = JSON.parse(steps[problems.path]);
   const problemCases = garden.problems.reduce((total, problem) => total + problem.cases.length, 0);
   const cases = english.prompts.length + english.inventory.cards.reduce((count, card) => count + card.cases.length, 0);
+  const library = steps["steps/library-en.json"];
+  if (library) console.log(`Validated ${JSON.parse(library).problems.length} library problems in all three languages.`);
   console.log(`Validated ${workbook.inventory.cards.length} cards in ${Object.keys(resources).length} languages (${cases} cases per language), ${problemCases} Garden club cases per language, ${routes.length} entries and ${media.length} public illustrations.`);
 } catch (error) {
   console.error("Content validation:", error.message);

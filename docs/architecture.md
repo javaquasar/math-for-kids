@@ -384,7 +384,11 @@ The activity owns the controls and focus. The Math Engine derives legal arrangem
 
 ### Optional problem package
 
-The [D23 design](divisibility-import-design.md) separates editorial references, owned figures, immutable problem revisions and catalogue placements. A candidate would have to resolve the entire selected graph and pass verification before delivery. The current build reads only approved pilot inputs. W15 requires separate authorization before any collection access or import.
+The [D23 design](divisibility-import-design.md) separates private editorial references from learner content. W15 implements an optional [library](problem-practice.md#problem-library) of independently written adaptations. The public input is `content/library.json`. The client and build never read the private source collection, page images or editorial mapping.
+
+A single record owns a stable ID, topic, level, answer, optional diagram and three editions. Each edition contains a question, a hint and a worked solution, followed by a text alternative when a figure exists. A diagram encodes spatial relationships in aligned lines or a rectangular grid. For selected geometric diagrams, the renderer uses the same labelled rows to draw scalable lines and shapes. Keep numbers, labels and connections consistent with the text alternative. Meaningful details must also be recoverable without seeing the drawing. A set of new views can occupy a single labelled panel. The private mapping preserves the order of the original views separately.
+
+The build validates the complete set of 118 IDs and its required drawings, then produces a separate integrity-checked resource per language. The library route requests the selected edition on demand. An unavailable or corrupt edition must not silently switch languages. The Math Engine parses exact whole numbers. The Learning Engine checks the typed answer against the authored key and controls disclosure. The UI renders the result and stores [local drafts](data-model.md#problem-library-drafts). Review the keys and arguments independently of schema validation.
 
 ## Delivery architecture
 

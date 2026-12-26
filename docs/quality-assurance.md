@@ -610,7 +610,7 @@ For the next physical check record the build, OS, browser, input method, assisti
 - D21 exercises each [visual comparison](../tests/e2e/divisibility-visual.spec.ts) in each edition. Check the original prediction, pass and fail branches, the component tests for 12, the accessible diagram and keyboard return.
 - D22 checks [retrieval and application](../tests/e2e/divisibility-recall.spec.ts). Keep the answer out of visible text and the accessibility tree before disclosure. Check a blank, a misconception, help, comparison, new quantities, another try and a subject or language switch.
 - For both activities [compare the complete stored record](../tests/e2e/workbook-study.ts) before and after the visit. Include the 15-skill review state, award evidence, language-scoped term queues, saved practice and pending writes. Use the existing D17 cold-entry tests and rerun the D20 matrix on the packaged release.
-- D23 is a [design walkthrough](divisibility-import-design.md). Check its links, diagrams, rollback examples, missing-edition behavior and ownership rules. The existing build must still work without external sources. No QA14 reconciliation or import has been performed.
+- D23 is a [design walkthrough](divisibility-import-design.md). Check its links, diagrams, rollback examples, missing-edition behavior and ownership rules. The existing build must still work without external sources. The D23 example does not count as W15 verification.
 
 ### Workshop checks
 
@@ -622,6 +622,19 @@ Use the [workbook plan](divisibility-development-plan.md) and an independent ari
 - **D27** Verify the grouping picture independently against the total, group size and number outside the groups. Check reconstruction, the boundary at one full group and the closest changes in both directions. For an exact division, check whether any change is needed.
 - **D28** Compare each intermediate and final value against direct arithmetic. Enumerate all permitted missing values in the product cases. Distinguish an empty set from a set containing zero and reject an incomplete set.
 - **D29** Enumerate the stated positive domain, including both endpoints. Check each candidate against both conditions. Include 1 when valid. Distinguish all matches from an interval minimum or maximum. Verify equal offsets, different offsets and an impossible pairing.
+
+### Problem library checks
+
+Apply QA14 to the [W15 adaptations](implementation-roadmap.md#separate-collection-import). Keep the source reconciliation local. These are acceptance scenarios, not a record of learner observations.
+
+| Area | Expected evidence |
+| --- | --- |
+| Coverage and independence | Map 118 unique source tasks to M001–M118. Check the transformation, answer, reasoning and new diagrams against the intended method. A shared idea may survive. Copied wording or image files may not. Repeating the mapping must produce the same IDs and order. |
+| Ownership | Preserve private source fragments, shared references and figure order. Cover all 24 directly illustrated tasks and six more that originally used a shared picture. Revision 1 adds two further drawings for M005 and M114. Require all 32 drawings, including those that carry essential data such as the tiles in M057. Compare every illustrated edition with its accessible description. Check that a missing required drawing or alternative blocks the package. |
+| Packaging | Reject missing, unknown or duplicate IDs and invalid answers. With the optional file absent, build the original pilot without a library entry or payload. With it present, reload the project-prefixed route and fetch only the current edition. Exercise a failed fetch and retry. |
+| Discovery | Browse, paginate, search by number and words, combine topic, difficulty and illustration filters, clear an empty result and return to the selected card. Check keyboard focus, touch targets, narrow screens and enlarged text. |
+| Attempts | Check blank, zero, invalid input, wrong and correct integers, both Boolean choices, a hint, solution disclosure and retry. Keep the solution out of the visible and accessible prompt. Check a second case, reload and return. Confirm independent drafts and unchanged assessed progress. |
+| Language | Switch among all three editions. Retain the current mathematical case, values and disclosure state. Change question, hint, feedback, alternative and explanation together. Keep typed searches separate by language. |
 
 ### Math puzzle checks
 
