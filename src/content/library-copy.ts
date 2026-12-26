@@ -1,5 +1,5 @@
 import type { Locale } from "./publication";
-import type { LibraryTopic } from "./library";
+import type { LibraryHintLevel, LibraryTopic } from "./library";
 
 const en = {
   title: "Problem library",
@@ -33,6 +33,8 @@ const en = {
   check: "Check answer",
   hint: "Show hint",
   hideHint: "Hide hint",
+  hintsHeading: "Hints",
+  hintLevels: { 1: "Reminder", 2: "Next step", 3: "Specific clue" } satisfies Record<LibraryHintLevel, string>,
   reveal: "Show solution",
   solution: "Worked solution",
   retry: "Try again",
@@ -79,6 +81,8 @@ const uk: typeof en = {
   check: "Перевірити відповідь",
   hint: "Показати підказку",
   hideHint: "Сховати підказку",
+  hintsHeading: "Підказки",
+  hintLevels: { 1: "Нагадування", 2: "Наступний крок", 3: "Точніша підказка" },
   reveal: "Показати розв’язок",
   solution: "Розв’язок із поясненням",
   retry: "Спробувати ще раз",
@@ -125,6 +129,8 @@ const ru: typeof en = {
   check: "Проверить ответ",
   hint: "Показать подсказку",
   hideHint: "Скрыть подсказку",
+  hintsHeading: "Подсказки",
+  hintLevels: { 1: "Напоминание", 2: "Следующий шаг", 3: "Более точная подсказка" },
   reveal: "Показать решение",
   solution: "Решение с объяснением",
   retry: "Попробовать ещё раз",

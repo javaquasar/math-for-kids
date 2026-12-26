@@ -76,15 +76,17 @@ Only 22 of 118 cases carry level 1. Logic has one such case out of 19, counting 
 
 ### Feedback examples
 
-Offer a small check the learner can perform. The same submitted value can arise from several lines of reasoning. Avoid attributing a misconception to a child on the strength of the number alone.
+[W19](problem-practice.md#help-with-a-problem) uses the five inputs below. Offer a small check the learner can perform. The same submitted value can arise from several lines of reasoning. Avoid attributing a misconception to a child on the strength of the number alone.
 
-| Case | Try this input | Example response for a future check |
+| Case | Try this input | Example teaching response |
 | --- | --- | --- |
 | M080 | 17 | You can remove that many. How many would you need to add? |
 | M081 | 86 | The remainders work. Does the total meet the size condition? |
 | M088 | 8 | Eight buttons sit in the last tray. How many empty spaces does it have? |
 | M090 | 6 | Check whether any of the multiples contributes more than one factor of five. |
 | M103 | 6 | Does every arrangement still make a four-digit number? |
+
+[W20](problem-practice.md#checking-your-work) lets a learner test the bead counts in M067, compare different ticket lists in M020 and try grouping the same three numbers in M054. For an observation, ask the learner to explain why one example can settle M067 while one ticket cannot establish the count in M020.
 
 The [development sequence](implementation-roadmap.md#library-learning-paths-and-extensions) starts with paths through existing problems. A useful observation is whether a learner can choose a first move on a related problem after a break. Keep separate notes on what the child did unaided, what help was visible and whether the child could explain the choice. Never use navigation or a familiar final number as evidence of transfer.
 

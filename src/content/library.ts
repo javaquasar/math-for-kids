@@ -7,6 +7,9 @@ export type LibraryTopic = typeof libraryTopics[number];
 export const libraryLevels = [1, 2, 3] as const;
 export type LibraryLevel = typeof libraryLevels[number];
 
+export const libraryHintLevels = [1, 2, 3] as const;
+export type LibraryHintLevel = typeof libraryHintLevels[number];
+
 export type LibraryFigure = { kind: "grid" | "diagram"; rows: string[]; alt: string };
 export type LibraryProblem = {
   id: string;
@@ -15,6 +18,8 @@ export type LibraryProblem = {
   answer: number | boolean;
   question: string;
   hint: string;
+  hints?: [string, string, string];
+  mistakeFeedback?: { value: number; text: string };
   solution: string;
   figure?: LibraryFigure;
 };

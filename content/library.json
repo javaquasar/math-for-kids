@@ -993,6 +993,20 @@
         "  B A C"
       ]
     },
+    "extraHints": {
+      "en": [
+        "In AB, B is in the ones place. That same digit is in the hundreds place in BAC.",
+        "Try a two-digit number ending in B. After you multiply its ones digit by 6, write the ones digit as C and carry any tens. Multiply the tens digit A by 6 and add what you carried. Do those two digits read B and then A?"
+      ],
+      "uk": [
+        "У числі AB цифра B стоїть у розряді одиниць. У числі BAC та сама цифра стоїть у розряді сотень.",
+        "Спробуй двоцифрове число, яке закінчується на B. Помнож цифру одиниць на 6. Цифру одиниць результату запиши як C, а десятки перенеси. Помнож цифру десятків A на 6 і додай перенесене число. Чи вийшли дві цифри в порядку B, A?"
+      ],
+      "ru": [
+        "В числе AB цифра B стоит в разряде единиц. В числе BAC та же цифра стоит в разряде сотен.",
+        "Попробуй двузначное число, которое оканчивается на B. Умножь цифру единиц на 6. Цифру единиц результата запиши как C, а десятки перенеси. Умножь цифру десятков A на 6 и прибавь перенесённое число. Получились ли две цифры в порядке B, A?"
+      ]
+    },
     "en": [
       "A number machine prints the multiplication shown. Each letter stands for a digit, repeated letters keep the same digit, and different letters stand for different digits. The first digit of either number is nonzero. What digit is A?",
       "What is the largest possible product when you multiply a two-digit number by 6? Use it to narrow down B, the hundreds digit.",
@@ -1839,6 +1853,12 @@
     "topic": "divisibility",
     "level": 1,
     "answer": 7,
+    "mistakeFeedback": {
+      "value": 17,
+      "en": "Removing 17 items will leave only full cartons. How many items would you need to add instead? Compare the two changes.",
+      "uk": "Якщо забрати 17 предметів, залишаться лише повні коробки. Скільки предметів треба додати, якщо нічого не забирати? Порівняй обидва варіанти.",
+      "ru": "Если убрать 17 предметов, останутся только полные коробки. Сколько предметов нужно добавить, если ничего не убирать? Сравни оба варианта."
+    },
     "en": [
       "A depot packs a shipment into cartons of 24 and has 17 items left over. To end with only full cartons, it can either add items or remove items. What is the fewest items it needs to add or remove?",
       "Compare the distance from 17 to 0 with the distance from 17 to 24.",
@@ -1860,6 +1880,26 @@
     "topic": "divisibility",
     "level": 2,
     "answer": 170,
+    "extraHints": {
+      "en": [
+        "When you test a total, check both rules. It must be bigger than 100 and leave two seedlings outside the full groups for every group size.",
+        "Set two seedlings aside. At least 99 must still fit in full groups. Start with 105, the first number that fits groups of 7. Count up by 7 until the number fits groups of 3 and of 4 too, then add back the two left out."
+      ],
+      "uk": [
+        "Коли перевіряєш загальну кількість, зважай на обидві умови. Саджанців має бути понад 100. За кожного розміру групи поза повними групами мають залишитися два саджанці.",
+        "Відклади два саджанці. У повних групах їх має бути щонайменше 99. Почни зі 105, першого числа, яке підходить для груп по 7. Додавай по 7, доки число не підійде ще й для груп по 3 та 4. Тоді поверни два відкладені саджанці."
+      ],
+      "ru": [
+        "Проверяя общее количество, учитывай оба условия. Саженцев должно быть больше 100. При каждом размере группы вне полных групп должны остаться два саженца.",
+        "Отложи два саженца. В полных группах их должно быть не меньше 99. Начни со 105, первого числа, которое подходит для групп по 7. Прибавляй по 7, пока число не подойдёт ещё и для групп по 3 и по 4. Затем верни два отложенных саженца."
+      ]
+    },
+    "mistakeFeedback": {
+      "value": 86,
+      "en": "With 86 seedlings, two are left out for each group size. Check the other rule. Is the total bigger than 100?",
+      "uk": "Якщо саджанців 86, за кожного розміру групи поза повними групами залишаються два саджанці. Перевір іншу умову. Чи є тут понад 100 саджанців?",
+      "ru": "Если саженцев 86, при каждом размере группы вне полных групп остаются два саженца. Проверь другое условие. Их больше 100?"
+    },
     "en": [
       "There are more than 100 seedlings. Whether the gardener makes groups of 3, 4 or 7, there are exactly two seedlings left after making as many full groups as possible. What is the smallest number of seedlings she could have?",
       "Set aside the two leftovers. The remaining count must be a multiple of 3, 4 and 7.",
@@ -2007,6 +2047,12 @@
     "topic": "divisibility",
     "level": 1,
     "answer": 16,
+    "mistakeFeedback": {
+      "value": 8,
+      "en": "The last tray has 8 buttons in it. How many of its 24 spaces are empty?",
+      "uk": "В останньому лотку лежать 8 ґудзиків. Скільки з 24 місць у ньому ще вільно?",
+      "ru": "В последнем лотке лежат 8 пуговиц. Сколько из 24 мест в нём ещё свободно?"
+    },
     "en": [
       "A robot packs buttons in trays of 24. Two bags hold 17 and 15 buttons. How many more buttons are needed to fill whole trays with none left over? Give the smallest number.",
       "Find the next multiple of 24.",
@@ -2061,19 +2107,39 @@
     "topic": "divisibility",
     "level": 2,
     "answer": 7,
+    "extraHints": {
+      "en": [
+        "Look at the numbers from 1 to 32 one at a time. Each number you can divide evenly by 5 lets you count one division by 5 for the whole product.",
+        "Write down the numbers from 1 to 32 that you can divide evenly by 5. Check which of them you can also divide evenly by 5 × 5. Count the second division by 5 as well whenever it works."
+      ],
+      "uk": [
+        "Розглянь числа від 1 до 32 по одному. За кожне число, яке ділиться на 5 націло, зарахуй одне ділення на 5 для всього добутку.",
+        "Випиши числа від 1 до 32, які діляться на 5 націло. Перевір, які з них діляться націло ще й на 5 × 5. Кожного разу, коли це вдається, врахуй і друге ділення на 5."
+      ],
+      "ru": [
+        "Рассмотри числа от 1 до 32 по одному. За каждое число, которое делится на 5 нацело, засчитай одно деление на 5 для всего произведения.",
+        "Выпиши числа от 1 до 32, которые делятся на 5 нацело. Проверь, какие из них делятся нацело ещё и на 5 × 5. Каждый раз, когда это получается, учти и второе деление на 5."
+      ]
+    },
+    "mistakeFeedback": {
+      "value": 6,
+      "en": "Take each number from 1 to 32 that you can divide evenly by 5. After dividing it once, see if you can divide the result evenly by 5 again.",
+      "uk": "Візьми кожне число від 1 до 32, яке ділиться на 5 націло. Поділи його один раз і перевір, чи результат знову ділиться на 5 націло.",
+      "ru": "Возьми каждое число от 1 до 32, которое делится на 5 нацело. Раздели его один раз и проверь, делится ли результат на 5 нацело ещё раз."
+    },
     "en": [
       "Multiply all the whole numbers from 1 to 32. How many times in a row can you divide the product by 5 and still have a whole number?",
-      "One number supplies two factors of 5.",
+      "Can you find a number from 1 to 32 that you can divide by 5 twice in a row and still get a whole number?",
       "The multiples 5, 10, 15, 20, 25 and 30 give six factors of 5. Since 25 = 5 × 5, we get one extra. There are 7 in all."
     ],
     "uk": [
       "Перемнож усі натуральні числа від 1 до 32. Скільки разів поспіль можна поділити добуток на 5 без остачі?",
-      "Одне число дає два множники 5.",
+      "Знайдеш число від 1 до 32, яке можна двічі поспіль поділити на 5 націло?",
       "Числа 5, 10, 15, 20, 25 і 30 дають по одному множнику 5. Оскільки 25 = 5 × 5, маємо ще один. Усього 7."
     ],
     "ru": [
       "Перемножь все натуральные числа от 1 до 32. Сколько раз подряд можно разделить произведение на 5 без остатка?",
-      "Одно число даёт два множителя 5.",
+      "Найдёшь число от 1 до 32, которое можно дважды подряд разделить на 5 нацело?",
       "Числа 5, 10, 15, 20, 25 и 30 дают по одному множителю 5. Так как 25 = 5 × 5, есть ещё один. Всего 7."
     ]
   },
@@ -2397,6 +2463,12 @@
     "topic": "counting",
     "level": 2,
     "answer": 5,
+    "mistakeFeedback": {
+      "value": 6,
+      "en": "Look at the first tile in each arrangement. Does an arrangement that starts with 0 still make a four-digit number?",
+      "uk": "Поглянь на першу картку в кожному варіанті. Чи виходить чотирицифрове число, якщо першою стоїть картка з 0?",
+      "ru": "Посмотри на первую карточку в каждом варианте. Получится ли четырёхзначное число, если первой стоит карточка с 0?"
+    },
     "en": [
       "Use the tiles 0, 3, 3 and 8 exactly once each. How many different even four-digit numbers can you build?",
       "Split by the last digit and watch for a leading zero.",

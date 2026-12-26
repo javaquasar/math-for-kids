@@ -1,12 +1,17 @@
+import type { LibraryHintLevel, LibraryProblem } from "../content/library";
 import { readLibraryInteger } from "../math/library";
 import type { LibraryModelDraft } from "./library-model";
+import type { LibraryConstructionDraft } from "./library-construction";
 
 export type LibraryDraft = {
   value: string | boolean | null;
   phase: "editing" | "checked" | "revealed";
   invalid: boolean;
   hint: boolean;
+  hintLevel?: LibraryHintLevel;
   model?: LibraryModelDraft;
+  construction?: LibraryConstructionDraft;
+  constructionOpen?: boolean;
 };
 
 export const blankLibraryDraft: LibraryDraft = { value: null, phase: "editing", invalid: false, hint: false };
@@ -20,6 +25,7 @@ export function libraryIntegerEntry(text: string) {
 
 type Action =
   | { kind: "enter"; value: string | boolean }
+  | { kind: "toggleHint"; level: LibraryHintLevel }
   | { kind: "check" | "hint" | "reveal" | "retry" };
 
 export function libraryResult(answer: number | boolean, draft: LibraryDraft) {
@@ -33,12 +39,32 @@ export function libraryResult(answer: number | boolean, draft: LibraryDraft) {
   return value === answer ? "correct" : "incorrect";
 }
 
+function openHintLevel(draft: LibraryDraft): LibraryHintLevel | undefined {
+  // Earlier drafts only stored whether the original hint was visible. It is now level 2.
+  return draft.hint ? 2 : draft.hintLevel;
+}
+
+export function openLibraryHint(item: Pick<LibraryProblem, "hints">, draft: LibraryDraft, level: LibraryHintLevel) {
+  return openHintLevel(draft) === level ? item.hints?.[level - 1] : undefined;
+}
+
+export function libraryMistakeFeedback(item: Pick<LibraryProblem, "answer" | "mistakeFeedback">, draft: LibraryDraft) {
+  const feedback = item.mistakeFeedback;
+  if (!feedback || typeof item.answer !== "number" || draft.phase !== "checked" || draft.invalid ||
+    typeof draft.value !== "string") return undefined;
+  const value = readLibraryInteger(draft.value);
+  return value !== item.answer && value === feedback.value ? feedback.text : undefined;
+}
+
 export function editLibraryDraft(answer: number | boolean, draft: LibraryDraft, action: Action): LibraryDraft {
   if (action.kind === "retry") return blankLibraryDraft;
   const result = libraryResult(answer, draft);
   if (result === "correct" || result === "revealed") return draft;
   switch (action.kind) {
     case "hint": return { ...draft, hint: !draft.hint };
+    case "toggleHint": return {
+      ...draft, hint: false, hintLevel: openHintLevel(draft) === action.level ? undefined : action.level,
+    };
     case "reveal": return { ...draft, phase: "revealed" };
     case "check": return { ...draft, phase: "checked" };
     case "enter": {

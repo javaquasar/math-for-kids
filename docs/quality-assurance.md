@@ -22,6 +22,9 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
 | QA15 | [Work with the library boards](#interactive-library-checks) and return to a saved case in another edition. | Feedback describes the learner's own trial. The final answer stays independent. | Enumeration, draft and browser tests plus visual inspection. |
 | QA16 | [Follow a library path](#library-path-checks) and reopen the same case through the catalogue. | Order follows the chosen strategy. A case retains its own draft and the catalogue keeps its filters. | Content, navigation, recovery and accessibility checks. |
+| QA17 | [Choose a level of help](#library-help-checks) on M045, M081 and M090. | Show only the requested clue and keep the worked solution separate. | Edition validation, draft transitions, keyboard and touch checks. |
+| QA18 | [Check a particular wrong value](#library-help-checks) on five problems. | The response invites one concrete check and keeps the answer editable. | Numeric comparisons, corrections, language changes and saved work. |
+| QA19 | [Check a construction](#library-construction-checks) on M020, M067 and M054. | Diagnose the submitted work while preserving the original short answer and solution controls. | Independent enumeration, parser tests, keyboard and touch, saved drafts and language changes. |
 
 ## Workbook preview
 
@@ -695,6 +698,32 @@ For [W17](problem-practice.md#strategy-paths), use the same packaged library as 
 | Continue | Change language with a partial response. Reload. Verify the path, active problem, prompt, answer and current controls. Repeat with a W16 board. Open a saved W15 or W16 case without a path. |
 | Keyboard and layout | Enter a path by keyboard. Check focus after opening a problem and returning. Try long labels at 320 CSS px with 200% text. Check the reading order, visible focus, touch targets and access to the question. |
 | Isolation | Check that switching views, skipping a step, opening help and moving beyond a solved case leave the 15 assessed skills, awards and scheduled reviews unchanged. |
+
+### Library help checks
+
+Test [W18 and W19](problem-practice.md#help-with-a-problem) in all three languages under the project prefix. Include a build without the optional library. Preserve the [board](#interactive-library-checks) and [path](#library-path-checks) checks.
+
+| Check | Expected observation |
+| --- | --- |
+| QA17 · Three levels | Open each level first on M045, M081 and M090. Read it without the other two. Open a different level and close it. Check the visible page and accessibility tree for unrequested text. On M045 the original diagram and its description stay available. |
+| QA17 · Independence | Type a number, switch clues and return after a reload and language change. Keep the number and the chosen level. Open a worked solution without any hint. Retry clears the case. Verify a legacy open hint and an ordinary single-hint problem. |
+| QA18 · Matched values | Check M080 with 17, M081 with 86, M088 with 8, M090 with 6 and M103 with 6. Include a valid leading-zero form. Compare the next action against the [editorial examples](library-audit.md#feedback-examples). Do not imply that the child's method is known. |
+| QA18 · Other responses | Check an empty field, invalid text, a different wrong number, zero and the correct answer. Typing alone never triggers targeted feedback. Edit a checked answer and recheck it. Distinguish M090 and M103 for the same input. |
+| Both · Recovery | For M081 and M090, keep a clue open while correcting a mistake. For M080 or M088, switch between the catalogue and a strategy path. Verify the selected language after returning and after reload. Confirm unchanged assessed attempts, awards and due dates. |
+| Both · Access | Use Enter, Space and touch. Check focus, expanded state, status announcements and 44 CSS px targets. Inspect text at 200% in a 320 CSS px viewport. |
+
+### Library construction checks
+
+Run [W20](problem-practice.md#checking-your-work) in English, Ukrainian and Russian. The values below are verification examples. Keep valid examples, missing entries and the final answer out of the initial instructions and accessible descriptions.
+
+| Check | Expected observation |
+| --- | --- |
+| M020 · Membership | Enumerate adding each digit separately on each side of 66. Accept 366, 660, 663, 666, 669 and 966 in any order. Reject 066 (leading zero), 606 (no adjacent sixes), 661 (not divisible by 3) and an empty entry between commas. Distinguish a repeated 666 from a missing entry. Preserve the entered order while editing. |
+| M067 · Counterexample | Try 12 and 18 separately to rule out checking just one initial condition. Both 36 and 108 refute the claim. With 72 all three tray sizes fit, so that single example does not settle the question. Reject zero, a negative number and a fraction. Keep the diagram available. Try a large integer beyond the safe range for floating-point arithmetic. |
+| M054 · Expression | Accept `(4 + 4) ÷ 4` and `(4+4)/4`. Check the value of `4+4/4` using ordinary precedence. Distinguish `4/(4-4)`, `44/4`, `4++4+4`, a wrong digit, unmatched parentheses and an empty entry. Do not execute arbitrary input. |
+| Independence | Use each original number or Yes/No control with the panel closed. Check a trial while a different short answer is saved. Verify that only the trial changes. Check for no premature reveal, no new assessed attempts and no change in review history. |
+| Recovery | Close and reopen the panel. Reload, change language and reopen M067 through its strategy path. Recover the trial and its feedback in the active edition. Edit, check, clear just the trial, then retry the whole problem. Repeat with an older draft lacking construction fields. |
+| Access and scope | Check keyboard navigation, touch targets of at least 44 CSS px, feedback announcements, a width of 320 CSS px and 200% text. Confirm that the other 115 cases retain their controls and that a build without the library still works. |
 
 ### Math puzzle checks
 

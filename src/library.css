@@ -415,6 +415,12 @@
   font-weight: 800;
   color: #7d4117;
 }
+.library-feedback[data-coaching] {
+  border-inline-start: .22em solid #b58435;
+  border-radius: .35rem;
+  padding: .55em clamp(8px, 2.5vw, .75em);
+  background: #fff3d4;
+}
 .library-feedback[data-result="correct"] { color: var(--library-forest); }
 .library-help { margin-top: .75rem; }
 .library-help > p, .library-solution {
@@ -425,6 +431,149 @@
   padding: .8rem;
 }
 .library-help > p { flex: 1 1 100%; }
+
+.library-hints {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  border: 1px solid var(--library-line);
+  border-radius: .8rem;
+  padding: .65rem clamp(7px, 2.5vw, .65rem);
+  background: #f0f8f2;
+}
+
+.library-hints h3 {
+  margin: 0 0 .45rem;
+  color: var(--library-forest);
+  font-size: 1em;
+  line-height: 1.2;
+}
+
+.library-hint-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .45rem;
+}
+
+.library-hint-choices .wb-button {
+  justify-content: space-between;
+  min-inline-size: 44px;
+  gap: .35em;
+  padding: .45rem clamp(7px, 2.5vw, .6rem);
+  border-color: #698d80;
+  border-radius: .55rem;
+  background: var(--library-paper);
+  color: var(--library-forest);
+  line-height: 1.25;
+}
+
+.library-hint-choices .wb-button[aria-expanded="true"] {
+  border-color: var(--library-forest);
+  box-shadow: inset 0 0 0 1px var(--library-forest);
+  background: var(--library-mint);
+}
+
+@media (hover: hover) {
+  .library-hint-choices .wb-button:hover { border-color: var(--library-forest); }
+}
+
+.library-hint-choices .wb-button > span:first-child { min-inline-size: 0; }
+.library-hint-choices [aria-hidden] { flex: none; }
+
+#library-hint-step {
+  margin: .55rem 0 0;
+  border-inline-start: .22em solid #698d80;
+  border-radius: .35rem;
+  padding: .55em clamp(8px, 2.5vw, .75em);
+  background: var(--library-paper);
+  white-space: pre-wrap;
+  hyphens: auto;
+}
+
+
+.library-construction {
+  min-inline-size: 0;
+  margin-block-start: .85rem;
+  border: 1px solid var(--library-line);
+  border-radius: .8rem;
+  background: #f0f8f2;
+}
+
+.library-construction h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.library-construction #library-construction-toggle {
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: .35em;
+  padding-inline: clamp(7px, 2.5vw, .75rem);
+  border: 0;
+  border-radius: .75rem;
+  background: transparent;
+  color: var(--library-forest);
+}
+
+#library-construction-toggle > span:first-child { min-inline-size: 0; }
+#library-construction-toggle > [aria-hidden] { flex: none; }
+#library-construction-toggle[aria-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; }
+
+@media (hover: hover) {
+  .library-construction #library-construction-toggle:hover { background: var(--library-mint); }
+}
+
+#library-construction-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--library-line);
+  padding: .65rem clamp(7px, 2.5vw, .75rem);
+}
+
+#library-construction-instructions { margin: 0; hyphens: auto; }
+.library-construction-input {
+  display: block;
+  background: var(--library-paper);
+}
+textarea.library-construction-input { resize: vertical; }
+
+.library-construction-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: .35rem;
+  max-inline-size: min(100%, 25rem);
+}
+
+.library-construction .library-construction-keys .wb-button {
+  padding: 0;
+  border-color: #698d80;
+  background: var(--library-paper);
+  color: var(--library-forest);
+  font-size: 1.15rem;
+}
+
+.library-construction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .55rem;
+}
+
+#library-construction-feedback:not(:empty) {
+  padding: .5em clamp(8px, 2.5vw, .75em);
+  border-inline-start: .22em solid #b58435;
+  border-radius: .35rem;
+  background: #fff3d4;
+  color: #7d4117;
+  font-weight: 750;
+  hyphens: auto;
+}
+#library-construction-feedback[data-result="correct"] {
+  border-inline-start-color: #698d80;
+  background: var(--library-mint);
+  color: var(--library-forest);
+}
+
 .library-solution > p { margin: .55rem 0 .85rem; }
 .library-retry { margin-top: .65rem; }
 .library-unavailable { margin-block: 1rem; }
