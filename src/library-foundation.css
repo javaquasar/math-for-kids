@@ -1,0 +1,171 @@
+.library-meta > .library-foundation-badge {
+  border-color: #9e87b6;
+  background: #f0e5fb;
+  color: #512e72;
+}
+
+.library-related[data-related-kind="foundation"] {
+  border-color: #9e87b6;
+  background: #f7effc;
+  color: #4a2d62;
+}
+
+.library-figure:is([data-library-figure="robots"], [data-library-figure="choice-tiles"], [data-library-figure="apple-trees"]) {
+  padding: clamp(6px, 3cqi, .8rem);
+}
+
+.library-foundation-robots, .library-foundation-choices, .library-foundation-trees {
+  display: grid;
+  gap: clamp(5px, 3cqi, .8rem);
+  inline-size: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.library-foundation-robots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.library-robot-card {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: .3em;
+  min-inline-size: 0;
+  padding: .55em 0 .25em;
+  border: 1px solid #8bafa4;
+  border-radius: .65rem;
+  background: var(--library-paper);
+  color: var(--library-forest);
+  line-height: 1.1;
+}
+
+.library-robot-head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(78%, 4.5rem);
+  aspect-ratio: 1.2;
+  margin-block-start: .22em;
+  border: 2px solid currentColor;
+  border-radius: .4em;
+  background: #d7eddf;
+}
+
+.library-robot-head::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: calc(50% - .12em);
+  inline-size: .24em;
+  block-size: .43em;
+  border-radius: 50% 50% 0 0;
+  background: currentColor;
+}
+
+.library-robot-head::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 20%;
+  inline-size: 28%;
+  border-block-end: 2px solid currentColor;
+}
+
+.library-robot-eyes {
+  display: flex;
+  justify-content: space-around;
+  inline-size: 83%;
+  margin-block-end: 15%;
+}
+.library-robot-eyes::before, .library-robot-eyes::after {
+  content: "";
+  inline-size: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.library-foundation-choices {
+  grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr);
+}
+
+.library-foundation-divider { border-inline-start: 2px solid #8eaca3; }
+
+.library-foundation-choices > div {
+  display: grid;
+  grid-template-columns: repeat(var(--foundation-choices), minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2px, 1.2cqi, .4rem);
+  min-inline-size: 0;
+  padding: clamp(3px, 1.4cqi, .45rem);
+  border: 1px solid #789c91;
+  border-radius: .6rem;
+  background: #def1e5;
+  color: var(--library-forest);
+}
+
+.library-foundation-choices [data-foundation-choice="shapes"] {
+  border-color: #a48abf;
+  background: #eee3fb;
+  color: #4f306d;
+}
+
+.library-foundation-choices [data-foundation-choice] span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: .28rem;
+  background: var(--library-paper);
+  font: 800 min(1.55rem, 11cqi)/1 ui-monospace, Consolas, monospace;
+  font-variant-emoji: text;
+}
+
+.library-foundation-trees {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  inline-size: min(100%, 18rem);
+}
+
+.library-foundation-tree {
+  display: grid;
+  justify-items: center;
+  color: var(--library-forest);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.library-tree-crown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17%;
+  inline-size: min(100%, 7rem);
+  aspect-ratio: 1.55;
+  border: 1px solid #729b77;
+  border-radius: 45% 45% 36% 36%;
+  background: #d7eed1;
+  color: #843654;
+}
+
+.library-tree-apple {
+  position: relative;
+  inline-size: min(16%, 1.15rem);
+  aspect-ratio: 1;
+  border: 1px solid #9a3950;
+  border-radius: 48% 48% 43% 43%;
+  background: #c25866;
+}
+
+.library-tree-apple::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 96%;
+  inset-inline-start: calc(50% - 1px);
+  block-size: 39%;
+  border-inline-start: 2px solid #613b30;
+}
+
+.library-tree-trunk {
+  inline-size: min(20%, .9rem);
+  block-size: .45em;
+  margin-block-end: .12em;
+  border-inline: 1px solid #8b5a43;
+  border-block-end: 1px solid #8b5a43;
+  background: #b98d6a;
+}

@@ -76,6 +76,16 @@ Only 22 of 118 cases carry level 1. Logic has one such case out of 19, counting 
 | M104 | Compare seven snapshots with eight. Let the starting lights vary. | Every pair of snapshots contributes six lit positions. Eight snapshots always give 24. The unmatched frame makes the odd case depend on the starting state. |
 | M113 | After placing A, try every starting column for B. | The bar fits in more places than allow C to follow. Only starts 1 and 4 leave three consecutive spaces. |
 
+### First steps and transfer
+
+The original review found few level 1 problems in logic, counting and games. [W24](problem-practice.md#first-steps) adds one starter in each topic. Watch for the difference between following a familiar example and choosing a method in a new setting.
+
+- After M121, can the learner tell which positions in M046 are certain and which could change?
+- After M122, can the learner explain why the first position in M094 needs separate treatment?
+- After M123, can the learner compare the positions left by different opening moves in M024?
+
+Ask for a first move before opening the hint. Record any help and whether the learner can explain the choice after a break. A correct number or a visit to both problems alone cannot establish transfer. No learner outcome is assumed.
+
 ### Comparing related problems
 
 [W23](problem-practice.md#related-problems) takes up the last-move comparison in the table above. A second comparison keeps the tiles in M050 and changes the target from an odd to an even number. Both new stories and diagrams are original. The earlier coverage counts describe the audited release.

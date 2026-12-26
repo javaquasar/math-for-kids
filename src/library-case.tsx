@@ -13,6 +13,7 @@ import { libraryExplorationWords } from "./content/library-exploration-copy";
 import { editLibraryExploration, viewLibraryExploration } from "./learning/library-exploration";
 import { strategyCardForProblem } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
+import { isFoundationLibraryProblem } from "./content/library-related";
 import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryFigureView } from "./library-figure";
@@ -82,7 +83,9 @@ export function LibraryCase({ item, copy, locale, contextId }: {
   }
 
   return <>
-    <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span></p>
+    <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
+      {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
+    </p>
     <h2 id="library-question" tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}

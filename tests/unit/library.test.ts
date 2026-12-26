@@ -14,13 +14,13 @@ import {
 } from "../../src/learning/library";
 
 const locales = ["en", "uk", "ru"] as const;
-const ids = Array.from({ length: 120 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
+const ids = Array.from({ length: 123 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
 const required = [
   "M005", "M013", "M024", "M033", "M042", "M045", "M049", "M056",
   "M057", "M058", "M064", "M065", "M066", "M067", "M071", "M079",
   "M089", "M091", "M093", "M100", "M101", "M102", "M104", "M105",
   "M108", "M109", "M111", "M113", "M114", "M115", "M117", "M118",
-  "M119", "M120",
+  "M119", "M120", "M121", "M122", "M123",
 ];
 
 type Candidate = NonNullable<ReturnType<typeof readLibrary>>;
@@ -28,6 +28,11 @@ type Candidate = NonNullable<ReturnType<typeof readLibrary>>;
 function fixture(): Candidate {
   return ids.map(id => {
     const illustrated = required.includes(id);
+    const starterRows = new Map([
+      ["M121", ["□ □ □", "1 2 3"]],
+      ["M122", ["A B │ ○ △ □"]],
+      ["M123", ["1 ● ●", "2 ● ●"]],
+    ]);
     return {
       id,
       topic: "logic",
@@ -51,12 +56,12 @@ function fixture(): Candidate {
       en: ["An original test case", "Try a test clue", "A test explanation", ...illustrated ? ["Two cells"] : []],
       uk: ["Навчальний приклад", "Перевір підказку", "Тестове пояснення", ...illustrated ? ["Дві клітинки"] : []],
       ru: ["Учебный пример", "Проверь подсказку", "Проверочное объяснение", ...illustrated ? ["Две клетки"] : []],
-      ...(illustrated ? { figure: { kind: "grid", rows: ["A B"] } } : {}),
+      ...(illustrated ? { figure: { kind: "grid", rows: starterRows.get(id) ?? ["A B"] } } : {}),
     };
   });
 }
 
-test("publishes 120 ordered stable IDs per locale and leaves the pilot usable without the optional source", () => {
+test("publishes 123 ordered stable IDs per locale and leaves the pilot usable without the optional source", () => {
   using directory = mkdtempDisposableSync(join(tmpdir(), "optional-library-"));
   const root = directory.path;
   cpSync("content", root, { recursive: true, filter: source => !source.endsWith("library.json") });
@@ -109,9 +114,10 @@ test("publishes 120 ordered stable IDs per locale and leaves the pilot usable wi
 });
 
 const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
-  ["missing ID", cases => { cases.pop(); }, /120/],
-  ["W22 inventory without the two W23 IDs", cases => { cases.splice(-2); }, /120/],
-  ["unknown ID", cases => { cases[0].id = "M121"; }, /unknown problem ID/],
+  ["missing ID", cases => { cases.pop(); }, /123/],
+  ["W22 inventory without additions", cases => { cases.splice(118); }, /123/],
+  ["W23 inventory without the starters", cases => { cases.splice(120); }, /123/],
+  ["unknown ID", cases => { cases[0].id = "M124"; }, /unknown problem ID/],
   ["duplicate ID", cases => { cases[0].id = cases[1].id; }, /duplicate or unknown problem ID/],
   ["negative answer", cases => { cases[0].answer = -1; }, /answer/],
   ["fractional answer", cases => { cases[0].answer = 0.5; }, /answer/],
@@ -120,6 +126,13 @@ const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
   ["missing adapted sight-line figure", cases => { delete cases[113].figure; }, /M114: required figure is missing/],
   ["missing first related figure", cases => { delete cases[118].figure; }, /M119: required figure is missing/],
   ["missing second related figure", cases => { delete cases[119].figure; }, /M120: required figure is missing/],
+  ["missing robot figure", cases => { delete cases[120].figure; }, /M121: required figure is missing/],
+  ["missing badge figure", cases => { delete cases[121].figure; }, /M122: required figure is missing/],
+  ["missing apple tree figure", cases => { delete cases[122].figure; }, /M123: required figure is missing/],
+  ["missing starter alternative", cases => { cases[122].uk.pop(); }, /M123\/uk/],
+  ["missing robot labels", cases => { cases[120].figure!.rows.pop(); }, /M121: expected the starter figure grid/],
+  ["missing badge group divider", cases => { cases[121].figure!.rows = ["A B ○ △ □"]; }, /M122: expected the starter figure grid/],
+  ["unequal apple groups", cases => { cases[122].figure!.rows = ["1 ● ●", "2 ● ·"]; }, /M123: expected the starter figure grid/],
   ["unexpected extra figure", cases => {
     cases[0].figure = { kind: "grid", rows: ["A B"] };
     cases[0].en.push("Two cells");

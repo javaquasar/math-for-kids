@@ -101,9 +101,11 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W22](problem-practice.md#strategy-cards) adds three illustrated strategy cards. [PR 53](https://github.com/javaquasar/math-for-kids/pull/53) reached Pages at `f9eae9c`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52018502186/attempts/2) and hosted checks passed. Reuse them on three paths and their 11 problems. Keep the new questions available for discussion or paper work. Check [QA21](quality-assurance.md#strategy-card-checks) before delivery. Independent use after a break remains an [observation question](library-audit.md#learning-opportunities).
 
-[W23](problem-practice.md#related-problems) adds two related problems in the local preview. Compare the last move in M013 and M119, then the allowed endings in M050 and M120. [ADR 0003](adr/0003-related-library-cases.md) retains the W15 mapping and gives each new decision a separate identity. Use [QA22](quality-assurance.md#related-problem-checks) to verify both pairs and recovery of older drafts.
+[W23](problem-practice.md#related-problems) adds two related problems. [PR 54](https://github.com/javaquasar/math-for-kids/pull/54) reached Pages at `a9c7ad9`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52023758226) and hosted checks passed. Compare the last move in M013 and M119, then the allowed endings in M050 and M120. [ADR 0003](adr/0003-related-library-cases.md) retains the W15 mapping and gives each new decision a separate identity. Use [QA22](quality-assurance.md#related-problem-checks) to verify both pairs and recovery of older drafts.
 
-[W24–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
+[W24](problem-practice.md#first-steps) adds three illustrated level 1 problems to the local preview. M121, M122 and M123 offer a short first step before M046, M094 and M024 respectively. [ADR 0004](adr/0004-foundation-practice.md) extends the inventory to 123 problems and 37 illustrations. [QA23](quality-assurance.md#foundation-practice-checks) covers the mathematics, discovery and return to existing work. Whether learners can apply the idea independently remains an [observation question](library-audit.md#first-steps-and-transfer).
+
+[W25–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
 
 ## Design backlog
 

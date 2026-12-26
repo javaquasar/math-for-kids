@@ -1,6 +1,6 @@
 # ADR 0003 — Stable identities for related library problems
 
-**Status** Accepted for W23
+**Status** Accepted for W23. [ADR 0004](0004-foundation-practice.md) supersedes the inventory counts for W24. The identity and draft rules remain in force.
 
 ## Context
 

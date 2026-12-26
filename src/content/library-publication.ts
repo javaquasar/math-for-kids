@@ -7,13 +7,20 @@ import { libraryTopics, type LibraryEdition } from "./library.ts";
 const libraryFile = "library.json";
 const locales = ["en", "uk", "ru"] as const;
 const adaptedIds = Array.from({ length: 118 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
-const expectedIds = new Set([...adaptedIds, "M119", "M120"]);
+const expectedIds = new Set([...adaptedIds, "M119", "M120", "M121", "M122", "M123"]);
 const requiredFigures = new Set([
   "M005", "M013", "M024", "M033", "M042", "M045", "M049", "M056",
   "M057", "M058", "M064", "M065", "M066", "M067", "M071", "M079",
   "M089", "M091", "M093", "M100", "M101", "M102", "M104", "M105",
   "M108", "M109", "M111", "M113", "M114", "M115", "M117", "M118",
-  "M119", "M120",
+  "M119", "M120", "M121", "M122", "M123",
+]);
+
+// The starter drawings use these grid layouts to identify distinct objects and choice groups.
+const starterRows = new Map([
+  ["M121", ["□ □ □", "1 2 3"]],
+  ["M122", ["A B │ ○ △ □"]],
+  ["M123", ["1 ● ●", "2 ● ●"]],
 ]);
 
 const teachingText = z.string().trim().min(1);
@@ -50,6 +57,10 @@ type LibraryCase = z.infer<typeof caseSchema>;
 const artCharacters = /^[\x20-\x40A-Z\x5B-\x60\x7B-\x7E°±·×÷•★☆\u2190-\u22FF\u2500-\u25FF\u27F0-\u27FF]*$/u;
 
 function checkArt(id: string, { kind, rows }: z.infer<typeof figureSchema>) {
+  const starter = starterRows.get(id);
+  if (starter && (kind !== "grid" || rows.length !== starter.length || rows.some((row, index) => row !== starter[index]))) {
+    throw new Error(id + ": expected the starter figure grid");
+  }
   if (!rows.some(row => row.trim()) || rows.some(row =>
     !artCharacters.test(row) || /[A-Z]{2,}|\p{Emoji_Presentation}/u.test(row))) {
     throw new Error(id + ": expected figure symbols and single-letter labels");

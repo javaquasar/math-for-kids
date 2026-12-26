@@ -243,13 +243,25 @@ Use the chosen language for every prompt, visual description, control and explan
 
 ## Problem library
 
-Open **Problem library** from Practice or visit `/practice/library/` under the project prefix. The optional library contains 118 adaptations from W15 and two [related problems](#related-problems) from W23. A learner can start with one small question, try a strategy and compare their reasoning with a worked solution. No timed round, streak or due date applies.
+Open **Problem library** from Practice or visit `/practice/library/` under the project prefix. The optional library contains 118 adaptations from W15, two [related problems](#related-problems) from W23 and three [first steps](#first-steps) from W24. A learner can start with one small question, try a strategy and compare their reasoning with a worked solution. No timed round, streak or due date applies.
 
-- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, level and illustration filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
+- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, level, illustration and activity filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### First steps
+
+In **Activity**, choose **First steps** to find three short problems. Each uses a picture and one question. The learner can check an answer, ask for a hint or go straight to the linked challenge. When a challenge feels difficult, follow its link back to a smaller example. Neither direction requires a correct answer.
+
+| First step | What to try | What changes in the challenge |
+| --- | --- | --- |
+| M121 · Robots | Use two clues to put three robots in departure order. The labels identify the robots in the garage. | M046 has five boats and only some of the positions are certain. Ask which boats must be ahead of A. |
+| M122 · Badges | Choose one letter and one shape. Keep one choice fixed while listing every choice from the other group. | M094 has three digit positions. Ask whether the same choices are allowed at every position. |
+| M123 · Apple trees | Consider what the second player can do after either opening move. Explain why a reply works against every legal follow-up. | M024 starts with three trays and asks the first player to empty one. Ask what position that leaves for the other player. |
+
+The filter selects the three starting problems. Level 1 also includes other problems. When switching to a challenge, the filtered list stays in place. Each side keeps its own draft and drawing. See [return behaviour](data-model.md#related-problem-navigation) and [observation questions](library-audit.md#first-steps-and-transfer).
 
 ### Related problems
 
@@ -320,7 +332,7 @@ Ask the learner to draw, explain aloud or work on paper. Reveal the explanation 
 | M081 · Seedlings | Use the same two seedlings outside each grouping. Ask which possible total first clears the lower bound. |
 | M090 · Repeated division | Look for a number in the product that can be divided by 5 twice. Let the learner count the divisions. |
 
-The other 117 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
+The other 120 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
 
 **W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
 
@@ -342,16 +354,16 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 ### Choosing a starting point
 
-The current library has 34 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
+The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
 
 | Topic | Problems | Try this first |
 | --- | ---: | --- |
 | Numbers | 27 | M012 · Undo the steps of a number machine. |
 | Divisibility | 27 | M088 · Fill the last tray, then try M095 with only the remainders known. |
-| Logic | 19 | M079 · Mark the cells that a zero rules out before placing any lights. |
-| Counting | 15 | M051 and M052 · Compare assigning roles with choosing an unordered pair. |
+| Logic | 20 | M121 · Find which robot leaves first. |
+| Counting | 16 | M122 · List the possible badges. |
 | Geometry | 12 | M102 · Spot the tiles that can stay in place. |
-| Games | 8 | M024 · Think about what remains after the first move. |
+| Games | 9 | M123 · Predict the other player's reply. |
 | Motion | 7 | M091 · Compare the three printers’ rates. |
 | Patterns | 5 | M104 · Look for what changes and what stays the same over two snapshots. |
 

@@ -106,9 +106,9 @@ test("W23 compares last-move rules and keeps the original shell draft and the ne
 
 test("W23 restores a filtered origin and its page when the related case is excluded", async ({ page }) => {
   await start(page);
-  await expect(count(page)).toHaveText("Found 120");
+  await expect(count(page)).toHaveText("Found 123");
   await selectPictures(page).selectOption("with");
-  await expect(count(page)).toHaveText("Found 34");
+  await expect(count(page)).toHaveText("Found 37");
   await selectPictures(page).selectOption("without");
   await expect(count(page)).toHaveText("Found 86");
   for (let pageNumber = 1; pageNumber < 6; pageNumber++) await button(page, "Next page").press("Enter");
@@ -142,11 +142,11 @@ test("W23 restores a filtered origin and its page when the related case is exclu
   await expect(solution(page)).toHaveCount(0);
 });
 
-test("W23 returns in the other direction to the last catalogue page", async ({ page }) => {
+test("W23 returns in the other direction to page fifteen", async ({ page }) => {
   await start(page);
   for (let pageNumber = 1; pageNumber < 15; pageNumber++) await button(page, "Next page").press("Enter");
-  await expect(page.locator(".library-pager p")).toHaveText("Page 15 / 15");
-  await expect(button(page, "Next page")).toBeDisabled();
+  await expect(page.locator(".library-pager p")).toHaveText("Page 15 / 16");
+  await expect(button(page, "Next page")).toBeEnabled();
   await item(page, "M120").press("Enter");
   await expect(related(page)).toHaveAccessibleName("Try problem M050");
   await openRelated(page, "M050");
@@ -155,12 +155,12 @@ test("W23 returns in the other direction to the last catalogue page", async ({ p
   await expect(question(page)).toHaveText("Problem M120");
   await expect(related(page)).toBeFocused();
   await expect(button(page, "Previous problem")).toBeEnabled();
-  await expect(button(page, "Next problem")).toBeDisabled();
+  await expect(button(page, "Next problem")).toBeEnabled();
 
   await openRelated(page, "M050");
   await button(page, "Back to the list").press("Enter");
   await expect(item(page, "M120")).toBeFocused();
-  await expect(page.locator(".library-pager p")).toHaveText("Page 15 / 15");
+  await expect(page.locator(".library-pager p")).toHaveText("Page 15 / 16");
   await item(page, "M120").press("Enter");
   await button(page, "Previous problem").press("Enter");
   await expect(question(page)).toHaveText("Problem M119");

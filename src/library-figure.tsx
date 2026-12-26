@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { LibraryFigure } from "./content/library";
 import { readTileBoards } from "./math/library-model";
+import "./library-foundation.css";
 
 function columnStyle(columns: number) {
   return { "--library-columns": columns } as CSSProperties;
@@ -160,6 +161,59 @@ function tileMove(rows: string[]) {
   </div>;
 }
 
+const figurePresentations: Readonly<Partial<Record<string, string>>> = {
+  M119: "stars", M120: "digit-tiles",
+  M121: "robots", M122: "choice-tiles", M123: "apple-trees",
+};
+
+function Robots({ heads, labels }: { heads: string[]; labels: string[] }) {
+  return <div className="library-foundation-robots" aria-hidden="true">
+    {heads.map((head, index) => <div key={index} className="library-robot-card" data-robot={labels[index]}>
+      <span className="library-robot-head" data-cell={head}>
+        <span className="library-robot-eyes" />
+      </span>
+      <b data-cell={labels[index]}>{labels[index]}</b>
+    </div>)}
+  </div>;
+}
+
+function ChoiceTiles({ row }: { row: string[] }) {
+  const divider = row.indexOf("│");
+  const groups = [
+    { kind: "letters", tiles: row.slice(0, divider) },
+    { kind: "shapes", tiles: row.slice(divider + 1) },
+  ];
+  return <div className="library-foundation-choices" aria-hidden="true">
+    {groups.map(({ kind, tiles }) => <Fragment key={kind}>
+      {kind === "shapes" && <span className="library-foundation-divider" data-cell={row[divider]} />}
+      <div data-foundation-choice={kind} style={{ "--foundation-choices": tiles.length } as CSSProperties}>
+        {tiles.map(tile => <span key={tile} data-cell={tile}>{tile}</span>)}
+      </div>
+    </Fragment>)}
+  </div>;
+}
+
+function AppleTrees({ cells }: { cells: string[][] }) {
+  return <div className="library-foundation-trees" aria-hidden="true">
+    {cells.map(([tree, ...apples]) => <div key={tree} className="library-foundation-tree" data-tree={tree}>
+      <div className="library-tree-crown">
+        {apples.map((apple, index) => <span key={index} className="library-tree-apple" data-cell={apple} />)}
+      </div>
+      <span className="library-tree-trunk" />
+      <b data-cell={tree}>{tree}</b>
+    </div>)}
+  </div>;
+}
+
+function libraryGrid(cells: string[][], presentation: string | undefined) {
+  switch (presentation) {
+    case "robots": return <Robots heads={cells[0]} labels={cells[1]} />;
+    case "choice-tiles": return <ChoiceTiles row={cells[0]} />;
+    case "apple-trees": return <AppleTrees cells={cells} />;
+    default: return <Grid cells={cells} />;
+  }
+}
+
 export function LibraryFigureView({ figure, problemId }: { figure: LibraryFigure; problemId: string }) {
   const { rows } = figure;
   // Recognize connected forms from their row notation. Other rows stay as math text.
@@ -167,9 +221,9 @@ export function LibraryFigureView({ figure, problemId }: { figure: LibraryFigure
     ? labeledSquare(rows) ?? parallelDirections(rows) ?? numberRing(rows) ?? sightLine(rows)
       ?? midpointRectangle(rows) ?? tileMove(rows)
     : null;
-  const presentation = problemId === "M119" ? "stars" : problemId === "M120" ? "digit-tiles" : undefined;
+  const presentation = figurePresentations[problemId];
   return <figure className="library-figure" role="img" aria-label={figure.alt} data-library-figure={presentation}>
-    {figure.kind === "grid" ? <Grid cells={rows.map(row => row.split(" "))} />
+    {figure.kind === "grid" ? libraryGrid(rows.map(row => row.split(" ")), presentation)
       : drawing ?? <pre className="library-diagram" aria-hidden="true"
         style={columnStyle(Math.max(...rows.map(row => [...row].length)))}>{rows.join("\n")}</pre>}
   </figure>;

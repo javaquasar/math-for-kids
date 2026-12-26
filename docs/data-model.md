@@ -228,6 +228,10 @@ On reload or a change of language, restore the active member and render its curr
 
 The new cases use `library-v1/case/M119` and `library-v1/case/M120`. They start empty on an older profile. Keep the drafts for M013 and M050 in place. Retry clears only the displayed problem.
 
+[W24](adr/0004-foundation-practice.md) adds `foundation` to the optional activity field on the saved library filters. Older filters continue to work. Match only the three starter IDs, intersected with the selected topic, level, illustration filter and current language's search. A linked challenge may be outside the results. Reuse the comparison origin for both directions and restore the original selection on return.
+
+M121, M122 and M123 have independent case drafts. Existing drafts for M046, M094 and M024 keep their values and disclosure state. A saved No in M123 is a response. Retry clears only that problem. Following a link does not mark a problem complete or write to the assessed queue.
+
 ## Arithmetic terminology drafts
 
 The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.

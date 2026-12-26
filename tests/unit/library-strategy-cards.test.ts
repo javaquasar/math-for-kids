@@ -12,7 +12,7 @@ const pathsWithCards = {
 test.each(locales)("W22 resolves the same card from its path and all 11 existing cases in %s", locale => {
   const trails = libraryPaths(locale);
   const related = Object.entries(pathsWithCards);
-  const ids = Array.from({ length: 120 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
+  const ids = Array.from({ length: 123 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
   expect(related.flatMap(([, members]) => [...members])).toHaveLength(11);
   for (const trail of trails) {
     const membership = related.find(([pathId]) => pathId === trail.id);
@@ -32,7 +32,7 @@ test.each(locales)("W22 resolves the same card from its path and all 11 existing
   }
   expect(strategyCardForPath("M012", locale)).toBeUndefined();
   expect(strategyCardForPath("constructor", locale)).toBeUndefined();
-  expect(strategyCardForProblem("M121", locale)).toBeUndefined();
+  expect(strategyCardForProblem("M124", locale)).toBeUndefined();
 });
 
 test.each(locales)("W22 completes every localized card and keeps the new explanation separate in %s", locale => {
