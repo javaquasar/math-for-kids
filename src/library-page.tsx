@@ -3,12 +3,15 @@ import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem,
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
 import { isInteractiveLibraryProblem } from "./content/library-models";
+import { strategyCardForPath } from "./content/library-strategy-cards";
+import type { Locale } from "./content/publication";
 import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/library-paths";
 import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { LibraryCase } from "./library-case";
 import { LibraryPicker } from "./library-picker";
+import { LibraryStrategyCardView } from "./library-strategy-card";
 import { libraryPath } from "./library-route";
 import { PageLink } from "./navigation";
 import { Step } from "./step";
@@ -115,11 +118,12 @@ function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
   </li>;
 }
 
-function TrailChooser({ trails, active, words, copy, modelCopy, problems, select, open, back }: {
-  trails: readonly LibraryPath[]; active?: LibraryPath; words: ReturnType<typeof libraryPathWords>;
+function TrailChooser({ trails, active, locale, words, copy, modelCopy, problems, select, open, back }: {
+  trails: readonly LibraryPath[]; active?: LibraryPath; locale: Locale; words: ReturnType<typeof libraryPathWords>;
   copy: LibraryCopy; modelCopy: LibraryModelCopy; problems: ReadonlyMap<string, LibraryProblem>;
   select: (id: string) => void; open: (id: string) => void; back: () => void;
 }) {
+  const strategy = active && strategyCardForPath(active.id, locale);
   return <section className="library-paths" aria-labelledby="library-paths-heading">
     <div className="library-section-header">
       <h2 id="library-paths-heading" tabIndex={-1}>{words.title}</h2>
@@ -145,6 +149,7 @@ function TrailChooser({ trails, active, words, copy, modelCopy, problems, select
     </ul>
     {active && <section className="library-path-steps" aria-labelledby="library-path-heading">
       <h3 id="library-path-heading" tabIndex={-1} aria-describedby={"library-path-goal-" + active.id}>{active.title}</h3>
+      {strategy && <LibraryStrategyCardView key={strategy.id + "/" + locale} card={strategy} locale={locale} trail />}
       <ol id="library-path-steps">
         {active.steps.map(step => {
           const item = problems.get(step.id);
@@ -252,7 +257,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     </div>;
   }
 
-  if (inTrails) return <TrailChooser trails={trails} active={trail} words={words} copy={copy} modelCopy={modelCopy}
+  if (inTrails) return <TrailChooser trails={trails} active={trail} locale={locale} words={words} copy={copy} modelCopy={modelCopy}
     problems={byId} select={id => {
       pending.current = "library-path-heading";
       setTrailPlace({ trailId: id, stepId: null });

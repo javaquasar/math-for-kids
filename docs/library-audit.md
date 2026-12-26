@@ -63,6 +63,8 @@ The comparison covered the 118 adapted cases and the structure of the original s
 
 Only 22 of 118 cases carry level 1. Logic has one such case out of 19, counting one out of 14 and games one out of seven. A level describes the intended reasoning. These counts cannot establish how difficult a child actually finds a question. Check that the first step of a path is understandable before adding more advanced cases.
 
+[W22](problem-practice.md#strategy-cards) gives the learner an illustrated example before trying a related question. After a break, offer a different problem with the card closed. Listen for which operation the learner undoes first, why a swapped pair counts once, or how one exception changes a claim. Record whether the learner requested the card. Opening it or reading its explanation gives no evidence of independent transfer.
+
 **What to compare first**
 
 | Cases | A useful change | What to listen for |

@@ -218,6 +218,8 @@ For [W16 boards](interactive-models.md#problem-library-boards), keep the working
 
 [W21](interactive-models.md#snapshots-and-support) stores an optional trial on the existing M104 or M113 case. An older draft opens at the first snapshot or the empty tray with its fixed cells. Preserve the learner's number and help state. Recreate both snapshots from the current step and the original figure. For the tray, keep accepted placements in order. A rejected move changes feedback without consuming a bar or an undo step. Restore explanations in the selected language. Undo reverses one step, a board reset keeps the answer, and retry clears the whole case. Keep other cases and assessed history intact.
 
+[W22](problem-practice.md#strategy-cards) keeps the open card and its explanation in the current view only. Both begin closed. Changing the path, problem or language, or reloading, closes them. A card toggle leaves the library's stored navigation, filters and case draft intact. In particular, M067 keeps its Yes/No choice and bead trial. A comparison on paper produces no saved attempt, mastery evidence or award.
+
 ## Arithmetic terminology drafts
 
 The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.

@@ -97,9 +97,11 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W20](problem-practice.md#checking-your-work) adds optional checks for three kinds of working. Check a list of tickets, a proposed bead count and an expression using three 4s. Keep each trial separate from the answer field and the worked solution. Use [QA19](quality-assurance.md#library-construction-checks) to check equivalent inputs, useful feedback and recovery.
 
-[W21](interactive-models.md#snapshots-and-support) adds two local practice boards. Predict the next snapshot in M104 and try different placements in M113. Check [QA20](quality-assurance.md#snapshot-and-tray-checks) before delivery. The [observation questions](library-audit.md#further-development) remain open. A fillable square in M003 and two weighings in M028 are candidates for a later decision.
+[W21](interactive-models.md#snapshots-and-support) adds two practice boards. [PR 52](https://github.com/javaquasar/math-for-kids/pull/52) reached Pages at `fa57a86`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52012165480) and checks of both hosted boards passed. Predict the next snapshot in M104 and try different placements in M113. Check [QA20](quality-assurance.md#snapshot-and-tray-checks) before delivery. The [observation questions](library-audit.md#further-development) remain open. A fillable square in M003 and two weighings in M028 are candidates for a later decision.
 
-[W22–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
+[W22](problem-practice.md#strategy-cards) adds a local preview of three illustrated strategy cards. Reuse them on three paths and their 11 problems. Keep the new questions available for discussion or paper work. Check [QA21](quality-assurance.md#strategy-card-checks) before delivery. Independent use after a break remains an [observation question](library-audit.md#learning-opportunities).
+
+[W23–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
 
 ## Design backlog
 
