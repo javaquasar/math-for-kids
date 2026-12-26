@@ -15,6 +15,7 @@ export default [
   route("practice", "routes/workbook.tsx", { id: "practice" }),
   route("practice/divisibility", "routes/workbook.tsx", { id: "divisibility" }),
   route("practice/puzzles", "routes/workbook.tsx", { id: "puzzles" }),
+  route("practice/library", "routes/workbook.tsx", { id: "library" }),
   route("collections/:collectionId", "routes/workbook.tsx", { id: "collection" }),
   route("problems/:problemId", "routes/workbook.tsx", { id: "problem" }),
   route("challenges", "routes/workbook.tsx", { id: "challenges" }),

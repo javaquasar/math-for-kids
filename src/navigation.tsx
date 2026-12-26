@@ -7,6 +7,7 @@ import { MotionSettings } from "./ui";
 
 import { divisibilityPath, workshopPath } from "./divisibility-route";
 import { puzzlesPath } from "./puzzles-route";
+import { libraryPath } from "./library-route";
 
 type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean; scope: string | null };
 type SessionState = {
@@ -19,6 +20,10 @@ type SessionState = {
 const Session = createContext<SessionState | null>(null);
 const trainerReturnKey = "math-for-kids.trainer-return";
 const puzzlesReturnKey = "math-for-kids.puzzles-return";
+const libraryReturnKey = "math-for-kids.library-return";
+const returnStorage = new Map([
+  [divisibilityPath, trainerReturnKey], [puzzlesPath, puzzlesReturnKey], [libraryPath, libraryReturnKey],
+]);
 
 function returnScope() {
   return document.querySelector<HTMLElement>("main [data-return-scope]")?.dataset.returnScope ?? null;
@@ -54,13 +59,13 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   const action = useNavigationType();
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
-    if (path !== divisibilityPath && path !== puzzlesPath) return;
-    const storageKey = path === puzzlesPath ? puzzlesReturnKey : trainerReturnKey;
+    const storageKey = returnStorage.get(path);
+    if (!storageKey) return;
     try {
       const key = location.state?.key;
       const point = typeof key === "string" ? history.current.get(key) : undefined;
       // Preserve the Practice link across an ordinary refresh as well as a load retry.
-      if (path === puzzlesPath && point?.path === "/practice" && location.state?.origin === "/practice") {
+      if (path !== divisibilityPath && point?.path === "/practice" && location.state?.origin === "/practice") {
         sessionStorage.setItem(storageKey, JSON.stringify({ key, point }));
         return;
       }
@@ -128,7 +133,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     const returning = saved && saved.path === path;
     const trainerReturn = returning && (path === "/practice" || path.startsWith("/learn/")) &&
       (saved.id === "divisibility-link" || saved.id === "dv-workshop-link" || saved.id.startsWith("dv-path-"));
-    const puzzlesReturn = returning && path === "/practice" && saved.id === "puzzles-link";
+    const practiceReturn = returning && path === "/practice" && (saved.id === "puzzles-link" || saved.id === "library-link");
     if (!trainerReturn && location.state?.resume && path.startsWith("/learn/")) {
       const top = location.state.top;
       if (heading) heading.focus({ preventScroll: true });
@@ -148,7 +153,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     if (heading && (returning || (path !== "/" && location.key !== "default"))) restoreFocus(heading);
     // The practice catalogue and lesson notes can fetch after a document retry.
     // Wait for the originating link only while focus stays where it landed.
-    if (trainerReturn || puzzlesReturn) {
+    if (trainerReturn || practiceReturn) {
       const paper = document.querySelector("main");
       if (!paper) return;
       const fallback = document.activeElement;
@@ -178,7 +183,7 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
         const point = history.current.get(key);
         if (!point || point.path !== origin) return;
         try {
-          const storageKey = normalized(location.pathname) === puzzlesPath ? puzzlesReturnKey : trainerReturnKey;
+          const storageKey = returnStorage.get(normalized(location.pathname)) ?? trainerReturnKey;
           sessionStorage.setItem(storageKey, JSON.stringify({ key, point }));
         } catch {
           // A storage restriction should not block an explicit retry.

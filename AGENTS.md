@@ -59,8 +59,8 @@ Use Node from `.nvmrc` and the npm lockfile. Run `npm ci`, `npx playwright insta
 
 ## Problem collection
 
-- Keep the existing analyzed collection outside this repository until the owner explicitly requests a separate import and identifies its scope. This includes source PDFs, extracted text, crops, illustrations, exports, translations and fixtures derived from the collection.
-- Before such authorization use only newly authored examples and fixtures. Preserve one stable problem identity across language variants and collection placements.
+- W15 authorizes the [adapted library](docs/implementation-roadmap.md#separate-collection-import) only. Keep the analyzed originals, extracted wording, crops, translations of source text, provenance records and private review files outside Git and the build. Further source sets require a separate request.
+- Write a fresh problem with changed givens or constraints, verify the answer and explanation, and draw any needed figures anew. Keep the same public identity across equivalent editions. Reconcile against the local editorial map under [QA14](docs/quality-assurance.md#problem-library-checks) without adding a source dependency.
 - Bind every figure to the appropriate owner revision, step, case, language, phase and position. Track provenance and review embedded wording. A missing required illustration blocks grading of the affected case.
 
 ## Before finishing

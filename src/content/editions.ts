@@ -1,4 +1,6 @@
 import { puzzlesPath } from "../puzzles-route.ts";
+import { libraryPath } from "../library-route.ts";
+import { libraryEdition, readLibrary } from "./library-publication.ts";
 import { progressRoutes } from "../progress-routes.ts";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -28,7 +30,7 @@ const translation = z.strictObject({
   A: caseText, B: caseText,
 });
 type Inventory = z.infer<typeof reviewInventorySchema>;
-export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource; problems: Resource };
+export type Edition = { locale: Locale; workbook: Workbook; messages: Record<string, string>; reference: Resource; problems: Resource; library?: Resource };
 
 function same(left: unknown, right: unknown, label: string) {
   if (JSON.stringify(left) !== JSON.stringify(right)) throw new Error("Unmatched " + label);
@@ -91,6 +93,8 @@ export function editions(root = "content") {
   const english = dictionary.parse(reviewed("interface-en.json"));
   const resources = {} as Record<Locale, Resource>;
   const routes = new Set([...source.routes, "/reference", ...problemRoutes, puzzlesPath, ...progressRoutes]);
+  const library = readLibrary(root);
+  if (library) routes.add(libraryPath);
   function defer(path: string, value: unknown) {
     const body = JSON.stringify(value);
     source.steps[path] = body;
@@ -152,8 +156,9 @@ export function editions(root = "content") {
     for (const item of entries) routes.add(item.path);
     const reference = defer("steps/reference-" + locale + ".json", entries);
     const problems = publishProblems(locale, book, source.steps, generatedMedia, defer);
+    const bank = library ? defer("steps/library-" + locale + ".json", libraryEdition(library, locale)) : undefined;
     resources[locale] = defer("steps/edition-" + locale + ".json",
-      { locale, workbook: book, messages, reference, problems } satisfies Edition);
+      { locale, workbook: book, messages, reference, problems, library: bank } satisfies Edition);
   }
   return { ...source, routes: [...routes], media: [...source.media, ...Object.keys(generatedMedia)], generatedMedia, resources };
 }

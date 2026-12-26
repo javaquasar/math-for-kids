@@ -108,7 +108,7 @@ W12 depends on the W11 learner store and review policy. [Garden club](problem-pr
 - **P02** records a self-assessment against `division.explain-bound`. Preserve the original work or paper declaration before comparison. Only an explicit save records a rating.
 - **P03** checks the capacity and exact fit together against `factors.verify-pair`. Share the corresponding C10 exposure and record one outcome.
 
-Use [QA12](quality-assurance.md#practice-and-challenges) to check all six new destinations, deferred editions, shared context, return focus and recovery of a delayed submission. Keep optional practice outside the guided round budget. W13 can use confirmed evidence for the progress map. W15 still requires a separate request.
+Use [QA12](quality-assurance.md#practice-and-challenges) to check all six new destinations, deferred editions, shared context, return focus and recovery of a delayed submission. Keep optional practice outside the guided round budget. W13 can use confirmed evidence for the progress map. The subsequent W15 scope is recorded below.
 
 ## My progress
 
@@ -152,7 +152,9 @@ Record device, assistive technology and editorial gaps separately. Apply the [re
 | --- | --- | --- | --- |
 | W15 | Separate owner request and agreed source scope | Reconcile only the authorized material and preserve published identities. | QA14. Confirm counts, figure order, provenance and repeatability. |
 
-**W15 requires a separate owner request identifying sources and scope.** Finishing W14 never starts an import. After authorization, agree on provenance, source numbering, stable identities, media order, locale coverage and reconciliation. Use QA14 for repeatability and image ownership. Keep the pilot runnable without the collection.
+**Authorized scope.** The owner requested maximum coverage of the analyzed set through adaptations that differ from their originals. W15 covers 118 mathematical ideas. Each maps to a new exercise in the [Problem library](problem-practice.md#problem-library), with changed givens, a new formulation and a worked solution in each of the three study languages. The mapping is one exercise per task, not one per source subpart. Some open constructions and advanced problems become smaller, checkable investigations. Keep distinct mathematical decisions under distinct IDs.
+
+The private editorial record retains source numbering, page and fragment order, shared contexts, original figure references and transformation notes. Publishable inputs contain only the new teaching records and newly drawn diagrams. The scope excludes original documents, reproductions, imported classroom records and new graded skills. Keep the pilot runnable without the optional library. Validate the candidate with [QA14](quality-assurance.md#problem-library-checks). Delivery requires a separate publication request.
 
 ## Handoff record
 

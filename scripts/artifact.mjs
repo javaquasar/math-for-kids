@@ -78,7 +78,7 @@ export function publicationInventory({ routes, media, generatedMedia = {}, steps
   }
   const stepEntries = new Map(Object.entries(steps));
   for (const [path, bytes] of stepEntries) {
-    if (!/^steps\/(?:(?:edition|reference|problems)-(?:en|uk|ru)|problem-(?:en|uk|ru)-(?:R2|P0[123]-[AB]-(?:prompt|hints|solution))|(?:(?:uk|ru)-)?(?:[ABD-G]-(?:clue|explanation)|(?:C(?:0[1235-9]|1[0-5])-[A-F]|C10-[G-I]|C13-[G-J])-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
+    if (!/^steps\/(?:(?:edition|reference|problems|library)-(?:en|uk|ru)|problem-(?:en|uk|ru)-(?:R2|P0[123]-[AB]-(?:prompt|hints|solution))|(?:(?:uk|ru)-)?(?:[ABD-G]-(?:clue|explanation)|(?:C(?:0[1235-9]|1[0-5])-[A-F]|C10-[G-I]|C13-[G-J])-(?:prompt|clue|explanation)|(?:sharing|arrays|digits)-notes))\.json$/.test(path) || !bytes) {
       throw new Error("Invalid card step: " + path);
     }
   }

@@ -1,6 +1,6 @@
 # D23 · A future problem import
 
-**Design only.** A learner should be able to start a problem in one set, return through another and find the same work. An editor should be able to trace every diagram back to its source and reject a faulty update without losing that work.
+**D23 design history.** See the [W15 scope](implementation-roadmap.md#separate-collection-import) and [implementation](architecture.md#optional-problem-package) for the later adapted library. A learner should be able to start a problem in one set, return through another and find the same work. An editor should be able to trace every diagram back to its source and reject a faulty update without losing that work.
 
 The *Kite day* example, its page references and its records are invented. [D23](divisibility-development-plan.md#d23-future-import-architecture) covers the design. Accessing sources, transferring content, building an importer and reconciling records under QA14 remain outside this stage. [W15](implementation-roadmap.md#separate-collection-import) requires a separate owner request naming the sources and scope.
 
@@ -91,9 +91,9 @@ Start case A in Field day, enter a draft in English and open a clue. Reopen thro
 
 One deliberate submission has one event ID. Preserve the attempted language, method, assistance, revision, study date and outcome. If confirmation is lost, resolve the existing event before retrying. [Commit the result once](data-model.md#writes-and-revisions) with any applicable review changes. Repeating a content update creates no learner events. Preserve committed attempts, due dates and awards across equivalent revisions. If a saved draft no longer matches, explain the update and offer a valid entry without applying the stale answer. Retain the original history.
 
-## Decisions left for W15
+## Questions at the end of D23
 
 - Which sources, editions, rights and permitted destinations would the owner authorize? Keep source fragments and editorial comparison material outside the public pilot. Its current publication scope excludes collection material and learner data.
 - Who would resolve aliases, changed objectives, case equivalence and translation or artwork review? Which editions must ship together?
 - How would a separately authorized package identify fragments, pin revisions, describe supported schema versions and retain earlier compatible releases?
-- Which source counts, exception records, visual comparisons and repeat runs would establish [QA14](quality-assurance.md#verification-matrix)? The scenarios above describe expected behavior. No reconciliation has been performed.
+- Which source counts, exception records, visual comparisons and repeat runs would establish [QA14](quality-assurance.md#verification-matrix)? The scenarios above describe expected behavior. Use the separate [W15 checks](quality-assurance.md#problem-library-checks) for the actual adaptations.

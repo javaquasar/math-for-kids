@@ -241,6 +241,31 @@ Open the workshop from Practice or from the workbook activity chooser. Pick a pu
 
 Use the chosen language for every prompt, visual description, control and explanation. Keep the words tested by C06, C11 and C15 out of the workbook. These exercises and demonstrations create no graded attempts, due dates or awards. They remain separate from Garden club search results and the scheduled card inventory.
 
+## Problem library
+
+Open **Problem library** from Practice or visit `/practice/library/` under the project prefix. The optional W15 activity includes 118 independent problems. A learner can start with one small question, try a strategy and compare their reasoning with a worked solution. No timed round, streak or due date applies.
+
+- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, level and illustration filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
+- Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
+- Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
+- Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
+- Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### Choosing a starting point
+
+The current library has 32 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
+
+| Topic | Problems | Try this first |
+| --- | ---: | --- |
+| Numbers | 27 | M012 · Undo the steps of a number machine. |
+| Divisibility | 27 | M088 · Fill the last tray, then try M095 with only the remainders known. |
+| Logic | 19 | M079 · Mark the cells that a zero rules out before placing any lights. |
+| Counting | 14 | M051 and M052 · Compare assigning roles with choosing an unordered pair. |
+| Geometry | 12 | M102 · Spot the tiles that can stay in place. |
+| Games | 7 | M024 · Think about what remains after the first move. |
+| Motion | 7 | M091 · Compare the three printers’ rates. |
+| Patterns | 5 | M104 · Look for what changes and what stays the same over two snapshots. |
+
 ## Math puzzles
 
 Open **Math puzzles** from Practice or visit `/practice/puzzles/` directly. Use one language throughout the activity. Try an answer, ask for a hint and check the reasoning in the worked solution. Another try starts the current puzzle again. Moving on keeps the [saved work](data-model.md#math-puzzle-drafts) for a return. Results stay outside the assessed lessons and scheduled reviews.
@@ -265,7 +290,7 @@ Turn and place the pieces to cover the target. Select a target cell to preview a
 
 ## Garden club practice
 
-**Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. Import of the analyzed collection remains a separate [W15 decision](implementation-roadmap.md#separate-collection-import).
+**Garden club** is a newly authored set for the divisibility pilot. The seven static studies illustrate the design in English. Review each Ukrainian, Russian and English edition separately. The [W15 library](#problem-library) runs independently of Garden club.
 
 ## Garden club walkthrough
 

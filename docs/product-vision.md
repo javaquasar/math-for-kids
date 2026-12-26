@@ -26,7 +26,7 @@ The [worked learner journey](learning-architecture.md#worked-learner-journey) is
 - A session uses Ukrainian, Russian or English throughout. Keep recognition and recall histories specific to the selected language. Share mathematical evidence only across reviewed equivalent cases.
 - Support independent use on a narrow phone, a tablet and a keyboard. Preserve meaning without animation, dragging, color or sound. Use the [workbook design](design-system.md#visual-foundations).
 - Keep progress local to the current browser profile. Explain that another device will not automatically have the same history. Accounts, a server, synchronization, offline installation and remote analytics are outside the pilot.
-- Only newly authored examples may enter pilot development. The analyzed collection, its illustrations and derived translations remain excluded until a separate import request.
+- The owner authorized [W15](implementation-roadmap.md#separate-collection-import) for new adaptations of the mathematical ideas in the analyzed set. Learners can explore all eight topics in their selected language. Private originals, source pictures, verbatim translations and the editorial mapping stay outside the site.
 
 ## How to judge the pilot
 

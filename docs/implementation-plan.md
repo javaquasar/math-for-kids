@@ -52,7 +52,7 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 | D9 · Story problems | Identify the two group sizes, choose the permitted operation and report the minimum change and positive final total separately. | From 50 badges, add 10 to reach 60 or set aside 2 to leave 48, as the story permits. For 48 stickers, select addition and add 0. Check [both layouts and minimality](quality-assurance.md#divisibility-practice). |
 | D10 · Practice after a mistake | When a learner submits a complete but incorrect answer in Mixed practice, explain the error and offer a different number. Let the learner start or skip. | Practise a missed or extra divisor with the same six choices, or compare the intended and chosen tests on a number that passes exactly one. [Verify return and recovery](quality-assurance.md#divisibility-practice) with the original answer intact. |
 
-For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) and [collection import](implementation-roadmap.md#separate-collection-import) need their own decisions.
+For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) remain separate from the [W15 library](implementation-roadmap.md#separate-collection-import).
 
 The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The [workbook plan](divisibility-development-plan.md#workbook-priorities) records the dependencies and checks for the published D17–D23 work. See the [release checks](quality-assurance.md#workbook-study-and-import-boundaries).
 
@@ -61,7 +61,7 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 | Published | D17 · Site loading | Compare four cold entries and verify recovery if the workbook fails to load. |
 | Verification | [D18 · Generator audit](divisibility-generators.md), [D19 · English, Ukrainian and Russian editorial review](divisibility-editorial.md), [D20 · Mobile and accessibility checks](quality-assurance.md#d20-mobile-access) | Reproducible boundary cases, separate findings per edition and device, and a retest for every repair. |
 | Teaching | [D21 · Interactive visual library](problem-practice.md#d21--compare-examples), [D22 · Recall rules and formulas](problem-practice.md#d22--retrieve-and-apply) | Explain each existing test, then let learners retrieve a rule before applying it. Keep practice ungraded. |
-| Design only | [D23 · Future import architecture](divisibility-import-design.md) | Review identities, provenance, revisions and figure ownership using invented examples only. Leave source access and import to a separate W15 decision. |
+| Design only | [D23 · Future import architecture](divisibility-import-design.md) | Review identities, provenance, revisions and figure ownership using invented examples only. See the separate W15 scope below. |
 
 ### Divisibility workshop
 
@@ -85,7 +85,7 @@ The [W14 experience audit](experience-audit.md) records reproducible issues and 
 
 [Stage 4 reached Pages](pilot-readiness.md#stage-4-publication) with teaching examples and seven scored cases within the existing 15 skills. Run the [contrast checks](quality-assurance.md#stage-4-contrast-checks) in each language.
 
-[Stage 5](improvement-plan.md#5-decide-with-learners) prepares the two visits and tracks [verification and gaps](stage-5-evidence.md). QA13 B remains open. Record evidence separately for finding a quantity, recalling its name and explaining a rule. Physical device, assistive technology and editorial reviews also remain open. Keep the existing nine milestones and the separate import decision.
+[Stage 5](improvement-plan.md#5-decide-with-learners) prepares the two visits and tracks [verification and gaps](stage-5-evidence.md). QA13 B remains open. Record evidence separately for finding a quantity, recalling its name and explaining a rule. Physical device, assistive technology and editorial reviews also remain open. Keep the existing nine milestones and track W15 separately.
 
 The following design work can proceed independently of implementation. Collection material remains outside the repository. The [readiness review](implementation-readiness.md) records resolved design issues and work still requiring evidence.
 
@@ -118,7 +118,7 @@ Use the [four role assignments](implementation-agents.md#responsibilities) when 
 | Practice and Challenges | W12 | Keep one problem identity across entry points. Check picture recovery, exact counts, self-assessment and a combined decision. |
 | My progress | W13 | Verify all 15 skill details, method labels, dates, achievement eligibility and return focus under QA13 A. |
 | Pilot review | W14 | Check the actual candidate on Pages. Rehearse a failed release only in an isolated copy. Observe the first visit and a genuine delayed return. |
-| Separately authorized import | W15 | Reconcile approved sources, identities and figures only after the owner defines the scope. |
+| Separately authorized import | W15 | Reconcile the 118 approved adaptations, stable identities and new diagrams against the private editorial record. |
 
 Use the [verification matrix](quality-assurance.md#verification-matrix) for concrete checks. Passing documentation review does not certify working software.
 
@@ -249,7 +249,7 @@ Count each item once across Ukrainian, Russian, and English. A translated varian
 
 ## 7. Problem practice
 
-The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follows three newly authored problems through search, a set and Challenges. The seven static studies and four diagrams illustrate the design. P01, P02 and P03 use the existing skills assessed by C05, C04 and C10 respectively. Stage 9 import remains a separate decision.
+The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follows three newly authored problems through search, a set and Challenges. The seven static studies and four diagrams illustrate the design. P01, P02 and P03 use the existing skills assessed by C05, C04 and C10 respectively. Stage 9 covers the separate adapted library.
 
 | Question | Specification |
 | --- | --- |
@@ -285,9 +285,13 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 
 ## 9. Collection import
 
-Start only after a separate owner request identifies the collection and scope. Agree on source mapping, provenance, translation review, and media packaging before moving any content. Preserve source numbering, page references, and the order of illustrations within each language variant.
+[W15](implementation-roadmap.md#separate-collection-import) covers one newly written exercise for each of the 118 approved tasks. Use a single public problem identity across Ukrainian, Russian and English. Keep original numbering, illustrations, page references and the adaptation rationale in a separate private record.
 
-**Acceptance** — Reconcile counts and duplicates with the authorized sources. Check missing translations, multi-page problems, localized diagrams, and [shared source material](architecture.md#source-illustrations-and-common-material). Compare the figure order and source fragments with the original pages. Confirm every required media reference resolves to the intended problem and that repeated imports preserve stable IDs and existing progress.
+1. Extract the mathematical strategy. Change the story, data or constraints and independently solve the new question. Preserve an explicit connection between the givens, any new diagram and its text alternative.
+2. Offer the [Problem library](problem-practice.md#problem-library) as optional practice. Provide search, topic and level filters, an illustration filter, hints, worked reasoning, retry and saved drafts. Leave the 15 assessed skills unchanged.
+3. Apply [QA14](quality-assurance.md#problem-library-checks) to source coverage, repeatability, figure ownership, language isolation and draft recovery. Verify the base pilot still runs without the optional input.
+
+**Acceptance** — A learner can find each problem and work through it in one selected language. Every source task maps to one stable public ID. Original wording, source art and private references stay outside the public repository. Editorial checks and learner observations remain separate from software verification.
 
 ## Decisions for implementation
 
