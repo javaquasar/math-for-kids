@@ -287,6 +287,36 @@ flowchart TD
 
 Catalogue filters do not hide path steps. For example, a search for M058 can stay in place while you follow the path to M009. Return to the catalogue to see your search again. Open M058 from either place to continue the same answer, hint or worked solution. Board trials work the same way. All wording follows the selected language. A path has no required order, completion award or scheduled review.
 
+### Help with a problem
+
+**W18 · Choose how much help to read.** Start with every clue closed. Pick a reminder to revisit the goal, a next step to try on paper, or a more specific clue to narrow the search. Open any one directly. Choosing another replaces the visible clue. Choose the active level again to close it. The learner can check an answer or request the solution at any time.
+
+| Problem | Keep the decision with the learner |
+| --- | --- |
+| M045 · Letter multiplication | Use the place values and the diagram to narrow the possible digits. Leave the choice of A and the final check to the learner. |
+| M081 · Seedlings | Use the same two seedlings outside each grouping. Ask which possible total first clears the lower bound. |
+| M090 · Repeated division | Look for a number in the product that can be divided by 5 twice. Let the learner count the divisions. |
+
+The other 115 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
+
+**W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
+
+Only a checked, matching incorrect value gets this message. Editing clears the previous message. Checking another value evaluates it afresh. A blank, invalid entry or other wrong answer keeps its usual feedback. A correct answer or a request for the worked solution opens the explanation. Neither type of help creates a grade, a new review or an award.
+
+### Checking your work
+
+W20 lets a child try an idea before deciding on a final answer. Open the optional panel beneath the ordinary answer. Enter a trial and check it. Read the explanation, change the trial and check again. The learner can skip the panel entirely and keep working on paper.
+
+| Problem | What the learner tries | What the check establishes |
+| --- | --- | --- |
+| M020 · Ticket printer | List the ticket numbers in any order. | Each entry has three digits, comes from adding one digit beside 66 and divides evenly by 3. Count a ticket only once even if two operations print it. Distinguish an invalid ticket, a repeated ticket and an incomplete list. Leave missing tickets and the final count for the learner. |
+| M067 · Trays of beads | Try a positive whole number of beads against trays of 12, 18 and 24. | First check both starting conditions. A number that fills all three tray sizes is one working example. It cannot establish that the rule always holds. One count that passes the first two conditions and fails the last settles the question. Invite a different example. |
+| M054 · Three fours | Use three separate 4s, two arithmetic signs and optional parentheses to make 2. | Use the usual operation order and respect parentheses. Give different prompts for a malformed expression, a disallowed number, division by zero and a valid expression with the wrong value. Leave the working expression for the learner to discover. |
+
+**Entering a trial.** Separate tickets with spaces, line breaks, commas or semicolons. Use one whole number for a bead count. For an expression, type the signs or use the on-screen controls. The keyboard equivalents `-`, `*` and `/` work alongside `−`, `×` and `÷`. The middle dot and colon are also valid multiplication and division signs. Use parentheses for grouping. Joining digits to make 44 changes the given numbers and is invalid.
+
+**Two independent decisions.** Checking the trial never fills the number field, selects Yes or No, submits an answer or opens the solution. Typing clears feedback from the previous trial. Clear the trial to start a new one with the original response intact. Retry the whole problem to start both again. Keep the existing diagram for M067 available from the catalogue and its strategy path. All three activities use the current language and remain outside the assessed skills.
+
 ### Choosing a starting point
 
 The current library has 32 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.

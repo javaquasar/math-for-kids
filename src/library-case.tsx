@@ -1,21 +1,48 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useSaved } from "./learner";
-import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryResult } from "./learning/library";
+import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryMistakeFeedback, libraryResult, openLibraryHint,
+  type LibraryDraft } from "./learning/library";
 import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
+import { blankLibraryConstruction, constructionForLibraryProblem, editLibraryConstruction } from "./learning/library-construction";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
-import type { LibraryProblem } from "./content/library";
+import { libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
 import { libraryModelWords } from "./content/library-model-copy";
 import { modelForLibraryProblem } from "./content/library-models";
 import type { Locale } from "./content/publication";
+import { LibraryConstruction } from "./library-construction";
 import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
+
+function LibraryHints({ item, copy, draft, toggle }: {
+  item: LibraryProblem; copy: LibraryCopy; draft: LibraryDraft; toggle: (level: LibraryHintLevel) => void;
+}) {
+  const hint = libraryHintLevels.map(level => ({ level, text: openLibraryHint(item, draft, level) }))
+    .find(step => step.text !== undefined);
+
+  return <section className="library-hints" aria-labelledby="library-hints-heading">
+    <h3 id="library-hints-heading">{copy.hintsHeading}</h3>
+    <div className="library-hint-choices">
+      {libraryHintLevels.map(level => {
+        const open = hint?.level === level;
+        return <Button key={level} variant="secondary" aria-expanded={open}
+          aria-controls={open ? "library-hint-step" : undefined} onClick={() => toggle(level)}>
+          <span>{copy.hintLevels[level]}</span><span aria-hidden="true">{open ? "−" : "+"}</span>
+        </Button>;
+      })}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {hint && <p id="library-hint-step">{hint.text}</p>}
+    </div>
+  </section>;
+}
 
 export function LibraryCase({ item, copy, locale, contextId }: {
   item: LibraryProblem; copy: LibraryCopy; locale: Locale; contextId?: string;
 }) {
   const [draft, save] = useSaved("library-v1/case/" + item.id, blankLibraryDraft);
   const model = modelForLibraryProblem(item);
+  const construction = constructionForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
   const retryNote = retryNoteId && <p id={retryNoteId} className="library-case-retry-note">{modelCopy.retryNote}</p>;
@@ -27,8 +54,9 @@ export function LibraryCase({ item, copy, locale, contextId }: {
   const act = (action: Parameters<typeof editLibraryDraft>[2]) => save(old => editLibraryDraft(item.answer, old, action));
   const result = libraryResult(item.answer, draft);
   const done = result === "correct" || result === "revealed";
-  const feedback = result === "blank" && typeof item.answer === "boolean" ? copy.choose
-    : result && result !== "revealed" ? copy[result] : "";
+  const mistake = libraryMistakeFeedback(item, draft);
+  const feedback = mistake ?? (result === "blank" && typeof item.answer === "boolean" ? copy.choose
+    : result && result !== "revealed" ? copy[result] : "");
   const choice = typeof item.answer === "boolean";
   const answerField = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
@@ -85,20 +113,28 @@ export function LibraryCase({ item, copy, locale, contextId }: {
       <Button type="submit">{copy.check}</Button>
     </form>}
 
-    <div id="library-feedback" className="library-feedback" role="status" aria-atomic="true" data-result={result}>
+    <div id="library-feedback" className="library-feedback" role="status" aria-atomic="true"
+      data-result={result} data-coaching={mistake ? true : undefined}>
       {feedback}
     </div>
 
+    {construction && <LibraryConstruction kind={construction} locale={locale}
+      draft={draft.construction ?? blankLibraryConstruction} open={draft.constructionOpen ?? false}
+      toggle={() => save(old => ({ ...old, constructionOpen: !old.constructionOpen }))}
+      edit={action => save(old => ({ ...old, construction: editLibraryConstruction(construction, old.construction, action) }))} />}
+
     {!done && <div className="library-help">
-      <Button variant="secondary" aria-expanded={draft.hint}
-        aria-controls={draft.hint ? "library-hint" : undefined} onClick={() => act({ kind: "hint" })}>
-        {draft.hint ? copy.hideHint : copy.hint}
-      </Button>
+      {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}
+        toggle={level => act({ kind: "toggleHint", level })} />
+        : <Button variant="secondary" aria-expanded={draft.hint}
+          aria-controls={draft.hint ? "library-hint" : undefined} onClick={() => act({ kind: "hint" })}>
+          {draft.hint ? copy.hideHint : copy.hint}
+        </Button>}
       <Button variant="quiet" onClick={() => {
         requested.current = true;
         act({ kind: "reveal" });
       }}>{copy.reveal}</Button>
-      {draft.hint && <p id="library-hint">{item.hint}</p>}
+      {!item.hints && draft.hint && <p id="library-hint">{item.hint}</p>}
     </div>}
 
     {done && <section className="library-solution" aria-labelledby="library-solution-heading">

@@ -87,13 +87,17 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 ## Problem library development
 
-[W15 reached Pages](https://github.com/javaquasar/math-for-kids/releases/tag/v0.4.0) through [PR 48](https://github.com/javaquasar/math-for-kids/pull/48). Use the [library audit](library-audit.md) to compare the release with the next local changes.
+[W15 reached Pages](https://github.com/javaquasar/math-for-kids/releases/tag/v0.4.0) through [PR 48](https://github.com/javaquasar/math-for-kids/pull/48). [W16 and W17 reached Pages](https://github.com/javaquasar/math-for-kids/pull/50) at `d7f9028`. The [library audit](library-audit.md) records the reasons for the changes.
 
 [W16](implementation-roadmap.md#interactive-library-practice) adds a tile challenge, a mosaic and a neighbour puzzle. Preserve the learner's own number and compare trials without giving away the minimum or the size of the solution set. Follow the [board contract](interactive-models.md#problem-library-boards) and [QA15](quality-assurance.md#interactive-library-checks).
 
-[W17](problem-practice.md#strategy-paths) groups existing problems by the decision a learner makes. Start anywhere, compare two related cases and return to the same draft from the catalogue. Use [QA16](quality-assurance.md#library-path-checks) to check the local change. Observations remain open.
+[W17](problem-practice.md#strategy-paths) groups existing problems by the decision a learner makes. Start anywhere, compare two related cases and return to the same draft from the catalogue. Use [QA16](quality-assurance.md#library-path-checks) to check navigation and return to a draft. Observations remain open.
 
-The [W17–W27 roadmap](implementation-roadmap.md#library-learning-paths-and-extensions) puts hints, specific feedback and richer answer checks before expanding the collection. W18–W27 are planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
+[W18 and W19](problem-practice.md#help-with-a-problem) extend local practice in six existing problems. W18 lets the child choose a reminder, an action or a more specific clue. W19 gives a focused question after one of five particular submissions. Two problems use both features. Keep all 118 identities and check [QA17 and QA18](quality-assurance.md#library-help-checks) before delivery.
+
+[W20](problem-practice.md#checking-your-work) adds optional checks for three kinds of working. Check a list of tickets, a proposed bead count and an expression using three 4s. Keep each trial separate from the answer field and the worked solution. Use [QA19](quality-assurance.md#library-construction-checks) to check equivalent inputs, useful feedback and recovery.
+
+[W21–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
 
 ## Design backlog
 

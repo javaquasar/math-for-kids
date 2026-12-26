@@ -18,6 +18,16 @@ const requiredFigures = new Set([
 
 const teachingText = z.string().trim().min(1);
 const localizedText = z.array(teachingText).min(3).max(4);
+const wholeNumber = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
+// The existing hint supplies level 2. Author the reminder and specific clue here.
+const extraHintText = z.tuple([teachingText, teachingText]);
+const extraHintsSchema = z.strictObject({ en: extraHintText, uk: extraHintText, ru: extraHintText });
+const mistakeFeedbackSchema = z.strictObject({
+  value: wholeNumber,
+  en: teachingText,
+  uk: teachingText,
+  ru: teachingText,
+});
 const figureSchema = z.strictObject({
   kind: z.enum(["grid", "diagram"]),
   rows: z.array(z.string()).min(1),
@@ -26,8 +36,10 @@ const caseSchema = z.strictObject({
   id: z.string().regex(/^M[0-9]{3}$/),
   topic: z.enum(libraryTopics),
   level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  answer: z.union([z.number().int().min(0).max(Number.MAX_SAFE_INTEGER), z.boolean()]),
+  answer: z.union([wholeNumber, z.boolean()]),
   figure: figureSchema.optional(),
+  extraHints: extraHintsSchema.optional(),
+  mistakeFeedback: mistakeFeedbackSchema.optional(),
   en: localizedText,
   uk: localizedText,
   ru: localizedText,
@@ -57,16 +69,24 @@ function validate(source: unknown): LibraryCase[] {
   const cases = z.array(caseSchema).length(problemCount).parse(source);
   const remaining = new Set(expectedIds);
   for (const item of cases) {
-    const { id, figure } = item;
+    const { id, answer, figure, extraHints, mistakeFeedback } = item;
     if (!remaining.delete(id)) throw new Error(id + ": duplicate or unknown problem ID");
     if (figure) checkArt(id, figure);
     else if (requiredFigures.has(id)) throw new Error(id + ": required figure is missing");
+    if (mistakeFeedback && (typeof answer !== "number" || mistakeFeedback.value === answer)) {
+      throw new Error(id + ": mistake feedback needs a numeric value different from the answer");
+    }
     for (const locale of locales) {
       const blocks = item[locale];
       if (blocks.length !== (figure ? 4 : 3)) {
         throw new Error(id + "/" + locale + ": expected question, hint, solution and an alternative for any figure");
       }
-      const wrongScript = blocks.some(block => locale === "en"
+      const extra = extraHints?.[locale];
+      if (extra && new Set([blocks[1], ...extra]).size !== 3) {
+        throw new Error(id + "/" + locale + ": expected three distinct hints");
+      }
+      const allText = blocks.concat(extra ?? [], mistakeFeedback ? mistakeFeedback[locale] : []);
+      const wrongScript = allText.some(block => locale === "en"
         ? !/[A-Za-z]/.test(block) || /\p{Script=Cyrillic}/u.test(block)
         : !/\p{Script=Cyrillic}/u.test(block));
       if (wrongScript) throw new Error(id + "/" + locale + ": expected localized teaching text");
@@ -93,9 +113,16 @@ export function readLibrary(root: string) {
 export function libraryEdition(cases: LibraryCase[], locale: Locale): LibraryEdition {
   return {
     locale,
-    problems: cases.map(({ id, topic, level, answer, figure, [locale]: [question, hint, solution, alt] }) => ({
-      id, topic, level, answer, question, hint, solution,
-      ...(figure ? { figure: { ...figure, alt } } : {}),
-    })),
+    problems: cases.map(item => {
+      const { id, topic, level, answer, figure, extraHints, mistakeFeedback } = item;
+      const [question, hint, solution, alt] = item[locale];
+      const extra = extraHints?.[locale];
+      return {
+        id, topic, level, answer, question, hint, solution,
+        ...(figure ? { figure: { ...figure, alt } } : {}),
+        ...(extra ? { hints: [extra[0], hint, extra[1]] } : {}),
+        ...(mistakeFeedback ? { mistakeFeedback: { value: mistakeFeedback.value, text: mistakeFeedback[locale] } } : {}),
+      };
+    }),
   };
 }

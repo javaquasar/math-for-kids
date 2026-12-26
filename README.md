@@ -74,6 +74,10 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter or search for M102, M071 or M079. Move tiles, make different mosaics and test where lights can go. The [library audit and plan](docs/library-audit.md) explain the choice of these three problems.
 
+**Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
+
+**Check your work.** In the [problem library](docs/problem-practice.md#checking-your-work), list the tickets you found in M020, try a bead count in M067 or build an expression in M054. Each problem still accepts its original short answer if you prefer to work on paper.
+
 **Strategy paths.** Choose one of [six short paths](docs/problem-practice.md#strategy-paths) in the optional problem library. Compare two ways of counting, work backwards or try a board. Start at any step and reopen the same work from the catalogue.
 
 **[Math puzzles](docs/problem-practice.md#math-puzzles).** Open Practice and choose Math puzzles, or [go directly to the puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/). Compare pairs and roles, swap two objects and discover when the order changes the answer. Mark and revise a logic grid to find the only assignment that fits the clues. Cut a figure into two pieces, turn them and fit them into a new outline. See the [D30–D32 plan](docs/divisibility-development-plan.md#math-workshop).
