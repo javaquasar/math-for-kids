@@ -8,9 +8,12 @@ import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
 import { libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
 import { libraryModelWords } from "./content/library-model-copy";
-import { modelForLibraryProblem } from "./content/library-models";
+import { explorationForLibraryProblem, modelForLibraryProblem } from "./content/library-models";
+import { libraryExplorationWords } from "./content/library-exploration-copy";
+import { editLibraryExploration, viewLibraryExploration } from "./learning/library-exploration";
 import type { Locale } from "./content/publication";
 import { LibraryConstruction } from "./library-construction";
+import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
 
@@ -42,12 +45,14 @@ export function LibraryCase({ item, copy, locale, contextId }: {
 }) {
   const [draft, save] = useSaved("library-v1/case/" + item.id, blankLibraryDraft);
   const model = modelForLibraryProblem(item);
+  const exploration = explorationForLibraryProblem(item);
   const construction = constructionForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
   const retryNote = retryNoteId && <p id={retryNoteId} className="library-case-retry-note">{modelCopy.retryNote}</p>;
   // Keep the text being edited local to this case and edition.
   const [input, setInput] = useState("");
+  const [explorationAttempt, setExplorationAttempt] = useState(0);
   const entry = libraryIntegerEntry(input);
   const draftInput = typeof draft.value === "string" ? libraryIntegerEntry(draft.value).value ?? "" : "";
   const displayedInput = entry.value === draft.value && entry.invalid === draft.invalid ? input : draftInput;
@@ -69,6 +74,7 @@ export function LibraryCase({ item, copy, locale, contextId }: {
 
   function retry() {
     setInput("");
+    if (exploration) setExplorationAttempt(value => value + 1);
     act({ kind: "retry" });
   }
 
@@ -78,7 +84,10 @@ export function LibraryCase({ item, copy, locale, contextId }: {
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
       edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
-    {item.figure && (model ? <details className="library-model-original">
+    {exploration && <LibraryExplorationBoard key={explorationAttempt} view={viewLibraryExploration(exploration, draft.exploration)}
+      copy={libraryExplorationWords(locale)} boardCopy={modelCopy}
+      edit={action => save(old => ({ ...old, exploration: editLibraryExploration(exploration, old.exploration, action) }))} />}
+    {item.figure && (model || exploration ? <details className="library-model-original">
       <summary>{modelCopy.original}</summary>
       <LibraryFigureView figure={item.figure} />
     </details> : <LibraryFigureView figure={item.figure} />)}

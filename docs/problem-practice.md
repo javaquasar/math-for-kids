@@ -253,9 +253,9 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 
 ### Working on a picture
 
-Use the interactive filter to find [three boards](interactive-models.md#problem-library-boards). Choose M102 to move tiles, M071 to shade a mosaic or M079 to place lights. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
+Use the interactive filter to find [five boards](interactive-models.md#problem-library-boards). Move tiles in M102, shade a mosaic in M071 or place lights in M079. In [M104 and M113](interactive-models.md#snapshots-and-support), compare consecutive snapshots or build a tray one bar at a time. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
 
-A valid board answers a smaller question. For M102 the trial shows how to reach a target. Ask why fewer moves would fail. For M071 and M079 each recorded board shows one possibility. Ask how to rule out any others. Keep the final explanation available after a correct number or an explicit reveal.
+A valid board answers a smaller question. For M102 the trial shows how to reach a target. Ask why fewer moves would fail. For M071 and M079 each recorded board shows one possibility. Ask how to rule out any others. In M104, ask what happens to one lamp over two frames. In M113, ask whether moving the second bar could leave a better space for the last one. Keep the final explanation available after a correct number or an explicit reveal.
 
 ### Strategy paths
 

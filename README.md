@@ -72,7 +72,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 118 rewritten problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
 
-**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter or search for M102, M071 or M079. Move tiles, make different mosaics and test where lights can go. The [library audit and plan](docs/library-audit.md) explain the choice of these three problems.
+**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. In the [W21 preview](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 

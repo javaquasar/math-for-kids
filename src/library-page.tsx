@@ -1,13 +1,14 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem, type LibraryTopic } from "./content/library";
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
-import { modelForLibraryProblem } from "./content/library-models";
+import { isInteractiveLibraryProblem } from "./content/library-models";
 import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/library-paths";
 import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { LibraryCase } from "./library-case";
+import { LibraryPicker } from "./library-picker";
 import { libraryPath } from "./library-route";
 import { PageLink } from "./navigation";
 import { Step } from "./step";
@@ -41,13 +42,6 @@ export function LibraryLink() {
   </PageLink>;
 }
 
-function FilterPicker({ caption, children }: { caption: string; children: ReactNode }) {
-  return <span className="library-filter-picker">
-    {children}
-    <span className="library-filter-caption" aria-hidden="true">{caption}</span>
-  </span>;
-}
-
 function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
   copy: LibraryCopy; modelCopy: LibraryModelCopy; filters: LibraryFilters; query: string;
   update: (patch: Partial<LibraryFilters>, text?: string) => void; clear: () => void;
@@ -60,41 +54,41 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
         onChange={event => update({}, event.target.value)} />
     </label>
     <label className="wb-field">{copy.topic}
-      <FilterPicker caption={filters.topic ? copy.topics[filters.topic] : copy.anyTopic}>
+      <LibraryPicker caption={filters.topic ? copy.topics[filters.topic] : copy.anyTopic}>
         <select className="wb-input" value={filters.topic}
           onChange={event => update({ topic: event.target.value as LibraryFilters["topic"] })}>
           <option value="">{copy.anyTopic}</option>
           {libraryTopics.map(topic => <option key={topic} value={topic}>{copy.topics[topic]}</option>)}
         </select>
-      </FilterPicker>
+      </LibraryPicker>
     </label>
     <label className="wb-field">{copy.level}
-      <FilterPicker caption={filters.level ? copy.level + " " + filters.level : copy.anyLevel}>
+      <LibraryPicker caption={filters.level ? copy.level + " " + filters.level : copy.anyLevel}>
         <select className="wb-input" value={filters.level} onChange={event =>
           update({ level: (Number(event.target.value) || "") as LibraryFilters["level"] })}>
           <option value="">{copy.anyLevel}</option>
           {libraryLevels.map(level => <option key={level} value={level}>{copy.level} {level}</option>)}
         </select>
-      </FilterPicker>
+      </LibraryPicker>
     </label>
     <label className="wb-field">{copy.pictures}
-      <FilterPicker caption={pictureCaption}>
+      <LibraryPicker caption={pictureCaption}>
         <select className="wb-input" value={filters.pictures}
           onChange={event => update({ pictures: event.target.value as LibraryFilters["pictures"] })}>
           <option value="">{copy.anyPictures}</option>
           <option value="with">{copy.withPictures}</option>
           <option value="without">{copy.withoutPictures}</option>
         </select>
-      </FilterPicker>
+      </LibraryPicker>
     </label>
     <label className="wb-field">{modelCopy.activity}
-      <FilterPicker caption={filters.activity ? modelCopy.interactive : modelCopy.anyActivity}>
+      <LibraryPicker caption={filters.activity ? modelCopy.interactive : modelCopy.anyActivity}>
         <select className="wb-input" value={filters.activity ?? ""}
           onChange={event => update({ activity: event.target.value === "interactive" ? "interactive" : "" })}>
           <option value="">{modelCopy.anyActivity}</option>
           <option value="interactive">{modelCopy.interactive}</option>
         </select>
-      </FilterPicker>
+      </LibraryPicker>
     </label>
     {(query || filters.topic || filters.level || filters.pictures || filters.activity) &&
       <Button className="library-clear" variant="quiet" onClick={clear}>{copy.clear}</Button>}
@@ -112,7 +106,7 @@ function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
         <span className="library-meta">
           <strong>{item.id}</strong> {copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
           {item.figure && <span>{copy.illustrated}</span>}
-          {modelForLibraryProblem(item) && <span className="library-interactive-badge">{modelCopy.interactive}</span>}
+          {isInteractiveLibraryProblem(item) && <span className="library-interactive-badge">{modelCopy.interactive}</span>}
         </span>
         <span className="library-preview">{trailPrompt ?? item.question}</span>
       </span>

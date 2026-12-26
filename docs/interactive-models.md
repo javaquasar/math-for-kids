@@ -16,7 +16,7 @@ The seven original design illustrations are static studies. They show proposed c
 
 ## Problem library boards
 
-The [W16 audit](library-audit.md) selects three free practice problems. Their boards help a learner construct a candidate or compare trials. The learner can still solve on paper and submit just a number. The library keeps its original assessment boundary and existing case IDs.
+The [library audit](library-audit.md) identified three boards for W16 and [two more for W21](#snapshots-and-support). Their boards help a learner construct a candidate or compare trials. The learner can still solve on paper and submit just a number. The library keeps its original assessment boundary and existing case IDs.
 
 | Case | Givens from the owned figure | Work and feedback |
 | --- | --- | --- |
@@ -27,6 +27,18 @@ The [W16 audit](library-audit.md) selects three free practice problems. Their bo
 Keep coordinates one-based in visible labels, accessible names and feedback. Keep fixed clues out of the set of editable cells. Use reachable buttons and a visible focus indicator. Do not require dragging or distinguish a selected tile from an empty position by colour alone. The target and original givens must remain recoverable before and after the learner moves a piece.
 
 The Math Engine derives the board from the selected problem's rows and compares layouts. The Learning Engine handles the learner's actions and duplicate decisions. Localized content names actions and describes feedback. Keep a [draft](data-model.md#problem-library-drafts) for each problem. Never expose the answer through a remaining count or automatic completion of the number field.
+
+### Snapshots and support
+
+**M104 · What changes in one second?** Start with snapshot 1, the six lamps in the original two rows. Ask the learner to point to a lamp and predict its next state. Advance one second on request. Show the previous and current snapshots with their numbers and distinguish lit and dark positions by shape and accessible text. Stop at snapshot 7. A step back returns to the preceding comparison. Reset returns to the single starting picture.
+
+The learner can compare one position across two frames, then decide how to group seven snapshots. Keep the timing manual and omit running totals. A different starting pattern or an eighth snapshot would change the question.
+
+**M113 · Where can the next bar rest?** Keep the five column labels and two fixed cells visible. Place horizontal bars in order A, B and C by choosing a row and the column of the bar's left end. Check that the entire bar fits in the tray, occupies empty cells and rests on the floor or filled cells along its full length. Explain a failed condition in the selected language. Leave the bar available to try again.
+
+A legal placement may leave a gap that is too short for the next bar. Let the learner try, undo the last placement and compare another choice. Both full trays demonstrate a possible arrangement. Ask the learner to explain whether the right end of C could be any further left. Keep the minimum and the worked argument behind the ordinary answer check or explicit solution request.
+
+Both boards retain the original figure and its localized description. See [draft recovery](data-model.md#problem-library-drafts) and [QA20](quality-assurance.md#snapshot-and-tray-checks).
 
 ## Working Sharing lab
 
