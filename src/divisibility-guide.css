@@ -1,0 +1,352 @@
+.divisibility-guide {
+  display: grid;
+  gap: clamp(20px, 4vw, 42px);
+  min-width: 0;
+  color: var(--workbook-ink);
+  overflow-wrap: anywhere;
+}
+
+.divisibility-guide :is(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+
+.divisibility-guide p {
+  line-height: 1.55;
+}
+
+.divisibility-guide :is(h1, h2, h3) {
+  line-height: 1.18;
+}
+
+.divisibility-guide :is(h1, h2, h3)[tabindex] {
+  scroll-margin-block-start: 1rem;
+}
+
+.divisibility-guide :is(h1, h2, h3)[tabindex]:focus,
+.dg-chips a:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+}
+
+.dg-hero,
+.dg-feature,
+.dg-overview {
+  min-width: 0;
+  padding: clamp(14px, 3.8vw, 34px);
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-page-radius);
+  background: var(--workbook-paper);
+}
+
+.dg-hero {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  background: linear-gradient(125deg, #fff4d6, #fffefb 60%, #edecff);
+}
+
+.dg-hero h1 {
+  font-size: clamp(1.5rem, 3.8vw + 1rem, 3.6rem);
+  font-weight: 900;
+}
+
+.dg-hero p {
+  max-width: 55ch;
+  font-size: 1.12rem;
+}
+
+.dg-hero a {
+  text-decoration: none;
+}
+
+.dg-overview h2,
+.dg-family h2,
+.dg-feature h2 {
+  font-size: clamp(1.25rem, 1.1rem + 1.2vw, 1.9rem);
+  font-weight: 900;
+}
+
+.dg-overview-family-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 12px;
+  margin-block-start: 14px;
+}
+
+.dg-overview-family,
+.dg-family {
+  --dg-tint: #e8f3fb;
+  --dg-mark: #305b77;
+}
+
+.divisibility-guide [data-family="last"] {
+  --dg-tint: #e2f5ea;
+  --dg-mark: #12634b;
+}
+
+.divisibility-guide [data-family="sum"] {
+  --dg-tint: #eeedff;
+  --dg-mark: #3e45ae;
+}
+
+.divisibility-guide [data-family="transform"] {
+  --dg-tint: #fff1ca;
+  --dg-mark: #804410;
+}
+
+.divisibility-guide [data-family="pair"] {
+  --dg-tint: #feeee9;
+  --dg-mark: #82382f;
+}
+
+.dg-overview-family {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--workbook-inset-radius);
+  color: var(--dg-mark);
+  background: var(--dg-tint);
+}
+
+.dg-overview-family h3 {
+  font-size: 0.95rem;
+  font-weight: 850;
+}
+
+.dg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-chips li {
+  max-width: 100%;
+}
+
+.dg-chips a,
+.dg-group-chips li {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  color: inherit;
+  background: var(--workbook-paper);
+  font-weight: 850;
+}
+
+.dg-chips a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.dg-chips a:hover {
+  background: var(--dg-tint);
+}
+
+.dg-feature,
+.dg-family {
+  display: grid;
+  gap: 12px;
+}
+
+.dg-family-tip {
+  max-width: 68ch;
+  color: var(--workbook-muted);
+}
+
+.dg-rule-grid,
+.dg-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 14px;
+}
+
+.dg-rule {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(12px, 2.4vw, 22px);
+  border: 1px solid var(--workbook-rule);
+  border-block-start: 4px solid var(--dg-mark);
+  border-radius: var(--workbook-inset-radius);
+  background: var(--workbook-paper);
+}
+
+.dg-rule h3 {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 0.6rem;
+  color: var(--dg-mark);
+  background: var(--dg-tint);
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.dg-rule-examples,
+.dg-checks {
+  display: grid;
+  gap: 8px;
+}
+
+.dg-example {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-control-radius);
+  background: #f8f6f0;
+}
+
+.dg-example-title,
+.dg-test-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.dg-example-number {
+  font-size: 1.24rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-verdict {
+  color: var(--workbook-group-ink);
+  font-size: 0.93rem;
+  font-weight: 850;
+}
+
+.dg-verdict[data-pass="false"] {
+  color: var(--workbook-retry-ink);
+}
+
+.dg-test-title {
+  margin-block-start: 6px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--workbook-rule);
+}
+
+.dg-digit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-block: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-digit-strip span {
+  display: grid;
+  min-inline-size: 1.45em;
+  min-block-size: 1.45em;
+  place-items: center;
+  border: 1px solid #8a9bad;
+  border-radius: 0.35em;
+  color: var(--workbook-muted);
+  background: var(--workbook-paper);
+  line-height: 1.2;
+}
+
+.dg-digit-strip [data-guide-digit-group="first"] {
+  border-color: var(--workbook-action);
+  color: var(--workbook-action);
+  background: var(--workbook-secondary);
+  font-weight: 900;
+  text-decoration: underline 2px;
+  text-underline-offset: 2px;
+}
+
+.dg-digit-strip [data-guide-digit-group="second"] {
+  border: 1px dashed var(--workbook-leftover-ink);
+  color: var(--workbook-leftover-ink);
+  background: var(--workbook-leftover);
+  font-weight: 850;
+}
+
+.dg-equation,
+.dg-exact {
+  color: var(--workbook-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dg-equation {
+  font-weight: 750;
+}
+
+.dg-exact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.dg-group-chips li {
+  color: var(--workbook-action);
+  background: var(--workbook-secondary);
+}
+
+.dg-explorer {
+  background: #edecff;
+  border-color: #c9c7eb;
+}
+
+.dg-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.dg-form label.wb-field {
+  gap: 0.75rem;
+}
+
+.dg-form button {
+  justify-self: start;
+  grid-column: 1 / -1;
+}
+
+.dg-live {
+  display: grid;
+  gap: 8px;
+  background: var(--workbook-paper);
+}
+
+.dg-live-proof {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--workbook-control-radius);
+  background: #f8f6f0;
+}
+
+.dg-live-proof h3,
+.dg-general h3 {
+  font-size: 1.05rem;
+}
+
+.dg-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dg-rule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.dg-rule-actions .wb-button {
+  font-size: 0.94rem;
+}

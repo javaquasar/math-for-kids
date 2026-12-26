@@ -1,0 +1,138 @@
+.terminology {
+  display: grid;
+  gap: .65rem;
+  max-inline-size: 41rem;
+  margin-inline: auto;
+  color: #233b37;
+  --terminology-border: #8eb3a4;
+  --terminology-mint: #e7f4ed;
+  --terminology-dark: #174e43;
+}
+.terminology__header {
+  background: var(--terminology-mint);
+  border: 1px solid var(--terminology-border);
+  border-radius: 1.15rem;
+  padding: clamp(.8rem, 3.5cqi, 1.55rem);
+}
+.terminology__header h1 {
+  font-size: clamp(1.45rem, 2.2vw + 1rem, 2.35rem);
+  line-height: 1.12;
+  color: var(--terminology-dark);
+}
+.journey .terminology__header p { margin-block-start: .45rem; }
+.terminology__card {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: clamp(.65rem, 3cqi, 1.3rem);
+  border: 1px solid var(--terminology-border);
+  border-radius: 1rem;
+  background: #fffcf5;
+}
+.terminology__round, .terminology__actions, .terminology .division-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .7rem;
+}
+.terminology__round { justify-content: space-between; }
+.terminology .division-actions { margin-block-start: .7rem; }
+.terminology__place { display: grid; line-height: 1.35; }
+.terminology__place span { color: #415c54; }
+.terminology__form { display: grid; gap: .75rem; min-inline-size: 0; }
+.terminology__card h2 + .terminology__form { margin-block-start: .7rem; }
+.terminology__form .wb-field { max-inline-size: 23rem; min-inline-size: 0; }
+.terminology .wb-button { max-inline-size: 100%; }
+.terminology__form .wb-input { min-inline-size: 0; max-inline-size: 100%; }
+.terminology__form #terminology-feedback:empty { display: none; }
+.terminology__numbers { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.terminology__equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem clamp(.25rem, 1.8cqi, .9rem);
+  padding-block: .2rem .4rem;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.45rem, 6cqi, 2.65rem);
+  line-height: 1.15;
+}
+.terminology__part, .terminology__number { display: inline-flex; align-items: center; }
+.terminology__part { gap: clamp(.25rem, 1.6cqi, .8rem); max-inline-size: 100%; }
+.terminology__number {
+  justify-content: center;
+  min-inline-size: max(44px, 1.75em);
+  min-block-size: max(44px, 1.65em);
+  padding: .08em .23em;
+  border: 3px solid transparent;
+  border-radius: .42em;
+  font-weight: 900;
+}
+.terminology__number[data-highlighted] {
+  border-color: var(--terminology-dark);
+  background: var(--terminology-mint);
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+label.terminology__number {
+  position: relative;
+  min-inline-size: max(48px, 1.75em);
+  min-block-size: 48px;
+  flex-direction: column;
+  gap: .15em;
+  cursor: pointer;
+  border: 2px solid #639888;
+  background: white;
+}
+label.terminology__number:has(input:checked) {
+  background: var(--terminology-mint);
+  border-color: var(--terminology-dark);
+}
+.terminology__number input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.terminology__choice {
+  display: grid;
+  place-items: center;
+  inline-size: .9rem;
+  block-size: .9rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .7rem;
+  line-height: 1;
+}
+.terminology__number:has(input:checked) .terminology__choice::after { content: "✓"; }
+.terminology__number:has(input:focus-visible), .terminology h2:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: .45rem;
+}
+.terminology__operator { font-weight: 750; color: #415c54; }
+.terminology__context { color: #415c54; }
+.terminology__sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.terminology__guide { text-decoration: underline; }
+@media (max-width: 24rem) {
+  .journey-paper:has(.terminology) { padding-inline: 8px; }
+  .terminology__header, .terminology__card { padding-inline: 9px; }
+  .terminology__header h1 { font-size: 1.25rem; }
+  .terminology .wb-feedback {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .journey:has(.terminology) .language-tools .wb-button { gap: 6px; padding-inline: 3px; }
+}

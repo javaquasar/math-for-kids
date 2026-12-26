@@ -7,7 +7,10 @@ import { MotionSettings } from "./ui";
 
 import { divisibilityPath, workshopPath } from "./divisibility-route";
 import { puzzlesPath } from "./puzzles-route";
+import { terminologyPath } from "./terminology-route";
 import { libraryPath } from "./library-route";
+import { referenceGuidePaths } from "./reference-index";
+import { referenceGuideCopy } from "./content/reference-guide-copy";
 
 type ReturnPoint = { id: string; top: number; path: string; ruleOpen: boolean; scope: string | null };
 type SessionState = {
@@ -21,8 +24,10 @@ const Session = createContext<SessionState | null>(null);
 const trainerReturnKey = "math-for-kids.trainer-return";
 const puzzlesReturnKey = "math-for-kids.puzzles-return";
 const libraryReturnKey = "math-for-kids.library-return";
+const terminologyReturnKey = "math-for-kids.terminology-return";
 const returnStorage = new Map([
   [divisibilityPath, trainerReturnKey], [puzzlesPath, puzzlesReturnKey], [libraryPath, libraryReturnKey],
+  [terminologyPath, terminologyReturnKey],
 ]);
 
 function returnScope() {
@@ -52,7 +57,7 @@ function restoreFocus(target: HTMLElement) {
 }
 
 export function WorkbookSession({ children }: { children: ReactNode }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [still, setStill] = useSaved("still", false);
   const history = useRef(new Map<string, ReturnPoint>());
   const location = useLocation();
@@ -64,8 +69,11 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     try {
       const key = location.state?.key;
       const point = typeof key === "string" ? history.current.get(key) : undefined;
-      // Preserve the Practice link across an ordinary refresh as well as a load retry.
-      if (path !== divisibilityPath && point?.path === "/practice" && location.state?.origin === "/practice") {
+      const origin = location.state?.origin;
+      const fromPractice = origin === "/practice";
+      const fromOperations = path === terminologyPath && origin === referenceGuidePaths.operations;
+      // Preserve the opening link across an ordinary refresh as well as a load retry.
+      if (path !== divisibilityPath && point?.path === origin && (fromPractice || fromOperations)) {
         sessionStorage.setItem(storageKey, JSON.stringify({ key, point }));
         return;
       }
@@ -85,12 +93,14 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
     const heading = document.querySelector<HTMLElement>("main h1");
-    const title = path === "/review/C04" ? [t("Sharing"), t("Review")]
+    const guide = path === referenceGuidePaths.divisibility ? "divisibility"
+      : path === referenceGuidePaths.operations ? "operations" : undefined;
+    const title = guide ? [referenceGuideCopy[locale][guide].title] : path === "/review/C04" ? [t("Sharing"), t("Review")]
       : path.startsWith("/review/") ? [t("Review")]
       : path.startsWith("/reference/term/") ? [t("Terms and rules")]
       : path !== "/" && heading ? [heading.innerText] : [];
     document.title = [...title, t("Math for Kids")].join(" · ");
-  }, [location.pathname, t]);
+  }, [location.pathname, locale, t]);
 
   useLayoutEffect(() => {
     const previous = window.history.scrollRestoration;
@@ -133,7 +143,8 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
     const returning = saved && saved.path === path;
     const trainerReturn = returning && (path === "/practice" || path.startsWith("/learn/")) &&
       (saved.id === "divisibility-link" || saved.id === "dv-workshop-link" || saved.id.startsWith("dv-path-"));
-    const practiceReturn = returning && path === "/practice" && (saved.id === "puzzles-link" || saved.id === "library-link");
+    const practiceReturn = returning && path === "/practice" &&
+      ["puzzles-link", "library-link", "terminology-link"].includes(saved.id);
     if (!trainerReturn && location.state?.resume && path.startsWith("/learn/")) {
       const top = location.state.top;
       if (heading) heading.focus({ preventScroll: true });

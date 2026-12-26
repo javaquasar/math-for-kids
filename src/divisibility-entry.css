@@ -31,13 +31,7 @@
 .dv { max-width: 48rem; margin-inline: auto; }
 .dv .journey-title { margin: 0 0 .65rem; }
 .dv .journey-title h1 { margin-top: 0; }
-#dv-menu { display: none; }
 @media (max-width: 44rem) {
-  #dv-menu { display: inline-flex; padding-inline: .5rem; }
-  #dv-menu ~ .language-tools .wb-button { padding-inline: .3rem; }
-  #dv-menu[aria-expanded=false] + nav { display: none; }
-  #dv-menu + nav { flex-basis: 100%; }
-  .journey-header:has(#dv-menu) { margin-bottom: .5rem; }
   .journey-paper:has(.dv) { padding-top: .5rem; }
 }
 .dp-entry { overflow-wrap: anywhere; }

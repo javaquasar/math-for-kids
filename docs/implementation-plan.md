@@ -79,6 +79,12 @@ The [D1–D10 audit](divisibility-audit.md) records the historical baseline. The
 
 Each step has a separate commit and [verification record](quality-assurance.md#math-puzzle-checks). Each topic has four cases, each in English, Ukrainian and Russian. Keep all 15 assessed skills and the review schedule unchanged. [M5 observations](m5-session-review.md), the [M6 curriculum decision](methodology-plan.md#m6--future-curriculum-options) and [W15 import](implementation-roadmap.md#separate-collection-import) remain separate.
 
+## Visual arithmetic reference
+
+The [two reference pages](information-architecture.md#visual-arithmetic-guides) extend Learn and Terms and rules. One brings together every workbook divisibility test and offers a number to explore. The other gives each number a name and a visual role in the four operations, including exact division and division with a remainder. Both use the selected language. Check [navigation, mathematics and protected terms](quality-assurance.md#visual-guide-checks) independently of the library roadmap. The 15 assessed skills and the workbook inventory stay unchanged.
+
+The [arithmetic terminology trainer](information-architecture.md#arithmetic-terminology) follows the operations guide. Give the learner two ways to practise each role. They can find a number from a name and recall the name of a marked number. Verify [both directions and language isolation](quality-assurance.md#arithmetic-terminology-checks) before delivery. This is free practice alongside the existing review queue.
+
 ## Design backlog
 
 The [W14 experience audit](experience-audit.md) records reproducible issues and design hypotheses. [Stage 1](pilot-readiness.md#stage-1-publication), [Stage 2](pilot-readiness.md#stage-2-publication) and [Stage 3](pilot-readiness.md#stage-3-publication) reached Pages. The [local Chromium comparison](stage-3-comparison.md) preserves the Stage 3 measurements.
