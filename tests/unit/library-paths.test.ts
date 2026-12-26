@@ -35,6 +35,16 @@ test.each(locales)("W17 authors all six trails in the required order for %s", lo
   }
 });
 
+test.each(locales)("W17 keeps the protected C06 word out of strategy path copy for %s", locale => {
+  const protectedWord = /\bremainders?\b|остач|остат/iu;
+  const words = libraryPathWords(locale);
+  const copy = [words.title, words.backToCatalogue, words.backToTrail, words.reflection, words.position(1, 3)];
+  for (const trail of libraryPaths(locale)) {
+    copy.push(trail.title, trail.goal, ...trail.steps.map(step => step.prompt));
+  }
+  for (const line of copy) expect(line).not.toMatch(protectedWord);
+});
+
 test.skipIf(!existsSync("content/library.json"))("W17 references published W15 identities in every edition", () => {
   const problems = readLibrary("content")!;
   expect(problems).toHaveLength(118);

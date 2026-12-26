@@ -83,6 +83,26 @@ test("W17 offers six trail goals and ordered, directly selectable case lists", a
   await screenshot(page, "02-cuts-list-en-desktop.png");
 });
 
+for (const locale of ["en", "uk", "ru"] as const) {
+  test(`W17 keeps the C06 answer out of the trail chooser and step previews in ${locale}`, async ({ page }) => {
+    await openLibrary(page, locale);
+    await entry(page).press("Enter");
+    const pathSection = page.locator(".library-paths");
+    const protectedWord = /\bremainders?\b|остач|остат/iu;
+    await expect(pathSection).not.toContainText(protectedWord);
+    expect(await pathSection.ariaSnapshot()).not.toMatch(protectedWord);
+    for (const trail of libraryPaths(locale)) {
+      await choice(page, trail.id).press("Enter");
+      await expect(heading(page)).toHaveText(trail.title);
+      for (const { id, prompt } of trail.steps) {
+        await expect(step(page, id).getByText(prompt, { exact: true })).toBeVisible();
+      }
+      await expect(pathSection).not.toContainText(protectedWord);
+      expect(await pathSection.ariaSnapshot()).not.toMatch(protectedWord);
+    }
+  });
+}
+
 test("W17 opens the third remainder problem and moves by teaching order across descending IDs", async ({ page }) => {
   await openLibrary(page);
   const trail = libraryPaths("en").find(candidate => candidate.id === "remainders")!;

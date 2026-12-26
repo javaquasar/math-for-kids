@@ -101,10 +101,10 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
   </div>;
 }
 
-function ResultCard({ item, copy, modelCopy, open, onTrail }: {
-  item: LibraryProblem; copy: LibraryCopy; modelCopy: LibraryModelCopy; open: () => void; onTrail?: boolean;
+function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
+  item: LibraryProblem; copy: LibraryCopy; modelCopy: LibraryModelCopy; open: () => void; trailPrompt?: string;
 }) {
-  const id = (onTrail ? "library-path-step-" : "library-item-") + item.id;
+  const id = (trailPrompt === undefined ? "library-item-" : "library-path-step-") + item.id;
   return <li>
     <button className="library-result" id={id} type="button" onClick={open}>
       <span className="library-topic-mark" aria-hidden="true">{topicMarks[item.topic]}</span>
@@ -114,7 +114,7 @@ function ResultCard({ item, copy, modelCopy, open, onTrail }: {
           {item.figure && <span>{copy.illustrated}</span>}
           {modelForLibraryProblem(item) && <span className="library-interactive-badge">{modelCopy.interactive}</span>}
         </span>
-        <span className="library-preview">{item.question}</span>
+        <span className="library-preview">{trailPrompt ?? item.question}</span>
       </span>
       <span className="library-arrow" aria-hidden="true">→</span>
     </button>
@@ -154,7 +154,7 @@ function TrailChooser({ trails, active, words, copy, modelCopy, problems, select
       <ol id="library-path-steps">
         {active.steps.map(step => {
           const item = problems.get(step.id);
-          return item && <ResultCard key={step.id} item={item} copy={copy} modelCopy={modelCopy} onTrail
+          return item && <ResultCard key={step.id} item={item} copy={copy} modelCopy={modelCopy} trailPrompt={step.prompt}
             open={() => open(step.id)} />;
         })}
       </ol>
