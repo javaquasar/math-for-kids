@@ -206,6 +206,12 @@ W15 uses the existing local practice store. Under `library-v1`, `place` holds th
 
 Revision 1 binds each ID to the same question, givens and answer across three editions. Reordering the library preserves work. A material change to the givens or the requested decision requires a new identity or an explicit revision and migration decision. Never reuse an ID for an unrelated exercise. No library action creates an assessment attempt or scheduled review.
 
+## Arithmetic terminology drafts
+
+The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.
+
+Opening the operation selector allows a return to the unfinished round. Starting another round replaces the previous one in that language. The learner can switch languages and come back to the original draft. A trainer response creates no assessed attempt. A protected word actually shown can still supply help to a matching recall card.
+
 ## Math puzzle drafts
 
 [Free puzzles](problem-practice.md#math-puzzles) use the saved practice store under `puzzles-v1`. Remember the current topic and each topic’s position by stable IDs. Store the editable work and disclosure state for each topic and case separately. An item in a pair retains its identity when its label changes language. Rebuild text and diagrams in the selected edition. Only share equivalent, language-independent choices across editions.

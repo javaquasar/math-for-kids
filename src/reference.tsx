@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { useLayoutEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Notes } from "./content/inventory-schema";
 import { useLanguage } from "./language";
@@ -7,6 +7,8 @@ import { changedAddend, sceneTotal } from "./math/static";
 import { PageLink } from "./navigation";
 import { usePractice, type CardInfo } from "./practice-session";
 import { recallTerms, type ReferenceItem } from "./reference-index";
+import { ReferenceGuideLinks } from "./reference-guide-links";
+import { referenceGuideCopy } from "./content/reference-guide-copy";
 import { Step } from "./step";
 import { Button } from "./ui";
 import { WorkbookDialogContent } from "./ui/dialog-content";
@@ -124,6 +126,63 @@ function StudyExample({ notes, entry }: { notes: Notes; entry: ReferenceItem }) 
   </section>;
 }
 
+export function ReferenceGuideWords({ ids, back, inline, focusWarning, children }: {
+  ids: string; back?: string; inline?: boolean; focusWarning?: boolean; children: ReactNode;
+}) {
+  const { t, locale, workbook } = useLanguage();
+  const { runs } = usePractice();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [accepted, setAccepted] = useState("");
+  const heading = useRef<HTMLDivElement>(null);
+  const focusOnReveal = useRef(false);
+  const warningHeading = useRef<HTMLHeadingElement>(null);
+  const words = ids.split(" ");
+  const pending = workbook.inventory.cards.filter(card => words.includes(card.id) && unfinishedWord(card, runs));
+  const consent = [location.key, locale, ...pending.map(card =>
+    [card.id, card.revision, runs[card.id].index].join("/"))].join(":");
+  const guarded = pending.length > 0 && accepted !== consent;
+
+  useLayoutEffect(() => {
+    if (guarded || !focusOnReveal.current) return;
+    focusOnReveal.current = false;
+    const target = heading.current?.querySelector<HTMLElement>("h1[tabindex], h2[tabindex]") ?? heading.current;
+    target?.focus();
+  }, [guarded]);
+
+  useLayoutEffect(() => {
+    if (guarded && focusWarning) warningHeading.current?.focus();
+  }, [guarded, focusWarning]);
+
+  const card = pending[0];
+  const Heading = inline ? "h2" : "h1";
+  const warning = pending.length > 1 ? referenceGuideCopy[locale].warning : {
+    title: t("This will show the word."),
+    description: t("You can keep working or see the word and continue with help."),
+    show: t("Show the word"),
+  };
+
+  if (guarded) return <section className="study-copy">
+    <Heading ref={warningHeading} tabIndex={-1}>{warning.title}</Heading>
+    <p>{warning.description}</p>
+    <div className="division-actions">
+      {back ? <PageLink back id="keep-trying" to={back} role="button" className="wb-button" data-variant="primary">
+        {t("Keep trying")}
+      </PageLink> : <Button onClick={() => void navigate(card.path + "/", { state: { resume: true } })}>
+        {t("Keep trying")}
+      </Button>}
+      <Button variant="secondary" onClick={() => {
+        focusOnReveal.current = true;
+        setAccepted(consent);
+      }}>{warning.show}</Button>
+    </div>
+  </section>;
+  return <div ref={heading} tabIndex={-1}>
+    <VisibleWords ids={ids} />
+    {children}
+  </div>;
+}
+
 type Filter = { topic: string; kind: string; search: string };
 const empty: Filter = { topic: "", kind: "", search: "" };
 
@@ -160,7 +219,7 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
     </div>
   </section>;
   if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path, locale) ?? ""} />}{children}</>;
-  return <Step<ReferenceItem[]> file={reference}>{entries => {
+  const content = <Step<ReferenceItem[]> file={reference}>{entries => {
     if (path !== "/reference") {
       const entry = entries.find(e => e.path === path);
       const lesson = workbook.inventory.lessons.find(l => l.id === entry?.topic);
@@ -178,7 +237,6 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
       (!filter.kind || filter.kind === entry.kind) &&
       [entry.name, ...entry.aliases].some(value => value.toLocaleLowerCase(locale).includes(query)));
     return <>
-      <div className="journey-title"><p>{t("Learn")}</p><h1 tabIndex={-1}>{t("Terms and rules")}</h1></div>
       <div className="reference-filters">
         <label className="wb-field"><span className="wb-field-label">{t("Search terms and rules")}</span>
           <input type="search" autoComplete="off" className="wb-input" value={filter.search}
@@ -206,4 +264,9 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
         </PageLink>)}</div>
     </>;
   }}</Step>;
+  return path === "/reference" ? <>
+    <div className="journey-title"><p>{t("Learn")}</p><h1 tabIndex={-1}>{t("Terms and rules")}</h1></div>
+    <ReferenceGuideLinks />
+    {content}
+  </> : content;
 }

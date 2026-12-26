@@ -1,4 +1,5 @@
 import { puzzlesPath } from "../puzzles-route.ts";
+import { terminologyPath } from "../terminology-route.ts";
 import { libraryPath } from "../library-route.ts";
 import { libraryEdition, readLibrary } from "./library-publication.ts";
 import { progressRoutes } from "../progress-routes.ts";
@@ -9,7 +10,7 @@ import { z } from "zod";
 import { publication, type Locale, type Workbook, type Solution } from "./publication.ts";
 import { inventorySchema, type reviewInventorySchema } from "./inventory-schema.ts";
 import { projectInventory } from "./inventory.ts";
-import { recallTerms, ruleTitles, termIds, type ReferenceItem } from "../reference-index.ts";
+import { recallTerms, referenceGuidePaths, ruleTitles, termIds, type ReferenceItem } from "../reference-index.ts";
 import type { Resource } from "./read-step.ts";
 
 import { problemRoutes, publishProblems } from "./problem-publication.ts";
@@ -92,7 +93,9 @@ export function editions(root = "content") {
   const generatedMedia: Record<string, string> = {};
   const english = dictionary.parse(reviewed("interface-en.json"));
   const resources = {} as Record<Locale, Resource>;
-  const routes = new Set([...source.routes, "/reference", ...problemRoutes, puzzlesPath, ...progressRoutes]);
+  const routes = new Set([
+    ...source.routes, "/reference", ...Object.values(referenceGuidePaths), ...problemRoutes, puzzlesPath, terminologyPath, ...progressRoutes,
+  ]);
   const library = readLibrary(root);
   if (library) routes.add(libraryPath);
   function defer(path: string, value: unknown) {

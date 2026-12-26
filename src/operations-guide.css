@@ -1,0 +1,512 @@
+.operations-guide {
+  --operations-line: #b6bbc3;
+  --operations-purple: #3e45ae;
+  display: grid;
+  min-width: 0;
+  gap: clamp(1rem, 3vw, 2rem);
+  hyphens: auto;
+}
+
+.operations-guide__header {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid #dcd1bc;
+  border-radius: var(--workbook-page-radius);
+  background: linear-gradient(130deg, #fff4d8, #fffdf6 65%, #f0edff);
+}
+
+.operations-guide__header h1,
+.operations-guide__header p,
+.operations-guide__lesson h2,
+.operations-guide__picture h3,
+.operations-guide__notes h3 {
+  margin: 0;
+}
+
+.operations-guide__header h1 {
+  max-width: 25ch;
+  font-size: clamp(1.85rem, 1.1rem + 3.2vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.operations-guide__header h1:focus-visible,
+.operations-guide__lesson h2:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 4px;
+}
+
+.operations-guide__header p {
+  max-width: 56ch;
+  color: var(--workbook-muted);
+  font-size: clamp(1.05rem, 0.975rem + 0.35vw, 1.2rem);
+  line-height: 1.45;
+}
+
+.operations-guide__chooser,
+.operations-guide__mode {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.operations-guide__chooser legend,
+.operations-guide__mode legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 850;
+}
+
+.operations-guide__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.operations-guide__choices label,
+.operations-guide__mode-choices label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 44px;
+  min-width: 0;
+  align-items: center;
+  align-content: center;
+  gap: 0.15rem 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #777e96;
+  border-radius: var(--workbook-control-radius);
+  background: var(--workbook-paper);
+  cursor: pointer;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.operations-guide__choices input,
+.operations-guide__mode-choices input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--operations-purple);
+}
+
+.operations-guide__choices label[data-checked],
+.operations-guide__mode-choices label[data-checked] {
+  border-color: var(--operations-purple);
+  color: var(--operations-purple);
+  background: var(--workbook-secondary);
+  box-shadow: inset 0 0 0 1px var(--operations-purple);
+}
+
+.operations-guide__choices label:has(input:focus-visible),
+.operations-guide__mode-choices label:has(input:focus-visible),
+.operations-guide__role:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.operations-guide__preview {
+  grid-column: 2;
+  color: var(--workbook-muted);
+  font-size: 0.925em;
+  font-variant-numeric: tabular-nums;
+}
+
+.operations-guide__lesson {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+  padding: clamp(0.65rem, 2.6vw, 1.65rem);
+  border: 1px solid var(--workbook-rule);
+  border-radius: var(--workbook-page-radius);
+  background: var(--workbook-paper);
+  box-shadow: 0 5px 0 #eae2d4;
+}
+
+.operations-guide__lesson h2 {
+  font-size: clamp(1.45rem, 1.15rem + 1.15vw, 2rem);
+  line-height: 1.15;
+}
+
+.operations-guide__mode-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.operations-guide__mode-choices label {
+  max-width: 100%;
+}
+
+.operations-guide__example {
+  display: grid;
+  min-width: 0;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.operations-guide__annotation {
+  display: grid;
+  min-width: 0;
+  gap: 0.95rem;
+}
+
+.operations-guide__equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.operations-guide__term {
+  display: flex;
+  flex: 1 1 4.25rem;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.18rem;
+}
+
+.operations-guide__term[data-position="remainder"] {
+  margin-inline-start: 0.35rem;
+}
+
+.operations-guide__operator {
+  flex: none;
+  display: grid;
+  min-height: 2.7rem;
+  place-items: center;
+  color: var(--workbook-muted);
+  font-size: 1.2rem;
+  font-weight: 850;
+}
+
+.operations-guide__role {
+  --role-ink: #383686;
+  --role-fill: #eeedff;
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.26rem 0.2rem 0.55rem;
+  border: 1px solid var(--role-ink);
+  border-radius: 0.8rem;
+  color: var(--role-ink);
+  background: var(--role-fill);
+  cursor: pointer;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.operations-guide__role[data-role="second"] {
+  --role-ink: #125d63;
+  --role-fill: #e6f4f2;
+}
+
+.operations-guide__role[data-role="result"] {
+  --role-ink: #264777;
+  --role-fill: #eaf3ff;
+}
+
+.operations-guide__role[data-role="remainder"] {
+  --role-ink: #86420e;
+  --role-fill: #fff1ca;
+  border-style: dashed;
+}
+
+.operations-guide__role[aria-pressed="true"] {
+  border-style: solid;
+  color: white;
+  background: var(--role-ink);
+}
+
+@media (hover: hover) {
+  .operations-guide__role:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
+
+.operations-guide__number {
+  min-height: 2.1rem;
+  font-size: clamp(1.4rem, 1.05rem + 1.1vw, 2.15rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.28;
+}
+
+.operations-guide__number::after {
+  display: block;
+  width: 1px;
+  height: 0.38rem;
+  margin-inline: auto;
+  background: currentColor;
+  content: "";
+}
+
+.operations-guide__term-name {
+  max-width: 100%;
+  margin-top: 0.14rem;
+  padding-inline: 0.1rem;
+  font-size: 0.925rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.operations-guide__detail {
+  min-height: 3em;
+  margin: 0;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 3px solid #a7acd5;
+  color: var(--workbook-muted);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.operations-guide__picture {
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+  margin: 0;
+  padding: clamp(0.5rem, 1.8vw, 1.05rem);
+  border: 1px solid #d5dacd;
+  border-radius: var(--workbook-inset-radius);
+  background: #f2f6ec;
+}
+
+.operations-guide__picture h3,
+.operations-guide__notes h3 {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.operations-guide__scene,
+.operations-guide__part {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.operations-guide__part {
+  align-content: start;
+  padding: 0.45rem;
+  border: 1px solid var(--operations-line);
+  border-radius: 0.8rem;
+  background: #fffefa;
+}
+
+.operations-guide__part[data-highlighted],
+.operations-guide__row[data-highlighted],
+.operations-guide__row-interior[data-highlighted] {
+  outline: 2px solid var(--operations-purple);
+  outline-offset: -2px;
+  background-color: #eeedff;
+}
+
+.operations-guide__groups,
+.operations-guide__plates {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+
+.operations-guide__span {
+  grid-column: 1 / -1;
+}
+
+.operations-guide__joined,
+.operations-guide__counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+}
+
+.operations-guide__joined {
+  column-gap: 0.45rem;
+}
+
+.operations-guide__counter {
+  position: relative;
+  flex: 0 1 clamp(0.78rem, 3.6vw, 1.4rem);
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px solid #165445;
+  border-radius: 50%;
+  background: #6cd1a8;
+  box-shadow: inset 0 0 0 2px #b6ebd6;
+}
+
+.operations-guide__counters[data-shape="square"] .operations-guide__counter {
+  border-color: #413686;
+  border-radius: 0.24rem;
+  background: #aaa4ed;
+  box-shadow: inset 0 0 0 2px #d8d1ff;
+}
+
+.operations-guide__counters[data-shape="removed"] .operations-guide__counter {
+  border-color: #984a3d;
+  background: #ffcebb;
+  box-shadow: none;
+}
+
+.operations-guide__counters[data-shape="removed"] .operations-guide__counter::before,
+.operations-guide__counters[data-shape="removed"] .operations-guide__counter::after {
+  position: absolute;
+  inset: calc(50% - 1px) 1px auto;
+  height: 2px;
+  background: #853b31;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.operations-guide__counters[data-shape="removed"] .operations-guide__counter::after {
+  transform: rotate(-45deg);
+}
+
+.operations-guide__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.4rem;
+  margin: 0;
+  color: var(--workbook-muted);
+  font-size: 0.88em;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.operations-guide__count span {
+  min-width: 0;
+}
+
+.operations-guide__count b {
+  padding-inline: 0.24em;
+  border-radius: 0.35em;
+  color: var(--workbook-ink);
+  background: #e9ebf5;
+  font-size: 1.15em;
+  font-variant-numeric: tabular-nums;
+}
+
+.operations-guide__loose {
+  border-style: dashed;
+  border-color: #a4733a;
+  background: #fff8e9;
+}
+
+.operations-guide__loose .operations-guide__counters:empty {
+  display: none;
+}
+
+.operations-guide__array {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.22rem;
+}
+
+.operations-guide__row,
+.operations-guide__row-interior {
+  padding: 0.2rem;
+  border-radius: 0.35rem;
+}
+
+.operations-guide__row {
+  border: 1px solid #a5a4ce;
+  background: #f4f1ff;
+}
+
+.operations-guide__row-interior .operations-guide__counters,
+.operations-guide__plate .operations-guide__counters {
+  flex-wrap: nowrap;
+}
+
+.operations-guide__plate {
+  border-color: #629883;
+  border-radius: 1.2rem;
+  background: #ddf5e8;
+}
+
+.operations-guide__picture figcaption {
+  color: var(--workbook-ink);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.operations-guide__notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.operations-guide__notes section {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border-radius: var(--workbook-control-radius);
+  background: #f0effb;
+}
+
+.operations-guide__notes section + section {
+  background: #fff4d8;
+}
+
+.operations-guide__notes p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.operations-guide__relation {
+  color: var(--operations-purple);
+  font-size: clamp(1.1rem, 1rem + 0.8vw, 1.45rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.operations-guide__relation span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+@media (max-width: 30rem) {
+  .operations-guide__header,
+  .operations-guide__lesson {
+    padding-inline: clamp(0.3rem, 3vw, 0.65rem);
+  }
+
+  .operations-guide__picture,
+  .operations-guide__part,
+  .operations-guide__notes section {
+    padding-inline: clamp(0.2rem, 2vw, 0.65rem);
+  }
+
+  .operations-guide__choices label,
+  .operations-guide__mode-choices label {
+    column-gap: 0.36rem;
+    padding-inline: clamp(0.28rem, 2.4vw, 0.65rem);
+  }
+}
+
+@media (min-width: 52rem) {
+  .operations-guide__example {
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  }
+
+  .operations-guide__equation {
+    gap: 0.5rem;
+  }
+
+  .operations-guide__term {
+    flex-basis: 5rem;
+  }
+
+  .operations-guide__operator {
+    min-height: 3.35rem;
+  }
+}

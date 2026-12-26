@@ -443,3 +443,12 @@ details.study-note {
   padding-top: 1rem;
   border-top: 1px solid var(--workbook-rule);
 }
+
+#dv-menu { display: none; }
+@media (max-width: 44rem) {
+  #dv-menu { display: inline-flex; padding-inline: .5rem; white-space: nowrap; }
+  #dv-menu ~ .language-tools .wb-button { padding-inline: .3rem; }
+  #dv-menu[aria-expanded=false] + nav { display: none; }
+  #dv-menu + nav { flex-basis: 100%; }
+  .journey-header:has(#dv-menu) { margin-bottom: .5rem; }
+}

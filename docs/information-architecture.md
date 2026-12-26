@@ -222,6 +222,58 @@ These are static studies for the proposed routes. The phone states show focused 
 
 Use the same stable topic ID for the neutral display title “Equal groups and patterns”. The overview opens the topic or a specific published lesson. Suggest Sharing first and keep the other lessons available. With a single topic the overview still offers the library. If none are available, explain the missing edition and offer an explicit language choice. On a stale link preserve the caller and any valid draft. Only claim a place was kept if a valid origin exists.
 
+### Visual arithmetic guides
+
+Open either guide directly from Learn or from Terms and rules. Each guide has its own address under the project prefix. The two pages are available even when the optional problem library is absent. Use the same language as the current lesson throughout.
+
+| Destination | A question to start with | What to look at |
+| --- | --- | --- |
+| `/reference/divisibility/` | How can I tell whether 336 divides evenly by 12? | Both tests must work. The digit sum is 12, which is divisible by 3. The last two digits form 36, which is divisible by 4. Compare 318, then try a number of your own. |
+| `/reference/operations/` | In a sharing problem, which number tells me how much each group gets? | Match each number to its label and to the picture. Compare 12 shared among three groups with 14 shared among three groups. What changes? |
+
+**Find a divisibility test.** Pick a divisor in the overview to jump to its examples. From a card, return to the overview or try that divisor with your own number. Enter up to 12 digits and choose a single test or one of the eight sets. Compare an example that works with one that fails. The guide covers every single divisor in the workbook and adds the special case of 1. For a different positive divisor, check whether making equal groups leaves zero objects outside.
+
+| Look at | Divisors | A useful contrast |
+| --- | --- | --- |
+| The whole number | 1 | Every whole number is divisible by 1. Zero can be divided by every positive divisor. Division by zero is undefined. |
+| The last digit | 2, 5, 10 | Both 35 and 40 pass the test for 5. Only 40 passes the test for 10. |
+| The last two or three digits | 4, 25, 50, 100, 8 | In 1,008 the ending 008 has value 8. Keep the zeros visible. |
+| The sum of the digits | 3, 9 | The sum for 123 is 6, enough for 3 but insufficient for 9. |
+| Two tests together | 6, 12, 15, 20 | For 20 check 4 and 5. Passing just one test does not suffice. |
+| A repeated reduction | 7 | For 203, compare 20 with twice 3. The difference is 14. |
+| Two alternating groups of digits | 11 | For 121 the two sums are equal. A difference of zero passes. |
+
+The eight workbook combinations require every listed test to pass. Both 36 and 48 are divisible by 4 and 6. Requiring divisibility by their product, 24, would incorrectly exclude 36.
+
+**Name the parts of an operation.** Choose an operation, then select a labelled number to highlight its role. For division, switch between the two examples to compare the leftovers. Find the same quantity in the picture. Use the terms in the active edition. The English vocabulary below identifies the mathematical roles for authors.
+
+| Action | Roles in reading order | What the picture should explain |
+| --- | --- | --- |
+| Addition | Addend, addend, sum | Two parts form a total. |
+| Subtraction | Minuend, subtrahend, difference | Start with the whole quantity and remove a part. |
+| Multiplication | Factor, factor, product | Equal groups give the total. |
+| Exact division | Dividend, divisor, quotient | Every item has a place. The remainder is zero. |
+| Division with a remainder | Dividend, divisor, whole-number quotient, remainder | Rebuild the dividend from full groups and leftovers. For 14 objects and three groups, `14 = 3 × 4 + 2` and `0 ≤ 2 < 3`. |
+
+A number can have a different name in another operation. For example, 12 is the product in `3 × 4 = 12` and the dividend in `12 ÷ 3 = 4`. Ask the child to explain what 3 means in each picture. Keep the guides open for exploration without creating an assessed attempt. Apply the [lookup warning](language-selection.md#glossary-and-term-practice) before a reference supplies a protected recall word.
+
+### Arithmetic terminology
+
+Open `/practice/terminology/` from Practice or the [operations guide](#visual-arithmetic-guides). Choose one operation or a mix. Division includes exact sharing and sharing with leftovers. The table above gives 16 positions across five kinds of example. Each position can be practised in both directions.
+
+The two question types alternate. Addition, subtraction and multiplication each take six questions, so a learner sees both directions for every position in one round. Division takes seven questions. Play again to reverse the direction for each position. Mixed practice visits all four operations in short rounds of six. Replaying changes the numbers.
+
+| Direction | Example | What the learner does |
+| --- | --- | --- |
+| Name a number | In `13 − 5 = 8`, the 5 is marked. | Type “subtrahend”. The prompt identifies 5 visually and in words without naming its role. |
+| Find a number | In `13 − 5 = 8`, find the minuend. | Choose 13. The values are distinct, and the controls leave the choice to the learner. |
+
+Use the precise position when asking for one of two addends or factors. When the child names a marked number, accept the shared term as well as the correct positional name. If the child gives the opposite position, let them try again. A clue explains what the number does. Showing the answer is a separate choice.
+
+For division with leftovers, accept “quotient” for the number in each group and use the more precise “whole-number quotient” in feedback. Distinguish that result from the amount left over. For example, sharing 23 counters among five groups puts four in each group and leaves three. The check is `23 = 5 × 4 + 3`. The 4 counts counters in each group and the 3 counts counters outside the groups.
+
+Keep the question, response and feedback in one language. Switching languages opens that edition's own practice. Finishing a round offers another try. These activities award no credit and schedule no reviews. Apply the [lookup warning](language-selection.md#glossary-and-term-practice) before showing a word that would supply an answer to a pending recall card.
+
 ### Revisit a term or rule
 
 ![Tablet reference index with type and topic filters, example terms and two rules about sharing.](assets/navigation/library.png)

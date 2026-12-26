@@ -20,34 +20,19 @@ import { CardFigure } from "../ui/card-figure";
 import { Card, Pause } from "../card";
 import { useCard } from "../card-session";
 import { Picture } from "../picture";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router";
-import { useLanguage, LanguageButton } from "../language";
+import { useLanguage } from "../language";
 import { Reference, VisibleWords } from "../reference";
-import { normalized, PageLink, Settings, useOrigin } from "../navigation";
+import { ReferenceGuideLinks } from "../reference-guide-links";
+import { normalized, PageLink, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
-import { Button } from "../ui";
-import { trainerWords } from "../content/divisibility-navigation-copy";
-
-const icons = {
-  progress: "M5 19v-5m7 5V9m7 10V4",
-  practice: "M5 4h8m6 7v9H5V4m4 8 9-9 3 3-9 9-4 1Z",
-  challenges: "m12 3 3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 10l6-1Z",
-  back: "M20 12H4m7-7-7 7 7 7",
-  next: "M4 12h16m-7-7 7 7-7 7",
-  learn: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
-  review: "M6 4h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2 9v9q0 3 3 3h10M9 10h7m-7 3h4",
-  home: "m2 11 10-8 10 8M5 9v12h5v-6h4v6h5V9",
-};
-
-function Icon({ name }: { name: keyof typeof icons }) {
-  return <svg className="journey-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>;
-}
+import { WorkbookBackLink, WorkbookIcon, WorkbookLayout } from "../workbook-layout";
 
 function Action({ to, id, children }: { to: string; id: string; children: ReactNode }) {
   return (
     <PageLink to={to} id={id} className="wb-button journey-action" data-variant="primary">
-      {children}<Icon name="next" />
+      {children}<WorkbookIcon name="next" />
     </PageLink>
   );
 }
@@ -89,13 +74,14 @@ function Learn() {
     <>
       <div className="learn-heading">
         <Title marker={t("Topic map")}>{t("Learn")}</Title>
-        <PageLink className="reference-link" id="reference" to="/reference">{t("Terms and rules")} <Icon name="next" /></PageLink>
+        <PageLink className="reference-link" id="reference" to="/reference">{t("Terms and rules")} <WorkbookIcon name="next" /></PageLink>
       </div>
+      <ReferenceGuideLinks />
       <div className="journey-split">
         <PageLink className="topic-feature" to={paths.topic} id="equal-groups" aria-label={t("Equal groups and patterns")}>
           <figure className="journey-figure"><img src={base + study.picture.relativePath} alt=""
             width={study.picture.width} height={study.picture.height} /></figure>
-          <span>{t("Equal groups and patterns")} <Icon name="next" /></span>
+          <span>{t("Equal groups and patterns")} <WorkbookIcon name="next" /></span>
         </PageLink>
         <section className="lesson-list">
           <h2>{t("Inside this topic")}</h2>
@@ -103,7 +89,7 @@ function Learn() {
             <PageLink key={lesson.id} id={lesson.id + "-shortcut"} to={lesson.path} className="lesson-item">
               <SymbolFor id={lesson.id} />
               <span><strong>{lesson.title}</strong>{lesson.caption}</span>
-              <Icon name="next" />
+              <WorkbookIcon name="next" />
             </PageLink>
           ))}
         </section>
@@ -197,7 +183,7 @@ function CardLinks({ lesson }: { lesson: LessonInfo }) {
           <PageLink key={card.id} to={card.path} id={"open-" + card.id}>
             <span className="practice-number">{card.id.slice(1)}</span>
             <span>{card.label}</span>
-            <Icon name="next" />
+            <WorkbookIcon name="next" />
           </PageLink>
         ))}
     </div>
@@ -294,24 +280,6 @@ function Rule() {
   );
 }
 
-function WorkbookNav({ compact, children }: { compact: boolean; children: ReactNode }) {
-  const { t, locale } = useLanguage();
-  const [expanded, setExpanded] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  return <>
-    {compact && <Button variant="secondary" id="dv-menu" ref={trigger}
-      aria-expanded={expanded} aria-controls="workbook-nav" onClick={() => setExpanded(!expanded)}>
-      {trainerWords(locale)("menu")}
-    </Button>}
-    <nav id="workbook-nav" aria-label={t("Workbook")} onKeyDown={event => {
-      if (event.key === "Escape" && expanded) {
-        setExpanded(false);
-        trigger.current?.focus();
-      }
-    }}>{children}</nav>
-  </>;
-}
-
 export default function WorkbookPage() {
   const { t, workbook: { paths, inventory } } = useLanguage();
   const location = useLocation();
@@ -375,37 +343,21 @@ export default function WorkbookPage() {
     </>,
   };
 
+  const section = progress ? "progress" : review ? "review" : garden ? challenge ? "challenges" : "practice" : "learn";
+  const place = inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label);
   return (
-    <div className="journey">
-      <header className="journey-header">
-        <PageLink id="cover" to="/" aria-label={t("Math for Kids home")}><Icon name="home" /><span>{t("Math for Kids")}</span></PageLink>
-        <WorkbookNav compact={compact} key={compact ? path : "site"}>
-          <PageLink id="learn" to={paths.learn} aria-current={review || garden || progress ? undefined : "page"}><Icon name="learn" />{t("Learn")}</PageLink>
-          <PageLink id="review" to={paths.review} aria-current={review ? "page" : undefined}><Icon name="review" />{t("Review")}</PageLink>
-          <PageLink id="practice" to="/practice" aria-current={garden && !challenge ? "page" : undefined}>
-            <Icon name="practice" />{t("gardenPractice")}</PageLink>
-          <PageLink id="challenges" to="/challenges" aria-current={challenge ? "page" : undefined}>
-            <Icon name="challenges" />{t("gardenChallenges")}</PageLink>
-          <PageLink id="my-progress" to="/progress" aria-current={progress ? "page" : undefined}>
-            <Icon name="progress" />{t("myProgress")}</PageLink>
-        </WorkbookNav>
-        <div className="language-tools"><LanguageButton /><Settings /></div>
-      </header>
-      <main className="journey-paper">
-        {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : library ? <LibraryPage /> : garden ? <ProblemArea path={path} /> : <>
+    <WorkbookLayout section={section} compactKey={compact ? path : undefined}>
+      {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : library ? <LibraryPage /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :
-          <PageLink id="back" className="journey-back" to={screen.parent} back>
-            <Icon name="back" />{t("Back to {{place}}", { place: inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label) })}
-          </PageLink>}
+            <WorkbookBackLink to={screen.parent} place={place} />}
           {(activeCard || inventory.lessons.some(lesson => lesson.path === path)) && <Pause />}
         </div>
         {activeCard ? <CardEntry key={activeCard.id} card={activeCard}>
           {screen.page}
           <CardReview card={activeCard} />
         </CardEntry> : screen.page}
-        </>}
-      </main>
-    </div>
+      </>}
+    </WorkbookLayout>
   );
 }

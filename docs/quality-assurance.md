@@ -92,6 +92,36 @@ The layout pass checked all 14 new prompts, Review and the two new lessons for h
 
 These results cover static diagrams in the English development preview. Physical keyboards on mobile devices, assistive technology sessions and observations with children remain open. Interactive models and QA06 C follow in W08 and W09.
 
+## Visual guide checks
+
+Use the [visual guide contract](information-architecture.md#visual-arithmetic-guides) with the packaged client under the Pages prefix. Open both addresses directly, reload them and follow the links from Learn and Terms and rules. Check the return destination and keyboard focus. Repeat in English, Ukrainian and Russian. Keep prompts, diagrams, labels and accessible descriptions in one language.
+
+| Check | Expected observation |
+| --- | --- |
+| Rule coverage | Find one worked card for 1 and for each of the 16 workbook divisors. Compare every positive and negative example with independent integer arithmetic. The card for 1 has no negative example. Check all eight combinations. |
+| Place value | Check 1008 against 8, 101 against 100 and a single digit against a three-digit ending rule. Distinguish the printed digits from the value of the ending. |
+| Tricky tests | Compare 203 and 204 against 7, and 121 and 209 against 11. For 11, zero and a nonzero multiple of 11 both pass. Check 312 and 314 against 12, and 40 and 50 against 20. The combined test shows which part failed. |
+| Input | Try zero, an empty field, pasted punctuation and an out-of-range value. An invalid edit must never produce a new valid verdict for a different number. Correct the input and repeat. |
+| Arithmetic | Check both addends and factors, then the order of the minuend and subtrahend. Match the names to the objects and numerical values. Compare exact and inexact division. Verify the total and the remainder bound in each case. |
+| Recall safety | Start a local term draft, visit a guide supplying that term and cancel. Check the draft, cue and help flag. Repeat with consent. Only visible terms in the current edition can supply help. Confirm that a guide cannot submit an answer. |
+| Accessibility | At 320 CSS px and 200% text, inspect long terms, leading zeros and the reconstruction equation. Check keyboard focus, touch targets, text equivalents for visual marks and horizontal overflow. |
+
+Check the return link after a jump to rule 7. A single activation from a Learn visit should restore the original Learn link. Verify that a worked sum for 203 under the test for 3 counts as seen for C12. Testing 203 for 7 alone does not display that sum. Repeat with 11 tested for 4 versus 7. Only the displayed division by 4 should supply the answer to C05-A. Start C04 before opening the division example and check that the displayed remainder rule counts as help. Opening addition alone must leave C04 untouched.
+
+## Arithmetic terminology checks
+
+Use the [trainer](information-architecture.md#arithmetic-terminology) in English, Ukrainian and Russian. Run the following checks on the packaged site under its project prefix.
+
+| Check | Expected observation |
+| --- | --- |
+| Route and return | Enter from Practice, from the operations guide and by direct address. Reload a question. Check that the return link restores focus to the caller when present. |
+| Coverage | Exercise each of the 16 positions in both directions. Check the arithmetic independently. Confirm that the selectable numbers are distinct. For division, verify `dividend = divisor × whole-number quotient + remainder` and `0 ≤ remainder < divisor`. |
+| Name a number | Identify the target without relying on color. Inspect the accessible prompt for answer leaks. Try blank input, an incorrect position, a correct shared term, a full name in mixed case with extra spaces, and a term from another edition. Check Ukrainian apostrophe variants. |
+| Find a number | Distinguish the first and second factors. Confuse the divisor with the dividend, then correct the choice. Use the keyboard to select the whole-number quotient and the remainder in separate questions. |
+| Help and completion | A clue keeps the answer hidden. Reveal the answer separately and continue. Finish a round, start another and confirm that the previous response is gone. Check for no new scored attempts, achievements or scheduled reviews. |
+| Draft and disclosure | Switch languages mid-answer, then return. Confirm that another edition never shows that draft. With C06 or C11 unfinished, compare a hidden name, a cancelled lookup and a visible protected word. Only the disclosure can mark the matching case helped. |
+| Small screens | Check the longest labels and division examples at 320 CSS px and 200% text. Inspect reading order, visible focus, feedback and keyboard navigation through the next question. |
+
 ## Language audit
 
 W10 exercises QA09 on the [three-language preview](language-selection.md#working-language-selection). Run `npm run verify` for the packaged client. Earlier browser suites start with an explicitly confirmed English preference. The new tests also exercise a genuinely empty preference store.

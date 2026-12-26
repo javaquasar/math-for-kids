@@ -12,7 +12,7 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import { useBlocker, useLocation, useNavigate } from "react-router";
 import type { Locale, Workbook } from "./content/publication";
 import { readStep, type Resource } from "./content/read-step";
-import type { ReferenceItem } from "./reference-index";
+import { referenceGuidePaths, type ReferenceItem } from "./reference-index";
 import type { Edition } from "./content/editions";
 import type { LibraryEdition } from "./content/library";
 import { libraryPath } from "./library-route";
@@ -68,6 +68,8 @@ export function useLanguage() {
 }
 
 async function prepare(edition: Edition, path: string, cases: Map<string, number>, signal: AbortSignal) {
+  // Both guides and their illustrations are bundled in the client.
+  if (Object.values(referenceGuidePaths).some(guide => path === guide)) return;
   const { workbook: book } = edition;
   if (path === "/practice" || path === "/challenges" || /^\/(problems|collections)\//.test(path)) {
     const catalogue = await prepareStep<ProblemCatalogue>(edition.problems, signal);

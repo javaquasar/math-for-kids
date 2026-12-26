@@ -1,3 +1,8 @@
+export const referenceGuidePaths = {
+  divisibility: "/reference/divisibility",
+  operations: "/reference/operations",
+} as const;
+
 export const termIds = [
   ["dividend", "divisor", "quotient", "remainder"],
   ["divisible", "factor", "factor-pair", "multiple"],
