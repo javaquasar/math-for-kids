@@ -26,6 +26,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA18 | [Check a particular wrong value](#library-help-checks) on five problems. | The response invites one concrete check and keeps the answer editable. | Numeric comparisons, corrections, language changes and saved work. |
 | QA19 | [Check a construction](#library-construction-checks) on M020, M067 and M054. | Diagnose the submitted work while preserving the original short answer and solution controls. | Independent enumeration, parser tests, keyboard and touch, saved drafts and language changes. |
 | QA20 | [Compare snapshots and place bars](#snapshot-and-tray-checks) on M104 and M113. | Each legal action changes the trial once. The learner supplies the final number. | Enumerated transitions, keyboard and touch, localized feedback and draft recovery. |
+| QA21 | [Open a strategy card](#strategy-card-checks) on a path or inside a problem. | The picture, example and separately requested explanation share one language. The original task stays intact. | Independent mathematics, visual and accessible output, keyboard, touch and draft checks. |
 
 ## Workbook preview
 
@@ -738,6 +739,20 @@ For [W21](interactive-models.md#snapshots-and-support), check all three editions
 | M113 · Alternatives | Complete the top row with B at 1 and C at 3. Undo, then build it with B at 4 and C at 1. Accept both arrangements and leave the minimum for the learner. |
 | Independence | Check a number without using a board. Preserve a different draft number during exploration, reload, language change, undo and board reset. Confirm that only the ordinary check or reveal opens the solution. Check 22 for M104 and 3 for M113. Retry only the current case. Include a draft from before W21 and verify that assessed progress stays unchanged. |
 | Access | Compare the owned figure and its localized description with the initial board. Verify keyboard focus, touch targets of at least 44 × 44 CSS px, readable feedback and non-colour cues at 320 px with text at 200%. Check that the library can still be omitted from the build. |
+
+### Strategy card checks
+
+Run [W22](problem-practice.md#strategy-cards) in English, Ukrainian and Russian. Keep [QA16](#library-path-checks) and the [M067 checks](#library-construction-checks) in the regression suite.
+
+| Scenario | Expected result |
+| --- | --- |
+| Discovery | Only the reverse, pairs and always paths offer a card. Check all 11 linked problems from both the step list and catalogue. Preserve six paths, their 22 ordered steps, the 118 problems and the interactive board filter. Check a build without the library. |
+| Reverse | Read the operations and the direction in the picture. Undo the last change first. Check that 9 × 2 + 5 = 23 and that the fresh example gives (11 + 3) × 2 = 28. |
+| Pairs | Enumerate the three unordered pairs without repeats or self-pairs. A fourth shape introduces three more pairs for a total of six. Distinguish exchanging different roles from naming the same pair in reverse. |
+| Always | Both 6 and 8 form pairs. Only 6 fills groups of three. Verify that the picture accounts for all eight objects and that the explanation of the new question applies to every group of six. |
+| Disclosure | Inspect the page and accessibility tree. Keep card contents hidden until opened and the extra explanation absent until separately requested. Reopen after closing, changing context or language, and reloading. Check for unused languages, premature library solutions and protected recall words. |
+| Preserve work | Keep a partially entered number and a checked M067 bead trial with a Yes/No response. Toggle both disclosures. Revisit from the other entry point. Preserve the original figure, help, search, draft and assessed history. |
+| Access | Compare each picture with its localized description. Check keyboard focus, touch targets of at least 44 × 44 CSS px, reading order and wrapping at 320 px with text at 200%. |
 
 ### Math puzzle checks
 

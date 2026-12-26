@@ -72,13 +72,15 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 118 rewritten problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
 
-**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. In the [W21 preview](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
+**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 
 **Check your work.** In the [problem library](docs/problem-practice.md#checking-your-work), list the tickets you found in M020, try a bead count in M067 or build an expression in M054. Each problem still accepts its original short answer if you prefer to work on paper.
 
 **Strategy paths.** Choose one of [six short paths](docs/problem-practice.md#strategy-paths) in the optional problem library. Compare two ways of counting, work backwards or try a board. Start at any step and reopen the same work from the catalogue.
+
+**[Strategy cards](docs/problem-practice.md#strategy-cards) · Local preview.** In the library, choose Work backwards, Does order matter? or Does it always work? You can also search for M012, M052 or M067. Open the card to explore a picture and a worked example. Try a new question on paper before opening its explanation. Close the card to continue your problem.
 
 **[Math puzzles](docs/problem-practice.md#math-puzzles).** Open Practice and choose Math puzzles, or [go directly to the puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/). Compare pairs and roles, swap two objects and discover when the order changes the answer. Mark and revise a logic grid to find the only assignment that fits the clues. Cut a figure into two pieces, turn them and fit them into a new outline. See the [D30–D32 plan](docs/divisibility-development-plan.md#math-workshop).
 

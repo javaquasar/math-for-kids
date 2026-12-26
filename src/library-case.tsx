@@ -11,11 +11,13 @@ import { libraryModelWords } from "./content/library-model-copy";
 import { explorationForLibraryProblem, modelForLibraryProblem } from "./content/library-models";
 import { libraryExplorationWords } from "./content/library-exploration-copy";
 import { editLibraryExploration, viewLibraryExploration } from "./learning/library-exploration";
+import { strategyCardForProblem } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
+import { LibraryStrategyCardView } from "./library-strategy-card";
 
 function LibraryHints({ item, copy, draft, toggle }: {
   item: LibraryProblem; copy: LibraryCopy; draft: LibraryDraft; toggle: (level: LibraryHintLevel) => void;
@@ -48,6 +50,7 @@ export function LibraryCase({ item, copy, locale, contextId }: {
   const exploration = explorationForLibraryProblem(item);
   const construction = constructionForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
+  const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
   const retryNote = retryNoteId && <p id={retryNoteId} className="library-case-retry-note">{modelCopy.retryNote}</p>;
   // Keep the text being edited local to this case and edition.
@@ -145,6 +148,8 @@ export function LibraryCase({ item, copy, locale, contextId }: {
       }}>{copy.reveal}</Button>
       {!item.hints && draft.hint && <p id="library-hint">{item.hint}</p>}
     </div>}
+
+    {strategy && <LibraryStrategyCardView key={contextId ?? "catalogue"} card={strategy} locale={locale} />}
 
     {done && <section className="library-solution" aria-labelledby="library-solution-heading">
       <h3 ref={solution} id="library-solution-heading" tabIndex={-1}>{copy.solution}</h3>

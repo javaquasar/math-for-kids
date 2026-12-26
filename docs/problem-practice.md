@@ -287,6 +287,18 @@ flowchart TD
 
 Catalogue filters do not hide path steps. For example, a search for M058 can stay in place while you follow the path to M009. Return to the catalogue to see your search again. Open M058 from either place to continue the same answer, hint or worked solution. Board trials work the same way. All wording follows the selected language. A path has no required order, completion award or scheduled review.
 
+### Strategy cards
+
+Choose a [strategy path](#strategy-paths) below and open its card before choosing a step. The same card is available inside any problem on that path, including a problem opened directly from the catalogue. The button inside a problem keeps the strategy hidden until the learner asks for it. The other three paths keep their existing prompts.
+
+| Path | Read the picture and example | Try a new question |
+| --- | --- | --- |
+| Work backwards | A machine doubles a number, then adds 5. Start from 23. Undo the addition before undoing the doubling. | What went in if the machine added 3, then doubled the result to make 28? |
+| Does order matter? | Make each pair of different shapes once using a circle, a triangle and a square. Compare swapping the shapes with swapping two different jobs. | Add a star. Which pairs are new? How many pairs are there now? |
+| Does it always work? | Six objects can form pairs and groups of three. Eight can form pairs but leave two objects outside the triples. One exception settles the claim about every collection of pairs. | Can every collection made of complete groups of six be regrouped in threes? Explain what happens to each group. |
+
+Ask the learner to draw, explain aloud or work on paper. Reveal the explanation of the new question only on request. Closing the card hides both the worked example and the extra explanation. Opening it again presents a fresh question with its explanation closed. Keep the problem's own hint, answer, trial and solution separate. See [QA21](quality-assurance.md#strategy-card-checks).
+
 ### Help with a problem
 
 **W18 · Choose how much help to read.** Start with every clue closed. Pick a reminder to revisit the goal, a next step to try on paper, or a more specific clue to narrow the search. Open any one directly. Choosing another replaces the visible clue. Choose the active level again to close it. The learner can check an answer or request the solution at any time.

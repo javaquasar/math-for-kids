@@ -404,6 +404,8 @@ The build validates the complete set of 118 IDs and its required drawings, then 
 
 [W21](interactive-models.md#snapshots-and-support) uses the same owned rows for the original picture and the working model. The catalogue badge, activity filter and problem view use the same test for an available board. The Math Engine derives consecutive lamp states and checks the footprint and support of each bar. The Learning Engine advances or reverses the trial and preserves a rejected placement's reason for localized feedback. Keep the ordinary numerical answer independent. These models add no route, assessed skill or review event.
 
+[W22 strategy cards](problem-practice.md#strategy-cards) belong to the optional problem library. Resolve a card by its path ID. For a catalogue problem, reuse membership in the existing path so both entry points lead to the same example. The content layer supplies the selected language, diagram data and matching accessible description. The view renders an example and a separate disclosure for the learner's own comparison. Keep these questions outside the inventory of 118 problems and the 15 assessed skills. No check, scheduling rule or storage migration is needed.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
