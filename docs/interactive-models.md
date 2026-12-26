@@ -14,6 +14,20 @@ The seven original design illustrations are static studies. They show proposed c
 
 [Modes](#learning-modes) · [Card visibility](#card-visibility) · [Component responsibilities](#component-responsibilities) · [Accessible interaction](#accessible-interaction) · [Acceptance checks](#acceptance-checks)
 
+## Problem library boards
+
+The [W16 audit](library-audit.md) selects three free practice problems. Their boards help a learner construct a candidate or compare trials. The learner can still solve on paper and submit just a number. The library keeps its original assessment boundary and existing case IDs.
+
+| Case | Givens from the owned figure | Work and feedback |
+| --- | --- | --- |
+| M102 | Two equally sized boards, one start and one target. | Select a tile, then choose a free cell. Selecting a tile alone costs no move. Keep the target fixed. Report when the pattern matches and how many moves the learner used. A longer route is still a valid construction. |
+| M071 | Row totals at the left, column totals above. | Toggle squares and check a layout. Identify a mismatched row or column with its target and the observed count. Retain valid layouts for comparison. |
+| M079 | Numbered cells and empty positions. | Choose lights or exclusion marks. Count lights in cells sharing an edge or a corner. A zero is a fixed clue. Marks are notes, so changing only the marks cannot create a new solution. |
+
+Keep coordinates one-based in visible labels, accessible names and feedback. Keep fixed clues out of the set of editable cells. Use reachable buttons and a visible focus indicator. Do not require dragging or distinguish a selected tile from an empty position by colour alone. The target and original givens must remain recoverable before and after the learner moves a piece.
+
+The Math Engine derives the board from the selected problem's rows and compares layouts. The Learning Engine handles the learner's actions and duplicate decisions. Localized content names actions and describes feedback. Keep a [draft](data-model.md#problem-library-drafts) for each problem. Never expose the answer through a remaining count or automatic completion of the number field.
+
 ## Working Sharing lab
 
 W08 adds an English [Sharing lab](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) to the lesson. The images here show the packaged client. The design studies below remain references for later work.

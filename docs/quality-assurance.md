@@ -20,6 +20,8 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA12 | Follow the [Stage 7 scenarios](problem-practice.md#acceptance-checks) from filtered results through a set, a visual rule and Challenges. Break a required picture. Compare written and paper solutions. | Preserve work, figure order, filters and list position. Block incomplete cases. Distinguish format errors, misses and self-assessment. A combined check contributes one outcome. | Vitest input table, media validation and browser traces with newly authored examples. |
 | QA13 | Run the [progress checks](progress-and-motivation.md#acceptance-checks) with empty, interrupted and returning histories. Review a word and return. Replay an event and change language. | Distinct skill histories, accurate dates, safe labels, visible self-check method and one achievement per qualifying action and skill. A child can explain what changed and where to stop. | Deterministic histories, browser traces and separate [pilot observations](progress-and-motivation.md#pilot-observation). |
 | QA14 | Only after separate import authorization, reconcile a scoped source set, including shared figures, continuations and a repeat import. | Counts reconcile, IDs stay stable, progress survives and each image appears in the right version, language and order. | Source-to-record reconciliation and visual comparison. |
+| QA15 | [Work with the library boards](#interactive-library-checks) and return to a saved case in another edition. | Feedback describes the learner's own trial. The final answer stays independent. | Enumeration, draft and browser tests plus visual inspection. |
+| QA16 | [Follow a library path](#library-path-checks) and reopen the same case through the catalogue. | Order follows the chosen strategy. A case retains its own draft and the catalogue keeps its filters. | Content, navigation, recovery and accessibility checks. |
 
 ## Workbook preview
 
@@ -665,6 +667,34 @@ Apply QA14 to the [W15 adaptations](implementation-roadmap.md#separate-collectio
 | Discovery | Browse, paginate, search by number and words, combine topic, difficulty and illustration filters, clear an empty result and return to the selected card. Check keyboard focus, touch targets, narrow screens and enlarged text. |
 | Attempts | Check blank, zero, invalid input, wrong and correct integers, both Boolean choices, a hint, solution disclosure and retry. Keep the solution out of the visible and accessible prompt. Check a second case, reload and return. Confirm independent drafts and unchanged assessed progress. |
 | Language | Switch among all three editions. Retain the current mathematical case, values and disclosure state. Change question, hint, feedback, alternative and explanation together. Keep typed searches separate by language. |
+
+### Interactive library checks
+
+Run [W16](implementation-roadmap.md#interactive-library-practice) against the optional library. Preserve the [QA14 checks](#problem-library-checks) and verify that a release without the library still builds. Compare with the [visual audit](library-audit.md#scope-and-evidence).
+
+| Case or state | Expected result |
+| --- | --- |
+| Discovery | Only M071, M079 and M102 appear with the interactive filter alone. Combine other filters, clear an empty search and return from a problem. The other 115 cases retain their ordinary controls. |
+| M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
+| M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
+| M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
+| Visibility | Before submitting the number, inspect the DOM and accessible text. Never show the total number of valid boards or the minimum in advance. A correct number and an explicit reveal both open the worked explanation. They do not grade the trial. |
+| Recovery | Switch languages and reload a partially completed board. Restore its state and number. Undo, reset and retry have distinct effects. Preserve legacy W15 drafts, another case and assessed progress. |
+| Accessibility | At 320 px with text enlarged to 200%, check reachable controls of at least 44 × 44 CSS pixels, distinguishable cell states, fixed clues and visible focus. Use keyboard and touch without dragging. Verify localized control names and feedback. |
+| Content | Open M009, M100, M102 and M112 in each edition. Read the solution before any hint. Compare the argument to the givens. The four results remain 55, 16, 2 and 36 respectively. |
+
+### Library path checks
+
+For [W17](problem-practice.md#strategy-paths), use the same packaged library as QA14 and QA15. Run a second build without the optional library. Preserve existing entry points for the pilot.
+
+| Scenario | Expected observation |
+| --- | --- |
+| Content | Compare all six ordered ID lists with the practice contract in each language. Resolve each reference against the published catalogue. Review all 22 prompts for meaning, readability and premature answers. |
+| Choose any step | Open a middle problem without submitting an earlier one. Move from M058 to M009, then back. Endpoints stop at the edge of the path. The current position never implies a score. |
+| Two ways in | Filter the catalogue to a different topic or a single ID. Enter a path, work on a step, then return to the catalogue. Recover the previous selection. Open the same problem from the catalogue and check that its answer and disclosure state agree. |
+| Continue | Change language with a partial response. Reload. Verify the path, active problem, prompt, answer and current controls. Repeat with a W16 board. Open a saved W15 or W16 case without a path. |
+| Keyboard and layout | Enter a path by keyboard. Check focus after opening a problem and returning. Try long labels at 320 CSS px with 200% text. Check the reading order, visible focus, touch targets and access to the question. |
+| Isolation | Check that switching views, skipping a step, opening help and moving beyond a solved case leave the 15 assessed skills, awards and scheduled reviews unchanged. |
 
 ### Math puzzle checks
 

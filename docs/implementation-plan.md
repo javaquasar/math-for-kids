@@ -85,6 +85,16 @@ The [two reference pages](information-architecture.md#visual-arithmetic-guides) 
 
 The [arithmetic terminology trainer](information-architecture.md#arithmetic-terminology) follows the operations guide. Give the learner two ways to practise each role. They can find a number from a name and recall the name of a marked number. Verify [both directions and language isolation](quality-assurance.md#arithmetic-terminology-checks) before delivery. This is free practice alongside the existing review queue.
 
+## Problem library development
+
+[W15 reached Pages](https://github.com/javaquasar/math-for-kids/releases/tag/v0.4.0) through [PR 48](https://github.com/javaquasar/math-for-kids/pull/48). Use the [library audit](library-audit.md) to compare the release with the next local changes.
+
+[W16](implementation-roadmap.md#interactive-library-practice) adds a tile challenge, a mosaic and a neighbour puzzle. Preserve the learner's own number and compare trials without giving away the minimum or the size of the solution set. Follow the [board contract](interactive-models.md#problem-library-boards) and [QA15](quality-assurance.md#interactive-library-checks).
+
+[W17](problem-practice.md#strategy-paths) groups existing problems by the decision a learner makes. Start anywhere, compare two related cases and return to the same draft from the catalogue. Use [QA16](quality-assurance.md#library-path-checks) to check the local change. Observations remain open.
+
+The [W17–W27 roadmap](implementation-roadmap.md#library-learning-paths-and-extensions) puts hints, specific feedback and richer answer checks before expanding the collection. W18–W27 are planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
+
 ## Design backlog
 
 The [W14 experience audit](experience-audit.md) records reproducible issues and design hypotheses. [Stage 1](pilot-readiness.md#stage-1-publication), [Stage 2](pilot-readiness.md#stage-2-publication) and [Stage 3](pilot-readiness.md#stage-3-publication) reached Pages. The [local Chromium comparison](stage-3-comparison.md) preserves the Stage 3 measurements.

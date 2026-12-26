@@ -72,6 +72,10 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 118 rewritten problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
 
+**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter or search for M102, M071 or M079. Move tiles, make different mosaics and test where lights can go. The [library audit and plan](docs/library-audit.md) explain the choice of these three problems.
+
+**Strategy paths.** Choose one of [six short paths](docs/problem-practice.md#strategy-paths) in the optional problem library. Compare two ways of counting, work backwards or try a board. Start at any step and reopen the same work from the catalogue.
+
 **[Math puzzles](docs/problem-practice.md#math-puzzles).** Open Practice and choose Math puzzles, or [go directly to the puzzles](https://javaquasar.github.io/math-for-kids/practice/puzzles/). Compare pairs and roles, swap two objects and discover when the order changes the answer. Mark and revise a logic grid to find the only assignment that fits the clues. Cut a figure into two pieces, turn them and fit them into a new outline. See the [D30–D32 plan](docs/divisibility-development-plan.md#math-workshop).
 
 **W14 pilot review is open.** [M4 reached Pages](docs/m5-session-review.md#published-build). The [M5 review](docs/m5-session-review.md) still needs real first visits and delayed returns, physical device checks, assistive technology sessions and human editorial review.
