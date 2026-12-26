@@ -1,0 +1,42 @@
+import type { LibraryRelatedCase } from "./content/library-related";
+import type { Locale } from "./content/publication";
+import { Button } from "./ui";
+
+const words = {
+  en: {
+    title: "Compare the rules",
+    try: (id: string) => `Try problem ${id}`,
+    back: (id: string) => `Back to problem ${id}`,
+  },
+  uk: {
+    title: "Порівняй правила",
+    try: (id: string) => `Спробуй задачу ${id}`,
+    back: (id: string) => `Назад до задачі ${id}`,
+  },
+  ru: {
+    title: "Сравни правила",
+    try: (id: string) => `Попробуй задачу ${id}`,
+    back: (id: string) => `Назад к задаче ${id}`,
+  },
+};
+
+export function LibraryRelatedBack({ locale, id, onClick }: { locale: Locale; id: string; onClick: () => void }) {
+  return <Button id="library-related-back" variant="secondary" onClick={onClick}>
+    <span aria-hidden="true">←</span> {words[locale].back(id)}
+  </Button>;
+}
+
+export function LibraryRelatedCaseView({ related, locale, comparing, onClick }: {
+  related: LibraryRelatedCase; locale: Locale; comparing: boolean; onClick: () => void;
+}) {
+  const copy = words[locale];
+  return <section className="library-related" data-library-related="" aria-labelledby="library-related-heading">
+    <h3 id="library-related-heading">{copy.title}</h3>
+    <p>{related.contrast}</p>
+    <p>{related.reflection}</p>
+    <Button id="library-related-open" variant="secondary" onClick={onClick}>
+      {comparing ? <><span aria-hidden="true">←</span> {copy.back(related.id)}</>
+        : <>{copy.try(related.id)} <span aria-hidden="true">→</span></>}
+    </Button>
+  </section>;
+}

@@ -75,7 +75,7 @@ test("W15 loads only the selected locale under the project prefix and recovers a
 
 test("W15 combines discovery filters, paginates and restores focus without exposing worked content", async ({ page }) => {
   await openLibrary(page);
-  await expect(page.locator(".library-count")).toHaveText("Found 118");
+  await expect(page.locator(".library-count")).toHaveText("Found 120");
   await expect(button(page, "Previous page")).toBeDisabled();
   await button(page, "Next page").press("Enter");
   await expect(item(page, "M009")).toBeFocused();
@@ -120,7 +120,7 @@ test("W15 combines discovery filters, paginates and restores focus without expos
   await expect(page.locator(".library-count")).toContainText("No problems match");
   await button(page, "Clear filters").press("Enter");
   await expect(search(page)).toBeFocused();
-  await expect(page.locator(".library-count")).toHaveText("Found 118");
+  await expect(page.locator(".library-count")).toHaveText("Found 120");
 });
 
 test("W15 checks blank, invalid and integer inputs and keeps separate saved drafts and assessment", async ({ page }) => {

@@ -76,6 +76,12 @@ Only 22 of 118 cases carry level 1. Logic has one such case out of 19, counting 
 | M104 | Compare seven snapshots with eight. Let the starting lights vary. | Every pair of snapshots contributes six lit positions. Eight snapshots always give 24. The unmatched frame makes the odd case depend on the starting state. |
 | M113 | After placing A, try every starting column for B. | The bar fits in more places than allow C to follow. Only starts 1 and 4 leave three consecutive spaces. |
 
+### Comparing related problems
+
+[W23](problem-practice.md#related-problems) takes up the last-move comparison in the table above. A second comparison keeps the tiles in M050 and changes the target from an odd to an even number. Both new stories and diagrams are original. The earlier coverage counts describe the audited release.
+
+After trying each pair, ask what stayed the same and which step had to change. In the game, listen for a plan that handles every reply. With the tiles, listen for a reason to consider zero separately and count equal digits only once. Record whether the learner needed the original solution to explain the new case. These observations remain open.
+
 ### Feedback examples
 
 [W19](problem-practice.md#help-with-a-problem) uses the five inputs below. Offer a small check the learner can perform. The same submitted value can arise from several lines of reasoning. Avoid attributing a misconception to a child on the strength of the number alone.
