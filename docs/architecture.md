@@ -394,6 +394,10 @@ A single record owns a stable ID, topic, level, answer, optional diagram and thr
 
 The build validates the complete set of 118 IDs and its required drawings, then produces a separate integrity-checked resource per language. The library route requests the selected edition on demand. An unavailable or corrupt edition must not silently switch languages. The Math Engine parses exact whole numbers. The Learning Engine checks the typed answer against the authored key and controls disclosure. The UI renders the result and stores [local drafts](data-model.md#problem-library-drafts). Review the keys and arguments independently of schema validation.
 
+[W16](interactive-models.md#problem-library-boards) binds the three working models to the existing semantic IDs. Read the geometry and clues from the owned figure in the active edition. Keep the mathematical parser and constraint checks independent of React. Use the same input for the original picture and working board. The learning layer decides which layouts to retain and how to revise a trial independently of the final response. The optional package still contributes no route or payload when absent.
+
+[W17 strategy paths](problem-practice.md#strategy-paths) are a second way to open the existing problems. The content layer owns each path ID, ordered problem references, translated goal and prompts. Resolve these references in the loaded edition independently of catalogue filters. Navigation follows the authored order, including moves to a lower problem number. Both entry points use the same case controls, board, answer check and [draft](data-model.md#problem-library-drafts). Reflection questions are optional and collect no learner response.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).

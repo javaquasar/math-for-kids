@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { LibraryFigure } from "./content/library";
+import { readTileBoards } from "./math/library-model";
 
 function columnStyle(columns: number) {
   return { "--library-columns": columns } as CSSProperties;
@@ -149,22 +150,13 @@ function midpointRectangle(rows: string[]) {
 }
 
 function tileMove(rows: string[]) {
-  const pattern = /^([■□](?: [■□])*) {2,}(?:→ )?([■□](?: [■□])*)$/;
-  if (rows.filter(row => row.includes("→")).length !== 1) return null;
-  const before: string[][] = [];
-  const after: string[][] = [];
-  for (const row of rows) {
-    const groups = row.match(pattern);
-    if (!groups) return null;
-    before.push(groups[1].split(" "));
-    after.push(groups[2].split(" "));
-  }
-  if ([before, after].some(board => board.some(row => row.length !== board[0].length))) return null;
+  const boards = readTileBoards(rows);
+  if (!boards) return null;
 
   return <div className="library-tile-move" aria-hidden="true">
-    <Grid cells={before} />
+    <Grid cells={boards.before} />
     <span>→</span>
-    <Grid cells={after} />
+    <Grid cells={boards.after} />
   </div>;
 }
 

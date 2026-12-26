@@ -156,6 +156,32 @@ Record device, assistive technology and editorial gaps separately. Apply the [re
 
 The private editorial record retains source numbering, page and fragment order, shared contexts, original figure references and transformation notes. Publishable inputs contain only the new teaching records and newly drawn diagrams. The scope excludes original documents, reproductions, imported classroom records and new graded skills. Keep the pilot runnable without the optional library. Validate the candidate with [QA14](quality-assurance.md#problem-library-checks). Delivery requires a separate publication request.
 
+## Interactive library practice
+
+| ID | Depends on | Work and boundary | Exit evidence |
+| --- | --- | --- | --- |
+| W16 | W15 release and [library audit](library-audit.md) | Add optional boards for M102, M071 and M079. Preserve the existing numerical answer, free practice status and all 118 identities. Clarify M009, M100, M102 and M112 in each edition. | [QA15](quality-assurance.md#interactive-library-checks) covers the mathematical cases, keyboard, touch, localization, persistence and disclosure. |
+
+W16 leaves the optional library boundary, the 15 assessed skills and the review schedule unchanged.
+
+## Library learning paths and extensions
+
+[W17](problem-practice.md#strategy-paths) is the current local increment. The later rows are proposals. Each row describes a change that can be reviewed independently. Keep the optional library, the selected language and the boundaries of free practice throughout. See the [editorial findings](library-audit.md#learning-opportunities) for the reasoning behind the order.
+
+| ID | Focus | First useful change | How to check it |
+| --- | --- | --- | --- |
+| W17 | Learning paths | Offer six ordered paths through 22 existing problems. Give each step one question to think about. | [QA16](quality-assurance.md#library-path-checks) covers order, language, accessible navigation and return to existing drafts. |
+| W18 | Progressive hints | Pilot a reminder, a next action and a more specific clue on M045, M081 and M090. Let the learner choose when to see the solution. | Read each level alone in all editions. Verify that opening the first clue never opens the later ones and that the solution works with every clue closed. |
+| W19 | Mistake feedback | Compare the submitted value with a known intermediate result on M080, M081, M088, M090 and M103. | Check the targeted values in the [feedback examples](library-audit.md#feedback-examples), a different wrong value, a blank and the correct answer. |
+| W20 | Answer models | Add optional construction checks for a list of numbers, a counterexample and an expression. Start with M020, M067 and M054. | Accept equivalent valid work. Distinguish invalid entries, repeated entries and an incomplete set. Preserve the paper route. |
+| W21 | Interactive models | Compare snapshots in M104 and support positions in M113. Then consider a fillable square in M003 and two weighings in M028. | Check legal actions, undo, alternative constructions and what each model can establish. Revisit the [observation questions](library-audit.md#further-development) before choosing controls. |
+| W22 | Strategy cards | Pair working backwards, counting pairs and testing a claim with a picture, an example and a new question. | Open and close a card without losing work. Check every explanation in the selected language and protect assessed recall. |
+| W23 | Related cases | Restore comparisons across rule changes. Start with M013 and M050. Author new stories and drawings for related problems. | Decide how to extend the fixed 118-case publication contract first. Give changed mathematical decisions distinct identities. Check provenance and migration. |
+| W24 | Foundation practice | Add small first steps in logic, counting and games. Link each to an existing problem that uses the same idea. | Check that a child can try the starter with familiar operations and that the second problem changes the setting. |
+| W25 | Creative mathematics | Try a choice of cuts, an opponent or a new target for the same tiles. | Independently check possible outcomes. Compare finding one construction with showing that it is optimal. |
+| W26 | Adaptive revision | Offer a related case on a later visit. Start with an explicit learner choice and preserve a way to decline. | Review evidence and privacy before saving preferences. Any change to graded skills or scheduling needs its own decision. |
+| W27 | Learning audit | Compare independent starts, help used and transfer to an unfamiliar case across two visits. | Report observed behavior separately from editorial judgment and automated checks. Keep [session notes](m5-session-review.md) anonymous. |
+
 ## Handoff record
 
 For each completed item, report the work item and milestone, affected paths, checks run and outcomes, visible evidence where relevant, unresolved risks and the next dependency. If verification was blocked, state the precise missing evidence. Distinguish a documented design, an implemented behavior and a verified behavior.

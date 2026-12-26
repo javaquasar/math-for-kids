@@ -1,13 +1,24 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useSaved } from "./learner";
 import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryResult } from "./learning/library";
+import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
 import type { LibraryProblem } from "./content/library";
+import { libraryModelWords } from "./content/library-model-copy";
+import { modelForLibraryProblem } from "./content/library-models";
+import type { Locale } from "./content/publication";
 import { LibraryFigureView } from "./library-figure";
+import { LibraryModelBoard } from "./library-model";
 
-export function LibraryCase({ item, copy }: { item: LibraryProblem; copy: LibraryCopy }) {
+export function LibraryCase({ item, copy, locale, contextId }: {
+  item: LibraryProblem; copy: LibraryCopy; locale: Locale; contextId?: string;
+}) {
   const [draft, save] = useSaved("library-v1/case/" + item.id, blankLibraryDraft);
+  const model = modelForLibraryProblem(item);
+  const modelCopy = libraryModelWords(locale);
+  const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
+  const retryNote = retryNoteId && <p id={retryNoteId} className="library-case-retry-note">{modelCopy.retryNote}</p>;
   // Keep the text being edited local to this case and edition.
   const [input, setInput] = useState("");
   const entry = libraryIntegerEntry(input);
@@ -35,9 +46,14 @@ export function LibraryCase({ item, copy }: { item: LibraryProblem; copy: Librar
 
   return <>
     <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span></p>
-    <h2 id="library-question" tabIndex={-1}>{copy.problem} {item.id}</h2>
+    <h2 id="library-question" tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
     <p className="library-problem-text">{item.question}</p>
-    {item.figure && <LibraryFigureView figure={item.figure} />}
+    {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
+      edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
+    {item.figure && (model ? <details className="library-model-original">
+      <summary>{modelCopy.original}</summary>
+      <LibraryFigureView figure={item.figure} />
+    </details> : <LibraryFigureView figure={item.figure} />)}
 
     {!done && <form className="library-answer" onSubmit={event => {
       event.preventDefault();
@@ -88,14 +104,18 @@ export function LibraryCase({ item, copy }: { item: LibraryProblem; copy: Librar
     {done && <section className="library-solution" aria-labelledby="library-solution-heading">
       <h3 ref={solution} id="library-solution-heading" tabIndex={-1}>{copy.solution}</h3>
       <p>{item.solution}</p>
-      <Button variant="secondary" onClick={() => {
+      {retryNote}
+      <Button variant="secondary" aria-describedby={retryNoteId} onClick={() => {
         retry();
         document.getElementById("library-question")?.focus();
       }}>{copy.retry}</Button>
     </section>}
-    {!done && result === "incorrect" && <Button variant="quiet" className="library-retry" onClick={() => {
-      retry();
-      answerField.current?.focus();
-    }}>{copy.retry}</Button>}
+    {!done && result === "incorrect" && <>
+      {retryNote}
+      <Button variant="quiet" className="library-retry" aria-describedby={retryNoteId} onClick={() => {
+        retry();
+        answerField.current?.focus();
+      }}>{copy.retry}</Button>
+    </>}
   </>;
 }

@@ -206,6 +206,10 @@ W15 uses the existing local practice store. Under `library-v1`, `place` holds th
 
 Revision 1 binds each ID to the same question, givens and answer across three editions. Reordering the library preserves work. A material change to the givens or the requested decision requires a new identity or an explicit revision and migration decision. Never reuse an ID for an unrelated exercise. No library action creates an assessment attempt or scheduled review.
 
+For [W16 boards](interactive-models.md#problem-library-boards), keep the working cells, undo history, current choice, layout feedback and saved arrangements in the same case draft as the answer. A W15 draft without board data opens at the starting position with its existing answer intact. Store mathematical states and feedback codes. Recompute the wording when the learner changes language. Two arrangements are the same if they occupy the same positions, even when exclusion marks or the order of entry differ. Resetting the working board keeps saved arrangements and the answer. Retrying the whole problem clears both for this case only.
+
+[W17](problem-practice.md#strategy-paths) keeps path navigation separate from the catalogue. Under `library-v1`, `trail` holds the selected path and step by semantic ID. A missing or null trail keeps the catalogue behaviour of earlier versions. Validate the selected step against its path and the active edition before use. The catalogue keeps its own filters and page. Clamp the page to the available results. Store no translated prompts, duplicate case drafts, completion history or credit for visiting a step.
+
 ## Arithmetic terminology drafts
 
 The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.

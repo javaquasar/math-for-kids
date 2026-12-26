@@ -251,6 +251,42 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
 
+### Working on a picture
+
+Use the interactive filter to find [three boards](interactive-models.md#problem-library-boards). Choose M102 to move tiles, M071 to shade a mosaic or M079 to place lights. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
+
+A valid board answers a smaller question. For M102 the trial shows how to reach a target. Ask why fewer moves would fail. For M071 and M079 each recorded board shows one possibility. Ask how to rule out any others. Keep the final explanation available after a correct number or an explicit reveal.
+
+### Strategy paths
+
+From the catalogue, open **Strategy trails** and choose a path to practise a way of thinking. Read its goal and open any step. A short question invites you to compare ideas. Think about it or talk it through on paper. Enter your answer to the problem as usual. The step number shows your place. You can move on without entering an answer.
+
+| Path | Order | What changes across the steps |
+| --- | --- | --- |
+| Work backwards | M012 → M014 → M034 | Undo a chain of different operations, undo a repeated exchange, then trace transfers between three boxes. |
+| Does order matter? | M051 → M052 → M058 → M009 | Compare two roles with an unordered pair. Count the stations left out. Finally work out how many pairs a new object creates. |
+| Work with leftovers | M073 → M088 → M080 → M095 | Find what stays outside, fill the gaps, compare adding with removing and reason from remainders alone. |
+| Does it always work? | M065 → M066 → M067 → M075 | Ask what the givens guarantee. Compare a working example, a counterexample and an argument covering all cases. |
+| Clues on a board | M102 → M071 → M079 | Compare a short route with a minimum. Save distinct arrangements, then try a new neighbourhood constraint. |
+| Split and count | M007 → M070 → M043 → M041 | Follow how a split changes the piece count. Change the starting pieces and players, then compare the time needed for two cutting plans. |
+
+```mermaid
+flowchart TD
+    Catalogue[Filtered catalogue] --> Choices[Choose a strategy]
+    Choices --> Steps[Pick any step]
+    Steps --> Case[Read the problem and reflection question]
+    Case --> Adjacent[Previous or next in this path]
+    Adjacent --> Case
+    Case -->|Return| Steps
+    Steps -->|Return to catalogue| Catalogue
+    Catalogue --> Ordinary[Open a search result]
+    Ordinary -->|Return| Catalogue
+    Ordinary -.-> Draft[One draft per problem]
+    Case -.-> Draft
+```
+
+Catalogue filters do not hide path steps. For example, a search for M058 can stay in place while you follow the path to M009. Return to the catalogue to see your search again. Open M058 from either place to continue the same answer, hint or worked solution. Board trials work the same way. All wording follows the selected language. A path has no required order, completion award or scheduled review.
+
 ### Choosing a starting point
 
 The current library has 32 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.

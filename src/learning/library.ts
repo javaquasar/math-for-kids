@@ -1,10 +1,12 @@
 import { readLibraryInteger } from "../math/library";
+import type { LibraryModelDraft } from "./library-model";
 
 export type LibraryDraft = {
   value: string | boolean | null;
   phase: "editing" | "checked" | "revealed";
   invalid: boolean;
   hint: boolean;
+  model?: LibraryModelDraft;
 };
 
 export const blankLibraryDraft: LibraryDraft = { value: null, phase: "editing", invalid: false, hint: false };
