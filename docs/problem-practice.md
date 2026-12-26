@@ -243,13 +243,24 @@ Use the chosen language for every prompt, visual description, control and explan
 
 ## Problem library
 
-Open **Problem library** from Practice or visit `/practice/library/` under the project prefix. The optional W15 activity includes 118 independent problems. A learner can start with one small question, try a strategy and compare their reasoning with a worked solution. No timed round, streak or due date applies.
+Open **Problem library** from Practice or visit `/practice/library/` under the project prefix. The optional library contains 118 adaptations from W15 and two [related problems](#related-problems) from W23. A learner can start with one small question, try a strategy and compare their reasoning with a worked solution. No timed round, streak or due date applies.
 
 - Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, level and illustration filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### Related problems
+
+Search for any member of a pair. Read its question, then use the comparison control to try the other rule. You can switch before answering. Each side keeps its own response, hint and solution. The comparison prompt asks what changes without giving away either result.
+
+| Pair | What stays the same | What to think about |
+| --- | --- | --- |
+| M013 ↔ M119 | One shared pile of 18 objects. Take one to four per turn. | Taking the last object loses in M013 and wins in M119. Which pile would you like to leave for the other player? Can you respond to every move? |
+| M050 ↔ M120 | Use 0, 2, 2, 5 and 8 once each. Count distinct five-digit numbers. | Change odd to even. Which digits can come last now? When do the two identical tiles give the same number? |
+
+Return to the first problem to compare your reasoning or go back to the filtered list. A related problem can be opened even when the current filter excludes it. The list keeps the original place. Each problem also has an independent catalogue entry. See [saved comparisons](data-model.md#related-problem-navigation).
 
 ### Working on a picture
 
@@ -309,7 +320,7 @@ Ask the learner to draw, explain aloud or work on paper. Reveal the explanation 
 | M081 · Seedlings | Use the same two seedlings outside each grouping. Ask which possible total first clears the lower bound. |
 | M090 · Repeated division | Look for a number in the product that can be divided by 5 twice. Let the learner count the divisions. |
 
-The other 115 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
+The other 117 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
 
 **W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
 
@@ -331,16 +342,16 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 ### Choosing a starting point
 
-The current library has 32 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
+The current library has 34 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
 
 | Topic | Problems | Try this first |
 | --- | ---: | --- |
 | Numbers | 27 | M012 · Undo the steps of a number machine. |
 | Divisibility | 27 | M088 · Fill the last tray, then try M095 with only the remainders known. |
 | Logic | 19 | M079 · Mark the cells that a zero rules out before placing any lights. |
-| Counting | 14 | M051 and M052 · Compare assigning roles with choosing an unordered pair. |
+| Counting | 15 | M051 and M052 · Compare assigning roles with choosing an unordered pair. |
 | Geometry | 12 | M102 · Spot the tiles that can stay in place. |
-| Games | 7 | M024 · Think about what remains after the first move. |
+| Games | 8 | M024 · Think about what remains after the first move. |
 | Motion | 7 | M091 · Compare the three printers’ rates. |
 | Patterns | 5 | M104 · Look for what changes and what stays the same over two snapshots. |
 

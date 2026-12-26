@@ -220,6 +220,14 @@ For [W16 boards](interactive-models.md#problem-library-boards), keep the working
 
 [W22](problem-practice.md#strategy-cards) keeps the open card and its explanation in the current view only. Both begin closed. Changing the path, problem or language, or reloading, closes them. A card toggle leaves the library's stored navigation, filters and case draft intact. In particular, M067 keeps its Yes/No choice and bead trial. A comparison on paper produces no saved attempt, mastery evidence or award.
 
+### Related problem navigation
+
+[W23](adr/0003-related-library-cases.md) keeps the catalogue entry ID in `library-v1/place`. The optional `library-v1/comparison` stores the ID from which the learner opened a related problem. A missing value means ordinary catalogue navigation. Use a comparison only when the stored ID matches the selected entry, both problems resolve in the current edition and no strategy path is active. Derive the partner from the pair definition.
+
+On reload or a change of language, restore the active member and render its current edition. Return to the entry problem without changing its number, hint or disclosure state. Leaving the pair clears the comparison. Going back to the list restores the entry problem's page and focus when it still matches the filters. Otherwise focus the list heading. Preserve searches separately by language.
+
+The new cases use `library-v1/case/M119` and `library-v1/case/M120`. They start empty on an older profile. Keep the drafts for M013 and M050 in place. Retry clears only the displayed problem.
+
 ## Arithmetic terminology drafts
 
 The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.

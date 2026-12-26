@@ -99,9 +99,11 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W21](interactive-models.md#snapshots-and-support) adds two practice boards. [PR 52](https://github.com/javaquasar/math-for-kids/pull/52) reached Pages at `fa57a86`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52012165480) and checks of both hosted boards passed. Predict the next snapshot in M104 and try different placements in M113. Check [QA20](quality-assurance.md#snapshot-and-tray-checks) before delivery. The [observation questions](library-audit.md#further-development) remain open. A fillable square in M003 and two weighings in M028 are candidates for a later decision.
 
-[W22](problem-practice.md#strategy-cards) adds a local preview of three illustrated strategy cards. Reuse them on three paths and their 11 problems. Keep the new questions available for discussion or paper work. Check [QA21](quality-assurance.md#strategy-card-checks) before delivery. Independent use after a break remains an [observation question](library-audit.md#learning-opportunities).
+[W22](problem-practice.md#strategy-cards) adds three illustrated strategy cards. [PR 53](https://github.com/javaquasar/math-for-kids/pull/53) reached Pages at `f9eae9c`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52018502186/attempts/2) and hosted checks passed. Reuse them on three paths and their 11 problems. Keep the new questions available for discussion or paper work. Check [QA21](quality-assurance.md#strategy-card-checks) before delivery. Independent use after a break remains an [observation question](library-audit.md#learning-opportunities).
 
-[W23–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Decide when to extend the inventory after reviewing the first paths and how children use the existing boards.
+[W23](problem-practice.md#related-problems) adds two related problems in the local preview. Compare the last move in M013 and M119, then the allowed endings in M050 and M120. [ADR 0003](adr/0003-related-library-cases.md) retains the W15 mapping and gives each new decision a separate identity. Use [QA22](quality-assurance.md#related-problem-checks) to verify both pairs and recovery of older drafts.
+
+[W24–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
 
 ## Design backlog
 

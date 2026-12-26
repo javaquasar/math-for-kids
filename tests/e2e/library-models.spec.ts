@@ -63,7 +63,7 @@ test.skip(!existsSync("content/library.json"), "The optional problem library is 
 test("The library discovers five interactive cases and can clear and restore catalogue focus", async ({ page }) => {
   await openLibrary(page);
   const search = page.locator("#library-search");
-  await expect(page.locator(".library-count")).toHaveText("Found 118");
+  await expect(page.locator(".library-count")).toHaveText("Found 120");
   await page.getByRole("combobox", { name: "Activity", exact: true }).selectOption("interactive");
   await expect(page.locator(".library-count")).toHaveText("Found 5");
   for (const id of ["M071", "M079", "M102", "M104", "M113"]) {
@@ -77,7 +77,7 @@ test("The library discovers five interactive cases and can clear and restore cat
   await expect(page.locator(".library-results")).toHaveCount(0);
   await button(page, "Clear filters").press("Enter");
   await expect(search).toBeFocused();
-  await expect(page.locator(".library-count")).toHaveText("Found 118");
+  await expect(page.locator(".library-count")).toHaveText("Found 120");
   await search.fill("M115");
   await page.locator("#library-item-M115").press("Enter");
   await expect(question(page)).toHaveText("Problem M115");

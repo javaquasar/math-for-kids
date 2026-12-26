@@ -92,8 +92,8 @@ export function LibraryCase({ item, copy, locale, contextId }: {
       edit={action => save(old => ({ ...old, exploration: editLibraryExploration(exploration, old.exploration, action) }))} />}
     {item.figure && (model || exploration ? <details className="library-model-original">
       <summary>{modelCopy.original}</summary>
-      <LibraryFigureView figure={item.figure} />
-    </details> : <LibraryFigureView figure={item.figure} />)}
+      <LibraryFigureView figure={item.figure} problemId={item.id} />
+    </details> : <LibraryFigureView figure={item.figure} problemId={item.id} />)}
 
     {!done && <form className="library-answer" onSubmit={event => {
       event.preventDefault();

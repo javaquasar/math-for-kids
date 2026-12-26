@@ -3,6 +3,7 @@ import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem,
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
 import { isInteractiveLibraryProblem } from "./content/library-models";
+import { relatedLibraryCase } from "./content/library-related";
 import { strategyCardForPath } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/library-paths";
@@ -11,6 +12,7 @@ import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { LibraryCase } from "./library-case";
 import { LibraryPicker } from "./library-picker";
+import { LibraryRelatedBack, LibraryRelatedCaseView } from "./library-related";
 import { LibraryStrategyCardView } from "./library-strategy-card";
 import { libraryPath } from "./library-route";
 import { PageLink } from "./navigation";
@@ -168,6 +170,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const [filters, setFilters] = useSaved("library-v1/filters", blankLibraryFilters);
   const [page, setPage] = useSaved("library-v1/page", 0);
   const [trailPlace, setTrailPlace] = useSaved<TrailPlace | null>("library-v1/trail", null);
+  const [comparisonSource, setComparisonSource] = useSaved<string | null>("library-v1/comparison", null);
   const pending = useRef<string | null>(null);
   const byId = new Map(problems.map(item => [item.id, item]));
   const words = libraryPathWords(locale);
@@ -177,7 +180,11 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const trailIndex = trail?.steps.findIndex(step => step.id === trailPlace?.stepId) ?? -1;
   const trailStep = trail?.steps[trailIndex];
   const catalogueCase = byId.get(position ?? "");
-  const current = inTrails ? byId.get(trailStep?.id ?? "") : catalogueCase;
+  // A comparison belongs to the catalogue problem that opened it.
+  const comparison = !inTrails && catalogueCase && catalogueCase.id === comparisonSource
+    ? relatedLibraryCase(catalogueCase.id, locale) : undefined;
+  const compared = comparison ? byId.get(comparison.id) : undefined;
+  const current = inTrails ? byId.get(trailStep?.id ?? "") : compared ?? catalogueCase;
   const results = findLibraryProblems(problems, filters, copy.topics, locale);
   const query = filters.queries[locale] ?? "";
   const pages = Math.ceil(results.length / pageSize);
@@ -192,7 +199,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace]);
+  }, [position, shown, trailPlace, comparisonSource]);
 
   function update(patch: Partial<LibraryFilters>, text?: string) {
     setFilters(old => ({
@@ -205,7 +212,10 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   function show(id: string) {
     pending.current = "library-question";
     if (trail) setTrailPlace({ trailId: trail.id, stepId: id });
-    else setPosition(id);
+    else {
+      setComparisonSource(null);
+      setPosition(id);
+    }
   }
 
   function backToCatalogue() {
@@ -216,12 +226,28 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   if (current) {
     const previous = trail ? trail.steps[trailIndex - 1]?.id : results.findLast(item => item.id < current.id)?.id;
     const next = trail ? trail.steps[trailIndex + 1]?.id : results.find(item => item.id > current.id)?.id;
+    const candidate = !inTrails ? relatedLibraryCase(current.id, locale) : undefined;
+    const related = candidate && byId.has(candidate.id) ? candidate : undefined;
+    const source = compared ? catalogueCase : undefined;
     function backToList() {
-      const index = results.findIndex(item => item.id === current?.id);
+      const origin = catalogueCase?.id;
+      const index = results.findIndex(item => item.id === origin);
       setPage(index >= 0 ? Math.floor(index / pageSize) : shown);
-      pending.current = index >= 0 && current ? "library-item-" + current.id : "library-list-heading";
+      pending.current = index >= 0 ? "library-item-" + origin : "library-list-heading";
+      setComparisonSource(null);
       setPosition(null);
     }
+    function backFromComparison() {
+      pending.current = "library-related-open";
+      setComparisonSource(null);
+    }
+    function openComparison(id: string) {
+      pending.current = "library-question";
+      setComparisonSource(id);
+    }
+    const listReturn = <Button className="library-list-return" variant="quiet" onClick={backToList}>
+      <span aria-hidden="true">←</span> {copy.backToList}
+    </Button>;
     return <div className="library-case-shell">
       {trail && trailStep ? <>
         <div className="library-path-returns">
@@ -235,25 +261,28 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
           <strong>{trail.title}</strong>
           <p id="library-path-position">{words.position(trailIndex + 1, trail.steps.length)}</p>
         </div>
-      </> : <Button className="library-list-return" variant="quiet" onClick={backToList}>
-        <span aria-hidden="true">←</span> {copy.backToList}
-      </Button>}
+      </> : source ? <div className="library-related-returns">
+        <LibraryRelatedBack locale={locale} id={source.id} onClick={backFromComparison} />
+        {listReturn}
+      </div> : listReturn}
       <article className="library-case" aria-labelledby="library-question">
         <LibraryCase key={current.id + "/" + locale} item={current} copy={copy} locale={locale}
           contextId={trailStep ? "library-path-context" : undefined} />
+        {related && <LibraryRelatedCaseView related={related} locale={locale} comparing={Boolean(source)}
+          onClick={source ? backFromComparison : () => openComparison(current.id)} />}
         {trailStep && <section id="library-path-reflection" aria-labelledby="library-path-reflection-heading">
           <h3 id="library-path-reflection-heading">{words.reflection}</h3>
           <p>{trailStep.prompt}</p>
         </section>}
       </article>
-      <div className="library-pager">
+      {!source && <div className="library-pager">
         <Button variant="secondary" disabled={!previous} onClick={() => previous && show(previous)}>
           <span aria-hidden="true">←</span> {copy.previous}
         </Button>
         <Button variant="secondary" disabled={!next} onClick={() => next && show(next)}>
           {copy.next} <span aria-hidden="true">→</span>
         </Button>
-      </div>
+      </div>}
     </div>;
   }
 

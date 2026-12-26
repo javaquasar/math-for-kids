@@ -6,14 +6,14 @@ import { libraryTopics, type LibraryEdition } from "./library.ts";
 
 const libraryFile = "library.json";
 const locales = ["en", "uk", "ru"] as const;
-const problemCount = 118;
-const expectedIds = new Set(Array.from({ length: problemCount }, (_, index) =>
-  "M" + String(index + 1).padStart(3, "0")));
+const adaptedIds = Array.from({ length: 118 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
+const expectedIds = new Set([...adaptedIds, "M119", "M120"]);
 const requiredFigures = new Set([
   "M005", "M013", "M024", "M033", "M042", "M045", "M049", "M056",
   "M057", "M058", "M064", "M065", "M066", "M067", "M071", "M079",
   "M089", "M091", "M093", "M100", "M101", "M102", "M104", "M105",
   "M108", "M109", "M111", "M113", "M114", "M115", "M117", "M118",
+  "M119", "M120",
 ]);
 
 const teachingText = z.string().trim().min(1);
@@ -66,13 +66,15 @@ function checkArt(id: string, { kind, rows }: z.infer<typeof figureSchema>) {
 }
 
 function validate(source: unknown): LibraryCase[] {
-  const cases = z.array(caseSchema).length(problemCount).parse(source);
+  const cases = z.array(caseSchema).length(expectedIds.size).parse(source);
   const remaining = new Set(expectedIds);
   for (const item of cases) {
     const { id, answer, figure, extraHints, mistakeFeedback } = item;
     if (!remaining.delete(id)) throw new Error(id + ": duplicate or unknown problem ID");
-    if (figure) checkArt(id, figure);
-    else if (requiredFigures.has(id)) throw new Error(id + ": required figure is missing");
+    if (figure) {
+      if (!requiredFigures.has(id)) throw new Error(id + ": unexpected figure");
+      checkArt(id, figure);
+    } else if (requiredFigures.has(id)) throw new Error(id + ": required figure is missing");
     if (mistakeFeedback && (typeof answer !== "number" || mistakeFeedback.value === answer)) {
       throw new Error(id + ": mistake feedback needs a numeric value different from the answer");
     }

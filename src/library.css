@@ -587,3 +587,55 @@ textarea.library-construction-input { resize: vertical; }
   .journey:has(.problem-library) .language-tools .wb-button { gap: 6px; padding-inline: 3px; }
   .library-case { padding-inline: .65rem; }
 }
+
+
+.library-related-returns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  margin-block-end: .65rem;
+}
+.library-related-returns .library-list-return { margin: 0; }
+
+.library-related {
+  margin-block-start: .85rem;
+  padding: .65rem clamp(8px, 2.5vw, .85rem);
+  border: 1px solid #c5aa6b;
+  border-radius: .75rem;
+  background: #fff6df;
+  color: #4d3816;
+  hyphens: auto;
+}
+
+.library-related h3 {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 1.2;
+}
+.library-related p { margin: .4rem 0 0; }
+.library-related p:last-of-type { font-weight: 750; }
+.library-related .wb-button { margin-block-start: .6rem; }
+
+.library-figure[data-library-figure="stars"] {
+  border-color: #c5aa6b;
+  background: #fff7e2;
+}
+.library-figure[data-library-figure="stars"] .library-figure-grid {
+  font-size: min(1.7rem, calc(62cqi / var(--library-columns)));
+}
+.library-figure[data-library-figure="stars"] .library-figure-grid span {
+  border-color: #b89344;
+  border-radius: .35rem;
+  background: #ffe4a3;
+  color: #68460b;
+}
+.library-figure[data-library-figure="digit-tiles"] .library-figure-grid {
+  font-size: min(1.65rem, calc(58cqi / var(--library-columns)));
+}
+.library-figure[data-library-figure="digit-tiles"] .library-figure-grid span {
+  border-color: #69928a;
+  border-block-end-width: 3px;
+  border-radius: .4rem;
+  background: #fffef9;
+  color: var(--library-forest);
+}

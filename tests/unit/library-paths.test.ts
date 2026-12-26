@@ -47,7 +47,7 @@ test.each(locales)("W17 keeps the protected C06 word out of strategy path copy f
 
 test.skipIf(!existsSync("content/library.json"))("W17 references published W15 identities in every edition", () => {
   const problems = readLibrary("content")!;
-  expect(problems).toHaveLength(118);
+  expect(problems).toHaveLength(120);
   for (const locale of locales) {
     for (const trail of libraryPaths(locale)) {
       for (const step of trail.steps) {

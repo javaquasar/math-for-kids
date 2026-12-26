@@ -14,12 +14,13 @@ import {
 } from "../../src/learning/library";
 
 const locales = ["en", "uk", "ru"] as const;
-const ids = Array.from({ length: 118 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
+const ids = Array.from({ length: 120 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
 const required = [
   "M005", "M013", "M024", "M033", "M042", "M045", "M049", "M056",
   "M057", "M058", "M064", "M065", "M066", "M067", "M071", "M079",
   "M089", "M091", "M093", "M100", "M101", "M102", "M104", "M105",
   "M108", "M109", "M111", "M113", "M114", "M115", "M117", "M118",
+  "M119", "M120",
 ];
 
 type Candidate = NonNullable<ReturnType<typeof readLibrary>>;
@@ -55,7 +56,7 @@ function fixture(): Candidate {
   });
 }
 
-test("publishes 118 ordered stable IDs per locale and leaves the pilot usable without the optional source", () => {
+test("publishes 120 ordered stable IDs per locale and leaves the pilot usable without the optional source", () => {
   using directory = mkdtempDisposableSync(join(tmpdir(), "optional-library-"));
   const root = directory.path;
   cpSync("content", root, { recursive: true, filter: source => !source.endsWith("library.json") });
@@ -79,7 +80,7 @@ test("publishes 118 ordered stable IDs per locale and leaves the pilot usable wi
     locales.map(locale => "steps/library-" + locale + ".json").sort(),
   );
   const baseline = readLibrary(root)!;
-  expect(baseline.filter(item => item.figure).map(item => item.id)).toEqual(expect.arrayContaining(required));
+  expect(baseline.filter(item => item.figure).map(item => item.id)).toEqual(required);
   for (const locale of locales) {
     const edition = JSON.parse(release.steps[release.resources[locale].path]);
     const body = release.steps["steps/library-" + locale + ".json"];
@@ -108,14 +109,23 @@ test("publishes 118 ordered stable IDs per locale and leaves the pilot usable wi
 });
 
 const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
-  ["missing ID", cases => { cases.pop(); }, /118/],
-  ["unknown ID", cases => { cases[0].id = "M119"; }, /unknown problem ID/],
+  ["missing ID", cases => { cases.pop(); }, /120/],
+  ["W22 inventory without the two W23 IDs", cases => { cases.splice(-2); }, /120/],
+  ["unknown ID", cases => { cases[0].id = "M121"; }, /unknown problem ID/],
   ["duplicate ID", cases => { cases[0].id = cases[1].id; }, /duplicate or unknown problem ID/],
   ["negative answer", cases => { cases[0].answer = -1; }, /answer/],
   ["fractional answer", cases => { cases[0].answer = 0.5; }, /answer/],
   ["unsafe integer", cases => { cases[0].answer = 2 ** 53; }, /answer/],
   ["missing required figure", cases => { delete cases[92].figure; }, /M093: required figure is missing/],
   ["missing adapted sight-line figure", cases => { delete cases[113].figure; }, /M114: required figure is missing/],
+  ["missing first related figure", cases => { delete cases[118].figure; }, /M119: required figure is missing/],
+  ["missing second related figure", cases => { delete cases[119].figure; }, /M120: required figure is missing/],
+  ["unexpected extra figure", cases => {
+    cases[0].figure = { kind: "grid", rows: ["A B"] };
+    cases[0].en.push("Two cells");
+    cases[0].uk.push("Дві клітинки");
+    cases[0].ru.push("Две клетки");
+  }, /M001: unexpected figure/],
   ["missing local alternative", cases => { cases[92].uk.pop(); }, /M093\/uk/],
   ["mismatched grid", cases => { cases[92].figure!.rows = ["A B", "C"]; }, /rectangular grid/],
   ["wrong script in teaching text", cases => { cases[92].en[0] = cases[92].ru[0]; }, /M093\/en/],

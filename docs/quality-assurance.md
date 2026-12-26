@@ -27,6 +27,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA19 | [Check a construction](#library-construction-checks) on M020, M067 and M054. | Diagnose the submitted work while preserving the original short answer and solution controls. | Independent enumeration, parser tests, keyboard and touch, saved drafts and language changes. |
 | QA20 | [Compare snapshots and place bars](#snapshot-and-tray-checks) on M104 and M113. | Each legal action changes the trial once. The learner supplies the final number. | Enumerated transitions, keyboard and touch, localized feedback and draft recovery. |
 | QA21 | [Open a strategy card](#strategy-card-checks) on a path or inside a problem. | The picture, example and separately requested explanation share one language. The original task stays intact. | Independent mathematics, visual and accessible output, keyboard, touch and draft checks. |
+| QA22 | [Compare related problems](#related-problem-checks) from either member of a pair. | A change of rule opens a different problem and preserves the first draft. | Enumeration, package validation, older drafts, return focus and localized drawings. |
 
 ## Workbook preview
 
@@ -679,7 +680,7 @@ Run [W16](implementation-roadmap.md#interactive-library-practice) against the op
 
 | Case or state | Expected result |
 | --- | --- |
-| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21. Combine other filters, clear an empty search and return from a problem. The other 113 cases keep their existing controls. |
+| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21. Combine other filters, clear an empty search and return from a problem. The other 115 cases keep their existing controls. |
 | M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
 | M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
 | M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
@@ -725,7 +726,7 @@ Run [W20](problem-practice.md#checking-your-work) in English, Ukrainian and Russ
 | M054 · Expression | Accept `(4 + 4) ÷ 4` and `(4+4)/4`. Check the value of `4+4/4` using ordinary precedence. Distinguish `4/(4-4)`, `44/4`, `4++4+4`, a wrong digit, unmatched parentheses and an empty entry. Do not execute arbitrary input. |
 | Independence | Use each original number or Yes/No control with the panel closed. Check a trial while a different short answer is saved. Verify that only the trial changes. Check for no premature reveal, no new assessed attempts and no change in review history. |
 | Recovery | Close and reopen the panel. Reload, change language and reopen M067 through its strategy path. Recover the trial and its feedback in the active edition. Edit, check, clear just the trial, then retry the whole problem. Repeat with an older draft lacking construction fields. |
-| Access and scope | Check keyboard navigation, touch targets of at least 44 CSS px, feedback announcements, a width of 320 CSS px and 200% text. Confirm that the other 115 cases retain their controls and that a build without the library still works. |
+| Access and scope | Check keyboard navigation, touch targets of at least 44 CSS px, feedback announcements, a width of 320 CSS px and 200% text. Confirm that the other 117 cases retain their controls and that a build without the library still works. |
 
 ### Snapshot and tray checks
 
@@ -746,13 +747,26 @@ Run [W22](problem-practice.md#strategy-cards) in English, Ukrainian and Russian.
 
 | Scenario | Expected result |
 | --- | --- |
-| Discovery | Only the reverse, pairs and always paths offer a card. Check all 11 linked problems from both the step list and catalogue. Preserve six paths, their 22 ordered steps, the 118 problems and the interactive board filter. Check a build without the library. |
+| Discovery | Only the reverse, pairs and always paths offer a card. Check all 11 linked problems from both the step list and catalogue. Preserve six paths, their 22 ordered steps, the 120 problems and the interactive board filter. Check a build without the library. |
 | Reverse | Read the operations and the direction in the picture. Undo the last change first. Check that 9 × 2 + 5 = 23 and that the fresh example gives (11 + 3) × 2 = 28. |
 | Pairs | Enumerate the three unordered pairs without repeats or self-pairs. A fourth shape introduces three more pairs for a total of six. Distinguish exchanging different roles from naming the same pair in reverse. |
 | Always | Both 6 and 8 form pairs. Only 6 fills groups of three. Verify that the picture accounts for all eight objects and that the explanation of the new question applies to every group of six. |
 | Disclosure | Inspect the page and accessibility tree. Keep card contents hidden until opened and the extra explanation absent until separately requested. Reopen after closing, changing context or language, and reloading. Check for unused languages, premature library solutions and protected recall words. |
 | Preserve work | Keep a partially entered number and a checked M067 bead trial with a Yes/No response. Toggle both disclosures. Revisit from the other entry point. Preserve the original figure, help, search, draft and assessed history. |
 | Access | Compare each picture with its localized description. Check keyboard focus, touch targets of at least 44 × 44 CSS px, reading order and wrapping at 320 px with text at 200%. |
+
+### Related problem checks
+
+Run [W23](problem-practice.md#related-problems) in all three languages. Apply [QA14](#problem-library-checks) to the unchanged adaptations and [ADR 0003](adr/0003-related-library-cases.md) to the extended inventory.
+
+| Area | Expected result |
+| --- | --- |
+| Inventory | Compare M001–M118 with the W22 release. Keep all records and 32 illustrations intact. Require M119 and M120, both drawings and alternatives in all three editions. Reject a missing, duplicate or unknown ID, an extra figure owner or a missing alternative. Check 120 entries, 34 illustrated, five boards and six paths. Verify a separate build without the library. |
+| M013 and M119 | Enumerate legal replies from small piles through 18 for both rules. With last move losing, take 2 and leave 16. With last move winning, take 3 and leave 15. Check that the alternatives allow the opponent to win. Count all 18 objects in each drawing. |
+| M050 and M120 | Independently enumerate unique permutations, discarding a leading zero. The 48 numbers split into 9 odd and 39 even. The even endings 0, 2 and 8 yield 12, 18 and 9 respectively. Check the two identical tiles and the absence of an illustration on M050. |
+| Discovery and return | Start in both directions. Open M120 from M050 with the illustration filter excluding M120. Return to the original result. Start at the last page, follow the link back to an earlier case and return to page 15. Keep the search, filters and keyboard focus. Opening another problem must clear any stale comparison. |
+| Recovery | Load a W22 draft, switch cases, enter a different response and reload. Switch languages. Reopen each side directly. Check that hints, solutions, failed answers and retry affect just the active problem. Preserve the 15 assessed skills and scheduled reviews. |
+| Access | Compare the question, figure, accessible description and discussion prompt. Keep answers and solutions hidden until the normal check or reveal. Verify keyboard and touch, 44 × 44 CSS px targets, focus after switching and no horizontal overflow at 320 px with text at 200%. |
 
 ### Math puzzle checks
 
