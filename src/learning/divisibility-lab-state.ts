@@ -18,7 +18,7 @@ export type LabBook = {
 };
 
 export function initialLab(mode: LabMode): LabBook {
-  return { mode, generator: mode === "combine" ? 2 : 1, topic: topics.findIndex(ds => ds.join("-") === "4-6"), level: 1, goal: "any", rounds: {} };
+  return { mode, generator: 2, topic: topics.findIndex(ds => ds.join("-") === "4-6"), level: 1, goal: "any", rounds: {} };
 }
 
 export const blankLabDraft: LabDraft = { step: 0, selection: [], none: false, phase: "open" };

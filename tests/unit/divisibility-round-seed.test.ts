@@ -32,7 +32,7 @@ describe("D14 choosing a replacement round", () => {
   it("pins the implicit unedited historical prompt before a settings change", () => {
     const old: Book = { topic: 0, mode: "all", level: 1, seed: 1, groups: {} };
     const away = selectPractice(old, { topic: 8, mode: "pick", level: 1 });
-    expect(activeRounds(away).current.generator).toBe(3);
+    expect(activeRounds(away).current.generator).toBe(4);
     const back = selectPractice(away, { topic: 0, mode: "all", level: 1 });
     expect(question(back)).toEqual(question(old));
     expect(question(back).prompt).toBe("75?8");
@@ -60,7 +60,7 @@ describe("D14 choosing a replacement round", () => {
       const book = { ...startBook({}, 2147483647), topic, mode };
       check<Book>(book, freshRound, swapRounds, (b, index) => {
         const { current } = activeRounds(b);
-        expect(current.generator).toBe(3);
+        expect(current.generator).toBe(4);
         const task = question(changeRound(b, { index }));
         return task.prompt || task.options.toSorted().join();
       });

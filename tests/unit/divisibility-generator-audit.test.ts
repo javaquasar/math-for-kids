@@ -106,7 +106,7 @@ function d1Answer(q: Exercise) {
   }
 }
 
-it("D18 audits every D1 selection, activity, level and position in the fixed and both seeded generators", () => {
+it("D18 audits every D1 selection, activity, level and position in the fixed and all seeded generators", () => {
   const matrix = new Matrix();
   function audit(version: number, seed: number, level: number, ds: readonly number[], mode: string, position: number, load: () => Exercise) {
     matrix.run({ activity: "D1", version, seed, position, settings: { ds, mode, level } }, compare => {
@@ -134,11 +134,11 @@ it("D18 audits every D1 selection, activity, level and position in the fixed and
   expect(modes).toHaveLength(5);
   for (const ds of topics) for (const mode of modes) for (const position of positions) {
     audit(1, 0, 1, ds, mode, position, () => exercise(ds, mode, position));
-    for (const version of [2, 3] as const) for (const seed of seeds) for (const level of levels) {
+    for (const version of [2, 3, 4] as const) for (const seed of seeds) for (const level of levels) {
       audit(version, seed, level, ds, mode, position, () => generateExercise(ds, mode, position, level, seed, version));
     }
   }
-  matrix.done("D1", 720 * (1 + 2 * seeds.length * levels.length),
+  matrix.done("D1", 720 * (1 + 3 * seeds.length * levels.length),
     ["exact fit", "leading gap", "linked gaps", "all ten digits", "single-zero miss for 100"]);
 }, 60_000);
 
@@ -186,9 +186,11 @@ function allOrders(tiles: readonly number[]) {
 it("D18 independently enumerates D4 tile orders without conflating repeated copies or leading zeros", () => {
   const matrix = new Matrix();
   for (const ds of topics) for (const level of levels) for (const goal of buildGoals) for (const seed of seeds) {
-    for (const position of positions) {
-      matrix.run({ activity: "D4", version: 1, seed, position, settings: { ds, level, goal } }, compare => {
-        const q = buildExercise(ds, goal, position, level, seed);
+    // The two versions differ only for 7. Enumerate the shared sets of tiles once.
+    const versions = ds.length === 1 && ds[0] === 7 ? [1, 2] as const : [1] as const;
+    for (const version of versions) for (const position of positions) {
+      matrix.run({ activity: "D4", version, seed, position, settings: { ds, level, goal } }, compare => {
+        const q = buildExercise(ds, goal, position, level, seed, version);
         const assignments = allOrders(q.tiles);
         const valid: number[] = [];
         const endings = digits.map(digit => ({ digit, legal: 0, passing: 0 }));
@@ -205,7 +207,8 @@ it("D18 independently enumerates D4 tile orders without conflating repeated copi
         const maximum = valid.at(-1) ?? null;
         const witness = goal === "largest" ? maximum : minimum;
         const actual = buildAnswer(q);
-        compare("replay", buildExercise(ds, goal, position, level, seed), q);
+        compare("replay", buildExercise(ds, goal, position, level, seed, version), q);
+        compare("generator ID", q.id.split("/")[1], "v" + version);
         compare("counts and extrema", {
           legal: actual.legal, passing: actual.passing, minimum: actual.minimum, maximum: actual.maximum, witness: actual.witness,
         }, { legal: assignments.size, passing: valid.length, minimum, maximum, witness });
@@ -242,7 +245,7 @@ it("D18 independently enumerates D4 tile orders without conflating repeated copi
       });
     }
   }
-  matrix.done("D4", 24 * levels.length * buildGoals.length * seeds.length * positions.length,
+  matrix.done("D4", (24 + 1) * levels.length * buildGoals.length * seeds.length * positions.length,
     ["impossible", "distinct extrema", "zero tile", "repeated tiles"]);
 }, 60_000);
 
@@ -369,7 +372,7 @@ it("D18 replays both D1/D3 round versions with exact saved positions and drafts 
       const original = changeRound(previous, { index: 3, drafts: { 3: { choices: [1, 2], input: "", phase: "open", hint: true } } });
       const newer = freshRound(original);
       compare("preserved v2 case", question(original), generateExercise([4, 6], "all", 3, 2, seed, 2));
-      compare("new practice generator", activeRounds(newer).current.generator, 3);
+      compare("new practice generator", activeRounds(newer).current.generator, 4);
       const revived = reload(newer);
       compare("current round replay", positions.map(index => question(changeRound(revived, { index }))),
         positions.map(index => question(changeRound(newer, { index }))));

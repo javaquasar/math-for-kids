@@ -242,12 +242,12 @@ export function writeSlice(profile: Profile, key: string, value: unknown): Profi
 }
 // Versioned workbooks can read an earlier edition until the first edit.
 // Only the new key is written, so an older client cannot reinterpret new answers.
-export function useSaved<T>(key: string, start: T | (() => T), legacyKey?: string): [T, Dispatch<SetStateAction<T>>] {
+export function useSaved<T>(key: string, start: T | (() => T), legacyKey?: string | readonly string[]): [T, Dispatch<SetStateAction<T>>] {
   const [initial] = useState(start);
   const { profile } = useProgress();
   const agent = useLearner();
   const read = useCallback((source: Profile) =>
-    readSlice(source, key, legacyKey ? readSlice(source, legacyKey, initial) : initial), [key, legacyKey, initial]);
+    [key, ...[legacyKey ?? []].flat()].reduceRight((older, name) => readSlice(source, name, older), initial), [key, legacyKey, initial]);
   const change = useCallback((update: SetStateAction<T>) => agent.edit(old => {
     const previous = read(old);
     const next = typeof update === "function" ? (update as (before: T) => T)(previous) : update;
