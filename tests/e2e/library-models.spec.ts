@@ -60,26 +60,27 @@ async function screenshot(page: Page, name: string) {
 test.use({ reducedMotion: "reduce" });
 test.skip(!existsSync("content/library.json"), "The optional problem library is absent.");
 
-test("W16 discovers the three interactive cases and can clear and restore catalogue focus", async ({ page }) => {
+test("The library discovers five interactive cases and can clear and restore catalogue focus", async ({ page }) => {
   await openLibrary(page);
   const search = page.locator("#library-search");
   await expect(page.locator(".library-count")).toHaveText("Found 118");
   await page.getByRole("combobox", { name: "Activity", exact: true }).selectOption("interactive");
-  await expect(page.locator(".library-count")).toHaveText("Found 3");
-  for (const id of ["M071", "M079", "M102"]) {
+  await expect(page.locator(".library-count")).toHaveText("Found 5");
+  for (const id of ["M071", "M079", "M102", "M104", "M113"]) {
     await expect(page.locator("#library-item-" + id).getByText("Interactive", { exact: true })).toBeVisible();
   }
   await page.getByRole("combobox", { name: "Topic", exact: true }).selectOption("geometry");
-  await expect(page.locator(".library-count")).toHaveText("Found 1");
+  await expect(page.locator(".library-count")).toHaveText("Found 2");
   await expect(page.locator("#library-item-M102")).toBeVisible();
-  await search.fill("M104");
+  await expect(page.locator("#library-item-M113")).toBeVisible();
+  await search.fill("M115");
   await expect(page.locator(".library-results")).toHaveCount(0);
   await button(page, "Clear filters").press("Enter");
   await expect(search).toBeFocused();
   await expect(page.locator(".library-count")).toHaveText("Found 118");
-  await search.fill("M104");
-  await page.locator("#library-item-M104").press("Enter");
-  await expect(question(page)).toHaveText("Problem M104");
+  await search.fill("M115");
+  await page.locator("#library-item-M115").press("Enter");
+  await expect(question(page)).toHaveText("Problem M115");
   await expect(model(page)).toHaveCount(0);
   await expect(answer(page)).toBeVisible();
 });

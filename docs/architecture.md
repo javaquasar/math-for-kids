@@ -402,6 +402,8 @@ The build validates the complete set of 118 IDs and its required drawings, then 
 
 [W20](problem-practice.md#checking-your-work) attaches a working area to three stable problem identities. The Math Engine checks ticket membership and completeness, evaluates the tray conditions and parses the permitted arithmetic notation. Treat expressions as data. The Learning Engine resolves the trial state independently of the ordinary response and supplies a result for localized feedback. The interface renders the controls and announces the result. A successful construction supplies no assessment event or automatic short answer. Keep the optional library boundary and original figure ownership unchanged.
 
+[W21](interactive-models.md#snapshots-and-support) uses the same owned rows for the original picture and the working model. The catalogue badge, activity filter and problem view use the same test for an available board. The Math Engine derives consecutive lamp states and checks the footprint and support of each bar. The Learning Engine advances or reverses the trial and preserves a rejected placement's reason for localized feedback. Keep the ordinary numerical answer independent. These models add no route, assessed skill or review event.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).

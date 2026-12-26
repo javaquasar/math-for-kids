@@ -25,6 +25,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA17 | [Choose a level of help](#library-help-checks) on M045, M081 and M090. | Show only the requested clue and keep the worked solution separate. | Edition validation, draft transitions, keyboard and touch checks. |
 | QA18 | [Check a particular wrong value](#library-help-checks) on five problems. | The response invites one concrete check and keeps the answer editable. | Numeric comparisons, corrections, language changes and saved work. |
 | QA19 | [Check a construction](#library-construction-checks) on M020, M067 and M054. | Diagnose the submitted work while preserving the original short answer and solution controls. | Independent enumeration, parser tests, keyboard and touch, saved drafts and language changes. |
+| QA20 | [Compare snapshots and place bars](#snapshot-and-tray-checks) on M104 and M113. | Each legal action changes the trial once. The learner supplies the final number. | Enumerated transitions, keyboard and touch, localized feedback and draft recovery. |
 
 ## Workbook preview
 
@@ -677,7 +678,7 @@ Run [W16](implementation-roadmap.md#interactive-library-practice) against the op
 
 | Case or state | Expected result |
 | --- | --- |
-| Discovery | Only M071, M079 and M102 appear with the interactive filter alone. Combine other filters, clear an empty search and return from a problem. The other 115 cases retain their ordinary controls. |
+| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21. Combine other filters, clear an empty search and return from a problem. The other 113 cases keep their existing controls. |
 | M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
 | M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
 | M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
@@ -724,6 +725,19 @@ Run [W20](problem-practice.md#checking-your-work) in English, Ukrainian and Russ
 | Independence | Use each original number or Yes/No control with the panel closed. Check a trial while a different short answer is saved. Verify that only the trial changes. Check for no premature reveal, no new assessed attempts and no change in review history. |
 | Recovery | Close and reopen the panel. Reload, change language and reopen M067 through its strategy path. Recover the trial and its feedback in the active edition. Edit, check, clear just the trial, then retry the whole problem. Repeat with an older draft lacking construction fields. |
 | Access and scope | Check keyboard navigation, touch targets of at least 44 CSS px, feedback announcements, a width of 320 CSS px and 200% text. Confirm that the other 115 cases retain their controls and that a build without the library still works. |
+
+### Snapshot and tray checks
+
+For [W21](interactive-models.md#snapshots-and-support), check all three editions. Retain the [earlier board checks](#interactive-library-checks) and the original strategy paths.
+
+| Check | Expected result |
+| --- | --- |
+| Discovery | Five interactive problems, two in Geometry (M102 and M113). M104 belongs to Patterns. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
+| M104 | Start with lit positions 1, 3, 4 and 5 in reading order. At every step each of the six lamps changes state. Compare the previous and current images through frame 7. Check both ends, step back and reset. Verify that neither the visible nor spoken output gives a running total. |
+| M113 · Support | Try A on the top row, across a fixed cell and beyond the edge. Each rejection explains the failed condition without altering the tray. After A starts at bottom 1, all four upper starts for B are legal. Starting at 2 or 3 leaves no continuous space for C. Reject a collision, then undo B in one action. |
+| M113 · Alternatives | Complete the top row with B at 1 and C at 3. Undo, then build it with B at 4 and C at 1. Accept both arrangements and leave the minimum for the learner. |
+| Independence | Check a number without using a board. Preserve a different draft number during exploration, reload, language change, undo and board reset. Confirm that only the ordinary check or reveal opens the solution. Check 22 for M104 and 3 for M113. Retry only the current case. Include a draft from before W21 and verify that assessed progress stays unchanged. |
+| Access | Compare the owned figure and its localized description with the initial board. Verify keyboard focus, touch targets of at least 44 × 44 CSS px, readable feedback and non-colour cues at 320 px with text at 200%. Check that the library can still be omitted from the build. |
 
 ### Math puzzle checks
 
