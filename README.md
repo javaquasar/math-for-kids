@@ -70,9 +70,11 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Arithmetic terminology](docs/information-architecture.md#arithmetic-terminology).** Open `/practice/terminology/` from Practice or the guide to arithmetic operations. Type the name of the marked number, or pick the number that matches a name. Try one operation or mix all four. Each language keeps its own practice draft.
 
-**[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 120 problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
+**[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 123 problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
 
-**[Related problems](docs/problem-practice.md#related-problems) · Local preview.** Search for M013 and compare it with M119. What changes if taking the last object wins? Try M050 and M120 with the same five digits but a different rule about the last digit. Each problem keeps its own answer and hint.
+**[First steps](docs/problem-practice.md#first-steps) · Local preview.** In the problem library, choose **First steps** under **Activity**. Put robots in order, count badge designs or plan a game with two apple trees. Open the linked challenge when you want to try the same idea in a different setting. You can return with your work intact.
+
+**[Related problems](docs/problem-practice.md#related-problems).** Search for M013 and compare it with M119. What changes if taking the last object wins? Try M050 and M120 with the same five digits but a different rule about the last digit. Each problem keeps its own answer and hint.
 
 **Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
 
@@ -134,6 +136,7 @@ Open `http://127.0.0.1:4173/math-for-kids/`. For live development run `npm run d
 - [Stage 8 progress and motivation](docs/progress-and-motivation.md) connects [the skill map](docs/progress-and-motivation.md#skill-map) to [a review and return](docs/progress-and-motivation.md#review-and-return), [earned achievements](docs/progress-and-motivation.md#achievements) and [the pilot observation guide](docs/progress-and-motivation.md#pilot-observation).
 - [Architecture](docs/architecture.md) covers the learning experience, content relationships, visual design, and review model. See [reusable cards and models](docs/architecture.md#reusable-cards-and-models) and [term practice](docs/architecture.md#term-practice).
 - [Technology stack](docs/technology-stack.md) maps the selected tools to their responsibilities.
+- [ADR 0004](docs/adr/0004-foundation-practice.md) defines which problems appear in First steps and how the library grows to 123 entries.
 - [ADR 0003](docs/adr/0003-related-library-cases.md) explains how new problems keep existing IDs and saved work intact.
 - [ADR 0001](docs/adr/0001-pilot-technology-stack.md) explains the pilot stack decision, trade-offs, and reasons to revisit it.
 - [Implementation plan](docs/implementation-plan.md) defines nine milestones and their acceptance criteria.

@@ -3,7 +3,7 @@ import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem,
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
 import { isInteractiveLibraryProblem } from "./content/library-models";
-import { relatedLibraryCase } from "./content/library-related";
+import { isFoundationLibraryProblem, relatedLibraryCase } from "./content/library-related";
 import { strategyCardForPath } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/library-paths";
@@ -53,6 +53,7 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
 }) {
   const pictureCaption = filters.pictures === "with" ? copy.withPictures
     : filters.pictures === "without" ? copy.withoutPictures : copy.anyPictures;
+  const activity = filters.activity === "interactive" || filters.activity === "foundation" ? filters.activity : "";
   return <div className="library-filters">
     <label className="wb-field library-search">{copy.search}
       <input id="library-search" className="wb-input" value={query} type="search" autoComplete="off"
@@ -87,11 +88,14 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
       </LibraryPicker>
     </label>
     <label className="wb-field">{modelCopy.activity}
-      <LibraryPicker caption={filters.activity ? modelCopy.interactive : modelCopy.anyActivity}>
-        <select className="wb-input" value={filters.activity ?? ""}
-          onChange={event => update({ activity: event.target.value === "interactive" ? "interactive" : "" })}>
+      <LibraryPicker caption={activity ? modelCopy[activity] : modelCopy.anyActivity}>
+        <select id="library-activity" className="wb-input" value={activity} onChange={event => {
+          const value = event.target.value;
+          update({ activity: value === "interactive" || value === "foundation" ? value : "" });
+        }}>
           <option value="">{modelCopy.anyActivity}</option>
           <option value="interactive">{modelCopy.interactive}</option>
+          <option value="foundation">{modelCopy.foundation}</option>
         </select>
       </LibraryPicker>
     </label>
@@ -112,6 +116,7 @@ function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
           <strong>{item.id}</strong> {copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
           {item.figure && <span>{copy.illustrated}</span>}
           {isInteractiveLibraryProblem(item) && <span className="library-interactive-badge">{modelCopy.interactive}</span>}
+          {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
         </span>
         <span className="library-preview">{trailPrompt ?? item.question}</span>
       </span>

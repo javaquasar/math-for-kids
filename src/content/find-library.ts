@@ -1,13 +1,14 @@
 import type { LibraryLevel, LibraryProblem, LibraryTopic } from "./library";
 import type { Locale } from "./publication";
 import { isInteractiveLibraryProblem } from "./library-models";
+import { isFoundationLibraryProblem } from "./library-related";
 
 export type LibraryFilters = {
   queries: Partial<Record<Locale, string>>;
   topic: LibraryTopic | "";
   level: LibraryLevel | "";
   pictures: "" | "with" | "without";
-  activity?: "" | "interactive";
+  activity?: "" | "interactive" | "foundation";
 };
 
 export const blankLibraryFilters: LibraryFilters = { queries: {}, topic: "", level: "", pictures: "" };
@@ -24,6 +25,7 @@ export function findLibraryProblems(
     if (filters.level && filters.level !== item.level) return false;
     if (filters.pictures && Boolean(item.figure) !== (filters.pictures === "with")) return false;
     if (filters.activity === "interactive" && !isInteractiveLibraryProblem(item)) return false;
+    if (filters.activity === "foundation" && !isFoundationLibraryProblem(item.id)) return false;
     if (!query) return true;
     if (number) return item.id === "M" + number.padStart(3, "0");
     const text = clean([item.id, topics[item.topic], item.question].join(" "));

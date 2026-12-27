@@ -10,11 +10,14 @@ import { strategyCardForProblem } from "../../src/content/library-strategy-cards
 const locales = ["en", "uk", "ru"] as const;
 const pairs = [["M013", "M119"], ["M050", "M120"]] as const;
 
-test.each(locales)("W23 links exactly two pairs in both directions using only the selected locale (%s)", locale => {
+test.each(locales)("W23 keeps its two pairs in both directions using only the selected locale (%s)", locale => {
   const localProse = locale === "en" ? /[a-z]/i : /\p{Script=Cyrillic}/u;
   const otherScript = locale === "en" ? /\p{Script=Cyrillic}/u : /[a-z]/i;
-  const allIds = Array.from({ length: 120 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
-  expect(allIds.filter(id => relatedLibraryCase(id, locale))).toEqual(["M013", "M050", "M119", "M120"]);
+  const allIds = Array.from({ length: 123 }, (_, index) => "M" + String(index + 1).padStart(3, "0"));
+  expect(allIds.filter(id => {
+    const related = relatedLibraryCase(id, locale);
+    return related && related.kind === undefined;
+  })).toEqual(["M013", "M050", "M119", "M120"]);
 
   for (const [first, second] of pairs) {
     const forward = relatedLibraryCase(first, locale)!;
@@ -27,7 +30,7 @@ test.each(locales)("W23 links exactly two pairs in both directions using only th
     }
     expect(forward.reflection).toMatch(/\?$/);
   }
-  expect(relatedLibraryCase("M121", locale)).toBeUndefined();
+  expect(relatedLibraryCase("M124", locale)).toBeUndefined();
   expect(relatedLibraryCase("constructor", locale)).toBeUndefined();
   expect(libraryPaths(locale).flatMap(path => path.steps).map(step => step.id)).not.toContain("M119");
   expect(libraryPaths(locale).flatMap(path => path.steps).map(step => step.id)).not.toContain("M120");
@@ -74,7 +77,7 @@ test.skipIf(!existsSync("content/library.json"))("W23 publishes original figures
 
   for (const locale of locales) {
     const { problems } = libraryEdition(cases, locale);
-    const [stars, robot] = problems.slice(-2);
+    const [stars, robot] = problems.slice(118, 120);
     expect(stars).toMatchObject({ id: "M119", topic: "games", level: 3, answer: game.openings[0] });
     expect(robot).toMatchObject({ id: "M120", topic: "counting", level: 3, answer: even.length });
     expect(stars.figure?.kind).toBe("grid");
