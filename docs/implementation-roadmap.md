@@ -184,7 +184,7 @@ W16 leaves the optional library boundary, the 15 assessed skills and the review 
 
 ## Visual reference and practice
 
-W28–W32 are local previews. The [W27 evidence register](library-session-review.md#evidence-register) keeps questions about independent work open.
+W28–W32 shipped together in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0) through [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) at `eac7ff7`. The [W27 evidence register](library-session-review.md#evidence-register) keeps questions about independent work open.
 
 | Item | Focus | Learner action | Verification |
 | --- | --- | --- | --- |
@@ -193,6 +193,10 @@ W28–W32 are local previews. The [W27 evidence register](library-session-review
 | W30 | [Related examples](problem-practice.md#related-examples) | Try the method on two new examples after solving M045, M081 or M090 or opening its solution. | [QA29](quality-assurance.md#related-example-checks) checks valid ranges, independent answers, diagram ownership, language equivalence and temporary drafts. |
 | W31 | [Choosing a method](problem-practice.md#choosing-a-method) | Compare two possible first steps, choose one or suggest another and explain why it might help. | [QA30](quality-assurance.md#method-choice-checks) checks the arguments, independent disclosures, language and separation from answer checking. |
 | W32 | [Mixed library sets](problem-practice.md#mixed-library-sets) | Choose two or three topics, try two problems from each and revisit any example. | [QA31](quality-assurance.md#mixed-library-set-checks) checks coverage, rotation, language, return after a break and separation from graded review. |
+
+## After W32
+
+The [site audit](site-audit.md) records the release evidence and open questions. The [proposed sequence](site-development-plan.md) starts with W33, protecting recall across activities. Each item lists its prerequisites and acceptance checks. Pilot sign-off remains open.
 
 ## Handoff record
 
