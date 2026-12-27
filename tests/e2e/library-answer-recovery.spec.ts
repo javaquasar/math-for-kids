@@ -216,6 +216,7 @@ test("W35 retains keystrokes entered while reading the newer tab's confirmed wor
   expect(recent.profile.slices["library-v1/case/M045"]).toMatchObject({ value: null, hintLevel: 3, phase: "editing" });
   await expect(rejected(b)).toHaveText("28");
   await button(b, en.reapply).press("Enter");
+  await expect(panel(b)).toHaveCount(0);
   await ready(b);
   const reapplied = await durable(b);
   expect(reapplied.profile.slices["library-v1/case/M045"]).toMatchObject({ value: "28", hintLevel: 3, phase: "editing" });
@@ -287,6 +288,7 @@ test("W35 waits for a pending assessed check and the original receipt is committ
   await ready(b);
   await expect(button(b, en.reapply)).toBeVisible();
   await button(b, en.reapply).press("Enter");
+  await expect(panel(b)).toHaveCount(0);
   await ready(b);
   const after = await durable(b);
   expect(after.pending).toEqual([]);
