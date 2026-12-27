@@ -90,7 +90,13 @@ Ask for a first move before opening the hint. Record any help and whether the le
 
 [W26](problem-practice.md#a-problem-for-next-time) lets the learner choose the next case. This gives a way to revisit an idea without inferring which skills need work. On a later visit, ask what the learner remembers before opening the saved problem. For M121 → M046, listen for a first deduction from the boat clues. For the reverse direction, ask which robot must leave first and why.
 
-Record whether the learner saw the comparison prompt, an old solution or a hint before that first step. A familiar case with its solution already open cannot demonstrate independent transfer to an unfamiliar problem. Saving or declining the offer says nothing about mastery. Use the [anonymous session guidance](m5-session-review.md) for any future observation.
+Record whether the learner saw the comparison prompt, an old solution or a hint before that first step. A familiar case with its solution already open cannot demonstrate independent transfer to an unfamiliar problem. Saving or declining the offer says nothing about mastery. Use the [W27 adult guide](library-session-review.md) and follow the [anonymous session guidance](m5-session-review.md).
+
+### What the two visits can show
+
+For M051 and M052, both previews can appear together on the same catalogue page. The strategy trail also asks about reversing the choices. An adult should prepare each exact ID privately. Listen for the reason the learner counted each stall pair once. The result of M051 happens to equal the unrestricted subtotal in M052, so repeating the earlier number provides little evidence about the new method.
+
+For M121 and M046, the comparison and the saved prompt can introduce the target before the second visit. Treat this as a chance to observe how the learner returns with support. Report each route [separately](library-session-review.md#anonymous-summary). Neither a successful browser test nor opening the saved problem establishes learning.
 
 ### Creative mathematics
 

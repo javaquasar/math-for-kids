@@ -78,6 +78,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[A problem for next time](docs/problem-practice.md#a-problem-for-next-time) · Local preview.** Open M121 and save its linked challenge M046. Return to the catalogue on another visit. Which idea about ordering robots can you use in a boat race? Open the saved problem when you want to try it, or remove it. This browser keeps one choice.
 
+**[Two visits to the problem library](docs/library-session-review.md) · Adult guide.** Pick one route for both visits. Use M051 and M052 to observe how a learner starts an unfamiliar problem, or M121 and M046 to observe a return with a saved prompt. Print two blank A4 sheets in [Ukrainian](tools/library/uk.html), [Russian](tools/library/ru.html) or [English](tools/library/en.html). Keep completed sheets private and outside the project.
+
 **[Related problems](docs/problem-practice.md#related-problems).** Search for M013 and compare it with M119. What changes if taking the last object wins? Try M050 and M120 with the same five digits but a different rule about the last digit. Each problem keeps its own answer and hint.
 
 **Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.

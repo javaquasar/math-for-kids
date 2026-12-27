@@ -109,7 +109,7 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W26](problem-practice.md#a-problem-for-next-time) is a local preview. A learner can choose one related problem for a later visit, change the choice or remove it. The [privacy decision](data-model.md#saved-library-choice) limits the preference to one target ID in the existing browser profile. [QA25](quality-assurance.md#saved-library-choice-checks) covers the ten directions, draft recovery, accessibility and separation from assessed review.
 
-[W27](implementation-roadmap.md#library-learning-paths-and-extensions) remains a proposal. Observe whether a learner can choose a first step in another problem after a break. Keep [session observations](library-audit.md#a-problem-for-next-time) separate from automated checks.
+[W27](library-session-review.md) has a local observation kit and a technical rehearsal for two visits. [QA26](quality-assurance.md#library-observation-checks) covers the blank sheets, case exposure and the two return paths. The [human comparison](library-session-review.md#compare-without-overclaiming) remains open in all three languages. Use a genuine return to separate an independent mathematical start from use of a saved prompt. No learner results have been reported.
 
 ## Design backlog
 
