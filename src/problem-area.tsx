@@ -36,6 +36,7 @@ function Search({ catalogue }: { catalogue: ProblemCatalogue }) {
   const { filters, update } = useFilters();
   const { t, workbook } = useLanguage();
   const { collection, problems } = catalogue;
+  useGardenFocus(true, true);
   const topics = workbook.inventory.lessons.filter(l => problems.some(p => p.topic === l.id));
   const results = findProblems(catalogue, filters, Object.fromEntries(topics.map(l => [l.id, l.title])));
   function reset(all: boolean) {
@@ -43,10 +44,6 @@ function Search({ catalogue }: { catalogue: ProblemCatalogue }) {
     document.getElementById("problem-search")?.focus();
   }
   return <>
-    <LibraryLink />
-    <PuzzlesLink />
-    <TerminologyLink />
-    <DivisibilityLink />
     <div className="garden-banner">
       <div><h2>{collection.title}</h2><p>{collection.intro}</p></div>
       <GardenLink to={setPath} id="full-set" variant="primary">{t("gardenFull")}</GardenLink>
@@ -119,13 +116,28 @@ function SetSummary({ catalogue }: { catalogue: ProblemCatalogue }) {
   return <p className="garden-count">{t("gardenProgress", { done, left: entries.length - done })}</p>;
 }
 
+function ListHeader({ title, set = false, challenges = false }: {
+  title: string; set?: boolean; challenges?: boolean;
+}) {
+  const { t } = useLanguage();
+  return <>
+    <div className="card-tools">
+      {set ? <GardenLink to="/practice" back id="back" className="journey-back"><span aria-hidden="true">←</span> {t("gardenBack")}</GardenLink>
+        : <PageLink to="/" id="back" className="journey-back"><span aria-hidden="true">←</span> {t("Back to {{place}}", { place: t("cover") })}</PageLink>}
+      {!set && <PageLink to={challenges ? "/practice" : "/challenges"} id="more-problems" className="journey-back">
+        {t(challenges ? "gardenPractice" : "gardenChallenges")} →</PageLink>}
+    </div>
+    <div className="journey-title"><p>{set ? t("gardenPractice") : t("Workbook")}</p>
+      <h1 tabIndex={-1}>{title}</h1></div>
+  </>;
+}
+
 function List({ catalogue, path }: { catalogue: ProblemCatalogue; path: string }) {
   const { t, locale, workbook } = useLanguage();
   const { profile } = useProgress();
   const { filters } = useFilters();
   const { collection, problems } = catalogue;
   const set = path === setPath;
-  const challenges = path === "/challenges";
   const unfinished = problems.filter(p => p.challenge).flatMap(problem => {
     return problem.cases.flatMap((item, index) => {
       const draft = readSlice<Work | null>(profile, draftKey(problem, index, locale), null);
@@ -139,14 +151,7 @@ function List({ catalogue, path }: { catalogue: ProblemCatalogue; path: string }
     Number(b.id === recommendation?.problem.id) - Number(a.id === recommendation?.problem.id));
   useGardenFocus();
   return <>
-    <div className="card-tools">
-      {set ? <GardenLink to="/practice" back id="back" className="journey-back"><span aria-hidden="true">←</span> {t("gardenBack")}</GardenLink>
-        : <PageLink to="/" id="back" className="journey-back"><span aria-hidden="true">←</span> {t("Back to {{place}}", { place: t("cover") })}</PageLink>}
-      {!set && <PageLink to={challenges ? "/practice" : "/challenges"} id="more-problems" className="journey-back">
-        {t(challenges ? "gardenPractice" : "gardenChallenges")} →</PageLink>}
-    </div>
-    <div className="journey-title"><p>{set ? t("gardenPractice") : t("Workbook")}</p>
-      <h1 tabIndex={-1}>{set ? collection.title : t(challenges ? "gardenChallenges" : "gardenPractice")}</h1></div>
+    <ListHeader title={set ? collection.title : t("gardenChallenges")} set={set} challenges={!set} />
     {set ? <>
       <p className="study-intro">{collection.intro}</p>
       <SetSummary catalogue={catalogue} />
@@ -155,7 +160,7 @@ function List({ catalogue, path }: { catalogue: ProblemCatalogue; path: string }
         return <li key={entry.id}>{problem ? <Tile kind="entry" n={i + 1} problem={problem} entry={entry.id} /> :
           <p>{i + 1} · {t("gardenUnavailable")}</p>}</li>;
       })}</ol>
-    </> : challenges ? <div className="garden-list">
+    </> : <div className="garden-list">
       {options.map(problem => <section key={problem.id}>
         <Tile problem={problem} kind="challenge" recommended={recommendation?.problem.id === problem.id &&
           recommendation.caseIndex === problemIndex(profile, problem)} />
@@ -167,7 +172,7 @@ function List({ catalogue, path }: { catalogue: ProblemCatalogue; path: string }
         <PageLink to={workbook.inventory.lessons.find(l => l.id === problem.topic)!.path}
           id={"warm-" + problem.id} className="journey-back">{t("gardenWarmUp")} →</PageLink>
       </section>)}
-    </div> : <Search catalogue={catalogue} />}
+    </div>}
   </>;
 }
 
@@ -195,7 +200,7 @@ function Screen({ catalogue, path }: { catalogue: ProblemCatalogue; path: string
   const trail = useTrail();
   const rule = path.startsWith("/reference/");
   const problem = catalogue.problems.find(p => p.path === (rule ? trail?.path : path));
-  if (path === "/practice" || path === setPath || path === "/challenges") return <List path={path} catalogue={catalogue} />;
+  if (path === setPath || path === "/challenges") return <List path={path} catalogue={catalogue} />;
   if (!problem) return <><h1 tabIndex={-1}>{t("gardenUnavailable")}</h1>
     <PageLink id="back" to="/practice" className="journey-back">{t("gardenBack")}</PageLink></>;
   const parent = trail?.path;
@@ -214,8 +219,28 @@ function Screen({ catalogue, path }: { catalogue: ProblemCatalogue; path: string
   </>;
 }
 
+function Practice() {
+  const { t } = useLanguage();
+  useGardenFocus();
+  return <>
+    <ListHeader title={t("gardenPractice")} />
+    <LibraryLink />
+    <PuzzlesLink />
+    <TerminologyLink />
+    <DivisibilityLink />
+  </>;
+}
+
 export function ProblemArea({ path }: { path: string }) {
-  const { problems } = useLanguage();
-  return <div className="garden"><Step<ProblemCatalogue> file={problems}>{catalogue =>
-    <Screen path={path} catalogue={catalogue} />}</Step></div>;
+  const { locale, problems, t } = useLanguage();
+  const practice = path === "/practice";
+  const unavailable = t("gardenCatalogueUnavailable");
+  return <div className="garden">
+    {practice && <Practice />}
+    <Step<ProblemCatalogue> file={problems} failureMessage={unavailable}
+      retryFocusId={practice ? "problem-search" : undefined}>{catalogue =>
+        catalogue.locale !== locale ? <p role="alert">{unavailable}</p>
+          : practice ? <Search catalogue={catalogue} /> : <Screen path={path} catalogue={catalogue} />
+      }</Step>
+  </div>;
 }

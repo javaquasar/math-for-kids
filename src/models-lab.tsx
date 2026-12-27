@@ -7,6 +7,7 @@ import { numeralKey, rectangleKey } from "./learning/model-exposure";
 import { startArray, startDigits, useModels, type Picture } from "./models-session";
 import { useStill } from "./navigation";
 import { LabCardLink } from "./lab-card-link";
+
 import { Button } from "./ui";
 import { RectangleBoard } from "./ui/rectangle";
 import "./models.css";
@@ -86,8 +87,8 @@ function Rows({ rect }: { rect: Picture }) {
   </details>;
 }
 
-export function ArraysLab() {
-  const { t, workbook: { models } } = useLanguage();
+export function ArraysLab({ wordsVisible }: { wordsVisible: boolean }) {
+  const { t, locale, workbook: { models } } = useLanguage();
   const { array, setArray, remember } = useModels();
   const { proposal, current, checking, verified, pairs, before, step, compare } = array;
   const { supply, rows, columns } = proposal;
@@ -96,9 +97,10 @@ export function ArraysLab() {
   const changed = supply !== current.supply || rows !== current.rows || (checking && columns !== current.columns);
   const shown = verified ? current : frame(supply, rows, columns);
   const comparing = !!before && (compare ?? !!still);
+  const turnPrompt = !checking && !before && current.exact;
   const turned = before && current.turned !== undefined && before.turned !== current.turned;
   const reason = current.missing ? copy.missing : current.spare ? (checking ? t("labFullWithSpare") : copy.spare)
-    : turned ? copy.same : copy.exact;
+    : turned && wordsVisible ? copy.same : copy.exact;
   useLayoutEffect(() => {
     if (moving || !verified) return;
     const keys = [identity(current)];
@@ -134,7 +136,9 @@ export function ArraysLab() {
         {t(mode ? "labFrameMode" : "labArrangeTiles")}
       </Button>)}
     </div>
-    <p className="division-prompt">{checking ? copy.frame : !before && current.exact ? copy.turn : copy.tryRows}</p>
+    <p className="division-prompt">
+      {checking ? copy.frame : turnPrompt && (locale !== "uk" || wordsVisible) ? copy.turn : copy.tryRows}
+    </p>
     <div className="journey-split division-layout">
       <div>
         <div data-testid="rectangle" data-supply={shown.supply} data-rows={shown.rows} data-columns={shown.columns}
@@ -170,11 +174,11 @@ export function ArraysLab() {
             <strong>{rectangleSummary(current, t)}</strong>
             <p>{reason}</p>
             {!checking && !current.exact && <p>{t("labTurnNeedsAll")}</p>}
-            {current.exact && <p>{t("labFactorRelationship", { rows: current.rows, supply: current.supply })}</p>}
+            {current.exact && wordsVisible && <p>{t("labFactorRelationship", { rows: current.rows, supply: current.supply })}</p>}
           </>}
         </div>
         {pairs && !moving && <div>
-          <strong>{t("labFactorPairs", { n: current.supply })}</strong>
+          {wordsVisible && <strong>{t("labFactorPairs", { n: current.supply })}</strong>}
           <ul className="model-pairs">{factorPairs(current.supply).map(([a, b]) =>
             <li key={a}>{a} × {b}</li>)}</ul>
         </div>}
@@ -233,15 +237,16 @@ function DigitBoard({ view, place, from }: { view: DigitView; place: Place; from
   </div>;
 }
 
-export function DigitsLab() {
-  const { t, workbook: { models } } = useLanguage();
+export function DigitsLab({ wordsVisible }: { wordsVisible: boolean }) {
+  const { t, locale, workbook: { models } } = useLanguage();
   const { number, setNumber, remember } = useModels();
   const { current, place, step, before, compare } = number;
   const { still, moving } = useTransitionView(step, !!before);
   const copy = models.digits;
   const comparing = !!before && (compare ?? !!still);
-  const prompt = current.value === copy.value ? copy.first : current.value === 142 ? copy.next
-    : current.hundreds === 1 && current.ones === 2 ? copy.tryThree : copy.free;
+  const prompt = current.value === copy.value ? "first" : current.value === 142 ? "next"
+    : current.hundreds === 1 && current.ones === 2 ? "tryThree" : "free";
+  const groupWordsVisible = locale === "en" || wordsVisible;
   useLayoutEffect(() => {
     if (moving) return;
     const keys = [numeralKey(current.value)];
@@ -258,11 +263,11 @@ export function DigitsLab() {
   }
 
   return <section className="division-lab" aria-label={t("labDigitsTitle")} data-moving={moving}>
-    <p className="division-prompt">{prompt}</p>
+    <p className="division-prompt">{copy[groupWordsVisible ? prompt : "tryThree"]}</p>
     <div className="journey-split division-layout">
       <div>
         <DigitBoard key={step} view={current} place={place} from={moving ? before : undefined} />
-        <p className="model-rule">{copy.rule}</p>
+        {wordsVisible && <p className="model-rule">{copy.rule}</p>}
         {before && before.ones === current.ones && <p className="division-limits">{copy.same}</p>}
       </div>
       <div className="division-panel">
@@ -281,9 +286,11 @@ export function DigitsLab() {
               tens: t("labTenCount", { count: current.tens }),
               ones: t("labOneCount", { count: current.ones }),
             })}</p>
-            <strong>{t(current.divisible ? "labDivisible" : "labNotDivisible", { n: current.value })}</strong>
-            <p>{t("labSumGroupsLabel", { n: current.sum, groups: groups(current.sumGroups, current.remainder, t) })}</p>
-            <p>{t("labValueGroupsLabel", { n: current.value, groups: groups(current.groups, current.remainder, t) })}</p>
+            {groupWordsVisible && <>
+              <strong>{t(current.divisible ? "labDivisible" : "labNotDivisible", { n: current.value })}</strong>
+              <p>{t("labSumGroupsLabel", { n: current.sum, groups: groups(current.sumGroups, current.remainder, t) })}</p>
+              <p>{t("labValueGroupsLabel", { n: current.value, groups: groups(current.groups, current.remainder, t) })}</p>
+            </>}
           </>}
         </div>
       </div>
@@ -293,7 +300,7 @@ export function DigitsLab() {
         <strong>{t(i ? "labNow" : "labBefore")}</strong>
         <p className="model-number">{view.value}</p>
         <p>{addition(view)}</p>
-        <p>{t("labLeftWhenDivided", { n: view.remainder })}</p>
+        {groupWordsVisible && <p>{t("labLeftWhenDivided", { n: view.remainder })}</p>}
       </div>)}
     </div>}
     <Actions id={copy.card} available={!!before} comparing={comparing}

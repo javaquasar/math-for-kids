@@ -4,6 +4,10 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 ## Delivery status
 
+**W28–W32 reached Pages in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) merged at `eac7ff7`. The [Pages deployment and hosted checks](https://github.com/javaquasar/math-for-kids/actions/runs/52117136660) passed. The [site audit](site-audit.md) and [development plan](site-development-plan.md) identify follow-up work. Each proposal needs a separate implementation request.
+
+**[W33–W36](implementation-roadmap.md#recall-and-recovery) are in local preview.** Use [QA32–QA35](quality-assurance.md#recall-across-activities) for recall, Practice availability and recovery. W37–W43 remain proposals. The current public baseline is W32.
+
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
 **Divisibility workbook.** [PR 28](https://github.com/javaquasar/math-for-kids/pull/28) published the three levels of practice (D1) and explanations for 16 divisors (D2). [PR 29](https://github.com/javaquasar/math-for-kids/pull/29) brought **Combine tests** (D3) and **Build a number** (D4) to Pages at `6f65082`.
@@ -111,15 +115,15 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W27](library-session-review.md) includes an offline adult kit in the repository and a technical rehearsal for two visits. The blank sheets stay outside the deployed client. [QA26](quality-assurance.md#library-observation-checks) covers the blank sheets, case exposure and the two return paths. The [human comparison](library-session-review.md#compare-without-overclaiming) remains open in all three languages. Use a genuine return to separate an independent mathematical start from use of a saved prompt. No learner results have been reported.
 
-[W28](information-architecture.md#factor-and-multiple) is a local preview. It gives the terms Factor and Multiple a shared [visual comparison](interactive-models.md#equal-rows-and-multiples) in the reference and the multiplication guide. [QA27](quality-assurance.md#factor-and-multiple-checks) checks all six layouts, language changes and the effect of looking up a word during recall.
+[W28](information-architecture.md#factor-and-multiple) gives the terms Factor and Multiple a shared [visual comparison](interactive-models.md#equal-rows-and-multiples) in the reference and the multiplication guide. [QA27](quality-assurance.md#factor-and-multiple-checks) checks all six layouts, language changes and the effect of looking up a word during recall.
 
-[W29](problem-practice.md#worked-reasoning) adds an optional walkthrough to M045, M081 and M090 in the local preview. [QA28](quality-assurance.md#worked-reasoning-checks) checks the intermediate reasoning, disclosure order and return to the original problem.
+[W29](problem-practice.md#worked-reasoning) adds an optional walkthrough to M045, M081 and M090. [QA28](quality-assurance.md#worked-reasoning-checks) checks the intermediate reasoning, disclosure order and return to the original problem.
 
-[W30](problem-practice.md#related-examples) adds two practice examples after each of those three solutions in the local preview. [QA29](quality-assurance.md#related-example-checks) checks the six answers, the two new multiplication diagrams and the separation between saved problems and temporary practice.
+[W30](problem-practice.md#related-examples) adds two practice examples after each of those three solutions. [QA29](quality-assurance.md#related-example-checks) checks the six answers, the two new multiplication diagrams and the separation between saved problems and temporary practice.
 
-[W31](problem-practice.md#choosing-a-method) offers two possible starting points and room for a different approach on the same three problems in the local preview. [QA30](quality-assurance.md#method-choice-checks) checks both ways to start and keeps reflection separate from numerical assessment.
+[W31](problem-practice.md#choosing-a-method) offers two possible starting points and room for a different approach on the same three problems. [QA30](quality-assurance.md#method-choice-checks) checks both ways to start and keeps reflection separate from numerical assessment.
 
-[W32](problem-practice.md#mixed-library-sets) adds short sets of four or six library problems to the local preview. [QA31](quality-assurance.md#mixed-library-set-checks) covers all topic combinations, switching languages and resuming a set. [W28–W32](implementation-roadmap.md#visual-reference-and-practice) are available locally. Publication and the [two-visit observations](library-session-review.md#evidence-register) remain separate steps.
+[W32](problem-practice.md#mixed-library-sets) adds short sets of four or six library problems. [QA31](quality-assurance.md#mixed-library-set-checks) covers all topic combinations, switching languages and resuming a set. The [two-visit observations](library-session-review.md#evidence-register) remain open.
 
 ## Design backlog
 
@@ -356,4 +360,5 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
+| [After W32](site-development-plan.md) | Review proposed W33–W43 individually. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

@@ -37,6 +37,40 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA29 | [Try another example](#related-example-checks) after a library solution. | Each example has its own givens, response and explanation. | Check all six answers, both diagrams, localization, disclosure and draft isolation. |
 | QA30 | [Choose a way to start](#method-choice-checks) on three library problems. | Both suggestions and an original idea are welcome. | Check each argument, reflection, disclosure, focus and separation from the numerical answer. |
 | QA31 | [Mix library topics](#mixed-library-set-checks) and revisit a problem. | Both passes cover every chosen topic, and a returning learner can find the same work. | Check rotation, recovery, navigation, figures, language and separation from review. |
+| QA32 | [Follow a protected term across activities](#recall-across-activities) in each edition. | A real disclosure counts once. Hidden material never consumes a chance to recall. | W33 paired cases, accessible text, cue history and next dates. |
+| QA33 | [Interrupt the Garden catalogue](#practice-during-an-outage). | Practice keeps its independent destinations. A successful retry restores the affected section. | W34 request isolation, locale switch, navigation and filters. |
+| QA34 | [Edit a library answer in two tabs](#competing-drafts). | A rejected edit remains distinct from the confirmed answer. Reapplication needs a fresh check and explicit consent. | W35 field comparisons, pending writes, retries and final stored profile. |
+| QA35 | [Return to an older tab](#return-across-releases) after a deployment. | Only a verified version change can offer an update. Recovery preserves saved work and content integrity. | W36 two builds, revision marker, cache, failure and recovery traces. |
+
+## Recall across activities
+
+Reproduce [the two disclosure paths and their controls](site-audit.md#a1--a-disclosed-word-can-earn-independent-credit) in separate clean profiles. Identify the **first** visible or spoken disclosure for the chosen edition. The M036 question and hint can supply different words. Compare the library with the glossary on C06 and C11. Include C15, a term in the question itself, a list preview, a closed panel, a reopened hint and a language switch with a draft. Inspect both text and the accessibility tree.
+
+| Starting point | Action | Required result |
+| --- | --- | --- |
+| Unfinished fresh term case | Leave a partial response. Request a disclosure, then cancel. | Preserve the draft, focus and independent eligibility. No word in the warning or preview. |
+| Same start in another profile | Deliberately show the protected word. Return, reload and check the correct answer once. | One assisted result. No independent increment. Next review on the following local day. |
+| No unfinished case | See a protected word and directly open its recall card. | Offer guided work or return. No attempt, changed date or round slot from the guided visit. |
+| Active cue | Complete two eligible distinct skills in this language or cross the local day boundary. | A fresh case can become eligible. The disclosed case stays assisted. Work in a different language does not consume the gap. |
+| Negative control | Load bytes, fail to load, hide a later phase or rerender the same view. | No new disclosure. An unrelated term and other languages preserve their history. |
+
+Race a library reveal against a save in another tab. Preserve the winning edit and replay only an unconfirmed word presentation with its original event ID, case and edition. A visible clue still makes the unfinished response assisted. No duplicate cue or submission may result. Repeat with a narrow viewport and keyboard. A warning must never supply its own answer. A release must retain the [guide and arithmetic checks](#arithmetic-terminology-checks) and QA27–QA31.
+
+## Practice during an outage
+
+Fail only the active Garden catalogue on a local package. Try first confirmation into Practice, return from Home and a switch to each edition. Keep the four independent activities available where installed. Tab to their links and use a touch entry and Back. Confirm the failure message identifies Garden. Retry while the failure persists, restore the resource, retry again and verify the saved filter and focus. Recheck Challenges, collection entries and a missing required figure. No incomplete case may submit. Repeat on a separate package without the library.
+
+## Competing drafts
+
+Open M045 in two tabs in the same disposable profile. From the same initial draft, save 17 in A and type 28 in stale B. Distinguish both values and explain which is saved. Discard must keep 17. A new deliberate edit can replace it. Confirm the value after reload in both tabs. Check that the library adds no activity to assessed history.
+
+In another run change an unrelated field in A. When B offers recovery, change the target again before accepting. A fresh comparison must protect the latest value and preserve other fields. Exercise zero, blank, more than one keystroke, changed edition, completed case, pending submission, failed save and retry. A rejected edit stays in the affected tab’s memory. Retest [Full groups](data-model.md#full-groups-recovery).
+
+## Return across releases
+
+On loopback, serve two packages under the project prefix with distinct build markers and a changed lesson or library resource. Open A and confirm work. Switch the server to B without closing the tab. Compare an already verified step with a first request for changed bytes. Verify that only an explicit update from a safe state can reopen the site. Check the original destination, edition, confirmed draft, help and evidence after the update. Never create a live failure.
+
+Repeat with an unchanged marker, missing or malformed marker, an ordinary 503, a stale response after navigation, an interrupted save and a rejected edit. Mismatched content stays hidden. A failed probe must leave retry usable. No automatic reload, cleared profile, duplicate delivery or switch to another language is permitted.
 
 ## Workbook preview
 

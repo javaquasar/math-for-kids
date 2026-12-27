@@ -174,7 +174,7 @@ for (const duringCard of [false, true]) {
     } else {
       await page.goto("learn/sharing/another-round/");
     }
-    await page.getByText("The remainder rule", { exact: true }).click();
+    await page.locator("#sharing-rule-summary").click();
     await expect(page.locator("details")).toHaveAttribute("open", "");
     await page.getByRole("link", { name: "Explain when to stop" }).click();
     if (duringCard) await expect(page.getByRole("radio", { name: wrongA })).toBeChecked();

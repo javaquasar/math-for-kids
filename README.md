@@ -1,8 +1,8 @@
 # Math for Kids
 
-Math for Kids is a learning site in development for children roughly 8–12 years old. Learners will explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
+Math for Kids is a learning site in development for children roughly 8–12 years old. Learners explore a mathematical idea through a picture, try it with an interactive model, and practise recalling and applying it. They choose Ukrainian, Russian or English. Each lesson, glossary entry and review stays in that one language.
 
-The first pilot will cover **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
+The current pilot covers **Divisibility and remainders**. Children learn a term from a picture and a definition, then recall it in the same language. Each language has its own term reviews. A missed word leaves mathematical progress unchanged.
 
 ## Start here
 
@@ -33,6 +33,8 @@ W13 adds [My progress](docs/progress-and-motivation.md#my-progress) at `/progres
 Use the [implementation readiness review](docs/implementation-readiness.md) for the first lesson, outstanding decisions and audit outcomes. The [four project agents](docs/implementation-agents.md) cover architecture, development, verification and independent review.
 
 ## Delivery status
+
+**W28–W32 shipped together in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) published the [visual comparison](https://javaquasar.github.io/math-for-kids/reference/term/factor/) and [library activities](https://javaquasar.github.io/math-for-kids/practice/library/) at `eac7ff7`. See the [site audit](docs/site-audit.md) and [proposed development plan](docs/site-development-plan.md).
 
 **D1 and D2 reached Pages** through [PR 28](https://github.com/javaquasar/math-for-kids/pull/28). Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. Explore a rule, predict the result on another number and return to your exercise.
 
@@ -68,7 +70,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Visual arithmetic guides](docs/information-architecture.md#visual-arithmetic-guides).** From Learn or Terms and rules, open `/reference/divisibility/` to compare divisibility tests and try a number. Open `/reference/operations/` to see what each number is called in addition, subtraction, multiplication and division. Compare equal groups with and without leftovers. Both pages follow your selected language.
 
-**[Factor and multiple](docs/information-architecture.md#factor-and-multiple) · Local preview.** In Terms and rules, open Factor or Multiple. You can also choose Multiplication in the operations guide. Try 27 tiles in rows of two. Predict what will happen if you keep all 27 tiles and change the row size to three. Which number is the factor? Which is the multiple?
+**[Factor and multiple](docs/information-architecture.md#factor-and-multiple).** In Terms and rules, open Factor or Multiple. You can also choose Multiplication in the operations guide. Try 27 tiles in rows of two. Predict what will happen if you keep all 27 tiles and change the row size to three. Which number is the factor? Which is the multiple?
 
 **[Arithmetic terminology](docs/information-architecture.md#arithmetic-terminology).** Open `/practice/terminology/` from Practice or the guide to arithmetic operations. Type the name of the marked number, or pick the number that matches a name. Try one operation or mix all four. Each language keeps its own practice draft.
 
@@ -88,13 +90,13 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 
-**[Mix library topics](docs/problem-practice.md#mixed-library-sets) · Local preview.** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
+**[Mix library topics](docs/problem-practice.md#mixed-library-sets).** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
 
-**[Choose a first step](docs/problem-practice.md#choosing-a-method) · Local preview.** In the problem library, open M045, M081 or M090 before viewing the solution. Compare two ways to start or choose your own. Explain your choice aloud or on paper, then return to your answer. You can change your mind.
+**[Choose a first step](docs/problem-practice.md#choosing-a-method).** In the problem library, open M045, M081 or M090 before viewing the solution. Compare two ways to start or choose your own. Explain your choice aloud or on paper, then return to your answer. You can change your mind.
 
-**[Work through a solution](docs/problem-practice.md#worked-reasoning) · Local preview.** In the problem library, search for M045, M081 or M090. Try the first question on paper before opening its explanation. For example, on M090, how many times can you divide 25 by 5? Use that observation to check your count for the whole product.
+**[Work through a solution](docs/problem-practice.md#worked-reasoning).** In the problem library, search for M045, M081 or M090. Try the first question on paper before opening its explanation. For example, on M090, how many times can you divide 25 by 5? Use that observation to check your count for the whole product.
 
-**[Try a related example](docs/problem-practice.md#related-examples) · Local preview.** Find M045, M081 or M090 in the problem library. After solving it or opening its solution, choose one of two new examples. Try the other one before comparing the explanations. Both examples keep your work while you switch between them during the same visit.
+**[Try a related example](docs/problem-practice.md#related-examples).** Find M045, M081 or M090 in the problem library. After solving it or opening its solution, choose one of two new examples. Try the other one before comparing the explanations. Both examples keep your work while you switch between them during the same visit.
 
 **Check your work.** In the [problem library](docs/problem-practice.md#checking-your-work), list the tickets you found in M020, try a bead count in M067 or build an expression in M054. Each problem still accepts its original short answer if you prefer to work on paper.
 

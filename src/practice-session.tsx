@@ -2,11 +2,11 @@ import { canUpgradePractice, practiceRevision } from "./learning/practice-revisi
 import { useLearner, useProgress, useSaved, readSlice, writeSlice } from "./learner";
 import { currentDelivery, hintTerms, nextPracticeCase, practiceEntry, reviewCase, type PracticeDelivery } from "./review-catalog";
 import { setPlace, submission, type Profile, type Submission } from "./storage/learner";
-import { isRecent, recordCue, recordExposure, studyClock, repeatReview } from "./learning/review";
+import { hasCueEvent, isRecent, recordCue, recordExposure, studyClock, repeatReview, type ReviewCase } from "./learning/review";
 import { useLanguage } from "./language";
 import type { Locale } from "./content/publication";
 import { move, type Move, type Work } from "./division-session";
-import { createContext, useContext, useLayoutEffect, useMemo, useCallback, type Dispatch, type SetStateAction, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useCallback, useRef, type Dispatch, type SetStateAction, type ReactNode } from "react";
 import type { Workbook } from "./content/publication";
 import type { Prompt, Solution } from "./content/inventory-schema";
 import { emptyDraft, grade, type Attempt, type Draft } from "./learning/practice";
@@ -44,7 +44,7 @@ export const initialRun: Run = {
 };
 type Action =
   | { type: "start"; freshEntry?: boolean; supported?: boolean }
-  | { type: "choose" | "hide" | "retry" | "next" | "replay" | "consult" | "lookup" }
+  | { type: "choose" | "hide" | "retry" | "next" | "replay" | "consult" }
   | { type: "mark"; position?: number }
   | { type: "work"; initial: Work; change: Move | { type: "reset" } }
   | { type: "edit"; field: keyof Draft; value: string }
@@ -57,7 +57,7 @@ function reduceRun(run: Run, card: CardInfo, action: Action, nextIndex?: number)
   switch (action.type) {
     case "choose": return run;
     case "start": return action.supported && !run.guided ? { ...run, guided: true } : run;
-    case "lookup": return run.lookedUp ? run : { ...run, helped: true, lookedUp: true };
+
     case "consult": return run.phase === "explanation" || run.helped ? run : { ...run, helped: true };
     case "mark": {
       if (run.phase !== "prompt" || !["C10", "C12"].includes(card.id)) return run;
@@ -178,10 +178,37 @@ function reducer(book: Book, { card, index, action }: Event, nextIndex?: number)
     current: { ...book.current, [id]: updated } };
 }
 
+type WordPresentation = {
+  term: string; locale: Locale; clock: ReturnType<typeof studyClock>; eventId: string;
+  draft?: { key: string; card: CardInfo; item: ReviewCase };
+};
+
+function rememberPresentedWord(profile: Profile, presentation: WordPresentation): Profile {
+  const review = recordCue(profile.review, presentation);
+  if (review === profile.review) return profile;
+  const { draft, clock } = presentation;
+  const recorded = { ...profile, review };
+  if (!draft) return recorded;
+  const { key, card, item } = draft;
+  const book = readSlice(profile, "practice", initialBook);
+  const cached = book.drafts[key];
+  if (!cached) return recorded;
+  const run = compatible({ current: {}, drafts: { [key]: cached } }, [card]).drafts[key];
+  // Another tab may have checked this case or selected a different case. Only the exact
+  // unfinished response that existed when the word appeared may receive help.
+  if (!run || run.revision !== item.revision || run.identity !== item.equivalenceId || run.check !== item.checkId ||
+      run.phase === "explanation" || run.lookedUp) return recorded;
+  const helped = { ...run, helped: true, lookedUp: true };
+  return writeSlice({
+    ...profile,
+    review: recordExposure(review, { case: item, clock, helped: true }),
+  }, "practice", { ...book, drafts: { ...book.drafts, [key]: helped } });
+}
+
 type Filters = Record<string, { topic: string; kind: string; search: string }>;
 const Practice = createContext<{
   runs: State; dispatch: Dispatch<Event>; filters: Filters; setFilters: Dispatch<SetStateAction<Filters>>;
-  cue: (id: string) => void; recent: (id: string) => boolean;
+  presentWords: (ids: readonly string[]) => void; recent: (id: string) => boolean;
 } | null>(null);
 export function PracticeSession({ children }: { children: ReactNode }) {
   const { locale, cases, workbook } = useLanguage();
@@ -190,9 +217,33 @@ export function PracticeSession({ children }: { children: ReactNode }) {
   const stored = readSlice(profile, "practice", initialBook);
   const book = useMemo(() => compatible(stored, workbook.inventory.cards), [stored, workbook]);
   const [filters, setFilters] = useSaved<Filters>("filters", {});
-  const cue = useCallback((term: string) => {
-    agent.edit(old => ({ ...old, review: recordCue(old.review, { term, locale, clock: studyClock(), eventId: crypto.randomUUID() }) }));
-  }, [agent, locale]);
+  const presentations = useRef<WordPresentation[]>([]);
+  const savePresentations = useCallback(() => {
+    const { confirmedProfile, status } = agent.read();
+    presentations.current = presentations.current.filter(({ term, locale, eventId }) =>
+      !hasCueEvent(confirmedProfile.review, term, locale, eventId));
+    if (!presentations.current.length || !["ready", "saving", "stale"].includes(status)) return;
+    agent.edit(old => presentations.current.reduce(rememberPresentedWord, old));
+  }, [agent]);
+  useLayoutEffect(() => agent.subscribe(() => {
+    const { status } = agent.read();
+    if (status === "ready" || status === "stale") savePresentations();
+  }), [agent, savePresentations]);
+  const presentWords = useCallback((ids: readonly string[]) => {
+    const { profile } = agent.read();
+    const current = compatible(readSlice(profile, "practice", initialBook), workbook.inventory.cards);
+    const clock = studyClock();
+    for (const term of ids) {
+      const card = workbook.inventory.cards.find(card => card.id === term);
+      const index = current.current[term]?.index;
+      const key = [locale, term, index].join("/");
+      const run = current.drafts[key];
+      const draft = card && index !== undefined && run && run.phase !== "explanation" && !run.lookedUp
+        ? { key, card, item: reviewCase(card, index, workbook) } : undefined;
+      presentations.current.push({ term, locale, clock, eventId: crypto.randomUUID(), draft });
+    }
+    savePresentations();
+  }, [agent, locale, savePresentations, workbook]);
   const recent = (id: string) => isRecent(profile.review, id, locale, studyClock());
   const dispatch = useCallback((event: Event) => {
     const { card, action, index } = event;
@@ -239,7 +290,7 @@ export function PracticeSession({ children }: { children: ReactNode }) {
         review = recordExposure(review, { case: item, clock, helped: saved.helped, exposed });
       }
       const updated = writeSlice({ ...old, review }, "practice", value);
-      if (action.type === "consult" || action.type === "lookup" || action.type === "replay") return updated;
+      if (action.type === "consult" || action.type === "replay") return updated;
       if (saved.phase !== "prompt") return setPlace(updated, card.locale);
       if (entered && index === saved.index && old.places[card.locale]?.path === card.path) return updated;
       return setPlace(updated, card.locale, { path: card.path });
@@ -250,7 +301,7 @@ export function PracticeSession({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     for (const [id, run] of Object.entries(runs)) cases.set(id, run.index);
   }, [cases, runs]);
-  return <Practice.Provider value={{ runs, dispatch, filters, setFilters, cue, recent }}>{children}</Practice.Provider>;
+  return <Practice.Provider value={{ runs, dispatch, filters, setFilters, presentWords, recent }}>{children}</Practice.Provider>;
 }
 
 export function choosePractice(old: Profile, card: CardInfo, index: number) {

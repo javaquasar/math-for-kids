@@ -25,6 +25,11 @@ const rows = {
   gardenNext: ["Next problem", "Наступна задача", "Следующая задача"],
   gardenProgress: ["Tried · {{done}}   Still to try · {{left}}", "Уже спробували · {{done}}   Ще задач · {{left}}", "Уже попробовали · {{done}}   Осталось · {{left}}"],
   gardenPosition: ["Problem {{n}} of {{total}}", "Задача {{n}} з {{total}}", "Задача {{n}} из {{total}}"],
+  gardenCatalogueUnavailable: [
+    "Garden club can’t open right now. You can try loading it again.",
+    "«Садовий клуб» поки не відкривається. Спробуй завантажити його ще раз.",
+    "«Садовый клуб» пока не открывается. Попробуй загрузить его ещё раз.",
+  ],
   gardenUnavailable: ["This problem can’t open right now.", "Цю задачу поки не можна відкрити.", "Сейчас эту задачу открыть не удалось."],
   gardenUpdated: ["This example has changed. Start the new version here.", "Приклад змінився. Почни нову версію тут.", "Пример изменился. Начни новую версию здесь."],
   gardenNumber: ["Find a number", "Знайди число", "Найди число"],

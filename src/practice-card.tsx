@@ -1,8 +1,8 @@
 import { LastDigitComparison } from "./more-practice";
 import { useLearner, useProfileRefresh, useProgress } from "./learner";
-import { hintTerms, nextPracticeCase, practiceCase, practiceEntry, reviewCase, usesFreshPracticeOrder } from "./review-catalog";
+import { explanationTerms, hintTerms, nextPracticeCase, practiceCase, practiceEntry, reviewCase, usesFreshPracticeOrder } from "./review-catalog";
 import { useLanguage } from "./language";
-import { WordLookup } from "./reference";
+import { ReferenceGuideWords, WordLookup, useWordConfirmation } from "./reference";
 import { useLocation } from "react-router";
 import { DivisionEquation } from "./division-lab";
 import { DivisionBoard, ManualControls } from "./ui/division-board";
@@ -37,9 +37,14 @@ export function PracticeCard({ card, lesson }: Props) {
   const repair = run?.phase === "explanation" && !run.replay &&
     (!Array.isArray(saved?.scenes) || !matchesWorkedScenes(item.equivalenceId, saved.scenes));
   return <Step<Prompt> file={item.prompt}>{prompt => {
-    const question = (verified?: Solution) =>
-      <Question key={item.equivalenceId} start={index} freshEntry={freshEntry}
-        card={card} lesson={lesson} prompt={prompt} verified={verified} />;
+    const question = (verified?: Solution) => {
+      const shown = run?.phase === "explanation" && !run.replay && (verified ?? saved);
+      const words = shown ? explanationTerms(card, index)
+        : !run || run.phase === "prompt" ? reviewCase(card, index, workbook).suppliesTerms ?? [] : [];
+      return <ReferenceGuideWords key={item.equivalenceId} ids={words.join(" ")} focusWarning>
+        <Question start={index} freshEntry={freshEntry} card={card} lesson={lesson} prompt={prompt} verified={verified} />
+      </ReferenceGuideWords>;
+    };
     return repair ? <Step<Solution> file={item.solution}>{question}</Step> : question();
   }}</Step>;
 }
@@ -84,7 +89,7 @@ function showSharingWithAnswer(field: HTMLInputElement, question: HTMLElement | 
 }
 
 function Question({ card, lesson, prompt, start, freshEntry, verified }: Props & { verified?: Solution; prompt: Prompt; start: number; freshEntry: boolean }) {
-  const { runs, dispatch, cue, recent } = usePractice();
+  const { runs, dispatch, recent } = usePractice();
   const learner = useLearner();
   const { profile } = useProgress();
   const { round, events } = profile.review;
@@ -113,13 +118,14 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
       return review === old.review ? old : { ...old, review };
     });
   }, [learner, card, index, workbook, result, revealed, partialFeedback, sharedFeedback]);
-  useLayoutEffect(() => {
-    if (result && mode === "term") cue(card.id);
-    if (result && card.locale !== "en" && ((card.id === "C13" && index === 1) || (card.id === "C14" && index === 0))) cue("C15");
-  }, [result, mode, cue, card.id, index, card.locale]);
+
   const [issue, setIssue] = useState<ReturnType<typeof validateDraft>>(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<"hint" | "load" | null>(null);
+  const [clueApproval, setClueApproval] = useState("");
+  const { confirm, dialog } = useWordConfirmation();
+  const clueWords = hintTerms(card, index).join(" ");
+  const clueKey = card.locale + "/" + item.equivalenceId;
   const pending = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const previous = useRef<string | null>(null);
@@ -129,9 +135,8 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
 
   useLayoutEffect(() => {
     dispatch({ card, index, action: { type: "start", freshEntry } });
-    for (const term of reviewCase(card, index, workbook).suppliesTerms ?? []) cue(term);
     return () => pending.current?.abort();
-  }, [card, index, dispatch, cue, workbook, freshEntry]);
+  }, [card, index, dispatch, freshEntry]);
 
   useLayoutEffect(() => {
     if (previous.current !== phase) {
@@ -179,9 +184,11 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
       if (kind === "hint") {
         const clue = run.clue ?? await readStep<string>(item.clue, signal);
         if (signal.aborted) return;
-        for (const term of hintTerms(card, index)) cue(term);
-        focus.current = "hint";
-        dispatch({ ...event, action: { type: "hint", clue } });
+        confirm(clueWords, () => {
+          focus.current = "hint";
+          setClueApproval(clueKey);
+          dispatch({ ...event, action: { type: "hint", clue } });
+        }, document.getElementById("hint"));
       } else {
         const answer = await readStep<Solution>(item.solution, signal);
         if (signal.aborted) return;
@@ -209,7 +216,14 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
     }
   }
 
+  function hideClue() {
+    setClueApproval("");
+    dispatch({ ...event, action: { type: "hide" } });
+    document.getElementById("hint")?.focus();
+  }
+
   function retry() {
+    setClueApproval("");
     setIssue(null);
     setFailure(null);
     dispatch({ ...event, action: { type: "retry" } });
@@ -232,7 +246,10 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
   const work = run.work ?? initial;
   const Layout = initial ? "section" : "div";
   const solvedBoard = initial && result ? distribute(initial.board.total, initial.board.plates) : null;
-  const mainTitle = miss ? t("Not quite yet") : result ? t(titles[outcome ?? "miss"]) : prompt.question;
+  // C01 and C08 name a protected word in the heading. The other recognition cues are in hidden choices.
+  const neutralReplay = replay && (card.id === "C01" || card.id === "C08");
+  const mainTitle = miss ? t("Not quite yet") : neutralReplay ? t("Look closely")
+    : result ? t(titles[outcome ?? "miss"]) : prompt.question;
   const shared = { disabled: busy, "aria-describedby": description };
   const choiceId = (id: string) => prompt.choices[0]?.id === id ? "choice" : "option-" + id;
   const returnId = mode === "choice" && draft.choice ? choiceId(draft.choice) : first;
@@ -331,7 +348,7 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
             {miss ? <Button disabled={busy} onClick={retry}>{t("Try again")}</Button> :
               <Button id="check" disabled={busy || failure === "load"} onClick={() => request("check")}>{t("Check")}</Button>}
             <Button variant="secondary" id="hint" disabled={busy} aria-expanded={clueOpen}
-              onClick={() => clueOpen ? dispatch({ ...event, action: { type: "hide" } }) : request("hint")}>
+              onClick={clueOpen ? hideClue : () => request("hint")}>
               {t(clueOpen ? "Hide hint" : "Get a hint")}
             </Button>
             {(miss || clueOpen) && <Button variant="quiet" id="reveal" disabled={busy || failure === "load"}
@@ -350,12 +367,14 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
             <p>{t("This step couldn’t load. Your work is still here.")}</p>
             <Button id="retry-file" variant="secondary" onClick={() => request(failure)}>{t("Try loading again")}</Button>
           </div>}
-          {clueOpen && <Feedback tone="clue">
-            <p id="clue" aria-live="polite">{run.clue}</p>
-            <PageLink to={lesson.path} id="help" className="journey-back" returnFocusId={miss ? "hint" : returnId}>
-              {t("See the lesson")}
-            </PageLink>
-          </Feedback>}
+          {clueOpen && <ReferenceGuideWords ids={clueWords} inline approved={clueApproval === clueKey} cancel={hideClue}>
+            <Feedback tone="clue">
+              <p id="clue" aria-live="polite">{run.clue}</p>
+              <PageLink to={lesson.path} id="help" className="journey-back" returnFocusId={miss ? "hint" : returnId}>
+                {t("See the lesson")}
+              </PageLink>
+            </Feedback>
+          </ReferenceGuideWords>}
           {initial && work && !miss && <details className="division-work-tools">
             <summary id="sharing-work-tools" className="wb-button">{t("labMoveOranges")}</summary>
             <div className="division-work">
@@ -370,5 +389,6 @@ function Question({ card, lesson, prompt, start, freshEntry, verified }: Props &
       </div>
     </Layout>
     {result && card.id === "C14" && <LastDigitComparison />}
+    {dialog}
   </>;
 }

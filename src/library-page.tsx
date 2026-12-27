@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem, type LibraryTopic } from "./content/library";
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
+import { libraryQuestionPreview } from "./content/library-recall-words";
 import { libraryCreativeWords } from "./content/library-creative-copy";
 import { libraryMixedWords } from "./content/library-mixed-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
@@ -111,10 +112,12 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
   </div>;
 }
 
-function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
-  item: LibraryProblem; copy: LibraryCopy; modelCopy: LibraryModelCopy; open: () => void; trailPrompt?: string;
+function ResultCard({ item, copy, modelCopy, locale, open, trailPrompt }: {
+  item: LibraryProblem; copy: LibraryCopy; modelCopy: LibraryModelCopy; locale: Locale;
+  open: () => void; trailPrompt?: string;
 }) {
   const id = (trailPrompt === undefined ? "library-item-" : "library-path-step-") + item.id;
+  const preview = trailPrompt ?? libraryQuestionPreview(item.id, locale, item.question);
   return <li>
     <button className="library-result" id={id} type="button" onClick={open}>
       <span className="library-topic-mark" aria-hidden="true">{topicMarks[item.topic]}</span>
@@ -125,7 +128,7 @@ function ResultCard({ item, copy, modelCopy, open, trailPrompt }: {
           {isInteractiveLibraryProblem(item) && <span className="library-interactive-badge">{modelCopy.interactive}</span>}
           {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
         </span>
-        <span className="library-preview">{trailPrompt ?? item.question}</span>
+        {preview && <span className="library-preview">{preview}</span>}
       </span>
       <span className="library-arrow" aria-hidden="true">→</span>
     </button>
@@ -167,7 +170,7 @@ function TrailChooser({ trails, active, locale, words, copy, modelCopy, problems
       <ol id="library-path-steps">
         {active.steps.map(step => {
           const item = problems.get(step.id);
-          return item && <ResultCard key={step.id} item={item} copy={copy} modelCopy={modelCopy} trailPrompt={step.prompt}
+          return item && <ResultCard key={step.id} item={item} copy={copy} modelCopy={modelCopy} locale={locale} trailPrompt={step.prompt}
             open={() => open(step.id)} />;
         })}
       </ol>
@@ -310,6 +313,11 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       setComparisonSource(null);
       setPosition(null);
     }
+    function backToTrail() {
+      if (!trail || !trailStep) return;
+      pending.current = "library-path-step-" + trailStep.id;
+      setTrailPlace({ trailId: trail.id, stepId: null });
+    }
     function backFromComparison() {
       pending.current = "library-related-open";
       setComparisonSource(null);
@@ -324,10 +332,9 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     return <div className="library-case-shell">
       {trail && trailStep ? <>
         <div className="library-path-returns">
-          <Button id="library-path-back" variant="quiet" onClick={() => {
-            pending.current = "library-path-step-" + trailStep.id;
-            setTrailPlace({ trailId: trail.id, stepId: null });
-          }}><span aria-hidden="true">←</span> {words.backToTrail}</Button>
+          <Button id="library-path-back" variant="quiet" onClick={backToTrail}>
+            <span aria-hidden="true">←</span> {words.backToTrail}
+          </Button>
           <Button id="library-path-catalogue" variant="quiet" onClick={backToCatalogue}>{words.backToCatalogue}</Button>
         </div>
         <div id="library-path-context" className="library-path-context">
@@ -340,6 +347,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       </div> : listReturn}
       <article className="library-case" aria-labelledby="library-question">
         <LibraryCase key={current.id + "/" + locale} item={current} copy={copy} locale={locale}
+          leave={trailStep ? backToTrail : source ? backFromComparison : backToList}
           contextId={trailStep ? "library-path-context" : undefined} />
         {related && <LibraryRelatedCaseView related={related} locale={locale} comparing={Boolean(source)}
           onClick={source ? backFromComparison : () => openComparison(current.id)}
@@ -407,7 +415,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     <p className="library-count" role="status">{results.length ? <>{copy.results} <strong>{results.length}</strong></> : copy.noResults}</p>
     {results.length > 0 && <ul className="library-results">
       {results.slice(start, start + pageSize).map(item =>
-        <ResultCard key={item.id} item={item} copy={copy} modelCopy={modelCopy} open={() => show(item.id)} />)}
+        <ResultCard key={item.id} item={item} copy={copy} modelCopy={modelCopy} locale={locale} open={() => show(item.id)} />)}
     </ul>}
     {pages > 1 && <div className="library-pager">
       <Button variant="secondary" disabled={shown === 0} onClick={() => {

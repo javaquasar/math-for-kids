@@ -118,6 +118,14 @@ for (const [locale, shortcut, word, feedback] of [
       }
       await page.locator("#" + shortcut + "-shortcut").click();
       await expect(page.locator(".lesson-notes")).toBeVisible();
+      if (draft) {
+        const show = locale === "en" ? "Show the word" : locale === "uk" ? "Показати слово" : "Показать слово";
+        const guarded = page.getByRole("button", { name: show, exact: true });
+        await expect(guarded).toBeVisible();
+        expect((await page.getByRole("main").ariaSnapshot()).toLocaleLowerCase(locale)).not.toContain(word);
+        await guarded.click();
+        await expect.poll(async () => (await page.getByRole("main").ariaSnapshot()).toLocaleLowerCase(locale)).toContain(word);
+      }
       await page.locator("#review").click();
       await page.locator("#open-C06").click();
       await expect(field).toHaveValue(draft ? word.slice(0, 3) : "");

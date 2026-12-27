@@ -184,7 +184,7 @@ W16 leaves the optional library boundary, the 15 assessed skills and the review 
 
 ## Visual reference and practice
 
-W28–W32 are local previews. The [W27 evidence register](library-session-review.md#evidence-register) keeps questions about independent work open.
+W28–W32 shipped together in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0) through [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) at `eac7ff7`. The [W27 evidence register](library-session-review.md#evidence-register) keeps questions about independent work open.
 
 | Item | Focus | Learner action | Verification |
 | --- | --- | --- | --- |
@@ -193,6 +193,21 @@ W28–W32 are local previews. The [W27 evidence register](library-session-review
 | W30 | [Related examples](problem-practice.md#related-examples) | Try the method on two new examples after solving M045, M081 or M090 or opening its solution. | [QA29](quality-assurance.md#related-example-checks) checks valid ranges, independent answers, diagram ownership, language equivalence and temporary drafts. |
 | W31 | [Choosing a method](problem-practice.md#choosing-a-method) | Compare two possible first steps, choose one or suggest another and explain why it might help. | [QA30](quality-assurance.md#method-choice-checks) checks the arguments, independent disclosures, language and separation from answer checking. |
 | W32 | [Mixed library sets](problem-practice.md#mixed-library-sets) | Choose two or three topics, try two problems from each and revisit any example. | [QA31](quality-assurance.md#mixed-library-set-checks) checks coverage, rotation, language, return after a break and separation from graded review. |
+
+## After W32
+
+The [site audit](site-audit.md) records the release evidence and open questions. The [proposed sequence](site-development-plan.md) starts with W33, protecting recall across activities. Each item lists its prerequisites and acceptance checks. Pilot sign-off remains open.
+
+### Recall and recovery
+
+The owner selected W33–W36 for local implementation. W37–W43 remain proposals. The [site audit](site-audit.md) describes the published baseline. Keep the tests below separate from release verification and from learner observations.
+
+| Item | Scope | Acceptance |
+| --- | --- | --- |
+| W33 | Protect [term recall](architecture.md#term-practice) across activities. A real disclosure in the active language changes the help status of an unfinished card. | [QA32](quality-assurance.md#recall-across-activities) covers both disclosure and neutral paths, with and without a draft. |
+| W34 | Keep Practice destinations available when the Garden catalogue cannot load. | [QA33](quality-assurance.md#practice-during-an-outage) covers first entry, return, switching and retry. |
+| W35 | [Recover a numeric library edit](data-model.md#problem-library-drafts) rejected after another tab saved. | [QA34](quality-assurance.md#competing-drafts) checks the confirmed field, rejected edit and deliberate recovery. |
+| W36 | [Recover an older tab](deployment.md#an-open-tab-during-a-release) after publication, subject to W35 and confirmed writes. | [QA35](quality-assurance.md#return-across-releases) compares two packages with transient and persistent faults. |
 
 ## Handoff record
 

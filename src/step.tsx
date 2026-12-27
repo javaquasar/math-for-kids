@@ -1,39 +1,57 @@
 import { useLanguage } from "./language";
-import { useEffect, useState, type ReactNode } from "react";
-import { readStep, type Resource } from "./content/read-step";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { cachedStep, readStep, type Resource } from "./content/read-step";
 import { Button } from "./ui";
 
-export async function prepareStep<T>(file: Resource, signal: AbortSignal) {
-  const value = await readStep<T>(file, signal);
-  if (!signal.aborted) verified.set(file.sha256, value);
-  return value;
+export { readStep as prepareStep } from "./content/read-step";
+
+type StepProps<T> = {
+  file: Resource;
+  children: (value: T) => ReactNode;
+  failureMessage?: string;
+  retryFocusId?: string;
+};
+
+export function Step<T>(props: StepProps<T>) {
+  return <Load key={props.file.sha256} {...props} />;
 }
 
-// Cache verified, immutable teaching content only. A return can restore focus synchronously.
-const verified = new Map<string, unknown>();
-export function Step<T>({ file, children }: { file: Resource; children: (value: T) => ReactNode }) {
-  return <Load key={file.sha256} file={file}>{children}</Load>;
-}
-
-function Load<T>({ file, children }: { file: Resource; children: (value: T) => ReactNode }) {
+function Load<T>({ file, children, failureMessage, retryFocusId }: StepProps<T>) {
   const { t } = useLanguage();
-  const [payload, setPayload] = useState(() => verified.get(file.sha256) as T | undefined);
-  const [failed, setFailed] = useState(false);
+  const [payload, setPayload] = useState(() => cachedStep<T>(file));
+  const [attempt, setAttempt] = useState(0);
+  const [failure, setFailure] = useState<number>();
+  const retry = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+
   useEffect(() => {
-    if (failed || payload !== undefined) return;
+    if (payload !== undefined) return;
     const controller = new AbortController();
     readStep<T>(file, controller.signal).then(result => {
       if (controller.signal.aborted) return;
-      verified.set(file.sha256, result);
+      restoreFocus.current = retry.current !== null && document.activeElement === retry.current;
       setPayload(result);
-    }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    }).catch(() => { if (!controller.signal.aborted) setFailure(attempt); });
     return () => controller.abort();
-  }, [file, failed, payload]);
+  }, [file, attempt, payload]);
 
-  if (failed) return <div className="picture-error" role="alert">
-    <p>{t("This step couldn’t load. You can try again.")}</p>
-    <Button onClick={() => setFailed(false)}>{t("Try loading again")}</Button>
+  useLayoutEffect(() => {
+    if (payload === undefined || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    if (document.activeElement !== document.body) return;
+    const target = retryFocusId ? document.getElementById(retryFocusId) : document.querySelector<HTMLElement>("main h1");
+    target?.focus();
+  }, [payload, retryFocusId]);
+
+  if (payload !== undefined) return children(payload);
+  const loading = t("Opening the next step…");
+  if (failure === undefined) return <p role="status">{loading}</p>;
+  const trying = failure !== attempt;
+  return <div className="picture-error">
+    <p role="alert">{failureMessage ?? t("This step couldn’t load. You can try again.")}</p>
+    <Button ref={retry} aria-disabled={trying} onClick={() => {
+      if (!trying) setAttempt(attempt + 1);
+    }}>{t("Try loading again")}</Button>
+    {trying && <p role="status">{loading}</p>}
   </div>;
-  if (payload === undefined) return <p role="status">{t("Opening the next step…")}</p>;
-  return children(payload);
 }

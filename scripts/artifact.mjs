@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
 import { editions } from "../src/content/editions.ts";
-import { base, output } from "../site.mjs";
+import { base, buildRevision, output } from "../site.mjs";
 
 export const buildInventory = join(dirname(output), "client-build.sha256");
 export const fontLicense = "node_modules/@fontsource-variable/nunito/LICENSE";
@@ -27,9 +27,7 @@ const gardenMedia = /^media\/(?:garden-(?:placements|rule)|p01-[ab]-(?:packs-(?:
 const mediaFile = /^media\/[A-Za-z0-9-]+\.svg$/;
 
 export function revisionMarker() {
-  const revision = process.env.GITHUB_SHA ?? "local";
-  if (!/^(local|[0-9a-f]{40})$/.test(revision)) throw new Error("Invalid build revision");
-  return revision + "\n";
+  return buildRevision() + "\n";
 }
 
 /** @param {{ routes: readonly string[], media: readonly string[], steps?: Record<string, string>, generatedMedia?: Record<string, string> }} [plan] */

@@ -250,6 +250,8 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 The [glossary](language-selection.md#glossary-and-term-practice) explains a word using a picture, a definition and an example in the active language. Search names and reviewed synonyms within that edition. During recall, keep the hidden word out of previews, titles, accessible names and links. Before disclosing it, offer a return to the draft. Showing the entry marks help on that case without submitting the answer or filling the field. Check responses only against reviewed forms in the selected locale. Keep translations, side-by-side language comparisons and separate answer-language settings outside the pilot.
 
+[W33](quality-assurance.md#recall-across-activities) applies the same boundary across activities. Content identifies which term an individual question, hint, solution or accessible description supplies in its own edition. Before a disclosure check the unfinished case. A cancelled reveal leaves the draft and eligibility intact. A displayed word can protect future recall even when no card is open. The [Learning Engine](spaced-repetition.md#protecting-recall) owns the gap and the assessment. Inspecting an optional activity must never create a submission. If a simultaneous save wins in another tab, retry the individual presentation against the current profile with the original event ID and time. Only apply assistance to a matching unfinished draft. Keep a replacement case and newer confirmed work intact.
+
 ### Source illustrations and common material
 
 A future import should preserve each source page reference, the ordered figures, and any shared tables, examples, or notes used by several problems. Keep source fragments available for editorial comparison, including continuations on later pages. Store an image's original language and its relationship to each variant. When a translation reuses a diagram from another language, record that origin explicitly.
@@ -390,6 +392,10 @@ The [workshop](problem-practice.md#divisibility-workshop) shares the workbook ro
 
 The activity owns the controls and focus. The Math Engine derives legal arrangements and the Learning Engine checks the proposal and selects feedback. Localized content supplies the explanation. Save [puzzle drafts](data-model.md#math-puzzle-drafts) independently of both assessed work and the divisibility workshop. Keep [release checks](quality-assurance.md#math-puzzle-checks) separate from the pending learner observations.
 
+### Independent Practice destinations
+
+[W34](quality-assurance.md#practice-during-an-outage) keeps the Practice header and activity links outside the Garden catalogue request. Language selection needs the interface for this destination. Garden search, filters and results need its verified catalogue. Failure belongs to that section. A retry must preserve the other destinations. Direct Garden activities still require their own verified data and required illustrations.
+
 ### Optional problem package
 
 The [D23 design](divisibility-import-design.md) separates private editorial references from learner content. W15 implements an optional [library](problem-practice.md#problem-library) of independently written adaptations. The public input is `content/library.json`. The client and build never read the private source collection, page images or editorial mapping.
@@ -427,6 +433,8 @@ The build validates the complete set of 123 IDs and exactly 37 drawing owners un
 [W26](problem-practice.md#a-problem-for-next-time) uses the W23 and W24 pair definitions as the only source of related problems. The learning layer validates the chosen ID and resolves the prompt in the direction of the target in the active edition. The catalogue renders that choice separately from search results and opens the ordinary case on request. The [local preference](data-model.md#saved-library-choice) has no connection to Today, graded skills, achievements or the review scheduler. No new route, service, content package or collection import is required.
 
 ## Delivery architecture
+
+An open tab can outlive a publication. Keep the original client’s resource checks in force until the learner explicitly updates. The [W36 recovery path](deployment.md#an-open-tab-during-a-release) uses the published revision only to explain the next action. It cannot authorise different bytes for the current client.
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).
 

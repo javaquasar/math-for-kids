@@ -6,11 +6,7 @@ import { Button } from "../ui";
 import { PageLink, Settings } from "../navigation";
 import { PatternPreview } from "../pattern-preview";
 
-const topics = [
-  "Division and remainders",
-  "Factor pairs",
-  "Divisibility rules",
-];
+import { coverTopics } from "../content/cover-topics";
 
 export default function Home() {
   const { t } = useLanguage();
@@ -66,7 +62,7 @@ export default function Home() {
 }
 
 function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTry: () => void }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [topicsOpen, setTopicsOpen] = useState(false);
   return (
     <>
@@ -107,7 +103,7 @@ function Cover({ trigger, onTry }: { trigger: React.Ref<HTMLButtonElement>; onTr
             <h2 id="topics-heading">{t("Topics in the workbook")}</h2>
             <p>{t("Start with Sharing. More lessons are on the way.")}</p>
             <ul>
-              {topics.map((topic) => <li key={topic}>{t(topic)}</li>)}
+              {coverTopics[locale].map(topic => <li key={topic}>{topic}</li>)}
             </ul>
           </section>
         </div>

@@ -46,7 +46,7 @@ export function GardenLink({ to, id, children, className, back, focus, next, ent
     className={className ?? (variant ? "wb-button" : undefined)} data-variant={variant}>{children}</Link>;
 }
 
-export function useGardenFocus(ready = true) {
+export function useGardenFocus(ready = true, targetOnly = false) {
   const location = useLocation();
   const action = useNavigationType();
   const agent = useLearner();
@@ -66,10 +66,11 @@ export function useGardenFocus(ready = true) {
         "header, #divisibility-link, #dv-workshop-link, #puzzles-link, #library-link, #terminology-link, [id^='dv-path-']",
       )) return;
       const element = target ? document.getElementById(target) : null;
+      if (targetOnly && (!element || (document.activeElement !== heading && document.activeElement !== document.body))) return;
       if (element && top != null) window.scrollTo({ top, behavior: "instant" });
       (element ?? heading)?.focus({ preventScroll: true });
       element?.scrollIntoView({ block: "nearest", behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [location.key, location.state, action, agent, t, ready]);
+  }, [location.key, location.state, action, agent, t, ready, targetOnly]);
 }

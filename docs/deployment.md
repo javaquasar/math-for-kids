@@ -109,6 +109,29 @@ At build time enumerate [published routes](information-architecture.md#screen-co
 
 Resolve the chosen language and any saved draft in the browser. Preserve the requested destination through language choice. A missing edition follows [language recovery](language-selection.md) without translating or swapping content. Keep learner text, hidden terms and answers out of URLs and generated HTML. Use a separate [custom 404 page](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site) with a base-aware return to the application. Do not mask a missing resource with a successful HTML response.
 
+## An open tab during a release
+
+The client holds the revision used to build it. A failed content request can prompt a fresh same-origin check of the project’s `revision.txt`. A changed, valid release marker can explain why a retry keeps failing. A local marker, unknown revision or failed probe cannot establish that a new release is available. Keep all existing resource checks active.
+
+```mermaid
+flowchart TD
+    Open[Request a step] --> Verified{Content verified?}
+    Verified -->|Yes| Render[Display the step]
+    Verified -->|No| Retry[Keep work and offer retry]
+    Retry -->|Try again| Open
+    Retry --> Compare{Different verified release markers?}
+    Compare -->|No or unknown| Stay[Stay on the current client]
+    Compare -->|Yes| Saved{Safe to reload?}
+    Saved -->|No| Recover[Resolve pending work first]
+    Saved -->|Yes| Choice[Explain temporary work and offer update]
+    Choice -->|Stay| Stay
+    Choice -->|Update| Confirm{Still safe?}
+    Confirm -->|Yes| Reload[Reload the current destination]
+    Confirm -->|No| Recover
+```
+
+[W36 checks](quality-assurance.md#return-across-releases) use disposable local builds. Retry must work even when the version probe fails. A new marker alone never triggers navigation, clears a profile or confirms a pending write. Keep deployment rollback a separate operator decision.
+
 ## Hosted checks and recovery
 
 For W14 see the [candidate record](pilot-readiness.md) and [isolated rehearsal](pilot-readiness.md#isolated-recovery). After a local build run `npm run test:e2e -- tests/e2e/release-recovery.spec.ts tests/e2e/pilot-journey.spec.ts`. Preserve the revision environment used for the build. The rehearsal only accepts a loopback server and intercepts requests in a disposable browser context.

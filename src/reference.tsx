@@ -55,19 +55,78 @@ function unfinishedWord(card: CardInfo, runs: ReturnType<typeof usePractice>["ru
 // A failed fetch has not shown the learner a word. Record help only after the
 // reviewed entry and its diagram have both reached the screen.
 export function VisibleWords({ ids }: { ids: string }) {
-  const { workbook } = useLanguage();
-  const { cue, dispatch, runs } = usePractice();
+  const { locale } = useLanguage();
+  const { presentWords } = usePractice();
+  const previous = useRef(new Set<string>());
   useLayoutEffect(() => {
-    for (const id of ids.split(" ").filter(Boolean)) cue(id);
-  }, [ids, cue]);
-  useLayoutEffect(() => {
-    for (const id of ids.split(" ").filter(Boolean)) {
-      const run = runs[id];
-      const card = workbook.inventory.cards.find(c => c.id === id);
-      if (card && unfinishedWord(card, runs)) dispatch({ card, index: run.index, action: { type: "lookup" } });
-    }
-  }, [runs, ids, workbook, dispatch]);
+    const words = new Set(ids.split(" ").filter(Boolean));
+    const visible = new Set([...words].map(id => locale + "/" + id));
+    const added = [...words].filter(id => !previous.current.has(locale + "/" + id));
+    previous.current = visible;
+    if (added.length) presentWords(added);
+  }, [locale, ids, presentWords]);
   return null;
+}
+
+function usePendingWords(ids: string) {
+  const { workbook } = useLanguage();
+  const { runs } = usePractice();
+  const words = ids.split(" ");
+  return workbook.inventory.cards.flatMap(card =>
+    words.includes(card.id) && unfinishedWord(card, runs) ? [{ card, index: runs[card.id].index }] : []);
+}
+
+function useWordWarning(count: number) {
+  const { locale, t } = useLanguage();
+  return count > 1 ? referenceGuideCopy[locale].warning : {
+    title: t("This will show the word."),
+    description: t("You can keep working or see the word and continue with help."),
+    show: t("Show the word"),
+  };
+}
+
+export function useWordConfirmation() {
+  const { locale, t } = useLanguage();
+  const pending = usePendingWords(Object.keys(recallTerms).join(" "));
+  const [request, setRequest] = useState<{ locale: Locale; count: number; reveal: () => void }>();
+  const trigger = useRef<HTMLElement | null>(null);
+  const approved = useRef<(() => void) | null>(null);
+  const warning = useWordWarning(request?.count ?? 0);
+
+  function confirm(ids: string, reveal: () => void, returnFocus?: HTMLElement | null) {
+    const requested = ids.split(" ");
+    const count = pending.filter(({ card }) => requested.includes(card.id)).length;
+    if (!count) {
+      reveal();
+      return;
+    }
+    trigger.current = returnFocus ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setRequest({ locale, count, reveal });
+  }
+
+  return { confirm, dialog: <Dialog.Root open={request?.locale === locale} onOpenChange={open => {
+    if (!open) setRequest(undefined);
+  }}>
+    <Dialog.Portal>
+      <Dialog.Overlay className="wb-dialog-overlay" />
+      <WorkbookDialogContent onCloseAutoFocus={event => {
+        event.preventDefault();
+        const reveal = approved.current;
+        approved.current = null;
+        if (trigger.current?.isConnected) trigger.current.focus();
+        trigger.current = null;
+        reveal?.();
+      }}>
+        <Dialog.Title className="wb-dialog-title">{warning.title}</Dialog.Title>
+        <Dialog.Description className="wb-dialog-description">{warning.description}</Dialog.Description>
+        <Dialog.Close asChild><Button>{t("Keep trying")}</Button></Dialog.Close>
+        <Button variant="secondary" onClick={() => {
+          approved.current = request?.reveal ?? null;
+          setRequest(undefined);
+        }}>{warning.show}</Button>
+      </WorkbookDialogContent>
+    </Dialog.Portal>
+  </Dialog.Root> };
 }
 
 // Rule names and definitions can supply a recall word just as a term entry can.
@@ -129,22 +188,21 @@ function StudyExample({ notes, entry }: { notes: Notes; entry: ReferenceItem }) 
   </section>;
 }
 
-export function ReferenceGuideWords({ ids, back, inline, focusWarning, children }: {
-  ids: string; back?: string; inline?: boolean; focusWarning?: boolean; children: ReactNode;
+export function ReferenceGuideWords({ ids, back, cancel, inline, focusWarning, approved, children }: {
+  ids: string; back?: string; cancel?: () => void; inline?: boolean; focusWarning?: boolean; approved?: boolean;
+  children: ReactNode | ((wordsVisible: boolean) => ReactNode);
 }) {
-  const { t, locale, workbook } = useLanguage();
-  const { runs } = usePractice();
+  const { t, locale } = useLanguage();
+  const pending = usePendingWords(ids);
   const location = useLocation();
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState("");
   const heading = useRef<HTMLDivElement>(null);
   const focusOnReveal = useRef(false);
   const warningHeading = useRef<HTMLHeadingElement>(null);
-  const words = ids.split(" ");
-  const pending = workbook.inventory.cards.filter(card => words.includes(card.id) && unfinishedWord(card, runs));
-  const consent = [location.key, locale, ...pending.map(card =>
-    [card.id, card.revision, runs[card.id].index].join("/"))].join(":");
-  const guarded = pending.length > 0 && accepted !== consent;
+  const consent = [location.key, locale, ...pending.map(({ card, index }) =>
+    [card.id, card.revision, index].join("/"))].join(":");
+  const guarded = pending.length > 0 && !approved && accepted !== consent;
 
   useLayoutEffect(() => {
     if (guarded || !focusOnReveal.current) return;
@@ -157,33 +215,37 @@ export function ReferenceGuideWords({ ids, back, inline, focusWarning, children 
     if (guarded && focusWarning) warningHeading.current?.focus();
   }, [guarded, focusWarning]);
 
-  const card = pending[0];
+  const card = pending[0]?.card;
   const Heading = inline ? "h2" : "h1";
-  const warning = pending.length > 1 ? referenceGuideCopy[locale].warning : {
-    title: t("This will show the word."),
-    description: t("You can keep working or see the word and continue with help."),
-    show: t("Show the word"),
-  };
+  const warning = useWordWarning(pending.length);
 
-  if (guarded) return <section className="study-copy">
+  const render = typeof children === "function" ? children : undefined;
+  if (!ids) return typeof children === "function" ? children(true) : children;
+
+  const prompt = guarded && <section className="study-copy">
     <Heading ref={warningHeading} tabIndex={-1}>{warning.title}</Heading>
     <p>{warning.description}</p>
     <div className="division-actions">
-      {back ? <PageLink back id="keep-trying" to={back} role="button" className="wb-button" data-variant="primary">
-        {t("Keep trying")}
-      </PageLink> : <Button onClick={() => void navigate(card.path + "/", { state: { resume: true } })}>
-        {t("Keep trying")}
-      </Button>}
+      {cancel ? <Button onClick={cancel}>{t("Keep trying")}</Button>
+        : back ? <PageLink back id="keep-trying" to={back} role="button" className="wb-button" data-variant="primary">
+          {t("Keep trying")}
+        </PageLink> : <Button onClick={() => card && void navigate(card.path + "/", { state: { resume: true } })}>
+          {t("Keep trying")}
+        </Button>}
       <Button variant="secondary" onClick={() => {
         focusOnReveal.current = true;
         setAccepted(consent);
       }}>{warning.show}</Button>
     </div>
   </section>;
-  return <div ref={heading} tabIndex={-1}>
-    <VisibleWords ids={ids} />
-    {children}
-  </div>;
+  if (guarded && !render) return prompt;
+  return <>
+    {prompt}
+    <div ref={heading} tabIndex={-1}>
+      {!guarded && <VisibleWords ids={ids} />}
+      {typeof children === "function" ? children(!guarded) : children}
+    </div>
+  </>;
 }
 
 function MultipleComparison({ locale }: { locale: Locale }) {

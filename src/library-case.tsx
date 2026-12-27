@@ -22,6 +22,10 @@ import { LibraryStrategyCardView } from "./library-strategy-card";
 import { LibraryWorkedReasoning } from "./library-worked-reasoning";
 import { LibraryVariants } from "./library-variants";
 import { LibraryFirstSteps } from "./library-first-steps";
+import { libraryDraftKey } from "./learning/library-answer-edits";
+import { useLibraryAnswerRecovery } from "./library-answer-recovery";
+import { libraryRecallWords } from "./content/library-recall-words";
+import { ReferenceGuideWords, useWordConfirmation } from "./reference";
 
 function LibraryHints({ item, copy, draft, toggle }: {
   item: LibraryProblem; copy: LibraryCopy; draft: LibraryDraft; toggle: (level: LibraryHintLevel) => void;
@@ -46,10 +50,10 @@ function LibraryHints({ item, copy, draft, toggle }: {
   </section>;
 }
 
-export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
-  item: LibraryProblem; copy: LibraryCopy; locale: Locale; contextId?: string; practiceNote?: string;
+export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote }: {
+  item: LibraryProblem; copy: LibraryCopy; locale: Locale; leave: () => void; contextId?: string; practiceNote?: string;
 }) {
-  const [draft, save] = useSaved("library-v1/case/" + item.id, blankLibraryDraft);
+  const [draft, save] = useSaved(libraryDraftKey(item.id), blankLibraryDraft);
   const model = modelForLibraryProblem(item);
   const exploration = explorationForLibraryProblem(item);
   const construction = constructionForLibraryProblem(item.id);
@@ -61,6 +65,16 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
   const [input, setInput] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [workedShown, setWorkedShown] = useState(0);
+  const [hintApproved, setHintApproved] = useState(false);
+  const [solutionApproved, setSolutionApproved] = useState(false);
+  const [solutionHidden, setSolutionHidden] = useState(false);
+  const { confirm, dialog } = useWordConfirmation();
+  const questionWords = [...new Set([
+    ...libraryRecallWords(item.id, locale, "question"),
+    ...(item.figure ? libraryRecallWords(item.id, locale, "figure") : []),
+  ])].join(" ");
+  const hintWords = libraryRecallWords(item.id, locale, "hint").join(" ");
+  const solutionWords = libraryRecallWords(item.id, locale, "solution").join(" ");
   const entry = libraryIntegerEntry(input);
   const draftInput = typeof draft.value === "string" ? libraryIntegerEntry(draft.value).value ?? "" : "";
   const displayedInput = entry.value === draft.value && entry.invalid === draft.invalid ? input : draftInput;
@@ -75,22 +89,42 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
   const answerField = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
   const requested = useRef(false);
+  const { stage, recovery } = useLibraryAnswerRecovery(item, locale, answerField, questionHeading);
 
   useLayoutEffect(() => {
     if (requested.current && done) solution.current?.focus();
     requested.current = false;
-  }, [done, draft]);
+  }, [done, draft, solutionHidden]);
 
   const focusProblem = () => questionHeading.current?.focus();
 
   function reveal() {
-    requested.current = true;
-    act({ kind: "reveal" });
+    confirm(solutionWords, () => {
+      requested.current = true;
+      setSolutionApproved(true);
+      setSolutionHidden(false);
+      if (!done) act({ kind: "reveal" });
+    });
+  }
+
+  function toggleHint() {
+    if (draft.hint) {
+      setHintApproved(false);
+      act({ kind: "hint" });
+      return;
+    }
+    confirm(hintWords, () => {
+      setHintApproved(true);
+      act({ kind: "hint" });
+    });
   }
 
   function retry() {
     setInput("");
     setWorkedShown(0);
+    setHintApproved(false);
+    setSolutionApproved(false);
+    setSolutionHidden(false);
     setAttempt(value => value + 1);
     act({ kind: "retry" });
   }
@@ -98,11 +132,7 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
   const worked = item.workedReasoning;
   const workedResolution = done && worked && workedShown === worked.steps.length ? worked.final.bridge : undefined;
 
-  return <>
-    <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
-      {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
-    </p>
-    <h2 id="library-question" ref={questionHeading} tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
+  const exercise = <>
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
       edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
@@ -114,6 +144,7 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
       <LibraryFigureView figure={item.figure} problemId={item.id} />
     </details> : <LibraryFigureView figure={item.figure} problemId={item.id} />)}
 
+    {recovery}
     {!done && <form className="library-answer" onSubmit={event => {
       event.preventDefault();
       requested.current = true;
@@ -138,7 +169,7 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
           onChange={event => {
             const value = event.target.value;
             setInput(value);
-            act({ kind: "enter", value });
+            stage?.(value, event.currentTarget);
           }} />
       </label>}
       <Button type="submit">{copy.check}</Button>
@@ -157,12 +188,19 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}
         toggle={level => act({ kind: "toggleHint", level })} />
-        : <Button variant="secondary" aria-expanded={draft.hint}
-          aria-controls={draft.hint ? "library-hint" : undefined} onClick={() => act({ kind: "hint" })}>
+        : <Button id="library-hint-toggle" variant="secondary" aria-expanded={draft.hint}
+          aria-controls={draft.hint ? "library-hint" : undefined} onClick={toggleHint}>
           {draft.hint ? copy.hideHint : copy.hint}
         </Button>}
       <Button variant="quiet" onClick={reveal}>{copy.reveal}</Button>
-      {!item.hints && draft.hint && <p id="library-hint">{item.hint}</p>}
+      {!item.hints && draft.hint && <div id="library-hint">
+        <ReferenceGuideWords ids={hintWords} inline approved={hintApproved} cancel={() => {
+          toggleHint();
+          document.getElementById("library-hint-toggle")?.focus();
+        }}>
+          <p>{item.hint}</p>
+        </ReferenceGuideWords>
+      </div>}
     </div>}
 
     {!done && item.firstSteps && <LibraryFirstSteps key={"first-steps-" + attempt} plan={item.firstSteps} locale={locale}
@@ -173,7 +211,13 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
 
     {strategy && <LibraryStrategyCardView key={contextId ?? "catalogue"} card={strategy} locale={locale} />}
 
-    {done && <section className="library-solution" aria-labelledby="library-solution-heading">
+    {done && (solutionHidden ? <Button id="library-reopen-solution" variant="secondary" onClick={reveal}>
+      {copy.reveal}
+    </Button> : <ReferenceGuideWords ids={solutionWords} inline focusWarning approved={solutionApproved} cancel={() => {
+      setSolutionHidden(true);
+      focusProblem();
+    }}>
+    <section className="library-solution" aria-labelledby="library-solution-heading">
       <h3 ref={solution} id="library-solution-heading" tabIndex={-1}>{copy.solution}</h3>
       {workedResolution && <p id="library-worked-resolution">{workedResolution}</p>}
       <p>{item.solution}</p>
@@ -185,7 +229,7 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
       }}>{copy.retry}</Button>
       {item.variants && <LibraryVariants variants={item.variants} locale={locale} copy={copy}
         focusSource={() => solution.current?.focus()} />}
-    </section>}
+    </section></ReferenceGuideWords>)}
     {!done && result === "incorrect" && <>
       {retryNote}
       <Button variant="quiet" className="library-retry" aria-describedby={retryNoteId} onClick={() => {
@@ -193,5 +237,14 @@ export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
         answerField.current?.focus();
       }}>{copy.retry}</Button>
     </>}
+    {dialog}
+  </>;
+
+  return <>
+    <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
+      {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
+    </p>
+    <h2 id="library-question" ref={questionHeading} tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
+    <ReferenceGuideWords ids={questionWords} inline cancel={leave}>{exercise}</ReferenceGuideWords>
   </>;
 }
