@@ -2,7 +2,9 @@ import { lstatSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { Locale } from "./publication.ts";
-import { libraryTopics, type LibraryEdition } from "./library.ts";
+import { libraryTopics, type LibraryEdition, type LibraryVariants } from "./library.ts";
+import { localLibraryVariant } from "./library-variant-content.ts";
+import { libraryVariantAnswer } from "../math/library-variants.ts";
 
 const libraryFile = "library.json";
 const locales = ["en", "uk", "ru"] as const;
@@ -35,6 +37,63 @@ const mistakeFeedbackSchema = z.strictObject({
   uk: teachingText,
   ru: teachingText,
 });
+const firstStepOrder = new Map([
+  ["M045", ["bounds", "carry"]],
+  ["M081", ["group-together", "by-seven"]],
+  ["M090", ["list-fives", "count-rounds"]],
+]);
+const firstStepMethod = z.strictObject({
+  key: teachingText,
+  title: teachingText,
+  start: teachingText,
+  why: teachingText,
+  benefit: teachingText,
+});
+const firstStepPlan = z.strictObject({
+  methods: z.tuple([firstStepMethod, firstStepMethod]),
+  ownWhy: teachingText,
+});
+const firstStepsSchema = z.strictObject({ en: firstStepPlan, uk: firstStepPlan, ru: firstStepPlan });
+const workedReasoningOrder = new Map([
+  ["M045", ["bounds", "carry", "choose-digit"]],
+  ["M081", ["set-aside", "common-step", "cross-boundary"]],
+  ["M090", ["first-fives", "repeat-fives", "combine-fives"]],
+]);
+const workedStepSchema = z.strictObject({
+  key: teachingText,
+  prompt: teachingText,
+  explanation: teachingText,
+});
+const workedPlanSchema = z.strictObject({
+  steps: z.tuple([workedStepSchema, workedStepSchema]),
+  final: z.strictObject({ key: teachingText, prompt: teachingText, bridge: teachingText.optional() }),
+});
+const workedReasoningSchema = z.strictObject({ en: workedPlanSchema, uk: workedPlanSchema, ru: workedPlanSchema });
+const variantKinds = new Map([
+  ["M045", "digit-product"], ["M081", "equal-groups"], ["M090", "successive-divisions"],
+]);
+const groupSize = z.number().int().min(2).max(12);
+const variantGivensSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("digit-product"), by: z.number().int().min(2).max(9) }),
+  z.strictObject({
+    kind: z.literal("equal-groups"),
+    above: z.number().int().min(10).max(500),
+    sizes: z.tuple([groupSize, groupSize, groupSize]),
+    outside: z.number().int().min(1).max(11),
+  }),
+  z.strictObject({
+    kind: z.literal("successive-divisions"),
+    through: z.number().int().min(5).max(150),
+    by: z.union([z.literal(3), z.literal(5)]),
+  }),
+]);
+const variantExplanation = z.tuple([teachingText, teachingText, teachingText]);
+const variantSchema = z.strictObject({
+  key: z.string().regex(/^M[0-9]{3}-v[12]$/),
+  givens: variantGivensSchema,
+  answer: wholeNumber,
+  explanations: z.strictObject({ en: variantExplanation, uk: variantExplanation, ru: variantExplanation }),
+});
 const figureSchema = z.strictObject({
   kind: z.enum(["grid", "diagram"]),
   rows: z.array(z.string()).min(1),
@@ -47,6 +106,9 @@ const caseSchema = z.strictObject({
   figure: figureSchema.optional(),
   extraHints: extraHintsSchema.optional(),
   mistakeFeedback: mistakeFeedbackSchema.optional(),
+  workedReasoning: workedReasoningSchema.optional(),
+  variants: z.tuple([variantSchema, variantSchema]).optional(),
+  firstSteps: firstStepsSchema.optional(),
   en: localizedText,
   uk: localizedText,
   ru: localizedText,
@@ -76,11 +138,47 @@ function checkArt(id: string, { kind, rows }: z.infer<typeof figureSchema>) {
   })) throw new Error(id + ": expected rectangular grid rows of at most 10 single-space separated cells");
 }
 
+function checkVariants({ id, answer, variants }: LibraryCase) {
+  const expectedKind = variantKinds.get(id);
+  if (!variants) {
+    if (expectedKind) throw new Error(id + ": expected two related examples");
+    return;
+  }
+  if (!expectedKind || typeof answer !== "number") throw new Error(id + ": unexpected related examples");
+
+  const answers = new Set([answer]);
+  for (const [index, example] of variants.entries()) {
+    const { key, givens, answer: expectedAnswer } = example;
+    if (key !== id + "-v" + (index + 1) || givens.kind !== expectedKind) {
+      throw new Error(id + ": related examples must have the expected owner, order and kind");
+    }
+    if (libraryVariantAnswer(givens) !== expectedAnswer || answers.has(expectedAnswer)) {
+      throw new Error(key + ": expected a unique answer different from the parent and sibling answers");
+    }
+    answers.add(expectedAnswer);
+    for (const locale of locales) {
+      const expectedSteps = example.explanations.en;
+      if (example.explanations[locale].some((step, position) =>
+        step.match(/\d+/g)?.join(",") !== expectedSteps[position].match(/\d+/g)?.join(","))) {
+        throw new Error(key + "/" + locale + ": expected the same numbers in each localized calculation");
+      }
+    }
+  }
+}
+
+function localVariants(variants: NonNullable<LibraryCase["variants"]>, locale: Locale): LibraryVariants {
+  const [first, second] = variants;
+  return [
+    localLibraryVariant(first.key, 1, first.answer, first.givens, first.explanations[locale], locale),
+    localLibraryVariant(second.key, 2, second.answer, second.givens, second.explanations[locale], locale),
+  ];
+}
+
 function validate(source: unknown): LibraryCase[] {
   const cases = z.array(caseSchema).length(expectedIds.size).parse(source);
   const remaining = new Set(expectedIds);
   for (const item of cases) {
-    const { id, answer, figure, extraHints, mistakeFeedback } = item;
+    const { id, answer, figure, extraHints, mistakeFeedback, workedReasoning, variants, firstSteps } = item;
     if (!remaining.delete(id)) throw new Error(id + ": duplicate or unknown problem ID");
     if (figure) {
       if (!requiredFigures.has(id)) throw new Error(id + ": unexpected figure");
@@ -89,6 +187,15 @@ function validate(source: unknown): LibraryCase[] {
     if (mistakeFeedback && (typeof answer !== "number" || mistakeFeedback.value === answer)) {
       throw new Error(id + ": mistake feedback needs a numeric value different from the answer");
     }
+    const order = workedReasoningOrder.get(id);
+    if (order && (!workedReasoning || typeof answer !== "number")) {
+      throw new Error(id + ": expected worked reasoning on a numeric problem");
+    }
+    if (!order && workedReasoning) throw new Error(id + ": unexpected worked reasoning");
+    checkVariants(item);
+    const methodOrder = firstStepOrder.get(id);
+    if (methodOrder && !firstSteps) throw new Error(id + ": expected two first steps");
+    if (!methodOrder && firstSteps) throw new Error(id + ": unexpected first-step choices");
     for (const locale of locales) {
       const blocks = item[locale];
       if (blocks.length !== (figure ? 4 : 3)) {
@@ -99,6 +206,31 @@ function validate(source: unknown): LibraryCase[] {
         throw new Error(id + "/" + locale + ": expected three distinct hints");
       }
       const allText = blocks.concat(extra ?? [], mistakeFeedback ? mistakeFeedback[locale] : []);
+      if (variants) allText.push(...variants.flatMap(example => example.explanations[locale]));
+      const choice = firstSteps?.[locale];
+      if (choice && methodOrder) {
+        const [first, second] = choice.methods;
+        if (first.key !== methodOrder[0] || second.key !== methodOrder[1]) {
+          throw new Error(id + "/" + locale + ": first-step choices do not match the problem and order");
+        }
+        const fields = ["title", "start", "why", "benefit"] as const;
+        if (fields.some(field => first[field] === second[field]) || choice.methods.some(method => method.why === choice.ownWhy)) {
+          throw new Error(id + "/" + locale + ": expected two distinct first steps and a separate question for the learner's own way");
+        }
+        allText.push(...choice.methods.flatMap(method => fields.map(field => method[field])), choice.ownWhy);
+      }
+      const plan = workedReasoning?.[locale];
+      if (plan && order) {
+        const keys = [...plan.steps.map(step => step.key), plan.final.key];
+        if (keys.some((key, index) => key !== order[index])) {
+          throw new Error(id + "/" + locale + ": worked reasoning steps do not match the problem and order");
+        }
+        if (!!plan.final.bridge !== (id === "M045")) {
+          throw new Error(id + "/" + locale + ": only the carry walkthrough needs a final bridge");
+        }
+        allText.push(...plan.steps.flatMap(step => [step.prompt, step.explanation]), plan.final.prompt);
+        if (plan.final.bridge) allText.push(plan.final.bridge);
+      }
       const wrongScript = allText.some(block => locale === "en"
         ? !/[A-Za-z]/.test(block) || /\p{Script=Cyrillic}/u.test(block)
         : !/\p{Script=Cyrillic}/u.test(block));
@@ -127,7 +259,7 @@ export function libraryEdition(cases: LibraryCase[], locale: Locale): LibraryEdi
   return {
     locale,
     problems: cases.map(item => {
-      const { id, topic, level, answer, figure, extraHints, mistakeFeedback } = item;
+      const { id, topic, level, answer, figure, extraHints, mistakeFeedback, workedReasoning, variants, firstSteps } = item;
       const [question, hint, solution, alt] = item[locale];
       const extra = extraHints?.[locale];
       return {
@@ -135,6 +267,9 @@ export function libraryEdition(cases: LibraryCase[], locale: Locale): LibraryEdi
         ...(figure ? { figure: { ...figure, alt } } : {}),
         ...(extra ? { hints: [extra[0], hint, extra[1]] } : {}),
         ...(mistakeFeedback ? { mistakeFeedback: { value: mistakeFeedback.value, text: mistakeFeedback[locale] } } : {}),
+        ...(workedReasoning ? { workedReasoning: workedReasoning[locale] } : {}),
+        ...(variants ? { variants: localVariants(variants, locale) } : {}),
+        ...(firstSteps ? { firstSteps: firstSteps[locale] } : {}),
       };
     }),
   };

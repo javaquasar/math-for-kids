@@ -32,6 +32,11 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA24 | [Compare a cut, play a game and design a target](#creative-mathematics-checks). | The learner can retry, undo and ask for an explanation independently of the trial result. | Enumerate the boards, solve the game independently and check recovery, language and access. |
 | QA25 | [Choose a related problem for a later visit](#saved-library-choice-checks). | The learner controls one local choice and can ignore, replace or remove it. | Check all ten directions, privacy, existing drafts, filter independence, recovery and access. |
 | QA26 | [Rehearse two library visits](#library-observation-checks) and inspect the blank adult sheets. | Each route preserves its own conditions for observing a first step and later help. | Offline printing, case exposure, voluntary return and independent review of anonymous evidence. |
+| QA27 | [Explore factors and multiples](#factor-and-multiple-checks) in equal rows. | The picture, equation and two readings agree as the row size changes. | Check all six states, three entry points, word protection, localization and access. |
+| QA28 | [Predict the next step](#worked-reasoning-checks) in three library problems. | The learner controls each reveal and can still try the original problem. | Verify each argument, the disclosure order, saved work and the full solution. |
+| QA29 | [Try another example](#related-example-checks) after a library solution. | Each example has its own givens, response and explanation. | Check all six answers, both diagrams, localization, disclosure and draft isolation. |
+| QA30 | [Choose a way to start](#method-choice-checks) on three library problems. | Both suggestions and an original idea are welcome. | Check each argument, reflection, disclosure, focus and separation from the numerical answer. |
+| QA31 | [Mix library topics](#mixed-library-set-checks) and revisit a problem. | Both passes cover every chosen topic, and a returning learner can find the same work. | Check rotation, recovery, navigation, figures, language and separation from review. |
 
 ## Workbook preview
 
@@ -119,6 +124,76 @@ Use the [visual guide contract](information-architecture.md#visual-arithmetic-gu
 | Accessibility | At 320 CSS px and 200% text, inspect long terms, leading zeros and the reconstruction equation. Check keyboard focus, touch targets, text equivalents for visual marks and horizontal overflow. |
 
 Check the return link after a jump to rule 7. A single activation from a Learn visit should restore the original Learn link. Verify that a worked sum for 203 under the test for 3 counts as seen for C12. Testing 203 for 7 alone does not display that sum. Repeat with 11 tested for 4 versus 7. Only the displayed division by 4 should supply the answer to C05-A. Start C04 before opening the division example and check that the displayed remainder rule counts as help. Opening addition alone must leave C04 untouched.
+
+## Mixed library set checks
+
+Run [W32](problem-practice.md#mixed-library-sets) under the project prefix. Use the [saved position contract](data-model.md#mixed-library-position) and the existing [library checks](#problem-library-checks).
+
+| Area | Expected result |
+| --- | --- |
+| Coverage | Enumerate all 28 pairs and 56 triples of the eight topics. Verify two passes in library order, four or six distinct IDs and exactly two per topic. Check the starting order by level and ID. Exercise wraparound with the five pattern problems. The next set of the same topics shares no IDs with its predecessor. |
+| Choice | Reject fewer than two or more than three topics. Include a pool too small to start or replace a set. Change topics and cancel. Check that the existing set survives. A search with no results must still allow a set. |
+| Navigation | Revisit any position, move both ways and check the endpoints. Reload mid-problem and from the overview. Return to the catalogue, reload and resume at the marked position. Preserve catalogue filters, page, paths, creative work and the problem saved for later. |
+| Continuity | Enter a draft and open a hint. Revisit the same case through the catalogue and the set. Keep a drawing with its owner and a revealed solution visible until an explicit retry. Check that changing sets leaves previous drafts intact. |
+| Recovery | Try a missing or malformed record, repeated or unknown IDs, a topic mismatch and an invalid index. Keep the catalogue accessible. Restore a profile that also has a catalogue case, path or creative activity open. Return from that screen to the catalogue, check focus, reload and resume the same set explicitly. Verify that retrying a failed save keeps the same set. |
+| Access | Switch among English, Ukrainian and Russian. Keep IDs and order stable. Check current-language controls, problem text and diagram descriptions. Inspect focus, keyboard and touch navigation, 44 × 44 CSS px targets and readability at 320 CSS px with 200% text. |
+| Isolation | Check the original 123 problems, 37 figures and six W30 examples. No extra response, achievement, due date or assessed attempt follows from navigation. The optional build without the library must still work. |
+
+## Method choice checks
+
+Run [W31](problem-practice.md#choosing-a-method) in English, Ukrainian and Russian. Use the calculations below as independent checks. Keep the results out of the method panel.
+
+| Problem | Check the two starts |
+| --- | --- |
+| M045 | Compare bounding the product by 594 with enumerating units digits from 1 to 9 and carrying into the tens. Before applying the bound, allow carries up to 5. Check every digit condition. Both searches should leave only 21 × 6 = 126. |
+| M081 | Compare multiples of 84 plus two with the sequence beginning at 107 and increasing by seven. The total 100 fails the strict lower bound. Check for two outside groups of three and of four as well. Both approaches first admit 170. |
+| M090 | Compare repeated division of each number from 1 through 32 with counting multiples of successive powers of five. Six numbers contribute once, 25 contributes a second time and none contributes a third time. |
+
+- Open an unfinished problem. Check that the panel begins closed, with no choice implied. Open it and inspect both suggestions, the option to use another approach and each reflection question. Switch choices freely. Request the comparison separately. Inspect visible text and the accessibility tree for premature answers, later walkthrough steps and protected recall words.
+- Start with a partial response and repeat with a checked mistake. Return to the numerical field, reopen the panel and verify the choice. Keep the response, hint, feedback, diagram and walkthrough position intact. Check a correct answer without choosing anything and request a solution after choosing. In both cases remove the method panel and preserve access to [related examples](#related-example-checks).
+- Retry after an error and after a solution. Change problems, change languages and reload. Check [reset boundaries](data-model.md#problem-library-drafts). Compare stored data before and after the conversation about methods. Verify that no choice, explanation, grade, review date or achievement is recorded by the panel.
+- Navigate with the keyboard and touch. Check focus, selected state, question announcements, 44 × 44 CSS px targets and readable lines at 320 CSS px with 200% text. Check the original fields of all 123 problems and 37 figures in each language, including the six W30 examples. Verify the build without the optional library.
+
+## Related example checks
+
+Test [W30](problem-practice.md#related-examples) in English, Ukrainian and Russian. Derive answers independently of the displayed text and the packaged answer keys.
+
+| Problem | Independent calculation |
+| --- | --- |
+| M045 | Enumerate two-digit inputs with nonzero, different digits A and B. Require BAC with C different from both. The only matches are 51 × 3 = 153 and 87 × 9 = 783. Check A = 5 and A = 8, including the carry of six in the second example. Match each question, aligned drawing and accessible description to its own multiplier. Keep the original × 6 drawing intact. |
+| M081 | Enumerate totals strictly above each threshold. The first totals meeting all three remainder conditions are 91 and 242. Verify that subtracting the common remainder gives 90 and 240. Rule out smaller eligible totals. |
+| M090 | Divide each term by the selected prime until it no longer divides evenly. For 1 through 29 the count is 5 + 1 = 6. For 1 through 28 the count is 9 + 3 + 1 = 13. Check the third division of 27. |
+
+- Open the panel after a correct check and after requesting the solution. Check both direct entry and the walkthrough. Before either outcome, verify that no example is offered.
+- Try either example first. Inspect the visible text and accessibility tree for premature answers or a hidden example’s content. Check empty, malformed, incorrect and corrected responses, an explicit reveal and a retry. Distinguish seeing the solution from answering correctly.
+- Switch and close the panel with different drafts. Resume both in the same visit. Verify [reset boundaries](data-model.md#problem-library-drafts), an unchanged parent solution, no new assessed attempts and no new persistent entries.
+- Open the panel by keyboard and reach the example choices with Tab. Switch examples with an arrow key and verify the input description. Check touch targets of at least 44 × 44 CSS px and 200% text at 320 CSS px. Inspect the usable width of the question and explanation lines. Avoid a narrow column of fragmented words even when the page has no horizontal scroll. Confirm that the controls and accessible descriptions use only the selected language.
+- Check all three resources against the previous 123 problems and 37 catalogue figures. Only the three owners gain example data. Reject invalid or misplaced examples. Build without the optional library and verify that the catalogue and its data remain absent.
+
+## Worked reasoning checks
+
+Exercise [W29](problem-practice.md#worked-reasoning) in all three language editions. Use a fresh draft and a checked wrong answer. Verify each claim independently of the displayed explanation.
+
+| Area | Expected result |
+| --- | --- |
+| M045 | Enumerate two-digit inputs with distinct nonzero A and B. Require a three-digit product with hundreds B, tens A and a distinct units digit C. Only 21 × 6 = 126 works. Check that the carry and the unchanged drawing agree. After both steps, verify the same conclusion about the carry through both solution buttons and a correct answer. Use distinct button names. |
+| M081 | Enumerate totals above 100. Verify all three remainders for 170 and rule out every smaller eligible total. Explain why 86 fails the bound. |
+| M090 | Count divisions by 5 within each number from 1 to 32. Six numbers contribute at least once. Only 25 contributes twice. None contributes three times. The final count is seven. |
+| Disclosure | Inspect the visible text and accessibility tree before opening, at every step and after closing. Only the current prediction and the work already revealed should be available inside the walkthrough. Keep protected recall words out of the steps. Preserve the original question and diagram. Test a direct solution, an ordinary correct check and the final reveal from the walkthrough. |
+| Return | Return to the question, check the draft and revisit the same step. Close and reopen to resume. Restart the walkthrough without clearing the answer. Verify a fresh walkthrough after retrying a mistake or a solution, changing language, changing problems and reloading an unfinished case. Check the [case draft](data-model.md#problem-library-drafts), independent hint controls and absence of new assessed evidence. |
+| Access and delivery | Check keyboard focus, touch targets of at least 44 × 44 CSS px, reading order and wrapping at 320 CSS px with 200% text. Check the other 120 problems and the build without the optional library. |
+
+## Factor and multiple checks
+
+Run [W28](information-architecture.md#factor-and-multiple) in English, Ukrainian and Russian. Use the independent [six-state table](interactive-models.md#equal-rows-and-multiples) as the expected result.
+
+| Area | Expected result |
+| --- | --- |
+| Mathematics | On wide and narrow screens, count distinct horizontal rows and match the count to the label. Count the tiles in full rows and outside. Check that the product plus any loose tiles reconstructs the total. Both statements about the factor and multiple hold precisely when the rows use every tile. Compare 27 in pairs and in threes. Check that the diagram includes all thirteen pairs and the loose tile, or nine complete rows of three. Verify that only pairs are used to explain parity. |
+| Entry | Find Factor and Multiple through the index. Open each address directly. Check the same comparison under Multiplication without losing the original role highlights or division controls. Search and return still work. |
+| Recall | Begin an unfinished C11. Before consent, check the visible and accessible text for leaks on each path. The original Multiple entry is safe and the optional comparison starts closed. Declining preserves the draft. Revealing the word counts as help only for the applicable language and card. Recheck a language switch with a pending recall. |
+| Separation | Check that C06 and C15 receive no unrelated cues. Verify unchanged assessed attempts, mastery and review dates. Check the model quantities against the active assessment inventory. The comparison remains available without the optional library. |
+| Access | Change both choices using a keyboard and touch. Check focus, selected state, localized descriptions, the loose tile and feedback after a change. Inspect 320 CSS px with 200% text and 44 × 44 CSS px targets. Check the picture without relying on colour. |
 
 ## Arithmetic terminology checks
 

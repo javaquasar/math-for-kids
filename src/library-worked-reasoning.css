@@ -1,0 +1,88 @@
+.library-worked-reasoning {
+  --worked-ink: #274c66;
+  --worked-line: #8fa9bb;
+  --worked-wash: #edf5fa;
+  min-inline-size: 0;
+  margin-block: .8rem;
+  overflow-wrap: anywhere;
+}
+
+.library-worked-reasoning .wb-button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+.library-worked-reasoning #library-worked-toggle {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .45em;
+  color: var(--worked-ink);
+  border-color: var(--worked-line);
+  background: var(--worked-wash);
+}
+
+#library-worked-toggle[aria-expanded="true"] { border-color: var(--worked-ink); }
+
+#library-worked-panel {
+  display: grid;
+  gap: .6rem;
+  min-inline-size: 0;
+  margin-block-start: .45rem;
+  padding: clamp(8px, 2.4vw, 16px);
+  border: 1px solid var(--worked-line);
+  border-radius: .65rem;
+  background: var(--worked-wash);
+}
+
+#library-worked-panel :is(h3, h4, p) { margin: 0; }
+
+#library-worked-panel :is(h3, h4) {
+  color: var(--worked-ink);
+  font-size: 1em;
+  line-height: 1.24;
+}
+
+#library-worked-panel h4:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.library-worked-history {
+  display: grid;
+  gap: .55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.library-worked-step,
+.library-worked-pending {
+  display: grid;
+  justify-items: start;
+  gap: .32rem;
+  padding: .5rem clamp(7px, 2.2vw, 13px);
+  border-radius: .45rem;
+  background: var(--workbook-paper);
+}
+
+.library-worked-step { border-inline-start: 3px solid var(--worked-line); }
+.library-worked-pending { border: 1px solid var(--worked-line); }
+.library-worked-past-prompt, .library-worked-invite { color: var(--workbook-muted); }
+.library-worked-pending #library-worked-prompt { font-weight: 750; }
+
+.library-worked-actions {
+  display: flex;
+  gap: .25rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+#library-worked-resolution {
+  padding: .5rem clamp(7px, 2.2vw, 13px);
+  border-inline-start: 3px solid #8fa9bb;
+  background: #edf5fa;
+  overflow-wrap: anywhere;
+}

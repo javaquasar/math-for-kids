@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { operationsGuideCopy } from "./content/operations-guide";
 import { useLanguage } from "./language";
+import { FactorComparison } from "./factor-comparison";
 import {
   divisionExamples, divisionModes, operationIds, operations,
   type DivisionMode, type Operation, type RoleSlot, type RoleValues,
@@ -257,6 +258,7 @@ export function OperationsGuide({ guard, practice }: GuideProps = {}) {
     {operation === "division"
       ? <Division copy={copy} mode={mode} changeMode={changeDivisionMode} active={active} select={select} />
       : <OtherOperation copy={copy} operation={operation} active={active} select={select} />}
+    {operation === "multiplication" && <FactorComparison heading="h3" />}
   </section>;
   const card = operation === "multiplication" ? "C11" : operation === "division" ? "C06" : null;
 

@@ -68,6 +68,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Visual arithmetic guides](docs/information-architecture.md#visual-arithmetic-guides).** From Learn or Terms and rules, open `/reference/divisibility/` to compare divisibility tests and try a number. Open `/reference/operations/` to see what each number is called in addition, subtraction, multiplication and division. Compare equal groups with and without leftovers. Both pages follow your selected language.
 
+**[Factor and multiple](docs/information-architecture.md#factor-and-multiple) · Local preview.** In Terms and rules, open Factor or Multiple. You can also choose Multiplication in the operations guide. Try 27 tiles in rows of two. Predict what will happen if you keep all 27 tiles and change the row size to three. Which number is the factor? Which is the multiple?
+
 **[Arithmetic terminology](docs/information-architecture.md#arithmetic-terminology).** Open `/practice/terminology/` from Practice or the guide to arithmetic operations. Type the name of the marked number, or pick the number that matches a name. Try one operation or mix all four. Each language keeps its own practice draft.
 
 **[Problem library](docs/problem-practice.md#problem-library).** In a build with the optional library, choose Practice → Problem library or open `/practice/library/` under the project prefix. Browse 123 problems in eight topics and three levels. Search by number or wording, find illustrated problems, check an answer and compare the worked solution. Each problem is available in Ukrainian, Russian and English. Work here stays separate from graded lessons.
@@ -76,7 +78,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Creative mathematics](docs/problem-practice.md#creative-mathematics).** Open the problem library to try three experiments. Divide a rectangle into equal parts, play against the computer or invent a target for five tiles. Try a second approach before opening the explanation. Can you tell why a shorter solution is impossible?
 
-**[A problem for next time](docs/problem-practice.md#a-problem-for-next-time) · Local preview.** Open M121 and save its linked challenge M046. Return to the catalogue on another visit. Which idea about ordering robots can you use in a boat race? Open the saved problem when you want to try it, or remove it. This browser keeps one choice.
+**[A problem for next time](docs/problem-practice.md#a-problem-for-next-time).** Open M121 and save its linked challenge M046. Return to the catalogue on another visit. Which idea about ordering robots can you use in a boat race? Open the saved problem when you want to try it, or remove it. This browser keeps one choice.
 
 **[Two visits to the problem library](docs/library-session-review.md) · Adult guide.** Pick one route for both visits. Use M051 and M052 to observe how a learner starts an unfamiliar problem, or M121 and M046 to observe a return with a saved prompt. Print two blank A4 sheets in [Ukrainian](tools/library/uk.html), [Russian](tools/library/ru.html) or [English](tools/library/en.html). Keep completed sheets private and outside the project.
 
@@ -85,6 +87,14 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 **Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
+
+**[Mix library topics](docs/problem-practice.md#mixed-library-sets) · Local preview.** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
+
+**[Choose a first step](docs/problem-practice.md#choosing-a-method) · Local preview.** In the problem library, open M045, M081 or M090 before viewing the solution. Compare two ways to start or choose your own. Explain your choice aloud or on paper, then return to your answer. You can change your mind.
+
+**[Work through a solution](docs/problem-practice.md#worked-reasoning) · Local preview.** In the problem library, search for M045, M081 or M090. Try the first question on paper before opening its explanation. For example, on M090, how many times can you divide 25 by 5? Use that observation to check your count for the whole product.
+
+**[Try a related example](docs/problem-practice.md#related-examples) · Local preview.** Find M045, M081 or M090 in the problem library. After solving it or opening its solution, choose one of two new examples. Try the other one before comparing the explanations. Both examples keep your work while you switch between them during the same visit.
 
 **Check your work.** In the [problem library](docs/problem-practice.md#checking-your-work), list the tickets you found in M020, try a bead count in M067 or build an expression in M054. Each problem still accepts its original short answer if you prefer to work on paper.
 

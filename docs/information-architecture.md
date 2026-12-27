@@ -21,7 +21,7 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
 | Practice · `/practice` | Open math puzzles, start divisibility practice or filter problems by topic, set and pictures | Today |
-| [Problem library](problem-practice.md#problem-library) · `/practice/library/` | Search the optional catalogue by number or wording. Filter by topic, level and illustrations. Open one problem, check an answer and compare the reasoning. The catalogue also offers [one saved problem](problem-practice.md#a-problem-for-next-time) independently of filters and leads to [three creative investigations](problem-practice.md#creative-mathematics). | Return to filtered results or to Practice. Restore the current case on reload. |
+| [Problem library](problem-practice.md#problem-library) · `/practice/library/` | Search the optional catalogue by number or wording. Filter by topic, level and illustrations. Open one problem, check an answer and compare the reasoning. Choose a [mixed set](problem-practice.md#mixed-library-sets), revisit [one saved problem](problem-practice.md#a-problem-for-next-time) or explore [three creative investigations](problem-practice.md#creative-mathematics). Each option is independent of the catalogue filters. | Return to filtered results or to Practice. Restore the current case on reload. |
 | [Math puzzles](problem-practice.md#math-puzzles) · `/practice/puzzles/` | Choose a topic and puzzle, try an answer, ask for a hint or inspect a worked solution. Restore saved work on reload. | Return to Practice. Restore the launch link when returning to the same catalogue visit. |
 | [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
@@ -256,6 +256,18 @@ The eight workbook combinations require every listed test to pass. Both 36 and 4
 | Division with a remainder | Dividend, divisor, whole-number quotient, remainder | Rebuild the dividend from full groups and leftovers. For 14 objects and three groups, `14 = 3 × 4 + 2` and `0 ≤ 2 < 3`. |
 
 A number can have a different name in another operation. For example, 12 is the product in `3 × 4 = 12` and the dividend in `12 ÷ 3 = 4`. Ask the child to explain what 3 means in each picture. Keep the guides open for exploration without creating an assessed attempt. Apply the [lookup warning](language-selection.md#glossary-and-term-practice) before a reference supplies a protected recall word.
+
+### Factor and multiple
+
+[W28](interactive-models.md#equal-rows-and-multiples) adds a comparison to three places in the existing reference. The list still contains ten terms and five rules.
+
+| Entry | How to reach the comparison |
+| --- | --- |
+| `/reference/operations/` | Choose Multiplication. The original picture of three rows of four and its selectable labels remain available. |
+| `/reference/term/factor/` | Open Factor in Terms and rules. Explore equal rows after the existing study example. |
+| `/reference/term/multiple/` | Open Multiple and choose the option to compare equal rows. Keep this option neutral so that the initial entry cannot supply the name being recalled on C11. |
+
+A learner can change the total or the number of tiles in each row independently. Invite the learner to predict which totals fit before trying the new row size. The example uses the selected language. A pending recall of the protected word still requires the [lookup decision](language-selection.md#glossary-and-term-practice).
 
 ### Arithmetic terminology
 
