@@ -74,7 +74,11 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[First steps](docs/problem-practice.md#first-steps).** In the problem library, choose **First steps** under **Activity**. Put robots in order, count badge designs or plan a game with two apple trees. Open the linked challenge when you want to try the same idea in a different setting. You can return with your work intact.
 
-**[Creative mathematics](docs/problem-practice.md#creative-mathematics) · Local preview.** Open the problem library to try three experiments. Divide a rectangle into equal parts, play against the computer or invent a target for five tiles. Try a second approach before opening the explanation. Can you tell why a shorter solution is impossible?
+**[Creative mathematics](docs/problem-practice.md#creative-mathematics).** Open the problem library to try three experiments. Divide a rectangle into equal parts, play against the computer or invent a target for five tiles. Try a second approach before opening the explanation. Can you tell why a shorter solution is impossible?
+
+**[A problem for next time](docs/problem-practice.md#a-problem-for-next-time) · Local preview.** Open M121 and save its linked challenge M046. Return to the catalogue on another visit. Which idea about ordering robots can you use in a boat race? Open the saved problem when you want to try it, or remove it. This browser keeps one choice.
+
+**[Two visits to the problem library](docs/library-session-review.md) · Adult guide.** Pick one route for both visits. Use M051 and M052 to observe how a learner starts an unfamiliar problem, or M121 and M046 to observe a return with a saved prompt. Print two blank A4 sheets in [Ukrainian](tools/library/uk.html), [Russian](tools/library/ru.html) or [English](tools/library/en.html). Keep completed sheets private and outside the project.
 
 **[Related problems](docs/problem-practice.md#related-problems).** Search for M013 and compare it with M119. What changes if taking the last object wins? Try M050 and M120 with the same five digits but a different rule about the last digit. Each problem keeps its own answer and hint.
 

@@ -412,6 +412,8 @@ The build validates the complete set of 123 IDs and exactly 37 drawing owners un
 
 [W25](problem-practice.md#creative-mathematics) adds three investigations inside the optional library route. The math module determines legal outcomes on each board. The learning module manages attempts and undo. The content layer supplies the words for the selected language. The view renders controls, restores focus and opens a mathematical explanation on request. Store [creative drafts](data-model.md#creative-mathematics-drafts) independently of catalogue problems. Keep the 123 entries, 37 illustrations, five case boards, six strategy paths and assessed evidence unchanged.
 
+[W26](problem-practice.md#a-problem-for-next-time) uses the W23 and W24 pair definitions as the only source of related problems. The learning layer validates the chosen ID and resolves the prompt in the direction of the target in the active edition. The catalogue renders that choice separately from search results and opens the ordinary case on request. The [local preference](data-model.md#saved-library-choice) has no connection to Today, graded skills, achievements or the review scheduler. No new route, service, content package or collection import is required.
+
 ## Delivery architecture
 
 GitHub Actions operates at build and release time. The browser loads the static client. From W11 it opens the learner store after startup. No learner history flows back into the build. Publishing requires the [activation checks](deployment.md#first-activation).

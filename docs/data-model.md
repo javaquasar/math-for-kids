@@ -232,6 +232,18 @@ The new cases use `library-v1/case/M119` and `library-v1/case/M120`. They start 
 
 M121, M122 and M123 have independent case drafts. Existing drafts for M046, M094 and M024 keep their values and disclosure state. A saved No in M123 is a response. Retry clears only that problem. Following a link does not mark a problem complete or write to the assessed queue.
 
+### Saved library choice
+
+[W26](problem-practice.md#a-problem-for-next-time) stores one optional string at `library-v1/later` in the existing local profile. It is the target problem ID. An absent key or `null` means no choice. A profile from W25 needs no migration. Reading a case or viewing an offer never creates a preference.
+
+**Evidence and privacy.** The library audit identified opportunities to compare two problems. It provides no basis for predicting a child's difficulty or deciding when they should return. Explain before saving that this browser keeps one chosen problem number. Anyone using the same browser profile can see that choice. Store no additional answers, ability estimates, dates, visit logs, language, translated copy or personal identifiers for this feature. Send no choice to a server.
+
+- Resolve both members in the active edition. Require distinct IDs and a link back to the chosen target. If M046 is saved, the prompt must lead from M121 to M046. Ignore malformed values, missing cases and unrelated IDs.
+- Save on request, replace only through an action that identifies both choices and clear on explicit removal. Use the existing local save and retry flow. Opening a problem, changing language or retrying an answer leaves the choice alone.
+- Use the ordinary catalogue position and case draft on open. Do not copy the source answer or overwrite the target draft. Keep filters and language-specific searches intact. Leave path, comparison and creative states under their existing owners.
+
+See [QA25](quality-assurance.md#saved-library-choice-checks) for the return and recovery checks.
+
 ### Creative mathematics drafts
 
 [W25](problem-practice.md#creative-mathematics) uses `library-v1/creative` for the open state and selected activity. Returning to the catalogue closes the panel and keeps the activity available for the next visit. An older profile starts in the existing library flow. Keep the catalogue filters, page, case responses and strategy paths independent.

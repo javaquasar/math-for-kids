@@ -1,0 +1,38 @@
+.library-later-card {
+  min-inline-size: 0;
+  margin-block: 0 .85rem;
+  padding: .65rem clamp(8px, 2.5vw, .9rem);
+  border: 1px solid #8eaca3;
+  border-inline-start: .25rem solid #317265;
+  border-radius: .75rem;
+  background: #f0f8f2;
+  color: var(--library-forest);
+  hyphens: auto;
+}
+
+.library-later-card h3 {
+  margin: 0;
+  font-size: 1.05em;
+  line-height: 1.2;
+}
+
+.library-later-card p, .library-related .library-later-options p { margin: .4rem 0 0; }
+
+.library-later-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  margin-block-start: .45rem;
+}
+
+.library-related .library-later-options {
+  margin-block-start: .7rem;
+  padding-block-start: .25rem;
+  border-block-start: 1px solid currentColor;
+}
+
+.library-related .library-later-options .wb-button { margin-block-start: 0; }
+#library-later-case-status { font-weight: 850; }
+.library-related .library-later-options #library-later-case-status:empty { margin: 0; }
+.library-related .library-later-options #library-later-case-cue { font-weight: 650; }

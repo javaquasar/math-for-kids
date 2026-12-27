@@ -251,6 +251,24 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
 
+### A problem for next time
+
+A learner can choose what to try after a break. Open a problem with a related case. Use the existing link to try the other case now or save it for a later visit. Both actions are available before answering. The learner can also carry on without choosing either.
+
+| Starting point | Possible choice | What to think about next time |
+| --- | --- | --- |
+| M013 ↔ M119 | Change who wins the last move. | Would you leave the other player the same number of objects? |
+| M050 ↔ M120 | Keep the digits and change the parity. | Which digits can go last now? |
+| M121 ↔ M046 | Move between three robots and a boat race. | Which positions follow from the clues even if the whole order is unknown? |
+| M122 ↔ M094 | Move between badge designs and numbers. | Does every first choice allow the same second choices? |
+| M123 ↔ M024 | Move between the small game and its challenge. | Which reply could spoil your plan? |
+
+The choice works in either direction. A learner can pick a simpler example to rebuild an idea or a harder case to test it. The library uses the learner's decision alone. A wrong answer never assigns work.
+
+The catalogue shows the current choice immediately and on later visits, even with no matching search results. The prompt invites the learner to think before opening the problem. A resumed activity stays open. Return to the catalogue to see the choice. Opening it reuses that problem's work, including any help already revealed. Retry starts that problem again.
+
+The browser keeps [one chosen problem number](data-model.md#saved-library-choice). To change it, explicitly replace the earlier choice. Removing it leaves both problems' work intact. Ignoring the offer leaves it available. There is no due date or credit for saving, opening or removing a problem.
+
 ### Creative mathematics
 
 Open the creative activities from the library catalogue. Choose any investigation and try a move. A learner can change their mind, undo a move or come back to an unfinished idea. There is no required order or grade. The three experiments share the library's language and leave the numbered problems and their drafts alone.
