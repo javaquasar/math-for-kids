@@ -2,6 +2,9 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Notes } from "./content/inventory-schema";
+import type { Locale } from "./content/publication";
+import { factorComparisonCopy } from "./content/factor-comparison-copy";
+import { FactorComparison } from "./factor-comparison";
 import { useLanguage } from "./language";
 import { changedAddend, sceneTotal } from "./math/static";
 import { PageLink } from "./navigation";
@@ -183,6 +186,22 @@ export function ReferenceGuideWords({ ids, back, inline, focusWarning, children 
   </div>;
 }
 
+function MultipleComparison({ locale }: { locale: Locale }) {
+  const copy = factorComparisonCopy[locale];
+  const [open, setOpen] = useState(false);
+  return <section className="factor-comparison-disclosure">
+    <Button id="factor-comparison-disclosure" variant="secondary" aria-expanded={open}
+      aria-controls={open ? "factor-comparison-disclosure-panel" : undefined} onClick={() => setOpen(current => !current)}>
+      {open ? copy.close : copy.open}
+    </Button>
+    {open && <div id="factor-comparison-disclosure-panel" className="factor-comparison-disclosure__panel">
+      <ReferenceGuideWords ids="C11" inline focusWarning>
+        <FactorComparison focusOnMount />
+      </ReferenceGuideWords>
+    </div>}
+  </section>;
+}
+
 type Filter = { topic: string; kind: string; search: string };
 const empty: Filter = { topic: "", kind: "", search: "" };
 
@@ -230,6 +249,8 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
         <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
           <h1 tabIndex={-1}>{entry.name}</h1></div>
         <StudyExample key={path} notes={notes} entry={entry} />
+        {path === "/reference/term/factor" && <FactorComparison />}
+        {path === "/reference/term/multiple" && <MultipleComparison key={locale + location.key} locale={locale} />}
       </>}</Step>;
     }
     const query = filter.search.trim().toLocaleLowerCase(locale);

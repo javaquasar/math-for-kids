@@ -1,0 +1,207 @@
+.factor-comparison,
+.factor-comparison-disclosure {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.factor-comparison {
+  --factor-ink: #174e54;
+  --factor-line: #88afb0;
+  --factor-panel: #edf8f6;
+  display: grid;
+  gap: clamp(.55rem, 2vw, .95rem);
+  margin-block-start: .85rem;
+  padding: clamp(8px, 2.4vw, 22px);
+  border: 1px solid var(--factor-line);
+  border-radius: var(--workbook-page-radius);
+  background: #f7fcfb;
+}
+
+.factor-comparison :is(h2, h3, p) { margin: 0; }
+
+.factor-comparison :is(h2, h3) {
+  color: var(--factor-ink);
+  font-size: clamp(1.25rem, 1.08rem + 1vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.14;
+}
+
+.factor-comparison :is(h2, h3):focus-visible,
+.factor-comparison__options label:has(input:focus-visible) {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+}
+
+.factor-comparison__controls,
+.factor-comparison__example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: .55rem;
+}
+
+.factor-comparison__choices {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.factor-comparison__choices legend {
+  margin-block-end: .25em;
+  padding: 0;
+  font-weight: 800;
+}
+
+.factor-comparison__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.factor-comparison__options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-block-size: 44px;
+  min-inline-size: 48px;
+  padding: 3px 6px;
+  border: 1px solid #718a91;
+  border-radius: .45rem;
+  background: white;
+  cursor: pointer;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.factor-comparison__options input {
+  inline-size: 15px;
+  block-size: 15px;
+  margin: 0;
+  accent-color: var(--factor-ink);
+}
+
+.factor-comparison__options label:has(input:checked) {
+  border-color: var(--factor-ink);
+  background: #dbefec;
+  color: var(--factor-ink);
+  box-shadow: inset 0 0 0 1px var(--factor-ink);
+}
+
+.factor-comparison__diagram {
+  min-inline-size: 0;
+  padding: clamp(8px, 2vw, 14px);
+  border: 1px solid var(--factor-line);
+  border-radius: .65rem;
+  background: var(--factor-panel);
+}
+
+.factor-comparison__board {
+  --factor-tile-size: clamp(18px, 3.2vw, 23px);
+  --factor-tile-gap: 4px;
+  display: grid;
+  gap: .35rem;
+}
+
+.factor-comparison__board:has([data-factor-row]:nth-child(7)) {
+  --factor-tile-size: clamp(13px, 2.4vw, 16px);
+  --factor-tile-gap: 3px;
+}
+
+.factor-comparison__rows-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .15em .42em;
+  color: var(--factor-ink);
+  font-weight: 700;
+}
+
+.factor-comparison__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--factor-tile-gap);
+}
+
+.factor-comparison__rows [data-factor-row] {
+  display: flex;
+  gap: var(--factor-tile-gap);
+}
+
+.factor-comparison__tile {
+  display: block;
+  flex: none;
+  inline-size: var(--factor-tile-size);
+  aspect-ratio: 1;
+  border: 2px solid #226d73;
+  border-radius: 3px;
+  background: #a7dbd5;
+}
+
+.factor-comparison__outside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .2em .5em;
+  padding-block-start: .32rem;
+  border-block-start: 1px dashed #7e9b9d;
+  font-weight: 700;
+}
+
+.factor-comparison__loose {
+  display: flex;
+  gap: 4px;
+}
+
+.factor-comparison__tile[data-factor-loose] {
+  border-color: #9b6530;
+  border-radius: 50%;
+  background: #ffdfad;
+}
+
+.factor-comparison__reading {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  min-inline-size: 0;
+  padding: clamp(8px, 2vw, 14px);
+  border: 1px solid #c2d7d4;
+  border-radius: .65rem;
+  background: white;
+  line-height: 1.45;
+}
+
+.factor-comparison__formula {
+  color: var(--factor-ink);
+  font-size: clamp(1.16rem, 1rem + 1vw, 1.62rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.factor-comparison__pairing,
+.factor-comparison__prompt { color: var(--workbook-muted); }
+
+.factor-comparison__prompt {
+  padding-block-start: .4rem;
+  border-block-start: 1px solid #c2d7d4;
+}
+
+.factor-comparison-disclosure { margin-block-start: .85rem; }
+
+.factor-comparison-disclosure [aria-expanded] {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+.factor-comparison-disclosure__panel { margin-block-start: .55rem; }
+
+@media (max-width: 39rem) {
+  .factor-comparison { border-radius: min(var(--workbook-page-radius), 16px); }
+}

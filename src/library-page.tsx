@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem, type LibraryTopic } from "./content/library";
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryCreativeWords } from "./content/library-creative-copy";
+import { libraryMixedWords } from "./content/library-mixed-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
 import { isInteractiveLibraryProblem } from "./content/library-models";
 import { isFoundationLibraryProblem, relatedLibraryCase } from "./content/library-related";
@@ -13,6 +14,8 @@ import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { editLibraryLater, libraryLaterKey, libraryLaterOffer, resolveLibraryLater, type LibraryLaterAction } from "./learning/library-later";
 import { LibraryCase } from "./library-case";
+import { editLibraryMixed, libraryMixedKey, libraryMixedView, readLibraryMixed, type LibraryMixedAction } from "./learning/library-mixed";
+import { LibraryMixedPractice } from "./library-mixed";
 import { LibraryCreative, type CreativePlace } from "./library-creative";
 import { LibraryLaterCard, LibraryLaterOptions } from "./library-later";
 import { LibraryPicker } from "./library-picker";
@@ -182,6 +185,11 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const [comparisonSource, setComparisonSource] = useSaved<string | null>("library-v1/comparison", null);
   const [creative, setCreative] = useSaved<CreativePlace>("library-v1/creative", { open: false, activity: "cuts" });
   const [savedLater, setSavedLater] = useSaved<string | null>(libraryLaterKey, null);
+  const [savedMixed, setSavedMixed] = useSaved<unknown>(libraryMixedKey, null);
+  const [choosingMixed, setChoosingMixed] = useState(false);
+  const mixed = readLibraryMixed(savedMixed, problems);
+  const mixedView = libraryMixedView(savedMixed);
+  const mixedWords = libraryMixedWords(locale);
   const later = resolveLibraryLater(savedLater, edition)?.id;
   const pending = useRef<string | null>(null);
   const byId = new Map(problems.map(item => [item.id, item]));
@@ -211,7 +219,36 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace, comparisonSource, creative, savedLater]);
+  }, [position, shown, trailPlace, comparisonSource, creative, savedLater, savedMixed, choosingMixed]);
+
+  function changeMixed(action: LibraryMixedAction, focus: string) {
+    if (editLibraryMixed(savedMixed, problems, action) === undefined) return;
+    pending.current = focus;
+    setSavedMixed((old: unknown) => {
+      const next = editLibraryMixed(old, problems, action);
+      return next === undefined ? old : next;
+    });
+    if (action.kind === "start") setChoosingMixed(false);
+  }
+
+  function parkMixedAfterLegacy() {
+    if (mixedView !== "overview" && mixedView !== "problem") return;
+    setSavedMixed((old: unknown) => {
+      const next = editLibraryMixed(old, problems, { kind: "leave" });
+      return next === undefined ? old : next;
+    });
+  }
+
+  function chooseMixed() {
+    pending.current = "library-mixed-heading";
+    setChoosingMixed(true);
+  }
+
+  function leaveMixed() {
+    pending.current = "library-mixed-entry";
+    changeMixed({ kind: "leave" }, "library-mixed-entry");
+    setChoosingMixed(false);
+  }
 
   function changeLater(action: LibraryLaterAction, focus: string) {
     if (editLibraryLater(savedLater, edition, action) === undefined) return;
@@ -241,6 +278,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
 
   function backToCatalogue() {
     pending.current = catalogueCase ? "library-question" : "library-paths-entry";
+    parkMixedAfterLegacy();
     setTrailPlace(null);
   }
 
@@ -250,6 +288,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       setCreative(previous => ({ ...previous, activity }));
     }} back={() => {
       pending.current = "library-creative-entry";
+      parkMixedAfterLegacy();
       setCreative(previous => ({ ...previous, open: false }));
     }} />;
   }
@@ -267,6 +306,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       setPage(index >= 0 ? Math.floor(index / pageSize) : shown);
       pending.current = index >= 0 ? "library-item-" + origin
         : later && origin === later ? "library-later-open" : "library-list-heading";
+      parkMixedAfterLegacy();
       setComparisonSource(null);
       setPosition(null);
     }
@@ -332,6 +372,14 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       setTrailPlace({ trailId: id, stepId: null });
     }} open={show} back={backToCatalogue} />;
 
+  if (choosingMixed || mixedView === "overview" || mixedView === "problem") {
+    return <LibraryMixedPractice locale={locale} copy={copy} problems={problems} topicMarks={topicMarks} series={mixed} saved={savedMixed}
+      choosing={choosingMixed} change={changeMixed} choose={chooseMixed} leave={leaveMixed} cancel={() => {
+        pending.current = "library-mixed-change";
+        setChoosingMixed(false);
+      }} />;
+  }
+
   return <section className="library-list" aria-labelledby="library-list-heading">
     <div className="library-section-header">
       <h2 id="library-list-heading" tabIndex={-1}>{copy.list}</h2>
@@ -344,6 +392,10 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
           pending.current = "library-creative-heading";
           setCreative(previous => ({ ...previous, open: true }));
         }}>{libraryCreativeWords(locale).title} <span aria-hidden="true">→</span></Button>
+        <Button id="library-mixed-entry" variant="secondary" onClick={mixed
+          ? () => changeMixed({ kind: "overview" }, "library-mixed-heading") : chooseMixed}>
+          {mixed ? mixedWords.resume : mixedWords.title} <span aria-hidden="true">→</span>
+        </Button>
       </div>
     </div>
     {later && <LibraryLaterCard locale={locale} id={later} open={() => show(later)}

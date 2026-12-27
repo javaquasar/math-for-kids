@@ -251,6 +251,32 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
 
+### Mixed library sets
+
+W32 invites a child to switch between different kinds of reasoning in a short session. Choose two or three of the eight topics. The set contains two problems per topic. The overview gives the position, ID and topic of each problem. Open any position, move in either direction or return to an earlier problem. The marked position tells the child where to resume. It makes no claim about mastery. After the last problem, use the button below it to return to the set and choose any problem to revisit.
+
+For example, choose patterns and geometry. Try one pattern, one geometry problem, a different pattern and a different geometry problem. After the second geometry problem, revisit the first one and explain which detail helped. The child can stop at any point.
+
+```mermaid
+flowchart TD
+    A[Problem library] --> B[Choose two or three topics]
+    B -->|Start| C[See four or six problems]
+    C --> D[Open a problem]
+    D -->|Previous or next| D
+    D -->|Revisit any position| C
+    C -->|Another set| C
+    C -->|Change topics| B
+    B -->|Cancel a change| C
+    C -->|Return to the list| A
+    A -->|Resume| C
+```
+
+**How the set is built.** Use the full library, even when the current search has no matches. Keep topics in library order. Within each topic, start with the lowest level and use the problem ID to break ties. Take one problem per topic, then repeat the same topic order with the next problem in each list. The pool includes solved problems. When a solution is already visible, the child can reread it or retry that problem.
+
+**Another set.** For the same topics, continue after the last problem used in each topic, wrapping at the end. Exclude both problems just used in each topic. An immediate replacement needs at least four distinct problems in every selected topic. Preserve the current set if a replacement is unavailable. Changing the topic selection takes effect only when the learner starts the new set.
+
+**After a break.** Reopen a saved problem at its current position. If the learner returned to the catalogue, resume from the overview. The [saved position](data-model.md#mixed-library-position) and existing problem drafts follow the same problems in the selected language. The original drawing and explanations remain attached to their problem. See [QA31](quality-assurance.md#mixed-library-set-checks).
+
 ### A problem for next time
 
 A learner can choose what to try after a break. Open a problem with a related case. Use the existing link to try the other case now or save it for a later visit. Both actions are available before answering. The learner can also carry on without choosing either.
@@ -367,6 +393,76 @@ The other 120 problems keep their single hint. Reading a clue preserves the answ
 **W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
 
 Only a checked, matching incorrect value gets this message. Editing clears the previous message. Checking another value evaluates it afresh. A blank, invalid entry or other wrong answer keeps its usual feedback. A correct answer or a request for the worked solution opens the explanation. Neither type of help creates a grade, a new review or an award.
+
+### Choosing a method
+
+W31 lets a learner decide where to start while the problem is still open. Offer both first steps together, with neither selected. A child who already has a plan can choose their own approach or go straight to the answer field. Both suggested starts are mathematically sound. In the [D5 proof exercise](#d5--reasoning) the learner instead has to identify which argument establishes a claim.
+
+| Problem | One way to begin | Another way to begin | What to think about |
+| --- | --- | --- | --- |
+| M045 · Letter multiplication | Bound the product to narrow the possible hundreds digits. | Try a units digit and record the last digit of the product and the carry. | Which part of the multiplication could you check next? |
+| M081 · Seedlings | Put two aside and find a count that fills groups of all three sizes. | Start with the smallest total above 100 that leaves two outside groups of seven. Add seven at a time and test the other two group sizes. | How will you know you have found the smallest total? |
+| M090 · Repeated division | List the numbers that divide evenly by five and check each for further divisions. | Count how many numbers allow the first division, then the second, and so on. | How will you avoid missing an extra division? |
+
+Ask the learner to explain their choice aloud or on paper. Give a specific question for each approach, including a plan of their own. An optional comparison explains what each start helps them notice. Leave the calculation to the child. Keep the original question, drawing and entered answer available.
+
+```mermaid
+flowchart TD
+    A[Read the problem] --> B[Compare two starting points]
+    A --> F[Enter a numerical answer]
+    B --> C[Choose a suggestion or a different idea]
+    B -->|Compare first| E[Read what each start helps you notice]
+    E --> C
+    C --> D[Explain the choice aloud or on paper]
+    D -->|Reconsider| B
+    D -->|Compare| E
+    D --> F
+    E --> F
+    F --> G[Check the number]
+```
+
+The child can change their choice or leave without choosing. No method receives a score. A correct number establishes only the result of the ordinary check. See [temporary state](data-model.md#problem-library-drafts) and [QA30](quality-assurance.md#method-choice-checks).
+
+### Worked reasoning
+
+W29 offers a second way to use the three problems with [graduated hints](#help-with-a-problem). A clue can help a child who wants to keep working alone. The walkthrough is for a child who wants to follow an argument one decision at a time.
+
+```mermaid
+flowchart TD
+    A[Read the original problem] --> B[Open the first question]
+    B --> C[Predict the next step on paper or aloud]
+    C --> D[Ask to see one explanation]
+    D --> E[Explain what changed]
+    E -->|Another question| C
+    E -->|Ready to solve| F[Try an answer or request the solution]
+    A --> F
+    F -->|Correct or explicitly revealed| G[Read the full solution]
+    F -->|Needs another try| A
+```
+
+| Problem | What to notice | What to leave for the learner |
+| --- | --- | --- |
+| M045 · Letter multiplication | Read the units and hundreds in the same diagram. Bound the hundreds digit, then use the carry from the units to reason about the tens. | Find the digit A. Check that the product matches every letter and that the three digits differ. |
+| M081 · Seedlings | Set two aside. Look for counts that can form complete groups of 3, 4 and 7. Explain why consecutive possible counts are 84 apart. | Restore the two seedlings and explain why no smaller total over 100 works. |
+| M090 · Repeated division | Find the numbers that contribute a five to the product. Check whether any of them contributes more than one. | Count all the divisions and explain why another division is impossible. |
+
+Keep the original question, its drawing when present, the answer field and the ordinary help available while the child explores. Opening the walkthrough shows only the first question. The first two reveals each add an explanation and a new question. The third question asks the learner to finish the problem. Keep the final calculation behind the usual solution controls. Returning to the question keeps the current step. Close and reopen the walkthrough to resume it during the same visit. Use the separate restart control to return to the first question without clearing the answer.
+
+The learner can submit an answer or request the full solution directly at any point. On M045, after both explanations, finish the carry argument in the solution whether the child checks a correct answer or requests the solution. A child who requests the solution directly before those steps sees the original argument. Opening an intermediate explanation never submits an answer. Keep predictions private and leave assessed review unchanged. See [draft behavior](data-model.md#problem-library-drafts) and [QA28](quality-assurance.md#worked-reasoning-checks).
+
+### Related examples
+
+W30 gives the learner another chance to use a method after reading a solution. In M045, M081 or M090, check a correct answer or open the full solution. Either route offers the same two examples. Reading the [walkthrough](#worked-reasoning) first is optional.
+
+| Problem | First example | Second example | What to reconsider |
+| --- | --- | --- | --- |
+| M045 | AB × 3 = BAC | AB × 9 = BAC | The carry can change. Assign different digits to A, B and C, with A and B nonzero. Read the diagram for the selected example and find A. |
+| M081 | Groups of 2, 3 or 5 always leave one. Find the smallest total above 80. | Groups of 3, 5 or 8 always leave two. Find the smallest total above 150. | Set aside the common remainder. Which full groups clear the new lower bound once the remainder is restored? |
+| M090 | Divide the product from 1 through 29 repeatedly by 5. | Divide the product from 1 through 28 repeatedly by 3. | Count every exact division. Does any number contribute a third division? |
+
+Let the learner choose either example first. Keep the other example’s answer and explanation hidden. A wrong answer leaves room for another attempt. A correct check or an explicit request opens the selected explanation. The child can retry just that example, switch to the other one or return to the original solution.
+
+These six examples belong to the three solutions. The [W23 pairs](#related-problems) have separate catalogue entries and saved drafts. Here, unfinished work lasts only for the [current visit](data-model.md#problem-library-drafts). Check the mathematics and language of every example under [QA29](quality-assurance.md#related-example-checks). Success after a worked solution supplies no evidence of unaided recall.
 
 ### Checking your work
 

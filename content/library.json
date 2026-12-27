@@ -993,6 +993,176 @@
         "  B A C"
       ]
     },
+    "variants": [
+      {
+        "key": "M045-v1",
+        "givens": {
+          "kind": "digit-product",
+          "by": 3
+        },
+        "answer": 5,
+        "explanations": {
+          "en": [
+            "A two-digit number is at most 99, so the product is at most 99 × 3 = 297. The hundreds digit B is therefore 1 or 2.",
+            "Both 1 × 3 and 2 × 3 fit in the ones place, so there is no carry. The first two digits of the product read B and A, so 3 × A = 10 × B + A. Take away one A from both sides to get 2 × A = 10 × B.",
+            "Since 2 × A is at most 18, B must be 1. Then 2 × A = 10 gives A = 5. Check 51 × 3 = 153."
+          ],
+          "uk": [
+            "Двоцифрове число не більше за 99, отже добуток не більший за 99 × 3 = 297. Тому цифра сотень B дорівнює 1 або 2.",
+            "І 1 × 3, і 2 × 3 вміщуються в розряді одиниць, тому переносити нічого. Перші дві цифри добутку — B та A, тому 3 × A = 10 × B + A. Відніми одне A з обох частин, отримаєш 2 × A = 10 × B.",
+            "Оскільки 2 × A не більше за 18, B дорівнює 1. Тоді 2 × A = 10, отже A = 5. Перевірка 51 × 3 = 153."
+          ],
+          "ru": [
+            "Двузначное число не больше 99, значит, произведение не больше 99 × 3 = 297. Поэтому цифра сотен B равна 1 или 2.",
+            "И 1 × 3, и 2 × 3 помещаются в разряде единиц, поэтому переноса нет. Первые две цифры произведения — B и A, значит 3 × A = 10 × B + A. Вычти одно A из обеих частей, получится 2 × A = 10 × B.",
+            "Так как 2 × A не больше 18, B равно 1. Тогда 2 × A = 10, значит A = 5. Проверка 51 × 3 = 153."
+          ]
+        }
+      },
+      {
+        "key": "M045-v2",
+        "givens": {
+          "kind": "digit-product",
+          "by": 9
+        },
+        "answer": 8,
+        "explanations": {
+          "en": [
+            "The product is at most 99 × 9 = 891, so B is between 1 and 8. Think of 9 × B as 10 × B minus B. Borrow one ten to subtract B, leaving 10 − B ones. The carry is B − 1.",
+            "The first two digits of the product are B and A, so 9 × A + B − 1 = 10 × B + A. Rearrange it to get 8 × A = 9 × B + 1. The right side is 8 × B + (B + 1). The first part already fits groups of 8, so B + 1 must also fit groups of 8 exactly.",
+            "With B from 1 to 8, B + 1 is from 2 to 9. Only 8 in that interval fits exactly into groups of 8, so B = 7. Then 8 × A = 64 gives A = 8. Check 87 × 9 = 783."
+          ],
+          "uk": [
+            "Добуток не більший за 99 × 9 = 891, тому B може бути від 1 до 8. Запиши 9 × B як 10 × B мінус B. Щоб відняти B, розміняй один десяток. В одиницях буде 10 − B, а в десятки перенеси B − 1.",
+            "Перші дві цифри добутку — B та A, тому 9 × A + B − 1 = 10 × B + A. Після спрощення маємо 8 × A = 9 × B + 1. Права частина дорівнює 8 × B + (B + 1). Перший доданок уже ділиться на 8 націло, тому B + 1 теж має ділитися на 8 націло.",
+            "Якщо B від 1 до 8, то B + 1 від 2 до 9. У цьому проміжку лише 8 ділиться на 8 націло, отже B = 7. Тоді 8 × A = 64, тобто A = 8. Перевірка 87 × 9 = 783."
+          ],
+          "ru": [
+            "Произведение не больше 99 × 9 = 891, поэтому B может быть от 1 до 8. Запиши 9 × B как 10 × B минус B. Чтобы вычесть B, разменяй один десяток. В единицах будет 10 − B, а в десятки перенеси B − 1.",
+            "Первые две цифры произведения — B и A, значит 9 × A + B − 1 = 10 × B + A. После упрощения получится 8 × A = 9 × B + 1. Правая часть равна 8 × B + (B + 1). Первое слагаемое уже делится на 8 нацело, поэтому B + 1 тоже должно делиться на 8 нацело.",
+            "Если B от 1 до 8, то B + 1 от 2 до 9. В этом промежутке только 8 делится на 8 нацело, значит B = 7. Тогда 8 × A = 64, то есть A = 8. Проверка 87 × 9 = 783."
+          ]
+        }
+      }
+    ],
+    "firstSteps": {
+      "en": {
+        "methods": [
+          {
+            "key": "bounds",
+            "title": "Look at the hundreds digit",
+            "start": "Take the largest of all two-digit numbers and multiply it by 6. Which digits are worth trying for B?",
+            "why": "How does that product let you rule out some digits for B?",
+            "benefit": "Even if you allow repeated digits for this check, you can rule out some hundreds digits before working column by column."
+          },
+          {
+            "key": "carry",
+            "title": "Start in the ones column",
+            "start": "Try a possible digit for B. Multiply it by 6 and note the ones digit and anything you carry to the tens.",
+            "why": "Why is it useful to write down both the ones digit and what you carry?",
+            "benefit": "The ones column gives two checks for each guess. You can compare the last digit and use the carry in the next column."
+          }
+        ],
+        "ownWhy": "Why would your first check help you narrow down a digit for A or B?"
+      },
+      "uk": {
+        "methods": [
+          {
+            "key": "bounds",
+            "title": "Подивись на цифру сотень",
+            "start": "Візьми найбільше з усіх двоцифрових чисел і помнож його на 6. Які цифри варто перевірити для B?",
+            "why": "Як цей добуток допоможе відкинути деякі варіанти цифри B?",
+            "benefit": "Для цієї перевірки можна брати й однакові цифри. Так можна відкинути деякі цифри сотень ще до множення стовпчиком."
+          },
+          {
+            "key": "carry",
+            "title": "Почни з одиниць",
+            "start": "Спробуй одну можливу цифру для B. Помнож її на 6 й запиши цифру одиниць і скільки десятків переносиш.",
+            "why": "Чому варто записати і цифру одиниць, і те, що переносиш?",
+            "benefit": "Розряд одиниць дає дві підказки для кожної проби. Можна звірити останню цифру й використати перенесене в наступному розряді."
+          }
+        ],
+        "ownWhy": "Чому твоя перша перевірка допоможе звузити вибір цифри для A або B?"
+      },
+      "ru": {
+        "methods": [
+          {
+            "key": "bounds",
+            "title": "Посмотри на цифру сотен",
+            "start": "Возьми самое большое из всех двузначных чисел и умножь его на 6. Какие цифры стоит проверить для B?",
+            "why": "Как это произведение поможет отбросить некоторые варианты цифры B?",
+            "benefit": "Для этой проверки можно брать и одинаковые цифры. Так можно отбросить некоторые цифры сотен ещё до умножения столбиком."
+          },
+          {
+            "key": "carry",
+            "title": "Начни с единиц",
+            "start": "Попробуй одну возможную цифру для B. Умножь её на 6 и запиши цифру единиц и сколько десятков переносишь.",
+            "why": "Почему полезно записать и цифру единиц, и то, что переносишь?",
+            "benefit": "Разряд единиц даёт две подсказки для каждой пробы. Можно сверить последнюю цифру и использовать перенос в следующем разряде."
+          }
+        ],
+        "ownWhy": "Почему твоя первая проверка поможет сузить выбор цифры для A или B?"
+      }
+    },
+    "workedReasoning": {
+      "en": {
+        "steps": [
+          {
+            "key": "bounds",
+            "prompt": "Imagine AB could be any two-digit number. What is the largest result when you multiply by 6? Which digits would you check for B?",
+            "explanation": "Even if we allow equal digits, the largest two-digit number is 99, and 99 × 6 = 594. So AB × 6 is at most 594. The three-digit product has a hundreds digit B from 1 to 5."
+          },
+          {
+            "key": "carry",
+            "prompt": "Multiply each possible B by 6. Which carry could leave A in the tens place?",
+            "explanation": "Multiplying B by 6 carries at most three tens. In the tens column, 6 × A plus the carry must end in A. Take away one A. What is left is 5 × A plus the carry, which must end in 0. Since 5 × A ends in 0 or 5, adding one, two or three cannot make it end in 0. Only B = 1 gives no carry."
+          }
+        ],
+        "final": {
+          "key": "choose-digit",
+          "prompt": "With B = 1 and no carry, which digit A makes 6 × A start with 1 and end in A?",
+          "bridge": "In the ones place, 1 × 6 gives C = 6, with no tens to carry. The first two digits of the product are 1 and A, so 6 × A = 10 + A. Take away one A from both sides. Then 5 × A = 10, so A = 2."
+        }
+      },
+      "uk": {
+        "steps": [
+          {
+            "key": "bounds",
+            "prompt": "Уяви, що замість AB можна взяти будь-яке двоцифрове число. Який найбільший результат дасть множення на 6? Які цифри варто перевірити для B?",
+            "explanation": "Якщо дозволити й однакові цифри, найбільше двоцифрове число — 99, а 99 × 6 = 594. Отже, AB × 6 не більше за 594. Цифра сотень B у трицифровому добутку може бути від 1 до 5."
+          },
+          {
+            "key": "carry",
+            "prompt": "Помнож кожне можливе B на 6. Що можна перенести в десятки, щоб їхньою цифрою залишилася A?",
+            "explanation": "При множенні B на 6 переносимо не більше трьох десятків. Число 6 × A плюс перенесене має закінчуватися на A. Відніми одне A. Тоді 5 × A плюс перенесене має закінчуватися на 0. Число 5 × A закінчується на 0 або 5, тож, додавши один, два чи три, нуля в кінці не отримаємо. Лише при B = 1 нічого переносити не треба."
+          }
+        ],
+        "final": {
+          "key": "choose-digit",
+          "prompt": "Якщо B = 1 і нічого не переносимо, при якій цифрі A число 6 × A починається на 1 і закінчується на A?",
+          "bridge": "У розряді одиниць 1 × 6 дає C = 6, тож у десятки нічого не переносимо. Перші дві цифри добутку — 1 і A, тому 6 × A = 10 + A. Відніми одне A з обох частин рівності. Маємо 5 × A = 10, отже A = 2."
+        }
+      },
+      "ru": {
+        "steps": [
+          {
+            "key": "bounds",
+            "prompt": "Представь, что вместо AB можно взять любое двузначное число. Какой самый большой результат даст умножение на 6? Какие цифры стоит проверить для B?",
+            "explanation": "Если разрешить и одинаковые цифры, самое большое двузначное число — 99, а 99 × 6 = 594. Значит, AB × 6 не больше 594. Цифра сотен B в трёхзначном произведении может быть от 1 до 5."
+          },
+          {
+            "key": "carry",
+            "prompt": "Умножь каждое возможное B на 6. Что можно перенести в десятки, чтобы их цифрой осталась A?",
+            "explanation": "При умножении B на 6 переносим не больше трёх десятков. Число 6 × A плюс перенос должно оканчиваться на A. Вычти одно A. Тогда 5 × A плюс перенос должно оканчиваться на 0. Число 5 × A оканчивается на 0 или 5, поэтому, прибавив один, два или три, ноль в конце не получим. Только при B = 1 ничего переносить не нужно."
+          }
+        ],
+        "final": {
+          "key": "choose-digit",
+          "prompt": "Если B = 1 и переноса нет, при какой цифре A число 6 × A начинается с 1 и заканчивается на A?",
+          "bridge": "В разряде единиц 1 × 6 даёт C = 6, поэтому в десятки ничего не переносим. Первые две цифры произведения — 1 и A, поэтому 6 × A = 10 + A. Вычти одно A из обеих частей равенства. Получится 5 × A = 10, значит A = 2."
+        }
+      }
+    },
     "extraHints": {
       "en": [
         "In AB, B is in the ones place. That same digit is in the hundreds place in BAC.",
@@ -1880,6 +2050,185 @@
     "topic": "divisibility",
     "level": 2,
     "answer": 170,
+    "variants": [
+      {
+        "key": "M081-v1",
+        "givens": {
+          "kind": "equal-groups",
+          "above": 80,
+          "sizes": [
+            2,
+            3,
+            5
+          ],
+          "outside": 1
+        },
+        "answer": 91,
+        "explanations": {
+          "en": [
+            "Set one bead aside. The number in the full groups is at least 80 and must divide evenly by 2, 3 and 5.",
+            "The group sizes share no divisor greater than 1 in any pair, so the possible counts in full groups are multiples of 2 × 3 × 5 = 30.",
+            "60 is below 80. The next multiple of 30 is 90, which is above 80. So 90 is the first possible count in full groups. Add the bead you set aside. The total is 90 + 1 = 91."
+          ],
+          "uk": [
+            "Відклади одну намистину. У повних групах їх має бути щонайменше 80, і ця кількість ділиться націло на 2, 3 і 5.",
+            "Жодна пара розмірів груп не має спільного дільника, більшого за 1. Тому можливі кількості в повних групах кратні 2 × 3 × 5 = 30.",
+            "60 менше за 80. Наступне кратне 30 — це 90, а воно більше за 80. Тож 90 — найменша можлива кількість у повних групах. Поверни відкладену намистину. Маємо 90 + 1 = 91."
+          ],
+          "ru": [
+            "Отложи одну бусину. В полных группах их должно быть не меньше 80, и это число делится нацело на 2, 3 и 5.",
+            "Ни у одной пары размеров групп нет общего делителя больше 1. Поэтому возможные количества в полных группах кратны 2 × 3 × 5 = 30.",
+            "60 меньше 80. Следующее кратное 30 — это 90, а оно больше 80. Значит, 90 — наименьшее возможное количество в полных группах. Верни отложенную бусину. Получим 90 + 1 = 91."
+          ]
+        }
+      },
+      {
+        "key": "M081-v2",
+        "givens": {
+          "kind": "equal-groups",
+          "above": 150,
+          "sizes": [
+            3,
+            5,
+            8
+          ],
+          "outside": 2
+        },
+        "answer": 242,
+        "explanations": {
+          "en": [
+            "Set two seeds aside. The number in full groups is greater than 148 and must divide evenly by 3, 5 and 8.",
+            "The group sizes share no divisor greater than 1 in any pair, so the possible counts in full groups are multiples of 3 × 5 × 8 = 120.",
+            "120 is below 148. The next multiple of 120 is 240, which is above 148. So 240 is the first possible count in full groups. Add the seeds you set aside. The total is 240 + 2 = 242."
+          ],
+          "uk": [
+            "Відклади дві насінини. У повних групах їх має бути понад 148, і ця кількість ділиться націло на 3, 5 і 8.",
+            "Жодна пара розмірів груп не має спільного дільника, більшого за 1. Тому можливі кількості в повних групах кратні 3 × 5 × 8 = 120.",
+            "120 менше за 148. Наступне кратне 120 — це 240, а воно більше за 148. Тож 240 — найменша можлива кількість у повних групах. Поверни відкладені насінини. Маємо 240 + 2 = 242."
+          ],
+          "ru": [
+            "Отложи два семени. В полных группах их должно быть больше 148, и это число делится нацело на 3, 5 и 8.",
+            "Ни у одной пары размеров групп нет общего делителя больше 1. Поэтому возможные количества в полных группах кратны 3 × 5 × 8 = 120.",
+            "120 меньше 148. Следующее кратное 120 — это 240, а оно больше 148. Значит, 240 — наименьшее возможное количество в полных группах. Верни отложенные семена. Получим 240 + 2 = 242."
+          ]
+        }
+      }
+    ],
+    "firstSteps": {
+      "en": {
+        "methods": [
+          {
+            "key": "group-together",
+            "title": "Set two seedlings aside",
+            "start": "Look for a number that fits exactly into groups of 3, of 4 and of 7 after setting two seedlings aside.",
+            "why": "Why will setting two aside let you look for one count that fits all three group sizes exactly?",
+            "benefit": "Working with the seedlings in the full groups lets you use all three group sizes together."
+          },
+          {
+            "key": "by-seven",
+            "title": "Add 7 each time",
+            "start": "Find the smallest total greater than 100 that leaves two outside groups of 7. Check whether groups of 3 and of 4 each leave two outside as well. If either check fails, add 7 and check both again.",
+            "why": "Why won't adding 7 skip any total that fits the rule for groups of 7?",
+            "benefit": "Starting with one group size gives an ordered list. You can test each total against the other two group sizes as you go."
+          }
+        ],
+        "ownWhy": "Why does your first check help you find the smallest total that meets all the rules?"
+      },
+      "uk": {
+        "methods": [
+          {
+            "key": "group-together",
+            "title": "Відклади два саджанці",
+            "start": "Відклади два саджанці й шукай кількість, яка вкладається в повні групи по 3, по 4 і по 7.",
+            "why": "Чому після відкладання двох саджанців можна шукати одну кількість, що підходить для всіх трьох розмірів груп?",
+            "benefit": "Якщо рахувати лише саджанці в повних групах, можна враховувати відразу всі три розміри груп."
+          },
+          {
+            "key": "by-seven",
+            "title": "Додавай по 7",
+            "start": "Знайди найменшу кількість понад 100, за якої два саджанці залишаються поза групами по 7. Перевір, чи по два залишаються і для груп по 3 та по 4. Якщо хоча б одна перевірка не вдалася, додай 7 і повтори обидві.",
+            "why": "Чому, додаючи по 7, ти не пропустиш жодного числа, яке підходить для груп по 7?",
+            "benefit": "Якщо почати з одного розміру груп, виходить список у порядку зростання. Інші два розміри можна перевіряти для кожної кількості в списку."
+          }
+        ],
+        "ownWhy": "Чому твоя перша перевірка допоможе знайти найменшу кількість, що відповідає всім умовам?"
+      },
+      "ru": {
+        "methods": [
+          {
+            "key": "group-together",
+            "title": "Отложи два саженца",
+            "start": "Отложи два саженца и ищи количество, которое раскладывается на полные группы по 3, по 4 и по 7.",
+            "why": "Почему после того, как отложили два саженца, можно искать одно количество для всех трёх размеров групп?",
+            "benefit": "Если считать только саженцы в полных группах, можно учитывать сразу все три размера групп."
+          },
+          {
+            "key": "by-seven",
+            "title": "Прибавляй по 7",
+            "start": "Найди наименьшее количество больше 100, при котором два саженца остаются вне групп по 7. Проверь, остаются ли по два и для групп по 3 и по 4. Если хотя бы одна проверка не удалась, прибавь 7 и повтори обе.",
+            "why": "Почему, прибавляя по 7, ты не пропустишь ни одного числа, которое подходит для групп по 7?",
+            "benefit": "Если начать с одного размера групп, получится список по возрастанию. Остальные два размера можно проверять для каждого числа в списке."
+          }
+        ],
+        "ownWhy": "Почему твоя первая проверка поможет найти наименьшее количество, которое подходит под все условия?"
+      }
+    },
+    "workedReasoning": {
+      "en": {
+        "steps": [
+          {
+            "key": "set-aside",
+            "prompt": "What must be true of the number in full groups if you set the two extra seedlings aside?",
+            "explanation": "After setting two seedlings aside, the count in full groups is still greater than 98, so it is at least 99. It must fit exactly into groups of 3, 4 and 7."
+          },
+          {
+            "key": "common-step",
+            "prompt": "Set the rule about more than 100 seedlings aside for a moment. What is the smallest positive count that fits all three group sizes? How do you know?",
+            "explanation": "A number that fits groups of 3 and of 4 must be a multiple of 12 because the only whole number that divides both 3 and 4 evenly is 1. The number of groups of 12 must then be a multiple of 7 because the only whole number that divides both 12 and 7 evenly is 1. Seven groups of 12 make 84. Every count that fits all three sizes is a multiple of 84."
+          }
+        ],
+        "final": {
+          "key": "cross-boundary",
+          "prompt": "Which multiple of 84 is the first that reaches 99 or more? Put the two seedlings back. Why is your total the smallest one that works?"
+        }
+      },
+      "uk": {
+        "steps": [
+          {
+            "key": "set-aside",
+            "prompt": "Що має виконуватися для кількості саджанців у повних групах, якщо відкласти два зайві?",
+            "explanation": "Коли відкладаємо два саджанці, у повних групах залишається понад 98, тобто щонайменше 99. Ця кількість має ділитися націло на 3, 4 і 7."
+          },
+          {
+            "key": "common-step",
+            "prompt": "Поки що відклади умову, що саджанців має бути понад 100. Яке найменше додатне число підходить для всіх трьох розмірів груп? Як це обґрунтувати?",
+            "explanation": "Число, яке ділиться на 3 і на 4, кратне 12, бо в 3 і 4 немає спільного дільника, більшого за 1. Кількість груп по 12 має бути кратною 7, бо в 12 і 7 теж немає спільного дільника, більшого за 1. Сім груп по 12 дають 84. Отже, кожна кількість, що підходить для всіх трьох розмірів груп, кратна 84."
+          }
+        ],
+        "final": {
+          "key": "cross-boundary",
+          "prompt": "Яке найменше кратне 84 не менше за 99? Поверни два відкладені саджанці. Чому отримана кількість найменша з можливих?"
+        }
+      },
+      "ru": {
+        "steps": [
+          {
+            "key": "set-aside",
+            "prompt": "Что должно выполняться для количества саженцев в полных группах, если отложить два лишних?",
+            "explanation": "Если отложить два саженца, в полных группах будет больше 98, то есть не меньше 99. Это число должно делиться нацело на 3, 4 и 7."
+          },
+          {
+            "key": "common-step",
+            "prompt": "Пока отложи условие, что саженцев должно быть больше 100. Какое наименьшее положительное число подходит для всех трёх размеров групп? Как это обосновать?",
+            "explanation": "Число, которое делится на 3 и на 4, кратно 12, потому что у 3 и 4 нет общего делителя больше 1. Число групп по 12 должно быть кратно 7, потому что у 12 и 7 тоже нет общего делителя больше 1. Семь групп по 12 дают 84. Значит, любое число, подходящее для всех трёх размеров групп, кратно 84."
+          }
+        ],
+        "final": {
+          "key": "cross-boundary",
+          "prompt": "Какое наименьшее кратное 84 не меньше 99? Верни два отложенных саженца. Почему получившееся количество — наименьшее из возможных?"
+        }
+      }
+    },
     "extraHints": {
       "en": [
         "When you test a total, check both rules. It must be bigger than 100 and leave two seedlings outside the full groups for every group size.",
@@ -2107,6 +2456,175 @@
     "topic": "divisibility",
     "level": 2,
     "answer": 7,
+    "variants": [
+      {
+        "key": "M090-v1",
+        "givens": {
+          "kind": "successive-divisions",
+          "through": 29,
+          "by": 5
+        },
+        "answer": 6,
+        "explanations": {
+          "en": [
+            "The numbers 5, 10, 15, 20 and 25 each let you divide the product by 5 once. Because 5 is prime, no other number adds a division.",
+            "You get one additional division from 25 = 5 × 5. The next multiple of 25 is 50, beyond 29. Three divisions from one number would require at least 125, which is also beyond 29.",
+            "Thus the product can be divided by 5 exactly 5 + 1 = 6 times."
+          ],
+          "uk": [
+            "Числа 5, 10, 15, 20 і 25 дають по одному діленню добутку на 5. Оскільки 5 — просте число, жодне інше число не дає такого ділення.",
+            "Маємо одне додаткове ділення завдяки 25 = 5 × 5. Наступне кратне 25 — це 50, а воно більше за 29. Для трьох ділень від одного числа потрібно щонайменше 125, а це теж більше за 29.",
+            "Отже, добуток можна поділити на 5 рівно 5 + 1 = 6 разів."
+          ],
+          "ru": [
+            "Числа 5, 10, 15, 20 и 25 дают по одному делению произведения на 5. Поскольку 5 — простое число, ни одно другое число такого деления не даёт.",
+            "Получаем одно дополнительное деление благодаря 25 = 5 × 5. Следующее кратное 25 — это 50, а оно больше 29. Для трёх делений от одного числа нужно хотя бы 125, а это тоже больше 29.",
+            "Значит, произведение можно разделить на 5 ровно 5 + 1 = 6 раз."
+          ]
+        }
+      },
+      {
+        "key": "M090-v2",
+        "givens": {
+          "kind": "successive-divisions",
+          "through": 28,
+          "by": 3
+        },
+        "answer": 13,
+        "explanations": {
+          "en": [
+            "There are 9 multiples of 3 up to 28 because 9 × 3 = 27 and 10 × 3 = 30. Each of these gives at least one division. Since 3 is prime, no other number adds one.",
+            "Each of 9, 18 and 27 gives one extra division because it divides evenly by 3 × 3 = 9. Only 27 = 3 × 3 × 3 allows a third. There is no fourth from one number because 81 is bigger than 28.",
+            "The first, second and third divisions count up to 9 + 3 + 1 = 13."
+          ],
+          "uk": [
+            "Є 9 чисел, кратних 3, до 28 включно. Справді, 9 × 3 = 27, а 10 × 3 = 30. Кожне з цих чисел дає щонайменше одне ділення. Оскільки 3 — просте число, інші числа не дають такого ділення.",
+            "Кожне з чисел 9, 18 і 27 дає одне додаткове ділення, бо ділиться на 3 × 3 = 9. Лише 27 = 3 × 3 × 3 дає третє. Четвертого ділення від одного числа немає, бо 81 більше за 28.",
+            "Перші, другі й треті ділення разом дають 9 + 3 + 1 = 13."
+          ],
+          "ru": [
+            "Есть 9 чисел, кратных 3, до 28 включительно. Действительно, 9 × 3 = 27, а 10 × 3 = 30. Каждое из этих чисел даёт хотя бы одно деление. Поскольку 3 — простое число, другие числа такого деления не дают.",
+            "Каждое из чисел 9, 18 и 27 даёт одно дополнительное деление, потому что делится на 3 × 3 = 9. Только 27 = 3 × 3 × 3 даёт третье. Четвёртого деления от одного числа нет, потому что 81 больше 28.",
+            "Первые, вторые и третьи деления дают вместе 9 + 3 + 1 = 13."
+          ]
+        }
+      }
+    ],
+    "firstSteps": {
+      "en": {
+        "methods": [
+          {
+            "key": "list-fives",
+            "title": "Make a list",
+            "start": "Write down the numbers that divide evenly by 5. Check each one again to see if another division is possible.",
+            "why": "How would your list help you remember to check whether a number allows another division?",
+            "benefit": "A list lets you see which numbers you have checked and which need another look."
+          },
+          {
+            "key": "count-rounds",
+            "title": "Count in rounds",
+            "start": "Count how many numbers allow at least one division by 5. Separate that from the count of numbers that allow at least two divisions. Consider further rounds in the same way.",
+            "why": "If a number allows two divisions, why does it belong in both counts?",
+            "benefit": "Counting in rounds lets you track repeated divisions without writing out every number."
+          }
+        ],
+        "ownWhy": "How will your first step help you count all the divisions by 5?"
+      },
+      "uk": {
+        "methods": [
+          {
+            "key": "list-fives",
+            "title": "Склади список",
+            "start": "Випиши числа, які діляться на 5 націло. Перевір кожне з них ще раз і з’ясуй, чи можна поділити знову.",
+            "why": "Як список допоможе не забути перевірити, чи можна поділити число ще раз?",
+            "benefit": "У списку видно, які числа вже перевірено і до яких варто повернутися."
+          },
+          {
+            "key": "count-rounds",
+            "title": "Полічи окремо для кожного ділення",
+            "start": "Полічи, скільки чисел ділиться на 5 націло хоча б раз. Окремо полічи, скільки чисел ділиться націло хоча б двічі поспіль. Так само подумай про наступні ділення.",
+            "why": "Якщо число можна поділити двічі, чому воно входить в обидва підрахунки?",
+            "benefit": "Так можна врахувати повторні ділення без списку всіх чисел."
+          }
+        ],
+        "ownWhy": "Як твій перший крок допоможе врахувати всі ділення на 5?"
+      },
+      "ru": {
+        "methods": [
+          {
+            "key": "list-fives",
+            "title": "Составь список",
+            "start": "Выпиши числа, которые делятся на 5 нацело. Проверь каждое из них ещё раз и выясни, можно ли разделить снова.",
+            "why": "Как список поможет не забыть проверить, можно ли разделить число ещё раз?",
+            "benefit": "В списке видно, какие числа уже проверены и к каким стоит вернуться."
+          },
+          {
+            "key": "count-rounds",
+            "title": "Посчитай отдельно для каждого деления",
+            "start": "Посчитай, сколько чисел делится на 5 нацело хотя бы раз. Отдельно посчитай числа, которые можно разделить нацело хотя бы дважды подряд. Так же подумай о следующих делениях.",
+            "why": "Если число можно разделить дважды, почему оно входит в оба подсчёта?",
+            "benefit": "Так можно учесть повторные деления без списка всех чисел."
+          }
+        ],
+        "ownWhy": "Как твой первый шаг поможет учесть все деления на 5?"
+      }
+    },
+    "workedReasoning": {
+      "en": {
+        "steps": [
+          {
+            "key": "first-fives",
+            "prompt": "Which numbers from 1 to 32 can each supply at least one division by 5?",
+            "explanation": "The numbers are 5, 10, 15, 20, 25 and 30. Each divides evenly by 5. Since 5 is prime, when a product divides evenly by 5, at least one of the numbers multiplied also divides evenly by 5."
+          },
+          {
+            "key": "repeat-fives",
+            "prompt": "Can you divide any of those numbers exactly by 5 twice? Could you do it three times?",
+            "explanation": "Only 25 can be divided by 5 twice, since it is the only multiple of 25 up to 32. Three divisions would require a multiple of 5 × 5 × 5 = 125, which is already larger than 32."
+          }
+        ],
+        "final": {
+          "key": "combine-fives",
+          "prompt": "Count one division for each number in your list and include any extra divisions. How many times can you divide the product by 5?"
+        }
+      },
+      "uk": {
+        "steps": [
+          {
+            "key": "first-fives",
+            "prompt": "Які числа від 1 до 32 хоча б раз діляться на 5 націло?",
+            "explanation": "Це числа 5, 10, 15, 20, 25 і 30. Кожне з них ділиться на 5 націло. Оскільки 5 — просте число, якщо добуток ділиться на 5 націло, то на 5 націло ділиться хоча б одне з чисел, які перемножили."
+          },
+          {
+            "key": "repeat-fives",
+            "prompt": "Яке з цих чисел можна двічі поділити на 5 націло? Чи можна поділити тричі?",
+            "explanation": "Лише 25 можна двічі поділити на 5, бо це єдине кратне 25 від 1 до 32. Для трьох ділень знадобилося б кратне 5 × 5 × 5 = 125, а це вже більше за 32."
+          }
+        ],
+        "final": {
+          "key": "combine-fives",
+          "prompt": "Полічи по одному діленню для кожного числа зі списку й додай усі додаткові ділення. Скільки разів можна поділити добуток на 5?"
+        }
+      },
+      "ru": {
+        "steps": [
+          {
+            "key": "first-fives",
+            "prompt": "Какие числа от 1 до 32 хотя бы раз делятся на 5 нацело?",
+            "explanation": "Это числа 5, 10, 15, 20, 25 и 30. Каждое из них делится на 5 нацело. Поскольку 5 — простое число, если произведение делится на 5 нацело, то на 5 нацело делится хотя бы одно из чисел, которые перемножили."
+          },
+          {
+            "key": "repeat-fives",
+            "prompt": "Какое из этих чисел можно дважды разделить на 5 нацело? А трижды?",
+            "explanation": "Только 25 можно дважды разделить на 5, потому что это единственное кратное 25 от 1 до 32. Для трёх делений понадобилось бы кратное 5 × 5 × 5 = 125, а это уже больше 32."
+          }
+        ],
+        "final": {
+          "key": "combine-fives",
+          "prompt": "Посчитай по одному делению для каждого числа из списка и прибавь все дополнительные деления. Сколько раз можно разделить произведение на 5?"
+        }
+      }
+    },
     "extraHints": {
       "en": [
         "Look at the numbers from 1 to 32 one at a time. Each number you can divide evenly by 5 lets you count one division by 5 for the whole product.",

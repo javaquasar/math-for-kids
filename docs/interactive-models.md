@@ -14,6 +14,22 @@ The seven original design illustrations are static studies. They show proposed c
 
 [Modes](#learning-modes) · [Card visibility](#card-visibility) · [Component responsibilities](#component-responsibilities) · [Accessible interaction](#accessible-interaction) · [Acceptance checks](#acceptance-checks)
 
+## Equal rows and multiples
+
+The [W28 reference](information-architecture.md#factor-and-multiple) asks two questions about one arrangement. How many tiles fit in each full row? Can those equal rows use all the tiles?
+
+Start with six tiles in rows of two. Count the three complete rows. Read the picture both ways. Two is a factor of six. Six is a multiple of two. Keep the row size and add one tile. It cannot fill a new row by itself, so neither statement holds with seven as the total. Count a loose tile in the total exactly once.
+
+| Total | Two tiles per row | Three tiles per row |
+| --- | --- | --- |
+| 6 | Three full rows. Even. | Two full rows. |
+| 7 | Three full rows and one outside. Odd. | Two full rows and one outside. |
+| 27 | Thirteen full rows and one outside. Odd. | Nine full rows. |
+
+With 27 tiles, switch from pairs to groups of three. Now every tile fits. The number 27 is odd and a multiple of three. Only the arrangement in pairs tests parity. The example avoids the assessed three-by-three square in C08-D and the factor relationships used for 15 and 21.
+
+Draw each full row on its own horizontal line. Align the tiles in columns so a child can count the rows directly. Show a separate loose tile by position or shape. A learner using the description must be able to recover the same total, row size, number of full rows and number outside. Preserve the direction of both statements in each language. [QA27](quality-assurance.md#factor-and-multiple-checks) covers the diagram, arithmetic and recall boundaries.
+
 ## Problem library boards
 
 The [library audit](library-audit.md) identified three boards for W16 and [two more for W21](#snapshots-and-support). Their boards help a learner construct a candidate or compare trials. The learner can still solve on paper and submit just a number. The library keeps its original assessment boundary and existing case IDs.

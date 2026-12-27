@@ -19,6 +19,9 @@ import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
 import { LibraryStrategyCardView } from "./library-strategy-card";
+import { LibraryWorkedReasoning } from "./library-worked-reasoning";
+import { LibraryVariants } from "./library-variants";
+import { LibraryFirstSteps } from "./library-first-steps";
 
 function LibraryHints({ item, copy, draft, toggle }: {
   item: LibraryProblem; copy: LibraryCopy; draft: LibraryDraft; toggle: (level: LibraryHintLevel) => void;
@@ -43,8 +46,8 @@ function LibraryHints({ item, copy, draft, toggle }: {
   </section>;
 }
 
-export function LibraryCase({ item, copy, locale, contextId }: {
-  item: LibraryProblem; copy: LibraryCopy; locale: Locale; contextId?: string;
+export function LibraryCase({ item, copy, locale, contextId, practiceNote }: {
+  item: LibraryProblem; copy: LibraryCopy; locale: Locale; contextId?: string; practiceNote?: string;
 }) {
   const [draft, save] = useSaved("library-v1/case/" + item.id, blankLibraryDraft);
   const model = modelForLibraryProblem(item);
@@ -56,7 +59,8 @@ export function LibraryCase({ item, copy, locale, contextId }: {
   const retryNote = retryNoteId && <p id={retryNoteId} className="library-case-retry-note">{modelCopy.retryNote}</p>;
   // Keep the text being edited local to this case and edition.
   const [input, setInput] = useState("");
-  const [explorationAttempt, setExplorationAttempt] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [workedShown, setWorkedShown] = useState(0);
   const entry = libraryIntegerEntry(input);
   const draftInput = typeof draft.value === "string" ? libraryIntegerEntry(draft.value).value ?? "" : "";
   const displayedInput = entry.value === draft.value && entry.invalid === draft.invalid ? input : draftInput;
@@ -67,6 +71,7 @@ export function LibraryCase({ item, copy, locale, contextId }: {
   const feedback = mistake ?? (result === "blank" && typeof item.answer === "boolean" ? copy.choose
     : result && result !== "revealed" ? copy[result] : "");
   const choice = typeof item.answer === "boolean";
+  const questionHeading = useRef<HTMLHeadingElement>(null);
   const answerField = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
   const requested = useRef(false);
@@ -76,21 +81,32 @@ export function LibraryCase({ item, copy, locale, contextId }: {
     requested.current = false;
   }, [done, draft]);
 
+  const focusProblem = () => questionHeading.current?.focus();
+
+  function reveal() {
+    requested.current = true;
+    act({ kind: "reveal" });
+  }
+
   function retry() {
     setInput("");
-    if (exploration) setExplorationAttempt(value => value + 1);
+    setWorkedShown(0);
+    setAttempt(value => value + 1);
     act({ kind: "retry" });
   }
+
+  const worked = item.workedReasoning;
+  const workedResolution = done && worked && workedShown === worked.steps.length ? worked.final.bridge : undefined;
 
   return <>
     <p className="library-meta">{copy.topics[item.topic]} <span>{copy.level} {item.level}</span>
       {isFoundationLibraryProblem(item.id) && <span className="library-foundation-badge">{modelCopy.foundation}</span>}
     </p>
-    <h2 id="library-question" tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
+    <h2 id="library-question" ref={questionHeading} tabIndex={-1} aria-describedby={contextId}>{copy.problem} {item.id}</h2>
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
       edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
-    {exploration && <LibraryExplorationBoard key={explorationAttempt} view={viewLibraryExploration(exploration, draft.exploration)}
+    {exploration && <LibraryExplorationBoard key={attempt} view={viewLibraryExploration(exploration, draft.exploration)}
       copy={libraryExplorationWords(locale)} boardCopy={modelCopy}
       edit={action => save(old => ({ ...old, exploration: editLibraryExploration(exploration, old.exploration, action) }))} />}
     {item.figure && (model || exploration ? <details className="library-model-original">
@@ -145,23 +161,30 @@ export function LibraryCase({ item, copy, locale, contextId }: {
           aria-controls={draft.hint ? "library-hint" : undefined} onClick={() => act({ kind: "hint" })}>
           {draft.hint ? copy.hideHint : copy.hint}
         </Button>}
-      <Button variant="quiet" onClick={() => {
-        requested.current = true;
-        act({ kind: "reveal" });
-      }}>{copy.reveal}</Button>
+      <Button variant="quiet" onClick={reveal}>{copy.reveal}</Button>
       {!item.hints && draft.hint && <p id="library-hint">{item.hint}</p>}
     </div>}
+
+    {!done && item.firstSteps && <LibraryFirstSteps key={"first-steps-" + attempt} plan={item.firstSteps} locale={locale}
+      focusAnswer={() => answerField.current?.focus()} />}
+
+    {worked && <LibraryWorkedReasoning key={attempt} plan={worked} locale={locale} done={done}
+      shown={workedShown} onShownChange={setWorkedShown} focusProblem={focusProblem} reveal={reveal} />}
 
     {strategy && <LibraryStrategyCardView key={contextId ?? "catalogue"} card={strategy} locale={locale} />}
 
     {done && <section className="library-solution" aria-labelledby="library-solution-heading">
       <h3 ref={solution} id="library-solution-heading" tabIndex={-1}>{copy.solution}</h3>
+      {workedResolution && <p id="library-worked-resolution">{workedResolution}</p>}
       <p>{item.solution}</p>
+      {practiceNote && <p id="library-mixed-solution-note">{practiceNote}</p>}
       {retryNote}
       <Button variant="secondary" aria-describedby={retryNoteId} onClick={() => {
         retry();
-        document.getElementById("library-question")?.focus();
+        focusProblem();
       }}>{copy.retry}</Button>
+      {item.variants && <LibraryVariants variants={item.variants} locale={locale} copy={copy}
+        focusSource={() => solution.current?.focus()} />}
     </section>}
     {!done && result === "incorrect" && <>
       {retryNote}

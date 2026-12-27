@@ -212,6 +212,12 @@ For [W16 boards](interactive-models.md#problem-library-boards), keep the working
 
 [W18](problem-practice.md#help-with-a-problem) stores the selected hint level in the same case draft. Only one level can be open at a time. On M045, M081 and M090, a saved `hint: true` without a level restores **Next step**, the counterpart of the previous hint. A closed hint stays closed. Other cases still use the original single hint. Always resolve the text in the active edition.
 
+[W31](problem-practice.md#choosing-a-method) keeps a choice in memory for the current visit to an unfinished problem. Closing the panel hides the comparison. Reopening it during the same visit restores the selection and its reflection question. Changing the problem or language, reloading, retrying or finishing the problem clears the selection. The learner explains the choice aloud or on paper. Keep this interaction outside the saved case, attempt records, review queue and achievements.
+
+[W29](problem-practice.md#worked-reasoning) keeps the current question and the number of explanations read in memory for this visit to the problem. A prediction stays on paper or in the learner’s head. Closing the walkthrough hides its contents. Reopening it within the same visit resumes the current step. Starting the walkthrough over, changing the problem or language, retrying or reloading clears this position. The full solution uses the existing case state. Reopening a saved solution does not replay the intermediate steps or imply the learner completed them.
+
+[W30](problem-practice.md#related-examples) holds two temporary responses in the open problem. A switch between examples keeps each response, check result and solution visibility separate. Closing the panel keeps this work for the current visit. Retrying one example clears only its own response and feedback. Retrying the original problem, leaving it, changing language or reloading discards both temporary responses. Restoring a saved solution lets the learner start the examples again. No example is written to `library-v1`, the practice history or the review queue.
+
 [W19](problem-practice.md#help-with-a-problem) derives the next question from the problem ID, checked number and current edition. Save no translated feedback or inferred reason for a mistake. Editing the answer removes the message. Opening a clue keeps the checked number and feedback intact. Retry clears the response and any open help on this problem only.
 
 [W20](problem-practice.md#checking-your-work) adds optional `constructionOpen` and `construction` fields to the existing case draft. A draft without them starts with the area closed and no trial. Save the mathematical input and whether it was checked. Retain the entered order and leading zeros so that a restored trial receives the same check. Keep unsupported text out of the shared mathematical draft. Limit the list to 500 characters and each other trial to 120. Reject an overlong entry before checking its mathematical value. Resolve feedback in the selected edition. Editing the input clears its checked flag. Closing the area preserves its contents. Clearing the trial preserves the ordinary response and any open hint. A whole-case retry resets both. The catalogue and the M067 strategy step share this one draft. No trial writes an attempt, an award or a scheduled review.
@@ -219,6 +225,23 @@ For [W16 boards](interactive-models.md#problem-library-boards), keep the working
 [W21](interactive-models.md#snapshots-and-support) stores an optional trial on the existing M104 or M113 case. An older draft opens at the first snapshot or the empty tray with its fixed cells. Preserve the learner's number and help state. Recreate both snapshots from the current step and the original figure. For the tray, keep accepted placements in order. A rejected move changes feedback without consuming a bar or an undo step. Restore explanations in the selected language. Undo reverses one step, a board reset keeps the answer, and retry clears the whole case. Keep other cases and assessed history intact.
 
 [W22](problem-practice.md#strategy-cards) keeps the open card and its explanation in the current view only. Both begin closed. Changing the path, problem or language, or reloading, closes them. A card toggle leaves the library's stored navigation, filters and case draft intact. In particular, M067 keeps its Yes/No choice and bead trial. A comparison on paper produces no saved attempt, mastery evidence or award.
+
+### Mixed library position
+
+[W32](problem-practice.md#mixed-library-sets) uses one optional entry at `library-v1/mixed`. Older profiles need no migration. A missing entry leaves the ordinary catalogue available.
+
+| Field | Meaning and checks |
+| --- | --- |
+| `topics` | Two or three different topic keys in library order. |
+| `ids` | Four or six distinct problem IDs. Each of the two passes follows the selected topic order. Resolve every ID and check its topic in the active edition. |
+| `index` | A zero-based integer within the sequence. It identifies the current problem even while the overview or catalogue is open. |
+| `view` | `catalogue`, `overview` or `problem`. An explicit exit to the catalogue preserves the position and keeps the catalogue open after reload. |
+
+If an older client left a catalogue problem, path or creative activity open alongside an active set, show that earlier screen first. On an explicit return to the catalogue, set the view to `catalogue` and retain the valid set’s IDs and position. Reload must respect that exit. Resume the set only on request.
+
+Store a complete replacement in one action. A draft choice of topics lasts only while choosing. Cancel leaves the previous set intact. Invalid data cannot select a problem or block the catalogue. Recover through an explicit new selection. Reading, changing language and retrying a failed save must never rotate a set.
+
+Opening an item reads the existing `library-v1/case/<id>` draft. Only ordinary problem actions edit that draft. Keep translated text, answers, diagrams, marks and completion counters out of the set record. Navigation never clears another library activity or changes the review queue.
 
 ### Related problem navigation
 

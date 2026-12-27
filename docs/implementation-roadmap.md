@@ -166,7 +166,7 @@ W16 leaves the optional library boundary, the 15 assessed skills and the review 
 
 ## Library learning paths and extensions
 
-[W16 and W17](https://github.com/javaquasar/math-for-kids/pull/50) are on Pages. [W18–W20](https://github.com/javaquasar/math-for-kids/pull/51) reached Pages at `bdde81e`. [W21](https://github.com/javaquasar/math-for-kids/pull/52) reached Pages at `fa57a86`. [W22](https://github.com/javaquasar/math-for-kids/pull/53) reached Pages at `f9eae9c`. [W23](https://github.com/javaquasar/math-for-kids/pull/54) reached Pages at `a9c7ad9`. [W24](https://github.com/javaquasar/math-for-kids/pull/55) reached Pages at `5e83adb`. [W25](https://github.com/javaquasar/math-for-kids/pull/56) reached Pages at `ba48893`. W26 is a local preview. W27 has local materials for two visits. Learner observations remain open. Each row describes a change that can be reviewed independently. Keep the optional library, the selected language and the boundaries of free practice throughout. See the [editorial findings](library-audit.md#learning-opportunities) for the reasoning behind the order.
+[W16 and W17](https://github.com/javaquasar/math-for-kids/pull/50) are on Pages. [W18–W20](https://github.com/javaquasar/math-for-kids/pull/51) reached Pages at `bdde81e`. [W21](https://github.com/javaquasar/math-for-kids/pull/52) reached Pages at `fa57a86`. [W22](https://github.com/javaquasar/math-for-kids/pull/53) reached Pages at `f9eae9c`. [W23](https://github.com/javaquasar/math-for-kids/pull/54) reached Pages at `a9c7ad9`. [W24](https://github.com/javaquasar/math-for-kids/pull/55) reached Pages at `5e83adb`. [W25](https://github.com/javaquasar/math-for-kids/pull/56) reached Pages at `ba48893`. [W26 and W27](https://github.com/javaquasar/math-for-kids/pull/57) reached `main` at `aa8a1db`. Pages serves the saved choice. The observation sheets stay in the repository. Learner observations remain open. Each row describes a change that can be reviewed independently. Keep the optional library, the selected language and the boundaries of free practice throughout. See the [editorial findings](library-audit.md#learning-opportunities) for the reasoning behind the order.
 
 | ID | Focus | First useful change | How to check it |
 | --- | --- | --- | --- |
@@ -181,6 +181,18 @@ W16 leaves the optional library boundary, the 15 assessed skills and the review 
 | W25 | Creative mathematics | [Compare cuts, play against the computer or design a tile target](problem-practice.md#creative-mathematics). | [QA24](quality-assurance.md#creative-mathematics-checks) checks the possible outcomes independently. Separate a successful attempt from a proof of optimality or a winning strategy. |
 | W26 | Adaptive revision | [Save a related problem for a later visit](problem-practice.md#a-problem-for-next-time) at the learner's request. Allow replacement, removal or continuing without opening it. | [QA25](quality-assurance.md#saved-library-choice-checks) checks the [one local choice](data-model.md#saved-library-choice) and all five pairs in both directions. Any change to graded skills or scheduling needs its own decision. |
 | W27 | Learning audit | [Run two visits](library-session-review.md) on one route. Observe independent use of a method on M052 or a supported return to M046. | [QA26](quality-assurance.md#library-observation-checks) separates technical checks from [learner evidence](library-session-review.md#evidence-register). Keep completed sheets private and report only anonymous summaries. |
+
+## Visual reference and practice
+
+W28–W32 are local previews. The [W27 evidence register](library-session-review.md#evidence-register) keeps questions about independent work open.
+
+| Item | Focus | Learner action | Verification |
+| --- | --- | --- | --- |
+| W28 | [Visual concepts](information-architecture.md#factor-and-multiple) | Rearrange the same tiles to connect a factor with a multiple. Compare with a layout that leaves a tile outside. | [QA27](quality-assurance.md#factor-and-multiple-checks) checks six layouts and the existing word lookup boundary. |
+| W29 | [Worked reasoning](problem-practice.md#worked-reasoning) | Predict the next step on M045, M081 or M090. Reveal one explanation and use it to answer the next question. | [QA28](quality-assurance.md#worked-reasoning-checks) checks the mathematics, disclosure order and access to the original question. |
+| W30 | [Related examples](problem-practice.md#related-examples) | Try the method on two new examples after solving M045, M081 or M090 or opening its solution. | [QA29](quality-assurance.md#related-example-checks) checks valid ranges, independent answers, diagram ownership, language equivalence and temporary drafts. |
+| W31 | [Choosing a method](problem-practice.md#choosing-a-method) | Compare two possible first steps, choose one or suggest another and explain why it might help. | [QA30](quality-assurance.md#method-choice-checks) checks the arguments, independent disclosures, language and separation from answer checking. |
+| W32 | [Mixed library sets](problem-practice.md#mixed-library-sets) | Choose two or three topics, try two problems from each and revisit any example. | [QA31](quality-assurance.md#mixed-library-set-checks) checks coverage, rotation, language, return after a break and separation from graded review. |
 
 ## Handoff record
 

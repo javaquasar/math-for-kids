@@ -25,6 +25,91 @@ const required = [
 
 type Candidate = NonNullable<ReturnType<typeof readLibrary>>;
 
+const workedKeys = new Map<string, [string, string, string]>([
+  ["M045", ["bounds", "carry", "choose-digit"]],
+  ["M081", ["set-aside", "common-step", "cross-boundary"]],
+  ["M090", ["first-fives", "repeat-fives", "combine-fives"]],
+]);
+
+function workedFixture(id: string): Candidate[number]["workedReasoning"] {
+  const keys = workedKeys.get(id);
+  if (!keys) return undefined;
+  const [first, second, final] = keys;
+  return {
+    en: {
+      steps: [{ key: first, prompt: "What comes first?", explanation: "Look at the first number." },
+        { key: second, prompt: "What changes next?", explanation: "Compare the second number." }],
+      final: { key: final, prompt: "What is the result?", ...(id === "M045" ? { bridge: "Compare both numbers." } : {}) },
+    },
+    uk: {
+      steps: [{ key: first, prompt: "Що йде спочатку?", explanation: "Поглянь на перше число." },
+        { key: second, prompt: "Що змінюється далі?", explanation: "Порівняй друге число." }],
+      final: { key: final, prompt: "Який результат?", ...(id === "M045" ? { bridge: "Порівняй обидва числа." } : {}) },
+    },
+    ru: {
+      steps: [{ key: first, prompt: "Что идёт сначала?", explanation: "Посмотри на первое число." },
+        { key: second, prompt: "Что меняется дальше?", explanation: "Сравни второе число." }],
+      final: { key: final, prompt: "Каков результат?", ...(id === "M045" ? { bridge: "Сравни оба числа." } : {}) },
+    },
+  };
+}
+
+function firstStepsFixture(id: string): Candidate[number]["firstSteps"] {
+  const keys = new Map([
+    ["M045", ["bounds", "carry"]],
+    ["M081", ["group-together", "by-seven"]],
+    ["M090", ["list-fives", "count-rounds"]],
+  ]).get(id);
+  if (!keys) return undefined;
+  const [first, second] = keys;
+  return {
+    en: {
+      methods: [
+        { key: first, title: "First check", start: "Read the number.", why: "Why look at the number?", benefit: "Find the size." },
+        { key: second, title: "Second check", start: "Read the rule.", why: "Why look at the rule?", benefit: "Find the limit." },
+      ],
+      ownWhy: "Why start with your own idea?",
+    },
+    uk: {
+      methods: [
+        { key: first, title: "Перша перевірка", start: "Прочитай число.", why: "Чому читаєш число?", benefit: "Дізнайся розмір." },
+        { key: second, title: "Друга перевірка", start: "Прочитай правило.", why: "Чому читаєш правило?", benefit: "Знайди межу." },
+      ],
+      ownWhy: "Чому починаєш зі своєї ідеї?",
+    },
+    ru: {
+      methods: [
+        { key: first, title: "Первая проверка", start: "Прочитай число.", why: "Почему читаешь число?", benefit: "Узнай размер." },
+        { key: second, title: "Вторая проверка", start: "Прочитай правило.", why: "Почему читаешь правило?", benefit: "Найди предел." },
+      ],
+      ownWhy: "Почему начинаешь со своей идеи?",
+    },
+  };
+}
+
+function variantFixture(id: string): Candidate[number]["variants"] {
+  type Example = NonNullable<Candidate[number]["variants"]>[number];
+  const explanations: Example["explanations"] = {
+    en: ["Start with the givens.", "Apply the method.", "Check the number."],
+    uk: ["Почни з умови.", "Застосуй спосіб.", "Перевір число."],
+    ru: ["Начни с условия.", "Примени способ.", "Проверь число."],
+  };
+  const make = (number: 1 | 2, givens: Example["givens"], answer: number): Example =>
+    ({ key: id + "-v" + number, givens, answer, explanations: structuredClone(explanations) });
+  switch (id) {
+    case "M045": return [make(1, { kind: "digit-product", by: 3 }, 5), make(2, { kind: "digit-product", by: 9 }, 8)];
+    case "M081": return [
+      make(1, { kind: "equal-groups", above: 80, sizes: [2, 3, 5], outside: 1 }, 91),
+      make(2, { kind: "equal-groups", above: 150, sizes: [3, 5, 8], outside: 2 }, 242),
+    ];
+    case "M090": return [
+      make(1, { kind: "successive-divisions", through: 29, by: 5 }, 6),
+      make(2, { kind: "successive-divisions", through: 28, by: 3 }, 13),
+    ];
+    default: return undefined;
+  }
+}
+
 function fixture(): Candidate {
   return ids.map(id => {
     const illustrated = required.includes(id);
@@ -37,7 +122,10 @@ function fixture(): Candidate {
       id,
       topic: "logic",
       level: 2,
-      answer: id === "M001" || id === "M080" ? 0 : false,
+      answer: id === "M001" || id === "M080" || workedKeys.has(id) ? 0 : false,
+      workedReasoning: workedFixture(id),
+      variants: variantFixture(id),
+      firstSteps: firstStepsFixture(id),
       ...(id === "M045" ? {
         extraHints: {
           en: ["An English reminder", "An English clue"],
@@ -105,6 +193,10 @@ test("publishes 123 ordered stable IDs per locale and leaves the pilot usable wi
       expect(item.hints).toEqual(extra ? [extra[0], expected[locale][1], extra[1]] : undefined);
       const feedback = expected.mistakeFeedback;
       expect(item.mistakeFeedback).toEqual(feedback ? { value: feedback.value, text: feedback[locale] } : undefined);
+      expect(item.workedReasoning).toEqual(expected.workedReasoning?.[locale]);
+      expect(item.firstSteps).toEqual(expected.firstSteps?.[locale]);
+      expect(item.variants?.map(variant => [variant.key, variant.answer, variant.solution]))
+        .toEqual(expected.variants?.map(variant => [variant.key, variant.answer, variant.explanations[locale]]));
     }
   }
 
@@ -146,6 +238,50 @@ const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
   ["missing specific clue", cases => { cases[44].extraHints!.en.pop(); }, /extraHints/],
   ["repeated hint step", cases => { cases[44].extraHints!.en[0] = cases[44].en[1]; }, /three distinct hints/],
   ["wrong script in extra clue", cases => { cases[44].extraHints!.en[1] = cases[44].ru[1]; }, /M045\/en/],
+  ["missing related examples", cases => { delete cases[44].variants; }, /M045: expected two related examples/],
+  ["unexpected related examples", cases => { cases[0].variants = cases[44].variants; }, /M001: unexpected related examples/],
+  ["misordered related examples", cases => { cases[44].variants!.reverse(); }, /M045: related examples must have the expected owner, order and kind/],
+  ["mismatched method", cases => { cases[44].variants![0].givens = cases[80].variants![0].givens; }, /M045: related examples must have the expected owner, order and kind/],
+  ["out-of-range related multiplier", cases => { cases[44].variants![0].givens = { kind: "digit-product", by: 10 }; }, /variants/],
+  ["out-of-range left-out count", cases => {
+    cases[80].variants![0].givens = { kind: "equal-groups", sizes: [2, 3, 5], above: 80, outside: 2 };
+  }, /M081-v1: expected a unique answer/],
+  ["incorrect related answer", cases => { cases[44].variants![0].answer = 7; }, /M045-v1: expected a unique answer/],
+  ["related answer matching original", cases => { cases[44].answer = 5; }, /M045-v1: expected a unique answer/],
+  ["related answer matching sibling", cases => {
+    cases[44].variants![1].givens = cases[44].variants![0].givens;
+    cases[44].variants![1].answer = cases[44].variants![0].answer;
+  }, /M045-v2: expected a unique answer/],
+  ["mismatched localized calculation", cases => {
+    cases[44].variants![0].explanations.uk[0] += " Зміни на 7.";
+  }, /M045-v1\/uk: expected the same numbers/],
+  ["missing first steps", cases => { delete cases[44].firstSteps; }, /M045: expected two first steps/],
+  ["unexpected first steps", cases => { cases[0].firstSteps = cases[44].firstSteps; }, /M001: unexpected first-step choices/],
+  ["missing first-step locale", cases => { Reflect.deleteProperty(cases[44].firstSteps!, "uk"); }, /firstSteps/],
+  ["misordered first steps", cases => { cases[44].firstSteps!.ru.methods.reverse(); }, /M045\/ru: first-step choices/],
+  ["wrong first-step owner", cases => { cases[44].firstSteps!.en = cases[80].firstSteps!.en; }, /M045\/en: first-step choices/],
+  ["duplicate first-step question", cases => {
+    const [first, second] = cases[89].firstSteps!.uk.methods;
+    second.why = first.why;
+  }, /M090\/uk: expected two distinct first steps/],
+  ["reused learner question", cases => {
+    const plan = cases[89].firstSteps!.ru;
+    plan.ownWhy = plan.methods[1].why;
+  }, /M090\/ru: expected two distinct first steps/],
+  ["wrong script in the first-step comparison", cases => {
+    cases[89].firstSteps!.uk.methods[0].benefit = "Try your own way.";
+  }, /M090\/uk: expected localized teaching text/],
+  ["missing worked reasoning", cases => { delete cases[44].workedReasoning; }, /M045: expected worked reasoning/],
+  ["unexpected worked reasoning", cases => { cases[0].workedReasoning = cases[44].workedReasoning; }, /M001: unexpected worked reasoning/],
+  ["worked reasoning on a yes/no case", cases => { cases[44].answer = false; }, /M045: expected worked reasoning on a numeric problem/],
+  ["missing worked locale", cases => { Reflect.deleteProperty(cases[44].workedReasoning!, "ru"); }, /workedReasoning/],
+  ["reordered worked steps", cases => { cases[44].workedReasoning!.en.steps.reverse(); }, /M045\/en: worked reasoning steps/],
+  ["wrong worked case steps", cases => { cases[44].workedReasoning!.en = cases[80].workedReasoning!.en; }, /M045\/en: worked reasoning steps/],
+  ["wrong script in worked explanation", cases => { cases[44].workedReasoning!.uk.steps[0].explanation = "Try again"; }, /M045\/uk/],
+  ["missing carry bridge", cases => { delete cases[44].workedReasoning!.ru.final.bridge; }, /M045\/ru: only the carry walkthrough/],
+  ["unexpected solution before reveal", cases => {
+    Object.assign(cases[89].workedReasoning!.en.final, { explanation: "The result is seven." });
+  }, /workedReasoning/],
   ["missing feedback locale", cases => { Reflect.deleteProperty(cases[79].mistakeFeedback!, "uk"); }, /mistakeFeedback/],
   ["wrong script in mistake feedback", cases => { cases[79].mistakeFeedback!.ru = "Try again"; }, /M080\/ru/],
   ["mistake feedback for the answer", cases => { cases[79].answer = 17; }, /different from the answer/],

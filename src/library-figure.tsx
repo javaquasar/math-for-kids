@@ -214,7 +214,7 @@ function libraryGrid(cells: string[][], presentation: string | undefined) {
   }
 }
 
-export function LibraryFigureView({ figure, problemId }: { figure: LibraryFigure; problemId: string }) {
+export function LibraryFigureView({ figure, problemId, id }: { figure: LibraryFigure; problemId: string; id?: string }) {
   const { rows } = figure;
   // Recognize connected forms from their row notation. Other rows stay as math text.
   const drawing = figure.kind === "diagram"
@@ -222,7 +222,7 @@ export function LibraryFigureView({ figure, problemId }: { figure: LibraryFigure
       ?? midpointRectangle(rows) ?? tileMove(rows)
     : null;
   const presentation = figurePresentations[problemId];
-  return <figure className="library-figure" role="img" aria-label={figure.alt} data-library-figure={presentation}>
+  return <figure id={id} className="library-figure" role="img" aria-label={figure.alt} data-library-figure={presentation}>
     {figure.kind === "grid" ? libraryGrid(rows.map(row => row.split(" ")), presentation)
       : drawing ?? <pre className="library-diagram" aria-hidden="true"
         style={columnStyle(Math.max(...rows.map(row => [...row].length)))}>{rows.join("\n")}</pre>}

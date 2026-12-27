@@ -12,7 +12,7 @@ The [W27 roadmap](implementation-roadmap.md#library-learning-paths-and-extension
 
 ## Materials and build
 
-Use the [local problem library](http://127.0.0.1:4173/math-for-kids/practice/library/) for the audited workflow. Route B requires W26. The W25 public build has no save-for-next-time control. Do not mix observations from those builds. A later publication needs its own revision check.
+Use the [published problem library](https://javaquasar.github.io/math-for-kids/practice/library/) for the two visits. Route B requires the W26 choice, first published at [aa8a1db](https://github.com/javaquasar/math-for-kids/commit/aa8a1dbbdfa41119d35cfca071f37fce26b2dbb7). Check the [served revision](https://javaquasar.github.io/math-for-kids/revision.txt) on both visits. Keep the earlier local rehearsal separate from observations on Pages.
 
 Choose the [Ukrainian](../tools/library/uk.html), [Russian](../tools/library/ru.html) or [English](../tools/library/en.html) blank sheets. Print two A4 pages at actual size, with browser headers and footers off. The guides use one adjacent [stylesheet](../tools/library/style.css). They run offline. Keep the report and guide with the adult.
 
