@@ -132,11 +132,36 @@ flowchart TD
 
 [W36 checks](quality-assurance.md#return-across-releases) use disposable local builds. Retry must work even when the version probe fails. A new marker alone never triggers navigation, clears a profile or confirms a pending write. Keep deployment rollback a separate operator decision.
 
+## W33–W36 release record
+
+[PR 59](https://github.com/javaquasar/math-for-kids/pull/59) shipped W33–W36 in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0) on 27 December 2026. The [first run](https://github.com/javaquasar/math-for-kids/actions/runs/52154707493) read the previous saved state in two W35 tests. Both now wait for the recovery panel to close after the write completes. The [passing PR run](https://github.com/javaquasar/math-for-kids/actions/runs/52156190698) and the [main run](https://github.com/javaquasar/math-for-kids/actions/runs/52157300053) each passed 2,832 unit tests and 787 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main, release tag and served revision | `fde77e29b1ccc0ceefb3d8c36abaea6f1a9696c0` |
+| Verified main client SHA-256 | `e54870e6a9803cbfb0df1a0eb8379ac2d20c90950a84d2c4b0bb50e7dd04cf49` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52157300053/job/161286032208) | Deployed at 19:19:28 UTC. The existing hosted check passed at 19:19:48 UTC. |
+| Independent [site](https://javaquasar.github.io/math-for-kids/) visit | Twelve direct URLs returned 200. Desktop and narrow navigation opened. The C06 draft survived the M030 hint choice and reload. Only the confirmed reveal created a word cue. |
+
+W37 extends the next publication check. The W33–W36 workflow ran the earlier version.
+
+## W37 browser checks
+
+The [smoke script](../scripts/smoke.mjs) uses the published URL and the revision supplied by the deployment job. It opens both guides, checks the factor comparison, starts arithmetic terminology, interacts with a puzzle and restores a mixed library position. See [QA36](quality-assurance.md#checking-newer-activities) for the expected answers and drawing. The normal run always requires the library. The Actions tests enforce this even when the source file is missing. Only a separate local copy can opt into a library-free rehearsal.
+
+| Where | How to run | What counts as evidence |
+| --- | --- | --- |
+| Local full package | Run `npm run verify`. To repeat just the smoke fixtures after the build, run `npm run test:e2e -- tests/e2e/hosted-smoke.spec.ts`. | The same CLI must accept the full package and reject each simulated fault at its intended stage. The fixture server binds only to loopback. |
+| Separate optional package | In a disposable source copy omit only `content/library.json`. Use the same lockfile, set a synthetic 40-character hexadecimal `GITHUB_SHA`, run `npm run build` and `npm run check:artifact`, then serve that directory on loopback under `/math-for-kids/`. | With that `SITE_URL` and SHA, run `node scripts/smoke.mjs` with `SMOKE_EXPECT_LIBRARY=absent` for this process only. The other activities must work. The library page and the data for all three languages must return 404. Repeat without the override and expect failure. Never publish this copy. |
+| Pages | Keep the default library expectation. Run `node scripts/smoke.mjs` with the deployment URL as `SITE_URL` and the verified main commit as `GITHUB_SHA`. | Record the served revision, elapsed time and browser outcome in the deployment job. A successful manual run checks the current site only. |
+
+Reserve the propagation retries for the release marker. A failed activity must identify its stage. Keep the entire check within seven minutes of the 15-minute publication job to leave time for setup and deployment. The PR job has a separate 18-minute limit.
+
 ## Hosted checks and recovery
 
 For W14 see the [candidate record](pilot-readiness.md) and [isolated rehearsal](pilot-readiness.md#isolated-recovery). After a local build run `npm run test:e2e -- tests/e2e/release-recovery.spec.ts tests/e2e/pilot-journey.spec.ts`. Preserve the revision environment used for the build. The rehearsal only accepts a loopback server and intercepts requests in a disposable browser context.
 
-After deployment, check the URL reported by Pages with a fresh browser profile. Allow a bounded propagation window, initially five attempts 30 seconds apart. Verify the served revision against the expected SHA before accepting a successful page load.
+After deployment, check the URL reported by Pages with a fresh browser profile. Allow up to five marker checks 30 seconds apart on Pages. Verify the served revision against the expected SHA before accepting a successful page load.
 
 1. Open the root and confirm the application starts, styles and scripts load and no deployment path is doubled.
 2. Open and refresh the Sharing step, R2 and C04 directly. In the Sharing lab add one orange, confirm the equation for 15 and reset to 14. Turn the 18-tile array and reset it. Change 132 to 142, verify the number makes 47 groups of three and reset it. Open C05, C10, C12 and C15 and check that each prompt loads a diagram and empty controls. Confirm C05 opens with 11 loose oranges and no completed equation. Confirm English on first entry and open the 15 reference items. On C06 switch to Ukrainian, Russian and back to English, checking the empty field each time. Verify a real required picture decodes and an absent resource returns 404. Do not submit a learner answer.

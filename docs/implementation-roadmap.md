@@ -200,7 +200,7 @@ The [site audit](site-audit.md) records the release evidence and open questions.
 
 ### Recall and recovery
 
-The owner selected W33–W36 for local implementation. W37–W43 remain proposals. The [site audit](site-audit.md) describes the published baseline. Keep the tests below separate from release verification and from learner observations.
+W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0) through [PR 59](https://github.com/javaquasar/math-for-kids/pull/59) at `fde77e2`. The [site audit](site-audit.md) describes the preceding W32 baseline. The [delivery record](deployment.md#w33w36-release-record) is separate from observations with learners.
 
 | Item | Scope | Acceptance |
 | --- | --- | --- |
@@ -208,6 +208,10 @@ The owner selected W33–W36 for local implementation. W37–W43 remain proposal
 | W34 | Keep Practice destinations available when the Garden catalogue cannot load. | [QA33](quality-assurance.md#practice-during-an-outage) covers first entry, return, switching and retry. |
 | W35 | [Recover a numeric library edit](data-model.md#problem-library-drafts) rejected after another tab saved. | [QA34](quality-assurance.md#competing-drafts) checks the confirmed field, rejected edit and deliberate recovery. |
 | W36 | [Recover an older tab](deployment.md#an-open-tab-during-a-release) after publication, subject to W35 and confirmed writes. | [QA35](quality-assurance.md#return-across-releases) compares two packages with transient and persistent faults. |
+
+### Publication checks
+
+**W37 · Local development.** Extend the [hosted check](../scripts/smoke.mjs) with the two visual guides, factor comparison, arithmetic terminology, a puzzle and a saved mixed set with a required drawing. Keep the current Pages workflow and artifact. [QA36](quality-assurance.md#checking-newer-activities) applies QA04, QA11, QA14, QA27 and QA31 to this sample. W38–W43 remain in the [development plan](site-development-plan.md).
 
 ## Handoff record
 
