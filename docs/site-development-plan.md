@@ -1,6 +1,6 @@
 # Site development plan after W32
 
-**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. These are proposed work items within the existing [nine milestones](implementation-plan.md). The release ends at W32. Development, publication, assessment changes and collection imports require their own scope.
+**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. These are proposed work items within the existing [nine milestones](implementation-plan.md). The release ends at W32. The owner selected [W33–W36](implementation-roadmap.md#recall-and-recovery) for local implementation. W37–W43 remain proposals. Publication, assessment policy changes and collection imports require their own scope.
 
 **Start with W33.** A learner must be able to trust what Review says they remembered. Follow with recovery work so a child can continue learning when part of the site fails. Improve navigation and teaching on the material already available. Prepare observation sessions in parallel. Keep the 15 assessed skills, published IDs, single-language sessions, local profile and existing review intervals.
 

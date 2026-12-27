@@ -96,7 +96,7 @@ export function LibraryMixedPractice({ locale, copy, problems, topicMarks, serie
       </div>
       <article className="library-case" aria-labelledby="library-question">
         <LibraryCase key={active.id + "/" + locale} item={active} copy={copy} locale={locale}
-          contextId="library-mixed-context" practiceNote={words.solutionNote} />
+          leave={overview} contextId="library-mixed-context" practiceNote={words.solutionNote} />
       </article>
       <div className="library-mixed-actions library-mixed-page-buttons">
         <Button id="library-mixed-previous" variant="secondary" disabled={!ids[index - 1]} onClick={() => open(ids[index - 1])}>

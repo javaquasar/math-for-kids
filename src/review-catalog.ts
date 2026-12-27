@@ -47,6 +47,17 @@ export function hintTerms(card: Card, index: number) {
   return index === 1 ? ["C15", "C06"] : ["C06"];
 }
 
+export function explanationTerms(card: Card, index: number) {
+  if (card.method === "term") return [card.id];
+  if (card.id === "C01") return ["C06"];
+  if (card.id === "C09") return ["C11"];
+  const { caseId } = card.cases[index];
+  if (card.locale !== "en" && (card.id === "C13" && caseId === "B" || card.id === "C14" && caseId === "A")) {
+    return ["C15"];
+  }
+  return [];
+}
+
 export function reviewCase(card: Card, index: number, book: Workbook): ReviewCase {
   const { id, locale, revision, lesson } = card;
   const identity = id === "C04" ? book.prompts[index].identity : undefined;

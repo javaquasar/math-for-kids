@@ -18,6 +18,7 @@ import type { LibraryEdition } from "./content/library";
 import { libraryPath } from "./library-route";
 import { labMessages } from "./lab-messages";
 import { prepareStep } from "./step";
+import { ReleasePickerNotice, ReleaseUpdate } from "./release-update";
 import { Button } from "./ui/controls";
 import { base } from "../site.mjs";
 import english from "../content/interface-en.json";
@@ -57,7 +58,7 @@ function translator(edition: Edition) {
 
 type Context = {
   workbook: Workbook; locale: Locale; reference: Resource; problems: Resource; library?: Resource; open: () => void;
-  cases: Map<string, number>;
+  cases: Map<string, number>; unsavedLanguage: boolean; choosingLanguage: boolean;
 };
 const Language = createContext<Context | null>(null);
 export function useLanguage() {
@@ -71,7 +72,7 @@ async function prepare(edition: Edition, path: string, cases: Map<string, number
   // Both guides and their illustrations are bundled in the client.
   if (Object.values(referenceGuidePaths).some(guide => path === guide)) return;
   const { workbook: book } = edition;
-  if (path === "/practice" || path === "/challenges" || /^\/(problems|collections)\//.test(path)) {
+  if (path === "/challenges" || /^\/(problems|collections)\//.test(path)) {
     const catalogue = await prepareStep<ProblemCatalogue>(edition.problems, signal);
     if (catalogue.locale !== edition.locale) throw new Error("Missing practice edition");
     if (path.startsWith("/problems/")) {
@@ -118,13 +119,14 @@ export function LanguageButton() {
     aria-label={t("Change language") + ", " + names[locale]}><Globe />{locale.toUpperCase()}</Button>;
 }
 
-export function ActiveEdition({ edition, open, cases, children }: {
+export function ActiveEdition({ edition, open, cases, children, unsavedLanguage = false, choosingLanguage = false }: {
   edition: Edition; open: () => void; cases: Map<string, number>; children: ReactNode;
+  unsavedLanguage?: boolean; choosingLanguage?: boolean;
 }) {
   const instance = useMemo(() => translator(edition), [edition]);
   const { locale, workbook, reference, problems, library } = edition;
   return <I18nextProvider i18n={instance}>
-    <Language.Provider value={{ locale, workbook, reference, problems, library, open, cases }}>{children}</Language.Provider>
+    <Language.Provider value={{ locale, workbook, reference, problems, library, open, cases, unsavedLanguage, choosingLanguage }}>{children}</Language.Provider>
   </I18nextProvider>;
 }
 
@@ -178,6 +180,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (!saved) return;
     const controller = new AbortController();
     readStep<Edition>(__EDITIONS__[saved], controller.signal).then(result => {
+      if (result.locale !== saved) throw new Error("Language mismatch");
       if (!controller.signal.aborted) setActive(result);
     }).catch(() => {
       if (!controller.signal.aborted) { setPicker(true); setFailure("edition"); }
@@ -235,7 +238,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return <>
-    {active && <ActiveEdition edition={active} open={open} cases={cases}>
+    {active && <ActiveEdition edition={active} open={open} cases={cases} unsavedLanguage={unsaved} choosingLanguage={picker}>
         {unsaved && <div role="alert" className="language-save">{text["We could not save your language on this device."]}
           <Button onClick={() => save(active.locale)}>{text["Try saving again"]}</Button></div>}
         <span className="language-notice" aria-live="polite">{notice}</span>
@@ -270,6 +273,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           {busy && <p role="status">{text["Loading…"]}</p>}
           {failure && <p role="alert">{failure === "lesson" ? text["This lesson is unavailable. Try again or open the lessons list."]
             : text["This edition could not be opened. Try again or keep your current language."]}</p>}
+          {failure && (active ? <ReleasePickerNotice locale={selected} />
+            : <ReleaseUpdate locale={selected} reload={() => window.location.reload()}
+              canReload={() => request.current === null} hasSession={false} />)}
           <div className="division-actions">
             {active && <Button variant="secondary" onClick={cancel}>{text.Cancel}</Button>}
             {failure === "lesson" && destinationIsLesson(path) &&

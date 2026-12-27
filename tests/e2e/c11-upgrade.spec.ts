@@ -1,12 +1,13 @@
+import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { heading } from "./c04-fixture";
 
 const oldClue = "Think of the name of a number that divides the total exactly.";
 const revisedClue = "Count the rows and the tiles in one row. What do we call each of the two numbers we multiply?";
 
-async function seedOldEnglishDraft(page: Page, revision: 1 | 2 = 1) {
+async function seedOldEnglishDraft(page: Page, revision: 1 | 2 = 1, mode: "hinted" | "unassisted" = "hinted") {
   await page.goto("revision.txt");
-  await page.evaluate(({ clue, revision }) => new Promise<void>((resolve, reject) => {
+  await page.evaluate(({ clue, revision, helped }) => new Promise<void>((resolve, reject) => {
     localStorage.setItem("math-for-kids.language", "en");
     const open = indexedDB.open("math-for-kids", 10);
     open.onupgradeneeded = () => {
@@ -14,7 +15,7 @@ async function seedOldEnglishDraft(page: Page, revision: 1 | 2 = 1) {
       const run = {
         index: 0, revision, check: "C11-check", identity: "C11-A", deliveryVersion: 2,
         phase: "prompt", draft: { text: "fact", choice: "", first: "", second: "" }, attempts: [],
-        marks: [], helped: true, hinted: true, exposed: false, clueOpen: true, clue, replay: false,
+        marks: [], helped, hinted: helped, exposed: false, clueOpen: helped, clue: helped ? clue : undefined, replay: false,
       };
       db.createObjectStore("state", { keyPath: "id" }).put({ id: "profile", revision: 1, places: { en: { path: "/review/C11" } },
         review: { skills: {}, evidence: {}, cues: {}, cueEvents: {}, events: {}, order: 0, round: null },
@@ -24,8 +25,8 @@ async function seedOldEnglishDraft(page: Page, revision: 1 | 2 = 1) {
     };
     open.onerror = () => reject(open.error);
     open.onsuccess = () => { open.result.close(); resolve(); };
-  }), { clue: revision === 1 ? oldClue : revisedClue, revision });
-  await page.goto("review/C11/");
+  }), { clue: revision === 1 ? oldClue : revisedClue, revision, helped: mode === "hinted" });
+  if (mode === "hinted") await page.goto("review/C11/");
 }
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -103,3 +104,25 @@ for (const [locale, copy] of Object.entries(editions)) {
     await expect(heading(page, copy.correction)).toBeVisible();
   });
 }
+
+test("W33 a factor hint discloses an unfinished revision-one draft before C11 has been opened", async ({ page }) => {
+  test.skip(!existsSync("content/library.json"), "The optional problem library is absent.");
+  await page.clock.setFixedTime(new Date("2026-05-01T10:00:00Z"));
+  await seedOldEnglishDraft(page, 1, "unassisted");
+  await page.goto("practice/library/");
+  await page.locator("#library-search").fill("M036");
+  await page.locator("#library-item-M036").press("Enter");
+  await page.locator("#library-hint-toggle").press("Enter");
+  await page.getByRole("dialog").getByRole("button", { name: "Show the word", exact: true }).press("Enter");
+  await expect(page.locator("#library-hint")).toContainText(/\bfactors\b/);
+  await expect(page.locator('[data-save-state="ready"]')).toBeVisible();
+
+  await page.clock.setFixedTime(new Date("2026-05-02T10:00:00Z"));
+  await page.goto("review/C11/");
+  const field = page.getByRole("textbox", { name: "Your word", exact: true });
+  await expect(field).toHaveValue("fact");
+  await field.fill("factor");
+  await button(page, "Check").press("Enter");
+  await expect(heading(page, "You got it with help!")).toBeVisible();
+  await expect(page.locator('time[datetime="2026-05-03"]')).toBeVisible();
+});

@@ -2,7 +2,7 @@ import { expect, tabPastLanguage, test } from "./english-fixture";
 
 const projectPath = "/math-for-kids/";
 const workbookName = "Math for Kids";
-const topicNames = ["Division and remainders", "Factor pairs", "Divisibility rules"];
+const topicNames = ["Sharing into equal groups", "Rectangles and multiplication", "Divisibility rules"];
 
 test("loads the production shell and its assets at the project URL after refresh", async ({ page }) => {
   const assetResponses: { path: string; status: number; type: string }[] = [];

@@ -27,7 +27,7 @@ async function backToOriginalCard(page: Page) {
 test("keeps the rule, scroll position and original link through a card visit", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 525 });
   await page.goto("learn/sharing/another-round/");
-  await page.getByText("The remainder rule").click();
+  await page.locator("#sharing-rule-summary").click();
   const start = page.getByRole("link", { name: "Explain when to stop" });
   await start.scrollIntoViewIfNeeded();
   await start.focus();

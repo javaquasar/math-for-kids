@@ -310,7 +310,7 @@
 }
 
 .library-problem-text { margin-block: .6rem 1rem; font-size: 1.12em; font-weight: 650; }
-.library-problem-text, .library-help > p, .library-solution > p { white-space: pre-wrap; }
+.library-problem-text, .library-help > #library-hint, .library-solution > p { white-space: pre-wrap; }
 
 .library-figure {
   container-type: inline-size;
@@ -423,14 +423,14 @@
 }
 .library-feedback[data-result="correct"] { color: var(--library-forest); }
 .library-help { margin-top: .75rem; }
-.library-help > p, .library-solution {
+.library-help > #library-hint, .library-solution {
   margin: .3rem 0 0;
   background: var(--library-mint);
   border-radius: .65rem;
   border: 1px solid var(--library-line);
   padding: .8rem;
 }
-.library-help > p { flex: 1 1 100%; }
+.library-help > #library-hint { flex: 1 1 100%; }
 
 .library-hints {
   flex: 1 1 100%;

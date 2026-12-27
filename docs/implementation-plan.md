@@ -6,6 +6,8 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **W28–W32 reached Pages in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) merged at `eac7ff7`. The [Pages deployment and hosted checks](https://github.com/javaquasar/math-for-kids/actions/runs/52117136660) passed. The [site audit](site-audit.md) and [development plan](site-development-plan.md) identify follow-up work. Each proposal needs a separate implementation request.
 
+**[W33–W36](implementation-roadmap.md#recall-and-recovery) are in local preview.** Use [QA32–QA35](quality-assurance.md#recall-across-activities) for recall, Practice availability and recovery. W37–W43 remain proposals. The current public baseline is W32.
+
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
 **Divisibility workbook.** [PR 28](https://github.com/javaquasar/math-for-kids/pull/28) published the three levels of practice (D1) and explanations for 16 divisors (D2). [PR 29](https://github.com/javaquasar/math-for-kids/pull/29) brought **Combine tests** (D3) and **Build a number** (D4) to Pages at `6f65082`.

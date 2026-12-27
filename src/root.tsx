@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
 import { PatternSession } from "./pattern-preview";
 import { WorkbookSession } from "./navigation";
+import { WorkbookReleaseUpdate } from "./workbook-release-update";
 import "./ui/workbook.css";
 import "./workbook.css";
 import "./pattern-preview.css";
@@ -49,6 +50,7 @@ export function HydrateFallback() {
 
 export default function App() {
   return <LanguageProvider><LearnerSession><WorkbookSession><PatternSession><CardSession><DivisionSession>
+    <WorkbookReleaseUpdate />
     <PracticeSession><ModelsSession><Outlet /></ModelsSession></PracticeSession>
   </DivisionSession></CardSession></PatternSession></WorkbookSession></LearnerSession></LanguageProvider>;
 }

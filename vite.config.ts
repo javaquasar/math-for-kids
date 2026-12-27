@@ -2,14 +2,18 @@ import { readFileSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
-import { base } from "./site.mjs";
+import { base, buildRevision } from "./site.mjs";
 import { editions } from "./src/content/editions.ts";
 
 const { media, generatedMedia, steps, workbook, resources } = editions();
 
 export default defineConfig({
   base,
-  define: { __EDITIONS__: JSON.stringify(resources), __WORKBOOK__: JSON.stringify(workbook) },
+  define: {
+    __EDITIONS__: JSON.stringify(resources),
+    __WORKBOOK__: JSON.stringify(workbook),
+    __BUILD_REVISION__: JSON.stringify(buildRevision()),
+  },
   plugins: [
     tailwindcss(),
     reactRouter(),

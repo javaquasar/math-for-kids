@@ -1,0 +1,28 @@
+#library-answer-recovery {
+  margin-block: 1rem;
+  padding: .8rem;
+  border: 1px solid var(--library-line);
+  border-radius: .75rem;
+  background: #f3faf5;
+  overflow-wrap: anywhere;
+}
+
+#library-answer-recovery p {
+  margin-block: 0 .45rem;
+}
+
+#library-answer-recovery bdi {
+  margin-inline-start: .25em;
+  font-weight: 800;
+}
+
+#library-answer-recovery-title:focus {
+  outline: 3px solid currentColor;
+  outline-offset: .15rem;
+}
+
+.library-answer-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}

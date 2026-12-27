@@ -20,10 +20,10 @@ import { CardFigure } from "../ui/card-figure";
 import { Card, Pause } from "../card";
 import { useCard } from "../card-session";
 import { Picture } from "../picture";
-import { useLayoutEffect, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { useLanguage } from "../language";
-import { Reference, VisibleWords } from "../reference";
+import { Reference, ReferenceGuideWords } from "../reference";
 import { ReferenceGuideLinks } from "../reference-guide-links";
 import { normalized, PageLink, useOrigin } from "../navigation";
 import { base } from "../../site.mjs";
@@ -145,9 +145,18 @@ function LessonSections() {
   </nav>;
 }
 
+function LessonRemainderRule() {
+  const { workbook: { study } } = useLanguage();
+  const { started, dispatch } = useCard();
+  useLayoutEffect(() => {
+    if (started.current) dispatch({ type: "rule" });
+  }, [started, dispatch]);
+  return <><p>{study.condition}</p><p>{study.rule}</p></>;
+}
+
 function Lesson() {
   const { t, workbook: { paths, division, study, guide, inventory } } = useLanguage();
-  const { started, dispatch } = useCard();
+  const [ruleOpen, setRuleOpen] = useState(false);
   return (
     <>
       <Title marker={t("Learn · Equal groups and patterns")}>{t("Sharing")}</Title>
@@ -159,12 +168,9 @@ function Lesson() {
         <section className="study-copy">
           <h2>{guide.question}</h2>
           <p>{study.reason}</p>
-          <details className="study-note" onToggle={event => {
-            if (event.currentTarget.open && started.current) dispatch({ type: "rule" });
-          }}>
-            <summary>{guide.ruleTitle}</summary>
-            <p>{study.condition}</p>
-            <p>{study.rule}</p>
+          <details className="study-note" onToggle={event => setRuleOpen(event.currentTarget.open)}>
+            <summary id="sharing-rule-summary">{t("Show why")}</summary>
+            {ruleOpen && <ReferenceGuideWords ids="C06" inline><LessonRemainderRule /></ReferenceGuideWords>}
           </details>
           <Action to={paths.card} id="try-one">{t("explainStop")}</Action>
         </section>
@@ -199,22 +205,21 @@ function LessonNotes({ lesson }: { lesson: LessonInfo }) {
 function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
   const { t, locale, workbook: { paths, inventory } } = useLanguage();
   const { runs, dispatch } = usePractice();
-  // R3 names the remainder in every edition. The Ukrainian and Russian
-  // digits labs also show it in the groups-of-three description.
+  // R3 names the remainder in every edition. The Ukrainian and Russian digits model
+  // also names it in the prompt, rule and groups-of-three descriptions.
   const words = lesson.id === "sharing" ? "C06" : lesson.id === "arrays" ? "C11 C06"
     : locale === "en" ? "C15" : "C15 C06";
   useLayoutEffect(() => {
     for (const card of inventory.cards) {
       const run = runs[card.id];
-      if (card.lesson === lesson.id && run && !run.helped && run.phase !== "explanation") {
+      if (card.lesson === lesson.id && card.method !== "term" && run && !run.helped && run.phase !== "explanation") {
         dispatch({ card, index: run.index, action: { type: "consult" } });
       }
     }
   }, [runs, dispatch, lesson.id, inventory.cards]);
-  return <>
-    <VisibleWords ids={words} />
-    {lesson.id === "arrays" && <ArraysLab />}
-    {lesson.id === "digits" && <DigitsLab />}
+  return <ReferenceGuideWords ids={words} inline>{wordsVisible => <>
+    {lesson.id === "arrays" && <ArraysLab wordsVisible={wordsVisible} />}
+    {lesson.id === "digits" && <DigitsLab wordsVisible={wordsVisible} />}
     {lesson.path !== paths.lesson && <div className="journey-split">
       <div className="practice-figures">
         {notes.scenes.map((scene, i) => <CardFigure key={i} scene={scene} />)}
@@ -226,19 +231,21 @@ function StudyNotes({ lesson, notes }: { lesson: LessonInfo; notes: Notes }) {
     <div className="journey-split lesson-notes">
       <section className="study-copy">
         <h2 ref={finishJump} id={lesson.id + "-terms"} tabIndex={-1}>{t("Words to remember")}</h2>
-        <dl>{notes.terms.map(term => <div key={term.name}>
-          <dt>{term.name}</dt><dd>{term.meaning}</dd>
-        </div>)}</dl>
-        <h2>{t("Rules to remember")}</h2>
-        {notes.rules.filter(rule => rule.id !== "R2").map(rule =>
-          <p className="study-note" key={rule.id}>{rule.text}</p>)}
+        {wordsVisible && <>
+          <dl>{notes.terms.map(term => <div key={term.name}>
+            <dt>{term.name}</dt><dd>{term.meaning}</dd>
+          </div>)}</dl>
+          <h2>{t("Rules to remember")}</h2>
+          {notes.rules.filter(rule => rule.id !== "R2").map(rule =>
+            <p className="study-note" key={rule.id}>{rule.text}</p>)}
+        </>}
       </section>
       <section className="practice-group" data-topic={lesson.id}>
         <h2 ref={finishJump} id={lesson.id + "-practice"} tabIndex={-1}><SymbolFor id={lesson.id} />{t("Practice")}</h2>
         <CardLinks lesson={lesson} />
       </section>
     </div>
-  </>;
+  </>}</ReferenceGuideWords>;
 }
 
 function Review() {

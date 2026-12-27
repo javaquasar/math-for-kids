@@ -6,6 +6,7 @@ import { useLanguage } from "./language";
 import { completed, inspect, type Board } from "./math/division";
 import { useStill } from "./navigation";
 import type { CardInfo } from "./practice-session";
+import { ReferenceGuideWords } from "./reference";
 import { LabCardLink } from "./lab-card-link";
 import { Button } from "./ui";
 import { DivisionBoard, ManualControls } from "./ui/division-board";
@@ -80,7 +81,7 @@ function Comparison({ board, before, manual }: { board: Board; before: Board; ma
 }
 
 export function DivisionLab({ card }: { card: CardInfo }) {
-  const { t, workbook: { division: lesson } } = useLanguage();
+  const { t, locale, workbook: { division: lesson } } = useLanguage();
   const { copy } = lesson;
   const { lab, send } = useDivision();
   const { mode, board, before, checked, transition } = lab;
@@ -112,7 +113,8 @@ export function DivisionLab({ card }: { card: CardInfo }) {
     if (solved) send({ type: "shown", board });
     if (before && lab.comparison && !manual) send({ type: "shown", board: before });
   }, [moving, solved, board, before, lab.comparison, manual, send]);
-  const question = guided ? (board.total === lesson.guided.end ? copy.edge : copy.guided)
+  const atGuidedLimit = guided && board.total === lesson.guided.end;
+  const question = guided ? (atGuidedLimit ? copy.edge : copy.guided)
     : board.plates === 1 ? copy.one
     : board.total === lesson.explore.total && board.plates === lesson.explore.plates ? copy.predict
     : copy.newPlate.replace("{plates}", String(board.plates));
@@ -127,7 +129,9 @@ export function DivisionLab({ card }: { card: CardInfo }) {
       </Button>)}
     </div>
     <h2>{manual ? t("labEqualGroups") : copy.title}</h2>
-    {!manual && <p className="division-prompt">{question}</p>}
+    {!manual && <ReferenceGuideWords ids={atGuidedLimit && locale !== "en" ? "C06" : ""} inline>
+      <p className="division-prompt">{question}</p>
+    </ReferenceGuideWords>}
     <div className="journey-split division-layout">
       <div>
         <DivisionBoard key={transition} board={board} badges={!manual} selected={lab.selected}

@@ -325,9 +325,17 @@ export function restoreProblemComparisons(state: ReviewState) {
   return review;
 }
 
+function cueEventKey(term: string, locale: ReviewLocale, eventId: string) {
+  return JSON.stringify([cueKey(term, locale), eventId]);
+}
+
+export function hasCueEvent(state: ReviewState, term: string, locale: ReviewLocale, eventId: string) {
+  return Object.hasOwn(state.cueEvents, cueEventKey(term, locale, eventId));
+}
+
 export function recordCue(state: ReviewState, input: { term: string; locale: ReviewLocale; clock: StudyClock; eventId?: string }): ReviewState {
   const key = cueKey(input.term, input.locale);
-  const eventKey = input.eventId && JSON.stringify([key, input.eventId]);
+  const eventKey = input.eventId && cueEventKey(input.term, input.locale, input.eventId);
   if (eventKey && Object.hasOwn(state.cueEvents, eventKey)) return state;
   const prior = state.cues[key];
   const cues = prior && prior.instant > input.clock.instant ? state.cues : {
