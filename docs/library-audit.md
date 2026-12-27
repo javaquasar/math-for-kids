@@ -86,6 +86,12 @@ The original review found few level 1 problems in logic, counting and games. [W2
 
 Ask for a first move before opening the hint. Record any help and whether the learner can explain the choice after a break. A correct number or a visit to both problems alone cannot establish transfer. No learner outcome is assumed.
 
+### A problem for next time
+
+[W26](problem-practice.md#a-problem-for-next-time) lets the learner choose the next case. This gives a way to revisit an idea without inferring which skills need work. On a later visit, ask what the learner remembers before opening the saved problem. For M121 → M046, listen for a first deduction from the boat clues. For the reverse direction, ask which robot must leave first and why.
+
+Record whether the learner saw the comparison prompt, an old solution or a hint before that first step. A familiar case with its solution already open cannot demonstrate independent transfer to an unfamiliar problem. Saving or declining the offer says nothing about mastery. Use the [anonymous session guidance](m5-session-review.md) for any future observation.
+
 ### Creative mathematics
 
 [W25](problem-practice.md#creative-mathematics) gives a learner control of the cut, the opening move or the tile target. In a future session, ask the learner to explain their result before opening the argument. Can they rule out a shorter cut, handle an opponent's different reply or predict the fewest moves for a new target? Distinguish an independent explanation from one given after help. These are observation questions. A completed board alone provides no evidence of transfer.

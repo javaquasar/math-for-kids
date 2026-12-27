@@ -105,9 +105,11 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W24](problem-practice.md#first-steps) adds three illustrated level 1 problems. [PR 55](https://github.com/javaquasar/math-for-kids/pull/55) reached Pages at `5e83adb`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52029079816) and hosted checks passed. M121, M122 and M123 offer a short first step before M046, M094 and M024 respectively. [ADR 0004](adr/0004-foundation-practice.md) extends the inventory to 123 problems and 37 illustrations. [QA23](quality-assurance.md#foundation-practice-checks) covers the mathematics, discovery and return to existing work. Whether learners can apply the idea independently remains an [observation question](library-audit.md#first-steps-and-transfer).
 
-[W25](problem-practice.md#creative-mathematics) is a local preview. The learner can compare cuts, play a short game or set a tile target. Keep the three experiments outside the numbered inventory. [QA24](quality-assurance.md#creative-mathematics-checks) checks legal moves, results, optimality arguments and return to existing work.
+[W25](problem-practice.md#creative-mathematics) reached Pages in [PR 56](https://github.com/javaquasar/math-for-kids/pull/56) at `ba48893`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52036257092) and hosted checks passed. The learner can compare cuts, play a short game or set a tile target. Keep the three experiments outside the numbered inventory. [QA24](quality-assurance.md#creative-mathematics-checks) checks legal moves, results, optimality arguments and return to existing work.
 
-[W26–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
+[W26](problem-practice.md#a-problem-for-next-time) is a local preview. A learner can choose one related problem for a later visit, change the choice or remove it. The [privacy decision](data-model.md#saved-library-choice) limits the preference to one target ID in the existing browser profile. [QA25](quality-assurance.md#saved-library-choice-checks) covers the ten directions, draft recovery, accessibility and separation from assessed review.
+
+[W27](implementation-roadmap.md#library-learning-paths-and-extensions) remains a proposal. Observe whether a learner can choose a first step in another problem after a break. Keep [session observations](library-audit.md#a-problem-for-next-time) separate from automated checks.
 
 ## Design backlog
 

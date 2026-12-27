@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { LibraryRelatedCase } from "./content/library-related";
 import type { Locale } from "./content/publication";
 import { Button } from "./ui";
@@ -38,8 +39,8 @@ export function LibraryRelatedBack({ locale, id, onClick }: { locale: Locale; id
   </Button>;
 }
 
-export function LibraryRelatedCaseView({ related, locale, comparing, onClick }: {
-  related: LibraryRelatedCase; locale: Locale; comparing: boolean; onClick: () => void;
+export function LibraryRelatedCaseView({ related, locale, comparing, onClick, laterOptions }: {
+  related: LibraryRelatedCase; locale: Locale; comparing: boolean; onClick: () => void; laterOptions?: ReactNode;
 }) {
   const copy = words[locale];
   const direction = related.kind === "foundation" ? related.direction : undefined;
@@ -54,5 +55,6 @@ export function LibraryRelatedCaseView({ related, locale, comparing, onClick }: 
       {comparing ? <><span aria-hidden="true">←</span> {copy.back(related.id)}</>
         : <>{action(related.id)} <span aria-hidden="true">→</span></>}
     </Button>
+    {laterOptions}
   </section>;
 }

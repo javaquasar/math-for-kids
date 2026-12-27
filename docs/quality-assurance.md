@@ -30,6 +30,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA22 | [Compare related problems](#related-problem-checks) from either member of a pair. | A change of rule opens a different problem and preserves the first draft. | Enumeration, package validation, older drafts, return focus and localized drawings. |
 | QA23 | [Find a first step and try the linked challenge](#foundation-practice-checks) in each topic. | The learner can try either problem independently and return without losing work. | Independent reasoning, exact inventory, filter intersections, recovery, accessible pictures, keyboard and touch. |
 | QA24 | [Compare a cut, play a game and design a target](#creative-mathematics-checks). | The learner can retry, undo and ask for an explanation independently of the trial result. | Enumerate the boards, solve the game independently and check recovery, language and access. |
+| QA25 | [Choose a related problem for a later visit](#saved-library-choice-checks). | The learner controls one local choice and can ignore, replace or remove it. | Check all ten directions, privacy, existing drafts, filter independence, recovery and access. |
 
 ## Workbook preview
 
@@ -783,6 +784,20 @@ Run [W24](problem-practice.md#first-steps) in English, Ukrainian and Russian. Ke
 | M123 | Check both openings from two groups of two. Taking two allows the second player to finish immediately. Taking one lets the second player leave one on each tree and win on the next reply. Verify Yes, No and no selection separately. M024 changes both the initial position and the requested decision. |
 | Return | Use both directions of all three links. Open a challenge outside the active filter. Keep the original result, page and keyboard focus on return. Switch language and reload. Check an existing W23 draft, a new attempt, hints, reveal and retry on each side. Preserve all earlier comparisons, paths, assessed progress and awards. |
 | Access | Compare diagrams with accessible descriptions. Check hidden solutions, localized captions, visible focus, touch targets of at least 44 × 44 CSS px and 320 px at 200% text. Keep the two groups in M123 distinct and the options in M122 legible. |
+
+### Saved library choice checks
+
+Run [W26](problem-practice.md#a-problem-for-next-time) in English, Ukrainian and Russian. Use synthetic profiles and inspect [the saved choice](data-model.md#saved-library-choice) separately from answers and assessed evidence.
+
+| Area | Acceptance check |
+| --- | --- |
+| Choice | On a fresh profile and a W25 profile, browse, answer and open a comparison without saving. Expect no preference. Check that the learner can read what is kept before opting in. Save one partner without answering. Check the choice immediately and after leaving and returning to the library. |
+| Direction | Exercise M013 ↔ M119, M050 ↔ M120, M121 ↔ M046, M122 ↔ M094 and M123 ↔ M024. Verify target ID and prompt in both directions. A saved M046 refers to the boat race. A saved M121 refers to the robots. No answer, translated fallback or invented mastery claim may appear in an offer. |
+| Control | Ignore the offer, revisit, open, answer and retry. The choice remains. Replace it with a different target through an action naming both IDs. Remove it from the case and, in a separate trial, the list. Reload after removal. Reject stale actions that would erase a newer choice. |
+| Return | Check a saved target inside the results, outside the active filter and against an empty search. Keep the saved offer separate from counts, filters and pagination. Open the ordinary problem with its existing draft. Restore the matching result on return or keep the filtered page and a useful focus target if excluded. Preserve a saved No, an existing hint and an earlier solution. |
+| Recovery | Switch language, reload and return through Practice. Keep the active problem, comparison, path or creative activity in place. Resolve the saved prompt in the selected edition. Ignore a malformed, unpaired or missing ID without clearing other work. Exercise a failed local write and retry. |
+| Access | Use keyboard alone and touch. Check visible focus after save, replacement, open and removal. Identify the target and current state without relying on colour. Verify controls of at least 44 × 44 CSS px and wrapping at 320 px with text at 200%. |
+| Boundaries | Verify the preference holds only one target ID or null. No inferred assignments, dates, visit logs, reminders, assessment events or changes to review and awards. Keep the inventory and [creative activities](#creative-mathematics-checks) intact. Verify the optional build without the library. |
 
 ### Creative mathematics checks
 

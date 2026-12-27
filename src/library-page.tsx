@@ -11,8 +11,10 @@ import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/libr
 import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
+import { editLibraryLater, libraryLaterKey, libraryLaterOffer, resolveLibraryLater, type LibraryLaterAction } from "./learning/library-later";
 import { LibraryCase } from "./library-case";
 import { LibraryCreative, type CreativePlace } from "./library-creative";
+import { LibraryLaterCard, LibraryLaterOptions } from "./library-later";
 import { LibraryPicker } from "./library-picker";
 import { LibraryRelatedBack, LibraryRelatedCaseView } from "./library-related";
 import { LibraryStrategyCardView } from "./library-strategy-card";
@@ -179,6 +181,8 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const [trailPlace, setTrailPlace] = useSaved<TrailPlace | null>("library-v1/trail", null);
   const [comparisonSource, setComparisonSource] = useSaved<string | null>("library-v1/comparison", null);
   const [creative, setCreative] = useSaved<CreativePlace>("library-v1/creative", { open: false, activity: "cuts" });
+  const [savedLater, setSavedLater] = useSaved<string | null>(libraryLaterKey, null);
+  const later = resolveLibraryLater(savedLater, edition)?.id;
   const pending = useRef<string | null>(null);
   const byId = new Map(problems.map(item => [item.id, item]));
   const words = libraryPathWords(locale);
@@ -207,7 +211,16 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace, comparisonSource, creative]);
+  }, [position, shown, trailPlace, comparisonSource, creative, savedLater]);
+
+  function changeLater(action: LibraryLaterAction, focus: string) {
+    if (editLibraryLater(savedLater, edition, action) === undefined) return;
+    pending.current = focus;
+    setSavedLater(old => {
+      const next = editLibraryLater(old, edition, action);
+      return next === undefined ? old : next;
+    });
+  }
 
   function update(patch: Partial<LibraryFilters>, text?: string) {
     setFilters(old => ({
@@ -246,12 +259,14 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     const next = trail ? trail.steps[trailIndex + 1]?.id : results.find(item => item.id > current.id)?.id;
     const candidate = !inTrails ? relatedLibraryCase(current.id, locale) : undefined;
     const related = candidate && byId.has(candidate.id) ? candidate : undefined;
+    const offer = related && libraryLaterOffer(current.id, edition);
     const source = compared ? catalogueCase : undefined;
     function backToList() {
       const origin = catalogueCase?.id;
       const index = results.findIndex(item => item.id === origin);
       setPage(index >= 0 ? Math.floor(index / pageSize) : shown);
-      pending.current = index >= 0 ? "library-item-" + origin : "library-list-heading";
+      pending.current = index >= 0 ? "library-item-" + origin
+        : later && origin === later ? "library-later-open" : "library-list-heading";
       setComparisonSource(null);
       setPosition(null);
     }
@@ -287,7 +302,14 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
         <LibraryCase key={current.id + "/" + locale} item={current} copy={copy} locale={locale}
           contextId={trailStep ? "library-path-context" : undefined} />
         {related && <LibraryRelatedCaseView related={related} locale={locale} comparing={Boolean(source)}
-          onClick={source ? backFromComparison : () => openComparison(current.id)} />}
+          onClick={source ? backFromComparison : () => openComparison(current.id)}
+          laterOptions={offer && <LibraryLaterOptions locale={locale} target={offer.id} saved={later}
+            save={() => {
+              const selection = { sourceId: current.id, targetId: offer.id };
+              changeLater(later ? { kind: "replace", previousId: later, ...selection } : { kind: "save", ...selection },
+                "library-later-case-remove");
+            }}
+            remove={targetId => changeLater({ kind: "remove", targetId }, "library-later-save")} />} />}
         {trailStep && <section id="library-path-reflection" aria-labelledby="library-path-reflection-heading">
           <h3 id="library-path-reflection-heading">{words.reflection}</h3>
           <p>{trailStep.prompt}</p>
@@ -324,6 +346,8 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
         }}>{libraryCreativeWords(locale).title} <span aria-hidden="true">→</span></Button>
       </div>
     </div>
+    {later && <LibraryLaterCard locale={locale} id={later} open={() => show(later)}
+      remove={() => changeLater({ kind: "remove", targetId: later }, "library-list-heading")} />}
     <FilterControls copy={copy} modelCopy={modelCopy} filters={filters} query={query} update={update} clear={() => {
       update({ topic: "", level: "", pictures: "", activity: "" }, "");
       document.getElementById("library-search")?.focus();
