@@ -111,8 +111,12 @@ test("reveals the explanation on request without creating a miss", async ({ page
   await page.getByRole("button", { name: "Try again", exact: true }).press("Enter");
   await expect(page.getByRole("radio").first()).toBeFocused();
   await expect(heading(page, questionA)).toBeVisible();
-  await page.getByRole("radio", { name: correctA, exact: true }).press("Space");
-  await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+  const choice = page.getByRole("radio", { name: correctA, exact: true });
+  await choice.press("Space");
+  await expect(choice).toBeChecked();
+  const check = page.getByRole("button", { name: "Check", exact: true });
+  await expect(check).toBeEnabled();
+  await check.press("Enter");
   await expect(heading(page, "You got it with help!")).toBeVisible();
   await expect(page.getByText(retainedMiss, { exact: true })).toHaveCount(0);
 });
