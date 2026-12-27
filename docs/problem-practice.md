@@ -251,6 +251,18 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
 
+### Creative mathematics
+
+Open the creative activities from the library catalogue. Choose any investigation and try a move. A learner can change their mind, undo a move or come back to an unfinished idea. There is no required order or grade. The three experiments share the library's language and leave the numbered problems and their drafts alone.
+
+| Investigation | What the learner does | Question for discussion |
+| --- | --- | --- |
+| Cut a rectangle | Mark six of the twelve squares. Check whether each half stays in one piece. Count the edges along the cut. | Could another cut be shorter? How could we rule out every shorter cut? |
+| Play for the last counter | Start with eleven counters. Take one, two or three and watch the computer respond. Replay from a different opening. | If the opponent takes a different amount, can you still win? |
+| Design a target | Mark a different pattern of five cells. Lock it, then pick up a tile and choose an empty square. Try to reach the same target in fewer moves. | Which squares must receive a tile at least once? |
+
+Give the learner time to explain a trial. A working construction or a win shows what happened once. Open the [mathematical explanation](interactive-models.md#creative-investigations) by choice to compare the argument. The site does not evaluate a child's proof. Record any [observations](library-audit.md#creative-mathematics) separately from assessed progress.
+
 ### First steps
 
 In **Activity**, choose **First steps** to find three short problems. Each uses a picture and one question. The learner can check an answer, ask for a hint or go straight to the linked challenge. When a challenge feels difficult, follow its link back to a smaller example. Neither direction requires a correct answer.

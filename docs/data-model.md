@@ -232,6 +232,18 @@ The new cases use `library-v1/case/M119` and `library-v1/case/M120`. They start 
 
 M121, M122 and M123 have independent case drafts. Existing drafts for M046, M094 and M024 keep their values and disclosure state. A saved No in M123 is a response. Retry clears only that problem. Following a link does not mark a problem complete or write to the assessed queue.
 
+### Creative mathematics drafts
+
+[W25](problem-practice.md#creative-mathematics) uses `library-v1/creative` for the open state and selected activity. Returning to the catalogue closes the panel and keeps the activity available for the next visit. An older profile starts in the existing library flow. Keep the catalogue filters, page, case responses and strategy paths independent.
+
+| Key under `library-v1/creative/` | Stored trial | What to derive or reset |
+| --- | --- | --- |
+| `cuts` | Marked squares, earlier layouts, whether the layout was checked and the shortest valid length tried so far. | Recompute connectivity and shared sides. Edits and undo clear the check. Clearing the board keeps the learner's best length. |
+| `game` | Ordered turns with player, number taken and pile remaining. | Derive the winner and legal choices. Undo removes the learner's latest turn and any reply to it. Replay empties the history. |
+| `tiles` | Design or move phase, target, board, earlier layouts, selected cell and any target error code. | Derive move count from completed moves. Retry keeps the locked target. Editing returns to design with that pattern and clears the moves. |
+
+Keep these drafts independent of language. Render the current edition's labels and feedback from the saved state. Explanations open on request and close on a changed trial. Keep their visibility out of storage. No attempt updates a grade, review date or achievement. See [QA24](quality-assurance.md#creative-mathematics-checks).
+
 ## Arithmetic terminology drafts
 
 The [terminology trainer](information-architecture.md#arithmetic-terminology) keeps one current round per language in the browser store under `terminology-v1/<locale>`. Save the operation choice, the round sequence and questions, the current position and the response. A typed answer belongs to that language. A number choice identifies a position in the expression. Remember whether the clue or answer was shown and whether the round ended. Build the labels and explanations from the active edition.

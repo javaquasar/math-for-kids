@@ -29,6 +29,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA21 | [Open a strategy card](#strategy-card-checks) on a path or inside a problem. | The picture, example and separately requested explanation share one language. The original task stays intact. | Independent mathematics, visual and accessible output, keyboard, touch and draft checks. |
 | QA22 | [Compare related problems](#related-problem-checks) from either member of a pair. | A change of rule opens a different problem and preserves the first draft. | Enumeration, package validation, older drafts, return focus and localized drawings. |
 | QA23 | [Find a first step and try the linked challenge](#foundation-practice-checks) in each topic. | The learner can try either problem independently and return without losing work. | Independent reasoning, exact inventory, filter intersections, recovery, accessible pictures, keyboard and touch. |
+| QA24 | [Compare a cut, play a game and design a target](#creative-mathematics-checks). | The learner can retry, undo and ask for an explanation independently of the trial result. | Enumerate the boards, solve the game independently and check recovery, language and access. |
 
 ## Workbook preview
 
@@ -782,6 +783,20 @@ Run [W24](problem-practice.md#first-steps) in English, Ukrainian and Russian. Ke
 | M123 | Check both openings from two groups of two. Taking two allows the second player to finish immediately. Taking one lets the second player leave one on each tree and win on the next reply. Verify Yes, No and no selection separately. M024 changes both the initial position and the requested decision. |
 | Return | Use both directions of all three links. Open a challenge outside the active filter. Keep the original result, page and keyboard focus on return. Switch language and reload. Check an existing W23 draft, a new attempt, hints, reveal and retry on each side. Preserve all earlier comparisons, paths, assessed progress and awards. |
 | Access | Compare diagrams with accessible descriptions. Check hidden solutions, localized captions, visible focus, touch targets of at least 44 × 44 CSS px and 320 px at 200% text. Keep the two groups in M123 distinct and the options in M122 legible. |
+
+### Creative mathematics checks
+
+Run [W25](problem-practice.md#creative-mathematics) in English, Ukrainian and Russian. Use independent enumeration, game analysis and shortest paths to check the [arguments](interactive-models.md#creative-investigations).
+
+| Area | Acceptance check |
+| --- | --- |
+| Cut | Enumerate all 924 ways to mark six squares. Check edge connectivity separately for both halves. Expect 38 valid selections, counting complementary selections separately. Reject a disconnected complement even when the marked side is connected. Exclude outside edges, count shared boundaries once and compare lengths from 3 to 7. Check other sizes, undo, clearing and the learner's best valid length. |
+| Game | Work backwards from the empty pile. Only 4 and 8 are losing positions among 1 to 11. Check every opening, legal replies at each pile size, both winners, no reply after zero and undo of a full exchange including at the end. Replay begins with 11. |
+| Tiles | Reject the starting pattern and targets of the wrong size. Search by completed moves from the start. Of 125 other targets, 20 need one move, 60 need two, 40 need three and 5 need four. Check selection changes, cancellation, a detour, undo, retry with the same target and a new design. The explanation uses the original start. |
+| Disclosure | Look for premature answers in the visible UI, control names and accessible descriptions. An attempt can succeed even when a shorter route exists. Check the separate request for an explanation and its removal after changing the trial. |
+| Recovery | Keep the three experiments independent. Reload mid-trial and switch language. Compare state, labels, feedback and explanations. Restore the filtered catalogue, page and keyboard focus. Preserve case drafts, assessed progress, reviews and awards. |
+| Access | Use keyboard alone and touch without dragging. Verify cell positions and states without relying on colour, feedback announcements, focus after each move, targets of at least 44 × 44 CSS px and wrapping at 320 px with text at 200%. |
+| Scope | Repeat [QA23](#foundation-practice-checks) for the existing catalogue. Keep 123 entries, 37 drawings, five interactive case boards and six paths. Build without the optional library and verify that the activities are unavailable and ordinary practice still works. |
 
 ### Math puzzle checks
 

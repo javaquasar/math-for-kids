@@ -40,6 +40,18 @@ A legal placement may leave a gap that is too short for the next bar. Let the le
 
 Both boards retain the original figure and its localized description. See [draft recovery](data-model.md#problem-library-drafts) and [QA20](quality-assurance.md#snapshot-and-tray-checks).
 
+### Creative investigations
+
+[W25](problem-practice.md#creative-mathematics) keeps the result of an attempt separate from the explanation. Show the child's own cut length, the turns in the game or the moves used to reach a target. Keep the following arguments out of the initial instructions, accessible descriptions and automatic feedback.
+
+**Cut a 3 × 4 rectangle.** Both groups of six squares must connect through shared sides. Corner contact alone cannot connect two pieces. Count each side between different groups once. The outside border adds nothing. Splitting between the middle columns gives a cut of length three. To see why two cannot work, look along the rows. If each row contains both groups, each contributes at least one cut edge. Otherwise one row belongs to a single group. The six squares of the other group occupy at least three columns in the two remaining rows. Each of those columns contains both groups and contributes at least one edge.
+
+**Take the last counter.** The player who empties the pile wins. Take three from eleven to leave eight. Whatever the other player takes, complete the pair of turns to four. This leaves four, then zero. A different first move allows the opponent to leave eight. A winning strategy must cover every legal reply even when the computer chooses only one of them.
+
+**Set a target for five tiles.** Number the nine squares from left to right, top to bottom. Start on 1, 4, 5, 6 and 9. Choose five target cells with at least one change. A tile may move to any empty cell, regardless of distance. Count only completed moves. For a requested explanation, compare the target with the starting board. If it has *k* initially empty target cells, each move can fill at most one. Exactly *k* tiles start outside the target. Moving each to a different missing cell reaches the bound. A longer route can still reach the target.
+
+See [QA24](quality-assurance.md#creative-mathematics-checks) for independent checks of the three arguments.
+
 ## Working Sharing lab
 
 W08 adds an English [Sharing lab](https://javaquasar.github.io/math-for-kids/learn/sharing/another-round/) to the lesson. The images here show the packaged client. The design studies below remain references for later work.
