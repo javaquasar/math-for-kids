@@ -156,19 +156,20 @@ small { font-size: .88em; }
 @page { size: A4; margin: 7mm 9mm; }
 
 @media print {
-  :root { background: white; font-size: 9.45pt; line-height: 1.20; }
+  :root { background: white; font-family: Arial, "Liberation Sans", sans-serif; font-size: 9.45pt; line-height: 1.20; }
   body { margin: 0; padding: 0; print-color-adjust: exact; }
   .screen-guide { display: none; }
   main { max-inline-size: none; }
   .visit-sheet { margin: 0; padding: 0; border: 0; border-radius: 0; background: white; }
   .visit-sheet[data-visit="1"] { break-after: page; }
 
-  h2 { font-size: 19pt; }
+  h2 { font-family: inherit; font-size: 19pt; }
   h3, h4 { font-size: 10pt; }
+  p { margin-block-start: .22em; }
   .sheet-header { padding-block-end: 1.7mm; border-block-end-width: .8mm; }
   .sheet-header p { font-size: 9pt; }
   .sheet-note { margin-block: .4em; }
-  .sheet-block, .evidence-notice, .sheet-footer { margin-block-start: .35em; }
+  .sheet-block, .evidence-notice, .sheet-footer { margin-block-start: .27em; }
   .context, .route-grid, .observations, .intervals, .help-entry { gap: .3em .65em; }
   .route-card, .observation-card, .prompt-box, .evidence-notice { break-inside: avoid; padding: .37em .55em; }
   .paper-line { min-block-size: 1.28em; }
