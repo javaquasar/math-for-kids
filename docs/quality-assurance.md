@@ -41,6 +41,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA33 | [Interrupt the Garden catalogue](#practice-during-an-outage). | Practice keeps its independent destinations. A successful retry restores the affected section. | W34 request isolation, locale switch, navigation and filters. |
 | QA34 | [Edit a library answer in two tabs](#competing-drafts). | A rejected edit remains distinct from the confirmed answer. Reapplication needs a fresh check and explicit consent. | W35 field comparisons, pending writes, retries and final stored profile. |
 | QA35 | [Return to an older tab](#return-across-releases) after a deployment. | Only a verified version change can offer an update. Recovery preserves saved work and content integrity. | W36 two builds, revision marker, cache, failure and recovery traces. |
+| QA36 | [Check newer activities](#checking-newer-activities) in a disposable profile. | The expected revision serves the activities and restores an illustrated mixed-set position. | W37 timed browser run, isolated failures and a separate library-free package. |
 
 ## Recall across activities
 
@@ -477,8 +478,17 @@ Use the [deployment contract](deployment.md) across work items. Record the teste
 | W03–W04 | Omit a required picture in a test package. Directly open and refresh Sharing and C04 under the project prefix. Request an invalid card and nonexistent image. | Bad package fails validation. Published paths end in 200 with correct content, invalid direct paths and missing media return 404. A valid asset decodes. Repeat on Pages. |
 | W10–W11 | Check editions, an unavailable local variant, a retained draft and a database upgrade using synthetic history. | No fallback or double submission. A previous client incompatible with the new store requires a forward fix. |
 | W14 | Rehearse a bad release and recovery in a controlled copy. Verify the actual release candidate on Pages. | Record the last good revision, chosen recovery, new tested SHA and hosted checks. No forced reset or clearing of learner data. |
+| W37 | Exercise the [newer activities](#checking-newer-activities) with the deployed revision. | The sample passes on the verified client. Rehearsals reject a missing activity, incorrect picture and mismatched revision. |
 
 A test run against a local directory cannot satisfy a hosted check. Keep the missing evidence open if Pages is unavailable. Use isolated rehearsals for intentional failures. Never break the public site to demonstrate a failure.
+
+### Checking newer activities
+
+Use a new English browser profile and a known revision. Keep the existing coverage. Check the [two guides](information-architecture.md#visual-arithmetic-guides), compare 27 tiles in groups of two and three and observe 13 pairs with one left and nine complete triples. Open a terminology exercise. Act on a puzzle and verify the resulting change.
+
+For [mixed sets](#mixed-library-set-checks), combine `patterns` and `geometry` and advance two sets. Open M101 in position four of four. Type `09` without submitting. Wait for save confirmation, reload and verify the same problem, position and draft. Inspect its actual drawing and accessible description against the expected problem. The existence of an image alone cannot establish ownership.
+
+Rehearse faults only on loopback. A wrong served revision, an absent required activity and a missing or substituted illustration must each fail for the intended reason. The normal check requires the library. Test intentional omission using a separate local build, check that the other activities work and keep that package out of publication. Repeat the positive test in Actions mode on the same local build. Its missing library link must fail the check before deployment. Record duration against the 15-minute publication job. A local run against a published revision does not constitute a new deployment.
 
 ## Phased evidence
 

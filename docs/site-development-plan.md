@@ -1,8 +1,8 @@
 # Site development plan after W32
 
-**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. These are proposed work items within the existing [nine milestones](implementation-plan.md). The release ends at W32. The owner selected [W33–W36](implementation-roadmap.md#recall-and-recovery) for local implementation. W37–W43 remain proposals. Publication, assessment policy changes and collection imports require their own scope.
+**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. The items fit the existing [nine milestones](implementation-plan.md). [W33–W36](implementation-roadmap.md#recall-and-recovery) reached Pages in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0). [W37](implementation-roadmap.md#publication-checks) is in local development. W38–W43 remain proposals. Publication, assessment policy changes and collection imports require their own scope.
 
-**Start with W33.** A learner must be able to trust what Review says they remembered. Follow with recovery work so a child can continue learning when part of the site fails. Improve navigation and teaching on the material already available. Prepare observation sessions in parallel. Keep the 15 assessed skills, published IDs, single-language sessions, local profile and existing review intervals.
+**Teaching priority.** A learner must be able to trust what Review says they remembered. Follow with recovery work so a child can continue learning when part of the site fails. Improve navigation and teaching on the material already available. Prepare observation sessions in parallel. Keep the 15 assessed skills, published IDs, single-language sessions, local profile and existing review intervals.
 
 ## Sequence and dependencies
 
@@ -20,7 +20,7 @@
 | W42 | Shared pages load and save predictably as the workbook grows | W34–W37 and repeatable measurements | A8 |
 | W43 | Teaching decisions use comparable visits and fresh tasks | Prepare now, evaluate on a stable candidate | A1, A4, A7 |
 
-P1 covers W33–W36. W37–W42 address P2 findings. W43 is the evidence review. The order is a recommendation. W33 can ship independently after its checks. W34 and W35 address separate failure paths. W39 and W40 can proceed independently once recall is protected. W43 does not block technical corrections. Use the existing [QA matrix](quality-assurance.md#verification-matrix) and add a focused regression scenario for each approved change.
+P1 covers W33–W36. W37–W42 address P2 findings. W43 is the evidence review. The order is a recommendation. W34 and W35 address separate failure paths. W39 and W40 can proceed independently after W33. W43 does not block technical corrections. Use the existing [QA matrix](quality-assurance.md#verification-matrix) and add a focused regression scenario for each approved change.
 
 ## Protect learning and work
 
@@ -60,7 +60,7 @@ Keep content verification mandatory. Differentiate a temporary request failure f
 
 Extend the [hosted check](../scripts/smoke.mjs) with a small deterministic sample. In disposable browser state open both guides, compare 27 tiles by two and three, open a terminology exercise, interact with one puzzle, then restore one illustrated W32 position after a reload. Check the figure belongs to the problem. Keep detailed fault injection and grading assertions in packaged tests.
 
-**Accept with QA04, QA11, QA14, QA27 and QA31.** Prove the hosted check fails on an absent expected activity, broken required drawing or wrong served revision using local fixtures. Test the library-free package in isolation. Record run duration and compare with the current workflow timeout. Publish only the already verified main artifact. Keep PR verification, deployment and served checks separately visible.
+**Accept with [QA36](quality-assurance.md#checking-newer-activities), covering QA04, QA11, QA14, QA27 and QA31.** Prove the hosted check fails on an absent expected activity, broken required drawing or wrong served revision using local fixtures. Test the library-free package in isolation. Record run duration and compare with the current workflow timeout. Publish only the already verified main artifact. Keep PR verification, deployment and served checks separately visible.
 
 ## Improve the learning journey
 

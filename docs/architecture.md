@@ -449,4 +449,6 @@ flowchart LR
     Pages --> Smoke[Hosted revision and route checks]
 ```
 
+The [W37 hosted check](quality-assurance.md#checking-newer-activities) runs outside the client. A disposable browser opens the published routes and checks a saved position by reloading the same activity. The check uses synthetic work and never reads a real learner profile. A missing required activity fails the check. Only an isolated rehearsal may expect a deliberately omitted library.
+
 Keep the project base out of semantic IDs. Map logical routes to [generated entries](deployment.md#paths-and-direct-visits) during packaging. A real missing resource returns 404. Treat an origin change as a storage migration decision because browser progress is origin-scoped. The project path alone does not isolate IndexedDB from other applications on the same origin. Use a project-specific database name and avoid sensitive learner data. See the [release path](deployment.md#release-path) for pull requests, failure handling and recovery.

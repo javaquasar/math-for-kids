@@ -34,6 +34,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 ## Delivery status
 
+**W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0).** [PR 59](https://github.com/javaquasar/math-for-kids/pull/59) protects unfinished word reviews, keeps Practice links available when Garden cannot load, and helps learners recover from conflicting numeric drafts and site updates. See the [release checks](docs/deployment.md#w33w36-release-record) and [next work](docs/implementation-roadmap.md#publication-checks).
+
 **W28–W32 shipped together in [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** [PR 58](https://github.com/javaquasar/math-for-kids/pull/58) published the [visual comparison](https://javaquasar.github.io/math-for-kids/reference/term/factor/) and [library activities](https://javaquasar.github.io/math-for-kids/practice/library/) at `eac7ff7`. See the [site audit](docs/site-audit.md) and [proposed development plan](docs/site-development-plan.md).
 
 **D1 and D2 reached Pages** through [PR 28](https://github.com/javaquasar/math-for-kids/pull/28). Open [Divisibility tests](docs/problem-practice.md#divisibility-practice) from Practice or the Digits lesson. Choose a level and work through six examples. Explore a rule, predict the result on another number and return to your exercise.
