@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem, type LibraryTopic } from "./content/library";
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
+import { libraryCreativeWords } from "./content/library-creative-copy";
 import { libraryModelWords, type LibraryModelCopy } from "./content/library-model-copy";
 import { isInteractiveLibraryProblem } from "./content/library-models";
 import { isFoundationLibraryProblem, relatedLibraryCase } from "./content/library-related";
@@ -11,6 +12,7 @@ import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from ".
 import { useLanguage } from "./language";
 import { useProgress, useSaved } from "./learner";
 import { LibraryCase } from "./library-case";
+import { LibraryCreative, type CreativePlace } from "./library-creative";
 import { LibraryPicker } from "./library-picker";
 import { LibraryRelatedBack, LibraryRelatedCaseView } from "./library-related";
 import { LibraryStrategyCardView } from "./library-strategy-card";
@@ -176,6 +178,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const [page, setPage] = useSaved("library-v1/page", 0);
   const [trailPlace, setTrailPlace] = useSaved<TrailPlace | null>("library-v1/trail", null);
   const [comparisonSource, setComparisonSource] = useSaved<string | null>("library-v1/comparison", null);
+  const [creative, setCreative] = useSaved<CreativePlace>("library-v1/creative", { open: false, activity: "cuts" });
   const pending = useRef<string | null>(null);
   const byId = new Map(problems.map(item => [item.id, item]));
   const words = libraryPathWords(locale);
@@ -204,7 +207,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace, comparisonSource]);
+  }, [position, shown, trailPlace, comparisonSource, creative]);
 
   function update(patch: Partial<LibraryFilters>, text?: string) {
     setFilters(old => ({
@@ -226,6 +229,16 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   function backToCatalogue() {
     pending.current = catalogueCase ? "library-question" : "library-paths-entry";
     setTrailPlace(null);
+  }
+
+  if (creative.open && !current && !inTrails) {
+    return <LibraryCreative locale={locale} activity={creative.activity} select={activity => {
+      pending.current = "library-creative-lab-heading";
+      setCreative(previous => ({ ...previous, activity }));
+    }} back={() => {
+      pending.current = "library-creative-entry";
+      setCreative(previous => ({ ...previous, open: false }));
+    }} />;
   }
 
   if (current) {
@@ -300,10 +313,16 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   return <section className="library-list" aria-labelledby="library-list-heading">
     <div className="library-section-header">
       <h2 id="library-list-heading" tabIndex={-1}>{copy.list}</h2>
-      {trails.length > 0 && <Button id="library-paths-entry" variant="secondary" onClick={() => {
-        pending.current = "library-paths-heading";
-        setTrailPlace({ trailId: null, stepId: null });
-      }}>{words.title} <span aria-hidden="true">→</span></Button>}
+      <div className="library-entry-actions">
+        {trails.length > 0 && <Button id="library-paths-entry" variant="secondary" onClick={() => {
+          pending.current = "library-paths-heading";
+          setTrailPlace({ trailId: null, stepId: null });
+        }}>{words.title} <span aria-hidden="true">→</span></Button>}
+        <Button id="library-creative-entry" variant="secondary" onClick={() => {
+          pending.current = "library-creative-heading";
+          setCreative(previous => ({ ...previous, open: true }));
+        }}>{libraryCreativeWords(locale).title} <span aria-hidden="true">→</span></Button>
+      </div>
     </div>
     <FilterControls copy={copy} modelCopy={modelCopy} filters={filters} query={query} update={update} clear={() => {
       update({ topic: "", level: "", pictures: "", activity: "" }, "");

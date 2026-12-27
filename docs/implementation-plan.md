@@ -103,9 +103,11 @@ The [arithmetic terminology trainer](information-architecture.md#arithmetic-term
 
 [W23](problem-practice.md#related-problems) adds two related problems. [PR 54](https://github.com/javaquasar/math-for-kids/pull/54) reached Pages at `a9c7ad9`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52023758226) and hosted checks passed. Compare the last move in M013 and M119, then the allowed endings in M050 and M120. [ADR 0003](adr/0003-related-library-cases.md) retains the W15 mapping and gives each new decision a separate identity. Use [QA22](quality-assurance.md#related-problem-checks) to verify both pairs and recovery of older drafts.
 
-[W24](problem-practice.md#first-steps) adds three illustrated level 1 problems to the local preview. M121, M122 and M123 offer a short first step before M046, M094 and M024 respectively. [ADR 0004](adr/0004-foundation-practice.md) extends the inventory to 123 problems and 37 illustrations. [QA23](quality-assurance.md#foundation-practice-checks) covers the mathematics, discovery and return to existing work. Whether learners can apply the idea independently remains an [observation question](library-audit.md#first-steps-and-transfer).
+[W24](problem-practice.md#first-steps) adds three illustrated level 1 problems. [PR 55](https://github.com/javaquasar/math-for-kids/pull/55) reached Pages at `5e83adb`. The [deployment](https://github.com/javaquasar/math-for-kids/actions/runs/52029079816) and hosted checks passed. M121, M122 and M123 offer a short first step before M046, M094 and M024 respectively. [ADR 0004](adr/0004-foundation-practice.md) extends the inventory to 123 problems and 37 illustrations. [QA23](quality-assurance.md#foundation-practice-checks) covers the mathematics, discovery and return to existing work. Whether learners can apply the idea independently remains an [observation question](library-audit.md#first-steps-and-transfer).
 
-[W25–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
+[W25](problem-practice.md#creative-mathematics) is a local preview. The learner can compare cuts, play a short game or set a tile target. Keep the three experiments outside the numbered inventory. [QA24](quality-assurance.md#creative-mathematics-checks) checks legal moves, results, optimality arguments and return to existing work.
+
+[W26–W27](implementation-roadmap.md#library-learning-paths-and-extensions) remain planning options. Observe how learners use the paths, boards and related problems before choosing further extensions.
 
 ## Design backlog
 

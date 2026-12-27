@@ -86,6 +86,10 @@ The original review found few level 1 problems in logic, counting and games. [W2
 
 Ask for a first move before opening the hint. Record any help and whether the learner can explain the choice after a break. A correct number or a visit to both problems alone cannot establish transfer. No learner outcome is assumed.
 
+### Creative mathematics
+
+[W25](problem-practice.md#creative-mathematics) gives a learner control of the cut, the opening move or the tile target. In a future session, ask the learner to explain their result before opening the argument. Can they rule out a shorter cut, handle an opponent's different reply or predict the fewest moves for a new target? Distinguish an independent explanation from one given after help. These are observation questions. A completed board alone provides no evidence of transfer.
+
 ### Comparing related problems
 
 [W23](problem-practice.md#related-problems) takes up the last-move comparison in the table above. A second comparison keeps the tiles in M050 and changes the target from an odd to an even number. Both new stories and diagrams are original. The earlier coverage counts describe the audited release.
