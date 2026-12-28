@@ -287,6 +287,18 @@ The [terminology trainer](information-architecture.md#arithmetic-terminology) ke
 
 Opening the operation selector allows a return to the unfinished round. Starting another round replaces the previous one in that language. The learner can switch languages and come back to the original draft. A trainer response creates no assessed attempt. A protected word actually shown can still supply help to a matching recall card.
 
+### Continuing a round after W39
+
+A question ID describes a particular prompt in a round. A storage key describes the current round in one language. W39 changes the former and retains the latter. An existing `addition-0` still asks about `4 + 13 = 17`. A fresh `terminology-v2/addition-0` asks about `13 + 4 = 17`. The two first addends differ.
+
+| Action | Result |
+| --- | --- |
+| Reload or return from another language | Restore the saved question IDs and equation tokens, including the later questions in that round. Keep the current index, entry and help state. |
+| Open the operation picker and resume | Return to the intact round. Opening the picker cannot replace any question. |
+| Explicitly start another round | Generate new IDs of the form `terminology-v2/<scope>-<position>`. Continue the sequence for the same scope or start at zero for a different scope. Begin with a fresh entry. |
+
+No database migration or translation of a stored response is required. The [upgrade check](quality-assurance.md#varying-number-size-in-terminology) uses the W38 application to create the original drafts.
+
 ## Math puzzle drafts
 
 [Free puzzles](problem-practice.md#math-puzzles) use the saved practice store under `puzzles-v1`. Remember the current topic and each topic’s position by stable IDs. Store the editable work and disclosure state for each topic and case separately. An item in a pair retains its identity when its label changes language. Rebuild text and diagrams in the selected edition. Only share equivalent, language-independent choices across editions.

@@ -215,7 +215,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Practice navigation
 
-**W38 · Local development.** Begin [Practice](information-architecture.md#practice-choices) with direct activity choices and a route to Garden search. Keep examples, short paths and the workshop available. Name the two search fields by collection and use complete workbook labels at both widths. [QA37](quality-assurance.md#choosing-an-activity-on-practice) combines QA02, QA04, QA09 and QA12 with the [A2 baseline](site-audit.md#a2--finding-an-activity-takes-substantial-scrolling). W39–W43 remain in the [development plan](site-development-plan.md).
+**W38 · [Published](deployment.md#w38-publication-record).** [PR 61](https://github.com/javaquasar/math-for-kids/pull/61) updated [Practice](information-architecture.md#practice-choices) with direct activity choices and a route to Garden search. Keep examples, short paths and the workshop available. Name the two search fields by collection and use complete workbook labels at both widths. [QA37](quality-assurance.md#choosing-an-activity-on-practice) combines QA02, QA04, QA09 and QA12 with the [A2 baseline](site-audit.md#a2--finding-an-activity-takes-substantial-scrolling).
+
+### Arithmetic role contrasts
+
+**W39 · Local development.** Vary the size of the operands in [arithmetic terminology](information-architecture.md#arithmetic-terminology). Contrast examples where the same number has different jobs. Keep the two question directions, all 16 positions and the [saved round](data-model.md#arithmetic-terminology-drafts) in its own language. [QA38](quality-assurance.md#varying-number-size-in-terminology) extends QA03 and QA09 to the comparisons identified in [A3](site-audit.md#a3--number-size-gives-away-the-role). W40–W43 remain in the [development plan](site-development-plan.md).
 
 ## Handoff record
 

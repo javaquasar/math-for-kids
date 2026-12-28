@@ -185,7 +185,7 @@ For the interaction itself, compare the [lesson and worked solution](design-syst
 
 ### Practice choices
 
-The [W38 preview](implementation-roadmap.md#practice-navigation) opens at the Practice heading. Choose an activity directly or move to the Garden search field on the same page. Each activity keeps its existing address. An in-page jump must preserve the current filters. A Garden failure must leave the other destinations usable. Omit the library choice when the package deliberately excludes it.
+The [W38 Practice page](implementation-roadmap.md#practice-navigation) opens at the Practice heading. Choose an activity directly or move to the Garden search field on the same page. Each activity keeps its existing address. An in-page jump must preserve the current filters. A Garden failure must leave the other destinations usable. Omit the library choice when the package deliberately excludes it.
 
 Keep short paths, examples and the workshop below the choices. On return, restore the originating control and its position for the same visit. Use the heading for a fresh entry. Garden and Library each name the collection in the visible search label. An empty list offers a reset within its own collection.
 
@@ -311,6 +311,20 @@ Use the precise position when asking for one of two addends or factors. When the
 For division with leftovers, accept “quotient” for the number in each group and use the more precise “whole-number quotient” in feedback. Distinguish that result from the amount left over. For example, sharing 23 counters among five groups puts four in each group and leaves three. The check is `23 = 5 × 4 + 3`. The 4 counts counters in each group and the 3 counts counters outside the groups.
 
 Keep the question, response and feedback in one language. Switching languages opens that edition's own practice. Finishing a round offers another try. These activities award no credit and schedule no reviews. Apply the [lookup warning](language-selection.md#glossary-and-term-practice) before showing a word that would supply an answer to a pending recall card.
+
+#### Same numbers, different roles
+
+[W39](implementation-roadmap.md#arithmetic-role-contrasts) places a contrast in the first round for each operation. Each row below shows two questions from the same round. The learner sees one expression at a time. Ask what changed for the number being followed. Keep the terms in the selected language.
+
+| Family | Earlier example | Later example | What to notice |
+| --- | --- | --- | --- |
+| Addition | 13 + 4 = 17 | 4 + 13 = 17 | The 13 moves from first to second addend. |
+| Subtraction | 24 − 9 = 15 | 24 − 15 = 9 | The 9 is first the amount taken away and then the amount left. |
+| Multiplication | 12 × 4 = 48 | 4 × 12 = 48 | The 4 moves from second to first factor. |
+| Exact division | 28 ÷ 4 = 7 | 28 ÷ 7 = 4 | The 4 changes from divisor to quotient. |
+| Division with a remainder | 43 ÷ 8 gives 5 with 3 left | 43 ÷ 5 gives 8 with 3 left | The number of groups and the amount per group exchange roles. Three stay outside. |
+
+In `23 ÷ 9` the whole-number quotient is 2 and the remainder is 5. This gives a counterexample to always picking the smallest number for the remainder. The remainder must still be smaller than the divisor. Preserve these distinctions when adapting examples.
 
 ### Revisit a term or rule
 

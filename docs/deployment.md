@@ -155,6 +155,17 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W38 publication record
+
+[PR 61](https://github.com/javaquasar/math-for-kids/pull/61) published the [Practice choices](information-architecture.md#practice-choices) on 28 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52192235022) and the [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52193285268) each passed 2,832 Vitest and 796 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `23ef6d6234ffd6ce10214ff0221bd7cc11ed9bb3` |
+| Verified main client SHA-256 | `df4e4dd7b83914a5f7dcc17a1c483077a7706ff3c9742abf0c039aeed8b4d0b6` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52193285268/job/161402151424) | Deployment completed at 00:25:37 UTC. The W37 browser check passed at 00:25:50 UTC in 12.8 seconds. |
+| Independent visit | The revision matched before and after the visit. All 12 sampled routes returned 200. At 320 × 680 px with normal text, all five choices were fully visible in all three languages. The four activities and Garden search were reachable in each edition. |
+
 ## W37 browser checks
 
 The [smoke script](../scripts/smoke.mjs) uses the published URL and the revision supplied by the deployment job. It opens both guides, checks the factor comparison, starts arithmetic terminology, interacts with a puzzle and restores a mixed library position. See [QA36](quality-assurance.md#checking-newer-activities) for the expected answers and drawing. The normal run always requires the library. The Actions tests enforce this even when the source file is missing. Only a separate local copy can opt into a library-free rehearsal.

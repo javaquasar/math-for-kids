@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "./english-fixture";
 import { correctA } from "./c04-fixture";
+import { studySnapshot } from "./workbook-study";
 
 test.use({ timezoneId: "UTC", reducedMotion: "reduce" });
 
@@ -76,16 +77,34 @@ test("browser Back restores the skill row, including below the fold", async ({ p
 });
 
 test("a confirmed answer in another tab appears once when returning to the map", async ({ page, context }) => {
+  const date = new Date("2026-05-01T10:00Z");
+  await page.clock.setFixedTime(date);
   await page.goto("progress/");
   await expect(page.locator("#map-lessons")).toBeVisible();
+  const award = page.locator("[data-award=own]");
+  await expect(award).toHaveCount(0);
   const tab = await context.newPage();
+  await tab.clock.setFixedTime(date);
   await answer(tab, "C05", "3");
+  const [, receipts, pending] = await studySnapshot(tab);
+  expect(receipts).toEqual([expect.objectContaining({
+    attempt: expect.objectContaining({ cardId: "C05", caseId: "A", locale: "en", outcome: "independent" }),
+  })]);
+  expect(pending).toEqual([]);
   await tab.close();
+
   await page.bringToFront();
+  await page.waitForFunction(() => document.visibilityState === "visible");
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(page.locator("[data-award=own]")).toHaveCount(1);
+  // Wait for the focused tab to refresh its committed profile before counting awards.
+  await award.waitFor({ state: "visible" });
+  await expect(award).toHaveCount(1);
+  await expect(award).toHaveAttribute("href", /\/progress\/skills\/s05\/$/u);
+  await expect(award.locator("time")).toHaveAttribute("datetime", "2026-05-01");
   await page.reload();
-  await expect(page.locator("[data-award=own]")).toHaveCount(1);
+  await expect(award).toHaveCount(1);
+  await expect(award).toHaveAttribute("href", /\/progress\/skills\/s05\/$/u);
+  await expect(award.locator("time")).toHaveAttribute("datetime", "2026-05-01");
 });
 
 test("a stale summary cannot hide a due skill or delay the next interval", async ({ page }) => {

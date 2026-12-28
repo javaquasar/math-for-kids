@@ -3,13 +3,14 @@ import type { Locale } from "./publication";
 import type { RoleSlot } from "../math/operations-guide";
 import type { TerminologyFamily } from "../math/terminology";
 
-// Select fresh operands without reusing the given divisions and rectangles in the assessed cards.
+// The first rounds include pairs that swap two roles while keeping the same numbers.
+// Eleven rows let every role and mode see every row across its round cycle.
 export const terminologyOperands = {
-  addition: [[4, 13], [7, 11], [3, 15], [6, 12], [8, 11], [5, 16], [9, 14], [6, 14], [7, 16], [8, 13], [9, 12]],
-  subtraction: [[19, 6], [24, 9], [17, 5], [31, 8], [30, 11], [22, 9], [26, 12], [25, 8], [18, 5], [21, 10], [28, 9]],
-  multiplication: [[3, 11], [4, 12], [2, 13], [5, 11], [6, 12], [3, 14], [2, 11], [4, 13], [5, 12], [3, 12], [6, 11]],
-  "exact-division": [[21, 7], [24, 8], [45, 9], [36, 9], [30, 10], [35, 7], [48, 8], [50, 10], [27, 9], [28, 7], [32, 8]],
-  "division-with-remainder": [[23, 10], [29, 8], [33, 7], [43, 9], [37, 8], [49, 9], [28, 9], [38, 7], [46, 8], [31, 7], [63, 10]],
+  addition: [[13, 4], [11, 7], [7, 11], [14, 8], [4, 13], [9, 20], [6, 12], [8, 14], [15, 3], [5, 16], [12, 6]],
+  subtraction: [[19, 13], [24, 9], [17, 12], [19, 6], [24, 15], [17, 5], [31, 8], [30, 19], [30, 11], [31, 23], [22, 9]],
+  multiplication: [[6, 11], [12, 4], [5, 12], [14, 3], [2, 13], [4, 12], [11, 6], [3, 12], [3, 11], [3, 14], [13, 2]],
+  "exact-division": [[28, 4], [36, 9], [45, 9], [36, 4], [28, 7], [32, 4], [32, 8], [45, 5], [50, 5], [50, 10], [48, 8]],
+  "division-with-remainder": [[58, 8], [43, 8], [29, 8], [23, 9], [38, 7], [43, 5], [58, 7], [49, 8], [49, 6], [38, 5], [23, 10]],
 } as const satisfies Record<TerminologyFamily, readonly (readonly [number, number])[]>;
 
 type OrdinaryFamily = Exclude<TerminologyFamily, "exact-division" | "division-with-remainder">;

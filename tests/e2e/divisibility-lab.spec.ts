@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { chooseActivity, configureRound } from "./workbook-controls";
+import { studySnapshot } from "./workbook-study";
+import { activeLab, type LabBook } from "../../src/learning/divisibility-lab-state";
+import type { Profile } from "../../src/storage/learner";
 
 const route = "practice/divisibility/";
 const editions = {
@@ -101,28 +104,45 @@ for (const locale of ["en", "uk", "ru"] as const) {
     await page.locator("#dv-settings").press("Enter");
     await expect(page.locator("#lab-topic option")).toHaveCount(8);
     await page.locator("#dv-cancel").press("Enter");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.locator("#dv-settings")).toBeFocused();
     const sets = [[4], [6], [4, 6]].map(ds => completing(initial!, ds));
     expect(sets[2]).toEqual(sets[0].filter(n => sets[1].includes(n)));
     await expect(page.locator(".lab-row")).toHaveCount(0);
     await expect(page.locator(".lab-success")).toBeHidden();
     for (const [step, expected] of sets.entries()) {
       await expect(stage(page)).toHaveAttribute("data-step", String(step));
-      const wrong = allDigits.find(n => !expected.includes(n))!;
+      const wrong = digit(page, allDigits.find(n => !expected.includes(n))!);
+      const retry = page.locator(".lab-retry");
+      const selected = stage(page).locator('.lab-digit[aria-pressed="true"]');
       for (const n of expected.slice(0, -1)) await digit(page, n).press("Space");
       await check(page);
-      await expect(page.locator(".lab-retry")).toBeVisible();
+      await expect(retry).toBeVisible();
       await expect(stage(page)).toHaveAttribute("data-step", String(step));
       await digit(page, expected.at(-1)!).press("Space");
-      await digit(page, wrong).tap();
+      await expect(selected).toHaveText(expected.map(String));
+      await expect(retry).toBeHidden();
+      await wrong.tap();
+      await expect(wrong).toHaveAttribute("aria-pressed", "true");
       await check(page);
-      await expect(page.locator(".lab-retry")).toBeVisible();
-      await digit(page, wrong).press("Space");
+      await expect(retry).toBeFocused();
+      await expect(wrong).toBeEnabled();
+      await wrong.focus();
+      await expect(wrong).toBeFocused();
+      await page.keyboard.press("Space");
+      await expect(wrong).toHaveAttribute("aria-pressed", "false");
+      await expect(selected).toHaveText(expected.map(String));
+      await expect(retry).toBeHidden();
       if (step === 1) {
-        await ready(page);
+        const [profiles] = await studySnapshot(page);
+        const [profile] = profiles as Profile[];
+        const book = profile.slices["divisibility-lab-v2/combine"] as LabBook;
+        expect(activeLab(book)).toMatchObject({ index: 0, draft: { step, selection: expected, phase: "open", none: false } });
         await page.reload();
         if (!(await lab(page).isVisible())) await chooseActivity(page, "combine");
         await expect(stage(page)).toHaveAttribute("data-step", "1");
-        await expect(page.locator('.lab-digit[aria-pressed="true"]')).toHaveCount(expected.length);
+        await expect(selected).toHaveText(expected.map(String));
+        await expect(wrong).toHaveAttribute("aria-pressed", "false");
         await expect(page.locator('.lab-row[data-divisor="4"]')).toBeVisible();
       }
       await check(page);

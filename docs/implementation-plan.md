@@ -10,7 +10,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W37](implementation-roadmap.md#publication-checks) reached Pages through [PR 60](https://github.com/javaquasar/math-for-kids/pull/60).** The [expanded browser checks](deployment.md#w37-publication-record) passed on `3257a1e`.
 
-**[W38](implementation-roadmap.md#practice-navigation) is in local development.** Put practice choices within reach and give each search a distinct scope. [QA37](quality-assurance.md#choosing-an-activity-on-practice) covers layout and navigation across the three editions. W39–W43 remain proposals.
+**[W38](implementation-roadmap.md#practice-navigation) reached Pages through [PR 61](https://github.com/javaquasar/math-for-kids/pull/61).** The [public check](deployment.md#w38-publication-record) confirmed all five Practice choices at 320 × 680 px on `23ef6d6`.
+
+**[W39](implementation-roadmap.md#arithmetic-role-contrasts) is in local development.** New terminology rounds vary which number is larger. [QA38](quality-assurance.md#varying-number-size-in-terminology) covers the delivered questions, arithmetic, language and saved work. W40–W43 remain proposals.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
@@ -364,5 +366,5 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
-| [After W32](site-development-plan.md) | Review the remaining proposals W39–W43 individually. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
+| [After W32](site-development-plan.md) | Review the remaining proposals W40–W43 individually. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |
