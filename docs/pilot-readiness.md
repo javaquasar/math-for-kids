@@ -2,6 +2,10 @@
 
 **17 December 2026 · Gather missing evidence before expanding the curriculum.** See the [current M4 candidate and M5 review](m5-session-review.md) and the earlier [Stage 5 decision](stage-5-evidence.md). The [public preview](https://javaquasar.github.io/math-for-kids/) is available. The [learner pilot](quality-assurance.md#pilot-review) remains open. Use the [two-visit observation sheet](pilot-observation.md) for private notes.
 
+## Current observation materials
+
+[W43](return-and-transfer.md) uses [W42](deployment.md#w42-publication-record) as the reference build for the combined guide. Check the actual served revision on both visits. The local sheets and technical rehearsals leave QA13 B, the physical device checks, editorial review and the pilot decision open. The earlier delivery records below identify their own builds.
+
 ## Candidate and delivery
 
 This baseline records the W13 candidate at the start of W14 on 16 December 2026.

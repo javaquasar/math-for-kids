@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two visits, one question</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="guide">
+    <div class="guide-inner">
+      <h1>Two visits, one question</h1>
+      <p>Choose one question for both visits. Use the same ordinary browser profile, release and language. Keep the sheets out of the learner’s sight.</p>
+      <p class="print-note">Print the selected pair at actual size on two A4 sheets. Turn off browser headers and footers. Mark the sheets by hand. For a local build, record the tested build digest in place of its local marker.</p>
+      <nav class="protocol-picker" aria-label="Choose one observation">
+        <ul>
+          <li><a href="#sharing">Stopping in Sharing</a></li>
+          <li><a href="#rules">Choosing a divisibility rule</a></li>
+          <li><a href="#transfer">Transfer from M051 to M052</a></li>
+          <li><a href="#saved">Finding the saved M046</a></li>
+          <li><a href="#mixed">Resuming a mixed set</a></li>
+          <li><a href="#method">Method review after M045</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="protocol" id="rules" data-protocol="rules" aria-labelledby="rules-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="rules-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">D16</span> <span>First visit</span></p>
+          <h2 id="rules-visit-1">Which divisibility rule helps?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Use the Digits path in the divisibility workbook. Observe one comparison in steps 1–3. Let the learner choose whether to use a clue. Leave step 4 closed.</p>
+          <p class="prompt">Ask “How would you decide which check to use?”</p>
+          <ul class="paper-marks"><li>Compared unaided</li><li>Chose a clue</li><li>Left step 4 unopened</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="rules-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">D16</span> <span>Later visit</span></p>
+          <h2 id="rules-visit-2">Which divisibility rule helps?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Use <code>digits/transfer</code> (step 4) only if unseen. Present 5 624 and 5 724 on clean paper before showing the listed methods. After the first reason, ask whether one of these numbers challenges the proposed method. Leave the comparison open if no unfamiliar task is available.</p>
+          <p class="prompt">Ask “How could you tell which of the two totals can be split entirely into groups of three with nothing left over?”</p>
+          <ul class="paper-marks"><li>Chose a method before options</li><li>Applied it</li><li>Changed method after counterexample</li><li>Kept the first method</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="transfer" data-protocol="transfer" aria-labelledby="transfer-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="transfer-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 A</span> <span>First visit</span></p>
+          <h2 id="transfer-visit-1">Does the counting method transfer?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Prepare <strong>M051</strong> privately by exact ID search. Open only that result. Keep previews out of sight and earshot and leave the pairs trail closed. Note earlier pair problems or counting methods separately. Leave the exact search in place.</p>
+          <p class="prompt">Ask “How would you start?”</p>
+          <ul class="paper-marks"><li>Prior work with pairs</li><li>Prior counting method</li><li>Unknown</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="transfer-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 A</span> <span>Later visit</span></p>
+          <h2 id="transfer-visit-2">Does the counting method transfer?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Use <strong>M052</strong> only if unseen. Open it privately by exact ID. Check whether a mixed set, topic trail, preview read aloud, explanation or another language already showed it. Before help, listen for what one counted item represents and how repetition and the restriction are handled.</p>
+          <p class="prompt">Ask “How did you decide what to count?”</p>
+          <ul class="paper-marks"><li>First step independent</li><li>Reason given before help</li><li>Calculation slip</li><li>Unresolved</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="saved" data-protocol="saved" aria-labelledby="saved-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="saved-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 B</span> <span>First visit</span></p>
+          <h2 id="saved-visit-1">Can the learner find a saved problem?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Open <strong>M121</strong>. Let the learner decide whether to save <strong>M046</strong> for later. Leave existing choices in their hands. If they save, return to the filtered catalogue and wait for confirmation. A declined save leaves no planned return.</p>
+          <p class="prompt">Ask “Would you like to keep this problem for another visit?”</p>
+          <ul class="paper-marks"><li>Offered</li><li>Declined</li><li>Freely saved</li><li>Save confirmed</li><li>Save failed</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="saved-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 B</span> <span>Later visit</span></p>
+          <h2 id="saved-visit-2">Can the learner find a saved problem?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Before showing a saved cue or the library, ask what the learner remembers. Note the starting screen, then watch whether they locate and open <strong>M046</strong>. A saved reminder supports the return. Record finding the choice separately from opening, postponing or removing it.</p>
+          <p class="prompt">Ask “What do you remember choosing? Where would you look for it?”</p>
+          <ul class="paper-marks"><li>Recalled before cue</li><li>Found choice</li><li>Opened</li><li>Postponed</li><li>Removed</li><li>Choice unavailable</li></ul>
+          <p>Starting screen</p>
+          <ul class="paper-marks"><li>Practice</li><li>Catalogue</li><li>M121</li><li>Other</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="mixed" data-protocol="mixed" aria-labelledby="mixed-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="mixed-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W41</span> <span>First visit</span></p>
+          <h2 id="mixed-visit-1">Can the learner resume a mixed set?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Choose a mixed-topic library set of four or six problems. Pause at a problem or its overview and wait for the local save. Leave with Back to Practice and keep the set paused. Leave the catalogue exit unused.</p>
+          <p class="prompt">Ask “Would you like to leave this set here for another visit?”</p>
+          <ul class="paper-marks"><li>Draft present</li><li>Illustration present</li><li>Help opened</li></ul>
+          <p data-measure="position">Public problem ID ______ · Position ____ of ____</p>
+          <p>Set size and view</p>
+          <ul class="paper-marks"><li>4</li><li>6</li><li>Problem</li><li>Overview</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="mixed-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W41</span> <span>Later visit</span></p>
+          <h2 id="mixed-visit-2">Can the learner resume a mixed set?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Ask what the learner remembers before showing Practice. Observe whether they find the mixed-topic return link without help, then compare what actually reopens. Keep choosing to browse the catalogue separate from finding or resuming the set.</p>
+          <p class="prompt">Ask “What do you remember about where you stopped? What would you look for?”</p>
+          <ul class="paper-marks"><li>Recalled before seeing Practice</li><li>Found return link</li><li>Followed the link</li><li>Chose catalogue</li><li>Restored draft</li><li>Restored figure</li><li>Restored help</li></ul>
+          <p data-measure="position">Public problem ID ______ · Position ____ of ____</p>
+          <p>Set size and view</p>
+          <ul class="paper-marks"><li>4</li><li>6</li><li>Problem</li><li>Overview</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="method" data-protocol="method" aria-labelledby="method-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="method-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W40</span> <span>First visit</span></p>
+          <h2 id="method-visit-1">Does a method review help after solving?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Open <strong>M045</strong>. Offer the method review after a correct answer, whether reached independently or with help, or after the learner explicitly asks to see the solution and opens it. Let the learner choose whether to read the review. Leave both related examples closed.</p>
+          <p class="prompt">Ask “Would you like to look at the method, or leave it here?”</p>
+          <p>How the original problem ended</p>
+          <ul class="paper-marks"><li>Correct without help</li><li>Correct with help</li><li>Requested the worked solution</li></ul>
+          <p>Method review</p>
+          <ul class="paper-marks"><li>Opened</li><li>Read part</li><li>Read all</li><li>Skipped</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="method-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W40</span> <span>Later visit</span></p>
+          <h2 id="method-visit-2">Does a method review help after solving?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Choose one unfamiliar related example in advance. On clean paper, before showing the site, copy one of <strong>AB × 3 = BAC</strong> or <strong>AB × 9 = BAC</strong>. Add “A and B are nonzero. Different letters stand for different digits. Find A.” Include the matching multiplication layout without the answer. Present this paper alone in the same language. An attempt beside the original solution on the site uses support. A correct number alone leaves transfer open.</p>
+          <p class="prompt">Ask “How would you start? What makes your approach work?”</p>
+          <ul class="paper-marks"><li>×3 on paper</li><li>×9 on paper</li><li>Attempt beside the solution</li><li>First reason before cue</li><li>Related example already seen</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="sharing" data-protocol="sharing" aria-labelledby="sharing-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="sharing-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">M5</span> <span>First visit</span></p>
+          <h2 id="sharing-visit-1">When should sharing stop?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> and write down the served SHA. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Use a picture from the Sharing lesson. Let the learner look and begin. Observe the loose objects, their name and the reason for another round separately.</p>
+          <p class="prompt">Ask “What do you notice? How would you decide what to do next?”</p>
+          <ul class="paper-marks"><li>Noticed loose objects</li><li>Named them</li><li>Explained another round</li></ul>
+          <p>Learner’s self-rating</p>
+          <ul class="paper-marks"><li>Felt sure</li><li>Unsure</li><li>Skipped</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="sharing-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">M5</span> <span>Later visit</span></p>
+          <h2 id="sharing-visit-2">When should sharing stop?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Check the site’s <code>revision.txt</code> again. Write down the served SHA and compare it with the first sheet. If the build, language or profile changed, separate the observations. Use the same ordinary profile and language.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Device</h3><ul class="paper-marks"><li>Phone</li><li>Tablet</li><li>Computer</li></ul></div>
+          <div><h3>Input</h3><ul class="paper-marks"><li>Touch</li><li>Keyboard</li><li>Pointer</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Record the actual elapsed time. Let the time elapse naturally. Leave the clock alone.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Time since the first visit</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+              <p>Relevant practice or cues in between</p>
+              <ul class="paper-marks"><li>None known</li><li>Yes</li><li>Unknown</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Time since the last relevant practice or cue</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Hours</li><li>Days</li><li>Unknown</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>What to do</h3>
+          <p>Show one unfamiliar case. Put four oranges on each of four plates and choose one count of oranges outside the plates below. Show only that count. Ask the two questions in turn before any cue. If needed, then ask how many full rounds are possible and when to stop. Mark that follow-up as help.</p>
+          <p class="prompt">Ask “Is there enough for everyone to get one more? How did you work that out?”</p>
+          <p>Oranges outside the plates</p>
+          <ul class="paper-marks"><li>3</li><li>4</li><li>5</li><li>8</li></ul>
+          <p>Learner’s self-rating</p>
+          <ul class="paper-marks"><li>Felt sure</li><li>Unsure</li><li>Skipped</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Prior exposure</h3>
+            <ul class="paper-marks"><li>Unseen</li><li>Seen</li><li>Unknown</li></ul>
+            <p>Include a preview, figure, explanation or other language. Exclude seen or uncertain tasks from unseen comparisons.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>First mathematical action</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>No start</li><li>Unobserved</li></ul>
+            <p>Ask one question at a time. Give the learner a first chance to act independently before offering a cue.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>First explanation</h3>
+            <ul class="paper-marks"><li>Before a cue</li><li>Only after a cue</li><li>None</li><li>Unobserved</li></ul>
+            <p>Mark it before an answer check or solution can supply the reason.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Help used</h3>
+            <ul class="paper-marks"><li>None</li><li>General prompt</li><li>Specific clue</li><li>Worked solution</li></ul>
+            <p>When</p>
+            <ul class="paper-marks"><li>Before starting</li><li>During work</li><li>After the decision</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Finding the activity</h3>
+            <ul class="paper-marks"><li>Independent</li><li>With support</li><li>Adult opened it</li><li>Unobserved</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Outcome</h3>
+            <ul class="paper-marks"><li>Completed</li><li>Still working</li><li>Skipped or stopped</li><li>Unobserved</li></ul>
+            <p>Keep the method and result separate.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Conditions</h3>
+            <ul class="paper-marks"><li>Changed build, profile or language</li><li>Task unavailable</li><li>Missing saved work</li><li>Other technical issue</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Let the learner skip, pause or stop. A skip, missing draft or technical barrier is never a learning error. Keep completed sheets private and outside Git. Leave out names, participant codes, dates, exact times, answers, quotations, screenshots and recordings.</p></footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

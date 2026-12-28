@@ -18,7 +18,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W41](implementation-roadmap.md#return-to-a-mixed-library-set) reached Pages through [PR 64](https://github.com/javaquasar/math-for-kids/pull/64).** The [published version](deployment.md#w41-publication-record) offers a way back to the current library set from Practice alongside the choice to browse. [QA40](quality-assurance.md#return-to-a-library-set) checks the position, draft and original illustration.
 
-**[W42](implementation-roadmap.md#client-delivery-and-profile-costs) is in local development.** The [paired measurements](library-delivery.md) support loading library activities on entry. The storage format stays unchanged. W43 remains a proposal.
+**[W42](implementation-roadmap.md#client-delivery-and-profile-costs) reached Pages through [PR 65](https://github.com/javaquasar/math-for-kids/pull/65).** The [published version](deployment.md#w42-publication-record) loads library activities on entry. The [paired measurements](library-delivery.md) support keeping the storage format unchanged.
+
+**[W43](implementation-roadmap.md#two-visit-comparisons) has a local observation kit.** Choose one of the [six protocols](return-and-transfer.md) in the selected language. No paired learner observations have been reported. All six questions remain open.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
@@ -372,5 +374,5 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
-| [After W32](site-development-plan.md) | Decide on storage changes separately after the W42 comparison. Review W43 with the owner. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
+| [After W32](site-development-plan.md) | Keep storage changes separate. Review each W43 question when comparable anonymous observations are available. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |
