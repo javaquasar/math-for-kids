@@ -23,7 +23,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA15 | [Work with the library boards](#interactive-library-checks) and return to a saved case in another edition. | Feedback describes the learner's own trial. The final answer stays independent. | Enumeration, draft and browser tests plus visual inspection. |
 | QA16 | [Follow a library path](#library-path-checks) and reopen the same case through the catalogue. | Order follows the chosen strategy. A case retains its own draft and the catalogue keeps its filters. | Content, navigation, recovery and accessibility checks. |
 | QA17 | [Choose a level of help](#library-help-checks) on M045, M081 and M090. | Show only the requested clue and keep the worked solution separate. | Edition validation, draft transitions, keyboard and touch checks. |
-| QA18 | [Check a particular wrong value](#library-help-checks) on five problems. | The response invites one concrete check and keeps the answer editable. | Numeric comparisons, corrections, language changes and saved work. |
+| QA18 | [Check a particular wrong value](#library-help-checks) on seven problems. | The response invites one concrete check and keeps the answer editable. | Numeric comparisons, corrections, language changes and saved work. |
 | QA19 | [Check a construction](#library-construction-checks) on M020, M067 and M054. | Diagnose the submitted work while preserving the original short answer and solution controls. | Independent enumeration, parser tests, keyboard and touch, saved drafts and language changes. |
 | QA20 | [Compare snapshots and place bars](#snapshot-and-tray-checks) on M104 and M113. | Each legal action changes the trial once. The learner supplies the final number. | Enumerated transitions, keyboard and touch, localized feedback and draft recovery. |
 | QA21 | [Open a strategy card](#strategy-card-checks) on a path or inside a problem. | The picture, example and separately requested explanation share one language. The original task stays intact. | Independent mathematics, visual and accessible output, keyboard, touch and draft checks. |
@@ -50,6 +50,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA42 | [Prepare two visits](#two-visit-comparison-checks) for one question in the chosen language. | Each offline pair is private and printable. Real returns, help and unfamiliar reasoning remain separate. | W43 local checks and a separate human decision record for each protocol. |
 | QA43 | [Review each library problem](#library-audit-checks) in all three languages. | A reader can reproduce the intended answer and identify unclear rules, unhelpful clues or visual discrepancies by ID and edition. | W44 register, independent reasoning, rendering checks and prioritized follow-up. |
 | QA44 | [Revisit the seven W45 conditions and check the skill map](#library-clarification-and-map-checks). | The learner can identify the allowed responses before help. Existing drafts and illustrated cases retain their meaning. | Counterexamples in three languages, saved-work checks and complete map reconciliation. |
+| QA45 | [Compare a checked response with a requested clue](#checking-library-prompts) on M020, M054, M066 and M104. | The prompt fits the task and leaves a decision to the learner. Checked work, experiments, hints and solutions remain distinct. | Three-language boundary checks, optional constructions, saved-state and editorial review. |
 
 ## Recall across activities
 
@@ -944,13 +945,13 @@ For [W17](problem-practice.md#strategy-paths), use the same packaged library as 
 
 ### Library help checks
 
-Test [W18 and W19](problem-practice.md#help-with-a-problem) in all three languages under the project prefix. Include a build without the optional library. Preserve the [board](#interactive-library-checks) and [path](#library-path-checks) checks.
+Test [W18, W19 and W46](problem-practice.md#help-with-a-problem) in all three languages under the project prefix. Include a build without the optional library. Preserve the [board](#interactive-library-checks) and [path](#library-path-checks) checks.
 
 | Check | Expected observation |
 | --- | --- |
 | QA17 · Three levels | Open each level first on M045, M081 and M090. Read it without the other two. Open a different level and close it. Check the visible page and accessibility tree for unrequested text. On M045 the original diagram and its description stay available. |
 | QA17 · Independence | Type a number, switch clues and return after a reload and language change. Keep the number and the chosen level. Open a worked solution without any hint. Retry clears the case. Verify a legacy open hint and an ordinary single-hint problem. |
-| QA18 · Matched values | Check M080 with 17, M081 with 86, M088 with 8, M090 with 6 and M103 with 6. Include a valid leading-zero form. Compare the next action against the [editorial examples](library-audit.md#feedback-examples). Do not imply that the child's method is known. |
+| QA18 · Matched values | Check M080 with 17, M081 with 86, M088 with 8, M090 with 6 and M103 with 6. Check [M020 and M104](#checking-library-prompts) with 7. Include a valid leading-zero form. Compare the next action against the [editorial examples](library-audit.md#feedback-examples). Do not imply that the child's method is known. |
 | QA18 · Other responses | Check an empty field, invalid text, a different wrong number, zero and the correct answer. Typing alone never triggers targeted feedback. Edit a checked answer and recheck it. Distinguish M090 and M103 for the same input. |
 | Both · Recovery | For M081 and M090, keep a clue open while correcting a mistake. For M080 or M088, switch between the catalogue and a strategy path. Verify the selected language after returning and after reload. Confirm unchanged assessed attempts, awards and due dates. |
 | Both · Access | Use Enter, Space and touch. Check focus, expanded state, status announcements and 44 CSS px targets. Inspect text at 200% in a 320 CSS px viewport. |
@@ -1105,6 +1106,21 @@ For [W45](library-quality-plan.md#w45) use the [W44 audit](library-quality-audit
 Open M043 and M095 through the cuts and remainders trails as well as by ID. Start a draft on the preceding build and reopen it in the candidate. Exercise editing, reload, help, a language switch, correct submission and a saved solution. Include the M020 construction and an M104 trial. Check word exposure by phase under [QA32](#recall-across-activities). Keep trail, mixed position, saved choice, local answers and assessed history independent.
 
 Reconcile the [editorial map](library-skill-map.md) with all 123 unique IDs in eight topics. Verify levels, answer types, actual supports, six ordered trails and five pairs against the published definitions. Check each link for a target and a mathematical reason. Reject circular prerequisites. A reversible contrast is legitimate. Open both members of the affected relationships with separate drafts. The map stays outside the learner package and creates no additional assessed skills.
+
+## Checking library prompts
+
+Start [W46](library-quality-plan.md#w46) in each of the three languages. Use a fresh case and a restored draft. Inspect text and accessible names, keyboard focus, touch targets, announcements and the 320 px layout with enlarged text. Keep the separate [W44 evidence](library-quality-audit.md) for comparison.
+
+| Case | Try | Expected result |
+| --- | --- | --- |
+| M020 | Check 7 and 07, edit the field, then try the optional list with 066 and with the complete set from QA19. | A checked 7 prompts a comparison of tickets. The list reports its own result. No missing ticket or final count is supplied. The protected digit-sum clue opens only on request under QA32. |
+| M104 | Check 7, compare snapshots, reload and return to the original. | Ask what a mark represents. Preserve the trial and the checked answer independently. Reload and change language with the trial and the checked response still visible. The clue about pairing needs a separate request. Neither channel reports a running total. |
+| M054 | Check an empty choice, No and Yes. Independently try an incomplete expression and a valid construction. | Only a requested hint asks what to do with two fours. It leaves the operation open. The expression result leaves the short answer intact. |
+| M066 | Open directly and from the universal-claim trail. Try no selection, Yes, change to No and check again. | Ordinary feedback for the selection. Only a requested clue asks about the quantity shared. No example pack size or one-per-child instruction in the clue. A strategy card can open and close independently. |
+
+For both numeric cases also check an empty field, invalid input, an unrelated incorrect number and the correct total. Typing alone gives no targeted question. Editing clears the old one. A language change resolves the same checked value in the selected edition. Reopen with help visible, then close it, request the full explanation and retry. A correct answer also opens the solution. Preserve the original illustration, the distinction between clues and solutions, and the absence of new assessment attempts, awards or due dates.
+
+Compare the [23 editorial decisions](library-quality-plan.md#w46-editorial-decisions) with all three editions. Validate the first related M090 explanation separately from the original solution. Recheck protected words by phase, including M020, M021, M064, M077, M081, M090 and M112. Preserve the staged hint set, six related examples, three after-solve method reviews and all [map links](library-skill-map.md#typed-links). Use QA17–QA21, QA28–QA29, QA32, QA39 and QA43 for the existing behavior.
 
 ## Two-visit comparison checks
 

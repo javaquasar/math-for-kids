@@ -1,6 +1,6 @@
 # Library development plan for W45–W50
 
-**W45 implemented locally following [W44](library-quality-audit.md).** The [register](library-audit-register.md) preserves the audit baseline. W46–W50 remain proposals. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
+**[W45 reached Pages](deployment.md#w45-publication-record) and W46 is implemented locally.** The [register](library-audit-register.md) preserves the W44 audit baseline. W47–W50 remain proposals. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
 
 ## Order of work
 
@@ -47,16 +47,50 @@ Existing answers, diagrams, help states and [revision 1 drafts](data-model.md#pr
 
 ## W46
 
-**Help the learner examine a possible mistake.** Start after the affected W45 rules are stable. For each of the 23 editorial **Improve** rows, choose a copy edit, a trial or a documented deferral. Route the other three to W47 and W48. Select the first trials by the mathematical decision they preserve.
+**Help the learner examine a possible mistake.** The four cases below were selected for the mathematical decision each leaves open. Possible interpretations guide the editor. They are never presented to the learner as a diagnosis. See the [editorial decisions](#w46-editorial-decisions) for the full set of changes.
 
 | Case | What a response might mean | First question to try | What the full explanation must establish |
 | --- | --- | --- | --- |
 | M020 | A ticket was counted twice or the first digit was ignored. The same total can hide different lists. | Which tickets can be made from both ends? | Check the first digit and count a repeated result once. |
-| M054 | The learner has not tried changing the order of the operations. | What could you do with two of the fours first? | Use all three fours separately and show why the parentheses work. |
-| M066 | A claim about the total was applied to one pack. | What quantity is shared among the children? | One counterexample is enough to disprove a universal claim. |
-| M104 | The response counts pictures or distinct lamps. | What does one mark in your tally stand for? | Add the number lit in each picture. Explain why consecutive pictures pair up. |
+| M054 | The learner might still be choosing which two numbers to combine. | What could you do with two of the fours first? | Use all three fours separately and show why the parentheses work. |
+| M066 | A claim about the total might have been applied to one pack. | What quantity is shared among the children? | One counterexample is enough to disprove a universal claim. |
+| M104 | The response might count pictures or distinct lamps. | What does one mark in your tally stand for? | Add the number lit in each picture. Explain why consecutive pictures pair up. |
 
 **Accept** a bounded first batch with at least one construction, one yes/no item and one numeric total. For numeric entry compare a correct value, a plausible wrong number, an unrelated number and an empty draft. For M066 check unanswered, Yes, No and changing the selection. Offer its clue on request without diagnosing a mistake from a binary answer. For M020 and M054 test the optional list or expression separately from the short answer, including invalid syntax and a valid construction. Use neutral prompts when the cause is uncertain. A requested clue leaves a decision for the learner. The full explanation stays separately available. Check localized controls, speech text, focus, returning with help open and the ability to try again. Inspect the related trail as well as direct entry. Keep assistance separate from assessed evidence. Use QA17–QA19, QA21, QA28, QA39 and QA43. Expansion of the W40 walkthrough beyond its current three cases remains subject to W43.
+
+### W46 editorial decisions
+
+The [W44 register](library-audit-register.md) records 26 suggestions. Three concern visual access and stay with W47 and W48. For the other 23, the table below distinguishes two requested-hint trials from 21 wording changes. M020 and M104 are additional trials from the earlier **Fix** group. In total W46 touches 25 existing problems and one explanation inside a related example.
+
+| ID | Decision | What to look for |
+| --- | --- | --- |
+| M054 | Requested hint | Ask about a first operation on two fours. The learner still chooses the operation and grouping. |
+| M066 | Requested hint | Distinguish the quantity shared from the size of one pack. Leave the counterexample for the learner. |
+| M013 | Hint | Start with the one-shell position and work backwards. Save the five-shell reply rule for the solution. |
+| M024 | Hint | Compare what each possible opening leaves. Let the learner discover the value of equal piles. |
+| M077 | Hint | Use the tray capacity to reason about leftovers. Leave the relation between the two counts to the learner. |
+| M001 | English question | Make the four values cumulative totals at the end of each day. |
+| M023 | Solution | Read the binary record from the largest box to the smallest. |
+| M031 | English hint | Locate place values from the right without referring to a missing picture. |
+| M041 | English question | Each cut turns one piece into two. |
+| M064 | Ukrainian and Russian question and preview | Count possible numbers of rolls per bag while using at least two bags. Keep the protected word out of the preview. |
+| M069 | English question | A matching set contains five stamps with the same picture. |
+| M086 | Question and solution | Draw without replacement and check the recovered color counts against the three thresholds. |
+| M112 | Question | Define a square number before asking for the digits. |
+| M117 | Question | Use the shown arrangement of rods. The border dimensions matter. |
+| M021 | Solution | Explain the divisibility test and label the groups by their remainders. |
+| M032 | Ukrainian and Russian solution | The total starts at 13 and each move adds two. Its parity stays fixed. |
+| M081 | Solution | Explain why the group sizes multiply and which smaller candidates fail the strict lower bound. |
+| M082 | Solution | Justify 36 by checking successive multiples of 9 against 4 and 6. |
+| M089 | Solution | Remove the carry before finding the tens digit. |
+| M090 | Solution and first related example | Explain why counting factors of the prime 5 works. Allow a listed multiple to contribute more than once. |
+| M103 | Solution | Four symbols in 0338 represent the three-digit value 338. |
+| M115 | Solution | Locate the two half-sides that form the right angle of a corner triangle. |
+| M116 | Hint and solution | Count partners for a player who actually participates. Verify the proposed trios cover each pair exactly once. |
+
+The two numeric trials use the existing checked-value rule. A checked 7 on M020 asks for a comparison of the ticket lists. A checked 7 on M104 asks what a tally mark represents when one lamp appears in two pictures. Another incorrect response keeps the ordinary message. These are possible checks the learner can try. The value alone cannot identify how the learner counted.
+
+Use [QA45](quality-assurance.md#checking-library-prompts) to compare direct, assisted and restored work. Keep the 15 assessed skills and the three W40 method reviews unchanged. No observations of learning or transfer are claimed.
 
 ## W47
 

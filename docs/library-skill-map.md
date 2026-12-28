@@ -2,7 +2,7 @@
 
 Use this map to plan a first explanation, choose a transfer problem, or trace the impact of an edit. A primary action states what the learner needs to do mathematically. Where a primary-action cell includes an additional action marked “Also”, it suggests a follow-up for that problem. Prerequisite ideas identify concepts to check or remind learners of before the activity. The published level describes the work of the question and does not establish a learner's readiness.
 
-The answer column names the requested unit or the proposition tested by Yes or No. The [W44 audit register](library-audit-register.md) holds the keys and independent proofs. The [W45 plan](library-quality-plan.md#w45) defines the use of this editorial map. All 123 problems have a hint and a worked solution. **Base only** means neither of those supports has an additional problem-specific entry here. **Grid** and **Diagram** refer to the original figure and its localized description. Board entries refer to a separate interactive activity. **Method choices** supports a first-step prediction, **Worked walk-through** checks intermediate reasoning, and **Method review** offers the method after solution disclosure.
+The answer column names the requested unit or the proposition tested by Yes or No. The [W44 audit register](library-audit-register.md) holds the keys and independent proofs. The [W45 plan](library-quality-plan.md#w45) defines the use of this editorial map. [W46](library-quality-plan.md#w46) adds targeted feedback for M020 and M104. All 123 problems have a hint and a worked solution. **Base only** means neither of those supports has an additional problem-specific entry here. **Grid** and **Diagram** refer to the original figure and its localized description. Board entries refer to a separate interactive activity. **Method choices** supports a first-step prediction, **Worked walk-through** checks intermediate reasoning, and **Method review** offers the method after solution disclosure.
 
 - [Patterns](#patterns) and [Numbers](#numbers) cover sequence structure and operations on numbers.
 - [Divisibility](#divisibility) and [Counting](#counting) cover allowable values, choices and complete enumerations.
@@ -17,7 +17,7 @@ The answer column names the requested unit or the proposition tested by Yes or N
 | M027 | L2 · Find the difference between top and bottom, then use the ratio to recover the start | Infer a middle term from equal steps and an endpoint ratio | Equal increments, multiples as equal parts | Lights on the middle shelf | Base only |
 | M084 | L1 · Write all six terms as copies of the start plus fixed offsets | Recover the first term of consecutive labels from their sum | Consecutive integers, addition of offsets, equal shares | First bench number | Base only |
 | M097 | L2 · Relate the number of gaps to the number of marks and repeat until the target is settled | Iterate a count that grows by filling gaps | One fewer gap than marks, repeated updates, increasing counts | Yes/No · Can a round finish with exactly 109 marks? | Base only |
-| M104 | L2 · Pair successive states and account for the one unpaired snapshot | Sum repeated snapshots using the complement rule | Binary states, complement counts, odd-length sequences | Total lit-lamp occurrences across seven snapshots | Grid, Snapshot board |
+| M104 | L2 · Pair successive states and account for the one unpaired snapshot | Sum repeated snapshots using the complement rule | Binary states, complement counts, odd-length sequences | Total lit-lamp occurrences across seven snapshots | Grid, Snapshot board, Targeted feedback |
 
 ## Numbers
 
@@ -55,7 +55,7 @@ The answer column names the requested unit or the proposition tested by Yes or N
 
 | ID | Published level and rationale | Primary action | Prerequisite ideas | Answer unit or proposition | Existing support |
 | --- | --- | --- | --- | --- | --- |
-| M020 | L2 · Combine the digit-sum test with a nonzero first digit and deduplication | Enumerate valid numbers formed by a left or right insertion | Divisibility by 3, place value, union of lists | Distinct ticket numbers | List check |
+| M020 | L2 · Combine the digit-sum test with a nonzero first digit and deduplication | Enumerate valid numbers formed by a left or right insertion | Divisibility by 3, place value, union of lists | Distinct ticket numbers | List check, Targeted feedback |
 | M026 | L1 · Apply familiar last-digit and digit-sum rules to one changing digit | Filter repeated-digit endings by parity and digit sum | Divisibility by 2 and 3, adding two equal digits | Four-digit numbers that pass both tests | Base only |
 | M029 | L2 · Translate the rule for 9 into a sum constraint, then pair odd starts with even endings | Count outer-digit pairs with a required total | Digit sum, even and odd digits, complements to nine | Four-digit numbers divisible by 9 | Base only |
 | M036 | L3 · Combine prime-power requirements and give a batch that rules out every larger size | Prove the greatest guaranteed grouping size | Prime factorization, least common multiple, divisibility | Tiles per guaranteed group | Base only |

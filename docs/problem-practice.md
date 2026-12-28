@@ -402,6 +402,10 @@ The other 120 problems keep their single hint. Reading a clue preserves the answ
 
 Only a checked, matching incorrect value gets this message. Editing clears the previous message. Checking another value evaluates it afresh. A blank, invalid entry or other wrong answer keeps its usual feedback. A correct answer or a request for the worked solution opens the explanation. Neither type of help creates a grade, a new review or an award.
 
+**W46 · Choose a check that fits the question.** A learner who submits 7 on M020 can compare the numbers made by adding a digit on either side of 66. Submitting the same number on M104 invites the learner to consider how to record a lamp that appears in more than one picture. Neither question gives the numerical answer. A separate list check or a change to the lamp board leaves the ordinary answer available.
+
+For M054 and M066 a Yes or No supplies too little information to infer a method. Keep the normal answer feedback. A learner can ask for one hint about combining two fours or identifying the quantity shared among the children. Show the final operation or counterexample only in the worked solution, which opens on request or after a correct answer. The [editorial record](library-quality-plan.md#w46-editorial-decisions) explains how the shorter questions and fuller solutions fit together.
+
 ### Choosing a method
 
 W31 lets a learner decide where to start while the problem is still open. Offer both first steps together, with neither selected. A child who already has a plan can choose their own approach or go straight to the answer field. Both suggested starts are mathematically sound. In the [D5 proof exercise](#d5--reasoning) the learner instead has to identify which argument establishes a claim.

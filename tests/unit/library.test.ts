@@ -316,7 +316,7 @@ test("disclosure persists through editing and retry restores a fresh attempt", (
 });
 
 const stagedProblems = ["M045", "M081", "M090"];
-const auditedValues = { M080: 17, M081: 86, M088: 8, M090: 6, M103: 6 };
+const auditedValues = { M020: 7, M080: 17, M081: 86, M088: 8, M090: 6, M103: 6, M104: 7 };
 
 test.runIf(existsSync("content/library.json"))("publishes only the staged IDs and audited numeric values", () => {
   const cases = readLibrary("content")!;
