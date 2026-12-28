@@ -20,7 +20,7 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
-| Practice · `/practice` | Open math puzzles, start divisibility practice or filter problems by topic, set and pictures | Today |
+| Practice · `/practice` | Open the problem library when installed, math puzzles, arithmetic terminology or divisibility practice. Filter Garden problems by topic, set and pictures. | Today |
 | [Problem library](problem-practice.md#problem-library) · `/practice/library/` | Search the optional catalogue by number or wording. Filter by topic, level and illustrations. Open one problem, check an answer and compare the reasoning. Choose a [mixed set](problem-practice.md#mixed-library-sets), revisit [one saved problem](problem-practice.md#a-problem-for-next-time) or explore [three creative investigations](problem-practice.md#creative-mathematics). Each option is independent of the catalogue filters. | Return to filtered results or to Practice. Restore the current case on reload. |
 | [Math puzzles](problem-practice.md#math-puzzles) · `/practice/puzzles/` | Choose a topic and puzzle, try an answer, ask for a hint or inspect a worked solution. Restore saved work on reload. | Return to Practice. Restore the launch link when returning to the same catalogue visit. |
 | [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
@@ -134,7 +134,7 @@ Keep the neutral **Terms and rules** link near the Learn heading. Within Sharing
 | Reference detail · `/reference/:kind/:id` | Use a term or rule ID. Show its diagram, explanation and example. Return to the caller. | For an unavailable explanation, keep the original activity and offer an available same-language alternative. |
 | Review · `/review` | Offer the same eligible work as Today and keep the practice list available. | On first use, suggest Sharing. Keep stopping easy and preserve an active round’s lesson. |
 | Card · `/review/:cardId` | Show one cue, one response and help. Check the answer. | On an invalid ID, offer Review. On an incomplete case, keep the draft and prevent scoring. |
-| Problem catalogue · `/practice` | Offer search, topic, collection and illustration filters. Open a problem or an ordered set. | Keep the query and offer to clear filters. |
+| Problem catalogue · `/practice` | Offer [direct practice choices](#practice-choices) and Garden search. Open a problem or an ordered set. | Keep the query and offer to clear filters. |
 | Collection · `/collections/:collectionId` | Show set title, ordered entries and current position. Continue or choose one. | Mark an unavailable entry in place. Preserve the order of the rest. |
 | Problem · `/problems/:problemId` | Keep the condition, figures and response in reading order. Offer help and check or self-assess. | Preserve work on a missing required figure. Offer retry or return to the same list. |
 | Challenges · `/challenges` | Show harder applications and the skill each one develops. Open the shared problem screen. | Offer related practice when no challenge is ready. |
@@ -182,6 +182,32 @@ Current set and position           Words in my language
 ```
 
 For the interaction itself, compare the [lesson and worked solution](design-system.md#one-idea-across-three-screens), [card pairs](learning-cards.md#seven-visual-examples) and [independent phone prompts](interactive-models.md#card-visibility). See [Today](spaced-repetition.md#today), [review feedback](spaced-repetition.md#after-a-miss) and [pause and finish](spaced-repetition.md#pause-and-finish) for daily review states. See [the catalogue](problem-practice.md#find-a-problem) and [the two-figure layout](problem-practice.md#read-the-problem-with-its-figures) for practice. See [My progress](progress-and-motivation.md#my-progress) and [skill details](progress-and-motivation.md#review-and-return) for returning learners. See the [navigation studies](#navigation-studies) for topic selection, the reference library and Settings.
+
+### Practice choices
+
+The [W38 preview](implementation-roadmap.md#practice-navigation) opens at the Practice heading. Choose an activity directly or move to the Garden search field on the same page. Each activity keeps its existing address. An in-page jump must preserve the current filters. A Garden failure must leave the other destinations usable. Omit the library choice when the package deliberately excludes it.
+
+Keep short paths, examples and the workshop below the choices. On return, restore the originating control and its position for the same visit. Use the heading for a fresh entry. Garden and Library each name the collection in the visible search label. An empty list offers a reset within its own collection.
+
+A delayed catalogue response can arrive while a child is choosing something else. Transfer focus from the waiting section only while it still has focus. Leave focus alone if the child has moved on.
+
+```mermaid
+flowchart TD
+    Start[Practice heading] --> Choose[Activity choices]
+    Choose -->|Open an activity| Page[Activity heading]
+    Page -->|Return| Origin[Original choice and position]
+    Choose -->|Find a Garden problem| Garden{Catalogue status}
+    Garden -->|Ready| Field[Garden search field]
+    Garden -->|Loading| Wait[Focus the waiting section]
+    Wait -->|Still focused| Result{Request outcome}
+    Wait -->|Moved away| Stay[Keep the new focus]
+    Result -->|Ready| Field
+    Result -->|Failed| Retry[Retry button]
+    Garden -->|Failed| Retry
+    Retry -->|Loaded| Field
+```
+
+When a child returns from the compact site menu, focus the visible Menu button if the original link is now hidden. Escape closes an open menu and returns focus to its button. Returning from an activity keeps the menu closed. See [QA37](quality-assurance.md#choosing-an-activity-on-practice) for the navigation checks and measurements.
 
 ## Return and recovery
 

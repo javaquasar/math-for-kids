@@ -27,7 +27,7 @@ test("D30 uses a lazy project-prefixed route, restores the Practice entry and ke
   });
   expect((await page.goto("practice/"))?.status()).toBe(200);
   await ready(page);
-  await expect(node(page, "puzzles-link")).toHaveAccessibleName("Math puzzles");
+  await expect(node(page, "puzzles-link")).toHaveAccessibleName("Puzzles");
   expect(requests).toEqual([]);
   await press(page, "puzzles-link");
   await expect(page).toHaveURL(/\/math-for-kids\/practice\/puzzles\/$/);

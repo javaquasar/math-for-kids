@@ -7,8 +7,8 @@ import { getEvidence, languages, ready, switchLanguage, type Locale } from "./wo
 const gardenRequest = (locale: Locale) => (url: URL) => url.pathname === base + "steps/problems-" + locale + ".json";
 const copy = {
   en: { proceed: "Continue", title: "Practice", retry: "Try loading again", message: /Garden club can’t open/ },
-  uk: { proceed: "Продовжити", title: "Практика", retry: "Завантажити ще раз", message: /Садовий клуб.*поки не відкривається/ },
-  ru: { proceed: "Продолжить", title: "Практика", retry: "Загрузить ещё раз", message: /Садовый клуб.*пока не открывается/ },
+  uk: { proceed: "Продовжити", title: "Практика", retry: "Завантажити ще раз", message: /«Садівничий гурток» поки не відкривається/ },
+  ru: { proceed: "Продолжить", title: "Практика", retry: "Загрузить ещё раз", message: /«Садовый кружок» пока не открывается/ },
 };
 const library = existsSync(output + "/practice/library/index.html");
 const activities = [

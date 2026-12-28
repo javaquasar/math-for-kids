@@ -89,11 +89,10 @@ export function PuzzleMark() {
 }
 
 export function PuzzlesLink() {
-  const { locale } = useLanguage();
-  const copy = puzzlesWords(locale);
-  return <PageLink to={puzzlesPath} id="puzzles-link" className="puzzles-link" aria-labelledby="puzzles-link-title">
+  const { t } = useLanguage();
+  return <PageLink to={puzzlesPath} id="puzzles-link" className="puzzles-link practice-choice" aria-labelledby="puzzles-link-title">
     <PuzzleMark />
-    <span><strong id="puzzles-link-title">{copy.title}</strong>{copy.intro}</span>
+    <span><strong id="puzzles-link-title">{t("practicePuzzles")}</strong></span>
     <span aria-hidden="true">→</span>
   </PageLink>;
 }

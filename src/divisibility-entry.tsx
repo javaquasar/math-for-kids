@@ -29,18 +29,31 @@ export function Badge({ path }: { path: Path }) {
   </svg>;
 }
 
-export function DivisibilityLink({ lesson }: { lesson?: string }) {
+function DivisibilityActivityLink({ position, compact = false }: { position?: SavedPosition | null; compact?: boolean }) {
+  const { locale } = useLanguage();
+  const text = trainerWords(locale);
+  return <PageLink to={divisibilityPath} id="divisibility-link" className={"dv-entry" + (compact ? " practice-choice" : "")}
+    aria-describedby={compact && position ? "dv-saved-position" : undefined}>
+    <span className="dv-icon" aria-hidden="true"><b>2</b><b>3</b><b>5</b></span>
+    <span><strong>{text("title")}</strong>{!compact && (position ? <Position position={position} /> : text("intro"))}</span>
+    <span aria-hidden="true">→</span>
+  </PageLink>;
+}
+
+export function DivisibilityPracticeLink() {
+  const { profile } = useProgress();
+  return <DivisibilityActivityLink compact position={savedWorkbook(profile.slices)} />;
+}
+
+export function DivisibilityLink({ lesson, pathsOnly = false }: { lesson?: string; pathsOnly?: boolean }) {
   const { locale } = useLanguage();
   const { profile } = useProgress();
   const position = savedWorkbook(profile.slices);
   const text = trainerWords(locale);
   const workshop = workshopWords(locale);
   return <div className="dp-entry">
-    <PageLink to={divisibilityPath} id="divisibility-link" className="dv-entry">
-      <span className="dv-icon" aria-hidden="true"><b>2</b><b>3</b><b>5</b></span>
-      <span><strong>{text("title")}</strong>{position ? <Position position={position} /> : text("intro")}</span>
-      <span aria-hidden="true">→</span>
-    </PageLink>
+    {pathsOnly ? (position && <p className="dp-saved"><Position position={position} /></p>)
+      : <DivisibilityActivityLink position={position} />}
     <strong>{text("routes")}</strong>
     <div className="dp-links">
       {paths.filter(path => !lesson || lesson === path).map(path =>

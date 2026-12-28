@@ -48,16 +48,16 @@ export function LibraryLink() {
   const { locale, library } = useLanguage();
   if (!library) return null;
   const copy = libraryWords(locale);
-  return <PageLink to={libraryPath} id="library-link" className="library-link" aria-labelledby="library-link-title">
+  return <PageLink to={libraryPath} id="library-link" className="library-link practice-choice" aria-labelledby="library-link-title">
     <LibraryMark />
-    <span><strong id="library-link-title">{copy.title}</strong>{copy.intro}</span>
+    <span><strong id="library-link-title">{copy.title}</strong></span>
     <span aria-hidden="true">→</span>
   </PageLink>;
 }
 
 function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
   copy: LibraryCopy; modelCopy: LibraryModelCopy; filters: LibraryFilters; query: string;
-  update: (patch: Partial<LibraryFilters>, text?: string) => void; clear: () => void;
+  update: (patch: Partial<LibraryFilters>, text?: string) => void; clear?: () => void;
 }) {
   const pictureCaption = filters.pictures === "with" ? copy.withPictures
     : filters.pictures === "without" ? copy.withoutPictures : copy.anyPictures;
@@ -107,7 +107,7 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
         </select>
       </LibraryPicker>
     </label>
-    {(query || filters.topic || filters.level || filters.pictures || filters.activity) &&
+    {clear && (query || filters.topic || filters.level || filters.pictures || filters.activity) &&
       <Button className="library-clear" variant="quiet" onClick={clear}>{copy.clear}</Button>}
   </div>;
 }
@@ -270,6 +270,11 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     setPage(0);
   }
 
+  function clearFilters() {
+    update({ topic: "", level: "", pictures: "", activity: "" }, "");
+    document.getElementById("library-search")?.focus();
+  }
+
   function show(id: string) {
     pending.current = "library-question";
     if (trail) setTrailPlace({ trailId: trail.id, stepId: id });
@@ -408,11 +413,10 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
     </div>
     {later && <LibraryLaterCard locale={locale} id={later} open={() => show(later)}
       remove={() => changeLater({ kind: "remove", targetId: later }, "library-list-heading")} />}
-    <FilterControls copy={copy} modelCopy={modelCopy} filters={filters} query={query} update={update} clear={() => {
-      update({ topic: "", level: "", pictures: "", activity: "" }, "");
-      document.getElementById("library-search")?.focus();
-    }} />
+    <FilterControls copy={copy} modelCopy={modelCopy} filters={filters} query={query} update={update}
+      clear={results.length ? clearFilters : undefined} />
     <p className="library-count" role="status">{results.length ? <>{copy.results} <strong>{results.length}</strong></> : copy.noResults}</p>
+    {!results.length && <Button className="library-clear" variant="secondary" onClick={clearFilters}>{copy.clear}</Button>}
     {results.length > 0 && <ul className="library-results">
       {results.slice(start, start + pageSize).map(item =>
         <ResultCard key={item.id} item={item} copy={copy} modelCopy={modelCopy} locale={locale} open={() => show(item.id)} />)}

@@ -172,8 +172,10 @@ test("D15 an explicit path preserves a partial D10 and both drafts survive langu
   await press(page, "back");
   await expect(page).toHaveURL(/\/practice\/$/);
   const resume = page.locator("#divisibility-link");
-  await expect(resume).toContainText("Mixed practice");
-  await expect(page.locator("#dv-saved-position")).toContainText(/1\s*\/\s*6/);
+  await expect(resume).toHaveAccessibleDescription(/Mixed practice/);
+  const position = page.locator("#dv-saved-position");
+  await expect(position).toBeVisible();
+  await expect(position).toContainText(/1\s*\/\s*6/);
   for (const path of paths) await expect(page.locator("#dv-path-" + path.id)).toBeVisible();
   await openPath(page, "arrays");
   await press(page, "path-step-transfer");
