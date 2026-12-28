@@ -6,10 +6,11 @@ import { Button } from "../ui";
 import { PageLink, Settings } from "../navigation";
 import { PatternPreview } from "../pattern-preview";
 
-import { coverTopics } from "../content/cover-topics";
+import { coverTopics, workbookNames } from "../content/cover-topics";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const name = workbookNames[locale];
   const [preview, setPreview] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const returning = useRef(false);
@@ -42,7 +43,8 @@ export default function Home() {
                   <path d="M12 6.5C9.4 4.7 6.9 4.5 3.75 5.2v12.6c3.15-.7 5.65-.5 8.25 1.3 2.6-1.8 5.1-2 8.25-1.3V5.2c-3.15-.7-5.65-.5-8.25 1.3Zm0 0v12.6" />
                 </svg>
               </span>
-              <span><span className="workbook-prefix">{t("The Math")} </span>{t("Workbook")}</span>
+              <span className="workbook-name workbook-name-long">{name.long}</span>
+              <span className="workbook-name workbook-name-short">{name.short}</span>
             </div>
           )}
           <div className="workbook-options">

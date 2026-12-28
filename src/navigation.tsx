@@ -158,6 +158,10 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
       if (target) {
         window.scrollTo({ top: saved.top, behavior: "instant" });
         if (restoreFocus(target)) return;
+        if (path === "/practice" && target.closest("#workbook-nav")) {
+          const menu = document.getElementById("dv-menu");
+          if (menu && restoreFocus(menu)) return;
+        }
       }
     }
     window.scrollTo({ top: 0, behavior: "instant" });

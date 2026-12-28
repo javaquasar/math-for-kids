@@ -1,0 +1,151 @@
+.garden .practice-title {
+  margin-block: .45rem .7rem;
+}
+
+#practice-goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-block-end: 1.4rem;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid #d5e0dc;
+  border-radius: var(--workbook-inset-radius);
+  background: #f7faf6;
+}
+
+#practice-goals-heading {
+  grid-column: 1 / -1;
+  margin: 0 0 .1rem;
+  font-size: 1.16rem;
+  line-height: 1.24;
+  color: var(--workbook-ink);
+}
+
+.journey #practice-goals > .practice-choice {
+  display: grid;
+  grid-template-columns: 2.85rem minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: .55rem;
+  min-block-size: 50px;
+  min-inline-size: 44px;
+  margin: 0;
+  padding: .48rem .6rem;
+  text-align: start;
+  overflow-wrap: normal;
+  hyphens: none;
+  border: 1px solid var(--choice-line, #68877a);
+  border-radius: .75rem;
+  background: var(--choice-paper, #e8f4ec);
+  color: var(--choice-ink, #193e35);
+  font-size: 1rem;
+  line-height: 1.22;
+}
+
+#practice-goals > .practice-choice > :nth-child(2) {
+  overflow-wrap: normal;
+}
+
+#practice-goals > .practice-choice strong {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 850;
+}
+
+#practice-goals > .practice-choice:hover {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+#practice-goals > .practice-choice:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+#practice-goals > .practice-choice:focus-visible,
+#garden-search-section:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 3px;
+  scroll-margin-block: .65rem;
+}
+
+#practice-goals .puzzles-link {
+  --choice-line: #8670a1;
+  --choice-paper: #f3edfc;
+  --choice-ink: #3d2860;
+}
+#practice-goals .terminology-link {
+  --choice-line: #98753e;
+  --choice-paper: #fcf1d8;
+  --choice-ink: #513916;
+}
+#practice-goals .dv-entry {
+  --choice-line: #6883a4;
+  --choice-paper: #eaf3ff;
+  --choice-ink: #234474;
+}
+#practice-goals #garden-search-jump {
+  --choice-line: #6f8252;
+  --choice-paper: #eef4df;
+  --choice-ink: #314922;
+  grid-column: 1 / -1;
+}
+
+#practice-goals .practice-choice > :last-child {
+  margin: 0;
+  justify-self: end;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+#practice-goals :is(.library-mark, .puzzles-mark, .dv-icon) {
+  display: flex;
+  padding: 3px;
+}
+
+#practice-goals :is(.library-mark, .puzzles-mark, .dv-icon) b {
+  width: 12px;
+  min-height: 17px;
+  height: 17px;
+  font-size: 10px;
+}
+
+#practice-goals .terminology-link__mark {
+  padding: 3px 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.practice-search-icon { justify-self: center; display: flex; }
+
+.garden .dp-saved {
+  margin-block-end: .7rem;
+  color: var(--workbook-muted);
+}
+
+@container (max-width: 32rem) {
+  #practice-goals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .42rem;
+  }
+
+  .journey #practice-goals > .practice-choice {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+}
+
+/* Allow full-width words at high zoom while keeping the activity icons. */
+@container (max-width: 15rem) {
+  .journey #practice-goals > .practice-choice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .24rem;
+    padding-inline: 8px;
+  }
+
+  #practice-goals .practice-choice > :is(:first-child, :last-child) {
+    grid-area: 1 / 1;
+  }
+
+  #practice-goals .practice-choice > :first-child { justify-self: start; }
+  #practice-goals .practice-choice > :nth-child(2) { grid-row: 2; justify-self: stretch; }
+}

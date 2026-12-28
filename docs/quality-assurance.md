@@ -42,6 +42,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA34 | [Edit a library answer in two tabs](#competing-drafts). | A rejected edit remains distinct from the confirmed answer. Reapplication needs a fresh check and explicit consent. | W35 field comparisons, pending writes, retries and final stored profile. |
 | QA35 | [Return to an older tab](#return-across-releases) after a deployment. | Only a verified version change can offer an update. Recovery preserves saved work and content integrity. | W36 two builds, revision marker, cache, failure and recovery traces. |
 | QA36 | [Check newer activities](#checking-newer-activities) in a disposable profile. | The expected revision serves the activities and restores an illustrated mixed-set position. | W37 timed browser run, isolated failures and a separate library-free package. |
+| QA37 | [Choose an activity on Practice](#choosing-an-activity-on-practice) with standard or enlarged text. | One activation reaches each destination. Returning restores context. Each search identifies its collection. | W38 offsets, keyboard and touch paths, enlarged text, failed Garden and optional library. |
 
 ## Recall across activities
 
@@ -56,6 +57,35 @@ Reproduce [the two disclosure paths and their controls](site-audit.md#a1--a-disc
 | Negative control | Load bytes, fail to load, hide a later phase or rerender the same view. | No new disclosure. An unrelated term and other languages preserve their history. |
 
 Race a library reveal against a save in another tab. Preserve the winning edit and replay only an unconfirmed word presentation with its original event ID, case and edition. A visible clue still makes the unfinished response assisted. No duplicate cue or submission may result. Repeat with a narrow viewport and keyboard. A warning must never supply its own answer. A release must retain the [guide and arithmetic checks](#arithmetic-terminology-checks) and QA27–QA31.
+
+## Choosing an activity on Practice
+
+Repeat [A2](site-audit.md#a2--finding-an-activity-takes-substantial-scrolling) on the published baseline and local candidate. Confirm the language in a clean profile, load the direct route with empty filters, then wait for the fonts and content to settle. Measure visible controls from the document origin in CSS pixels. Record both edges of the first action. At 320 × 680 its bottom must be at or above 680 with normal text and 1,360 with doubled text. Compare the top of the divisibility link, the actual Garden input and the shortcut separately.
+
+| Path | Check |
+| --- | --- |
+| Layout | Inspect English, Ukrainian and Russian at 320, 360, 768 and 944 px and compare with desktop. Check 44 × 44 targets, text wrapping, mathematical notation, visible focus and horizontal overflow. Check one complete workbook name at a time on the cover and keep Today and the illustration. |
+| Entry and return | Use keyboard and touch to enter each activity in one step. Check heading focus. Return using the app and browser. Verify the origin and scroll position. Open and dismiss the compact site menu with Escape. Follow its Learn link and go back. Focus must return to the visible menu button if the menu is collapsed. |
+| Search | Reach Garden search in one step. Confirm the Garden and Library fields have distinct visible and accessible names. Keep different queries, return from a problem, produce an empty list and clear it. Check the selected language and the unaffected collection. The clear button must never become part of the name of the search field. |
+| Partial package | Repeat [QA33](#practice-during-an-outage). When Garden fails, keep the other activities usable and provide a way to retry. Jump during a delayed request. On failure focus Retry if the learner stayed in the section. Moving to a different control must cancel the focus transfer. Repeat without the optional library and check the remaining destinations. |
+
+### Practice layout measurements
+
+The [A2 audit](site-audit.md#a2--finding-an-activity-takes-substantial-scrolling) prompted a repeat comparison between Pages `3257a1e` and the local W38 preview. Each entry shows **before → after** in CSS pixels, rounded from the measured positions. The first column of measurements shows the top and bottom of the first activity. The other columns give top edges. The Garden shortcut is new and focuses the actual input further down. Desktop is 1440 × 1000 and narrow is 320 × 680. Text size is relative to the default.
+
+| Edition and view | First activity | Divisibility | Garden shortcut | Garden input | First library result | M001 input |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| English desktop | 276–387 → 281–331 | 653 → 339 | 398 | 1130 → 862 | 729 → 729 | 585 → 585 |
+| Ukrainian desktop | 323–434 → 328–378 | 700 → 387 | 445 | 1177 → 935 | 777 → 777 | 632 → 632 |
+| Russian desktop | 323–434 → 328–378 | 700 → 387 | 445 | 1177 → 909 | 777 → 777 | 632 → 632 |
+| English narrow | 386–524 → 220–270 | 910 → 397 | 453 | 1712 → 1191 | 932 → 954 | 627 → 627 |
+| Ukrainian narrow | 490–628 → 324–374 | 1048 → 494 | 557 | 1904 → 1349 | 1002 → 1024 | 697 → 697 |
+| Russian narrow | 490–628 → 324–374 | 1074 → 494 | 557 | 1930 → 1324 | 1022 → 1044 | 721 → 721 |
+| English narrow 200% | 1085–1651 → 758–908 | 2966 → 1218 | 1382 | 5475 → 3655 | 2557 → 2600 | 2321 → 2321 |
+| Ukrainian narrow 200% | 1429–2046 → 975–1126 | 3594 → 1436 | 1600 | 6655 → 4310 | 2728 → 2806 | 2457 → 2457 |
+| Russian narrow 200% | 1385–2002 → 931–1082 | 3446 → 1392 | 1556 | 6654 → 4356 | 2684 → 2785 | 2555 → 2555 |
+
+The first action fits within one narrow viewport in all three editions and within two at doubled text. Across 30 Practice layouts, all 150 measured choices were at least 50 px tall. No page overflowed horizontally. On the separate Library page the longer search label retains the number and word hints. The first result moved down 22 px at normal narrow size and 43–101 px at doubled text. The M001 answer stayed in place. These Chromium measurements establish reach and layout only. Testing with children, physical devices and assistive technology remains open.
 
 ## Practice during an outage
 

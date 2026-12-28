@@ -1,4 +1,4 @@
-import { DivisibilityLink } from "./divisibility-entry";
+import { DivisibilityLink, DivisibilityPracticeLink } from "./divisibility-entry";
 import { PuzzlesLink } from "./puzzles-page";
 import { TerminologyLink } from "./terminology-link";
 import { LibraryLink } from "./library-page";
@@ -17,6 +17,8 @@ import { GardenLink, setPath, useGardenFocus, useTrail } from "./problem-navigat
 import { chooseCase, draftKey, problemCase, problemIndex, useProblem, type Work } from "./problem-session";
 import { ProblemBlocks, useFigures } from "./problem-figures";
 import { ProblemActivity } from "./problem-activity";
+import { WorkbookIcon } from "./workbook-layout";
+import "./practice-goals.css";
 
 const empty: ProblemFilters = { query: "", topic: "", collectionId: "", pictures: "any" };
 const methods = { number: "gardenNumber", combined: "gardenFit", "self-assessment": "gardenReason" };
@@ -49,14 +51,14 @@ function Search({ catalogue }: { catalogue: ProblemCatalogue }) {
       <GardenLink to={setPath} id="full-set" variant="primary">{t("gardenFull")}</GardenLink>
     </div>
     <div className="garden-filters">
-      <label className="wb-field"><span>{t("gardenSearch")}</span>
+      <div className="wb-field"><label htmlFor="problem-search">{t("gardenSearch")}</label>
         <span className="garden-search">
           <input type="search" autoComplete="off" className="wb-input" id="problem-search" value={filters.query}
             onChange={e => update({ query: e.target.value })} />
           {filters.query && <Button id="problem-clear" variant="quiet" aria-label={t("gardenClear")}
             onClick={() => reset(false)}>×</Button>}
         </span>
-      </label>
+      </div>
       <label className="wb-field"><span>{t("gardenTopic")}</span>
         <select id="problem-topic" className="wb-input" value={filters.topic} onChange={e => update({ topic: e.target.value })}>
           <option value="">{t("gardenAnyTopic")}</option>
@@ -116,8 +118,8 @@ function SetSummary({ catalogue }: { catalogue: ProblemCatalogue }) {
   return <p className="garden-count">{t("gardenProgress", { done, left: entries.length - done })}</p>;
 }
 
-function ListHeader({ title, set = false, challenges = false }: {
-  title: string; set?: boolean; challenges?: boolean;
+function ListHeader({ title, set = false, challenges = false, practice = false }: {
+  title: string; set?: boolean; challenges?: boolean; practice?: boolean;
 }) {
   const { t } = useLanguage();
   return <>
@@ -127,7 +129,7 @@ function ListHeader({ title, set = false, challenges = false }: {
       {!set && <PageLink to={challenges ? "/practice" : "/challenges"} id="more-problems" className="journey-back">
         {t(challenges ? "gardenPractice" : "gardenChallenges")} →</PageLink>}
     </div>
-    <div className="journey-title"><p>{set ? t("gardenPractice") : t("Workbook")}</p>
+    <div className={practice ? "journey-title practice-title" : "journey-title"}>{!practice && <p>{set ? t("gardenPractice") : t("Workbook")}</p>}
       <h1 tabIndex={-1}>{title}</h1></div>
   </>;
 }
@@ -222,12 +224,29 @@ function Screen({ catalogue, path }: { catalogue: ProblemCatalogue; path: string
 function Practice() {
   const { t } = useLanguage();
   useGardenFocus();
+
+  function jumpToSearch() {
+    const section = document.getElementById("garden-search-section");
+    const target = section?.querySelector<HTMLElement>("#problem-search, .picture-error button") ?? section;
+    target?.focus();
+  }
+
   return <>
-    <ListHeader title={t("gardenPractice")} />
-    <LibraryLink />
-    <PuzzlesLink />
-    <TerminologyLink />
-    <DivisibilityLink />
+    <ListHeader title={t("gardenPractice")} practice />
+    <nav id="practice-goals" aria-labelledby="practice-goals-heading">
+      <h2 id="practice-goals-heading">{t("practiceGoals")}</h2>
+      <LibraryLink />
+      <PuzzlesLink />
+      <TerminologyLink compact />
+      <DivisibilityPracticeLink />
+      <Button id="garden-search-jump" className="practice-choice" variant="secondary"
+        aria-controls="garden-search-section" onClick={jumpToSearch}>
+        <span className="practice-search-icon"><WorkbookIcon name="search" /></span>
+        <span><strong>{t("gardenSearchJump")}</strong></span>
+        <span aria-hidden="true">↓</span>
+      </Button>
+    </nav>
+    <DivisibilityLink pathsOnly />
   </>;
 }
 
@@ -235,12 +254,16 @@ export function ProblemArea({ path }: { path: string }) {
   const { locale, problems, t } = useLanguage();
   const practice = path === "/practice";
   const unavailable = t("gardenCatalogueUnavailable");
+  const content = <Step<ProblemCatalogue> file={problems} failureMessage={unavailable}
+    loadingFocusId={practice ? "garden-search-section" : undefined}
+    retryFocusId={practice ? "problem-search" : undefined}>{catalogue =>
+      catalogue.locale !== locale ? <p role="alert">{unavailable}</p>
+        : practice ? <Search catalogue={catalogue} /> : <Screen path={path} catalogue={catalogue} />
+    }</Step>;
   return <div className="garden">
-    {practice && <Practice />}
-    <Step<ProblemCatalogue> file={problems} failureMessage={unavailable}
-      retryFocusId={practice ? "problem-search" : undefined}>{catalogue =>
-        catalogue.locale !== locale ? <p role="alert">{unavailable}</p>
-          : practice ? <Search catalogue={catalogue} /> : <Screen path={path} catalogue={catalogue} />
-      }</Step>
+    {practice ? <>
+      <Practice />
+      <section id="garden-search-section" tabIndex={-1} aria-label={t("gardenSearch")}>{content}</section>
+    </> : content}
   </div>;
 }

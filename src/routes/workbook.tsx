@@ -353,7 +353,7 @@ export default function WorkbookPage() {
   const section = progress ? "progress" : review ? "review" : garden ? challenge ? "challenges" : "practice" : "learn";
   const place = inventory.lessons.some(l => l.title === screen.label) ? screen.label : t(screen.label);
   return (
-    <WorkbookLayout section={section} compactKey={compact ? path : undefined}>
+    <WorkbookLayout section={section} compactKey={compact || path === "/practice" ? path : undefined}>
       {progress ? <MyProgress path={path} /> : path === divisibilityPath ? <DivisibilityPage /> : puzzles ? <PuzzlesPage /> : library ? <LibraryPage /> : garden ? <ProblemArea path={path} /> : <>
         <div className="card-tools">
           {origin?.startsWith("/progress") ? <SkillReturn id="back" /> :

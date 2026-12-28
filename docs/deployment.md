@@ -143,7 +143,17 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52157300053/job/161286032208) | Deployed at 19:19:28 UTC. The existing hosted check passed at 19:19:48 UTC. |
 | Independent [site](https://javaquasar.github.io/math-for-kids/) visit | Twelve direct URLs returned 200. Desktop and narrow navigation opened. The C06 draft survived the M030 hint choice and reload. Only the confirmed reveal created a word cue. |
 
-W37 extends the next publication check. The W33–W36 workflow ran the earlier version.
+## W37 publication record
+
+[PR 60](https://github.com/javaquasar/math-for-kids/pull/60) extended the post-deployment checks on 27 December 2026. A [first run](https://github.com/javaquasar/math-for-kids/actions/runs/52182397675) timed out after retrying C04. Holding the drawing request on loopback showed that an answer could be selected while Check was still disabled. The test now verifies the selection and waits for the button before pressing Enter.
+
+| Evidence | Result |
+| --- | --- |
+| [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/52184077057) and [main verification](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472) | Both passed 2,832 Vitest and 791 Chromium tests. |
+| Main and served revision | `3257a1e07803ca699cb267bff7eaa58a0bcc3dbb` |
+| Verified main client SHA-256 | `2f5854a3d2b22c1ade99309cd7f6c99feb4971863ed7e3e22d2a5e25695f7a80` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
+| Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
 ## W37 browser checks
 

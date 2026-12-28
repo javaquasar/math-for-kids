@@ -211,7 +211,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Publication checks
 
-**W37 · Local development.** Extend the [hosted check](../scripts/smoke.mjs) with the two visual guides, factor comparison, arithmetic terminology, a puzzle and a saved mixed set with a required drawing. Keep the current Pages workflow and artifact. [QA36](quality-assurance.md#checking-newer-activities) applies QA04, QA11, QA14, QA27 and QA31 to this sample. W38–W43 remain in the [development plan](site-development-plan.md).
+**W37 · [Published](deployment.md#w37-publication-record).** [PR 60](https://github.com/javaquasar/math-for-kids/pull/60) extended the [hosted check](../scripts/smoke.mjs) with the two visual guides, factor comparison, arithmetic terminology, a puzzle and a saved mixed set with a required drawing. Keep the current Pages workflow and artifact. [QA36](quality-assurance.md#checking-newer-activities) applies QA04, QA11, QA14, QA27 and QA31 to this sample. The deployed client is unchanged by the check.
+
+### Practice navigation
+
+**W38 · Local development.** Begin [Practice](information-architecture.md#practice-choices) with direct activity choices and a route to Garden search. Keep examples, short paths and the workshop available. Name the two search fields by collection and use complete workbook labels at both widths. [QA37](quality-assurance.md#choosing-an-activity-on-practice) combines QA02, QA04, QA09 and QA12 with the [A2 baseline](site-audit.md#a2--finding-an-activity-takes-substantial-scrolling). W39–W43 remain in the [development plan](site-development-plan.md).
 
 ## Handoff record
 

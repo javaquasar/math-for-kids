@@ -9,6 +9,7 @@ type StepProps<T> = {
   file: Resource;
   children: (value: T) => ReactNode;
   failureMessage?: string;
+  loadingFocusId?: string;
   retryFocusId?: string;
 };
 
@@ -16,7 +17,7 @@ export function Step<T>(props: StepProps<T>) {
   return <Load key={props.file.sha256} {...props} />;
 }
 
-function Load<T>({ file, children, failureMessage, retryFocusId }: StepProps<T>) {
+function Load<T>({ file, children, failureMessage, loadingFocusId, retryFocusId }: StepProps<T>) {
   const { t } = useLanguage();
   const [payload, setPayload] = useState(() => cachedStep<T>(file));
   const [attempt, setAttempt] = useState(0);
@@ -36,12 +37,19 @@ function Load<T>({ file, children, failureMessage, retryFocusId }: StepProps<T>)
   }, [file, attempt, payload]);
 
   useLayoutEffect(() => {
-    if (payload === undefined || !restoreFocus.current) return;
+    const active = document.activeElement;
+    const waitingHere = loadingFocusId !== undefined && active?.id === loadingFocusId;
+    if (payload === undefined) {
+      if (failure !== undefined && waitingHere) retry.current?.focus();
+      return;
+    }
+    const fromRetry = restoreFocus.current && active === document.body;
     restoreFocus.current = false;
-    if (document.activeElement !== document.body) return;
-    const target = retryFocusId ? document.getElementById(retryFocusId) : document.querySelector<HTMLElement>("main h1");
-    target?.focus();
-  }, [payload, retryFocusId]);
+    if (waitingHere || fromRetry) {
+      const target = retryFocusId ? document.getElementById(retryFocusId) : document.querySelector<HTMLElement>("main h1");
+      target?.focus();
+    }
+  }, [payload, failure, loadingFocusId, retryFocusId]);
 
   if (payload !== undefined) return children(payload);
   const loading = t("Opening the next step…");

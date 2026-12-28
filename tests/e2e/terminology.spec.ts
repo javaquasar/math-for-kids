@@ -37,7 +37,7 @@ test("the trainer is lazy, publishes a direct route and returns to both entry li
     if (/\/assets\/practice-terminology-[\w-]+\.js$/.test(new URL(request.url()).pathname)) requests.push(request.url());
   });
   await page.goto("practice/");
-  await expect(part(page, "link")).toHaveAccessibleName("Arithmetic words");
+  await expect(part(page, "link")).toHaveAccessibleName("Words and numbers");
   expect(requests).toEqual([]);
 
   await press(page, "link");

@@ -121,6 +121,18 @@ The primary studies show 360 × 744 and 944 × 720 CSS px, with the surrounding 
 
 **Focus behavior** — On entry, announce the new step heading. Keep focus on an activated stepper and announce the new total and grouping once. Associate an inline clue or validation message with the response. Return focus to the field on *Try again*. A language picker or pause dialog must have a name, a close action and a return path to its trigger. Escape closes it. Back and pause preserve unfinished work.
 
+### Practice on a small screen
+
+The [Practice choices](information-architecture.md#practice-choices) are visible on entry. Pair each icon with a short label. Keep the text in reading order and leave room for focus rings. When the icon and direction arrow would squeeze a word into a narrow column, give the label the full row. Keep the hit area at least 44 × 44 CSS px. The [layout check](quality-assurance.md#choosing-an-activity-on-practice) measures the far edge of the first control with normal and doubled text.
+
+The cover uses a complete workbook label in the selected edition. Present only the variant that fits. The hidden phrase must also be absent from the accessibility tree. Keep the main title, illustration and Today intact.
+
+| Edition | Full label | Short label |
+| --- | --- | --- |
+| English | The Math Workbook | Workbook |
+| Ukrainian | Зошит з математики | Зошит |
+| Russian | Тетрадь по математике | Тетрадь |
+
 ## Card patterns
 
 See the [seven paired card studies](learning-cards.md#seven-visual-examples) for examples of what to show and hide. Compare [recognizing a term](learning-cards.md#recognize-a-term) with [recalling its name](learning-cards.md#recall-a-term). The [C04 walkthrough](learning-cards.md#help-and-return) traces a draft through a clue and a return to the lesson.

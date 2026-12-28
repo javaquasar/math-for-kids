@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { trainerWords } from "./content/divisibility-navigation-copy";
 import { LanguageButton, useLanguage } from "./language";
 import { PageLink, Settings } from "./navigation";
@@ -7,6 +7,7 @@ import { Button } from "./ui";
 const icons = {
   progress: "M5 19v-5m7 5V9m7 10V4",
   practice: "M5 4h8m6 7v9H5V4m4 8 9-9 3 3-9 9-4 1Z",
+  search: "M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
   challenges: "m12 3 3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L3 10l6-1Z",
   back: "M20 12H4m7-7-7 7 7 7",
   next: "M4 12h16m-7-7 7 7-7 7",
@@ -23,17 +24,18 @@ function WorkbookNav({ compact, children }: { compact: boolean; children: ReactN
   const { t, locale } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  function closeOnEscape(event: KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Escape" || !expanded) return;
+    event.preventDefault();
+    setExpanded(false);
+    trigger.current?.focus();
+  }
   return <>
     {compact && <Button variant="secondary" id="dv-menu" ref={trigger}
-      aria-expanded={expanded} aria-controls="workbook-nav" onClick={() => setExpanded(!expanded)}>
+      aria-expanded={expanded} aria-controls="workbook-nav" onClick={() => setExpanded(!expanded)} onKeyDown={closeOnEscape}>
       {trainerWords(locale)("menu")}
     </Button>}
-    <nav id="workbook-nav" aria-label={t("Workbook")} onKeyDown={event => {
-      if (event.key === "Escape" && expanded) {
-        setExpanded(false);
-        trigger.current?.focus();
-      }
-    }}>{children}</nav>
+    <nav id="workbook-nav" aria-label={t("Workbook")} onKeyDown={closeOnEscape}>{children}</nav>
   </>;
 }
 
