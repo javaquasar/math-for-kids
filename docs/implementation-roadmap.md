@@ -227,7 +227,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Return to a mixed library set
 
-**W41 · Local development.** [Practice](information-architecture.md#returning-to-a-library-set) offers one secondary link to the current mixed-topic set. Read the [W32 position](data-model.md#mixed-library-position) and preserve the choice to browse the catalogue. Keep the [W26 saved problem](problem-practice.md#a-problem-for-next-time) and scheduled review independent. [QA40](quality-assurance.md#return-to-a-library-set) covers the return paths identified in [A7](site-audit.md#a7--resuming-optional-work-is-a-separate-task). W42–W43 remain in the [development plan](site-development-plan.md).
+**W41 · [Published](deployment.md#w41-publication-record).** [Practice](information-architecture.md#returning-to-a-library-set) offers one secondary link to the current mixed-topic set. Read the [W32 position](data-model.md#mixed-library-position) and preserve the choice to browse the catalogue. Keep the [W26 saved problem](problem-practice.md#a-problem-for-next-time) and scheduled review independent. [QA40](quality-assurance.md#return-to-a-library-set) covers the return paths identified in [A7](site-audit.md#a7--resuming-optional-work-is-a-separate-task).
+
+### Client delivery and profile costs
+
+**W42 · Local development.** The [paired comparison](library-delivery.md) supports deferring library activities until entry. [QA41](quality-assurance.md#library-delivery-checks) covers five journeys, three history sizes, confirmed saves, reopening and recovery. Keep any storage change separate. See [A8](site-audit.md#a8--delivery-checks-and-workload). W43 remains in the [development plan](site-development-plan.md).
 
 ## Handoff record
 

@@ -9,6 +9,7 @@ type StepProps<T> = {
   file: Resource;
   children: (value: T) => ReactNode;
   failureMessage?: string;
+  loadingStatusId?: string;
   loadingFocusId?: string;
   retryFocusId?: string;
 };
@@ -17,7 +18,7 @@ export function Step<T>(props: StepProps<T>) {
   return <Load key={props.file.sha256} {...props} />;
 }
 
-function Load<T>({ file, children, failureMessage, loadingFocusId, retryFocusId }: StepProps<T>) {
+function Load<T>({ file, children, failureMessage, loadingStatusId, loadingFocusId, retryFocusId }: StepProps<T>) {
   const { t } = useLanguage();
   const [payload, setPayload] = useState(() => cachedStep<T>(file));
   const [attempt, setAttempt] = useState(0);
@@ -53,7 +54,7 @@ function Load<T>({ file, children, failureMessage, loadingFocusId, retryFocusId 
 
   if (payload !== undefined) return children(payload);
   const loading = t("Opening the next step…");
-  if (failure === undefined) return <p role="status">{loading}</p>;
+  if (failure === undefined) return <p id={loadingStatusId} role="status">{loading}</p>;
   const trying = failure !== attempt;
   return <div className="picture-error">
     <p role="alert">{failureMessage ?? t("This step couldn’t load. You can try again.")}</p>

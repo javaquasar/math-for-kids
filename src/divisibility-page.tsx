@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { useLanguage } from "./language";
-import { useLearner, useProgress } from "./learner";
-import { PageLink, useOrigin, useReloadWithReturn } from "./navigation";
+import { useProgress } from "./learner";
+import { PageLink, useOrigin } from "./navigation";
 import { Button } from "./ui";
+import { useRetryClientAssets } from "./use-retry-client-assets";
 import { trainerWords } from "./content/divisibility-navigation-copy";
 import { workshopWords } from "./content/divisibility-workshop";
 import { divisibilityPath } from "./divisibility-route";
@@ -10,46 +11,15 @@ import { readTrainer, readTrainerOnServer, startTrainer, subscribeToTrainer } fr
 import "./divisibility-entry.css";
 import "./learner-saving.css";
 
-type RetryStatus = "" | "checking" | "offline" | "waitForSave";
-
 function TrainerError() {
   const { locale } = useLanguage();
   const copy = trainerWords(locale);
-  const learner = useLearner();
-  const reload = useReloadWithReturn();
+  const { notice, retry } = useRetryClientAssets();
   const message = useRef<HTMLParagraphElement>(null);
-  const check = useRef<AbortController | null>(null);
-  const [notice, setNotice] = useState<RetryStatus>("");
   useLayoutEffect(() => {
     const current = document.activeElement;
     if (current === document.body || current?.id === "dv-title") message.current?.focus();
-    return () => check.current?.abort();
   }, []);
-
-  const canReload = () => ["ready", "stale"].includes(learner.read().status);
-  async function retry() {
-    if (check.current) return;
-    if (!canReload()) return setNotice("waitForSave");
-    if (!navigator.onLine) return setNotice("offline");
-    const controller = new AbortController();
-    check.current = controller;
-    setNotice("checking");
-    try {
-      // A new document retries failed module and stylesheet requests together.
-      // Keep Back available if the document itself cannot be fetched.
-      const response = await fetch(window.location.href, {
-        method: "HEAD", cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]),
-      });
-      if (controller.signal.aborted) return;
-      if (!response.ok || !navigator.onLine) return setNotice("offline");
-      if (!canReload()) return setNotice("waitForSave");
-      reload();
-    } catch {
-      if (!controller.signal.aborted) setNotice("offline");
-    } finally {
-      check.current = null;
-    }
-  }
 
   return <section className="dv-load" aria-label={copy("title")}>
     <p id="dv-load-error" ref={message} role="alert" tabIndex={-1}>{copy("loadError")}</p>
