@@ -43,6 +43,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA35 | [Return to an older tab](#return-across-releases) after a deployment. | Only a verified version change can offer an update. Recovery preserves saved work and content integrity. | W36 two builds, revision marker, cache, failure and recovery traces. |
 | QA36 | [Check newer activities](#checking-newer-activities) in a disposable profile. | The expected revision serves the activities and restores an illustrated mixed-set position. | W37 timed browser run, isolated failures and a separate library-free package. |
 | QA37 | [Choose an activity on Practice](#choosing-an-activity-on-practice) with standard or enlarged text. | One activation reaches each destination. Returning restores context. Each search identifies its collection. | W38 offsets, keyboard and touch paths, enlarged text, failed Garden and optional library. |
+| QA38 | [Vary number size in terminology](#varying-number-size-in-terminology) for both question directions. | Each variable role occupies different ranks. An unfinished exercise keeps its original equation. | W39 complete delivery cycles, independent arithmetic and a two-build return. |
 
 ## Recall across activities
 
@@ -274,6 +275,36 @@ Use the [trainer](information-architecture.md#arithmetic-terminology) in English
 | Draft and disclosure | Switch languages mid-answer, then return. Confirm that another edition never shows that draft. With C06 or C11 unfinished, compare a hidden name, a cancelled lookup and a visible protected word. Only the disclosure can mark the matching case helped. |
 | Small screens | Check the longest labels and division examples at 320 CSS px and 200% text. Inspect reading order, visible focus, feedback and keyboard navigation through the next question. |
 
+### Varying number size in terminology
+
+Run the [terminology checks](#arithmetic-terminology-checks) against the questions actually delivered. Group them by practice scope, operation family, target role and question direction. A varied source table alone cannot establish that the learner sees both orders.
+
+| Family | Vary this comparison | Preserve this property |
+| --- | --- | --- |
+| Addition | First and second addends | Their sum is correct. |
+| Subtraction | Subtrahend and difference | The minuend equals the sum of those two values. |
+| Multiplication | First and second factors | Their product is correct. |
+| Exact division | Divisor and quotient | The dividend equals their product. |
+| Division with a remainder | Compare the whole-number quotient with both the divisor and the remainder. | For divisor `d`, quotient `q` and remainder `r`, the dividend is `d × q + r` and `0 < r < d`. |
+
+The W39 tables contain 11 rows per family. Walk consecutive rounds of one scope without resetting the sequence. Each target and direction must reach all 11 equations of its family. Use the first themed round to check a [role exchange](information-architecture.md#same-numbers-different-roles) for each family and the first three mixed rounds to check both orders of each comparison.
+
+In the first addition round, look at the two questions that ask the learner to select an addend. One answer must be the smaller addend and the other the larger. Repeat this check for factors in the first multiplication round. A pair of reversed equations can still ask for the larger number twice.
+
+| Scope | Role and direction period | Question period including the operand row | Whole rounds to return to the same starting pattern |
+| --- | ---: | ---: | ---: |
+| Addition, subtraction or multiplication | 6 | 66 | 11 |
+| Division | 14 | 154 | 22 |
+| Mixed | 32 | 352 | 176 |
+
+In Mixed, the question pattern repeats before its starting point aligns with the next six-question round. Verify 1,056 questions to include all round boundaries. Compare mathematical content and directions independently of the increasing question IDs.
+
+For each reversible comparison require at least two distinct equations in each order. For each variable role, verify that always choosing the same size rank fails on at least one question. Include all three valid orders for nonzero remainders, `q > d > r`, `d > q > r` and `d > r > q`. Keep every choice distinct and verify the accepted answers and wrong positions separately in each language.
+
+Check examples against the published assessment inventory, including rotated rectangles and equivalent division facts. The illustrative 21 ÷ 7 pair in [A3](site-audit.md#a3--number-size-gives-away-the-role) overlaps the 3 × 7 rectangle in C09-A. Keep it out of new rounds.
+
+Serve W38 and W39 in turn on one loopback origin. Leave an answer unfinished in W38. After changing builds verify the stored round, current question, response and help across reload, language switch and return. Explicitly start a new round and check the new questions. Check that the trainer produces no scored attempt, achievement or review date. Retain the protected-word checks for C06 and C11.
+
 ## Language audit
 
 W10 exercises QA09 on the [three-language preview](language-selection.md#working-language-selection). Run `npm run verify` for the packaged client. Earlier browser suites start with an explicitly confirmed English preference. The new tests also exercise a genuinely empty preference store.
@@ -399,6 +430,8 @@ W13 covers QA13 A. Use [the worked example](progress-and-motivation.md#worked-ex
 | [Skill journeys](../tests/e2e/skill-progress.spec.ts) | Follow an independent answer through an early attempt and a due review. Compare a P02 self-check with automatic evidence, interrupt a write and test recall before and after a word cue. Inspect keyboard return and the two most recent attempts. |
 | [Map and session checks](../tests/e2e/progress-map.spec.ts) | Keep lesson review within the selected lesson across reload. Try a blocked picture, browser Back, a second tab and an outdated review date. The overview, Today and the next committed interval must agree. |
 | [Served client checks](../scripts/smoke.mjs) | Visit and refresh the overview and all 15 opaque skill routes under the project prefix. Check for neutral labels, the absence of fabricated history and a link to the lesson. Run hosted checks only against the deployed SHA. |
+
+For the two-tab check, start with an empty map. Confirm the independent C05 answer in the other tab and wait for its receipt before closing that tab. On returning, check that exactly one achievement for C05 appears with its date. Repeat the check after reload. A focus event alone only requests a refresh.
 
 ### W13 local evidence
 
@@ -548,6 +581,8 @@ A partial pass covers only the named part. Keep the parent QA row open until all
 - **Import** — QA14 is a separate acceptance decision. A passing pilot does not authorize collection work.
 
 ## Divisibility practice
+
+In the [D3 keyboard and touch check](../tests/e2e/divisibility-lab.spec.ts), correct an extra digit after the second retry. For `24?2` and divisor 6, verify the selected digits 1, 4 and 7 before reload, in the saved draft and on return. A global ready indicator can still describe the previous selection. Verify the corrected selection before using that indicator.
 
 Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Russian and English. Use clean profiles and a synthetic profile containing version 1 work. Retest D1–D10 alongside [recovery and layout](#workbook-recovery-and-layout), [explanations](#workbook-explanations), [round compatibility](#better-rounds) and [lesson paths](#lesson-path-checks). Record results against the tested revision.
 

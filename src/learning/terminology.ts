@@ -67,7 +67,7 @@ export function createTerminologyRound(scope: TerminologyScope, previousRound?: 
     const mode = position % 2 === 0 ? "name" : "number";
     const operands = terminologyOperands[target.family];
     const [first, second] = operands[position % operands.length];
-    return { ...target, id: `${scope}-${position}`, mode, equation: terminologyEquation(target.family, first, second) };
+    return { ...target, id: `terminology-v2/${scope}-${position}`, mode, equation: terminologyEquation(target.family, first, second) };
   });
   return { scope, sequence, questions };
 }
