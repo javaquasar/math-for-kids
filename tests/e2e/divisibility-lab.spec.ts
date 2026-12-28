@@ -126,10 +126,12 @@ for (const locale of ["en", "uk", "ru"] as const) {
       await expect(wrong).toHaveAttribute("aria-pressed", "true");
       await check(page);
       await expect(retry).toBeFocused();
+      // Start the correction from the confirmed checked selection.
+      await ready(page);
       await expect(wrong).toBeEnabled();
       await wrong.focus();
       await expect(wrong).toBeFocused();
-      await page.keyboard.press("Space");
+      await wrong.press("Space");
       await expect(wrong).toHaveAttribute("aria-pressed", "false");
       await expect(selected).toHaveText(expected.map(String));
       await expect(retry).toBeHidden();

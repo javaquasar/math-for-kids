@@ -231,7 +231,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Client delivery and profile costs
 
-**W42 · Local development.** The [paired comparison](library-delivery.md) supports deferring library activities until entry. [QA41](quality-assurance.md#library-delivery-checks) covers five journeys, three history sizes, confirmed saves, reopening and recovery. Keep any storage change separate. See [A8](site-audit.md#a8--delivery-checks-and-workload). W43 remains in the [development plan](site-development-plan.md).
+**W42 · [Published](deployment.md#w42-publication-record).** The [paired comparison](library-delivery.md) supports deferring library activities until entry. [QA41](quality-assurance.md#library-delivery-checks) covers five journeys, three history sizes, confirmed saves, reopening and recovery. Keep any storage change separate. See [A8](site-audit.md#a8--delivery-checks-and-workload).
+
+### Two-visit comparisons
+
+**W43 · Local materials, learner evidence open.** Use the [adult guide](return-and-transfer.md) for one question and two genuine visits. Keep W27 saved choices distinct from W41 paused sets. Test the first reason on an unfamiliar example separately from finding a control or completing a problem with help. [QA42](quality-assurance.md#two-visit-comparison-checks) covers the offline kit and rehearsal. The [decision record](return-and-transfer.md#decision-record) requires real evidence for each comparison. Preserve the client, assessment policy, language boundaries and review schedule.
 
 ## Handoff record
 

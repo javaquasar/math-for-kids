@@ -6,6 +6,7 @@ import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
 
 const route = "practice/library/";
+const questionHeading = "#library-question";
 const answer = (page: Page) => page.locator("#library-answer");
 const panel = (page: Page) => page.locator("#library-answer-recovery");
 const saved = (page: Page) => panel(page).locator("[data-confirmed-answer]");
@@ -21,18 +22,22 @@ const wording = {
   ru: { saved: "Сохранённый ответ", rejected: "Твой несохранённый ответ", keep: "Оставить сохранённый ответ", enter: "Ввести новый ответ" },
 } as const;
 
+// Wait for both the restored learner session and the loaded library case.
+function waitForLibraryCase(page: Page) {
+  return saveState(page, "ready").locator(questionHeading).waitFor();
+}
+
 async function openPair(a: Page, context: BrowserContext, locale: Locale, id = "M045") {
   await startLocale(a, locale);
   await a.goto(route);
-  await ready(a);
-  await a.locator("#library-search").fill(id);
+  await saveState(a, "ready").locator("#library-search").fill(id);
   await a.locator("#library-item-" + id).press("Enter");
-  await expect(a.locator("#library-question")).toHaveText(libraryWords(locale).problem + " " + id);
+  await expect(a.locator(questionHeading)).toHaveText(libraryWords(locale).problem + " " + id);
   await ready(a);
   const b = await context.newPage();
   await b.goto(route);
-  await expect(b.locator("#library-question")).toHaveText(libraryWords(locale).problem + " " + id);
-  await ready(b);
+  await waitForLibraryCase(b);
+  await expect(b.locator(questionHeading)).toHaveText(libraryWords(locale).problem + " " + id);
   return b;
 }
 
@@ -140,7 +145,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
     }
     await expect(panel(b)).toHaveCount(0);
     await b.reload();
-    await ready(b);
+    await waitForLibraryCase(b);
     await expect(answer(b)).toHaveValue(locale === "en" ? "28" : "17");
     await expect(panel(b)).toHaveCount(0);
     expect(await getEvidence(b)).toEqual(before);
@@ -160,6 +165,7 @@ test("W35 a rejected answer stays in its edition and disappears on reload", asyn
   await switchLanguage(b, "uk", "en");
   await expect(rejected(b)).toHaveText("28");
   await b.reload();
+  await waitForLibraryCase(b);
   await expect(answer(b)).toHaveValue("17");
   await expect(panel(b)).toHaveCount(0);
 });
@@ -188,6 +194,7 @@ test("W35 reapplies just the answer and drops a queued library check", async ({ 
   const after = await durable(b);
   expect(after.profile.slices["library-v1/case/M045"]).toMatchObject({ value: "2", hintLevel: 2, phase: "editing" });
   await b.reload();
+  await waitForLibraryCase(b);
   await expect(answer(b)).toHaveValue("2");
   await expect(b.locator("#library-hint-step")).toHaveText(hint);
   expect(await getEvidence(b)).toEqual(before);
@@ -261,6 +268,7 @@ test("W35 retries a failed reapply on the same numeric field of M081", async ({ 
   expect(after.profile.revision).toBe(confirmed.profile.revision + 1);
   expect(after.profile.slices["library-v1/case/M081"]).toMatchObject({ value: "170", hintLevel: 2, phase: "editing" });
   await b.reload();
+  await waitForLibraryCase(b);
   await expect(answer(b)).toHaveValue("170");
   await expect(b.locator("#library-solution-heading")).toHaveCount(0);
   expect(await getEvidence(b)).toEqual(before);

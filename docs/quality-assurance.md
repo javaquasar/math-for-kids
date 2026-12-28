@@ -47,6 +47,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA39 | [Read the method after solving](#method-review-checks) on M045, M081 and M090. | A saved or newly visible solution offers the same optional explanations. Reading preserves the original work. | W40 direct and guided routes, language, figures, keyboard return, mixed set and storage checks. |
 | QA40 | [Return to a library set](#return-to-a-library-set) from Practice or browse the catalogue. | The link identifies the activity and position. The chosen problem, drawing, help and draft stay together. | W41 four and six positions, language, explicit exit, separate saved problem, due card and missing library. |
 | QA41 | [Compare library delivery](#library-delivery-checks) and confirm a draft with three sizes of history. | A learner can open an illustrated task, save and reopen the same work. Unrelated pages avoid any deferred library code. | W42 paired cold visits, save and reopen distributions, failure, retry and focus evidence. |
+| QA42 | [Prepare two visits](#two-visit-comparison-checks) for one question in the chosen language. | Each offline pair is private and printable. Real returns, help and unfamiliar reasoning remain separate. | W43 local checks and a separate human decision record for each protocol. |
 
 ## Recall across activities
 
@@ -1078,6 +1079,20 @@ Check each step against its independent tests before the cumulative run.
 | D32 | [Cuts, rotations and exact coverage](../tests/unit/puzzles-d32.test.ts) | [Construction, correction and return](../tests/e2e/puzzles-d32.spec.ts) |
 
 Automated results describe the packaged client on the tested revision. Record the [hosted check](deployment.md#release-path) separately. Neither run establishes whether a child can transfer the idea to a new problem.
+
+## Two-visit comparison checks
+
+Use the [W43 adult guide](return-and-transfer.md) and [offline tests](../tests/e2e/visits-kit.spec.ts). Exercise all six choices in each of the three languages. Use synthetic profiles for rehearsals. Never use a real learner's profile to test a failure or change the clock to simulate delayed recall.
+
+| Check | Expected evidence |
+| --- | --- |
+| Local sheets | With networking disabled, select one question by keyboard. Check direct fragments, switching and an empty or unknown fragment. Only one pair is visible. The same code appears on both sheets. No executable script, inputs, tracking, remote resources, saved records or completed examples. Keep the guides outside the [published package](deployment.md#local-commands). |
+| Layout | Check 320 CSS px at 200% text and a desktop viewport. Review all 18 print combinations with one A4 page per visit at actual size, browser headers and footers off. Check margins, room to mark paper and isolation from other questions. |
+| M5 and D16 | Rehearse the [sharing comparison](#explaining-a-decision) and [Digits path](#lesson-path-checks). Check the boundary of exactly four and the two counts with matching endings. Showing a reason or a strategy list first changes the evidence. Keep [delayed review](#pilot-review) separate. |
+| W27 A and B | Use the [library rehearsal](#library-observation-checks). An exposed M052, a preview in another language or uncertain exposure cannot count as fresh. A declined M046 offer does not create a saved-choice opportunity. |
+| W41 | Repeat [QA40](#return-to-a-library-set) with a confirmed problem and overview. Inspect position, figure, help and draft on return. A deliberate catalogue exit hides the shortcut. A missing confirmed draft requires investigation. |
+| W40 | Repeat [QA39](#method-review-checks) and [QA29](#related-example-checks). Confirm the original solution stays available beside the related activity. Check both multipliers privately. Only an unexposed target shown separately before help can test a fresh first reason. |
+| Interpretation | Apply the [decision record](return-and-transfer.md#decision-record) to a changed build, a voluntary stop, an assisted start, help after an independent start and zero eligible pairs. The counts must reconcile for each measure. Never treat a rehearsal as a learner visit. |
 
 ## Pilot review
 

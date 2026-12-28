@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Два визита, один вопрос</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="guide">
+    <div class="guide-inner">
+      <h1>Два визита, один вопрос</h1>
+      <p>Выберите один вопрос на оба визита. Используйте тот же обычный профиль браузера, ту же сборку и язык. Держите листы вне поля зрения ребёнка.</p>
+      <p class="print-note">Распечатайте выбранную пару в натуральную величину на двух листах A4. Отключите колонтитулы браузера. Делайте отметки от руки. Для локальной сборки укажите контрольную сумму проверенного пакета вместо метки «local».</p>
+      <nav class="protocol-picker" aria-label="Выберите одно наблюдение">
+        <ul>
+          <li><a href="#sharing">Когда закончить деление</a></li>
+          <li><a href="#rules">Выбор признака делимости</a></li>
+          <li><a href="#transfer">Перенос способа с M051 на M052</a></li>
+          <li><a href="#saved">Поиск сохранённой M046</a></li>
+          <li><a href="#mixed">Возврат к смешанному набору</a></li>
+          <li><a href="#method">Разбор способа после M045</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="protocol" id="rules" data-protocol="rules" aria-labelledby="rules-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="rules-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">D16</span> <span>Первый визит</span></p>
+          <h2 id="rules-visit-1">Какой признак делимости поможет?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Откройте маршрут о цифрах в тренажёре делимости. Наблюдайте за одним сравнением в шагах 1–3. Пусть ребёнок сам решит, нужна ли подсказка. Шаг 4 оставьте закрытым.</p>
+          <p class="prompt">Спросите «Как ты выберешь способ проверки?»</p>
+          <ul class="paper-marks"><li>Сравнил самостоятельно</li><li>Выбрал подсказку</li><li>Шаг 4 не открывали</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="rules-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">D16</span> <span>Следующий визит</span></p>
+          <h2 id="rules-visit-2">Какой признак делимости поможет?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Возьмите <code>digits/transfer</code> (шаг 4), только если он незнаком. Покажите 5 624 и 5 724 на чистом листе до списка способов. После первого объяснения спросите, ставит ли одно из этих чисел предложенный способ под сомнение. Если нового задания нет, оставьте вопрос открытым.</p>
+          <p class="prompt">Спросите «Как определить, какое из двух количеств можно целиком разбить на тройки без остатка?»</p>
+          <ul class="paper-marks"><li>Выбрал способ до вариантов</li><li>Применил его</li><li>Изменил способ после контрпримера</li><li>Сохранил первый способ</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="transfer" data-protocol="transfer" aria-labelledby="transfer-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="transfer-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 A</span> <span>Первый визит</span></p>
+          <h2 id="transfer-visit-1">Работает ли способ подсчёта в новой задаче?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Заранее найдите <strong>M051</strong> по точному номеру и откройте только этот результат. Ребёнок не должен видеть или слышать предпросмотр. Оставьте маршрут о парах закрытым. Отдельно отметьте прежние задачи на пары и способ подсчёта. Оставьте поиск по точному номеру.</p>
+          <p class="prompt">Спросите «С чего ты начнёшь?»</p>
+          <ul class="paper-marks"><li>Уже работал с парами</li><li>Уже применял способ подсчёта</li><li>Неизвестно</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="transfer-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 A</span> <span>Следующий визит</span></p>
+          <h2 id="transfer-visit-2">Работает ли способ подсчёта в новой задаче?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Возьмите <strong>M052</strong>, только если задача незнакома. Откройте её без ребёнка поиском по точному номеру. Проверьте смешанные наборы, тематические маршруты, видимый или озвученный предпросмотр, объяснения и другие языки. До помощи выясните, что ребёнок считает за один случай и как учитывает повторы и ограничение.</p>
+          <p class="prompt">Спросите «Как ты выбираешь, что именно считать?»</p>
+          <ul class="paper-marks"><li>Самостоятельное первое действие</li><li>Объяснение до помощи</li><li>Ошибка в вычислении</li><li>Вопрос открыт</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="saved" data-protocol="saved" aria-labelledby="saved-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="saved-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 B</span> <span>Первый визит</span></p>
+          <h2 id="saved-visit-1">Найдёт ли ребёнок сохранённую задачу?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Откройте <strong>M121</strong>. Пусть ребёнок сам решит, сохранить ли <strong>M046</strong> на потом. Решение о прежнем выборе тоже остаётся за ним. Если он сохранил задачу, вернитесь к отфильтрованному каталогу и дождитесь подтверждения. При отказе запланированного возвращения нет.</p>
+          <p class="prompt">Спросите «Хочешь сохранить эту задачу до другого визита?»</p>
+          <ul class="paper-marks"><li>Предложено</li><li>Отказался</li><li>Сохранил сам</li><li>Сохранение подтверждено</li><li>Ошибка сохранения</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="saved-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W27 B</span> <span>Следующий визит</span></p>
+          <h2 id="saved-visit-2">Найдёт ли ребёнок сохранённую задачу?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>До показа библиотеки или сохранённого напоминания спросите, что ребёнок помнит. Отметьте начальный экран и посмотрите, найдёт и откроет ли он <strong>M046</strong>. Напоминание помогает вернуться. Отдельно отметьте поиск и решение открыть, отложить или убрать выбор.</p>
+          <p class="prompt">Спросите «Что ты помнишь о своём выборе? Где будешь искать задачу?»</p>
+          <ul class="paper-marks"><li>Вспомнил до подсказки</li><li>Нашёл выбор</li><li>Открыл</li><li>Отложил</li><li>Убрал</li><li>Выбор недоступен</li></ul>
+          <p>Начальный экран</p>
+          <ul class="paper-marks"><li>Практика</li><li>Каталог</li><li>M121</li><li>Другой</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="mixed" data-protocol="mixed" aria-labelledby="mixed-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="mixed-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W41</span> <span>Первый визит</span></p>
+          <h2 id="mixed-visit-1">Продолжит ли ребёнок смешанный набор?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Выберите в библиотеке набор из четырёх или шести задач на разные темы. Сделайте паузу на задаче или в обзоре набора и дождитесь сохранения. Выйдите через «Назад к практике». Оставьте набор на паузе и не выходите в каталог.</p>
+          <p class="prompt">Спросите «Хочешь оставить этот набор здесь до следующего визита?»</p>
+          <ul class="paper-marks"><li>Есть черновик</li><li>Есть рисунок</li><li>Открывали помощь</li></ul>
+          <p data-measure="position">Номер задачи из каталога ______ · Позиция ____ из ____</p>
+          <p>Размер набора и вид</p>
+          <ul class="paper-marks"><li>4</li><li>6</li><li>Задача</li><li>Обзор</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="mixed-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W41</span> <span>Следующий визит</span></p>
+          <h2 id="mixed-visit-2">Продолжит ли ребёнок смешанный набор?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Сначала спросите, что ребёнок помнит. Затем покажите «Практику». Посмотрите, сам ли он найдёт ссылку на набор разных тем, и сверьте, что открылось. Отдельно отметьте выбор каталога, поиск ссылки и восстановление работы.</p>
+          <p class="prompt">Спросите «Что ты помнишь о месте, где была пауза? Что будешь искать?»</p>
+          <ul class="paper-marks"><li>Вспомнил до показа «Практики»</li><li>Нашёл ссылку</li><li>Перешёл по ссылке</li><li>Выбрал каталог</li><li>Черновик восстановился</li><li>Рисунок восстановился</li><li>Помощь восстановилась</li></ul>
+          <p data-measure="position">Номер задачи из каталога ______ · Позиция ____ из ____</p>
+          <p>Размер набора и вид</p>
+          <ul class="paper-marks"><li>4</li><li>6</li><li>Задача</li><li>Обзор</li></ul>
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="method" data-protocol="method" aria-labelledby="method-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="method-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W40</span> <span>Первый визит</span></p>
+          <h2 id="method-visit-1">Помогает ли разбор способа после решения?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Откройте <strong>M045</strong>. Предложите разбор способа после верного ответа, полученного самостоятельно или с помощью, либо после показа решения по просьбе ребёнка. Пусть ребёнок сам решит, читать ли разбор. Оставьте обе похожие задачи закрытыми.</p>
+          <p class="prompt">Спросите «Хочешь посмотреть разбор способа или закончим на этом?»</p>
+          <p>Как закончилась исходная задача</p>
+          <ul class="paper-marks"><li>Верно самостоятельно</li><li>Верно с помощью</li><li>Попросил показать решение</li></ul>
+          <p>Разбор способа</p>
+          <ul class="paper-marks"><li>Открыл</li><li>Прочитал часть</li><li>Прочитал весь</li><li>Пропустил</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="method-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">W40</span> <span>Следующий визит</span></p>
+          <h2 id="method-visit-2">Помогает ли разбор способа после решения?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Заранее выберите одну незнакомую похожую задачу. До показа сайта перепишите на чистый лист одну запись <strong>AB × 3 = BAC</strong> или <strong>AB × 9 = BAC</strong>. Добавьте «A и B не равны нулю. Разные буквы обозначают разные цифры. Найди A». Перенесите соответствующую запись умножения столбиком без ответа. Для самостоятельного начала покажите только этот лист на том же языке. Работа на сайте рядом с исходным решением считается попыткой с поддержкой. Правильного числа без объяснения для вывода мало.</p>
+          <p class="prompt">Спросите «С чего ты начнёшь? Почему твой способ работает?»</p>
+          <ul class="paper-marks"><li>×3 на бумаге</li><li>×9 на бумаге</li><li>Попытка рядом с решением</li><li>Первое объяснение до подсказки</li><li>Похожая задача уже знакома</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+    <section class="protocol" id="sharing" data-protocol="sharing" aria-labelledby="sharing-visit-1">
+      <article class="sheet" data-visit="1" aria-labelledby="sharing-visit-1">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">M5</span> <span>Первый визит</span></p>
+          <h2 id="sharing-visit-1">Когда закончить деление поровну?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Проверьте на сайте <code>revision.txt</code> и запишите SHA сборки, которую он показывает. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Возьмите рисунок из урока о делении поровну. Дайте ребёнку рассмотреть его и начать. Отметьте отдельно, заметил ли ребёнок предметы вне тарелок, как назвал их и объяснил ли ещё один ход.</p>
+          <p class="prompt">Спросите «Что ты замечаешь? Как решишь, что делать дальше?»</p>
+          <ul class="paper-marks"><li>Заметил предметы вне тарелок</li><li>Назвал их</li><li>Объяснил ещё один ход</li></ul>
+          <p>Самооценка ребёнка</p>
+          <ul class="paper-marks"><li>Уверенно</li><li>Неуверенно</li><li>Пропустил</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+      <article class="sheet" data-visit="2" aria-labelledby="sharing-visit-2">
+        <header class="sheet-header">
+          <p class="sheet-kicker"><span class="route-code">M5</span> <span>Следующий визит</span></p>
+          <h2 id="sharing-visit-2">Когда закончить деление поровну?</h2>
+        </header>
+        <div class="sheet-context">
+          <div data-measure="build">
+            <p>Снова проверьте на сайте <code>revision.txt</code>. Запишите SHA сборки и сравните с первым листом. Если сборка, язык или профиль изменились, рассматривайте наблюдения отдельно. Используйте тот же обычный профиль и тот же язык.</p>
+            <span class="paper-line" aria-hidden="true"></span>
+          </div>
+          <div><h3>Устройство</h3><ul class="paper-marks"><li>Телефон</li><li>Планшет</li><li>Компьютер</li></ul></div>
+          <div><h3>Управление</h3><ul class="paper-marks"><li>Касание</li><li>Клавиатура</li><li>Указатель</li></ul></div>
+        </div>
+        <div class="return-time">
+          <p>Отметьте фактически прошедшее время. Дождитесь настоящего перерыва. Не переводите часы.</p>
+          <div class="intervals">
+            <div class="interval" data-interval="visit">
+              <h3>Время с первого визита</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+              <p>Упражнения или подсказки между визитами</p>
+              <ul class="paper-marks"><li>Не было</li><li>Были</li><li>Неизвестно</li></ul>
+            </div>
+            <div class="interval" data-interval="cue">
+              <h3>Время с последнего подходящего упражнения или подсказки</h3>
+              <div class="interval-value"><span class="paper-line" aria-hidden="true"></span><ul class="paper-marks"><li>Часы</li><li>Дни</li><li>Неизвестно</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <section class="route" data-measure="protocol">
+          <h3>Что сделать</h3>
+          <p>Покажите один незнакомый случай. На каждой из четырёх тарелок по четыре апельсина. Выберите один вариант числа апельсинов вне тарелок. До подсказок задайте вопросы по очереди. Затем при необходимости уточните число полных кругов и момент остановки. Отметьте это как помощь.</p>
+          <p class="prompt">Спросите «Хватит ли всем ещё по одному? Как ты это понял?»</p>
+          <p>Апельсины вне тарелок</p>
+          <ul class="paper-marks"><li>3</li><li>4</li><li>5</li><li>8</li></ul>
+          <p>Самооценка ребёнка</p>
+          <ul class="paper-marks"><li>Уверенно</li><li>Неуверенно</li><li>Пропустил</li></ul>
+
+        </section>
+        <div class="observations">
+          <section class="card" data-measure="exposure">
+            <h3>Предыдущее знакомство</h3>
+            <ul class="paper-marks"><li>Незнакомое</li><li>Знакомое</li><li>Неизвестно</li></ul>
+            <p>Учтите предпросмотр, рисунок, объяснение или другой язык. Исключите знакомые и сомнительные случаи из сравнения на новом материале.</p>
+          </section>
+          <section class="card" data-measure="start">
+            <h3>Первое математическое действие</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Без начала</li><li>Без наблюдения</li></ul>
+            <p>Задавайте по одному вопросу. Сначала дайте ребёнку попробовать самостоятельно, прежде чем подсказывать.</p>
+          </section>
+          <section class="card" data-measure="reasoning">
+            <h3>Первое объяснение</h3>
+            <ul class="paper-marks"><li>До подсказки</li><li>Только после подсказки</li><li>Не было</li><li>Без наблюдения</li></ul>
+            <p>Отметьте до проверки ответа или показа решения.</p>
+          </section>
+          <section class="card" data-measure="help">
+            <h3>Помощь</h3>
+            <ul class="paper-marks"><li>Без помощи</li><li>Общий вопрос</li><li>Конкретная подсказка</li><li>Показ решения</li></ul>
+            <p>Когда</p>
+            <ul class="paper-marks"><li>До начала</li><li>Во время работы</li><li>После решения</li></ul>
+          </section>
+          <section class="card" data-measure="navigation">
+            <h3>Поиск упражнения</h3>
+            <ul class="paper-marks"><li>Самостоятельно</li><li>С поддержкой</li><li>Открыл взрослый</li><li>Без наблюдения</li></ul>
+          </section>
+          <section class="card" data-measure="outcome">
+            <h3>Результат</h3>
+            <ul class="paper-marks"><li>Завершено</li><li>Работа продолжается</li><li>Пропуск или остановка</li><li>Без наблюдения</li></ul>
+            <p>Отмечайте способ и результат отдельно.</p>
+          </section>
+          <section class="card" data-measure="barrier">
+            <h3>Условия</h3>
+            <ul class="paper-marks"><li>Смена сборки, профиля или языка</li><li>Задание недоступно</li><li>Работа не восстановилась</li><li>Другая техническая помеха</li></ul>
+          </section>
+        </div>
+        <footer class="sheet-footer"><p>Ребёнок может пропустить задание, сделать паузу или остановиться. Пропуск, потеря черновика или технический сбой не говорят об ошибке в обучении. Храните заполненные листы приватно, вне Git. Без имён, кодов участников, дат, точного времени, ответов, цитат, снимков экрана и записей.</p></footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

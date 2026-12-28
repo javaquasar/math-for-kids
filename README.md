@@ -92,7 +92,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 
-**W42 local preview.** Learn, Review and Practice can open without loading the library activities. See the [comparison of page loads and draft saves](docs/library-delivery.md).
+**W42 is on [Pages](https://javaquasar.github.io/math-for-kids/practice/).** Learn, Review and Practice can open without loading the library activities. See the [comparison of page loads and draft saves](docs/library-delivery.md).
 
 **[Return to a mixed library set](docs/information-architecture.md#returning-to-a-library-set).** With a mixed library set open, go to Practice. Follow the link showing your position to return, or choose the main library entry to browse. Once you leave the set for the catalogue, you can still resume it from there.
 
@@ -123,6 +123,10 @@ The [teaching audit](docs/methodology-audit.md) examines what the 15 skills actu
 [Open the pilot](https://javaquasar.github.io/math-for-kids/) · [Check GitHub Actions](https://github.com/javaquasar/math-for-kids/actions/workflows/delivery.yml)
 
 The first visit starts with a language choice. Confirming it opens the requested activity or Today. Garden club uses newly authored examples. The [W15 scope](docs/implementation-roadmap.md#separate-collection-import) covers adaptations only. Pull requests verify the proposed change. A passing current push to `main` publishes the same tested client to GitHub Pages and checks the hosted revision. See the [release path](docs/deployment.md#release-path).
+
+## Two visits with a learner
+
+Use the [W43 adult guide](docs/return-and-transfer.md) to choose one question for two visits. Open a local sheet in [Ukrainian](tools/visits/uk.html), [Russian](tools/visits/ru.html) or [English](tools/visits/en.html) with the adjacent stylesheet. Print the chosen pair. Keep the notes private. The public site does not include these sheets. Learner observations remain open.
 
 ## Run locally
 

@@ -155,6 +155,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W42 publication record
+
+[PR 65](https://github.com/javaquasar/math-for-kids/pull/65) published [on-demand library activities](architecture.md#library-loading) on 28 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52319995387) passed before the merge at 15:07:42 UTC. The [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52322336918/job/161819985258) finished at 15:17:07 UTC. Each passed 2,854 Vitest and 818 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `f7e71bd93ff19ae341d4f5a9f4b187294d28d6a2` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52322336918/artifacts/18061027884) | 1,095 files, SHA-256 `af7de0a3a06aa13fb14887ddad525a08a2bc15e4312b2614821c9ceb991c6e75` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52322336918/job/161825922254) | Deployed at 15:18:16 UTC. The hosted check with the library passed in 14.5 seconds. |
+| Independent visit | The same revision was served before and after the checks. All 13 sampled routes returned 200. Across 31 checks the three fresh shared pages skipped the activity assets and the library requested them on entry. M045 restored its picture, draft and hint. The W41 problem and overview returns worked in all three languages at 320 px with double text. |
+
+The [paired measurements](library-delivery.md) describe local builds. The hosted checks confirmed delivery and recovery on the public site. Use the actual served revision at each [W43 visit](return-and-transfer.md).
+
 ## W41 publication record
 
 [PR 64](https://github.com/javaquasar/math-for-kids/pull/64) published [return to a mixed library set](information-architecture.md#returning-to-a-library-set) on 28 December 2026. The [first run](https://github.com/javaquasar/math-for-kids/actions/runs/52300877666/job/161747183216) stopped in D2 when the rule stayed on 4. A controlled delay on W40 and W41 reproduced how closing Settings could redirect Enter to the settings button. The [test](../tests/e2e/divisibility-lessons.spec.ts) now waits for focus to return and checks 4 → 6 → 4 → 6. The [final PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52304064248) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52305824845) each passed 2,854 Vitest and 808 Chromium tests.
