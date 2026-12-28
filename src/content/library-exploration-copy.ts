@@ -11,6 +11,10 @@ const en = {
     number: (number: number) => `Snapshot ${number}`,
     lit: "lit",
     dark: "dark",
+    tally: "Your tally",
+    frameLabel: "Snapshot",
+    mark: (number: number) => `Lit lamps in snapshot ${number}`,
+    blank: "Blank",
   },
   tray: {
     title: "Build on the tray",
@@ -48,6 +52,10 @@ const uk: typeof en = {
     number: number => `Знімок ${number}`,
     lit: "світиться",
     dark: "не світиться",
+    tally: "Твій підрахунок",
+    frameLabel: "Знімок",
+    mark: (number: number) => `Скільки лампочок світиться на знімку ${number}`,
+    blank: "Порожньо",
   },
   tray: {
     title: "Заповни лоток",
@@ -85,6 +93,10 @@ const ru: typeof en = {
     number: number => `Снимок ${number}`,
     lit: "горит",
     dark: "не горит",
+    tally: "Твой подсчёт",
+    frameLabel: "Снимок",
+    mark: (number: number) => `Сколько лампочек горит на снимке ${number}`,
+    blank: "Пусто",
   },
   tray: {
     title: "Заполни лоток",

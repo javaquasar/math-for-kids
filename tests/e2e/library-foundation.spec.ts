@@ -52,11 +52,11 @@ async function follow(page: Page, id: string) {
 test.use({ reducedMotion: "reduce" });
 test.skip(!existsSync("content/library.json"), "The optional problem library is absent.");
 
-test("W24 finds exactly three first steps and keeps the five interactive boards distinct", async ({ page }) => {
+test("W24 finds exactly three first steps and keeps the six interactive cases distinct", async ({ page }) => {
   await start(page);
   await expect(count(page)).toHaveText("Found 123");
   await activity(page).selectOption("interactive");
-  await expect(count(page)).toHaveText("Found 5");
+  await expect(count(page)).toHaveText("Found 6");
   await expect(page.locator(".library-foundation-badge")).toHaveCount(0);
   await activity(page).selectOption("foundation");
   await expect(count(page)).toHaveText("Found 3");

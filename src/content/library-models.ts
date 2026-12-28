@@ -19,6 +19,10 @@ export function explorationForLibraryProblem(item: LibraryProblem): LibraryExplo
   return null;
 }
 
+export function hasLibraryJumpModel(item: Pick<LibraryProblem, "id">) {
+  return item.id === "M107";
+}
+
 export function isInteractiveLibraryProblem(item: LibraryProblem) {
-  return Boolean(modelForLibraryProblem(item) || explorationForLibraryProblem(item));
+  return hasLibraryJumpModel(item) || Boolean(modelForLibraryProblem(item) || explorationForLibraryProblem(item));
 }

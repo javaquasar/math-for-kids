@@ -51,6 +51,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA43 | [Review each library problem](#library-audit-checks) in all three languages. | A reader can reproduce the intended answer and identify unclear rules, unhelpful clues or visual discrepancies by ID and edition. | W44 register, independent reasoning, rendering checks and prioritized follow-up. |
 | QA44 | [Revisit the seven W45 conditions and check the skill map](#library-clarification-and-map-checks). | The learner can identify the allowed responses before help. Existing drafts and illustrated cases retain their meaning. | Counterexamples in three languages, saved-work checks and complete map reconciliation. |
 | QA45 | [Compare a checked response with a requested clue](#checking-library-prompts) on M020, M054, M066 and M104. | The prompt fits the task and leaves a decision to the learner. Checked work, experiments, hints and solutions remain distinct. | Three-language boundary checks, optional constructions, saved-state and editorial review. |
+| QA46 | [Read the symbols and try a visual model](#checking-library-visuals) in four library problems. | A learner can interpret the original, record counts and compare a landing point with the target without revealing the final answer. | Three-language checks, all 36 selections, seven frames, return with older drafts and compact layouts. |
 
 ## Recall across activities
 
@@ -921,7 +922,7 @@ Run [W16](implementation-roadmap.md#interactive-library-practice) against the op
 
 | Case or state | Expected result |
 | --- | --- |
-| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21. Combine other filters, clear an empty search and return from a problem. The other 118 cases keep their existing controls. |
+| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21 and [M107](#checking-library-visuals) from W47. Combine other filters, clear an empty search and return from a problem. The other 117 cases keep their existing controls. |
 | M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
 | M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
 | M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
@@ -975,7 +976,7 @@ For [W21](interactive-models.md#snapshots-and-support), check all three editions
 
 | Check | Expected result |
 | --- | --- |
-| Discovery | Five interactive problems, two in Geometry (M102 and M113). M104 belongs to Patterns. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
+| Discovery | Six interactive problems, two in Geometry (M102 and M113). M104 belongs to Patterns and M107 to Counting. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
 | M104 | Start with lit positions 1, 3, 4 and 5 in reading order. At every step each of the six lamps changes state. Compare the previous and current images through frame 7. Check both ends, step back and reset. Verify that neither the visible nor spoken output gives a running total. |
 | M113 · Support | Try A on the top row, across a fixed cell and beyond the edge. Each rejection explains the failed condition without altering the tray. After A starts at bottom 1, all four upper starts for B are legal. Starting at 2 or 3 leaves no continuous space for C. Reject a collision, then undo B in one action. |
 | M113 · Alternatives | Complete the top row with B at 1 and C at 3. Undo, then build it with B at 4 and C at 1. Accept both arrangements and leave the minimum for the learner. |
@@ -1002,7 +1003,7 @@ Run [W23](problem-practice.md#related-problems) in all three languages. Apply [Q
 
 | Area | Expected result |
 | --- | --- |
-| Inventory | Compare M001–M118 with the W22 release. Keep all records and 32 illustrations intact. Require M119 and M120, both drawings and alternatives in all three editions. Reject a missing, duplicate or unknown ID, an extra figure owner or a missing alternative. Keep the 120 W23 entries and their 34 drawings within the [current inventory](#foundation-practice-checks). Preserve five boards and six paths. Verify a separate build without the library. |
+| Inventory | Compare M001–M118 with the W22 release. Keep all records and 32 illustrations intact. Require M119 and M120, both drawings and alternatives in all three editions. Reject a missing, duplicate or unknown ID, an extra figure owner or a missing alternative. Keep the 120 W23 entries and their 34 drawings within the [current inventory](#foundation-practice-checks). Preserve the five original boards and six paths. Include the optional [jump model](#checking-library-visuals) when checking the current interactive inventory. Verify a separate build without the library. |
 | M013 and M119 | Enumerate legal replies from small piles through 18 for both rules. With last move losing, take 2 and leave 16. With last move winning, take 3 and leave 15. Check that the alternatives allow the opponent to win. Count all 18 objects in each drawing. |
 | M050 and M120 | Independently enumerate unique permutations, discarding a leading zero. The 48 numbers split into 9 odd and 39 even. The even endings 0, 2 and 8 yield 12, 18 and 9 respectively. Check the two identical tiles and the absence of an illustration on M050. |
 | Discovery and return | Start in both directions. Open M120 from M050 with the illustration filter excluding M120. Return to the original result. Start at M120 on page 15, follow the link to M050 and return to page 15. Keep the search, filters and keyboard focus. Opening another problem must clear any stale comparison. |
@@ -1016,7 +1017,7 @@ Run [W24](problem-practice.md#first-steps) in English, Ukrainian and Russian. Ke
 | Area | Expected result |
 | --- | --- |
 | Publication | Compare M001–M120 with the W23 release. Require M121–M123 and their three drawings and alternatives. Check exactly 123 IDs and 37 drawing owners, reject M124 and misplaced art, and repeat the optional build without a library. |
-| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. Interactive still returns five boards. The unfiltered last page is page 16. |
+| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. Interactive returns [six cases](#checking-library-visuals) when no additional filters are active. The unfiltered last page is page 16. |
 | M121 | Try every departure order. Only 3, 1, 2 meets both clues. Check that the input asks for the first robot's label. The drawing shows a roster. M046 asks for a count under a partial order. |
 | M122 | Pair each of the two letters with each of the three shapes exactly once. Check all six outcomes independently. The picture shows choices, keeping the complete list for the learner. M094 adds restrictions on the first digit. |
 | M123 | Check both openings from two groups of two. Taking two allows the second player to finish immediately. Taking one lets the second player leave one on each tree and win on the next reply. Verify Yes, No and no selection separately. M024 changes both the initial position and the requested decision. |
@@ -1061,7 +1062,7 @@ Run [W25](problem-practice.md#creative-mathematics) in English, Ukrainian and Ru
 | Disclosure | Look for premature answers in the visible UI, control names and accessible descriptions. An attempt can succeed even when a shorter route exists. Check the separate request for an explanation and its removal after changing the trial. |
 | Recovery | Keep the three experiments independent. Reload mid-trial and switch language. Compare state, labels, feedback and explanations. Restore the filtered catalogue, page and keyboard focus. Preserve case drafts, assessed progress, reviews and awards. |
 | Access | Use keyboard alone and touch without dragging. Verify cell positions and states without relying on colour, feedback announcements, focus after each move, targets of at least 44 × 44 CSS px and wrapping at 320 px with text at 200%. |
-| Scope | Repeat [QA23](#foundation-practice-checks) for the existing catalogue. Keep 123 entries, 37 drawings, five interactive case boards and six paths. Build without the optional library and verify that the activities are unavailable and ordinary practice still works. |
+| Scope | Repeat [QA23](#foundation-practice-checks) for the existing catalogue. Keep 123 entries, 37 drawings, [six interactive cases](#checking-library-visuals) and six paths. Build without the optional library and verify that the activities are unavailable and ordinary practice still works. |
 
 ### Math puzzle checks
 
@@ -1121,6 +1122,21 @@ Start [W46](library-quality-plan.md#w46) in each of the three languages. Use a f
 For both numeric cases also check an empty field, invalid input, an unrelated incorrect number and the correct total. Typing alone gives no targeted question. Editing clears the old one. A language change resolves the same checked value in the selected edition. Reopen with help visible, then close it, request the full explanation and retry. A correct answer also opens the solution. Preserve the original illustration, the distinction between clues and solutions, and the absence of new assessment attempts, awards or due dates.
 
 Compare the [23 editorial decisions](library-quality-plan.md#w46-editorial-decisions) with all three editions. Validate the first related M090 explanation separately from the original solution. Recheck protected words by phase, including M020, M021, M064, M077, M081, M090 and M112. Preserve the staged hint set, six related examples, three after-solve method reviews and all [map links](library-skill-map.md#typed-links). Use QA17–QA21, QA28–QA29, QA32, QA39 and QA43 for the existing behavior.
+
+## Checking library visuals
+
+For [W47](interactive-models.md#library-visual-aids) use the local packaged site with Ukrainian, Russian and English sessions. Inspect a compact 320 px viewport at double text and a wide view. Check reachable controls, keyboard focus, readable diagrams, visible state changes, accessible names and equivalent localized status. Include touch targets of at least 44 × 44 CSS px. Keep [W48](library-quality-plan.md#w48) open for real devices.
+
+| Check | Expected result |
+| --- | --- |
+| Catalogue | Six interactive cases. The picture filter keeps M071, M079, M102, M104 and M113. The intersection with no picture contains M107 alone. Retain the 123 IDs and 37 required original figures. |
+| Legends | Compare M065 with the six shelves and M067 with the three divisions. Match the visible caption to the accessible description once. Preserve symbols, unknowns, construction controls and protected words on the universal-claim trail. |
+| M104 | Inspect the original and the six transitions under [QA20](#snapshot-and-tray-checks). Enter an intentionally different count, zero and blank. Correct an earlier entry. Retain the others through navigation. Leave all seven counts ungraded and unsummed, including after reload and a language switch. |
+| M107 | Independently enumerate a = 0…2, b = 0…3 and c = 0…2. Compare each endpoint with 4a + 2b + c. Only (1, 2, 2), (1, 3, 0), (2, 0, 2) and (2, 1, 0) reach 10. Compare the text sequence with the drawn path. Distinguish a stop at 10 followed by a jump to 11 from a final landing at 10. Check the starting point 0, maximum 16, an overshoot, coincident markers, undo, reset and equivalent edit orders. |
+| Independence | Keep a checked 07 on M104 and a different answer draft on M107. Change each trial, reset and retry. A trial never fills the answer, counts successful selections or reveals the solution. A correct answer or requested solution still works with the model closed. |
+| Recovery | Reopen [earlier drafts](data-model.md#visual-aid-drafts) without the new fields. Preserve frame, trial, hint, original, saved choice, mixed position, previous assessed evidence and due dates as applicable. Test reload, language switch and return to each case. |
+
+Check the [optional library build](#checking-newer-activities) and [deferred activity loading](#library-delivery-checks). Retain QA07, QA15, QA19, QA20, QA31, QA32, QA43 and QA45. A mathematical comparison of the representations supports the design choice. Observing how a child uses them requires a separate session.
 
 ## Two-visit comparison checks
 

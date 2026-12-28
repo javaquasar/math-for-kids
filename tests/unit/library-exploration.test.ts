@@ -70,8 +70,11 @@ test("only a manual action changes the snapshot and every one of the six positio
   const model = exploration(snapshots);
   const lit = [1, 0, 1, 1, 1, 0];
   const flipped = [0, 1, 0, 0, 0, 1];
+  const tally = Array<null>(7).fill(null);
+  const tallyChoices = [0, 1, 2, 3, 4, 5, 6];
   const initial = {
     kind: "snapshots", width: 3, height: 2, current: { number: 1, cells: lit }, previous: null, canNext: true, canUndo: false,
+    tally, tallyChoices,
   };
   expect(viewLibraryExploration(model)).toEqual(initial);
   let draft = editLibraryExploration(model, undefined, { kind: "undo" });
@@ -85,7 +88,7 @@ test("only a manual action changes the snapshot and every one of the six positio
       kind: "snapshots", width: 3, height: 2,
       current: { number, cells: isOdd ? lit : flipped },
       previous: { number: number - 1, cells: isOdd ? flipped : lit },
-      canNext: number < 7, canUndo: true,
+      canNext: number < 7, canUndo: true, tally, tallyChoices,
     });
   }
 
@@ -219,34 +222,38 @@ test.each([
   },
 );
 
-test("interactive filtering intersects topic, picture and scoped search with all five board IDs", () => {
+test("interactive filtering intersects topic, picture and scoped search with illustrated and text-only models", () => {
   const items = [
     problem("M071", { kind: "grid", rows: ["· 1", "1 □"], alt: "One clue" }, "logic"),
     problem("M079", { kind: "grid", rows: ["□ 1"], alt: "One light" }, "logic"),
     problem("M102", { kind: "diagram", rows: ["■ □  → □ ■"], alt: "Two boards" }),
     snapshots,
+    problem("M107", undefined, "counting"),
     tray,
     { ...tray, id: "M115" },
   ];
   const filters = { ...blankLibraryFilters, activity: "interactive" } as const;
   const findIds = (extra: Partial<typeof blankLibraryFilters> = {}) =>
     findLibraryProblems(items, { ...filters, ...extra }, libraryWords("en").topics, "en").map(item => item.id);
-  expect(findIds()).toEqual(["M071", "M079", "M102", "M104", "M113"]);
+  expect(findIds()).toEqual(["M071", "M079", "M102", "M104", "M107", "M113"]);
   expect(findIds({ topic: "geometry", pictures: "with" })).toEqual(["M102", "M113"]);
   expect(findIds({ topic: "patterns", queries: { en: "104", uk: "M113" } })).toEqual(["M104"]);
   expect(findIds({ topic: "patterns", queries: { en: "M113" } })).toEqual([]);
-  expect(findIds({ pictures: "without" })).toEqual([]);
+  expect(findIds({ pictures: "without" })).toEqual(["M107"]);
+  expect(findIds({ pictures: "with" })).toEqual(["M071", "M079", "M102", "M104", "M113"]);
   expect(findIds({ queries: { en: "M115" }, activity: "" })).toEqual(["M115"]);
 });
 
-test.runIf(existsSync("content/library.json"))("the five boards bind to the published figures in each edition", () => {
+test.runIf(existsSync("content/library.json"))("five interactive cases have an original figure and M107 stays text-only", () => {
   const cases = readLibrary("content")!;
   for (const locale of ["en", "uk", "ru"] as const) {
     const { problems } = libraryEdition(cases, locale);
     const items = findLibraryProblems(problems, { ...blankLibraryFilters, activity: "interactive" }, libraryWords(locale).topics, locale);
-    expect(items.map(item => item.id)).toEqual(["M071", "M079", "M102", "M104", "M113"]);
+    expect(items.map(item => item.id)).toEqual(["M071", "M079", "M102", "M104", "M107", "M113"]);
+    expect(items.filter(item => !item.figure).map(item => item.id)).toEqual(["M107"]);
+    expect(problems.filter(item => item.figure)).toHaveLength(37);
     expect(exploration(items[3])).toEqual(exploration(snapshots));
-    expect(exploration(items[4])).toEqual(exploration(tray));
-    expect(items.slice(3).map(item => item.answer)).toEqual([snapshots.answer, tray.answer]);
+    expect(exploration(items[5])).toEqual(exploration(tray));
+    expect([items[3].answer, items[5].answer]).toEqual([snapshots.answer, tray.answer]);
   }
 });

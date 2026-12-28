@@ -3,6 +3,7 @@ import { readLibraryInteger } from "../math/library";
 import type { LibraryModelDraft } from "./library-model";
 import type { LibraryConstructionDraft } from "./library-construction";
 import type { LibraryExplorationDraft } from "./library-exploration";
+import type { LibraryJumpsDraft } from "./library-jumps";
 
 export type LibraryDraft = {
   value: string | boolean | null;
@@ -12,6 +13,7 @@ export type LibraryDraft = {
   hintLevel?: LibraryHintLevel;
   model?: LibraryModelDraft;
   exploration?: LibraryExplorationDraft;
+  jumps?: LibraryJumpsDraft;
   construction?: LibraryConstructionDraft;
   constructionOpen?: boolean;
 };

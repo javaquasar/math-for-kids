@@ -232,6 +232,17 @@ For [W16 boards](interactive-models.md#problem-library-boards), keep the working
 
 [W22](problem-practice.md#strategy-cards) keeps the open card and its explanation in the current view only. Both begin closed. Changing the path, problem or language, or reloading, closes them. A card toggle leaves the library's stored navigation, filters and case draft intact. In particular, M067 keeps its Yes/No choice and bead trial. A comparison on paper produces no saved attempt, mastery evidence or award.
 
+### Visual aid drafts
+
+[W47](interactive-models.md#library-visual-aids) extends the existing revision 1 case drafts in `library-v1`. No new store, question ID, answer or assessed skill is introduced.
+
+| Case | Saved trial | Earlier draft and recovery |
+| --- | --- | --- |
+| M104 | The snapshot number and an optional tally with seven entries in picture order. Each entry is empty or an integer from 0 through 6. | A saved snapshot without a tally keeps its frame and starts with seven blanks. Stepping forward and back retains notes. Reset returns to frame one and clears the tally. |
+| M107 | An optional jump selection with the panel state, counts for lengths 4, 2 and 1, and up to 20 previous selections for undo. | A draft without the model keeps its answer and help. The panel starts closed with zero jumps. Restore a saved trial in the selected language and derive the drawing from the counts. |
+
+A reset affects only the board. Retrying the whole case clears the trial along with the ordinary answer and help. An edit or a return through a mixed set must preserve the correct case and any independent work in the other one. Keep the derived diagram, localized wording, assessment history and review queue out of these trial fields. The new visible legends rely on the same M065 and M067 figure descriptions and require no change to stored data.
+
 ### Mixed library position
 
 [W32](problem-practice.md#mixed-library-sets) uses one optional entry at `library-v1/mixed`. Older profiles need no migration. A missing entry leaves the ordinary catalogue available.

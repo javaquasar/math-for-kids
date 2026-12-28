@@ -1,6 +1,6 @@
 # Library development plan for W45–W50
 
-**[W45 reached Pages](deployment.md#w45-publication-record) and W46 is implemented locally.** The [register](library-audit-register.md) preserves the W44 audit baseline. W47–W50 remain proposals. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
+**[W45](deployment.md#w45-publication-record) and [W46](deployment.md#w46-publication-record) reached Pages. W47 is implemented locally.** The [register](library-audit-register.md) preserves the W44 audit baseline. W48–W50 remain proposals. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
 
 ## Order of work
 
@@ -96,7 +96,7 @@ Use [QA45](quality-assurance.md#checking-library-prompts) to compare direct, ass
 
 **Test whether one visual action makes the mathematics easier to inspect.** Use W45 to choose a case. Use W46 to name what should remain for the learner to discover. First inspect the existing M104 snapshot tool with the clarified question. Let the learner compare consecutive states and make a tally without displaying the seven-picture total automatically.
 
-For a new trial, consider M107. Give each jump length its own bounded count. Show the distance of the current selection on a number line with the target marked. Changing the order of equal counts creates no new selection. The learner decides how to find all the possibilities. Keep a text equivalent for each selection. Compare this with a simple table of counts before choosing a control.
+**Local decision.** Use visible keys for M065 and M067. Each symbol has a fixed meaning, so these two problems require no extra interaction. For M104 add a blank tally that the learner can fill in and correct independently. For M107 offer an optional table of jump counts with a number line. The [comparison of three selections](interactive-models.md#trying-jumps-in-m107) shows how a robot can pass through 10 and still finish beyond it. The model displays one trial and leaves the search for all possible selections to the learner. [QA46](quality-assurance.md#checking-library-visuals) covers these changes. Real device use and observations of learning remain separate.
 
 **Accept** only if a stated action adds information beyond the static version. Check all 36 triples of counts for M107 against an independent enumeration. Exactly four reach the target. Include zero counts, the maximum selection, overshoot, undo and reset. The trial must never fill the answer or reveal the number of successful selections. For M104 verify the initial snapshot, six changes and the original grid after a return. Keep calculations and bounds in the Math Engine, draft transitions and undo in the Learning Engine, and rendering in React. M104 retains its accessible original grid. M107 retains a complete text-only problem. Either activity must work without the trial. Use QA07, QA20, QA31 and QA43. Defer a model if the static presentation suffices.
 

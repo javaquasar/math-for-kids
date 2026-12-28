@@ -126,7 +126,7 @@ test("W20 checks the learner's own ticket list and keeps ordinary numeric work i
 test("W20 tests bead counts without disclosing the Yes or No answer", async ({ page }) => {
   await start(page, "en", "M067");
   const figure = caseView(page).getByRole("img");
-  await expect(figure).toHaveAccessibleName(/dividing by 24 has a question mark/i);
+  await expect(figure).toHaveAccessibleName(/the question mark asks whether dividing by 24 also gives a whole number\./i);
   await page.getByRole("radio", { name: "Yes", exact: true }).press("Space");
   await openWork(page, words.en.count);
   await expect(work(page)).not.toContainText(/\b(?:36|72|108)\b|counterexample/i);
