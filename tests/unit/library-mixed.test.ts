@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
 import { libraryTopics, type LibraryProblem, type LibraryTopic } from "../../src/content/library";
 import { libraryEdition, readLibrary } from "../../src/content/library-publication";
-import { editLibraryMixed, libraryMixedAvailable, libraryMixedPreferred, libraryMixedView, readLibraryMixed,
+import { editLibraryMixed, libraryMixedAvailable, libraryMixedPreferred, libraryMixedView, parseLibraryMixed, readLibraryMixed,
   type LibraryMixed } from "../../src/learning/library-mixed";
 
 const levels = [2, 1, 1, 2, 3] as const;
@@ -103,6 +103,23 @@ test("old or damaged metadata never opens a wrong item, and reselecting or leavi
   expect(editLibraryMixed(gone, bank, { kind: "start", topics: fresh.topics })).toEqual(fresh);
   expect(editLibraryMixed({ ...fresh, text: "obsolete" }, bank, { kind: "open", id: fresh.ids[0] }))
     .toEqual({ ...fresh, view: "problem" });
+});
+
+test("structural validation never treats an unknown or mismatched member as confirmed in an edition", () => {
+  const valid = start(["numbers", "geometry"]);
+  expect(parseLibraryMixed(valid)).toEqual(valid);
+  for (const malformed of [
+    { ...valid, index: -1 }, { ...valid, index: 0.1 }, { ...valid, view: "other" },
+    { ...valid, topics: ["numbers", "numbers"] }, { ...valid, ids: [...valid.ids.slice(1), valid.ids[1]] },
+    { ...valid, ids: [...valid.ids.slice(1), 123] },
+  ]) expect(parseLibraryMixed(malformed)).toBeUndefined();
+  for (const changed of [
+    { ...valid, ids: [...valid.ids.slice(0, -1), "M999"] },
+    { ...valid, ids: valid.ids.toReversed() },
+  ]) {
+    expect(parseLibraryMixed(changed)).toEqual(changed);
+    expect(readLibraryMixed(changed, bank)).toBeUndefined();
+  }
 });
 
 test.runIf(existsSync("content/library.json"))("all actual mixed topic combinations select identical semantic IDs in all editions", () => {

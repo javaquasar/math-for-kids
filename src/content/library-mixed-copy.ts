@@ -2,15 +2,16 @@ import type { Locale } from "./publication";
 
 const mixedCopy = {
   en: {
-    title: "Mixed practice",
-    resume: "Resume mixed practice",
+    title: "Mixed-topic library set",
+    resume: "Resume the mixed-topic set",
+    practiceReturn: "Library · mixed topics",
     choose: "Choose two or three topics",
     unavailableTopic: "Needs two problems",
     pick: "Pick the topics you want to mix. The set has two problems from each.",
     editing: "Start a new set when your new topics are ready, or return to your current set.",
     recover: "This set is no longer available. Choose topics to make a new set.",
     shortage: "There are too few different problems in one of these topics for another set.",
-    start: "Start mixed practice",
+    start: "Start a mixed-topic set",
     replace: "Start with these topics",
     cancel: "Keep my current set",
     catalogue: "Back to the catalogue",
@@ -24,15 +25,16 @@ const mixedCopy = {
     solutionNote: "To try this problem fresh, use “Try again” below. It closes the solution and clears this answer.",
   },
   uk: {
-    title: "Змішана практика",
-    resume: "Продовжити змішану практику",
+    title: "Добірка задач із різних тем",
+    resume: "Продовжити добірку з різних тем",
+    practiceReturn: "Бібліотека · різні теми",
     choose: "Обери дві або три теми",
     unavailableTopic: "Потрібні дві задачі",
     pick: "Обери теми для добірки. З кожної теми буде по дві задачі.",
     editing: "Коли обереш нові теми, почни нову добірку. Можна повернутися до теперішньої.",
     recover: "Ця добірка вже недоступна. Обери теми, щоб скласти нову.",
     shortage: "В одній із цих тем замало різних задач для нової добірки.",
-    start: "Почати змішану практику",
+    start: "Почати добірку з різних тем",
     replace: "Почати з цих тем",
     cancel: "Залишити мою добірку",
     catalogue: "Назад до каталогу",
@@ -46,15 +48,16 @@ const mixedCopy = {
     solutionNote: "Щоб спробувати цю задачу заново, натисни «Спробувати ще раз». Розв’язок закриється, а відповідь очиститься.",
   },
   ru: {
-    title: "Смешанная практика",
-    resume: "Продолжить смешанную практику",
+    title: "Подборка задач по разным темам",
+    resume: "Продолжить подборку по разным темам",
+    practiceReturn: "Библиотека · разные темы",
     choose: "Выбери две или три темы",
     unavailableTopic: "Нужны две задачи",
     pick: "Выбери темы для подборки. Из каждой темы будет по две задачи.",
     editing: "Когда выберешь новые темы, начни новую подборку. Можно вернуться к текущей.",
     recover: "Эта подборка уже недоступна. Выбери темы, чтобы составить новую.",
     shortage: "В одной из этих тем мало разных задач для новой подборки.",
-    start: "Начать смешанную практику",
+    start: "Начать подборку по разным темам",
     replace: "Начать с этих тем",
     cancel: "Оставить мою подборку",
     catalogue: "Назад в каталог",
@@ -68,7 +71,7 @@ const mixedCopy = {
     solutionNote: "Чтобы решить эту задачу заново, нажми «Попробовать ещё раз». Решение закроется, а ответ очистится.",
   },
 } satisfies Record<Locale, {
-  title: string; resume: string; choose: string; unavailableTopic: string; pick: string; editing: string;
+  title: string; resume: string; practiceReturn: string; choose: string; unavailableTopic: string; pick: string; editing: string;
   recover: string; shortage: string; start: string; replace: string; cancel: string; catalogue: string;
   overview: string; openList: string; change: string; nextSet: string; solutionNote: string;
   current: (index: number, count: number) => string; position: (index: number, count: number) => string;

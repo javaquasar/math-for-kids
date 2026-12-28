@@ -44,7 +44,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D5 reached Pages** through [PR 30](https://github.com/javaquasar/math-for-kids/pull/30). The [Reasoning tab](docs/problem-practice.md#d5--reasoning) adds five activities. Find the first mistake, give your own counterexample or choose a reason that covers every case. Each activity has six examples you can revisit.
 
-**D6 reached Pages** through [PR 31](https://github.com/javaquasar/math-for-kids/pull/31). In [Mixed practice](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together.
+**D6 reached Pages** through [PR 31](https://github.com/javaquasar/math-for-kids/pull/31). In [Mixed divisibility tests](docs/problem-practice.md#d6--mixed-practice), choose every divisor that works, then explain one divisibility test. Check both choices together.
 
 **D7 reached Pages** through [PR 32](https://github.com/javaquasar/math-for-kids/pull/32). In [Full groups](docs/problem-practice.md#d7--full-groups), find how many objects stay outside complete groups. Starting from the same total each time, find the fewest to remove and the fewest to add.
 
@@ -52,7 +52,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **D9 reached Pages** through [PR 34](https://github.com/javaquasar/math-for-kids/pull/34). In [Story problems](docs/problem-practice.md#d9--story-problems), find the smallest change that makes the same supply fit two different layouts. Compare two stories about 50 badges. One allows only additions. The other allows setting badges aside.
 
-**D10 reached Pages** through [PR 35](https://github.com/javaquasar/math-for-kids/pull/35) at `171a445`. [Practice after a mistake](docs/problem-practice.md#d10--practice-after-a-mistake) offers one optional example in **Mixed practice**. Try a different number with the same six divisors or compare two rules. You can skip the example or return to your original answer. All eight [workbook activities](docs/implementation-plan.md#divisibility-workbook-plan) leave scheduled reviews unchanged.
+**D10 reached Pages** through [PR 35](https://github.com/javaquasar/math-for-kids/pull/35) at `171a445`. [Practice after a mistake](docs/problem-practice.md#d10--practice-after-a-mistake) offers one optional example in **Mixed divisibility tests**. Try a different number with the same six divisors or compare two rules. You can skip the example or return to your original answer. All eight [workbook activities](docs/implementation-plan.md#divisibility-workbook-plan) leave scheduled reviews unchanged.
 
 **D11 and D12 reached Pages** through [PR 36](https://github.com/javaquasar/math-for-kids/pull/36) at `61aa1d9`. In the [workbook](docs/problem-practice.md#choosing-an-activity-and-returning), open the current activity name to see all eight choices. Use **Change** to edit round settings and **To the task** to jump to the question. Wait for saving to finish before reloading. If two tabs edit Full groups, review any rejected entry while the tab is still open. See the [release checks](docs/quality-assurance.md#d11-and-d12-publication).
 
@@ -91,6 +91,8 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 **Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
+
+**[Return to a set in the W41 local preview](docs/information-architecture.md#returning-to-a-library-set).** With a mixed library set open, go to Practice. Follow the link showing your position to return, or choose the main library entry to browse. Once you leave the set for the catalogue, you can still resume it from there.
 
 **[Mix library topics](docs/problem-practice.md#mixed-library-sets).** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
 

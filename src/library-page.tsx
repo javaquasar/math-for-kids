@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { libraryLevels, libraryTopics, type LibraryEdition, type LibraryProblem, type LibraryTopic } from "./content/library";
 import { libraryWords, type LibraryCopy } from "./content/library-copy";
 import { libraryQuestionPreview } from "./content/library-recall-words";
@@ -12,17 +13,18 @@ import type { Locale } from "./content/publication";
 import { libraryPaths, libraryPathWords, type LibraryPath } from "./content/library-paths";
 import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
 import { useLanguage } from "./language";
-import { useProgress, useSaved } from "./learner";
+import { useLearner, useProfileRefresh, useProgress, useSaved } from "./learner";
 import { editLibraryLater, libraryLaterKey, libraryLaterOffer, resolveLibraryLater, type LibraryLaterAction } from "./learning/library-later";
 import { LibraryCase } from "./library-case";
-import { editLibraryMixed, libraryMixedKey, libraryMixedView, readLibraryMixed, type LibraryMixedAction } from "./learning/library-mixed";
+import { editLibraryMixed, libraryMixedKey, libraryMixedView, parseLibraryMixed, readLibraryMixed, type LibraryMixedAction } from "./learning/library-mixed";
 import { LibraryMixedPractice } from "./library-mixed";
 import { LibraryCreative, type CreativePlace } from "./library-creative";
 import { LibraryLaterCard, LibraryLaterOptions } from "./library-later";
 import { LibraryPicker } from "./library-picker";
 import { LibraryRelatedBack, LibraryRelatedCaseView } from "./library-related";
 import { LibraryStrategyCardView } from "./library-strategy-card";
-import { libraryPath } from "./library-route";
+import { libraryMixedReturnId, libraryPath } from "./library-route";
+import { cachedStep, readStep } from "./content/read-step";
 import { PageLink } from "./navigation";
 import { Step } from "./step";
 import { Button } from "./ui";
@@ -31,6 +33,12 @@ import "./learner-saving.css";
 
 const pageSize = 8;
 type TrailPlace = { trailId: string | null; stepId: string | null };
+const libraryPlaceKey = "library-v1/place";
+const libraryTrailKey = "library-v1/trail";
+const libraryCreativeKey = "library-v1/creative";
+const mixedHeadings = { problem: "library-question", overview: "library-mixed-heading" };
+// One in-memory handoff per tab. A write loaded from another tab never owns this object.
+const localBrowseDraft = new WeakMap<ReturnType<typeof useLearner>, unknown>();
 const topicMarks: Record<LibraryTopic, string> = {
   patterns: "◆", numbers: "#", divisibility: "÷", counting: "+",
   logic: "?", geometry: "△", games: "✦", motion: "→",
@@ -44,11 +52,69 @@ function LibraryMark() {
   return <span className="library-mark" aria-hidden="true"><b>◆</b><b>+</b><b>?</b></span>;
 }
 
-export function LibraryLink() {
+function libraryTrails(locale: Locale, ids: { has: (id: string) => boolean }) {
+  return libraryPaths(locale).filter(trail => trail.steps.length > 0 && trail.steps.every(step => ids.has(step.id)));
+}
+
+function hasTrailPlace(place: TrailPlace | null | undefined, trails: readonly LibraryPath[]) {
+  return trails.length > 0 && (place?.trailId === null || typeof place?.trailId === "string");
+}
+
+export function useLibraryReturn() {
+  const { library, locale } = useLanguage();
+  const learner = useLearner();
+  const { profile, confirmedProfile } = useProgress();
+  const [checked, setChecked] = useState<string>();
+  useProfileRefresh(Boolean(library));
+  const { slices } = confirmedProfile;
+  const saved = slices[libraryMixedKey];
+  const local = profile.slices[libraryMixedKey];
+  const unsettled = local !== saved;
+  const candidate = parseLibraryMixed(saved);
+  const view = libraryMixedView(local) ?? libraryMixedView(saved);
+  const creative = slices[libraryCreativeKey] as CreativePlace | undefined;
+  const resource = !unsettled && candidate && candidate.view !== "catalogue" && !creative?.open ? library : undefined;
+  const browseRevision = library && view && view !== "catalogue" ? confirmedProfile.revision : undefined;
+  const edition = resource && cachedStep<LibraryEdition>(resource);
+  const checking = Boolean(resource && !edition && checked !== resource.sha256);
+  const rememberBrowse = () => {
+    const localSet = learner.read().profile.slices[libraryMixedKey];
+    if (browseRevision !== undefined && localSet) localBrowseDraft.set(learner, localSet);
+    else localBrowseDraft.delete(learner);
+  };
+  const entry = { checking: checking || Boolean(library && unsettled), browseRevision, rememberBrowse, link: undefined };
+
+  useEffect(() => {
+    if (!resource || !checking) return;
+    const controller = new AbortController();
+    const finish = () => { if (!controller.signal.aborted) setChecked(resource.sha256); };
+    void readStep<LibraryEdition>(resource, controller.signal).then(finish, finish);
+    return () => controller.abort();
+  }, [resource, checking]);
+
+  if (edition?.locale !== locale) return entry;
+  const mixed = readLibraryMixed(saved, edition.problems);
+  const ids = new Set(edition.problems.map(({ id }) => id));
+  const place = slices[libraryPlaceKey];
+  if (!mixed || typeof place === "string" && ids.has(place) ||
+      hasTrailPlace(slices[libraryTrailKey] as TrailPlace | null, libraryTrails(locale, ids))) return entry;
+
+  const words = libraryMixedWords(locale);
+  return {
+    ...entry,
+    link: <PageLink to={libraryPath} id={libraryMixedReturnId} className="practice-library-return wb-button" data-variant="secondary" libraryResume>
+      <strong>{words.practiceReturn}</strong>
+      <span>{words.position(mixed.index + 1, mixed.ids.length)} <span aria-hidden="true">→</span></span>
+    </PageLink>,
+  };
+}
+
+export function LibraryLink({ browseRevision, rememberBrowse }: { browseRevision?: number; rememberBrowse: () => void }) {
   const { locale, library } = useLanguage();
   if (!library) return null;
   const copy = libraryWords(locale);
-  return <PageLink to={libraryPath} id="library-link" className="library-link practice-choice" aria-labelledby="library-link-title">
+  return <PageLink to={libraryPath} id="library-link" className="library-link practice-choice"
+    aria-labelledby="library-link-title" libraryBrowseRevision={browseRevision} onFollow={rememberBrowse}>
     <LibraryMark />
     <span><strong id="library-link-title">{copy.title}</strong></span>
     <span aria-hidden="true">→</span>
@@ -180,13 +246,19 @@ function TrailChooser({ trails, active, locale, words, copy, modelCopy, problems
 
 function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: LibraryCopy }) {
   const { locale, problems } = edition;
+  const location = useLocation();
+  const navigate = useNavigate();
+  const learner = useLearner();
+  const { confirmedProfile, status: saveStatus } = useProgress();
+  const browseRevision = location.state?.libraryBrowseRevision;
+  const browsing = typeof browseRevision === "number";
   const modelCopy = libraryModelWords(locale);
-  const [position, setPosition] = useSaved<string | null>("library-v1/place", null);
+  const [position, setPosition] = useSaved<string | null>(libraryPlaceKey, null);
   const [filters, setFilters] = useSaved("library-v1/filters", blankLibraryFilters);
   const [page, setPage] = useSaved("library-v1/page", 0);
-  const [trailPlace, setTrailPlace] = useSaved<TrailPlace | null>("library-v1/trail", null);
+  const [trailPlace, setTrailPlace] = useSaved<TrailPlace | null>(libraryTrailKey, null);
   const [comparisonSource, setComparisonSource] = useSaved<string | null>("library-v1/comparison", null);
-  const [creative, setCreative] = useSaved<CreativePlace>("library-v1/creative", { open: false, activity: "cuts" });
+  const [creative, setCreative] = useSaved<CreativePlace>(libraryCreativeKey, { open: false, activity: "cuts" });
   const [savedLater, setSavedLater] = useSaved<string | null>(libraryLaterKey, null);
   const [savedMixed, setSavedMixed] = useSaved<unknown>(libraryMixedKey, null);
   const [choosingMixed, setChoosingMixed] = useState(false);
@@ -197,8 +269,8 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const pending = useRef<string | null>(null);
   const byId = new Map(problems.map(item => [item.id, item]));
   const words = libraryPathWords(locale);
-  const trails = libraryPaths(locale).filter(trail => trail.steps.length > 0 && trail.steps.every(step => byId.has(step.id)));
-  const inTrails = trails.length > 0 && (trailPlace?.trailId === null || typeof trailPlace?.trailId === "string");
+  const trails = libraryTrails(locale, byId);
+  const inTrails = hasTrailPlace(trailPlace, trails);
   const trail = trails.find(trail => trail.id === trailPlace?.trailId);
   const trailIndex = trail?.steps.findIndex(step => step.id === trailPlace?.stepId) ?? -1;
   const trailStep = trail?.steps[trailIndex];
@@ -214,6 +286,52 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
   const savedPage = Number.isSafeInteger(page) && page >= 0 ? page : 0;
   const shown = Math.min(savedPage, Math.max(0, pages - 1));
   const start = shown * pageSize;
+  const legacyView = Boolean(current || inTrails || creative.open);
+  const confirmedView = libraryMixedView(confirmedProfile.slices[libraryMixedKey]);
+  const settled = saveStatus === "ready" || saveStatus === "stale";
+
+  const finishBrowsing = useCallback(() => {
+    if (!browsing) return;
+    localBrowseDraft.delete(learner);
+    void navigate(location.pathname, {
+      replace: true, state: { ...location.state, libraryBrowseRevision: undefined, libraryBrowseCleared: true },
+    });
+  }, [browsing, learner, location.pathname, location.state, navigate]);
+
+  useEffect(() => {
+    if (!browsing || legacyView || !settled || !confirmedView || confirmedView === "catalogue") return;
+    let here = true;
+    // The intent survives waiting for the edition. Only park the confirmed position that the caller saw.
+    void learner.refresh().then(() => {
+      if (!here) return;
+      const { confirmedProfile: latest, status } = learner.read();
+      if (status !== "ready" && status !== "stale") return;
+      if (latest.revision !== browseRevision && latest.slices[libraryMixedKey] !== localBrowseDraft.get(learner)) return;
+      learner.edit(profile => {
+        if (profile !== latest) return profile;
+        const saved = profile.slices[libraryMixedKey];
+        const series = readLibraryMixed(saved, problems);
+        if (!series || series.view === "catalogue") return profile;
+        return { ...profile, slices: { ...profile.slices, [libraryMixedKey]: { ...series, view: "catalogue" } } };
+      });
+    });
+    return () => { here = false; };
+  }, [browsing, browseRevision, confirmedView, learner, legacyView, problems, settled]);
+
+  useEffect(() => {
+    if (browsing && settled && (legacyView || !confirmedView || confirmedView === "catalogue")) finishBrowsing();
+  }, [browsing, confirmedView, legacyView, finishBrowsing, settled]);
+
+  const resumeTarget = location.state?.libraryResume && !legacyView && mixed && mixed.view !== "catalogue"
+    ? mixedHeadings[mixed.view] : undefined;
+  useEffect(() => {
+    if (!resumeTarget) return;
+    const frame = requestAnimationFrame(() => {
+      const current = document.activeElement;
+      if (current === document.body || current?.id === "library-heading") document.getElementById(resumeTarget)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.key, resumeTarget]);
 
   useLayoutEffect(() => {
     if (!pending.current) return;
@@ -222,7 +340,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace, comparisonSource, creative, savedLater, savedMixed, choosingMixed]);
+  }, [position, shown, trailPlace, comparisonSource, creative, savedLater, savedMixed, choosingMixed, browsing]);
 
   function changeMixed(action: LibraryMixedAction, focus: string) {
     if (editLibraryMixed(savedMixed, problems, action) === undefined) return;
@@ -385,7 +503,7 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
       setTrailPlace({ trailId: id, stepId: null });
     }} open={show} back={backToCatalogue} />;
 
-  if (choosingMixed || mixedView === "overview" || mixedView === "problem") {
+  if (choosingMixed || !browsing && (mixedView === "overview" || mixedView === "problem")) {
     return <LibraryMixedPractice locale={locale} copy={copy} problems={problems} topicMarks={topicMarks} series={mixed} saved={savedMixed}
       choosing={choosingMixed} change={changeMixed} choose={chooseMixed} leave={leaveMixed} cancel={() => {
         pending.current = "library-mixed-change";
@@ -405,8 +523,13 @@ function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; copy: Li
           pending.current = "library-creative-heading";
           setCreative(previous => ({ ...previous, open: true }));
         }}>{libraryCreativeWords(locale).title} <span aria-hidden="true">→</span></Button>
-        <Button id="library-mixed-entry" variant="secondary" onClick={mixed
-          ? () => changeMixed({ kind: "overview" }, "library-mixed-heading") : chooseMixed}>
+        <Button id="library-mixed-entry" variant="secondary" onClick={() => {
+          finishBrowsing();
+          if (mixed) {
+            if (mixed.view === "overview") pending.current = "library-mixed-heading";
+            else changeMixed({ kind: "overview" }, "library-mixed-heading");
+          } else chooseMixed();
+        }}>
           {mixed ? mixedWords.resume : mixedWords.title} <span aria-hidden="true">→</span>
         </Button>
       </div>

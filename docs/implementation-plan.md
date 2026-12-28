@@ -14,7 +14,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W39](implementation-roadmap.md#arithmetic-role-contrasts) reached Pages through [PR 62](https://github.com/javaquasar/math-for-kids/pull/62).** New terminology rounds vary which number is larger. See the [publication record](deployment.md#w39-publication-record) for `d70b982`.
 
-**[W40](implementation-roadmap.md#method-review-after-solving) is in local development.** Learners can read the reasoning after solving M045, M081 or M090 or asking to see the solution. [QA39](quality-assurance.md#method-review-checks) covers these two routes and a return to a saved solution. W41–W43 remain proposals.
+**[W40](implementation-roadmap.md#method-review-after-solving) reached Pages through [PR 63](https://github.com/javaquasar/math-for-kids/pull/63).** The [published version](deployment.md#w40-publication-record) offers step-by-step explanations on M045, M081 and M090 after a correct answer or a requested solution.
+
+**[W41](implementation-roadmap.md#return-to-a-mixed-library-set) is in local development.** Practice offers a way back to the current library set alongside the choice to browse. [QA40](quality-assurance.md#return-to-a-library-set) checks the position, draft and original illustration. W42–W43 remain proposals.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
@@ -28,7 +30,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 [PR 34](https://github.com/javaquasar/math-for-kids/pull/34) published [Story problems](problem-practice.md#d9--story-problems) (D9) to Pages at `4daa116`.
 
-[PR 35](https://github.com/javaquasar/math-for-kids/pull/35) published D10 to Pages at `171a445`. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) offers one optional example inside Mixed practice. The 15 assessed skills and the review policy stay unchanged.
+[PR 35](https://github.com/javaquasar/math-for-kids/pull/35) published D10 to Pages at `171a445`. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) offers one optional example inside Mixed divisibility tests. The 15 assessed skills and the review policy stay unchanged.
 
 [PR 36](https://github.com/javaquasar/math-for-kids/pull/36) published [workbook recovery and layout improvements](quality-assurance.md#d11-and-d12-publication) (D11 and D12) to Pages at `61aa1d9`.
 
@@ -58,11 +60,11 @@ The sequence moves from choosing a test to changing a number, finding all soluti
 
 | Step | Learning goal and interaction | Acceptance check |
 | --- | --- | --- |
-| D6 · Mixed practice | Choose all matching divisors without a named test in advance. Then justify the test for one candidate. | For 4314, select 2, 3 and 6 from six candidates. Require the rule for 12 even though 12 fails. Check the [two steps and recovery](quality-assurance.md#divisibility-practice) together. |
+| D6 · Mixed divisibility tests | Choose all matching divisors without a named test in advance. Then justify the test for one candidate. | For 4314, select 2, 3 and 6 from six candidates. Require the rule for 12 even though 12 fails. Check the [two steps and recovery](quality-assurance.md#divisibility-practice) together. |
 | D7 · Full groups | Find how many objects remain outside full groups. From the original total, find the minimum to remove and the minimum to add separately. | For 50 in groups of six, the answers are 2, 2 and 4. For 48, all three are zero. Verify [minimality and the worked diagram](quality-assurance.md#divisibility-practice). |
 | D8 · All solutions | Find all four-digit numbers in an inclusive range that have a specified last digit and pass two or three tests. Compare the answer with every candidate. | From 1300 through 1460, only 1344 and 1404 end in 4 and divide evenly by both 3 and 4. Accept either order. From 1345 through 1403, require an explicit empty set. Check [endpoints, duplicates and pending entries](quality-assurance.md#divisibility-practice). |
 | D9 · Story problems | Identify the two group sizes, choose the permitted operation and report the minimum change and positive final total separately. | From 50 badges, add 10 to reach 60 or set aside 2 to leave 48, as the story permits. For 48 stickers, select addition and add 0. Check [both layouts and minimality](quality-assurance.md#divisibility-practice). |
-| D10 · Practice after a mistake | When a learner submits a complete but incorrect answer in Mixed practice, explain the error and offer a different number. Let the learner start or skip. | Practise a missed or extra divisor with the same six choices, or compare the intended and chosen tests on a number that passes exactly one. [Verify return and recovery](quality-assurance.md#divisibility-practice) with the original answer intact. |
+| D10 · Practice after a mistake | When a learner submits a complete but incorrect answer in Mixed divisibility tests, explain the error and offer a different number. Let the learner start or skip. | Practise a missed or extra divisor with the same six choices, or compare the intended and chosen tests on a number that passes exactly one. [Verify return and recovery](quality-assurance.md#divisibility-practice) with the original answer intact. |
 
 For each step, review the mathematics in all three editions and test a saved draft, a language switch and a return. D10 keeps [one local follow-up](data-model.md#mixed-practice-draft) only while its checked question and response remain current. Dismissal or return clears it. Keep no mistake history. Any change to assessment or scheduling needs a separate decision. [M5 observations](m5-session-review.md) remain open. [M6 curriculum choices](methodology-plan.md#m6--future-curriculum-options) remain separate from the [W15 library](implementation-roadmap.md#separate-collection-import).
 
@@ -368,5 +370,5 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
-| [After W32](site-development-plan.md) | Review the remaining proposals W41–W43 individually. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
+| [After W32](site-development-plan.md) | Review the remaining proposals W42–W43 individually. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |

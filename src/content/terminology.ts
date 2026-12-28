@@ -89,7 +89,7 @@ const descriptions = {
   },
 } satisfies Record<Locale, Description>;
 
-const mixedLabels: Record<Locale, string> = { en: "Mixed practice", uk: "Різні дії", ru: "Разные действия" };
+const mixedLabels: Record<Locale, string> = { en: "Mixed arithmetic operations", uk: "Різні арифметичні дії", ru: "Разные арифметические действия" };
 
 export function terminologyScopeLabel(scope: "mixed" | keyof typeof operationsGuideCopy["en"]["operations"], locale: Locale) {
   return scope === "mixed" ? mixedLabels[locale] : operationsGuideCopy[locale].operations[scope];

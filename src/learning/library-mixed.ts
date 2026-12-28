@@ -40,7 +40,7 @@ function same<T>(first: readonly T[], second: readonly T[]) {
   return first.length === second.length && first.every((value, index) => value === second[index]);
 }
 
-export function readLibraryMixed(value: unknown, problems: readonly MixedProblem[]): LibraryMixed | undefined {
+export function parseLibraryMixed(value: unknown): LibraryMixed | undefined {
   const raw = record(value);
   const view = libraryMixedView(raw);
   if (!raw || !view || !Array.isArray(raw.topics) || !Array.isArray(raw.ids) || typeof raw.index !== "number") return undefined;
@@ -48,12 +48,16 @@ export function readLibraryMixed(value: unknown, problems: readonly MixedProblem
   if (topics.length < 2 || topics.length > 3 || !same(topics, raw.topics)) return undefined;
   if (raw.ids.length !== topics.length * 2 || new Set(raw.ids).size !== raw.ids.length ||
       !Number.isInteger(raw.index) || raw.index < 0 || raw.index >= raw.ids.length) return undefined;
-  const byId = new Map(problems.map(problem => [problem.id, problem.topic]));
   const ids = raw.ids.filter((id): id is string => typeof id === "string");
-  if (ids.length !== raw.ids.length || ids.some((id, index) => byId.get(id) !== topics[index % topics.length])) {
-    return undefined;
-  }
+  if (ids.length !== raw.ids.length) return undefined;
   return { topics, ids, index: raw.index, view };
+}
+
+export function readLibraryMixed(value: unknown, problems: readonly MixedProblem[]): LibraryMixed | undefined {
+  const series = parseLibraryMixed(value);
+  if (!series) return undefined;
+  const byId = new Map(problems.map(problem => [problem.id, problem.topic]));
+  return series.ids.every((id, index) => byId.get(id) === series.topics[index % series.topics.length]) ? series : undefined;
 }
 
 function newMixed(problems: readonly MixedProblem[], requested: readonly LibraryTopic[], previous?: LibraryMixed) {

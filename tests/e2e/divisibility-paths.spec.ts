@@ -172,7 +172,7 @@ test("D15 an explicit path preserves a partial D10 and both drafts survive langu
   await press(page, "back");
   await expect(page).toHaveURL(/\/practice\/$/);
   const resume = page.locator("#divisibility-link");
-  await expect(resume).toHaveAccessibleDescription(/Mixed practice/);
+  await expect(resume).toHaveAccessibleDescription(/Mixed divisibility tests/);
   const position = page.locator("#dv-saved-position");
   await expect(position).toBeVisible();
   await expect(position).toContainText(/1\s*\/\s*6/);

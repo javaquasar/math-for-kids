@@ -3,9 +3,9 @@ import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
-  ["en", "Mixed practice", "missing", /\b(?:remainders?|factors?|digit sums?|sums? of (?:the )?digits)\b/i],
-  ["uk", "Змішане тренування", "extra", /остач[а-яіїє]*|множник[а-яіїє]*|сум[а-яіїє]* цифр/i],
-  ["ru", "Смешанная тренировка", "rule", /остат(?:ок|к[а-я]*)|множител[а-я]*|сумм[а-я]* цифр/i],
+  ["en", "Mixed divisibility tests", "missing", /\b(?:remainders?|factors?|digit sums?|sums? of (?:the )?digits)\b/i],
+  ["uk", "Різні ознаки подільності", "extra", /остач[а-яіїє]*|множник[а-яіїє]*|сум[а-яіїє]* цифр/i],
+  ["ru", "Разные признаки делимости", "rule", /остат(?:ок|к[а-я]*)|множител[а-я]*|сумм[а-я]* цифр/i],
 ] as const;
 const sixDivisors = [2, 3, 4, 6, 9, 12];
 const offer = (page: Page) => page.locator(".fu-offer");

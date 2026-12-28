@@ -3,9 +3,9 @@ import { chooseActivity } from "./workbook-controls";
 
 const route = "practice/divisibility/";
 const editions = [
-  ["en", "Mixed practice", "Change my choices"],
-  ["uk", "Змішане тренування", "Змінити вибір"],
-  ["ru", "Смешанная тренировка", "Изменить выбор"],
+  ["en", "Mixed divisibility tests", "Change my choices"],
+  ["uk", "Різні ознаки подільності", "Змінити вибір"],
+  ["ru", "Разные признаки делимости", "Изменить выбор"],
 ] as const;
 const divisors = [2, 3, 4, 6, 9, 12];
 const task = (page: Page) => page.locator(".mx-task");

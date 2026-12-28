@@ -8,7 +8,7 @@ import { MotionSettings } from "./ui";
 import { divisibilityPath, workshopPath } from "./divisibility-route";
 import { puzzlesPath } from "./puzzles-route";
 import { terminologyPath } from "./terminology-route";
-import { libraryPath } from "./library-route";
+import { libraryMixedReturnId, libraryPath } from "./library-route";
 import { referenceGuidePaths } from "./reference-index";
 import { referenceGuideCopy } from "./content/reference-guide-copy";
 
@@ -134,27 +134,34 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
       resize.disconnect();
       viewport?.removeEventListener("resize", keepCurrentFocus);
     };
-  }, [location.key]);
+  }, [location.pathname]);
 
   useLayoutEffect(() => {
     const path = normalized(location.pathname);
+    // Settling a Library entry intent only updates the existing route's state.
+    if (path === libraryPath && action === "REPLACE" && location.state?.libraryBrowseCleared === true) return;
     const heading = document.querySelector<HTMLElement>("main h1");
     const saved = action === "POP" && history.current.get(location.key);
     const returning = saved && saved.path === path;
     const trainerReturn = returning && (path === "/practice" || path.startsWith("/learn/")) &&
       (saved.id === "divisibility-link" || saved.id === "dv-workshop-link" || saved.id.startsWith("dv-path-"));
     const practiceReturn = returning && path === "/practice" &&
-      ["puzzles-link", "library-link", "terminology-link"].includes(saved.id);
+      ["puzzles-link", "library-link", libraryMixedReturnId, "terminology-link"].includes(saved.id);
     if (!trainerReturn && location.state?.resume && path.startsWith("/learn/")) {
       const top = location.state.top;
       if (heading) heading.focus({ preventScroll: true });
       if (typeof top === "number") window.scrollTo({ top, behavior: "instant" });
       return;
     }
+    function restoredTarget(id: string) {
+      const target = document.getElementById(id);
+      if (target || id !== libraryMixedReturnId || document.querySelector("[data-library-return-pending]")) return target;
+      return document.getElementById("library-link");
+    }
     if (returning && saved.scope === returnScope()) {
       const rule = document.querySelector<HTMLDetailsElement>(".study-note");
       if (rule instanceof HTMLDetailsElement) rule.open = saved.ruleOpen;
-      const target = document.getElementById(saved.id);
+      const target = restoredTarget(saved.id);
       if (target) {
         window.scrollTo({ top: saved.top, behavior: "instant" });
         if (restoreFocus(target)) return;
@@ -177,13 +184,13 @@ export function WorkbookSession({ children }: { children: ReactNode }) {
           observer.disconnect();
           return;
         }
-        const target = document.getElementById(saved.id);
+        const target = restoredTarget(saved.id);
         if (!target) return;
         window.scrollTo({ top: saved.top, behavior: "instant" });
         restoreFocus(target);
         observer.disconnect();
       });
-      observer.observe(paper, { childList: true, subtree: true });
+      observer.observe(paper, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-library-return-pending"] });
       return () => observer.disconnect();
     }
   }, [location.key, location.pathname, location.state, action]);
@@ -267,12 +274,15 @@ type PageLinkProps = Omit<ComponentProps<typeof Link>, "to" | "state"> & {
   id: string;
   back?: boolean;
   returnFocusId?: string;
+  libraryBrowseRevision?: number;
+  libraryResume?: boolean;
+  onFollow?: () => void;
   fresh?: boolean;
   disclosure?: string;
   workbookPath?: string;
 };
 
-export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, workbookPath, ...props }: PageLinkProps) {
+export function PageLink({ to, back, id, returnFocusId, libraryBrowseRevision, libraryResume, onFollow, fresh, disclosure, workbookPath, ...props }: PageLinkProps) {
   const session = useContext(Session);
   const navigate = useNavigate();
   const location = useLocation();
@@ -290,6 +300,7 @@ export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, workb
       ruleOpen: Boolean(document.querySelector("details.study-note[open]")),
       scope: returnScope(),
     });
+    onFollow?.();
     if (origin === "/progress" && to.startsWith("/progress/skills/")) {
       event.preventDefault();
       void navigate(to + "/", { state: { origin, key: location.key, mapTop: top } });
@@ -297,6 +308,11 @@ export function PageLink({ to, back, id, returnFocusId, fresh, disclosure, workb
   }
   return (
     <Link {...props} id={id} to={to === "/" ? "/" : to + "/"} onClick={follow}
-      replace={back} state={back ? null : { origin, key: location.key, fresh, disclosure, ...(workbookPath && { workbookPath }) }} />
+      replace={back} state={back ? null : {
+        origin, key: location.key, fresh, disclosure,
+        ...(workbookPath && { workbookPath }),
+        ...(libraryBrowseRevision !== undefined && { libraryBrowseRevision }),
+        ...(libraryResume && { libraryResume }),
+      }} />
   );
 }

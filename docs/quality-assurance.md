@@ -45,6 +45,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA37 | [Choose an activity on Practice](#choosing-an-activity-on-practice) with standard or enlarged text. | One activation reaches each destination. Returning restores context. Each search identifies its collection. | W38 offsets, keyboard and touch paths, enlarged text, failed Garden and optional library. |
 | QA38 | [Vary number size in terminology](#varying-number-size-in-terminology) for both question directions. | Each variable role occupies different ranks. An unfinished exercise keeps its original equation. | W39 complete delivery cycles, independent arithmetic and a two-build return. |
 | QA39 | [Read the method after solving](#method-review-checks) on M045, M081 and M090. | A saved or newly visible solution offers the same optional explanations. Reading preserves the original work. | W40 direct and guided routes, language, figures, keyboard return, mixed set and storage checks. |
+| QA40 | [Return to a library set](#return-to-a-library-set) from Practice or browse the catalogue. | The link identifies the activity and position. The chosen problem, drawing, help and draft stay together. | W41 four and six positions, language, explicit exit, separate saved problem, due card and missing library. |
 
 ## Recall across activities
 
@@ -191,6 +192,25 @@ Use the [visual guide contract](information-architecture.md#visual-arithmetic-gu
 | Accessibility | At 320 CSS px and 200% text, inspect long terms, leading zeros and the reconstruction equation. Check keyboard focus, touch targets, text equivalents for visual marks and horizontal overflow. |
 
 Check the return link after a jump to rule 7. A single activation from a Learn visit should restore the original Learn link. Verify that a worked sum for 203 under the test for 3 counts as seen for C12. Testing 203 for 7 alone does not display that sum. Repeat with 11 tested for 4 versus 7. Only the displayed division by 4 should supply the answer to C05-A. Start C04 before opening the division example and check that the displayed remainder rule counts as help. Opening addition alone must leave C04 untouched.
+
+## Return to a library set
+
+Run [W41](information-architecture.md#returning-to-a-library-set) with the [W32 set checks](#mixed-library-set-checks), [W26 choice checks](#saved-library-choice-checks) and [Practice navigation checks](#choosing-an-activity-on-practice). Keep the selected language across labels, focus targets and illustrations.
+
+| Starting state | What to verify |
+| --- | --- |
+| New profile or absent library | No return link. Keep the standard activities available. A build without the optional library has neither a library entry nor an edition request. |
+| Four problems | Use an illustrated problem. Enter a distinctive draft and open a hint. Return through Practice after reload. Match the ID, drawing and accessible description, response and help to the original case. Check the last position as well as an earlier one. |
+| Six problems | Leave the overview open at an interior position. Return in another language. The overview keeps the order and marked position. Open that problem and check its active edition. |
+| Explicit exit | Leave the set for the catalogue, reload and revisit Practice. The shortcut is absent. Resume deliberately from the catalogue. Keep the set order, filters and position. |
+| Competing choices | Save a related problem for later and make a review card due in the same profile. Check the ordinary library and the shortcut separately. The saved choice remains available and Today still prioritizes the due review. |
+| Privacy and recovery | Inspect visible text, accessible names and the address for saved text, clues or solutions. Reject an invalid position. Check that viewing Practice cannot submit an answer, create a grade or change the schedule. |
+| Keyboard and touch | Follow both links and go back. Check the visible focus target, a delayed Garden response and enlarged text at 320 px. Preserve all five primary choices and targets of at least 44 × 44 CSS px. |
+| Slow response | Delay the active library edition on Practice, then choose the catalogue before validation finishes. Fail the request once. Confirm that the set stays intact. Retry and check the catalogue. When saving the catalogue view takes time, move focus to search. A late acknowledgement must preserve focus and scroll position. |
+| Pending position | Delay the first save of a new set and then a move from position 1 to 3. Check both choices. While saving, never offer position 1 and open 3. Once confirmed, show position 3. A request to browse during the save must retain the new position. A conflicting change from another tab must survive. |
+| Return focus | Reload Practice and follow the return link by keyboard. An open problem must bring its heading into focus. On Back, return to the link. If the learner has left the set, return to the main library action instead. |
+
+Observe whether a child finds this choice independently in W43. Automated navigation checks only establish that the choice works.
 
 ## Mixed library set checks
 
@@ -633,7 +653,7 @@ Check the [workbook](problem-practice.md#divisibility-practice) in Ukrainian, Ru
 | D9 response · QA05, QA12 | Check all parts together. Verify addition of 10 to reach 60, setting aside 2 to leave 48 and addition of 0 to keep 48. Require the permitted operation even for zero. Accept padded zeros within three ASCII digits. Try blanks, a sign, four digits, reversed fields, removing everything and adding 22 to reach the valid but excessive total of 72. Allow correction. |
 | D9 explanation · QA02, QA09 | Keep the worked answer hidden in both text and speech until success or reveal. Verify the units, both diagrams and their equations. Check the first candidate list stops at 60 after rejecting 54, and the next two lists start and stop at 48. Compare reveal with success, then retry. Check keyboard, touch and double text at 320 CSS pixels. |
 | D9 recovery · QA04, QA11 | Restore the last tab from each earlier version with the newer keys absent. Leave different partial drafts in two stories. Switch tabs and language, reload, start a new round and swap back. Preserve the selected sizes, operation, both entries and earlier workbook drafts. |
-| D10 offer · QA05, QA12 | Submit a complete but incorrect answer in Mixed practice. Require one reason and a choice to start or skip. Combine errors and verify the priority order (extra, missing, rule). No new offer on blank or incomplete work, success, reveal, reload, another workbook activity or checking an unchanged response again, including after dismissal. |
+| D10 offer · QA05, QA12 | Submit a complete but incorrect answer in Mixed divisibility tests. Require one reason and a choice to start or skip. Combine errors and verify the priority order (extra, missing, rule). No new offer on blank or incomplete work, success, reveal, reload, another workbook activity or checking an unchanged response again, including after dismissal. |
 | D10 arithmetic · QA03, QA05 | On 4314 omit 6 or add 4 in separate checks. Independently divide the new number by all six candidates. Require a match on 6 in the first case and failure on 4 in the second. With the right set, choose the rule for 15 instead of 12. Verify a new number distinct from the original and the feedback example, passing exactly one test. Require two explicit answers. |
 | D10 interaction · QA02, QA09 | Try wrong answers, edit, succeed, reveal separately and return mid-task. Verify rules and equations for each row, no early answer in speech and no further offer within the example. Check focus, keyboard, touch and double text at 320 CSS pixels. Return to the unchanged original choices. |
 | D10 recovery · QA04, QA11 | Restore an older checked draft without creating an offer. Ignore a stale offer from a different question or answer. Reload and change language and tabs with an offer, partial answers and worked rows. Test each [clearing action](data-model.md#mixed-practice-draft), including moving away and back and swapping rounds twice. Check for one optional record at most, intact ordinary drafts including D9 and no mistake history. |
