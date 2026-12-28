@@ -94,10 +94,13 @@ for (const [locale, copy] of Object.entries(editions)) {
       await expect(proof).toContainText(/\S/);
     }
     await configureRound(page, () => topic.selectOption({ value: "19" }));
+    // The dialog restores focus after it disappears.
+    await expect(page.locator("#dv-settings")).toBeFocused();
     if (!(await lesson.isVisible())) await teach.press("Enter");
+    await expect(lesson).toHaveAttribute("data-divisor", "4");
     const members = page.locator(".dv-members button[data-divisor]");
     await expect(members).toHaveCount(2);
-    for (const divisor of ["4", "6"]) {
+    for (const divisor of ["6", "4", "6"]) {
       await members.and(page.locator(`[data-divisor="${divisor}"]`)).press("Enter");
       await expect(lesson).toHaveAttribute("data-divisor", divisor);
       await expect(proof).toBeVisible();
