@@ -1,6 +1,6 @@
 # Library development plan for W45–W50
 
-**Proposed after [W44](library-quality-audit.md)** · The [register](library-audit-register.md) is the baseline. This plan covers the published library. It does not authorize implementation, importing material, publishing a client or collecting observations. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
+**W45 implemented locally following [W44](library-quality-audit.md).** The [register](library-audit-register.md) preserves the audit baseline. W46–W50 remain proposals. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
 
 ## Order of work
 
@@ -31,7 +31,19 @@ Each stage needs an owner decision. The architect records the learning goal and 
 
 **Accept** when the map has 123 distinct IDs, eight topics and no unresolved target or prerequisite cycle. Verify the repaired examples independently in all three languages, including one excluded case and one allowed boundary where applicable. Open both ends of each affected existing link with a draft. Preserve the 15 assessed skills, saved choices, mixed sets and due dates. The initial map is an editorial aid. A new recommendation system needs a separate decision. Use QA43 for the register, QA09 and QA32 for language and protected terms, QA16 for the M043 and M095 trails, QA19 and QA20 for constructions and snapshots, and QA22, QA23, QA25 and QA31 for related and mixed practice.
 
-**First handoff.** For M020 save the current prompt and invalid-list message before opening help in each language. The [existing parser tests](../tests/unit/library-construction.test.ts) already reject a leading zero. Add a check that a learner can see why. Update the question and guidance together, retain the parser and key, then reopen a previously valid draft.
+### W45 implementation
+
+The [map](library-skill-map.md) describes the published tasks and their relationships for editors. The learner still chooses a problem using the existing catalogue, trails or related links. The [seven W44 findings](library-quality-audit.md#priority-corrections) led to 17 prompt edits. [QA44](quality-assurance.md#library-clarification-and-map-checks) records the contrasting examples and expected results.
+
+| Problems | Revised editions | What the learner can now tell |
+| --- | --- | --- |
+| M020 | All three | A ticket must start with a nonzero digit. The list error includes the same rule as the question. |
+| M043 and M060 | All three | A move replaces a single basket and leaves the others untouched. The printer can use only the three named digits. |
+| M095 | English and Ukrainian prompts, Ukrainian preview and all three solutions | The operation adds a number from 0 to 9. The explanation distinguishes the sum from its remainder. |
+| M104 and M107 | Ukrainian and Russian for M104, English for M107 | Add the number of lit lamps in each snapshot. Apply a separate upper bound to each jump size. |
+| M114 | All three prompts and solutions | Give the ruler position when the flags align. |
+
+Existing answers, diagrams, help states and [revision 1 drafts](data-model.md#problem-library-drafts) keep their meaning. In M020 the [parser](../src/math/library-construction.ts) already rejected a leading zero. Its error message now explains that constraint. In M095 the Ukrainian preview can describe the addition without disclosing the protected remainder term. The six [W43 comparisons](return-and-transfer.md#decision-record) remain open.
 
 ## W46
 

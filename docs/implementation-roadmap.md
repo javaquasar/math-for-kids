@@ -241,11 +241,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 **W44 · Documentation review.** The [audit](library-quality-audit.md) and [register](library-audit-register.md) cover M001–M123 in Ukrainian, Russian and English against the W43 baseline. See [QA43](quality-assurance.md#library-audit-checks). Keep the findings separate from the open two-visit comparisons.
 
-The [next six proposals](library-quality-plan.md) stay within the existing milestones. Each needs its own implementation decision.
+The [library plan](library-quality-plan.md) stays within the existing milestones. W45 has a local implementation. W46–W50 remain proposals.
 
 | Item | Proposed result | Acceptance evidence |
 | --- | --- | --- |
-| [W45](library-quality-plan.md#w45) | Clarify the disputed constraints and map what each problem practises. | Counterexamples resolved in all affected editions and one reviewed mapping per ID. |
+| [W45](library-quality-plan.md#w45) | Clarify seven problems and record the [mathematical action for every ID](library-skill-map.md). | [QA44](quality-assurance.md#library-clarification-and-map-checks) checks counterexamples, all three editions, earlier drafts and the six trails and five pairs. |
 | [W46](library-quality-plan.md#w46) | Help a learner check a plausible mistake with a small first clue. | Worked contrasts, safe feedback and separate solution disclosure. |
 | [W47](library-quality-plan.md#w47) | Select visual models that let a learner try a mathematical move. | Independent state checks, equivalent descriptions and a usable original figure. |
 | [W48](library-quality-plan.md#w48) | Verify real mobile and assistive use. | Device and access records, reproducible issues and targeted retests. |

@@ -49,6 +49,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA41 | [Compare library delivery](#library-delivery-checks) and confirm a draft with three sizes of history. | A learner can open an illustrated task, save and reopen the same work. Unrelated pages avoid any deferred library code. | W42 paired cold visits, save and reopen distributions, failure, retry and focus evidence. |
 | QA42 | [Prepare two visits](#two-visit-comparison-checks) for one question in the chosen language. | Each offline pair is private and printable. Real returns, help and unfamiliar reasoning remain separate. | W43 local checks and a separate human decision record for each protocol. |
 | QA43 | [Review each library problem](#library-audit-checks) in all three languages. | A reader can reproduce the intended answer and identify unclear rules, unhelpful clues or visual discrepancies by ID and edition. | W44 register, independent reasoning, rendering checks and prioritized follow-up. |
+| QA44 | [Revisit the seven W45 conditions and check the skill map](#library-clarification-and-map-checks). | The learner can identify the allowed responses before help. Existing drafts and illustrated cases retain their meaning. | Counterexamples in three languages, saved-work checks and complete map reconciliation. |
 
 ## Recall across activities
 
@@ -1086,6 +1087,24 @@ Automated results describe the packaged client on the tested revision. Record th
 For [W44](library-quality-audit.md), pin the published content revision and reconcile the [register](library-audit-register.md) against the full ID set. Record one intended answer, a computation or proof and an editorial decision for each ID. Compare the question, hint, solution and any figure description separately in Ukrainian, Russian and English. Include the required originals when a model is present. Reconcile 7 Fix, 26 Improve and 90 OK decisions with 123 IDs. Distinguish the 369 base presentations, their 111 illustrated presentations and 18 additional editions of six related examples. State which were exercised in a browser and which received editorial or arithmetic review. Record any physical device checks separately.
 
 For each disputed reading, record a witness, the affected languages and the smallest correction. Check a matching control, feedback message or diagram wherever it relies on the same condition. Distinguish a wrong key from an underspecified question, an early reveal and a proposed teaching experiment. Assign the finding a [follow-up and verification method](library-quality-plan.md). A complete review can leave open defects. Keep the candidate revision, browser coverage, device gaps and unanswered learner questions visible.
+
+## Library clarification and map checks
+
+For [W45](library-quality-plan.md#w45) use the [W44 audit](library-quality-audit.md#priority-corrections) as the before state. Exercise the seven IDs in Ukrainian, Russian and English. Start with help closed. Check the exact ID search result and accessible preview, then the full question. Keep the final answer out of early feedback. Where the final control accepts only a number, verify a competing interpretation by independent arithmetic and inspect the rule in the question. A rejected number alone cannot verify the wording.
+
+| ID | Distinguishing check |
+| --- | --- |
+| M020 | Enter 066 in the list. Both the question and error now mention the first digit. Try 660, a repeated 666 and the full set in [QA19](#library-construction-checks). Preserve a different draft total. |
+| M043 | Replace one basket with two unequal, nonempty parts. The other baskets keep their contents. At 25 singletons no move is possible. Check that the input asks for a player number. After 22 moves, player 3 is next. |
+| M060 | 997641 has digit sum 36 but uses unavailable digits. Check that 777411 meets every rule and that a fourth 7 would fail divisibility. |
+| M095 | For a sum of 48, 483 appends a digit. Arithmetic addition gives 49 or 56. Confirm the largest addend is 8. The explanation uses the remainder of the sum even when the sum itself is unknown. |
+| M104 | Start with the visible grid. Total the seven counts 4, 2, 4, 2, 4, 2 and 4. Seven pictures give a sum of 22. Check each state and the original under [QA20](#snapshot-and-tray-checks). |
+| M107 | Enumerate 3 × 4 × 3 allowed triples. Four reach 10. Include two jumps of 4 and two of 1 with no jump of 2. Reordering those jumps leaves a single selection. |
+| M114 | Compare 0 → 6 with 0 → 2 → 1 → 6. Travel differs, but the ruler position is 6 in both. The description and drawing leave that position unknown. |
+
+Open M043 and M095 through the cuts and remainders trails as well as by ID. Start a draft on the preceding build and reopen it in the candidate. Exercise editing, reload, help, a language switch, correct submission and a saved solution. Include the M020 construction and an M104 trial. Check word exposure by phase under [QA32](#recall-across-activities). Keep trail, mixed position, saved choice, local answers and assessed history independent.
+
+Reconcile the [editorial map](library-skill-map.md) with all 123 unique IDs in eight topics. Verify levels, answer types, actual supports, six ordered trails and five pairs against the published definitions. Check each link for a target and a mathematical reason. Reject circular prerequisites. A reversible contrast is legitimate. Open both members of the affected relationships with separate drafts. The map stays outside the learner package and creates no additional assessed skills.
 
 ## Two-visit comparison checks
 
