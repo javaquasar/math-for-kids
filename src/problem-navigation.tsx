@@ -63,7 +63,7 @@ export function useGardenFocus(ready = true, targetOnly = false) {
       if (heading) document.title = heading.innerText + " · " + t("Math for Kids");
       // PageLink already restored its own origin before this Garden callback ran.
       if (document.activeElement?.closest(
-        "header, #divisibility-link, #dv-workshop-link, #puzzles-link, #library-link, #terminology-link, [id^='dv-path-']",
+        "header, #divisibility-link, #dv-workshop-link, #puzzles-link, #library-link, #library-mixed-return, #terminology-link, [id^='dv-path-']",
       )) return;
       const element = target ? document.getElementById(target) : null;
       if (targetOnly && (!element || (document.activeElement !== heading && document.activeElement !== document.body))) return;

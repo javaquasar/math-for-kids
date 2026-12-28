@@ -8,7 +8,7 @@ export const navigationLabels = {
   stories: ["Story problems", "Сюжетні задачі", "Сюжетные задачи"],
   solutions: ["All solutions", "Усі розв’язки", "Все решения"],
   groups: ["Full groups", "Повні групи", "Полные группы"],
-  mixed: ["Mixed practice", "Змішане тренування", "Смешанная тренировка"],
+  mixed: ["Mixed divisibility tests", "Різні ознаки подільності", "Разные признаки делимости"],
   reason: ["Reasoning", "Міркуй", "Рассуждай"],
   practice: ["Practice", "Тренування", "Тренировка"],
   combine: ["Combine tests", "Поєднай ознаки", "Объедини признаки"],

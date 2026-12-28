@@ -192,7 +192,7 @@ Use the stable lesson ID (`digits`, `arrays` or `sharing`) across languages. Sto
 
 Store each exercise under `divisibility-path-v1/work/<activity>`. Use `practice` for the D1 all-digits question on 3 (level 1, seed 1, generator 3) and `mixed` for D6 and its optional D10. Arrays uses `combine` and `build`. Sharing uses `groups` and `stories`. Each holds one exercise except `stories`, which keeps both directions.
 
-Read the regular activity and position from saved work, including [earlier versions](#workbook-versions). Neither opening a path nor leaving it changes the regular workbook view, settings, current or previous round, or [Mixed practice follow-up](#mixed-practice-draft). Apply the same dismissal rules to the path's own follow-up. Neither copy can dismiss the other. Keep these records outside attempts, review, awards and word histories.
+Read the regular activity and position from saved work, including [earlier versions](#workbook-versions). Neither opening a path nor leaving it changes the regular workbook view, settings, current or previous round, or [mixed divisibility follow-up](#mixed-practice-draft). Apply the same dismissal rules to the path's own follow-up. Neither copy can dismiss the other. Keep these records outside attempts, review, awards and word histories.
 
 ## Workshop drafts
 
@@ -246,6 +246,12 @@ If an older client left a catalogue problem, path or creative activity open alon
 Store a complete replacement in one action. A draft choice of topics lasts only while choosing. Cancel leaves the previous set intact. Invalid data cannot select a problem or block the catalogue. Recover through an explicit new selection. Reading, changing language and retrying a failed save must never rotate a set.
 
 Opening an item reads the existing `library-v1/case/<id>` draft. Only ordinary problem actions edit that draft. Keep translated text, answers, diagrams, marks and completion counters out of the set record. Navigation never clears another library activity or changes the review queue.
+
+**Return from Practice.** [W41](information-architecture.md#returning-to-a-library-set) reads the confirmed W32 position. Use `index + 1` and `ids.length` for the displayed numbers. The destination uses `ids[index]` or the marked overview according to the saved view. An explicit `catalogue` view retains the set but suppresses this shortcut. Existing case, path and creative screens keep their precedence.
+
+If the local set differs from the confirmed one, wait for the pending change before displaying a position. A learner can still choose the catalogue during this wait. Apply the catalogue exit to the same set after the local save succeeds. If another tab has replaced the record, preserve its new position. A fresh action can use the newly confirmed record.
+
+Do not infer completion from the last position, a previous solution or the number of drafts. The same problem can appear in another set or have a solution from a catalogue visit. W32 stores no completion flag. The link needs no visit log, completion counter, grade or extra profile key. Never copy a response, clue, search term or solution into the link.
 
 ### Related problem navigation
 
@@ -325,7 +331,7 @@ On reapply, read the current record again. Require the same editable question, e
 
 Keep at most one optional `followUp` in the existing `divisibility-mixed-v1` workbook. Bind it to the current checked question and draft. Store only the source ID, reason and extra exercise state (offered or active, selected divisors or yes/no answers, checked and worked flags). Derive the new example from the source and reason. Keep the original answer in its ordinary draft. Store no additional copy, timestamp, error log or counter.
 
-Restore an existing offer or active exercise across reloads, language changes and workbook tab changes. Ignore a follow-up that no longer matches the source. Never infer an offer from a saved verdict, including one from before D10. Clear the follow-up on skip, return, editing or revealing the original, resetting it, moving to another Mixed practice question, starting a round or swapping rounds. Keep the ordinary drafts under their existing rules. The [exercise](problem-practice.md#d10--practice-after-a-mistake) creates no pending submission or committed attempt.
+Restore an existing offer or active exercise across reloads, language changes and workbook tab changes. Ignore a follow-up that no longer matches the source. Never infer an offer from a saved verdict, including one from before D10. Clear the follow-up on skip, return, editing or revealing the original, resetting it, moving to another mixed divisibility question, starting a round or swapping rounds. Keep the ordinary drafts under their existing rules. The [exercise](problem-practice.md#d10--practice-after-a-mistake) creates no pending submission or committed attempt.
 
 ## Practice edition upgrade
 

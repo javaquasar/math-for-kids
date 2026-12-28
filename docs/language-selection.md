@@ -142,7 +142,7 @@ sequenceDiagram
 
 A model slider that sets the number of plates is part of the mathematical scene. A field asking for the number left over is an answer draft. Keep the slider value and restore the target language's field. A first visit starts blank with help closed. A saved choice resolves by option ID, never by its position on screen.
 
-In the unscored [divisibility workbook](problem-practice.md#divisibility-practice), switching languages preserves the tab, position and mathematical work, including saved rounds, selected digit sets and the order of tile copies. In **Reasoning**, restore the same case, numeric input and corresponding choices. In **Mixed practice**, keep the number, options, selected divisors, current step and chosen rule. In **Full groups**, restore each entry to its own field, preserving the distinction between an empty field and zero.
+In the unscored [divisibility workbook](problem-practice.md#divisibility-practice), switching languages preserves the tab, position and mathematical work, including saved rounds, selected digit sets and the order of tile copies. In **Reasoning**, restore the same case, numeric input and corresponding choices. In **Mixed divisibility tests**, keep the number, options, selected divisors, current step and chosen rule. In **Full groups**, restore each entry to its own field, preserving the distinction between an empty field and zero.
 
 Switching languages during [practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) keeps the offer or active example, number, selections, yes/no answers and feedback stage. Localize the reason, actions, rules and spoken descriptions together. Returning restores the same original choices in the selected language.
 

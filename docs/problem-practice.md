@@ -8,7 +8,7 @@ A learner can choose a problem, inspect every picture, try an idea and return fr
 
 Open **Divisibility tests** from Practice or any of the three lessons. The workbook at `/practice/divisibility/` offers [16 divisors and eight groups](../src/content/divisibility.ts). For a group, every test must pass. For example, 12 is the first positive number divisible by both 4 and 6.
 
-**Practice** is the default activity, with five exercises and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed practice](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last activity.
+**Practice** is the default activity, with five exercises and optional rule explanations. **Combine tests**, **Build a number**, [Reasoning](#d5--reasoning), [Mixed divisibility tests](#d6--mixed-practice), [Full groups](#d7--full-groups), [All solutions](#d8--all-solutions) and [Story problems](#d9--story-problems) share this route. The workbook remembers the last activity.
 
 | Goal | What to check |
 | --- | --- |
@@ -142,7 +142,7 @@ In the four choice activities, making a selection reveals the reasons without ma
 
 ### D6 · Mixed practice
 
-Each seeded round has six questions. The first two use four digits, the next two five digits and the last two six digits.
+In the [W41 preview](information-architecture.md#returning-to-a-library-set), choose **Mixed divisibility tests** in the workbook. Each seeded round has six questions. The first two use four digits, the next two five digits and the last two six digits.
 
 1. Choose all matching divisors from six candidates. Between one and five will match. No test is selected in advance.
 2. After selecting at least one divisor, move to the explanation step without a verdict. The workbook now names one candidate and offers three rules. Choose the rule that works for that divisor in general, whether or not the current number passes.
@@ -210,7 +210,7 @@ Keep a reveal distinct from a correct response. Allow retry, a new round and a r
 
 ### D10 · Practice after a mistake
 
-In Mixed practice only, offer one optional example when a learner checks a complete but incorrect answer. Explain why it might help and let the learner start or skip. Require both a nonempty divisor selection and a rule choice. Blank or incomplete work, a correct answer, reveal, reload and repeated checks of the unchanged answer create no offer.
+In Mixed divisibility tests only, offer one optional example when a learner checks a complete but incorrect answer. Explain why it might help and let the learner start or skip. Require both a nonempty divisor selection and a rule choice. Blank or incomplete work, a correct answer, reveal, reload and repeated checks of the unchanged answer create no offer.
 
 Use the first applicable row below. Choose a number different from the original and from any worked example in the feedback.
 
@@ -224,7 +224,7 @@ Allow checking and correction. Show the rule and calculation for each test after
 
 After success or reveal on the two-test comparison, put the learner’s prediction and the result together for each divisor. Mark skipped answers separately from No. Explain what the tests share and which step distinguishes them. For 9756, both the test for 12 and the test for 15 require divisibility by 3. The digits add to 27, so both pass that step. The ending 56 passes the test for 4, but the final 6 fails the test for 5. Thus 9756 works for 12 only.
 
-The [saved offer or example](data-model.md#mixed-practice-draft) survives a language change, tab change or reload. Skip or return to dismiss it. Changing the original response, revealing or resetting it, moving to another Mixed practice question or changing rounds also ends the extra practice.
+The [saved offer or example](data-model.md#mixed-practice-draft) survives a language change, tab change or reload. Skip or return to dismiss it. Changing the original response, revealing or resetting it, moving to another mixed divisibility question or changing rounds also ends the extra practice.
 
 ### Divisibility workshop
 
@@ -274,6 +274,8 @@ flowchart TD
 **How the set is built.** Use the full library, even when the current search has no matches. Keep topics in library order. Within each topic, start with the lowest level and use the problem ID to break ties. Take one problem per topic, then repeat the same topic order with the next problem in each list. The pool includes solved problems. When a solution is already visible, the child can reread it or retry that problem.
 
 **Another set.** For the same topics, continue after the last problem used in each topic, wrapping at the end. Exclude both problems just used in each topic. An immediate replacement needs at least four distinct problems in every selected topic. Preserve the current set if a replacement is unavailable. Changing the topic selection takes effect only when the learner starts the new set.
+
+**Two choices on Practice.** With an active mixed set, [return to the set](information-architecture.md#returning-to-a-library-set) to pick up the open problem or its overview. Choose the main library entry to browse the catalogue instead. For example, a learner who stopped at the fourth problem of four may want to inspect the drawing again. Keep that position available until the learner leaves the set or chooses another one. Neither action removes a problem saved for later.
 
 **After a break.** Reopen a saved problem at its current position. If the learner returned to the catalogue, resume from the overview. The [saved position](data-model.md#mixed-library-position) and existing problem drafts follow the same problems in the selected language. The original drawing and explanations remain attached to their problem. See [QA31](quality-assurance.md#mixed-library-set-checks).
 

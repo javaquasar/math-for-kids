@@ -223,7 +223,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Method review after solving
 
-**W40 · Local development.** [Revisit the method](problem-practice.md#reviewing-a-method-after-solving) after a correct check or an explicit reveal. A learner who solves M045 straight away should still be able to follow the carry argument. Offer the same control on M081 and M090. Keep predictions for unfinished problems and preserve the original solution and both related examples. [QA39](quality-assurance.md#method-review-checks) extends QA17 and QA28–QA31 for [A4](site-audit.md#a4--help-and-transfer-have-uneven-coverage). W41–W43 remain in the [development plan](site-development-plan.md).
+**W40 · [Published](deployment.md#w40-publication-record).** [Revisit the method](problem-practice.md#reviewing-a-method-after-solving) after a correct check or an explicit reveal. A learner who solves M045 straight away should still be able to follow the carry argument. Offer the same control on M081 and M090. Keep predictions for unfinished problems and preserve the original solution and both related examples. [QA39](quality-assurance.md#method-review-checks) extends QA17 and QA28–QA31 for [A4](site-audit.md#a4--help-and-transfer-have-uneven-coverage).
+
+### Return to a mixed library set
+
+**W41 · Local development.** [Practice](information-architecture.md#returning-to-a-library-set) offers one secondary link to the current mixed-topic set. Read the [W32 position](data-model.md#mixed-library-position) and preserve the choice to browse the catalogue. Keep the [W26 saved problem](problem-practice.md#a-problem-for-next-time) and scheduled review independent. [QA40](quality-assurance.md#return-to-a-library-set) covers the return paths identified in [A7](site-audit.md#a7--resuming-optional-work-is-a-separate-task). W42–W43 remain in the [development plan](site-development-plan.md).
 
 ## Handoff record
 

@@ -1,7 +1,7 @@
 import { DivisibilityLink, DivisibilityPracticeLink } from "./divisibility-entry";
 import { PuzzlesLink } from "./puzzles-page";
 import { TerminologyLink } from "./terminology-link";
-import { LibraryLink } from "./library-page";
+import { LibraryLink, useLibraryReturn } from "./library-page";
 import { useLayoutEffect } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSummary } from "./content/problem-schema";
 import { findProblems, selectChallenge, type ProblemFilters } from "./learning/problems";
@@ -223,6 +223,7 @@ function Screen({ catalogue, path }: { catalogue: ProblemCatalogue; path: string
 
 function Practice() {
   const { t } = useLanguage();
+  const libraryReturn = useLibraryReturn();
   useGardenFocus();
 
   function jumpToSearch() {
@@ -233,9 +234,10 @@ function Practice() {
 
   return <>
     <ListHeader title={t("gardenPractice")} practice />
-    <nav id="practice-goals" aria-labelledby="practice-goals-heading">
+    <nav id="practice-goals" aria-labelledby="practice-goals-heading"
+      data-library-return-pending={libraryReturn.checking || undefined}>
       <h2 id="practice-goals-heading">{t("practiceGoals")}</h2>
-      <LibraryLink />
+      <LibraryLink browseRevision={libraryReturn.browseRevision} rememberBrowse={libraryReturn.rememberBrowse} />
       <PuzzlesLink />
       <TerminologyLink compact />
       <DivisibilityPracticeLink />
@@ -246,6 +248,7 @@ function Practice() {
         <span aria-hidden="true">↓</span>
       </Button>
     </nav>
+    {libraryReturn.link}
     <DivisibilityLink pathsOnly />
   </>;
 }

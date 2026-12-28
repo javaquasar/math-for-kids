@@ -20,10 +20,10 @@ W13 adds [My progress](progress-and-motivation.md#my-progress) to the [shared de
 | [C01](https://javaquasar.github.io/math-for-kids/review/C01/) through [C15](https://javaquasar.github.io/math-for-kids/review/C15/) | A picture, manual working on C05, C10 and C12, an explicit check, optional help and a second case when available | Review |
 | [C04](https://javaquasar.github.io/math-for-kids/review/C04/) | Checkable cases with a clue, replay and a return to the caller | Review |
 | [R2](https://javaquasar.github.io/math-for-kids/reference/rule/R2/) | The remainder rule with study S | Sharing |
-| Practice · `/practice` | Open the problem library when installed, math puzzles, arithmetic terminology or divisibility practice. Filter Garden problems by topic, set and pictures. | Today |
+| Practice · `/practice` | Open the problem library when installed, math puzzles, arithmetic terminology or divisibility practice. [Return to a mixed library set](#returning-to-a-library-set) when one is active. Filter Garden problems by topic, set and pictures. | Today |
 | [Problem library](problem-practice.md#problem-library) · `/practice/library/` | Search the optional catalogue by number or wording. Filter by topic, level and illustrations. Open one problem, check an answer and compare the reasoning. Choose a [mixed set](problem-practice.md#mixed-library-sets), revisit [one saved problem](problem-practice.md#a-problem-for-next-time) or explore [three creative investigations](problem-practice.md#creative-mathematics). Each option is independent of the catalogue filters. | Return to filtered results or to Practice. Restore the current case on reload. |
 | [Math puzzles](problem-practice.md#math-puzzles) · `/practice/puzzles/` | Choose a topic and puzzle, try an answer, ask for a hint or inspect a worked solution. Restore saved work on reload. | Return to Practice. Restore the launch link when returning to the same catalogue visit. |
-| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed practice. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
+| [Divisibility tests](problem-practice.md#divisibility-practice) · `/practice/divisibility/` | Start in Practice or resume the last activity. Open the [activity picker](problem-practice.md#choosing-an-activity-and-returning) to see all eight choices. **To the task** bypasses settings. [Practice after a mistake](problem-practice.md#d10--practice-after-a-mistake) stays within Mixed divisibility tests. | Restore the invoking link in Practice or Digits, with the heading as a fallback. |
 | Garden club · `/collections/garden-club` | All three entries in authored order, including entries outside the query | Practice |
 | `/problems/P01`, `/problems/P02`, `/problems/P03` | One problem and its required context. Restore a compatible local draft. | Practice |
 | Challenges · `/challenges` | Continue an explanation or exact-fit task, or find related practice | Practice |
@@ -209,6 +209,35 @@ flowchart TD
 
 When a child returns from the compact site menu, focus the visible Menu button if the original link is now hidden. Escape closes an open menu and returns focus to its button. Returning from an activity keeps the menu closed. See [QA37](quality-assurance.md#choosing-an-activity-on-practice) for the navigation checks and measurements.
 
+### Returning to a library set
+
+The [audit](site-audit.md#a7--resuming-optional-work-is-a-separate-task) found the same English label on three activities. Use the activity names below in English and the matching local words in the other editions. Show only the selected language.
+
+| Activity | What varies |
+| --- | --- |
+| [Mixed-topic library set](problem-practice.md#mixed-library-sets) | Two or three topics selected by the learner |
+| [Mixed divisibility tests](problem-practice.md#d6--mixed-practice) | The divisors and the rule to explain |
+| [Mixed arithmetic operations](#arithmetic-terminology) | The operation and which part of the expression to name or select |
+
+[W41](implementation-roadmap.md#return-to-a-mixed-library-set) keeps the five [Practice choices](#practice-choices) in place. A child who was working on a mixed-topic set can take one extra link straight back to their place. Keep the catalogue accessible. The wording identifies the library and gives the position in the set. For example, “Library · mixed topics” and “Problem 3 of 4” identify a location. The position gives no score and makes no claim about how many problems the learner has solved.
+
+```mermaid
+flowchart TD
+    P[Practice] --> B[Browse the library]
+    P -->|Active library set| R[Return to the set]
+    R -->|Problem was open| Q[Same problem and draft]
+    R -->|Overview was open| O[Overview with marked position]
+    Q --> O
+    O -->|Leave the set| C[Catalogue]
+    C -->|Choose to resume| O
+    B --> C
+    C -->|If saved separately| L[Problem chosen for later]
+```
+
+On the way into an open problem, move keyboard focus to its heading. When returning to Practice, restore the control that opened the library. If the set is no longer active, use the library entry. If the library is absent, use the Practice heading. A delayed response must respect any focus movement the learner has already made.
+
+Someone who left the set for the catalogue can still resume it from there. Keep the separate [problem saved for later](problem-practice.md#a-problem-for-next-time) in the library. A due card retains its usual place on Today and Review. See [QA40](quality-assurance.md#return-to-a-library-set) for return and privacy checks.
+
 ## Return and recovery
 
 [First visit and return](language-selection.md#first-visit-and-return) applies to both home and direct links. Hold the requested destination through initial language confirmation. The header and Settings open the same chooser. On cancellation return focus to the opener. During a [language change](language-selection.md#switch-and-return), preserve the caller behind a reference entry. If the destination cannot be opened, offer a safe way back before leaving the current view.
@@ -299,7 +328,7 @@ A learner can change the total or the number of tiles in each row independently.
 
 Open `/practice/terminology/` from Practice or the [operations guide](#visual-arithmetic-guides). Choose one operation or a mix. Division includes exact sharing and sharing with leftovers. The table above gives 16 positions across five kinds of example. Each position can be practised in both directions.
 
-The two question types alternate. Addition, subtraction and multiplication each take six questions, so a learner sees both directions for every position in one round. Division takes seven questions. Play again to reverse the direction for each position. Mixed practice visits all four operations in short rounds of six. Replaying changes the numbers.
+The two question types alternate. Addition, subtraction and multiplication each take six questions, so a learner sees both directions for every position in one round. Division takes seven questions. Play again to reverse the direction for each position. The mixed arithmetic round visits all four operations in short rounds of six. Replaying changes the numbers.
 
 | Direction | Example | What the learner does |
 | --- | --- | --- |

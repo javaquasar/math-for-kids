@@ -79,7 +79,7 @@ Run from a clean checkout with a frozen dependency install. The same documented 
 
 Apply all applicable gates cumulatively. A W01 shell does not need unpublished lessons. Before W10 publish only explicitly reviewed editions. Never treat a missing required file in a published edition as an optional language. At W14 require the full [quality plan](quality-assurance.md#pilot-review) before pilot sign-off. Publication of a development build alone cannot certify educational readiness.
 
-For D11, open the packaged workbook directly under the project prefix. In Mixed practice, check an incorrect but complete synthetic response to 4314. Start the optional exercise, wait for save confirmation, reload and return to the original choices. Keep minimal failure diagnostics from synthetic checks outside the public directory.
+For D11, open the packaged workbook directly under the project prefix. In Mixed divisibility tests, check an incorrect but complete synthetic response to 4314. Start the optional exercise, wait for save confirmation, reload and return to the original choices. Keep minimal failure diagnostics from synthetic checks outside the public directory.
 
 Build once per tested revision. Stage the complete client, including route entries, required chunks, fonts, locale bundles, reviewed content, illustrations, a recovery page and a revision marker carrying the commit SHA. Inspect the final file list before upload. Exclude source documents, design studies, extracted collections, repository configuration, test artifacts, learner records, local databases, secrets and environment files. Use synthetic data for test evidence. Keep reports outside the public directory.
 
@@ -155,6 +155,17 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W40 publication record
+
+[PR 63](https://github.com/javaquasar/math-for-kids/pull/63) published [method review after solving](problem-practice.md#reviewing-a-method-after-solving) on 28 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52289023705) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52291227257) each passed 2,853 Vitest and 804 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `86ee3acd0081265d34c63729115142bfc6b5fc67` |
+| Verified main client | 1,092 files, SHA-256 `20ee327fe356f75cb3bdd53beb32d039d6d9439641aff09c858f5b37765c25bf` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52291227257/job/161721920796) | Deployment completed at 12:19:12 UTC. The hosted check with the library passed in 22.6 seconds. |
+| Independent visit | The same revision was served before and after the visit. All 13 sampled routes returned 200. The 24 browser checks included M045, M081 and M090 in each language at 320 px with double text. Reading the steps preserved the saved work. |
+
 ## W39 publication record
 
 [PR 62](https://github.com/javaquasar/math-for-kids/pull/62) published [arithmetic role contrasts](information-architecture.md#same-numbers-different-roles) on 28 December 2026. Both the [PR run](https://github.com/javaquasar/math-for-kids/actions/runs/52274332516) and the [main run](https://github.com/javaquasar/math-for-kids/actions/runs/52276396504) passed 2,852 Vitest and 798 Chromium tests.
@@ -199,7 +210,7 @@ After deployment, check the URL reported by Pages with a fresh browser profile. 
 
 1. Open the root and confirm the application starts, styles and scripts load and no deployment path is doubled.
 2. Open and refresh the Sharing step, R2 and C04 directly. In the Sharing lab add one orange, confirm the equation for 15 and reset to 14. Turn the 18-tile array and reset it. Change 132 to 142, verify the number makes 47 groups of three and reset it. Open C05, C10, C12 and C15 and check that each prompt loads a diagram and empty controls. Confirm C05 opens with 11 loose oranges and no completed equation. Confirm English on first entry and open the 15 reference items. On C06 switch to Ukrainian, Russian and back to English, checking the empty field each time. Verify a real required picture decodes and an absent resource returns 404. Do not submit a learner answer.
-3. Open `/practice/divisibility/` directly under the project prefix in a disposable profile. In Mixed practice select only 2 for 4314 and the rule for 12. Check the synthetic response and start the optional exercise. Wait for save confirmation, reload and return to 4314. Verify the [ungraded workbook](quality-assurance.md#workbook-recovery-and-layout) shows the original feedback. Verify the served SHA independently.
+3. Open `/practice/divisibility/` directly under the project prefix in a disposable profile. In Mixed divisibility tests select only 2 for 4314 and the rule for 12. Check the synthetic response and start the optional exercise. Wait for save confirmation, reload and return to 4314. Verify the [ungraded workbook](quality-assurance.md#workbook-recovery-and-layout) shows the original feedback. Verify the served SHA independently.
 4. For a [Math puzzles](problem-practice.md#math-puzzles) release, also open `/practice/puzzles/` under the project prefix. Launch from Practice in a fresh profile, check each topic, save a partial answer, switch language and reload. Complete the puzzle and return to Practice. Record the served revision and any asset or page errors.
 5. Record run URL, event, SHA, artifact digest, environment, site URL, actual served SHA, smoke results and time. Retain the last verified revision separately from the last attempted deployment. A passing build alone does not complete this record.
 

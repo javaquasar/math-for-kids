@@ -13,6 +13,17 @@
   background: #f7faf6;
 }
 
+.garden .practice-library-return {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin-block: -.65rem 1rem;
+  text-decoration: none;
+}
+
+.garden .practice-library-return:hover strong { text-decoration: underline; }
+
 #practice-goals-heading {
   grid-column: 1 / -1;
   margin: 0 0 .1rem;
@@ -124,6 +135,8 @@
 }
 
 @container (max-width: 32rem) {
+  .practice-library-return [aria-hidden="true"] { display: none; }
+
   #practice-goals {
     grid-template-columns: minmax(0, 1fr);
     gap: .42rem;
