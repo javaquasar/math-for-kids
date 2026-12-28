@@ -48,6 +48,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA40 | [Return to a library set](#return-to-a-library-set) from Practice or browse the catalogue. | The link identifies the activity and position. The chosen problem, drawing, help and draft stay together. | W41 four and six positions, language, explicit exit, separate saved problem, due card and missing library. |
 | QA41 | [Compare library delivery](#library-delivery-checks) and confirm a draft with three sizes of history. | A learner can open an illustrated task, save and reopen the same work. Unrelated pages avoid any deferred library code. | W42 paired cold visits, save and reopen distributions, failure, retry and focus evidence. |
 | QA42 | [Prepare two visits](#two-visit-comparison-checks) for one question in the chosen language. | Each offline pair is private and printable. Real returns, help and unfamiliar reasoning remain separate. | W43 local checks and a separate human decision record for each protocol. |
+| QA43 | [Review each library problem](#library-audit-checks) in all three languages. | A reader can reproduce the intended answer and identify unclear rules, unhelpful clues or visual discrepancies by ID and edition. | W44 register, independent reasoning, rendering checks and prioritized follow-up. |
 
 ## Recall across activities
 
@@ -1079,6 +1080,12 @@ Check each step against its independent tests before the cumulative run.
 | D32 | [Cuts, rotations and exact coverage](../tests/unit/puzzles-d32.test.ts) | [Construction, correction and return](../tests/e2e/puzzles-d32.spec.ts) |
 
 Automated results describe the packaged client on the tested revision. Record the [hosted check](deployment.md#release-path) separately. Neither run establishes whether a child can transfer the idea to a new problem.
+
+## Library audit checks
+
+For [W44](library-quality-audit.md), pin the published content revision and reconcile the [register](library-audit-register.md) against the full ID set. Record one intended answer, a computation or proof and an editorial decision for each ID. Compare the question, hint, solution and any figure description separately in Ukrainian, Russian and English. Include the required originals when a model is present. Reconcile 7 Fix, 26 Improve and 90 OK decisions with 123 IDs. Distinguish the 369 base presentations, their 111 illustrated presentations and 18 additional editions of six related examples. State which were exercised in a browser and which received editorial or arithmetic review. Record any physical device checks separately.
+
+For each disputed reading, record a witness, the affected languages and the smallest correction. Check a matching control, feedback message or diagram wherever it relies on the same condition. Distinguish a wrong key from an underspecified question, an early reveal and a proposed teaching experiment. Assign the finding a [follow-up and verification method](library-quality-plan.md). A complete review can leave open defects. Keep the candidate revision, browser coverage, device gaps and unanswered learner questions visible.
 
 ## Two-visit comparison checks
 

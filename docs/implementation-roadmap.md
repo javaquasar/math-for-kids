@@ -237,6 +237,21 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 **W43 · Local materials, learner evidence open.** Use the [adult guide](return-and-transfer.md) for one question and two genuine visits. Keep W27 saved choices distinct from W41 paused sets. Test the first reason on an unfamiliar example separately from finding a control or completing a problem with help. [QA42](quality-assurance.md#two-visit-comparison-checks) covers the offline kit and rehearsal. The [decision record](return-and-transfer.md#decision-record) requires real evidence for each comparison. Preserve the client, assessment policy, language boundaries and review schedule.
 
+### Library quality and coverage
+
+**W44 · Documentation review.** The [audit](library-quality-audit.md) and [register](library-audit-register.md) cover M001–M123 in Ukrainian, Russian and English against the W43 baseline. See [QA43](quality-assurance.md#library-audit-checks). Keep the findings separate from the open two-visit comparisons.
+
+The [next six proposals](library-quality-plan.md) stay within the existing milestones. Each needs its own implementation decision.
+
+| Item | Proposed result | Acceptance evidence |
+| --- | --- | --- |
+| [W45](library-quality-plan.md#w45) | Clarify the disputed constraints and map what each problem practises. | Counterexamples resolved in all affected editions and one reviewed mapping per ID. |
+| [W46](library-quality-plan.md#w46) | Help a learner check a plausible mistake with a small first clue. | Worked contrasts, safe feedback and separate solution disclosure. |
+| [W47](library-quality-plan.md#w47) | Select visual models that let a learner try a mathematical move. | Independent state checks, equivalent descriptions and a usable original figure. |
+| [W48](library-quality-plan.md#w48) | Verify real mobile and assistive use. | Device and access records, reproducible issues and targeted retests. |
+| [W49](library-quality-plan.md#w49) | Define admission criteria for future adaptations and generated variants. | Dry run against existing examples and explicit rejection cases. |
+| [W50](library-quality-plan.md#w50) | Automate repeatable content checks for each release. | An isolated fault for each rule fails with useful diagnostics. The unchanged pack passes. |
+
 ## Handoff record
 
 For each completed item, report the work item and milestone, affected paths, checks run and outcomes, visible evidence where relevant, unresolved risks and the next dependency. If verification was blocked, state the precise missing evidence. Distinguish a documented design, an implemented behavior and a verified behavior.
