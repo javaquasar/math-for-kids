@@ -1,5 +1,7 @@
 # Problem library audit and interactive practice plan
 
+This is the historical 118-problem baseline. The [W44 audit](library-quality-audit.md) reviews the current 123 problems and links to the [per-problem register](library-audit-register.md).
+
 ## Scope and evidence
 
 Baseline [v0.4.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.4.0) at `565389d`. The editorial review covered the 118 public records, their answer forms and explanations. The catalogue has 103 whole-number questions and 15 yes/no questions. Of the 32 illustrated problems, 13 use grids and 19 use diagrams. Levels 1, 2 and 3 contain 22, 66 and 30 questions respectively. The three editions represent the same 118 problems.

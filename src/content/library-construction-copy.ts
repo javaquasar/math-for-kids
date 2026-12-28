@@ -22,7 +22,7 @@ const copy: Record<Locale, ConstructionCopy> = {
     feedback: {
       blank: "Enter your work first.",
       "too-long": "This entry is too long. Shorten it and try again.",
-      "list-invalid": "Check each entry. A ticket must have three digits with 66 at one end and divide evenly by 3. Check that the separators leave no empty entries.",
+      "list-invalid": "Check each entry. A ticket must start with a nonzero digit. It must have three digits with 66 at one end and divide evenly by 3. Check that the separators leave no empty entries.",
       "list-duplicate": "A ticket appears more than once. Keep each ticket just once, even if the printer can make it two ways.",
       "list-incomplete": "Every ticket you entered fits. First check which digits you can add to the left of 66. Then check which you can add to the right.",
       "counter-invalid": "Enter a whole number greater than zero.",
@@ -51,7 +51,7 @@ const copy: Record<Locale, ConstructionCopy> = {
     feedback: {
       blank: "Спершу введи свою відповідь.",
       "too-long": "Запис задовгий. Скороти його й спробуй ще раз.",
-      "list-invalid": "Перевір кожен запис. У номері має бути три цифри, 66 на одному з кінців, і він має ділитися на 3 націло. Перевір, чи після кожної коми або крапки з комою записано номер.",
+      "list-invalid": "Перевір кожен запис. Перша цифра номера не може бути нулем. У номері має бути три цифри, 66 на одному з кінців, і він має ділитися на 3 націло. Перевір, чи після кожної коми або крапки з комою записано номер.",
       "list-duplicate": "Один номер повторюється. Запиши кожен номер один раз, навіть якщо його можна надрукувати двома способами.",
       "list-incomplete": "Усі записані номери підходять. Спочатку перевір, які цифри можна поставити ліворуч від 66, а потім перевір, які можна поставити праворуч.",
       "counter-invalid": "Введи ціле число, більше за нуль.",
@@ -80,7 +80,7 @@ const copy: Record<Locale, ConstructionCopy> = {
     feedback: {
       blank: "Сначала введи свой ответ.",
       "too-long": "Запись слишком длинная. Сократи её и попробуй снова.",
-      "list-invalid": "Проверь каждую запись. В номере должно быть три цифры, 66 на одном из концов, и он должен делиться на 3 нацело. Проверь, записан ли номер после каждой запятой или точки с запятой.",
+      "list-invalid": "Проверь каждую запись. Первая цифра номера не может быть нулём. В номере должно быть три цифры, 66 на одном из концов, и он должен делиться на 3 нацело. Проверь, записан ли номер после каждой запятой или точки с запятой.",
       "list-duplicate": "Один номер повторяется. Запиши каждый номер один раз, даже если его можно напечатать двумя способами.",
       "list-incomplete": "Все записанные номера подходят. Проверь по очереди, какие цифры можно поставить слева от 66, а какие справа.",
       "counter-invalid": "Введи целое число больше нуля.",

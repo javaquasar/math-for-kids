@@ -1,6 +1,6 @@
 # Site development plan after W32
 
-**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. The items fit the existing [nine milestones](implementation-plan.md). [W33–W36](implementation-roadmap.md#recall-and-recovery) reached Pages in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0). [W37](deployment.md#w37-publication-record) reached Pages at `3257a1e`. [W38](deployment.md#w38-publication-record) reached Pages at `23ef6d6`. [W39](deployment.md#w39-publication-record) reached Pages at `d70b982`. [W40](deployment.md#w40-publication-record) reached Pages at `86ee3ac`. [W41](deployment.md#w41-publication-record) reached Pages at `b45ae75`. [W42](deployment.md#w42-publication-record) reached Pages at `f7e71bd`. [W43](implementation-roadmap.md#two-visit-comparisons) has local adult materials. Paired observations remain open. Publication, assessment policy changes and collection imports require their own scope.
+**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. The items fit the existing [nine milestones](implementation-plan.md). [W33–W36](implementation-roadmap.md#recall-and-recovery) reached Pages in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0). [W37](deployment.md#w37-publication-record) reached Pages at `3257a1e`. [W38](deployment.md#w38-publication-record) reached Pages at `23ef6d6`. [W39](deployment.md#w39-publication-record) reached Pages at `d70b982`. [W40](deployment.md#w40-publication-record) reached Pages at `86ee3ac`. [W41](deployment.md#w41-publication-record) reached Pages at `b45ae75`. [W42](deployment.md#w42-publication-record) reached Pages at `f7e71bd`. [W43](implementation-roadmap.md#two-visit-comparisons) merged in [PR 66](https://github.com/javaquasar/math-for-kids/pull/66) with offline adult materials. Paired observations remain open. Publication, assessment policy changes and collection imports require their own scope.
 
 **Teaching priority.** A learner must be able to trust what Review says they remembered. Follow with recovery work so a child can continue learning when part of the site fails. Improve navigation and teaching on the material already available. Prepare observation sessions in parallel. Keep the 15 assessed skills, published IDs, single-language sessions, local profile and existing review intervals.
 
@@ -18,7 +18,9 @@
 | W40 | A child who solved first can still read a simple explanation | W33 and W29–W31 | A4 |
 | W41 | A child can find unfinished optional practice again | W35, W38 and W32 | A2, A7 |
 | W42 | Shared pages load and save predictably as the workbook grows | W34–W37 and repeatable measurements | A8 |
-| W43 | Teaching decisions use comparable visits and fresh tasks | Prepare now, evaluate on a stable candidate | A1, A4, A7 |
+| W43 | Teaching decisions use comparable visits and fresh tasks | Materials available, paired visits open | A1, A4, A7 |
+
+The [W44 review](library-quality-audit.md) revisits A4 across all 369 problem editions. Use the [W45–W50 continuation](library-quality-plan.md) for the resulting priorities and checks. Keep the six W43 questions open until comparable visits are available.
 
 P1 covers W33–W36. W37–W42 address P2 findings. W43 is the evidence review. The order is a recommendation. W34 and W35 address separate failure paths. W39 and W40 can proceed independently after W33. W43 does not block technical corrections. Use the existing [QA matrix](quality-assurance.md#verification-matrix) and add a focused regression scenario for each approved change.
 

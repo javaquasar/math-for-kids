@@ -251,6 +251,12 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
 
+### Editorial skill map
+
+Use the [W45 map](library-skill-map.md) to choose problems for an editorial review. The primary action describes what a learner needs to work out. The response unit identifies what to enter. For example, M043 asks for a player's position in the turn order. The number of valid moves is an intermediate result. A trail shares a strategy and a starter offers a simpler entry. Neither requires previous completion. The map adds no controls, automatic assignments, scores or review dates.
+
+When editing a rule, compare the catalogue, question, drawing, accessible description, help and feedback before changing the level or links. [QA44](quality-assurance.md#library-clarification-and-map-checks) uses the W44 counterexamples to check all seven clarifications.
+
 ### Mixed library sets
 
 W32 invites a child to switch between different kinds of reasoning in a short session. Choose two or three of the eight topics. The set contains two problems per topic. The overview gives the position, ID and topic of each problem. Open any position, move in either direction or return to an earlier problem. The marked position tells the child where to resume. It makes no claim about mastery. After the last problem, use the button below it to return to the set and choose any problem to revisit.
@@ -500,7 +506,7 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 | Problem | What the learner tries | What the check establishes |
 | --- | --- | --- |
-| M020 · Ticket printer | List the ticket numbers in any order. | Each entry has three digits, comes from adding one digit beside 66 and divides evenly by 3. Count a ticket only once even if two operations print it. Distinguish an invalid ticket, a repeated ticket and an incomplete list. Leave missing tickets and the final count for the learner. |
+| M020 · Ticket printer | List the ticket numbers in any order. | Each entry has three digits, starts with a nonzero digit, comes from adding one digit beside 66 and divides evenly by 3. State the first-digit rule in both the question and the invalid-entry message. Count a ticket only once even if two operations print it. Distinguish an invalid ticket, a repeated ticket and an incomplete list. Leave missing tickets and the final count for the learner. |
 | M067 · Trays of beads | Try a positive whole number of beads against trays of 12, 18 and 24. | First check both starting conditions. A number that fills all three tray sizes is one working example. It cannot establish that the rule always holds. One count that passes the first two conditions and fails the last settles the question. Invite a different example. |
 | M054 · Three fours | Use three separate 4s, two arithmetic signs and optional parentheses to make 2. | Use the usual operation order and respect parentheses. Give different prompts for a malformed expression, a disallowed number, division by zero and a valid expression with the wrong value. Leave the working expression for the learner to discover. |
 

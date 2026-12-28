@@ -154,6 +154,8 @@ Open `http://127.0.0.1:4173/math-for-kids/`. For live development run `npm run d
 
 ## Project documents
 
+Start with the [W44 library audit](docs/library-quality-audit.md) for the findings across all 123 problems. Look up a problem in the [review register](docs/library-audit-register.md) or use the [W45 skill map](docs/library-skill-map.md) to see what the problem asks the learner to do, what helps and how it relates to other activities. The [development plan](docs/library-quality-plan.md) tracks the seven clarifications and the work proposed for W46–W50.
+
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).
 - [Stage 3 learning cards](docs/learning-cards.md) pairs [seven questions with their visual explanations](docs/learning-cards.md#seven-visual-examples) and specifies [all 15 pilot checks](docs/learning-cards.md#check-inventory).

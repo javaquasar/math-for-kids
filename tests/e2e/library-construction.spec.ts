@@ -66,6 +66,7 @@ test.skip(!existsSync("content/library.json"), "The authorised W15 package is op
 
 test("W20 checks the learner's own ticket list and keeps ordinary numeric work independent", async ({ page }) => {
   await start(page, "en", "M020");
+  await expect(caseView(page).locator(".library-problem-text")).toContainText(/must start with a nonzero digit/i);
   const evidence = await getEvidence(page);
   await paperInput(page).fill("5");
   await button(page, "Check answer").press("Enter");
@@ -80,6 +81,7 @@ test("W20 checks the learner's own ticket list and keeps ordinary numeric work i
   const blank = await status(page).textContent();
 
   const invalid = await tryValue(page, "066, 660");
+  await expect(status(page)).toContainText(/must start with a nonzero digit/i);
   await expect(status(page)).toHaveAttribute("data-result", "list-invalid");
   await expect(input(page)).toHaveAttribute("aria-invalid", "true");
   const emptyEntry = await tryValue(page, "660, , 663");

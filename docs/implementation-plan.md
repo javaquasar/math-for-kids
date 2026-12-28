@@ -20,7 +20,11 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W42](implementation-roadmap.md#client-delivery-and-profile-costs) reached Pages through [PR 65](https://github.com/javaquasar/math-for-kids/pull/65).** The [published version](deployment.md#w42-publication-record) loads library activities on entry. The [paired measurements](library-delivery.md) support keeping the storage format unchanged.
 
-**[W43](implementation-roadmap.md#two-visit-comparisons) has a local observation kit.** Choose one of the [six protocols](return-and-transfer.md) in the selected language. No paired learner observations have been reported. All six questions remain open.
+**[W43](implementation-roadmap.md#two-visit-comparisons) merged through [PR 66](https://github.com/javaquasar/math-for-kids/pull/66).** The adult kit stays offline. Choose one of the [six protocols](return-and-transfer.md) in the selected language. No paired learner observations have been reported. All six questions remain open.
+
+**[W44](library-quality-audit.md) covers the existing library.** The [register](library-audit-register.md) records the mathematical and editorial review of 123 problems in three languages. The [W45–W50 plan](library-quality-plan.md) prioritizes corrections and defines how to verify each proposed change. The audit leaves the published activities unchanged.
+
+**[W45](library-quality-plan.md#w45) is implemented locally.** Seven problems now state the rules used by their existing solutions. The [editorial skill map](library-skill-map.md) covers the 123 published IDs. [QA44](quality-assurance.md#library-clarification-and-map-checks) covers wording, preserved drafts and relationships. Publication remains separate.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
@@ -374,5 +378,6 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
+| [After W44](library-quality-plan.md) | Use the W45 corrections and editorial map to select the first W46 hint comparisons. Keep practice links separate from the 15 assessed skills. Decide on broader teaching changes after the relevant W43 comparisons. New content, generators, imports and delivery changes require separate approval. |
 | [After W32](site-development-plan.md) | Keep storage changes separate. Review each W43 question when comparable anonymous observations are available. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |
