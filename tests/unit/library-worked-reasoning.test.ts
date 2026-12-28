@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
 import type { LibraryWorkedReasoningPlan } from "../../src/content/library";
 import { libraryEdition, readLibrary } from "../../src/content/library-publication";
+import { libraryMethodReview } from "../../src/content/library-method-review";
 
 const published = existsSync("content/library.json");
 
@@ -74,4 +75,31 @@ test("M090 counts one division for each multiple of five, one more from 25 and n
     divisions++;
   }
   expect(divisions).toBe(7);
+});
+
+test.runIf(published)("W40 reviews the same three published arguments without predictions or protected words", () => {
+  const cases = readLibrary("content")!;
+  const expected = [
+    { id: "M045", keys: ["bounds", "carry", "choose-digit"], finish: "21 × 6 = 126" },
+    { id: "M081", keys: ["set-aside", "common-step", "cross-boundary"], finish: "170" },
+    { id: "M090", keys: ["first-fives", "repeat-fives", "combine-fives"], finish: "6 + 1 = 7" },
+  ];
+  for (const locale of ["en", "uk", "ru"] as const) {
+    const { problems } = libraryEdition(cases, locale);
+    const reviews = problems.flatMap(item => {
+      const steps = libraryMethodReview(item, locale);
+      return steps ? [{ item, steps }] : [];
+    });
+    expect(reviews.map(({ item }) => item.id)).toEqual(expected.map(({ id }) => id));
+    for (const [index, { item, steps }] of reviews.entries()) {
+      const plan = item.workedReasoning!;
+      expect(steps.map(({ key }) => key)).toEqual(expected[index].keys);
+      expect(steps.slice(0, 2).map(({ explanation }) => explanation)).toEqual(plan.steps.map(step => step.explanation));
+      expect(steps[2].explanation).toContain(expected[index].finish);
+      if (plan.final.bridge) expect(steps[2].explanation).not.toContain(plan.final.bridge);
+      const review = steps.map(({ title, explanation }) => title + " " + explanation).join(" ");
+      for (const { prompt } of [...plan.steps, plan.final]) expect(review).not.toContain(prompt);
+      expect(review).not.toMatch(/\?|\b(?:factors?|remainders?|digit sums?)\b|множник|множител|остач|остаток|остатк|сум[а-яіїє]* цифр/iu);
+    }
+  }
 });

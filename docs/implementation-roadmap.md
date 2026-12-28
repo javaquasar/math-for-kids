@@ -219,7 +219,11 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 ### Arithmetic role contrasts
 
-**W39 · Local development.** Vary the size of the operands in [arithmetic terminology](information-architecture.md#arithmetic-terminology). Contrast examples where the same number has different jobs. Keep the two question directions, all 16 positions and the [saved round](data-model.md#arithmetic-terminology-drafts) in its own language. [QA38](quality-assurance.md#varying-number-size-in-terminology) extends QA03 and QA09 to the comparisons identified in [A3](site-audit.md#a3--number-size-gives-away-the-role). W40–W43 remain in the [development plan](site-development-plan.md).
+**W39 · [Published](deployment.md#w39-publication-record).** [PR 62](https://github.com/javaquasar/math-for-kids/pull/62) introduced [pairs of examples](information-architecture.md#same-numbers-different-roles) where a number changes roles. Both question directions cover all 16 positions. Each [saved round](data-model.md#arithmetic-terminology-drafts) keeps its original questions and language. [QA38](quality-assurance.md#varying-number-size-in-terminology) extends QA03 and QA09 to the comparisons identified in [A3](site-audit.md#a3--number-size-gives-away-the-role).
+
+### Method review after solving
+
+**W40 · Local development.** [Revisit the method](problem-practice.md#reviewing-a-method-after-solving) after a correct check or an explicit reveal. A learner who solves M045 straight away should still be able to follow the carry argument. Offer the same control on M081 and M090. Keep predictions for unfinished problems and preserve the original solution and both related examples. [QA39](quality-assurance.md#method-review-checks) extends QA17 and QA28–QA31 for [A4](site-audit.md#a4--help-and-transfer-have-uneven-coverage). W41–W43 remain in the [development plan](site-development-plan.md).
 
 ## Handoff record
 

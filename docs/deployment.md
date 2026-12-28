@@ -155,6 +155,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W39 publication record
+
+[PR 62](https://github.com/javaquasar/math-for-kids/pull/62) published [arithmetic role contrasts](information-architecture.md#same-numbers-different-roles) on 28 December 2026. Both the [PR run](https://github.com/javaquasar/math-for-kids/actions/runs/52274332516) and the [main run](https://github.com/javaquasar/math-for-kids/actions/runs/52276396504) passed 2,852 Vitest and 798 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `d70b9822a88cc2a603f01ef87bccc3963c52b429` |
+| Verified main client | 1,092 files, SHA-256 `6f9c425dc82838d4756d3527466bfee24c09ba68fa540b694030c44b84c697ac` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52276396504/job/161672083031) | Deployment completed at 10:44:20 UTC. The hosted browser check passed at 10:44:43 UTC in 22.2 seconds. |
+| Independent visit | The revision matched before and after the visit. All 12 sampled routes returned 200. At 320 px in each language, 13 moved from first to second addend. The trainer rejected the previous position and accepted the new one. Both division formats worked by touch. |
+
+The local release check also exercised the [progress map](quality-assurance.md#my-progress) with a 5.2-second delay reading the saved profile and [D3](quality-assurance.md#divisibility-practice) with a threefold CPU slowdown. Each case passed four times. These delays applied only to the local checks.
+
 ## W38 publication record
 
 [PR 61](https://github.com/javaquasar/math-for-kids/pull/61) published the [Practice choices](information-architecture.md#practice-choices) on 28 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52192235022) and the [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52193285268) each passed 2,832 Vitest and 796 Chromium tests.

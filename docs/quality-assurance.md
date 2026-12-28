@@ -44,6 +44,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA36 | [Check newer activities](#checking-newer-activities) in a disposable profile. | The expected revision serves the activities and restores an illustrated mixed-set position. | W37 timed browser run, isolated failures and a separate library-free package. |
 | QA37 | [Choose an activity on Practice](#choosing-an-activity-on-practice) with standard or enlarged text. | One activation reaches each destination. Returning restores context. Each search identifies its collection. | W38 offsets, keyboard and touch paths, enlarged text, failed Garden and optional library. |
 | QA38 | [Vary number size in terminology](#varying-number-size-in-terminology) for both question directions. | Each variable role occupies different ranks. An unfinished exercise keeps its original equation. | W39 complete delivery cycles, independent arithmetic and a two-build return. |
+| QA39 | [Read the method after solving](#method-review-checks) on M045, M081 and M090. | A saved or newly visible solution offers the same optional explanations. Reading preserves the original work. | W40 direct and guided routes, language, figures, keyboard return, mixed set and storage checks. |
 
 ## Recall across activities
 
@@ -248,6 +249,22 @@ Exercise [W29](problem-practice.md#worked-reasoning) in all three language editi
 | Disclosure | Inspect the visible text and accessibility tree before opening, at every step and after closing. Only the current prediction and the work already revealed should be available inside the walkthrough. Keep protected recall words out of the steps. Preserve the original question and diagram. Test a direct solution, an ordinary correct check and the final reveal from the walkthrough. |
 | Return | Return to the question, check the draft and revisit the same step. Close and reopen to resume. Restart the walkthrough without clearing the answer. Verify a fresh walkthrough after retrying a mistake or a solution, changing language, changing problems and reloading an unfinished case. Check the [case draft](data-model.md#problem-library-drafts), independent hint controls and absence of new assessed evidence. |
 | Access and delivery | Check keyboard focus, touch targets of at least 44 × 44 CSS px, reading order and wrapping at 320 CSS px with 200% text. Check the other 120 problems and the build without the optional library. |
+
+## Method review checks
+
+Test [W40](problem-practice.md#reviewing-a-method-after-solving) with M045 first, then M081 and M090. Repeat in English, Ukrainian and Russian. Use the [independent calculations](#worked-reasoning-checks) to check each explanation. Read the steps in order without relying on an earlier prediction to supply missing context.
+
+| Journey | Required evidence |
+| --- | --- |
+| Before solving | Try a fresh question, an incorrect answer and a hint. Preserve the method choices and predictions. The review control and later explanations must be absent from the screen and accessibility tree. |
+| Reach the solution | Check a correct first response and request a direct solution separately. Repeat after reading one step and after reading both. The result retains its original meaning and the review starts closed. Verify the carry argument on M045 on every route. |
+| Read and leave | Open the review, follow the reasoning, then close it with Escape and with the visible control. Check focus on entry, step changes and return to the opener. Keep prediction prompts out of this reading. Check touch, 44 × 44 CSS px targets and wrapping at 320 CSS px with doubled text. |
+| Keep work intact | Keep one original figure on M045. Open and fill a [related example](#related-example-checks), use the review, and verify both examples and their own figures still work. Compare the parent response, outcome and stored profile before and after reading. |
+| Return | Check a saved solution after reload, language switch and a [mixed set](#mixed-library-set-checks) return. Preserve the case and position. Hide the review during a protected word warning and after cancellation. Retry returns to the unfinished problem. |
+
+With a pending C11 draft, cancel a direct request for the M081 solution. Focus must return to the request button on M081. Then check the warning on a correct answer separately. In both paths the review must remain unavailable until the solution is visible. Compare the saved state immediately after consenting to the solution with the state after reading all three steps. Only the existing disclosure may supply help.
+
+Keep the other 120 cases unchanged. Check the build without the optional library. Reading the explanation gives no evidence that the learner can apply the method to an unfamiliar case.
 
 ## Factor and multiple checks
 
