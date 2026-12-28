@@ -5,7 +5,7 @@
     "level": 1,
     "answer": 48,
     "en": [
-      "Over the first four days, an art club hangs 3, 8, 15, and 24 paper stars in total. The number added each day is 2 more than the number added the day before. How many stars will be hanging at the end of day 6?",
+      "An art club hangs paper stars. At the end of day 1 there are 3 stars, then 8 at the end of day 2, 15 at the end of day 3, and 24 at the end of day 4. Each day the club adds 2 more stars than the day before. How many stars will be hanging at the end of day 6?",
       "Subtract neighboring totals to see how many stars were added on each day.",
       "The increases from day 2 to day 4 are 5, 7, and 9. On days 5 and 6 the club adds 11 and 13 stars, so the total is 24 + 11 + 13 = 48."
     ],
@@ -278,19 +278,19 @@
     },
     "en": [
       "There are 18 shells in one shared pile. Two players take turns removing 1, 2, 3, or 4 shells. A player who takes the last shell loses. How many shells must the first player take on the opening move to guarantee a win?",
-      "Start at one shell. Work backward to counts that let you answer each move so that the two moves together take five shells.",
+      "If just one shell is left, what happens to the player whose turn it is? Work backward and test a few larger piles.",
       "Take 2 to leave 16. When the other player takes 1, 2, 3, or 4, take 4, 3, 2, or 1 in reply. Each pair of turns removes 5, leaving 11, then 6, then 1 for the other player, who must take the last shell. Any other opening leaves 17, 15, or 14, and the other player can bring that to 16 or 11 and use the same strategy.",
       "Eighteen shells, shown in three rows of six. All shells form one shared pile in the game."
     ],
     "uk": [
       "У спільній купці 18 мушель. Двоє гравців по черзі беруть 1, 2, 3 або 4 мушлі. Хто бере останню мушлю, програє. Скільки мушель має взяти перший гравець першим ходом, щоб забезпечити перемогу?",
-      "Почни з однієї мушлі. Рухайся назад до таких кількостей, за яких на кожен хід можна відповісти так, щоб за два ходи разом забрати п’ять мушель.",
+      "Почни з однієї мушлі. Що станеться з гравцем, чия черга ходити? Далі рухайся від кінця гри назад і перевір кілька більших купок.",
       "Треба взяти 2 і залишити 16. Якщо суперник бере 1, 2, 3 або 4, у відповідь беремо 4, 3, 2 або 1. За кожні два ходи зникає 5 мушель. Супернику залишиться 11, потім 6, потім 1. Він мусить узяти останню. Будь-який інший перший хід залишає 17, 15 або 14. Тоді суперник може залишити 16 або 11 і застосувати ту саму стратегію.",
       "Вісімнадцять мушель, зображених у трьох рядках по шість. У грі всі мушлі утворюють одну спільну купку."
     ],
     "ru": [
       "В общей кучке 18 ракушек. Двое игроков по очереди берут 1, 2, 3 или 4 ракушки. Кто берёт последнюю ракушку, проигрывает. Сколько ракушек должен взять первый игрок первым ходом, чтобы обеспечить победу?",
-      "Начни с одной ракушки. Ищи в обратном порядке такие количества, при которых на каждый ход можно ответить так, чтобы за два хода вместе убрать пять ракушек.",
+      "Начни с одной ракушки. Что случится с игроком, чья очередь ходить? Затем двигайся от конца игры назад и проверь несколько кучек побольше.",
       "Берём 2 и оставляем 16. Когда соперник берёт 1, 2, 3 или 4, в ответ берём 4, 3, 2 или 1. За каждые два хода исчезает 5 ракушек. Сопернику останется 11, затем 6, затем 1. Ему придётся взять последнюю. Любой другой первый ход оставляет 17, 15 или 14. Тогда соперник может оставить 16 или 11 и применить ту же стратегию.",
       "Восемнадцать ракушек, показанных тремя рядами по шесть. В игре все ракушки образуют одну общую кучку."
     ]
@@ -426,6 +426,12 @@
     "topic": "divisibility",
     "level": 2,
     "answer": 6,
+    "mistakeFeedback": {
+      "value": 7,
+      "en": "Compare your results from adding a digit on the left and on the right. Check the first digit of each ticket. Can a ticket appear in both lists?",
+      "uk": "Порівняй номери з доданою цифрою ліворуч і праворуч. Перевір першу цифру кожного номера. Чи є той самий номер в обох списках?",
+      "ru": "Сравни номера с цифрой, добавленной слева и справа. Проверь первую цифру каждого номера. Может ли один и тот же номер быть в обоих списках?"
+    },
     "en": [
       "A ticket printer starts with 66. It can add one digit on the left or on the right. Each ticket must start with a nonzero digit. How many distinct three-digit ticket numbers divisible by 3 can it print?",
       "Find the allowed digits using the digit sum. Check whether any result is invalid or appears twice.",
@@ -450,17 +456,17 @@
     "en": [
       "A parade banner uses three different digits chosen from 0, 2, 4, 5, and 7. The digits must form a three-digit number divisible by 3. How many different banners are possible?",
       "Sort the digits by their remainders after division by 3. Find groups of three that have a digit sum divisible by 3, then arrange each group.",
-      "The remainder groups are 0, then 4 and 7, then 2 and 5. Three different digits can have a sum divisible by 3 by taking one from each group. Taking two from one group and one from another leaves a nonzero remainder, because the third digit would need the same remainder as the first two. No group has three digits. There are 1 × 2 × 2 = 4 groups. In each, either nonzero digit can go first and the other two can go in either order. That gives 4 × 2 × 2 = 16 banners."
+      "Add the digits. The number is divisible by 3 exactly when that total is divisible by 3. On division by 3, digit 0 gives remainder 0, digits 4 and 7 give remainder 1, and digits 2 and 5 give remainder 2. One digit from each group gives remainders that add to 3. If two digits come from the same group, the third would have to come from that group too. No group has three digits. There are 1 × 2 × 2 = 4 triples. In each, either nonzero digit can go first, and the other two can go in either order. That gives 4 × 2 × 2 = 16 banners."
     ],
     "uk": [
       "На прапорі для параду мають бути три різні цифри з набору 0, 2, 4, 5 і 7. Ці цифри утворюють трицифрове число, яке ділиться на 3. Скільки різних прапорів можна зробити?",
       "Розподіли цифри за остачами від ділення на 3. Знайди трійки, сума яких ділиться на 3, і розстав цифри кожної трійки по місцях.",
-      "Остачу 0 має цифра 0, остачу 1 мають 4 і 7, остачу 2 мають 2 і 5. Сума ділиться на 3, якщо беремо по одній цифрі з кожної групи. Якщо взяти дві цифри з однієї групи, для подільності на 3 третя цифра мусить мати таку саму остачу. У жодній групі немає трьох цифр. Маємо 1 × 2 × 2 = 4 трійки. У кожній можна поставити першою будь-яку з двох ненульових цифр, а дві інші розмістити у двох порядках. Усього 4 × 2 × 2 = 16 прапорів."
+      "Додай цифри. Число ділиться на 3 тоді й лише тоді, коли результат додавання ділиться на 3. Під час ділення на 3 цифра 0 дає остачу 0, цифри 4 і 7 дають остачу 1, а цифри 2 і 5 — остачу 2. Якщо взяти по одній цифрі з кожної групи, остачі в сумі дадуть 3. Якщо взяти дві цифри з однієї групи, третю теж треба взяти з цієї групи. У жодній групі немає трьох цифр. Маємо 1 × 2 × 2 = 4 трійки. У кожній можна поставити першою будь-яку з двох ненульових цифр, а дві інші розмістити у двох порядках. Усього 4 × 2 × 2 = 16 прапорів."
     ],
     "ru": [
       "На флаге для парада должны быть три разные цифры из набора 0, 2, 4, 5 и 7. Эти цифры образуют трёхзначное число, которое делится на 3. Сколько разных флагов можно сделать?",
       "Раздели цифры по остаткам от деления на 3. Найди тройки, сумма которых делится на 3, и расставь цифры каждой тройки по местам.",
-      "Остаток 0 даёт цифра 0, остаток 1 дают 4 и 7, остаток 2 дают 2 и 5. Сумма делится на 3, когда берём по одной цифре из каждой группы. Если взять две цифры из одной группы, для делимости на 3 третья цифра должна иметь такой же остаток. Ни в одной группе нет трёх цифр. Получаем 1 × 2 × 2 = 4 тройки. В каждой можно поставить первой любую из двух ненулевых цифр, а две оставшиеся разместить в двух порядках. Всего 4 × 2 × 2 = 16 флагов."
+      "Сложи цифры числа. Число делится на 3 тогда и только тогда, когда результат сложения делится на 3. При делении на 3 цифра 0 даёт остаток 0, цифры 4 и 7 дают остаток 1, а цифры 2 и 5 — остаток 2. Если взять по одной цифре из каждой группы, остатки в сумме дадут 3. Если взять две цифры из одной группы, третью тоже нужно взять из этой группы. Ни в одной группе нет трёх цифр. Получаем 1 × 2 × 2 = 4 тройки. В каждой можно поставить первой любую из двух ненулевых цифр, а две оставшиеся разместить в двух порядках. Всего 4 × 2 × 2 = 16 флагов."
     ]
   },
   {
@@ -492,17 +498,17 @@
     "en": [
       "A bakery packs 45 rolls using at most one box of each size: 1, 2, 4, 8, 16, and 32. Every box used is full. In a binary record, a 1 marks a box used and a 0 marks a box unused. How many 1s will the record have?",
       "Start with the largest box that fits. All the smaller boxes together cannot replace it if the remaining number is at least that large.",
-      "Without the box that holds 32, all smaller boxes hold at most 31. Using it leaves 13 rolls. The box that holds 16 is too big, and without the box that holds 8 the smaller boxes hold at most 7. After using the box that holds 8, the remaining 5 need boxes that hold 4 and 1. The record is 101101, with four 1s."
+      "Without the box that holds 32, all smaller boxes hold at most 31. Using it leaves 13 rolls. The box that holds 16 is too big, and without the box that holds 8 the smaller boxes hold at most 7. After using the box that holds 8, the remaining 5 need boxes that hold 4 and 1. Write one digit for each box size, from largest to smallest. The record is 101101, with four 1s."
     ],
     "uk": [
       "Пекарня пакує 45 булочок. Є коробки на 1, 2, 4, 8, 16 і 32 булочки, і кожного розміру можна взяти щонайбільше одну коробку. Усі використані коробки заповнюють повністю. У двійковому записі 1 позначає використану коробку, а 0 — невикористану. Скільки одиниць буде в записі?",
       "Почни з найбільшої коробки, яка підходить. Усі менші коробки разом не вміщують стільки булочок, скільки ця коробка.",
-      "Без коробки на 32 усі менші вміщують не більше 31. Беремо коробку на 32, залишається 13 булочок. Коробка на 16 завелика, а без коробки на 8 менші вміщують не більше 7. Після коробки на 8 залишиться 5 булочок. Для них потрібні коробки на 4 і на 1. Запис — 101101, у ньому чотири одиниці."
+      "Без коробки на 32 усі менші вміщують не більше 31. Беремо коробку на 32, залишається 13 булочок. Коробка на 16 завелика, а без коробки на 8 менші вміщують не більше 7. Після коробки на 8 залишиться 5 булочок. Для них потрібні коробки на 4 і на 1. Записуємо по одній цифрі для кожного розміру коробки, від найбільшого до найменшого. Отримуємо 101101, у записі чотири одиниці."
     ],
     "ru": [
       "Пекарня упаковывает 45 булочек. Есть коробки на 1, 2, 4, 8, 16 и 32 булочки, и каждого размера можно взять не больше одной коробки. Все взятые коробки заполняют целиком. В двоичной записи 1 обозначает взятую коробку, а 0 — невзятую. Сколько единиц будет в записи?",
       "Начни с самой большой подходящей коробки. Все коробки поменьше вместе не вмещают столько булочек, сколько эта коробка.",
-      "Без коробки на 32 все меньшие вмещают не больше 31. Берём коробку на 32, остаётся 13 булочек. Коробка на 16 слишком велика, а без коробки на 8 меньшие вмещают не больше 7. После коробки на 8 останется 5 булочек. Для них нужны коробки на 4 и на 1. Запись — 101101, в ней четыре единицы."
+      "Без коробки на 32 все меньшие вмещают не больше 31. Берём коробку на 32, остаётся 13 булочек. Коробка на 16 слишком велика, а без коробки на 8 меньшие вмещают не больше 7. После коробки на 8 останется 5 булочек. Для них нужны коробки на 4 и на 1. Записываем по одной цифре для каждого размера коробки, от наибольшего к наименьшему. Получаем 101101, в записи четыре единицы."
     ]
   },
   {
@@ -520,19 +526,19 @@
     },
     "en": [
       "Two players take turns. Three trays hold 3, 5, and 5 counters. On a turn take one or more counters from just one tray. The last player to take a counter wins. If the first player must empty a whole tray on the opening move, how many counters must they take to guarantee a win?",
-      "Try leaving two trays with equal counts. How could a player respond to each move that changes one of them?",
+      "Consider each possible opening move. How many counters would be left in each of the two remaining trays?",
       "Take 3 to leave two trays of 5. Whatever the other player removes, take the same number from the other tray. This keeps the trays equal after your turns, so your move empties the last tray. If you start by taking 5, the other player can reduce the remaining 5 to 3 and use the same strategy.",
       "Tray 1 has three counters. Trays 2 and 3 have five counters each."
     ],
     "uk": [
       "Двоє гравців ходять по черзі. У трьох лотках є 3, 5 і 5 фішок. За хід можна взяти одну чи більше фішок лише з одного лотка. Хто бере останню фішку, виграє. Якщо перший гравець має спорожнити цілий лоток першим ходом, скільки фішок йому треба взяти, щоб забезпечити перемогу?",
-      "Спробуй залишити два лотки з однаковою кількістю фішок. Як відповідати на кожен хід, який змінює кількість в одному з них?",
+      "Розглянь кожен можливий перший хід. Скільки фішок тоді залишиться в кожному з двох інших лотків?",
       "Беремо 3 фішки, щоб залишити два лотки по 5. Скільки б фішок не взяв суперник, беремо стільки ж з іншого лотка. Після наших ходів у лотках завжди порівну, тому саме наш хід спорожнить останній лоток. Якщо спочатку взяти 5, суперник може зменшити решту 5 до 3 і застосувати ту саму стратегію.",
       "У лотку 1 три фішки. У лотках 2 і 3 по п’ять фішок."
     ],
     "ru": [
       "Два игрока ходят по очереди. В трёх лотках лежат 3, 5 и 5 фишек. За ход можно взять одну или больше фишек только из одного лотка. Кто берёт последнюю фишку, выигрывает. Если первый игрок должен опустошить целый лоток первым ходом, сколько фишек ему надо взять, чтобы обеспечить победу?",
-      "Попробуй оставить два лотка с одинаковым числом фишек. Как отвечать на каждый ход, который меняет количество в одном из них?",
+      "Рассмотри каждый возможный первый ход. Сколько фишек тогда останется в каждом из двух других лотков?",
       "Берём 3 фишки, чтобы оставить два лотка по 5. Сколько бы фишек ни взял соперник, берём столько же из другого лотка. После наших ходов в лотках всегда поровну, поэтому именно наш ход опустошит последний лоток. Если сначала взять 5, соперник может уменьшить оставшиеся 5 до 3 и применить ту же стратегию.",
       "В лотке 1 три фишки. В лотках 2 и 3 по пять фишек."
     ]
@@ -670,7 +676,7 @@
     "answer": 21,
     "en": [
       "Two robots report how many blocks they sorted. Their displays show the binary numbers 101110 and 11001. How many more blocks did the first robot sort than the second?",
-      "From right to left, the binary places are worth 1, 2, 4, 8, 16, and 32. Add the values with a 1 above them.",
+      "For each display, start at the rightmost digit. From right to left, the places are worth 1, 2, 4, 8, 16, and 32. Add the values of the places that contain a 1.",
       "The first display reports 32 + 8 + 4 + 2 = 46 blocks. The second reports 16 + 8 + 1 = 25. The first robot sorted 46 − 25 = 21 more blocks."
     ],
     "uk": [
@@ -697,12 +703,12 @@
     "uk": [
       "Три лічильники показують 2, 5 і 6. За один хід можна додати по 1 до двох різних лічильників. Яке найменше число можуть одночасно показувати всі три лічильники?",
       "Кожен хід збільшує загальну суму на 2. Спробуй найменшу можливу ціль потрібної парності й перевір, чи вдасться попарно виконати всі збільшення.",
-      "Початкова сума 13 лишається непарною, отже, спільна ціль має бути непарною. Вона не може бути меншою за 6, тож перевіримо 7. Лічильникам потрібно 5, 2 і 1 збільшення. Першому треба п’ять ходів у парі, а два інші разом можуть додати лише три збільшення. Для цілі 9 потрібно 7, 4 і 3 збільшення. Чотири рази збільшуємо перший і другий лічильники, а тричі — перший і третій. Найменша ціль — 9."
+      "Спочатку сума дорівнює 13. За кожен хід вона збільшується на 2, тому завжди залишається непарною. Отже, спільне число теж має бути непарним. Воно не може бути меншим за 6, тож перевіримо 7. Лічильникам потрібно 5, 2 і 1 збільшення. Першому треба п’ять ходів у парі, а два інші разом можуть додати лише три збільшення. Для цілі 9 потрібно 7, 4 і 3 збільшення. Чотири рази збільшуємо перший і другий лічильники, а тричі — перший і третій. Найменша ціль — 9."
     ],
     "ru": [
       "Три счётчика показывают 2, 5 и 6. За один ход можно прибавить по 1 к двум разным счётчикам. Какое наименьшее число могут одновременно показывать все три счётчика?",
       "Каждый ход увеличивает общую сумму на 2. Попробуй наименьшее возможное число нужной чётности и проверь, можно ли выполнить все прибавления попарно.",
-      "Начальная сумма 13 остаётся нечётной, значит, общее число тоже должно быть нечётным. Оно не может быть меньше 6, поэтому проверим 7. Счётчикам нужно 5, 2 и 1 прибавление. Первому нужно пять ходов в паре, а два других вместе могут дать только три прибавления. Для 9 нужно 7, 4 и 3 прибавления. Четыре раза увеличиваем первый и второй счётчики, а трижды — первый и третий. Наименьшее число — 9."
+      "Сначала сумма равна 13. За каждый ход она увеличивается на 2, поэтому всегда остаётся нечётной. Значит, общее число тоже должно быть нечётным. Оно не может быть меньше 6, поэтому проверим 7. Счётчикам нужно 5, 2 и 1 прибавление. Первому нужно пять ходов в паре, а два других вместе могут дать только три прибавления. Для 9 нужно 7, 4 и 3 прибавления. Четыре раза увеличиваем первый и второй счётчики, а трижды — первый и третий. Наименьшее число — 9."
     ]
   },
   {
@@ -891,7 +897,7 @@
     "level": 2,
     "answer": 16,
     "en": [
-      "A workshop needs 42 strips, each 1 meter long. The strips come from either 3-meter rolls or 7-meter rolls. Use only one size of roll, with each roll cut completely into strips. One cut takes 2 seconds and splits one piece. How many seconds does the faster choice save?",
+      "A workshop needs 42 strips, each 1 meter long. The strips come from either 3-meter rolls or 7-meter rolls. Use only one size of roll, with each roll cut completely into strips. One cut splits one piece into two and takes 2 seconds. How many seconds does the faster choice save?",
       "A roll that becomes three strips needs just two cuts. Count the rolls and cuts for each size.",
       "For 3-meter rolls, 42 ÷ 3 = 14 rolls need 2 cuts each, for 28 cuts. For 7-meter rolls, 42 ÷ 7 = 6 rolls need 6 cuts each, for 36 cuts. The shorter rolls save 8 cuts, which is 8 × 2 = 16 seconds."
     ],
@@ -1383,17 +1389,17 @@
     "answer": true,
     "en": [
       "A puzzle board has three 4s in a row. You may insert addition, subtraction, multiplication or division signs between them and put parentheses around part of the expression. You must use every 4 as a separate number. Can you make 2?",
-      "What multiple of 4 should you build if your last operation is division by 4?",
+      "What could you do with two of the 4s first?",
       "Yes. Put the first two 4s in parentheses and add them, then divide by the third 4. The expression (4 + 4) ÷ 4 equals 8 ÷ 4 = 2."
     ],
     "uk": [
       "На дошці для головоломок записано три четвірки в ряд. Між ними можна вставляти знаки додавання, віднімання, множення або ділення й брати частину виразу в дужки. Кожну четвірку треба використати як окреме число. Чи можна отримати 2?",
-      "Яке кратне 4 потрібно скласти, якщо останньою дією буде ділення на 4?",
+      "Яку дію можна спочатку виконати з двома четвірками?",
       "Так. Візьми перші дві четвірки в дужки та додай їх, а потім поділи на третю четвірку. Вираз (4 + 4) ÷ 4 дорівнює 8 ÷ 4 = 2."
     ],
     "ru": [
       "На доске для головоломок записаны три четвёрки подряд. Между ними можно вставлять знаки сложения, вычитания, умножения или деления и брать часть выражения в скобки. Каждую четвёрку нужно использовать как отдельное число. Можно ли получить 2?",
-      "Какое число, кратное 4, нужно получить, если последнее действие — деление на 4?",
+      "Какое действие можно сначала выполнить с двумя четвёрками?",
       "Да. Возьми первые две четвёрки в скобки и сложи их, а затем раздели на третью четвёрку. Выражение (4 + 4) ÷ 4 равно 8 ÷ 4 = 2."
     ]
   },
@@ -1636,13 +1642,13 @@
       "A factor tree starts at 90 and branches to 9 and 10."
     ],
     "uk": [
-      "У пекарні 90 булочок. Їх треба розкласти порівну в пакети без остачі, причому пакетів має бути хоча б два. Скільки є різних варіантів наповнення одного пакета?",
+      "У пекарні 90 булочок. Їх треба розкласти порівну в пакети без остачі, причому пакетів має бути хоча б два. Скільки булочок може бути в одному пакеті? Порахуй, скільки різних чисел підходить.",
       "Розклади числа на обох гілках дерева на прості множники. Будуй дільник, вибираючи, скільки разів узяти кожен простий множник.",
       "Оскільки 9 = 3 × 3, а 10 = 2 × 5, прості множники числа 90 — це 2, 3, 3 і 5. У дільнику двійку можна взяти нуль або один раз, трійку — нуль, один або два рази, а п’ятірку — нуль або один раз. Це дає 2 × 3 × 2 = 12 дільників, зокрема 1. Якщо взяти дільник 90, потрібен лише один пакет, тому підходять 11 варіантів.",
       "Угорі дерева множників число 90. Від нього йдуть дві гілки до чисел 9 і 10."
     ],
     "ru": [
-      "В пекарне 90 булочек. Их нужно разложить поровну в пакеты без остатка, причём пакетов должно быть хотя бы два. Сколько разных вариантов наполнения одного пакета возможно?",
+      "В пекарне 90 булочек. Их нужно разложить поровну в пакеты без остатка, причём пакетов должно быть хотя бы два. Сколько булочек может быть в одном пакете? Посчитай, сколько разных чисел подходит.",
       "Разложи числа на обеих ветвях дерева на простые множители. Составляй делитель, выбирая, сколько раз взять каждый простой множитель.",
       "Так как 9 = 3 × 3, а 10 = 2 × 5, простые множители числа 90 — это 2, 3, 3 и 5. В делителе двойку можно взять ноль или один раз, тройку — ноль, один или два раза, а пятёрку — ноль или один раз. Получаем 2 × 3 × 2 = 12 делителей, включая 1. Если взять делитель 90, понадобится только один пакет, поэтому подходят 11 вариантов.",
       "Наверху дерева множителей число 90. От него идут две ветви к числам 9 и 10."
@@ -1693,19 +1699,19 @@
     },
     "en": [
       "Five identical packs contain N stickers each. Together their stickers can be shared evenly among 20 children. Must the number of stickers in one pack be divisible by 10?",
-      "What would happen if there were exactly enough stickers to give each child one?",
+      "What are the children sharing? Think about the stickers in one pack and the total from all the packs.",
       "No. With 4 stickers in each pack, the five packs give 5 × 4 = 20 stickers, enough to give each child one. The number in each pack is 4, which is not divisible by 10. One example like this is enough to rule out the claim.",
       "The first arrow shows N multiplied by 5 to make 5N. The second arrow shows 5N divided by 20 to make a whole number, marked by a square."
     ],
     "uk": [
       "У кожній із п’яти однакових пачок є по N наліпок. Усі ці наліпки разом можна поділити порівну між 20 дітьми. Чи обов’язково кількість наліпок в одній пачці ділиться на 10?",
-      "Що станеться, якщо наліпок рівно стільки, щоб кожна дитина отримала одну?",
+      "Яку кількість наліпок ділять між дітьми? Подумай про кількість в одній пачці й загальну кількість у всіх пачках.",
       "Ні. Якщо в кожній пачці по 4 наліпки, у п’яти пачках є 5 × 4 = 20 наліпок. Кожна дитина може отримати одну. В одній пачці 4 наліпки, а 4 не ділиться на 10. Такого прикладу достатньо, щоб спростувати твердження.",
       "Перша стрілка показує, що N множать на 5 й отримують 5N. Друга показує, що 5N ділять на 20 й отримують ціле число, позначене квадратом."
     ],
     "ru": [
       "В каждой из пяти одинаковых пачек по N наклеек. Все эти наклейки вместе можно разделить поровну между 20 детьми. Обязательно ли количество наклеек в одной пачке делится на 10?",
-      "Что получится, если наклеек ровно столько, чтобы каждый ребёнок получил одну?",
+      "Какое количество наклеек делят между детьми? Подумай о количестве в одной пачке и об общем количестве во всех пачках.",
       "Нет. Если в каждой пачке по 4 наклейки, в пяти пачках есть 5 × 4 = 20 наклеек. Каждый ребёнок может получить одну. В одной пачке 4 наклейки, а 4 не делится на 10. Одного такого примера достаточно, чтобы опровергнуть утверждение.",
       "Первая стрелка показывает, что N умножают на 5 и получают 5N. Вторая показывает, что 5N делят на 20 и получают целое число, обозначенное квадратом."
     ]
@@ -1769,7 +1775,7 @@
     "level": 2,
     "answer": 6,
     "en": [
-      "A bag holds stamps with several different pictures, with at least five stamps of each picture. Taking 25 stamps without looking guarantees five matching pictures, but taking 24 does not. How many different pictures are in the bag?",
+      "A bag holds stamps with several different pictures, with at least five stamps of each picture. Taking 25 stamps without looking guarantees five stamps bearing the same picture. Taking 24 does not guarantee this. How many different pictures are in the bag?",
       "What is the largest number you can take of each picture before you get five matching stamps?",
       "You can take four stamps of each picture and still have no group of five. A selection that avoids five matching pictures can never be larger than that. Since 24 is the largest possible size without a guarantee, four times the number of pictures is 24. There are 24 ÷ 4 = 6 pictures."
     ],
@@ -1951,17 +1957,17 @@
     "answer": 36,
     "en": [
       "A tile machine makes as many full trays of 37 tiles as it can. At least one tile went into the machine. The number of leftover tiles is one more than the number of full trays. How many different starting numbers of tiles are possible?",
-      "The leftover count must be less than 37 and must be at least one. Each allowed leftover count tells you the number of full trays.",
+      "Think about the tiles left over. Which leftover counts are possible before there are enough tiles to fill another tray?",
       "The leftovers can be any count from 1 to 36. If the count is r, there must be r − 1 full trays, so exactly one starting number works for each r: 37 × (r − 1) + r. These starting numbers are positive and distinct, giving 36 possibilities."
     ],
     "uk": [
       "Машина заповнює лотки по 37 плиток, доки на наступний повний лоток плиток уже не вистачає. У машину завантажили хоча б одну плитку. В остачі на одну плитку більше, ніж повних лотків. Скільки різних значень може мати початкова кількість плиток?",
-      "Остача має бути меншою за 37 і не меншою за 1. Кожна можлива остача визначає, скільки було повних лотків.",
+      "Подумай про остачу. Скільки плиток може залишитися, поки їх ще не вистачає на наступний повний лоток?",
       "Залишитися може від 1 до 36 плиток. Якщо лишилося r плиток, то повних лотків r − 1, тому для кожного r початкова кількість єдина: 37 × (r − 1) + r. Усі ці числа додатні й різні, тож є 36 варіантів."
     ],
     "ru": [
       "Машина заполняет лотки по 37 плиток, пока для следующего полного лотка плиток уже не хватает. В машину загрузили хотя бы одну плитку. В остатке на одну плитку больше, чем полных лотков. Сколько разных значений может принимать исходное число плиток?",
-      "Остаток должен быть меньше 37 и не меньше 1. Каждый возможный остаток определяет количество полных лотков.",
+      "Подумай об остатке. Сколько плиток может остаться, пока их ещё не хватает на следующий полный лоток?",
       "Может остаться от 1 до 36 плиток. Если осталось r плиток, полных лотков было r − 1, поэтому для каждого r подходит ровно одно начальное количество: 37 × (r − 1) + r. Все эти числа положительные и разные, значит, есть 36 вариантов."
     ]
   },
@@ -2252,17 +2258,17 @@
     "en": [
       "There are more than 100 seedlings. Whether the gardener makes groups of 3, 4 or 7, there are exactly two seedlings left after making as many full groups as possible. What is the smallest number of seedlings she could have?",
       "Set aside the two leftovers. The remaining count must be a multiple of 3, 4 and 7.",
-      "The three group sizes share no prime factors, so their least common multiple is 3 × 4 × 7 = 84. With the two leftovers added back, the possible counts start at 2, 86 and 170. The first count greater than 100 is 170."
+      "No two group sizes share a prime factor, so their least common multiple is 3 × 4 × 7 = 84. Add two to each multiple of 84, starting with 0. The first totals that meet the leftover condition are 2, 86 and 170. Both 2 and 86 are below 100. The first total greater than 100 is 170."
     ],
     "uk": [
       "Є понад 100 саджанців. Садівниця може розкладати їх групами по 3, 4 або 7. У кожному випадку після утворення якнайбільшої кількості повних груп залишаються рівно два саджанці. Яка найменша можлива кількість саджанців?",
       "Відклади два зайві саджанці. Решта має ділитися на 3, 4 і 7.",
-      "Розміри груп не мають спільних простих множників попарно, тому їхнє найменше спільне кратне дорівнює 3 × 4 × 7 = 84. Повертаючи два відкладені саджанці, отримуємо можливі кількості 2, 86, 170 і далі. Перша кількість, більша за 100, — 170."
+      "Жодні два розміри груп не мають спільного простого множника, тому їхнє найменше спільне кратне дорівнює 3 × 4 × 7 = 84. Додаємо 2 до кожного числа, кратного 84, починаючи з нуля. Перші кількості, за яких лишаються два саджанці, — 2, 86 і 170. І 2, і 86 менші за 100. Перша кількість, більша за 100, — 170."
     ],
     "ru": [
       "Есть больше 100 саженцев. Садовница может раскладывать их группами по 3, 4 или 7. В каждом случае после создания как можно большего числа полных групп остаются ровно два саженца. Какое наименьшее количество саженцев возможно?",
       "Отложи два лишних саженца. Оставшееся количество должно делиться на 3, 4 и 7.",
-      "У каждой пары размеров групп нет общих простых множителей, поэтому их наименьшее общее кратное равно 3 × 4 × 7 = 84. Возвращая два отложенных саженца, получаем возможные количества 2, 86, 170 и далее. Первое количество больше 100 — 170."
+      "У каждой пары размеров групп нет общих простых множителей, поэтому их наименьшее общее кратное равно 3 × 4 × 7 = 84. Прибавляем 2 к каждому числу, кратному 84, начиная с нуля. Первые числа, при которых остаются два саженца, — 2, 86 и 170. И 2, и 86 меньше 100. Первое число больше 100 — 170."
     ]
   },
   {
@@ -2273,17 +2279,17 @@
     "en": [
       "A craft club has at least 150 beads. In groups of 4, the last group is one bead short. The same happens in groups of 6 or groups of 9. What is the smallest number of beads the club could have?",
       "Add one bead in your head. The new total would make full groups in all three sizes.",
-      "The smallest common multiple of 4, 6 and 9 is 36. Adding one bead must give a multiple of 36 of at least 151. Four times 36 is 144 and five times 36 is 180, so 180 is the first multiple that works. Remove the trial bead to get 179."
+      "The first positive multiples of 9 are 9, 18, 27 and 36. Of these, only 36 is divisible by both 4 and 6. So the least common multiple is 36. Adding one bead must give a multiple of 36 of at least 151. Four times 36 is 144 and five times 36 is 180, so 180 is the first multiple that works. Remove the added bead to get 179."
     ],
     "uk": [
       "У гуртку є щонайменше 150 намистин. Якщо розкласти їх по 4, в останній групі бракуватиме однієї намистини. Те саме станеться при розкладанні по 6 або по 9. Яка найменша можлива кількість намистин?",
       "Подумки додай одну намистину. Нова кількість утворюватиме повні групи в усіх трьох випадках.",
-      "Найменше спільне кратне чисел 4, 6 і 9 дорівнює 36. Після додавання однієї намистини маємо отримати кратне 36, не менше ніж 151. Чотири рази по 36 — це 144, а п’ять разів по 36 — 180, тож перше потрібне кратне — 180. Забираємо додану намистину й отримуємо 179."
+      "Перші додатні кратні 9 — це 9, 18, 27 і 36. Серед них лише 36 ділиться і на 4, і на 6. Тож найменше спільне кратне дорівнює 36. Після додавання однієї намистини маємо отримати кратне 36, не менше ніж 151. Чотири рази по 36 — це 144, а п’ять разів по 36 — 180, тож перше потрібне кратне — 180. Забираємо додану намистину й отримуємо 179."
     ],
     "ru": [
       "В кружке есть хотя бы 150 бусин. Если разложить их по 4, в последней группе будет не хватать одной бусины. То же произойдёт при раскладывании по 6 или по 9. Какое наименьшее количество бусин возможно?",
       "Мысленно добавь одну бусину. Новое количество составит полные группы во всех трёх случаях.",
-      "Наименьшее общее кратное чисел 4, 6 и 9 равно 36. После добавления одной бусины нужно получить кратное 36, не меньшее 151. Четыре раза по 36 — это 144, а пять раз по 36 — 180, поэтому первое подходящее кратное — 180. Убираем добавленную бусину и получаем 179."
+      "Первые положительные числа, кратные 9, — это 9, 18, 27 и 36. Из них только 36 делится и на 4, и на 6. Значит, наименьшее общее кратное равно 36. После добавления одной бусины нужно получить кратное 36, не меньшее 151. Четыре раза по 36 — это 144, а пять раз по 36 — 180, поэтому первое подходящее кратное — 180. Убираем добавленную бусину и получаем 179."
     ]
   },
   {
@@ -2355,19 +2361,19 @@
     "level": 3,
     "answer": 19,
     "en": [
-      "A tin holds amber, violet and silver beads only. Taking 12 beads without looking is the smallest draw that guarantees an amber bead. The smallest draw that guarantees a violet bead is 13, and for silver it is 16. How many beads are in the tin?",
+      "A tin holds amber, violet and silver beads only. You draw beads without looking or putting any back. Taking 12 beads is the smallest draw that guarantees an amber bead. The smallest draw that guarantees a violet bead is 13, and for silver it is 16. How many beads are in the tin?",
       "One less than each guarantee gives the number of beads that are not that colour. When you add those three counts, how often does each bead get counted?",
-      "There are 11 beads that are not amber, 12 that are not violet and 15 that are not silver. Each bead is included in two of those counts, one for each colour it does not have. So 11 + 12 + 15 = 38 counts every bead twice. The tin holds 38 ÷ 2 = 19 beads."
+      "There are 11 beads that are not amber, 12 that are not violet and 15 that are not silver. Each bead is included in two of those counts, one for each other color. So 11 + 12 + 15 = 38 counts every bead twice, making 19 beads. Subtracting each count from 19 gives 8 amber, 7 violet and 4 silver beads. In the worst case, the first 11, 12 or 15 beads could all be of the other colors. The next bead must then be amber, violet or silver, respectively."
     ],
     "uk": [
-      "У бляшанці є лише бурштинові, фіолетові та сріблясті намистини. Щоб гарантовано дістати навмання бурштинову намистину, треба взяти щонайменше 12 намистин. Для фіолетової найменша кількість — 13, а для сріблястої — 16. Скільки намистин у бляшанці?",
+      "У бляшанці є лише бурштинові, фіолетові та сріблясті намистини. Дістаємо їх навмання й не кладемо назад. Найменша кількість намистин, за якої серед них обов’язково буде бурштинова, — 12. Для фіолетової найменша кількість — 13, а для сріблястої — 16. Скільки намистин у бляшанці?",
       "Відніми одиницю від кожної з трьох кількостей, що дають гарантію. Це кількості намистин інших кольорів. Скільки разів кожну намистину врахують у сумі трьох результатів?",
-      "Небурштинових намистин 11, нефіолетових — 12, а несріблястих — 15. Кожна намистина входить у два підрахунки, по одному для кожного з двох інших кольорів. Отже, у сумі 11 + 12 + 15 = 38 кожну намистину пораховано двічі. У бляшанці 38 ÷ 2 = 19 намистин."
+      "Намистин інших кольорів, крім бурштинового, — 11, крім фіолетового — 12, а крім сріблястого — 15. Кожну намистину враховано у двох із цих підрахунків. Отже, сума 11 + 12 + 15 = 38 рахує кожну намистину двічі. У бляшанці 38 ÷ 2 = 19 намистин. Віднімаємо кожну з трьох кількостей від 19 й отримуємо 8 бурштинових, 7 фіолетових і 4 сріблясті намистини. У найгіршому випадку перші 11, 12 чи 15 намистин можуть бути інших кольорів. Тоді вже наступна обов’язково буде відповідно бурштиновою, фіолетовою чи сріблястою."
     ],
     "ru": [
-      "В жестяной коробке есть только янтарные, фиолетовые и серебристые бусины. Чтобы гарантированно достать наугад янтарную бусину, нужно взять не меньше 12 бусин. Для фиолетовой наименьшее число — 13, а для серебристой — 16. Сколько бусин в коробке?",
+      "В жестяной коробке есть только янтарные, фиолетовые и серебристые бусины. Бусины достают наугад и не кладут обратно. Наименьшее число взятых бусин, при котором среди них обязательно будет янтарная, — 12. Для фиолетовой наименьшее число — 13, а для серебристой — 16. Сколько бусин в коробке?",
       "Вычти единицу из каждого из трёх чисел, которые дают гарантию. Получатся количества бусин других цветов. Сколько раз каждая бусина будет учтена в сумме трёх результатов?",
-      "Неянтарных бусин 11, нефиолетовых — 12, а несеребристых — 15. Каждая бусина входит в два подсчёта, по одному для каждого из двух других цветов. Значит, в сумме 11 + 12 + 15 = 38 каждая бусина посчитана дважды. В коробке 38 ÷ 2 = 19 бусин."
+      "Бусин других цветов, кроме янтарного, — 11, кроме фиолетового — 12, а кроме серебристого — 15. Каждая бусина входит в два из этих подсчётов. Значит, сумма 11 + 12 + 15 = 38 учитывает каждую бусину дважды. В коробке 38 ÷ 2 = 19 бусин. Вычитаем каждое из трёх чисел из 19 и получаем 8 янтарных, 7 фиолетовых и 4 серебристые бусины. В худшем случае первые 11, 12 или 15 бусин могут оказаться других цветов. Следующая бусина тогда обязательно будет соответственно янтарной, фиолетовой или серебристой."
     ]
   },
   {
@@ -2435,19 +2441,19 @@
     "en": [
       "Different digits hide behind A and B. What two-digit number is AB?",
       "Which digit times 3 ends in 1?",
-      "Only 7 gives a product ending in 1 when tripled. In 7 × 3 = 21, write 1 and carry 2. To reach 8 tens we need 3 × 2 + 2. Check 27 × 3 = 81.",
+      "Only 7 gives a product ending in 1 when tripled. In 7 × 3 = 21, write 1 and carry 2 tens. Subtract those 2 tens from the 8 tens in the product. The remaining 6 tens come from tripling A, so A = (8 − 2) ÷ 3 = 2. Check 27 × 3 = 81.",
       "AB multiplied by 3 gives 81."
     ],
     "uk": [
       "За літерами A і B сховалися різні цифри. Яке це двоцифрове число AB?",
       "Яка цифра при множенні на 3 дає число з останньою цифрою 1?",
-      "Лише 7 при множенні на 3 дає добуток з останньою цифрою 1. Маємо 7 × 3 = 21. Записуємо 1, переносимо 2 десятки. Щоб отримати 8 десятків, беремо 3 × 2 + 2. Перевірка 27 × 3 = 81.",
+      "Лише 7 при множенні на 3 дає добуток з останньою цифрою 1. Маємо 7 × 3 = 21. Записуємо 1, переносимо 2 десятки. Від 8 десятків у добутку віднімаємо ці 2 десятки. Решта 6 десятків утворилася від множення A на 3, тому A = (8 − 2) ÷ 3 = 2. Перевірка 27 × 3 = 81.",
       "AB помножили на 3 й отримали 81."
     ],
     "ru": [
       "За буквами A и B скрыты разные цифры. Какое это двузначное число AB?",
       "Какая цифра при умножении на 3 даёт число с последней цифрой 1?",
-      "Только 7 при умножении на 3 даёт произведение с последней цифрой 1. Получаем 7 × 3 = 21. Записываем 1, переносим 2 десятка. Чтобы получить 8 десятков, берём 3 × 2 + 2. Проверка 27 × 3 = 81.",
+      "Только 7 при умножении на 3 даёт произведение с последней цифрой 1. Получаем 7 × 3 = 21. Записываем 1, переносим 2 десятка. Из 8 десятков в произведении вычитаем эти 2 десятка. Остальные 6 десятков получены умножением A на 3, поэтому A = (8 − 2) ÷ 3 = 2. Проверка 27 × 3 = 81.",
       "AB умножили на 3 и получили 81."
     ]
   },
@@ -2467,17 +2473,17 @@
         "answer": 6,
         "explanations": {
           "en": [
-            "The numbers 5, 10, 15, 20 and 25 each let you divide the product by 5 once. Because 5 is prime, no other number adds a division.",
+            "The numbers 5, 10, 15, 20 and 25 each let you divide the product by 5 at least once. Because 5 is prime, no other number adds a division.",
             "You get one additional division from 25 = 5 × 5. The next multiple of 25 is 50, beyond 29. Three divisions from one number would require at least 125, which is also beyond 29.",
             "Thus the product can be divided by 5 exactly 5 + 1 = 6 times."
           ],
           "uk": [
-            "Числа 5, 10, 15, 20 і 25 дають по одному діленню добутку на 5. Оскільки 5 — просте число, жодне інше число не дає такого ділення.",
+            "Кожне з чисел 5, 10, 15, 20 і 25 дає щонайменше одне ділення добутку на 5. Оскільки 5 — просте число, жодне інше число не дає такого ділення.",
             "Маємо одне додаткове ділення завдяки 25 = 5 × 5. Наступне кратне 25 — це 50, а воно більше за 29. Для трьох ділень від одного числа потрібно щонайменше 125, а це теж більше за 29.",
             "Отже, добуток можна поділити на 5 рівно 5 + 1 = 6 разів."
           ],
           "ru": [
-            "Числа 5, 10, 15, 20 и 25 дают по одному делению произведения на 5. Поскольку 5 — простое число, ни одно другое число такого деления не даёт.",
+            "Каждое из чисел 5, 10, 15, 20 и 25 даёт хотя бы одно деление произведения на 5. Поскольку 5 — простое число, ни одно другое число такого деления не даёт.",
             "Получаем одно дополнительное деление благодаря 25 = 5 × 5. Следующее кратное 25 — это 50, а оно больше 29. Для трёх делений от одного числа нужно хотя бы 125, а это тоже больше 29.",
             "Значит, произведение можно разделить на 5 ровно 5 + 1 = 6 раз."
           ]
@@ -2648,17 +2654,17 @@
     "en": [
       "Multiply all the whole numbers from 1 to 32. How many times in a row can you divide the product by 5 and still have a whole number?",
       "Can you find a number from 1 to 32 that you can divide by 5 twice in a row and still get a whole number?",
-      "The multiples 5, 10, 15, 20, 25 and 30 give six factors of 5. Since 25 = 5 × 5, we get one extra. There are 7 in all."
+      "Each exact division removes one factor of 5. Since 5 is prime, only numbers divisible by 5 supply such a factor. Each of 5, 10, 15, 20, 25 and 30 gives at least one. Only 25 = 5 × 5 gives a second. So there are 6 + 1 = 7 exact divisions."
     ],
     "uk": [
       "Перемнож усі натуральні числа від 1 до 32. Скільки разів поспіль можна поділити добуток на 5 без остачі?",
       "Знайдеш число від 1 до 32, яке можна двічі поспіль поділити на 5 націло?",
-      "Числа 5, 10, 15, 20, 25 і 30 дають по одному множнику 5. Оскільки 25 = 5 × 5, маємо ще один. Усього 7."
+      "Кожне ділення націло забирає один множник 5. Оскільки 5 — просте число, такий множник дають лише числа, що діляться на 5. Кожне з чисел 5, 10, 15, 20, 25 і 30 дає щонайменше один такий множник. Лише 25 = 5 × 5 дає другий. Усього 6 + 1 = 7 ділень націло."
     ],
     "ru": [
       "Перемножь все натуральные числа от 1 до 32. Сколько раз подряд можно разделить произведение на 5 без остатка?",
       "Найдёшь число от 1 до 32, которое можно дважды подряд разделить на 5 нацело?",
-      "Числа 5, 10, 15, 20, 25 и 30 дают по одному множителю 5. Так как 25 = 5 × 5, есть ещё один. Всего 7."
+      "При каждом делении нацело убираем один множитель 5. Поскольку 5 — простое число, такой множитель дают только числа, которые делятся на 5. Каждое из чисел 5, 10, 15, 20, 25 и 30 даёт хотя бы один такой множитель. Только 25 = 5 × 5 даёт второй. Всего 6 + 1 = 7 делений нацело."
     ]
   },
   {
@@ -2990,17 +2996,17 @@
     "en": [
       "Use the tiles 0, 3, 3 and 8 exactly once each. How many different even four-digit numbers can you build?",
       "Split by the last digit and watch for a leading zero.",
-      "Ending in 0 gives 3380, 3830 and 8330. Ending in 8 gives 3038 and 3308. The arrangement 0338 is too short. That makes 5 numbers."
+      "Ending in 0 gives 3380, 3830 and 8330. Ending in 8 gives 3038 and 3308. The four written digits 0338 represent 338, a three-digit number. That makes 5 numbers."
     ],
     "uk": [
       "Використай картки 0, 3, 3 і 8 по одному разу. Скільки різних парних чотирицифрових чисел можна скласти?",
       "Розбий варіанти за останньою цифрою та стеж за нулем на початку.",
-      "З нулем у кінці маємо 3380, 3830 і 8330. З вісімкою — 3038 і 3308. Запис 0338 закороткий. Разом 5 чисел."
+      "З нулем у кінці маємо 3380, 3830 і 8330. З вісімкою — 3038 і 3308. Запис 0338 має чотири цифри й позначає трицифрове число 338. Разом 5 чисел."
     ],
     "ru": [
       "Используй карточки 0, 3, 3 и 8 по одному разу. Сколько разных чётных четырёхзначных чисел можно составить?",
       "Разбей варианты по последней цифре и следи за нулём в начале.",
-      "С нулём в конце получаем 3380, 3830 и 8330. С восьмёркой — 3038 и 3308. Запись 0338 слишком короткая. Всего 5 чисел."
+      "С нулём в конце получаем 3380, 3830 и 8330. С восьмёркой — 3038 и 3308. Запись 0338 содержит четыре цифры и обозначает трёхзначное число 338. Всего 5 чисел."
     ]
   },
   {
@@ -3014,6 +3020,12 @@
         "● ○ ●",
         "● ● ○"
       ]
+    },
+    "mistakeFeedback": {
+      "value": 7,
+      "en": "What does one mark in your tally stand for? How would you record the same lamp if it is lit in two different snapshots?",
+      "uk": "Що означає одна риска в твоєму підрахунку? Як позначиш ту саму лампу, якщо вона світиться на двох різних знімках?",
+      "ru": "Что означает одна чёрточка в твоём подсчёте? Как ты отметишь одну и ту же лампу, если она горит на двух разных снимках?"
     },
     "en": [
       "A lamp panel changes every second. Each lit lamp (●) goes dark and each dark lamp (○) lights up. Count the lit lamps in seven snapshots, starting with the picture and taking one each second. What is the total?",
@@ -3237,17 +3249,17 @@
     "level": 3,
     "answer": 36,
     "en": [
-      "Write a two-digit square AB followed by its reverse to make ABBA. What is the smallest such square with different nonzero digits for which ABBA is divisible by both 9 and 11?",
+      "A square number comes from multiplying an integer by itself. Write a two-digit square number AB followed by its digits in reverse to make ABBA. What is the smallest such square number with different nonzero digits for which ABBA is divisible by both 9 and 11?",
       "ABBA equals 1001 × A + 110 × B. Check the digit sum as well.",
       "By place value, ABBA = 1000 × A + 100 × B + 10 × B + A = 1001 × A + 110 × B. Both 1001 and 110 are multiples of 11. For divisibility by 9, check the digit sum. The first two-digit squares are 16, 25 and 36. The digit sums of 1661, 2552 and 3663 are 14, 14 and 18. Only 18 is a multiple of 9, so the smallest square that works is 36."
     ],
     "uk": [
-      "Після двоцифрового квадрата AB допиши його цифри у зворотному порядку, щоб отримати ABBA. Знайди найменший такий квадрат з різними ненульовими цифрами, для якого ABBA ділиться і на 9, і на 11.",
+      "Квадрат числа отримуємо, коли множимо ціле число саме на себе. Після двоцифрового квадрата AB допиши його цифри у зворотному порядку, щоб отримати ABBA. Знайди найменший такий квадрат з різними ненульовими цифрами, для якого ABBA ділиться і на 9, і на 11.",
       "ABBA дорівнює 1001 × A + 110 × B. Перевір також суму цифр.",
       "Запишемо за розрядами. ABBA = 1000 × A + 100 × B + 10 × B + A = 1001 × A + 110 × B. І 1001, і 110 діляться на 11. Для перевірки подільності на 9 знайдемо суму цифр. Перші двоцифрові квадрати — 16, 25 і 36. Суми цифр чисел 1661, 2552 і 3663 дорівнюють відповідно 14, 14 і 18. Лише 18 ділиться на 9, тому найменший потрібний квадрат — 36."
     ],
     "ru": [
-      "После двузначного квадрата AB допиши его цифры в обратном порядке, чтобы получить ABBA. Найди наименьший такой квадрат с разными ненулевыми цифрами, для которого ABBA делится и на 9, и на 11.",
+      "Квадрат числа получается, когда целое число умножают само на себя. После двузначного квадрата AB допиши его цифры в обратном порядке, чтобы получить ABBA. Найди наименьший такой квадрат с разными ненулевыми цифрами, для которого ABBA делится и на 9, и на 11.",
       "ABBA равно 1001 × A + 110 × B. Проверь также сумму цифр.",
       "Запишем число по разрядам. ABBA = 1000 × A + 100 × B + 10 × B + A = 1001 × A + 110 × B. И 1001, и 110 делятся на 11. Для проверки делимости на 9 найдём сумму цифр. Первые двузначные квадраты — 16, 25 и 36. Суммы цифр чисел 1661, 2552 и 3663 равны соответственно 14, 14 и 18. Только 18 делится на 9, значит, наименьший подходящий квадрат — 36."
     ]
@@ -3343,19 +3355,19 @@
     "en": [
       "On a rectangular card 12 cm wide and 8 cm high, join the midpoints of neighbouring sides. How many square centimetres are inside PQRS?",
       "Find the area outside PQRS using four right triangles.",
-      "Each corner triangle has legs 6 and 4, so its area is 6 × 4 ÷ 2 = 12. Take away four triangles from the card. That leaves 12 × 8 − 4 × 12 = 48 square centimetres.",
+      "The two legs of each corner triangle are half of two adjacent sides of the card. They meet at a right angle and measure 6 cm and 4 cm, so each triangle has area 6 × 4 ÷ 2 = 12. Take away four triangles from the card. That leaves 12 × 8 − 4 × 12 = 48 square centimetres.",
       "P, Q, R and S are the midpoints of the top, right, bottom and left edges, joined in order."
     ],
     "uk": [
       "На прямокутній картці завширшки 12 см і заввишки 8 см з’єднай середини сусідніх сторін. Скільки квадратних сантиметрів усередині PQRS?",
       "Знайди площу за межами PQRS за допомогою чотирьох прямокутних трикутників.",
-      "Кожен кутовий трикутник має катети 6 і 4, тож його площа 6 × 4 ÷ 2 = 12. Від площі картки віднімемо площі чотирьох трикутників. Залишиться 12 × 8 − 4 × 12 = 48 квадратних сантиметрів.",
+      "Дві сторони кожного кутового трикутника — це половини сусідніх сторін картки. Вони сходяться під прямим кутом і мають довжини 6 см та 4 см. Площа кожного трикутника дорівнює 6 × 4 ÷ 2 = 12. Від площі картки віднімемо площі чотирьох трикутників. Залишиться 12 × 8 − 4 × 12 = 48 квадратних сантиметрів.",
       "P, Q, R і S — середини верхньої, правої, нижньої та лівої сторін, з’єднані по порядку."
     ],
     "ru": [
       "На прямоугольной карточке шириной 12 см и высотой 8 см соедини середины соседних сторон. Сколько квадратных сантиметров внутри PQRS?",
       "Найди площадь за пределами PQRS с помощью четырёх прямоугольных треугольников.",
-      "У каждого углового треугольника катеты 6 и 4, поэтому его площадь 6 × 4 ÷ 2 = 12. Из площади карточки вычтем площади четырёх треугольников. Останется 12 × 8 − 4 × 12 = 48 квадратных сантиметров.",
+      "Две стороны каждого углового треугольника — это половины соседних сторон карточки. Они сходятся под прямым углом, их длины — 6 см и 4 см. Площадь каждого треугольника равна 6 × 4 ÷ 2 = 12. Из площади карточки вычтем площади четырёх треугольников. Останется 12 × 8 − 4 × 12 = 48 квадратных сантиметров.",
       "P, Q, R и S — середины верхней, правой, нижней и левой сторон, соединённые по порядку."
     ]
   },
@@ -3366,18 +3378,18 @@
     "answer": 1,
     "en": [
       "Six musicians want to rehearse in trios. Each pair must play together exactly once. What is the smallest number of extra musicians needed? The rule must include everyone who joins.",
-      "Each rehearsal gives a musician two partners. Can five partners be split into pairs?",
-      "Each rehearsal gives a musician exactly two new partners, so the total number of partners must be even. With six musicians each needs five partners, which is odd. Add one musician. Number them 1 through 7. The trios 123, 145, 167, 246, 257, 347 and 356 cover every pair once. Just 1 extra musician works."
+      "Each time a musician plays in a trio, they meet two partners. Can five partners be split into pairs?",
+      "A musician who plays in a trio meets two new partners. Since no pair may repeat, each musician needs an even number of partners. With six musicians each needs five partners, so six cannot work. Add one musician and number them 1 through 7. Use the trios 123, 145, 167, 246, 257, 347 and 356. Each trio has three unordered pairs. For example, musician 1 meets 2, 3, 4, 5, 6 and 7 in the first three trios. Check each of the other musicians the same way. Each meets the six others just once, so the seven trios cover 7 × 3 = 21 different pairs. Just 1 extra musician works."
     ],
     "uk": [
       "Шість музикантів хочуть репетирувати трійками. Кожна пара має зіграти разом рівно один раз. Скільки щонайменше музикантів треба додати? Правило стосується й новачків.",
-      "На кожній репетиції музикант має двох партнерів. Чи можна розбити п’ятьох партнерів на пари?",
-      "На кожній репетиції музикант отримує рівно двох нових партнерів, тож загальна кількість партнерів має бути парною. Якщо музикантів шість, у кожного п’ять партнерів, а це непарне число. Додамо одного. Пронумеруємо всіх від 1 до 7. Трійки 123, 145, 167, 246, 257, 347 і 356 охоплюють кожну пару рівно раз. Потрібен 1 музикант."
+      "Коли музикант бере участь у репетиції трійки, у нього двоє партнерів. Чи можна розбити п’ятьох партнерів на пари?",
+      "Коли музикант грає в трійці, він має двох нових партнерів. Пари не можуть повторюватися, тож кількість партнерів у кожного має бути парною. Якщо музикантів шість, у кожного має бути п’ять партнерів, а це непарне число. Додамо одного музиканта й пронумеруємо всіх від 1 до 7. Візьмемо трійки 123, 145, 167, 246, 257, 347 і 356. У кожній трійці є три пари, якщо не враховувати порядок. Наприклад, у перших трьох трійках музикант 1 грає з 2, 3, 4, 5, 6 і 7. Так само можна перевірити решту музикантів. Кожен грає з усіма шістьма іншими рівно раз, тому сім трійок дають 7 × 3 = 21 різну пару. Достатньо 1 додаткового музиканта."
     ],
     "ru": [
       "Шесть музыкантов хотят репетировать тройками. Каждая пара должна сыграть вместе ровно один раз. Сколько музыкантов нужно добавить как минимум? Правило касается и новичков.",
-      "На каждой репетиции у музыканта два партнёра. Можно ли разбить пятерых партнёров на пары?",
-      "На каждой репетиции у музыканта ровно два новых партнёра, поэтому общее число партнёров должно быть чётным. Если музыкантов шесть, у каждого пять партнёров, а это нечётное число. Добавим одного. Пронумеруем всех от 1 до 7. Тройки 123, 145, 167, 246, 257, 347 и 356 охватывают каждую пару ровно раз. Нужен 1 музыкант."
+      "Когда музыкант играет в тройке, у него два партнёра. Можно ли разбить пятерых партнёров на пары?",
+      "Когда музыкант играет в тройке, у него два новых партнёра. Пары не могут повторяться, поэтому у каждого должно быть чётное число партнёров. Если музыкантов шесть, у каждого должно быть пять партнёров, а это нечётное число. Добавим одного музыканта и пронумеруем всех от 1 до 7. Возьмём тройки 123, 145, 167, 246, 257, 347 и 356. В каждой тройке есть три пары, если не учитывать порядок. Например, в первых трёх тройках музыкант 1 играет с 2, 3, 4, 5, 6 и 7. Так же можно проверить остальных музыкантов. Каждый играет со всеми шестью остальными ровно раз, поэтому семь троек дают 7 × 3 = 21 разную пару. Достаточно 1 дополнительного музыканта."
     ]
   },
   {
@@ -3397,19 +3409,19 @@
       ]
     },
     "en": [
-      "Four rods A to D each cover five square cells. They form a ring without overlapping. Each cell has side 3 cm. What is the area of the central opening in square centimetres?",
+      "Four rods A to D each cover five square cells. They form the ring shown in the picture without overlapping. Each cell has side 3 cm. What is the area of the central opening in square centimetres?",
       "Find the side of the opening in cells, then in centimetres.",
       "The outer square spans 6 cells. The border uses one cell on each side, leaving 4 across. The opening is 4 × 3 = 12 cm wide and just as high. Its area is 12 × 12 = 144 square centimetres.",
       "A six-by-six grid has rods on the border. A covers the first five cells of the top row. B, C and D continue clockwise, each covering five border cells. The middle is empty."
     ],
     "uk": [
-      "Чотири планки від A до D займають по п’ять квадратних клітинок. Вони утворюють кільце без перекриттів. Сторона клітинки 3 см. Яка площа отвору в центрі у квадратних сантиметрах?",
+      "Чотири планки від A до D займають по п’ять квадратних клітинок. Вони утворюють показане на малюнку кільце без перекриттів. Сторона клітинки 3 см. Яка площа отвору в центрі у квадратних сантиметрах?",
       "Знайди сторону отвору в клітинках, а потім у сантиметрах.",
       "Зовнішній квадрат має сторону 6 клітинок. Рамка забирає по одній з обох боків, лишається 4. Ширина й висота отвору дорівнюють 4 × 3 = 12 см. Площа — 12 × 12 = 144 квадратні сантиметри.",
       "На сітці 6 на 6 планка A займає перші п’ять клітинок верхнього ряду. B, C і D продовжують рамку за годинниковою стрілкою, кожна займає п’ять клітинок краю. Середина порожня."
     ],
     "ru": [
-      "Четыре планки от A до D занимают по пять квадратных клеток. Они образуют кольцо без перекрытий. Сторона клетки 3 см. Какова площадь отверстия в центре в квадратных сантиметрах?",
+      "Четыре планки от A до D занимают по пять квадратных клеток. Они образуют показанное на рисунке кольцо без перекрытий. Сторона клетки 3 см. Какова площадь отверстия в центре в квадратных сантиметрах?",
       "Найди сторону отверстия в клетках, а затем в сантиметрах.",
       "Сторона внешнего квадрата равна 6 клеткам. Рамка забирает по одной с обеих сторон, остаётся 4. Ширина и высота отверстия равны 4 × 3 = 12 см. Площадь — 12 × 12 = 144 квадратных сантиметра.",
       "На сетке 6 на 6 планка A занимает первые пять клеток верхнего ряда. B, C и D продолжают рамку по часовой стрелке, каждая занимает пять клеток края. Середина пустая."

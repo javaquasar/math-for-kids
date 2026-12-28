@@ -1,6 +1,6 @@
-import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { libraryWords } from "../../src/content/library-copy";
+import { readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
 
@@ -40,11 +40,14 @@ async function openRelated(page: Page, id: string) {
 }
 
 test.use({ reducedMotion: "reduce" });
-test.skip(!existsSync("content/library.json"), "The optional problem library is absent.");
+const source = readLibrary("content");
+test.skip(!source, "The optional problem library is absent.");
 
 test("W23 compares last-move rules and keeps the original shell draft and the new star draft apart", async ({ page }) => {
   await start(page);
   const evidence = await getEvidence(page);
+  const shellGame = source?.find(item => item.id === "M013");
+  if (!shellGame) throw new Error("Missing M013 shell game");
   await openNamedCase(page, "M013");
   await expect(figure(page)).toHaveAccessibleName(/Eighteen shells, shown in three rows of six/i);
   await expect(panel(page)).toContainText(/taking the last piece loses.*taking it wins/i);
@@ -56,7 +59,8 @@ test("W23 compares last-move rules and keeps the original shell draft and the ne
 
   await answer(page).fill("4");
   await button(page, "Show hint").press("Enter");
-  await expect(hint(page)).toContainText("Start at one shell.");
+  await expect(hint(page)).toHaveText(shellGame.en[1]);
+  await expect(hint(page)).not.toContainText(/\b(?:5|11|16|five)\b/u);
   await openRelated(page, "M119");
   await expect(answer(page)).toHaveValue("");
   await expect(hint(page)).toHaveCount(0);
@@ -85,7 +89,8 @@ test("W23 compares last-move rules and keeps the original shell draft and the ne
   await expect(question(page)).toHaveText("Задача M013");
   await expect(related(page)).toBeFocused();
   await expect(answer(page)).toHaveValue("4");
-  await expect(hint(page)).toContainText(/Начни с одной ракушки/);
+  await expect(hint(page)).toHaveText(shellGame.ru[1]);
+  await expect(hint(page)).not.toContainText(/\b(?:5|11|16)\b|пят[ьи]/iu);
   await expect(solution(page)).toHaveCount(0);
 
   await switchLanguage(page, "ru", "en");
