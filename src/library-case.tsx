@@ -20,6 +20,8 @@ import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
 import { LibraryStrategyCardView } from "./library-strategy-card";
 import { LibraryWorkedReasoning } from "./library-worked-reasoning";
+import { LibraryMethodReview } from "./library-method-review";
+import { libraryMethodReview } from "./content/library-method-review";
 import { LibraryVariants } from "./library-variants";
 import { LibraryFirstSteps } from "./library-first-steps";
 import { libraryDraftKey } from "./learning/library-answer-edits";
@@ -130,6 +132,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   }
 
   const worked = item.workedReasoning;
+  const methodReview = done && libraryMethodReview(item, locale);
   const workedResolution = done && worked && workedShown === worked.steps.length ? worked.final.bridge : undefined;
 
   const exercise = <>
@@ -206,7 +209,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
     {!done && item.firstSteps && <LibraryFirstSteps key={"first-steps-" + attempt} plan={item.firstSteps} locale={locale}
       focusAnswer={() => answerField.current?.focus()} />}
 
-    {worked && <LibraryWorkedReasoning key={attempt} plan={worked} locale={locale} done={done}
+    {!done && worked && <LibraryWorkedReasoning key={attempt} plan={worked} locale={locale}
       shown={workedShown} onShownChange={setWorkedShown} focusProblem={focusProblem} reveal={reveal} />}
 
     {strategy && <LibraryStrategyCardView key={contextId ?? "catalogue"} card={strategy} locale={locale} />}
@@ -222,6 +225,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       {workedResolution && <p id="library-worked-resolution">{workedResolution}</p>}
       <p>{item.solution}</p>
       {practiceNote && <p id="library-mixed-solution-note">{practiceNote}</p>}
+      {methodReview && <LibraryMethodReview steps={methodReview} locale={locale} />}
       {retryNote}
       <Button variant="secondary" aria-describedby={retryNoteId} onClick={() => {
         retry();

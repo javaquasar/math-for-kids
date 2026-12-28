@@ -450,6 +450,34 @@ Keep the original question, its drawing when present, the answer field and the o
 
 The learner can submit an answer or request the full solution directly at any point. On M045, after both explanations, finish the carry argument in the solution whether the child checks a correct answer or requests the solution. A child who requests the solution directly before those steps sees the original argument. Opening an intermediate explanation never submits an answer. Keep predictions private and leave assessed review unchanged. See [draft behavior](data-model.md#problem-library-drafts) and [QA28](quality-assurance.md#worked-reasoning-checks).
 
+### Reviewing a method after solving
+
+[W40](implementation-roadmap.md#method-review-after-solving) gives the learner a second way into the reasoning. During the [site audit](site-audit.md#a4--help-and-transfer-have-uneven-coverage), opening the solution of M045 directly showed the equation `50A = 94B + C` and hid the simpler carry argument. The same gap appeared on returning to that solution.
+
+Keep the [predictive walkthrough](#worked-reasoning) available while the problem is open. After a correct answer or an explicit reveal, offer a closed review inside the visible solution. Give both routes the same reading choices. Keep the distinction between an answer the learner found and one the learner requested. Show explanations in order, in the selected language. Leave out invitations to guess, check or submit the result again.
+
+```mermaid
+flowchart TD
+    Open[Unfinished problem] -->|Optional| Predict[Predict before revealing a step]
+    Predict --> Open
+    Open -->|Correct answer or requested solution| Gate[Apply the existing word checks]
+    Saved[Return to a saved solution] --> Gate
+    Gate -->|Solution visible| Solution[Read the solution]
+    Solution -->|Optional| Method[Review the method]
+    Method -->|Close| Solution
+    Solution -->|Optional| Examples[Try either related example]
+```
+
+| Problem | First observation | Reasoning | Conclusion |
+| --- | --- | --- | --- |
+| M045 | Even 99 × 6 gives only 594, so B is between 1 and 5. | The carry is at most 3. Only a zero carry lets 5 × A plus the carry end in 0. This forces B = 1. | The units give C = 6. From 6 × A = 10 + A, obtain A = 2. Check 21 × 6 = 126 against the original drawing. |
+| M081 | Set two seedlings aside. More than 98 remain. | The remaining count must be a multiple of 3, 4 and 7. The smallest positive common multiple is 84. | The first multiple above 98 is 168. Put back the two seedlings to get 170. |
+| M090 | The multiples of 5 through 32 are 5, 10, 15, 20, 25 and 30. | Only 25 supplies a second five. A third would need at least 125. | Six first divisions and one extra division give seven. |
+
+Opening the review shows the first explanation. Each request for the next step adds one explanation below the earlier ones. After the third step all three remain readable. Close the panel with its button or Escape. Reopen it during the same visit to read the steps already shown.
+
+Keep the parent result, any original drawing and both [related examples](#related-examples) in place. Opening the review should never require a retry or a prior walkthrough. After a reload, offer it again on the saved solution. See [draft boundaries](data-model.md#problem-library-drafts) and [QA39](quality-assurance.md#method-review-checks).
+
 ### Related examples
 
 W30 gives the learner another chance to use a method after reading a solution. In M045, M081 or M090, check a correct answer or open the full solution. Either route offers the same two examples. Reading the [walkthrough](#worked-reasoning) first is optional.

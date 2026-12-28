@@ -5,10 +5,9 @@ import type { Locale } from "./content/publication";
 import { Button } from "./ui";
 import "./library-worked-reasoning.css";
 
-export function LibraryWorkedReasoning({ plan, locale, done, shown, onShownChange, reveal, focusProblem }: {
+export function LibraryWorkedReasoning({ plan, locale, shown, onShownChange, reveal, focusProblem }: {
   plan: LibraryWorkedReasoningPlan;
   locale: Locale;
-  done: boolean;
   shown: number;
   onShownChange: (shown: number) => void;
   reveal: () => void;
@@ -36,7 +35,7 @@ export function LibraryWorkedReasoning({ plan, locale, done, shown, onShownChang
   }
 
   function show() {
-    requestedFocus.current = done ? "explanation" : "prediction";
+    requestedFocus.current = "prediction";
     setOpen(true);
   }
 
@@ -49,8 +48,6 @@ export function LibraryWorkedReasoning({ plan, locale, done, shown, onShownChang
     requestedFocus.current = "prediction";
     onShownChange(0);
   }
-
-  if (done && shown === 0) return null;
 
   return <div className="library-worked-reasoning" onKeyDown={event => {
     if (open && event.key === "Escape") {
@@ -74,17 +71,17 @@ export function LibraryWorkedReasoning({ plan, locale, done, shown, onShownChang
             <p>{explanation}</p>
           </li>)}
       </ol>}
-      {!done && <section className="library-worked-pending" aria-labelledby="library-worked-prediction">
+      <section className="library-worked-pending" aria-labelledby="library-worked-prediction">
         <h4 id="library-worked-prediction" ref={prediction} tabIndex={-1}>{copy.predict(shown + 1)}</h4>
         <p id="library-worked-prompt">{current.prompt}</p>
         {shown === 0 && <p className="library-worked-invite">{copy.invite}</p>}
         {revealingSolution
           ? <Button id="library-worked-reveal" onClick={reveal}>{copy.finish}</Button>
           : <Button id="library-worked-next" onClick={next}>{copy.next}</Button>}
-      </section>}
+      </section>
       <div className="library-worked-actions">
         <Button id="library-worked-back" variant="quiet" onClick={focusProblem}>{copy.back}</Button>
-        {!done && shown > 0 && <Button id="library-worked-restart" variant="quiet" onClick={restart}>
+        {shown > 0 && <Button id="library-worked-restart" variant="quiet" onClick={restart}>
           {copy.restart}
         </Button>}
         <Button id="library-worked-close" variant="quiet" onClick={close}>{copy.close}</Button>
