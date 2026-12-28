@@ -1,6 +1,6 @@
 # Site development plan after W32
 
-**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. The items fit the existing [nine milestones](implementation-plan.md). [W33–W36](implementation-roadmap.md#recall-and-recovery) reached Pages in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0). [W37](deployment.md#w37-publication-record) reached Pages at `3257a1e`. [W38](deployment.md#w38-publication-record) reached Pages at `23ef6d6`. [W39](deployment.md#w39-publication-record) reached Pages at `d70b982`. [W40](deployment.md#w40-publication-record) reached Pages at `86ee3ac`. [W41](implementation-roadmap.md#return-to-a-mixed-library-set) is in local development. W42–W43 remain proposals. Publication, assessment policy changes and collection imports require their own scope.
+**Proposed on 27 December 2026 against [v0.5.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.5.0).** The [site audit](site-audit.md) supplies the baseline. The items fit the existing [nine milestones](implementation-plan.md). [W33–W36](implementation-roadmap.md#recall-and-recovery) reached Pages in [v0.6.0](https://github.com/javaquasar/math-for-kids/releases/tag/v0.6.0). [W37](deployment.md#w37-publication-record) reached Pages at `3257a1e`. [W38](deployment.md#w38-publication-record) reached Pages at `23ef6d6`. [W39](deployment.md#w39-publication-record) reached Pages at `d70b982`. [W40](deployment.md#w40-publication-record) reached Pages at `86ee3ac`. [W41](deployment.md#w41-publication-record) reached Pages at `b45ae75`. [W42](implementation-roadmap.md#client-delivery-and-profile-costs) is in local development. W43 remains a proposal. Publication, assessment policy changes and collection imports require their own scope.
 
 **Teaching priority.** A learner must be able to trust what Review says they remembered. Follow with recovery work so a child can continue learning when part of the site fails. Improve navigation and teaching on the material already available. Prepare observation sessions in parallel. Keep the 15 assessed skills, published IDs, single-language sessions, local profile and existing review intervals.
 
@@ -92,11 +92,13 @@ Prototype one secondary return in Practice using the existing W32 position. Name
 
 ### W42 · Measure before splitting the client
 
+**Local decision.** The [comparison with W41](library-delivery.md) supports deferring the catalogue and activities while keeping the Practice links available. Leave the storage schema unchanged.
+
 Use the [D17 paired method](divisibility-delivery.md) on the same machine and pinned toolchain. Alternate baseline and candidate for at least six cold visits per route per build. Include Learn, Review, Practice, Library and an illustrated problem reached through the catalogue. Record transferred script bytes, requests, time to the first enabled useful control and median and range. Compare input-to-confirmation and reopening with 0, 100 and 1,000 synthetic events. Keep timing traces outside the published client.
 
 If measurements justify it, extract the small Library link and load the activity code only on entry. Treat storage optimisation as a separate decision. Do not change the schema on the basis of a single network trace.
 
-**Accept with QA04, QA11, QA14 and [workbook delivery checks](quality-assurance.md#workbook-delivery-checks).** Publish the comparison with the tested revisions and environment. For a proposed split, unrelated routes must avoid the optional feature request and transfer fewer script bytes. Check library entry, a failed download, retry, return focus and older profiles. Investigate slower first interaction or saves outside the baseline variation before proceeding. A recorded decision to keep the current layout of the code is a valid result.
+**Accept with [QA41](quality-assurance.md#library-delivery-checks), QA04, QA11, QA14 and [workbook delivery checks](quality-assurance.md#workbook-delivery-checks).** Publish the comparison with the tested revisions and environment. For a proposed split, unrelated routes must avoid the optional feature request and transfer fewer script bytes. Check library entry, a failed download, retry, return focus and older profiles. Investigate slower first interaction or saves outside the baseline variation before proceeding. A recorded decision to keep the current layout of the code is a valid result.
 
 ## Working with learners
 

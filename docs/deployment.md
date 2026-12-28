@@ -155,6 +155,17 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W41 publication record
+
+[PR 64](https://github.com/javaquasar/math-for-kids/pull/64) published [return to a mixed library set](information-architecture.md#returning-to-a-library-set) on 28 December 2026. The [first run](https://github.com/javaquasar/math-for-kids/actions/runs/52300877666/job/161747183216) stopped in D2 when the rule stayed on 4. A controlled delay on W40 and W41 reproduced how closing Settings could redirect Enter to the settings button. The [test](../tests/e2e/divisibility-lessons.spec.ts) now waits for focus to return and checks 4 → 6 → 4 → 6. The [final PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52304064248) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52305824845) each passed 2,854 Vitest and 808 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `b45ae75eaf170ae8639b465bcfea80b86aa718ea` |
+| Verified main client | 1,092 files, SHA-256 `2025ecf56bdeccbc7a86fff5e31cc4651eb5e22f365f5062a5060d0d01c975e2` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52305824845/job/161770708965) | Deployment completed at 13:46:50 UTC. The hosted check with the library passed in 15.8 seconds. |
+| Independent visit | The same revision was served before and after the visit. All 13 sampled routes returned 200. The 17 browser checks included all three languages at 320 px with double text. M102 reopened at 4 of 4 with the figure, draft and clue. The overview reopened at 3 of 6. The main link still opened the catalogue. |
+
 ## W40 publication record
 
 [PR 63](https://github.com/javaquasar/math-for-kids/pull/63) published [method review after solving](problem-practice.md#reviewing-a-method-after-solving) on 28 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52289023705) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52291227257) each passed 2,853 Vitest and 804 Chromium tests.

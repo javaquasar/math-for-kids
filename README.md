@@ -92,7 +92,9 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 
-**[Return to a set in the W41 local preview](docs/information-architecture.md#returning-to-a-library-set).** With a mixed library set open, go to Practice. Follow the link showing your position to return, or choose the main library entry to browse. Once you leave the set for the catalogue, you can still resume it from there.
+**W42 local preview.** Learn, Review and Practice can open without loading the library activities. See the [comparison of page loads and draft saves](docs/library-delivery.md).
+
+**[Return to a mixed library set](docs/information-architecture.md#returning-to-a-library-set).** With a mixed library set open, go to Practice. Follow the link showing your position to return, or choose the main library entry to browse. Once you leave the set for the catalogue, you can still resume it from there.
 
 **[Mix library topics](docs/problem-practice.md#mixed-library-sets).** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
 

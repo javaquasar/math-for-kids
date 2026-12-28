@@ -46,6 +46,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA38 | [Vary number size in terminology](#varying-number-size-in-terminology) for both question directions. | Each variable role occupies different ranks. An unfinished exercise keeps its original equation. | W39 complete delivery cycles, independent arithmetic and a two-build return. |
 | QA39 | [Read the method after solving](#method-review-checks) on M045, M081 and M090. | A saved or newly visible solution offers the same optional explanations. Reading preserves the original work. | W40 direct and guided routes, language, figures, keyboard return, mixed set and storage checks. |
 | QA40 | [Return to a library set](#return-to-a-library-set) from Practice or browse the catalogue. | The link identifies the activity and position. The chosen problem, drawing, help and draft stay together. | W41 four and six positions, language, explicit exit, separate saved problem, due card and missing library. |
+| QA41 | [Compare library delivery](#library-delivery-checks) and confirm a draft with three sizes of history. | A learner can open an illustrated task, save and reopen the same work. Unrelated pages avoid any deferred library code. | W42 paired cold visits, save and reopen distributions, failure, retry and focus evidence. |
 
 ## Recall across activities
 
@@ -846,6 +847,17 @@ Run the [D17 browser tests](../tests/e2e/divisibility-delivery.spec.ts) on the p
 | QA06 · Navigation | The title and Back link remain available when loading is slow. A completed load stays on the intended question. Returning to the lesson or Practice restores focus to the initiating link, including after resuming the lesson from Today. |
 | QA09 · Localized feedback | Use English, Ukrainian and Russian separately across pending, error and restored views. Check the current language, reachable controls and readable feedback at narrow widths. |
 | QA11 · Recovery | Fail the exercise script and stylesheet separately. An explicit retry with connectivity restored opens the selected step and draft. Back remains an exit. Preserve the regular workbook, a partial D10 and a paused review. No attempt or award is created by loading. |
+
+### Library delivery checks
+
+Run the [W42 comparison](library-delivery.md#repeat-the-comparison) separately from CI and from other builds. Use a single machine, pinned tools and disposable profiles. Identify both packages and the source of each. Keep timings and synthetic histories out of the web client.
+
+| Check | Expected evidence |
+| --- | --- |
+| QA04 · First use | Alternate two builds for at least six cold visits per route per build. Rotate Learn, Review, Practice, Library and an illustrated task opened through the catalogue. Record requests, encoded JavaScript bytes, median and range to a visible enabled control with the learner store ready. For the task, require the matching picture and separate the final activation from the full journey. |
+| QA11 · Profile size | Compare input to confirmed save, then reopening, with 0, 100 and 1,000 synthetic review events. Match the attempt records to the events. Confirm the new draft reached storage and the exact value returned. Reject a pre-existing ready state, a failed write or a changed history. Investigate slower interactions or writes outside baseline variation. |
+| QA14 · Optional activity | For a split, Learn, Review and Practice transfer less JavaScript and never request the activity module. Distinguish the W41 edition lookup for an existing set from the module. Confirm both direct entry and the [Practice return](#return-to-a-library-set) with a profile from the earlier build. |
+| QA06, QA09, QA11 · Recovery | Hold and fail the deferred script and any deferred stylesheet separately. Check Back, explicit retry, restored focus, original problem, illustration, clue and draft. Observe the loading and error messages in each language. Keep earlier progress and review records intact. |
 
 ### Workbook generator audit
 

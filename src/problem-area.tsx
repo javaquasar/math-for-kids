@@ -1,7 +1,7 @@
 import { DivisibilityLink, DivisibilityPracticeLink } from "./divisibility-entry";
 import { PuzzlesLink } from "./puzzles-page";
 import { TerminologyLink } from "./terminology-link";
-import { LibraryLink, useLibraryReturn } from "./library-page";
+import { LibraryLink, useLibraryReturn } from "./library-entry";
 import { useLayoutEffect } from "react";
 import type { ProblemCatalogue, ProblemPrompt, ProblemSummary } from "./content/problem-schema";
 import { findProblems, selectChallenge, type ProblemFilters } from "./learning/problems";

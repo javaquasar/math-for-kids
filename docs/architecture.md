@@ -359,6 +359,12 @@ flowchart TD
 
 Create implementation directories when their first files are needed. The [implementation plan](implementation-plan.md) tracks activation, versions and future synchronization.
 
+### Library loading
+
+W42 keeps the [Practice links](../src/library-entry.tsx), saved position checks and library header in the shared client. Practice may request the selected edition to verify an existing mixed set. It can do so without the catalogue controls, problem models or their styles. A single [position module](../src/library-position.ts) holds the handoff between the two pages. It adds no persistent state.
+
+The [library page](../src/library-page.tsx) starts loading the [catalogue](../src/library-catalogue.tsx) on entry. The activity code and the selected edition can load in parallel. Show the activity only with the checked edition in the current language. Keep Back available if either request is slow or fails. The [shared retry](../src/use-retry-client-assets.ts) for failed scripts and styles preserves the original return target across a safe reload. A failed edition request keeps its existing content retry. See the [paired results](library-delivery.md) and [QA41](quality-assurance.md#library-delivery-checks).
+
 ### Divisibility workbook loading
 
 D17 keeps the regular entry and the three [lesson paths](problem-practice.md#lesson-paths) on the existing route. A link needs the localized activity label and saved position. Reading that summary must never create an exercise, advance a generator, consume a draft or change review evidence. Keep the exercise controls, checks, worked examples and their styles behind the workbook request. The [delivery comparison](divisibility-delivery.md) checks both the savings elsewhere and the cost of a direct visit.
