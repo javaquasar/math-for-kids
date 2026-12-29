@@ -60,15 +60,22 @@ async function screenshot(page: Page, name: string) {
 test.use({ reducedMotion: "reduce" });
 test.skip(!existsSync("content/library.json"), "The optional problem library is absent.");
 
-test("The library discovers five interactive cases and can clear and restore catalogue focus", async ({ page }) => {
+test("The library discovers six interactive cases and can clear and restore catalogue focus", async ({ page }) => {
   await openLibrary(page);
   const search = page.locator("#library-search");
   await expect(page.locator(".library-count")).toHaveText("Found 123");
   await page.getByRole("combobox", { name: "Activity", exact: true }).selectOption("interactive");
-  await expect(page.locator(".library-count")).toHaveText("Found 5");
-  for (const id of ["M071", "M079", "M102", "M104", "M113"]) {
+  await expect(page.locator(".library-count")).toHaveText("Found 6");
+  for (const id of ["M071", "M079", "M102", "M104", "M107", "M113"]) {
     await expect(page.locator("#library-item-" + id).getByText("Interactive", { exact: true })).toBeVisible();
   }
+  const pictures = page.getByRole("combobox", { name: "Illustrations", exact: true });
+  await pictures.selectOption("without");
+  await expect(page.locator(".library-count")).toHaveText("Found 1");
+  await expect(page.locator("#library-item-M107")).toBeVisible();
+  await pictures.selectOption("with");
+  await expect(page.locator(".library-count")).toHaveText("Found 5");
+  await pictures.selectOption("");
   await page.getByRole("combobox", { name: "Topic", exact: true }).selectOption("geometry");
   await expect(page.locator(".library-count")).toHaveText("Found 2");
   await expect(page.locator("#library-item-M102")).toBeVisible();

@@ -42,6 +42,38 @@ function Lamps({ frame, width, slot, copy }: {
   </section>;
 }
 
+function SnapshotTally({ view, copy, edit }: {
+  view: SnapshotView; copy: LibraryExplorationCopy["snapshots"]; edit: Edit;
+}) {
+  const count = view.tally[view.current.number - 1];
+  return <fieldset className="library-snapshot-tally">
+    <legend>{copy.tally}</legend>
+    <label className="wb-field" htmlFor="library-snapshot-mark">
+      {copy.mark(view.current.number)}
+      <LibraryPicker caption={count === null ? copy.blank : String(count)}>
+        <select id="library-snapshot-mark" className="wb-input" value={count ?? ""}
+          onChange={event => {
+            const value = event.target.value;
+            edit({ kind: "mark", value: value === "" ? null : Number(value) });
+          }}>
+          <option value="">{copy.blank}</option>
+          {view.tallyChoices.map(value => <option value={value} key={value}>{value}</option>)}
+        </select>
+      </LibraryPicker>
+    </label>
+    <ol className="library-snapshot-notes" data-snapshot-tally="" role="list">
+      {view.tally.map((value, index) => {
+        const number = index + 1;
+        return <li key={number} data-tally-frame={number} data-tally-value={value ?? ""}
+          aria-current={number === view.current.number ? "step" : undefined}>
+          <span><span className="sr-only">{copy.frameLabel}{" "}</span>{number}{" "}</span>
+          <strong>{value === null ? <><span aria-hidden="true">—</span><span className="sr-only">{copy.blank}</span></> : value}</strong>
+        </li>;
+      })}
+    </ol>
+  </fieldset>;
+}
+
 function Snapshots({ view, copy, boardCopy, edit }: {
   view: SnapshotView; copy: LibraryExplorationCopy; boardCopy: LibraryModelCopy; edit: Edit;
 }) {
@@ -57,6 +89,7 @@ function Snapshots({ view, copy, boardCopy, edit }: {
       <BoardActions canUndo={view.canUndo} copy={boardCopy} undo={() => edit({ kind: "undo" })}
         reset={() => edit({ kind: "reset" })} />
     </div>
+    <SnapshotTally view={view} copy={copy.snapshots} edit={edit} />
     <p id="library-exploration-feedback" className="sr-only" role="status" aria-atomic="true">
       {copy.snapshots.number(view.current.number)}
     </p>

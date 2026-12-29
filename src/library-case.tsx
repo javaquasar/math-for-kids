@@ -8,14 +8,17 @@ import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
 import { libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
 import { libraryModelWords } from "./content/library-model-copy";
-import { explorationForLibraryProblem, modelForLibraryProblem } from "./content/library-models";
+import { explorationForLibraryProblem, hasLibraryJumpModel, modelForLibraryProblem } from "./content/library-models";
+import { libraryJumpsWords } from "./content/library-jumps-copy";
 import { libraryExplorationWords } from "./content/library-exploration-copy";
 import { editLibraryExploration, viewLibraryExploration } from "./learning/library-exploration";
+import { editLibraryJumps, viewLibraryJumps } from "./learning/library-jumps";
 import { strategyCardForProblem } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { isFoundationLibraryProblem } from "./content/library-related";
 import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
+import { LibraryJumps } from "./library-jumps";
 import { LibraryFigureView } from "./library-figure";
 import { LibraryModelBoard } from "./library-model";
 import { LibraryStrategyCardView } from "./library-strategy-card";
@@ -182,6 +185,9 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       data-result={result} data-coaching={mistake ? true : undefined}>
       {feedback}
     </div>
+
+    {hasLibraryJumpModel(item) && <LibraryJumps view={viewLibraryJumps(draft.jumps)} copy={libraryJumpsWords(locale)}
+      edit={action => save(old => ({ ...old, jumps: editLibraryJumps(old.jumps, action) }))} />}
 
     {construction && <LibraryConstruction kind={construction} locale={locale}
       draft={draft.construction ?? blankLibraryConstruction} open={draft.constructionOpen ?? false}

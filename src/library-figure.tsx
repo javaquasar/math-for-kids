@@ -222,9 +222,11 @@ export function LibraryFigureView({ figure, problemId, id }: { figure: LibraryFi
       ?? midpointRectangle(rows) ?? tileMove(rows)
     : null;
   const presentation = figurePresentations[problemId];
+  const showLegend = problemId === "M065" || problemId === "M067";
   return <figure id={id} className="library-figure" role="img" aria-label={figure.alt} data-library-figure={presentation}>
     {figure.kind === "grid" ? libraryGrid(rows.map(row => row.split(" ")), presentation)
       : drawing ?? <pre className="library-diagram" aria-hidden="true"
         style={columnStyle(Math.max(...rows.map(row => [...row].length)))}>{rows.join("\n")}</pre>}
+    {showLegend && <figcaption className="library-figure-legend" aria-hidden="true">{figure.alt}</figcaption>}
   </figure>;
 }

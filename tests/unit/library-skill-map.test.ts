@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { libraryTopics, type LibraryEdition, type LibraryProblem } from "../../src/content/library";
 import { libraryMethodReview } from "../../src/content/library-method-review";
-import { explorationForLibraryProblem, modelForLibraryProblem } from "../../src/content/library-models";
+import { explorationForLibraryProblem, hasLibraryJumpModel, modelForLibraryProblem } from "../../src/content/library-models";
 import { libraryPaths } from "../../src/content/library-paths";
 import { libraryEdition, readLibrary } from "../../src/content/library-publication";
 import { isFoundationLibraryProblem, relatedLibraryCase } from "../../src/content/library-related";
@@ -43,6 +43,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
   const supports = [
     problem.figure && figureLabels[problem.figure.kind],
     board && boardLabels[board.kind],
+    hasLibraryJumpModel(problem) && "Jump model",
     construction && checkLabels[construction],
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",

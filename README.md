@@ -88,7 +88,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Related problems](docs/problem-practice.md#related-problems).** Search for M013 and compare it with M119. What changes if taking the last object wins? Try M050 and M120 with the same five digits but a different rule about the last digit. Each problem keeps its own answer and hint.
 
-**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. With the [two newer boards](docs/interactive-models.md#snapshots-and-support), predict which lamps will light up next in M104 or try different places for a bar in M113. You can reopen the original picture and enter your own answer at any time.
+**Interactive practice.** In the [Problem library](docs/problem-practice.md#working-on-a-picture), choose the interactive filter. Move tiles in M102, shade a mosaic in M071 or place lights in M079. Predict how the lamps change and keep a tally in M104 or try different places for a bar in M113. Use [the jump model](docs/interactive-models.md#library-visual-aids) in M107 to see where a robot lands. You can still answer on paper and enter the result yourself.
 
 **Help with a problem.** In the [library](docs/problem-practice.md#help-with-a-problem), try M045, M081 or M090 to choose how much of a clue to read. A checked answer can also suggest a small step to try. For example, enter 8 on M088 to compare occupied and empty spaces on a tray. The full solution is always a separate choice before a correct answer.
 
@@ -154,7 +154,7 @@ Open `http://127.0.0.1:4173/math-for-kids/`. For live development run `npm run d
 
 ## Project documents
 
-Start with the [W44 library audit](docs/library-quality-audit.md) for the findings across all 123 problems. Look up a problem in the [review register](docs/library-audit-register.md) or use the [W45 skill map](docs/library-skill-map.md) to see what the problem asks the learner to do, what helps and how it relates to other activities. The [development plan](docs/library-quality-plan.md) tracks the [published W45 clarifications](docs/deployment.md#w45-publication-record), the [W46 hint and feedback changes](docs/library-quality-plan.md#w46) and the proposals for W47–W50.
+Start with the [W44 library audit](docs/library-quality-audit.md) for the findings across all 123 problems. Look up a problem in the [review register](docs/library-audit-register.md) or use the [W45 skill map](docs/library-skill-map.md) to see what the problem asks the learner to do, what helps and how it relates to other activities. The [development plan](docs/library-quality-plan.md) tracks the [published W45 clarifications](docs/deployment.md#w45-publication-record), the [published W46 feedback changes](docs/deployment.md#w46-publication-record), the [W47 visual aids](docs/library-quality-plan.md#w47) and the proposals for W48–W50.
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).

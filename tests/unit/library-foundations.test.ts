@@ -143,6 +143,6 @@ test.skipIf(!existsSync("content/library.json"))("W24 gives each starter its own
     expect([badge.question, badge.hint, badge.figure?.alt].join(" ")).not.toMatch(/\b6\b/);
     const filters = { ...blankLibraryFilters, activity: "interactive" } as const;
     expect(findLibraryProblems(problems, filters, libraryWords(locale).topics, locale).map(item => item.id))
-      .toEqual(["M071", "M079", "M102", "M104", "M113"]);
+      .toEqual(["M071", "M079", "M102", "M104", "M107", "M113"]);
   }
 });

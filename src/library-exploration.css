@@ -43,6 +43,45 @@
 
 .library-snapshot-lamp[data-lamp="lit"] { background: var(--board-lamp); color: #624007; border-color: #936916; }
 
+.library-snapshot-tally {
+  min-inline-size: 0;
+  margin: .85rem .35rem .35rem;
+  padding: .55rem;
+  border: 1px solid #8eaca3;
+  border-radius: .65rem;
+  background: var(--board-paper);
+}
+
+.library-snapshot-tally legend { padding-inline: .3em; font-weight: 800; }
+.library-snapshot-tally .wb-field { max-inline-size: 25rem; }
+.library-snapshot-tally .library-filter-picker { max-inline-size: 13rem; }
+.library-snapshot-tally select { min-block-size: 44px; }
+
+.library-snapshot-tally .library-snapshot-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 1.9em), 1fr));
+  gap: .3rem;
+  max-inline-size: 25rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-snapshot-notes li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  border: 1px solid #8eaca3;
+  border-radius: .35rem;
+  line-height: 1.25;
+  padding: .25em .15em;
+}
+
+.library-snapshot-notes li[aria-current="step"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 .library-tray-grid {
   inline-size: min(100%, 23rem);
   margin: .65rem auto;

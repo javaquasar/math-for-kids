@@ -237,6 +237,13 @@
   padding: clamp(.28rem, 1.65vw, .65rem);
 }
 
+.library-figure-legend {
+  margin: .5em .25em .15em;
+  padding-block-start: .45em;
+  border-block-start: 1px solid var(--library-line);
+  line-height: 1.4;
+}
+
 .library-figure-grid {
   display: grid;
   inline-size: min(100%, calc(var(--library-columns) * 2.8rem));

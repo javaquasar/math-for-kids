@@ -13,6 +13,12 @@ export type LibraryTray = Shape & {
 
 export type LibraryExploration = LibrarySnapshots | LibraryTray;
 
+export const librarySnapshotCount = 7;
+
+export function librarySnapshotTallyValues(model: LibrarySnapshots) {
+  return Array.from({ length: model.start.length + 1 }, (_, count) => count);
+}
+
 export function readLibrarySnapshots(rows: string[]): LibrarySnapshots | null {
   const grid = rows.map(row => row.split(" "));
   if (grid.length !== 2 || grid.some(row =>

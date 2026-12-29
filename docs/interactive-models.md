@@ -56,6 +56,39 @@ A legal placement may leave a gap that is too short for the next bar. Let the le
 
 Both boards retain the original figure and its localized description. See [draft recovery](data-model.md#problem-library-drafts) and [QA20](quality-assurance.md#snapshot-and-tray-checks).
 
+### Library visual aids
+
+**W47 · Read a symbol, keep a count or test one selection.** Use the question to decide which action helps. In M065 and M067 a visible key resolves the ambiguity. In M104 the learner needs to compare counts made at different times. In M107 the learner can change a count and see how the landing point moves. Each activity keeps the normal answer and the full solution separate. See [QA46](quality-assurance.md#checking-library-visuals).
+
+#### Reading the symbols
+
+| Original | What the drawing and its description must communicate |
+| --- | --- |
+| M065 | N is the number of tiles on one shelf. K counts groups of four on that shelf. Six copies of N represent all shelves together. |
+| M067 | N counts the beads. Each square represents a whole number of filled trays. The two numbers need not be equal. The question mark leaves the division by 24 unresolved. |
+
+Use the same localized description for the visible key and accessible name. Announce it once. Keep the original rows and symbols in place. A child can follow the diagram without opening a hint or checking the construction.
+
+#### Keeping a tally in M104
+
+Ask the learner to predict the next picture. After counting the lamps in the current picture, the learner can record a number from 0 to 6. An empty entry means no count was recorded. Zero is a deliberate entry. Display the seven entries in frame order so the learner can compare earlier counts. Going back allows a correction.
+
+For example, enter 3 for the first picture, advance and enter 0 for the second. Return to the first picture and revise its count. The second entry stays 0. No automatic check or sum appears, even after the seventh entry. The board supports making a record. Deciding what to count and how to add it remains the learner's task.
+
+#### Trying jumps in M107
+
+A robot must reach position 10. The count table records the selection independently of the order in which the learner changes controls. A number line from 0 to 16 adds the positions visited and the location of the endpoint relative to the fixed target. The following comparison is for editors.
+
+| Jumps of 4 | Jumps of 2 | Jumps of 1 | What the line shows |
+| ---: | ---: | ---: | --- |
+| 1 | 2 | 0 | 0 → 4 → 6 → 8. The endpoint is two spaces short. |
+| 1 | 3 | 0 | 0 → 4 → 6 → 8 → 10. One more jump of two reaches the target. |
+| 1 | 3 | 1 | 0 → 4 → 6 → 8 → 10 → 11. Passing through the target differs from finishing there. |
+
+Keep both representations. The table makes the allowed counts easy to compare. The line makes it possible to point to a jump that crosses the target or continues beyond it. Always draw lengths 4, 2 and 1 in that order. The order is a drawing convention. Two edit histories that reach the same three counts describe the same selection.
+
+Show one selection at a time. List the stops in the selected language, starting at zero. Include each landing so a learner can follow the same path without reading the arcs. Keep the endpoint and target distinguishable even when they coincide. Allow a learner to close the model, work on paper and enter the number of possible selections independently. Never list successful selections, count successes or transfer the distance to the answer field.
+
 ### Creative investigations
 
 [W25](problem-practice.md#creative-mathematics) keeps the result of an attempt separate from the explanation. Show the child's own cut length, the turns in the game or the moves used to reach a target. Keep the following arguments out of the initial instructions, accessible descriptions and automatic feedback.
