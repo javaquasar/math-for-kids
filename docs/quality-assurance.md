@@ -54,6 +54,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA46 | [Read the symbols and try a visual model](#checking-library-visuals) in four library problems. | A learner can interpret the original, record counts and compare a landing point with the target without revealing the final answer. | Three-language checks, all 36 selections, seven frames, return with older drafts and compact layouts. |
 | QA47 | [Check access to library problems](#checking-library-access) with enlarged text, touch, keyboard and speech. | The original remains readable, help stays optional, controls are reachable and a return recovers the right work. | Record the compact sweep separately from real devices, spoken output, open combinations and retests. |
 | QA48 | [Rehearse admission](#checking-library-admission) against two pairs and six temporary examples. | A second reader reproduces the answers, ownership and draft decisions and identifies all five faults. | Completed English review, independent calculations, rejection reasons and corrections. |
+| QA49 | [Check a library release](#checking-library-releases) from edited source through the packaged site. | The approved editions pass. Isolated faults fail at a named check before publication. | Fault diagnostics, timings, inventory, browser results and separate evidence for the optional package. |
 
 ## Recall across activities
 
@@ -1156,6 +1157,15 @@ Run this as a paper review of the [recorded W49 cases](library-admission.md). Gi
 2. For [QA29](#related-example-checks), solve each parent and both examples from their givens. Identify the requested quantity, the proof of completeness, which figures belong on screen, when help appears and what survives closing the panel, leaving the problem or changing language.
 3. Use [QA43](#library-audit-checks) to compare the three editions, answer keys and complete explanations. Record a decision, the failing condition and a repair for each [hypothetical submission](library-admission.md#rejection-rehearsal). A correct number alone cannot establish that the submitted explanation, diagram or edition matches.
 4. Respect the [QA14 import boundary](#problem-library-checks). Confirm that the review changes only documentation. Run the documentation checks, including links to the new file. Keep product tests, source reconciliation and generator runs separate from this evidence.
+
+## Checking library releases
+
+Use the [W50 verification record](library-release-checks.md) and the [W49 admission decisions](library-admission.md). Keep a clean copy of the input. Change one condition at a time in a disposable copy or in memory. Confirm that the diagnostic identifies the intended fault, then check the unmodified input again.
+
+- Reconcile the 123 identities, 369 base presentations, 37 original figure owners, 111 localized originals and six temporary examples in three editions. Count the 18 example presentations separately.
+- Retain the focused checks for the W45 map, W46 clues, W47 models and [W48 visual access](#checking-library-access). Match each calculation to its actual problem and distinguish a stored key comparison from a fresh derivation.
+- Verify the production build under the project prefix. Reject a missing edition, missing problem or unexpected file. Repeat [QA36](#checking-newer-activities) on an isolated local package with the entire library absent. That package must fail the normal release check.
+- Record times for content validation, focused unit tests, build, library browser checks and full verification. Keep the tested digest and the [delivery evidence](deployment.md#release-path) for the corresponding revision. A local run cannot establish the served revision.
 
 ## Two-visit comparison checks
 

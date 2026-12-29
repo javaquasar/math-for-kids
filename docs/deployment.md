@@ -16,7 +16,7 @@ Use Node 24.6.0 from [the version file](../.nvmrc) and npm 11.6.1. CI uses Ubunt
 | `npm run check:content` | Validate the [Sharing package and preview selection](data-model.md#sharing-package) with Zod 4.6.7 and check all referenced files and review digests. |
 | `npm run build` | Run the content gate before Vite. Build the SPA, published route entries, approved images, recovery page and revision marker into `build/client`. A local build uses `local` unless `GITHUB_SHA` is set. |
 | `npm run check:artifact`, `npm run test:e2e` | Inspect an existing build and run Playwright against the prefixed production directory on port 4173. |
-| `npm run verify` | Run all checks, build once and compare directory digests across browser tests. Stop the local preview first. |
+| `npm run verify` | Run all checks, build once, require the [complete library](library-release-checks.md) before Playwright and compare directory digests across browser tests. Stop the local preview first. |
 | `npm run preview` | Open `http://127.0.0.1:4173/math-for-kids/` after building. |
 | `node scripts/smoke.mjs` | Check the URL in `SITE_URL` against `GITHUB_SHA` using fresh browser contexts. |
 
@@ -30,7 +30,9 @@ flowchart TD
     Main[Push to main] --> Verify
     Verify --> Check[Lint, type, unit and content checks]
     Check --> Pack[Build and prepare static entries]
-    Pack --> Browser[Playwright against final files]
+    Pack --> Inventory{Complete library and approved files?}
+    Inventory -->|No| Stop
+    Inventory -->|Yes| Browser[Playwright against final files]
     Browser --> Gate{All required checks passed?}
     Gate -->|No| Stop[Report failure and keep current site]
     Gate -->|Yes| Source{Current main push?}
@@ -154,6 +156,17 @@ flowchart TD
 | Verified main client SHA-256 | `2f5854a3d2b22c1ade99309cd7f6c99feb4971863ed7e3e22d2a5e25695f7a80` |
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
+
+## W49 publication record
+
+[PR 71](https://github.com/javaquasar/math-for-kids/pull/71) published the [admission rehearsal](library-admission.md) on 29 December 2026. [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/52490211694/job/162386178231) passed at 09:31:37 UTC. The verified head `20298d0daae90815724162a299380ca837e7b35a` merged at 09:32:15. [Main verification](https://github.com/javaquasar/math-for-kids/actions/runs/52491924103/job/162391956013) passed at 09:43:41. Both runs passed 2,904 Vitest and 841 Playwright tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `3ea55118f47f573456551669d49c9ef17f4a1051` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52491924103/artifacts/18132803691) | Client SHA-256 `e9efe84d927a7a4089f6d448168555b55e7424201a9dc1dce0c0da4bbbf17505` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52491924103/job/162398256195) | Deployment completed at 09:45:05 UTC. The browser check of the public revision and required library passed at 09:45:26. |
+| Independent [site visit](https://javaquasar.github.io/math-for-kids/) | The exact revision matched before and after the visit. All 13 routes returned HTTP 200. The browser completed 31 navigation and recovery checks without loading or script errors. M091 and M102 passed in each language at 320 CSS px with ordinary and doubled text and at desktop width. |
 
 ## W48 publication record
 

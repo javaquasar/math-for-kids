@@ -174,8 +174,43 @@ function localVariants(variants: NonNullable<LibraryCase["variants"]>, locale: L
   ];
 }
 
+function approvedCaseId(candidate: unknown) {
+  if (typeof candidate !== "object" || candidate === null || !("id" in candidate)) return;
+  const { id } = candidate;
+  return typeof id === "string" && expectedIds.has(id) ? id : undefined;
+}
+
+function checkInventoryLength(source: unknown[]) {
+  if (source.length === expectedIds.size) return;
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const candidate of source) {
+    const id = approvedCaseId(candidate);
+    if (!id) continue;
+    if (seen.has(id)) repeated.add(id);
+    seen.add(id);
+  }
+  const missing = [...expectedIds].filter(id => !seen.has(id));
+  const details = [
+    missing.length ? "missing approved IDs " + missing.join(", ") : "",
+    repeated.size ? "duplicate IDs " + [...repeated].join(", ") : "",
+  ].filter(Boolean);
+  throw new Error(["expected exactly " + expectedIds.size + " problem records, got " + source.length, ...details].join(". "));
+}
+
 function validate(source: unknown): LibraryCase[] {
-  const cases = z.array(caseSchema).length(expectedIds.size).parse(source);
+  if (Array.isArray(source)) checkInventoryLength(source);
+  const parsed = z.array(caseSchema).safeParse(source);
+  if (!parsed.success) {
+    const [issue] = parsed.error.issues;
+    const [index, ...field] = issue.path;
+    const id = approvedCaseId(Array.isArray(source) && typeof index === "number" ? source[index] : undefined);
+    if (id && field.length) {
+      throw new Error(id + ": " + field.join(".") + ": " + issue.message);
+    }
+    throw parsed.error;
+  }
+  const cases = parsed.data;
   const remaining = new Set(expectedIds);
   for (const item of cases) {
     const { id, answer, figure, extraHints, mistakeFeedback, workedReasoning, variants, firstSteps } = item;
@@ -192,6 +227,11 @@ function validate(source: unknown): LibraryCase[] {
       throw new Error(id + ": expected worked reasoning on a numeric problem");
     }
     if (!order && workedReasoning) throw new Error(id + ": unexpected worked reasoning");
+    if (order && !extraHints) throw new Error(id + ": extraHints: expected staged hints in en, uk and ru");
+    // Individual phrases can be shared across editions. A full copied edition is a separate error.
+    if (item.uk.every((block, index) => block === item.ru[index])) {
+      throw new Error(id + "/uk,ru: copied edition (question, hint, solution and any figure alternative)");
+    }
     checkVariants(item);
     const methodOrder = firstStepOrder.get(id);
     if (methodOrder && !firstSteps) throw new Error(id + ": expected two first steps");
@@ -205,8 +245,12 @@ function validate(source: unknown): LibraryCase[] {
       if (extra && new Set([blocks[1], ...extra]).size !== 3) {
         throw new Error(id + "/" + locale + ": expected three distinct hints");
       }
-      const allText = blocks.concat(extra ?? [], mistakeFeedback ? mistakeFeedback[locale] : []);
-      if (variants) allText.push(...variants.flatMap(example => example.explanations[locale]));
+      const blockFields = ["question", "hint", "solution", "figure.alt"];
+      const allText = new Map(blocks.map((text, index) => [blockFields[index], text]));
+      extra?.forEach((text, index) => allText.set("extraHints." + index, text));
+      if (mistakeFeedback) allText.set("mistakeFeedback", mistakeFeedback[locale]);
+      variants?.forEach(example => example.explanations[locale].forEach((text, index) =>
+        allText.set(example.key + ".solution." + index, text)));
       const choice = firstSteps?.[locale];
       if (choice && methodOrder) {
         const [first, second] = choice.methods;
@@ -217,7 +261,9 @@ function validate(source: unknown): LibraryCase[] {
         if (fields.some(field => first[field] === second[field]) || choice.methods.some(method => method.why === choice.ownWhy)) {
           throw new Error(id + "/" + locale + ": expected two distinct first steps and a separate question for the learner's own way");
         }
-        allText.push(...choice.methods.flatMap(method => fields.map(field => method[field])), choice.ownWhy);
+        choice.methods.forEach((method, index) => fields.forEach(field =>
+          allText.set("firstSteps.methods." + index + "." + field, method[field])));
+        allText.set("firstSteps.ownWhy", choice.ownWhy);
       }
       const plan = workedReasoning?.[locale];
       if (plan && order) {
@@ -228,13 +274,17 @@ function validate(source: unknown): LibraryCase[] {
         if (!!plan.final.bridge !== (id === "M045")) {
           throw new Error(id + "/" + locale + ": only the carry walkthrough needs a final bridge");
         }
-        allText.push(...plan.steps.flatMap(step => [step.prompt, step.explanation]), plan.final.prompt);
-        if (plan.final.bridge) allText.push(plan.final.bridge);
+        plan.steps.forEach((step, index) => {
+          allText.set("workedReasoning.steps." + index + ".prompt", step.prompt);
+          allText.set("workedReasoning.steps." + index + ".explanation", step.explanation);
+        });
+        allText.set("workedReasoning.final.prompt", plan.final.prompt);
+        if (plan.final.bridge) allText.set("workedReasoning.final.bridge", plan.final.bridge);
       }
-      const wrongScript = allText.some(block => locale === "en"
+      const wrongScript = [...allText].find(([, block]) => locale === "en"
         ? !/[A-Za-z]/.test(block) || /\p{Script=Cyrillic}/u.test(block)
         : !/\p{Script=Cyrillic}/u.test(block));
-      if (wrongScript) throw new Error(id + "/" + locale + ": expected localized teaching text");
+      if (wrongScript) throw new Error(id + "/" + locale + ": expected localized teaching text in " + wrongScript[0]);
     }
   }
   return cases.sort((first, second) => first.id.localeCompare(second.id, "en"));
