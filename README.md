@@ -158,6 +158,8 @@ Start with the [W44 library audit](docs/library-quality-audit.md) for the findin
 
 When editing the library, follow the [W50 release checks](docs/library-release-checks.md). Run the focused content and library checks first, then verify the packaged client. The release requires all three complete editions.
 
+The [W51–W60 plan](docs/library-development-plan.md) starts with fourteen ways to narrow the [library](https://javaquasar.github.io/math-for-kids/practice/library/) by subject. Later proposals cover constructions, complete lists, strategies, reasoning and variations. See the [roadmap](docs/implementation-roadmap.md#library-exploration-and-reasoning) for the evidence expected at each step.
+
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).
 - [Stage 3 learning cards](docs/learning-cards.md) pairs [seven questions with their visual explanations](docs/learning-cards.md#seven-visual-examples) and specifies [all 15 pilot checks](docs/learning-cards.md#check-inventory).

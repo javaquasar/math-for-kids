@@ -202,6 +202,8 @@ Store numeric work, selections and the interaction phase. Keep a blank field dis
 
 ## Problem library drafts
 
+[W51](library-development-plan.md#w51) extends `library-v1/filters` with an optional `subject` key. Save a single language-independent value alongside the primary topic. An absent, empty or unknown key means all subjects. Preserve the remaining filters and language-specific searches. Changing the selection resets the catalogue page. Clamp restored page numbers to the available results. Clearing removes the subject together with the existing filters and the active query. Keep other languages' queries, problem drafts, saved positions and mixed sets intact.
+
 W15 uses the existing local practice store. Under `library-v1`, `place` holds the active semantic ID and `filters` holds topic, level, picture choice and a separate query per locale. `case/M093`, for example, stores a digit string, a Boolean or an empty value together with the hint, invalid input and editing, checked or revealed state. Zero and No are answers. Neither means blank. Only the equivalent mathematical draft is shared between editions. Resolve feedback and explanations in the selected language. A retry clears just this case.
 
 Revision 1 binds each ID to the same question, givens and answer across three editions. Reordering the library preserves work. A material change to the givens or the requested decision requires a new identity or an explicit revision and migration decision. Never reuse an ID for an unrelated exercise. No library action creates an assessment attempt or scheduled review.

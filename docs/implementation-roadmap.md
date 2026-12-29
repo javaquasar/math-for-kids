@@ -241,7 +241,7 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 **W44 · Documentation review.** The [audit](library-quality-audit.md) and [register](library-audit-register.md) cover M001–M123 in Ukrainian, Russian and English against the W43 baseline. See [QA43](quality-assurance.md#library-audit-checks). Keep the findings separate from the open two-visit comparisons.
 
-The [library plan](library-quality-plan.md) stays within the existing milestones. [W45 reached Pages](deployment.md#w45-publication-record). [W46 reached Pages](deployment.md#w46-publication-record). [W47 reached Pages](deployment.md#w47-publication-record). [W48 reached Pages](deployment.md#w48-publication-record) with [physical checks open](library-access.md#hands-on-sessions). [W49 reached Pages](deployment.md#w49-publication-record). [W50](library-release-checks.md) is implemented locally.
+The [library plan](library-quality-plan.md) stays within the existing milestones. [W45 reached Pages](deployment.md#w45-publication-record). [W46 reached Pages](deployment.md#w46-publication-record). [W47 reached Pages](deployment.md#w47-publication-record). [W48 reached Pages](deployment.md#w48-publication-record) with [physical checks open](library-access.md#hands-on-sessions). [W49 reached Pages](deployment.md#w49-publication-record). [W50 reached Pages](deployment.md#w50-publication-record).
 
 | Item | Proposed result | Acceptance evidence |
 | --- | --- | --- |
@@ -251,6 +251,23 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 | [W48](library-quality-plan.md#w48) | Verify real mobile and assistive use. | [QA47](quality-assurance.md#checking-library-access) separates a compact browser sweep from device and speech observations, reproductions and retests. |
 | [W49](library-quality-plan.md#w49) | Define admission criteria for future adaptations and generated variants. | [QA48](quality-assurance.md#checking-library-admission) compares separate drafts with temporary examples and reproduces five rejection decisions. |
 | [W50](library-quality-plan.md#w50) | Automate repeatable content checks for each release. | [QA49](quality-assurance.md#checking-library-releases) runs isolated faults, the approved pack and the separate local omission rehearsal. |
+
+## Library exploration and reasoning
+
+The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). Deliver W51 first. W52–W59 are proposals for separate implementation decisions. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
+
+| Stage | Learner or reviewer task | Evidence |
+| --- | --- | --- |
+| [W51](library-development-plan.md#w51) | Find problems across fourteen subjects | [QA50](quality-assurance.md#checking-library-topic-filters) A child can narrow the eight existing topics, switch language and return to the same selection. |
+| [W52](library-development-plan.md#w52) | Complete a magic square or a letter puzzle | [QA51](quality-assurance.md#checking-library-extensions) Check the arrangement and accept other solutions that satisfy every constraint. |
+| [W53](library-development-plan.md#w53) | Build products and list divisors | [QA52](quality-assurance.md#checking-library-extensions) Distinguish a valid entry from a complete set and explain where to stop. |
+| [W54](library-development-plan.md#w54) | Plan a sequence of weighings | [QA53](quality-assurance.md#checking-library-extensions) Identify an unresolved outcome before calling a strategy conclusive. |
+| [W55](library-development-plan.md#w55) | Cut and assemble shapes | [QA54](quality-assurance.md#checking-library-extensions) Check the geometry of each construction and treat optimality as a separate question. |
+| [W56](library-development-plan.md#w56) | Explore games and graphs | [QA55](quality-assurance.md#checking-library-extensions) Compare a played line with a strategy and a drawn graph with a rule about all graphs. |
+| [W57](library-development-plan.md#w57) | Count outcomes and compare chances | [QA56](quality-assurance.md#checking-library-extensions) Distinguish an exact probability from an observed frequency. |
+| [W58](library-development-plan.md#w58) | Build an argument in steps | [QA57](quality-assurance.md#checking-library-extensions) Keep verified steps separate from the learner's own assessment of a proof. |
+| [W59](library-development-plan.md#w59) | Try another version of a method | [QA58](quality-assurance.md#checking-library-extensions) Review changed givens, independent solutions and identity before admitting a variant. |
+| [W60](library-development-plan.md#w60) | Audit the resulting library | [QA59](quality-assurance.md#checking-library-extensions) Reconcile content, usability and access findings with the release and the evidence available. |
 
 ## Handoff record
 

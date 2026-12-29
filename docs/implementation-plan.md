@@ -34,7 +34,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W49 reached Pages](deployment.md#w49-publication-record).** The [admission rehearsal](library-admission.md) compares two pairs of independent problems with six temporary examples. [QA48](quality-assurance.md#checking-library-admission) requires a second review of the decisions and five hypothetical faults. The published library stays at 123 problems. A new import or generator remains a separate decision.
 
-**[W50](library-release-checks.md) is implemented locally.** [QA49](quality-assurance.md#checking-library-releases) checks the source, the published answer register, related cases, illustration ownership and the complete library in the packaged client. The normal verification command requires the library before the browser run. Keep the optional local rehearsal, editorial review and physical checks separate.
+**[W50 reached Pages](deployment.md#w50-publication-record).** [QA49](quality-assurance.md#checking-library-releases) checks the source, the published answer register, related cases, illustration ownership and the complete library in the packaged client. The normal verification command requires the library before the browser run. Keep the optional local rehearsal, editorial review and physical checks separate.
+
+**[W51–W60](implementation-roadmap.md#library-exploration-and-reasoning) extend problem practice.** Start with [W51](library-development-plan.md#w51), a finer way to find existing problems. Later proposals let a child show a construction, a complete list, a plan or an argument. [QA50–QA59](quality-assurance.md#checking-library-topic-filters) distinguish what the site can verify from what still needs human review. Keep the existing nine milestones.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
@@ -388,6 +390,7 @@ The [Garden club walkthrough](problem-practice.md#garden-club-walkthrough) follo
 | Runner, action revisions, project prefix, output directory and CI check | Recorded in the [W01 delivery configuration](deployment.md#first-activation). |
 | Concrete route inventory and static entry coverage | W04 and every change to published IDs |
 | Browser store compatibility and recovery rehearsal | W11 covers migration checks. W14 exercises recovery in isolation and verifies the actual Pages candidate separately. |
+| [After W50](library-development-plan.md) | W51 covers the current 123 cases. Review each subsequent interaction and any new content separately. Use the [admission worksheet](library-admission.md#intake-worksheet) for changed goals or givens. Record evidence gaps at W60. |
 | [After W44](library-quality-plan.md) | Use the W46 questions to review what a first hint leaves for the learner. Include the W47 figures and optional trials in the W48 device checks. Keep practice links separate from the 15 assessed skills. Decide on broader teaching changes after the relevant W43 comparisons. New content, generators, imports and delivery changes require separate approval. |
 | [After W32](site-development-plan.md) | Keep storage changes separate. Review each W43 question when comparable anonymous observations are available. Decide on broader teaching changes, new scored cases or curriculum expansion only after the relevant learner evidence and owner review. Keep the existing review policy and the scope of the published collection. |
 | Offline caching, accounts, and synchronization | When the [later options](technology-stack.md#later-options) become relevant |
