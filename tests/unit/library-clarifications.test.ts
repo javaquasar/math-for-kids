@@ -64,6 +64,31 @@ const rulerPosition = {
   ru: { question: /на какой отметке шкалы в этот момент находится камера/iu, solution: /камера находится на отметке 6 метров/iu },
 };
 
+function checkLeadingZeroText(text: string, locale: typeof locales[number], field: "question" | "list feedback") {
+  expect(text, "M020/" + locale + " " + field + " leading-zero rule").toMatch(leadingZero[locale]);
+}
+
+function checkLeadingZeroResult(result: ReturnType<typeof checkTicketList>) {
+  expect(result, "M020 list parser must reject 066").toBe("list-invalid");
+}
+
+function checkJumpSolution(solution: string, locale: typeof locales[number], expected: number[][]) {
+  // The reviewed solutions give the short-jump sums for one and two long jumps in successive sentences.
+  const field = "M107/" + locale + " solution";
+  const sentences = solution.split(".").map(sentence => sentence.trim()).filter(Boolean);
+  expect(sentences, field + " uses the reviewed four-part explanation").toHaveLength(4);
+  const sums = sentences.slice(1, 3).map(sentence => sentence.split(/\bwith | як | как /u)[1] ?? "");
+  const shown = sums.flatMap((sum, index) => sum.split(/ or | або | или /u).map(option => {
+    const expression = option.trim();
+    expect(expression, field + " contains an unsupported jump operand").toMatch(/^[12](?:\s*\+\s*[12])*$/u);
+    const jumps = expression.split(/\s*\+\s*/u);
+    return [index + 1, jumps.filter(jump => jump === "2").length, jumps.filter(jump => jump === "1").length];
+  }));
+  expect(new Set(shown.map(triple => triple.join(","))).size, field + " jump triples contain a duplicate").toBe(shown.length);
+  expect(shown.toSorted(), field + " jump triples").toEqual(expected.toSorted());
+  expect(sentences[3].match(/\d+/gu), field + " stated total").toEqual([String(expected.length)]);
+}
+
 function expectRules(value: string, rules: readonly RegExp[]) {
   for (const rule of rules) expect.soft(value).toMatch(rule);
 }
@@ -85,8 +110,9 @@ describe.skipIf(!source).each(locales)("W45 wording and answer boundaries in %s"
     expect(result).toEqual({ kind: "list-invalid" });
     if (!result) throw new Error("No result after checking 066");
     const feedback = constructionFeedback(locale, result);
-    expect.soft(item.question).toMatch(leadingZero[locale]);
-    expect.soft(feedback).toMatch(leadingZero[locale]);
+    checkLeadingZeroText(item.question, locale, "question");
+    checkLeadingZeroText(feedback, locale, "list feedback");
+    checkLeadingZeroResult(checkTicketList("066"));
     expect(feedback).not.toMatch(/\b(?:066|366|660|663|666|669|966|6)\b/u);
     expect(feedback).not.toMatch(digitSumCue[locale]);
 
@@ -99,6 +125,16 @@ describe.skipIf(!source).each(locales)("W45 wording and answer boundaries in %s"
     expect(item.answer).toBe(tickets.length);
     expect(item.hint).toMatch(digitSumCue[locale]);
     expect(libraryRecallWords(item.id, locale, "hint")).toEqual(["C15"]);
+  });
+
+  it("M020 rejects omitted leading-zero guidance without needing a change to the key", () => {
+    const { question } = problem("M020");
+    const omitted = question.replace(leadingZero[locale], "");
+    expect(() => checkLeadingZeroText(omitted, locale, "question"))
+      .toThrow("M020/" + locale + " question leading-zero rule");
+    const feedback = constructionFeedback(locale, { kind: "list-invalid" });
+    expect(() => checkLeadingZeroText(feedback.replace(leadingZero[locale], ""), locale, "list feedback"))
+      .toThrow("M020/" + locale + " list feedback leading-zero rule");
   });
 
   it("M043 permits an unequal split and excludes putting shells into occupied baskets", () => {
@@ -209,6 +245,15 @@ describe.skipIf(!source).each(locales)("W45 wording and answer boundaries in %s"
     const valid = triples.filter(counts => distance(counts) === 10);
     expect(valid).toEqual([[1, 2, 2], [1, 3, 0], [2, 0, 2], [2, 1, 0]]);
     expect(item.answer).toBe(valid.length);
+    checkJumpSolution(item.solution, locale, valid);
+    const duplicate = item.solution.replace("2 + 2 + 1 + 1", "2 + 2 + 2");
+    expect(() => checkJumpSolution(duplicate, locale, valid))
+      .toThrow("M107/" + locale + " solution jump triples contain a duplicate");
+    const unsupported = item.solution.replace("2 + 2 + 1 + 1", "2 + 2 + 1 + 1 + 7");
+    expect(() => checkJumpSolution(unsupported, locale, valid))
+      .toThrow("M107/" + locale + " solution contains an unsupported jump operand");
+    const wrongTotal = item.solution.replace(/4([^0-9]*)$/u, "5$1");
+    expect(() => checkJumpSolution(wrongTotal, locale, valid)).toThrow("M107/" + locale + " solution stated total");
   });
 
   it("M114 asks for the ruler coordinate shared by routes of different lengths", () => {
@@ -228,4 +273,8 @@ describe.skipIf(!source).each(locales)("W45 wording and answer boundaries in %s"
     expect(item.figure?.alt).toMatch(/\b10\b.*\b14\b/u);
     expect([item.question, item.hint, item.figure?.alt, ...item.figure?.rows ?? []].join(" ")).not.toMatch(/\b6\b/u);
   });
+});
+
+it("M020 rejects an isolated parser result that accepts 066 as a valid partial entry", () => {
+  expect(() => checkLeadingZeroResult("list-incomplete")).toThrow("M020 list parser must reject 066");
 });

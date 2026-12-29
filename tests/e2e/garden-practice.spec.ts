@@ -266,6 +266,7 @@ test("language-specific drafts survive reload and interrupted submission retains
   await expect(page.locator("html")).toHaveAttribute("lang", "uk");
   await expect(response(page)).toHaveValue("3");
   await changeLanguage(page, "Змінити мову, Українська", "English", "Застосувати");
+  await expect(page.locator("#language")).toBeFocused();
   await expect(response(page)).toHaveValue("02");
 
   await page.evaluate(() => {
@@ -280,7 +281,9 @@ test("language-specific drafts survive reload and interrupted submission retains
       return request;
     };
   });
-  await page.locator("#problem-check").press("Enter");
+  const check = page.locator("#problem-check");
+  await expect(check).toBeEnabled();
+  await check.press("Enter");
   const recovery = button(page, "Try saving again");
   await expect(recovery).toBeVisible();
   const [staged] = await attempts(page, "pending");

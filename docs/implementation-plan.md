@@ -32,7 +32,9 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W48 reached Pages](deployment.md#w48-publication-record).** The printer marks in M091 are separated and the two boards in M102 remain distinct at enlarged text. Keep the [physical device and screen reader sessions](library-access.md#hands-on-sessions) open until observed.
 
-**[W49](library-admission.md) is a local editorial rehearsal.** Compare two pairs of independent problems with six temporary examples. [QA48](quality-assurance.md#checking-library-admission) requires a second review of the decisions and five hypothetical faults. The published library stays at 123 problems. A new import or generator remains a separate decision.
+**[W49 reached Pages](deployment.md#w49-publication-record).** The [admission rehearsal](library-admission.md) compares two pairs of independent problems with six temporary examples. [QA48](quality-assurance.md#checking-library-admission) requires a second review of the decisions and five hypothetical faults. The published library stays at 123 problems. A new import or generator remains a separate decision.
+
+**[W50](library-release-checks.md) is implemented locally.** [QA49](quality-assurance.md#checking-library-releases) checks the source, the published answer register, related cases, illustration ownership and the complete library in the packaged client. The normal verification command requires the library before the browser run. Keep the optional local rehearsal, editorial review and physical checks separate.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 

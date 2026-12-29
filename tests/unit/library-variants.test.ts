@@ -95,3 +95,34 @@ test.runIf(existsSync("content/library.json"))("each localized library edition o
     }
   }
 });
+
+const workedWitnesses: Readonly<Record<string, string>> = {
+  "M045-v1": "51 × 3 = 153",
+  "M045-v2": "87 × 9 = 783",
+  "M081-v1": "90 + 1 = 91",
+  "M081-v2": "240 + 2 = 242",
+  "M090-v1": "5 + 1 = 6",
+  "M090-v2": "9 + 3 + 1 = 13",
+};
+
+function checkWorkedWitness(key: string, locale: string, solution: readonly string[]) {
+  expect(solution.at(-1), key + "/" + locale + " solution should conclude with its reviewed calculation")
+    .toContain(workedWitnesses[key]);
+}
+
+test.runIf(existsSync("content/library.json"))("checks the worked result separately in every temporary edition", () => {
+  const cases = readLibrary("content")!;
+  for (const locale of ["en", "uk", "ru"] as const) {
+    for (const problem of libraryEdition(cases, locale).problems) {
+      for (const variant of problem.variants ?? []) checkWorkedWitness(variant.key, locale, variant.solution);
+    }
+  }
+});
+
+test.runIf(existsSync("content/library.json"))("rejects stale v1 reasoning under M045-v2 even when all editions agree", () => {
+  const cases = readLibrary("content")!;
+  for (const locale of ["en", "uk", "ru"] as const) {
+    const [v1, v2] = libraryEdition(cases, locale).problems.find(problem => problem.id === "M045")!.variants!;
+    expect(() => checkWorkedWitness(v2.key, locale, v1.solution)).toThrow("M045-v2/" + locale + " solution");
+  }
+});

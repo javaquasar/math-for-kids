@@ -65,19 +65,23 @@ test.skipIf(!existsSync("content/library.json"))("W23 publishes original figures
   const cases = readLibrary("content")!;
   const game = winningGamePositions(true);
   expect(game.openings).toEqual([3]);
-  expect(winningGamePositions(false).openings).toEqual([2]);
+  const shellsGame = winningGamePositions(false);
+  expect(shellsGame.openings).toEqual([2]);
   expect([17, 16, 14].map((left, index) => game.wins[left - [2, 1, 4][index]])).toEqual([false, false, false]);
 
   const tiles = ["0", "2", "2", "5", "8"];
   const numbers = [...new Set(rearrange(tiles))].filter(number => !number.startsWith("0"));
   const even = numbers.filter(number => Number(number) % 2 === 0);
   expect(["0", "2", "8"].map(last => even.filter(number => number.endsWith(last)).length)).toEqual([12, 18, 9]);
+  const odd = numbers.filter(number => Number(number) % 2 === 1);
   expect(even).toHaveLength(39);
-  expect(numbers.filter(number => Number(number) % 2 === 1)).toHaveLength(9);
+  expect(odd).toHaveLength(9);
 
   for (const locale of locales) {
     const { problems } = libraryEdition(cases, locale);
     const [stars, robot] = problems.slice(118, 120);
+    expect(problems.find(item => item.id === "M013")?.answer, "M013/" + locale + " answer").toBe(shellsGame.openings[0]);
+    expect(problems.find(item => item.id === "M050")?.answer, "M050/" + locale + " answer").toBe(odd.length);
     expect(stars).toMatchObject({ id: "M119", topic: "games", level: 3, answer: game.openings[0] });
     expect(robot).toMatchObject({ id: "M120", topic: "counting", level: 3, answer: even.length });
     expect(stars.figure?.kind).toBe("grid");

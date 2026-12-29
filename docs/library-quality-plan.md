@@ -1,6 +1,6 @@
 # Library development plan for W45–W50
 
-**[W45](deployment.md#w45-publication-record), [W46](deployment.md#w46-publication-record), [W47](deployment.md#w47-publication-record) and [W48](deployment.md#w48-publication-record) reached Pages.** The [register](library-audit-register.md) preserves the W44 audit baseline. [Physical checks](library-access.md#hands-on-sessions) remain open. [W49](library-admission.md) is a local paper review. W50 remains a proposal. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
+**[W45](deployment.md#w45-publication-record), [W46](deployment.md#w46-publication-record), [W47](deployment.md#w47-publication-record) and [W48](deployment.md#w48-publication-record) reached Pages.** The [register](library-audit-register.md) preserves the W44 audit baseline. [Physical checks](library-access.md#hands-on-sessions) remain open. [W49 reached Pages](deployment.md#w49-publication-record). [W50](library-release-checks.md) is implemented locally. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
 
 ## Order of work
 
@@ -121,7 +121,7 @@ For a proposed generator specify allowed parameters, finite bounds, reproducibil
 
 ## W50
 
-**Make repeatable content checks part of release verification.** Build on [current validation](../src/content/library-publication.ts) and [delivery](deployment.md). Inventory what already fails before adding a check. Run focused regressions from each earlier stage as soon as the relevant content changes.
+**Make repeatable content checks part of release verification.** Follow the [check inventory and run order](library-release-checks.md) and [QA49](quality-assurance.md#checking-library-releases). Build on [current validation](../src/content/library-publication.ts) and [delivery](deployment.md). Inventory what already fails before adding a check. Run focused regressions from each earlier stage as soon as the relevant content changes.
 
 | Check | Isolated negative example | Evidence required |
 | --- | --- | --- |

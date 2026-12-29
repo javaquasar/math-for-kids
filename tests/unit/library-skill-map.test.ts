@@ -126,21 +126,22 @@ test.each(locales)("maps the six ordered trails and five related pairs in %s", l
   }
 });
 
-test("uses grounded typed links and keeps simpler-entry directions acyclic", () => {
+function checkTypedLinks(candidate: typeof links) {
   const types = ["Simpler entry", "Changed constraint", "Shared strategy", "Optional practice"];
   const sources = ["Pair", "Editorial", ...libraryPaths("en").map(trail => "Trail " + trail.id)];
-  const directedPairs = links.map(link => link.from + " " + link.to);
-  expect(new Set(directedPairs).size).toBe(links.length);
-  for (const { from, to, type, source, reason } of links) {
-    expect(ids).toContain(from);
-    expect(ids).toContain(to);
+  const directedPairs = candidate.map(link => link.from + " " + link.to);
+  expect(new Set(directedPairs).size, "Typed links: duplicate directed edge").toBe(candidate.length);
+  for (const { from, to, type, source, reason } of candidate) {
+    const edge = from + " → " + to;
+    expect(ids, edge + " source ID").toContain(from);
+    expect(ids, edge + " target ID").toContain(to);
     expect(from).not.toBe(to);
     expect(types).toContain(type);
     expect(sources).toContain(source);
     expect(reason?.trim()).toBeTruthy();
   }
 
-  const simpler = links.filter(link => link.type === "Simpler entry");
+  const simpler = candidate.filter(link => link.type === "Simpler entry");
   function reaches(current: string, target: string, visited: Set<string>): boolean {
     if (current === target) return true;
     if (visited.has(current)) return false;
@@ -149,6 +150,49 @@ test("uses grounded typed links and keeps simpler-entry directions acyclic", () 
   }
 
   for (const { from, to } of simpler) {
-    expect(reaches(to, from, new Set()), from + " → " + to).toBe(false);
+    expect(reaches(to, from, new Set()), from + " → " + to + " simpler-entry cycle").toBe(false);
   }
+}
+
+test("keeps the approved map grounded and allows a reversible contrast", () => {
+  checkTypedLinks(links);
+  const contrast = links.find(link => link.from === "M050" && link.to === "M120")!;
+  checkTypedLinks([...links, { ...contrast, from: contrast.to, to: contrast.from }]);
 });
+
+test("rejects a broken map edge with the owner and missing target", () => {
+  const edge = links[0];
+  expect(() => checkTypedLinks([{ ...edge, to: "M124" }, ...links.slice(1)]))
+    .toThrow(new RegExp(edge.from + " → M124 target ID", "u"));
+});
+
+test("rejects a reverse prerequisite that creates a simpler-entry cycle", () => {
+  const entry = links.find(link => link.from === "M121" && link.to === "M046")!;
+  expect(() => checkTypedLinks([...links, { ...entry, from: entry.to, to: entry.from }]))
+    .toThrow(/M121 → M046 simpler-entry cycle/u);
+});
+
+type AnswerRecord = Pick<LibraryProblem, "id" | "answer">;
+
+function checkReviewedAnswers(cases: readonly AnswerRecord[]) {
+  const ledger = readFileSync("docs/library-audit-register.md", "utf8");
+  const reviewed = [...ledger.matchAll(/^\| (M\d{3}) \| [^|]+ \| (\d+|Yes|No) \|/gmu)]
+    .map(([, id, answer]) => ({ id, answer: answer === "Yes" ? true : answer === "No" ? false : Number(answer) }));
+  expect(reviewed, "W44 reviewed answer keys").toHaveLength(123);
+  expect(cases.map(item => item.id)).toEqual(reviewed.map(row => row.id));
+  for (const [index, row] of reviewed.entries()) {
+    expect(cases[index].answer, row.id + " answer in W44 ledger").toBe(row.answer);
+  }
+}
+
+test.runIf(existsSync("content/library.json"))("checks base answer keys against the W44 audit ledger", () => {
+  checkReviewedAnswers(readLibrary("content")!);
+});
+
+test.runIf(existsSync("content/library.json")).each([["M020", 7], ["M005", true]] as const)(
+  "rejects a changed %s key with the audited case ID",
+  (id, answer) => {
+    const cases = readLibrary("content")!.map(item => item.id === id ? { ...item, answer } : item);
+    expect(() => checkReviewedAnswers(cases)).toThrow(id + " answer in W44 ledger");
+  },
+);

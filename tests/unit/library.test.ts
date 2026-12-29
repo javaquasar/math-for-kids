@@ -126,7 +126,7 @@ function fixture(): Candidate {
       workedReasoning: workedFixture(id),
       variants: variantFixture(id),
       firstSteps: firstStepsFixture(id),
-      ...(id === "M045" ? {
+      ...(workedKeys.has(id) ? {
         extraHints: {
           en: ["An English reminder", "An English clue"],
           uk: ["Приклад нагадування", "Приклад підказки"],
@@ -206,7 +206,9 @@ test("publishes 123 ordered stable IDs per locale and leaves the pilot usable wi
 });
 
 const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
-  ["missing ID", cases => { cases.pop(); }, /123/],
+  ["missing ID", cases => { cases.pop(); }, /123 problem records, got 122. missing approved IDs M123/],
+  ["missing case inside the source", cases => { cases.splice(19, 1); }, /123 problem records, got 122. missing approved IDs M020/],
+  ["appended duplicate ID", cases => { cases.push(cases[12]); }, /123 problem records, got 124. duplicate IDs M013/],
   ["W22 inventory without additions", cases => { cases.splice(118); }, /123/],
   ["W23 inventory without the starters", cases => { cases.splice(120); }, /123/],
   ["unknown ID", cases => { cases[0].id = "M124"; }, /unknown problem ID/],
@@ -233,11 +235,14 @@ const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
   }, /M001: unexpected figure/],
   ["missing local alternative", cases => { cases[92].uk.pop(); }, /M093\/uk/],
   ["mismatched grid", cases => { cases[92].figure!.rows = ["A B", "C"]; }, /rectangular grid/],
-  ["wrong script in teaching text", cases => { cases[92].en[0] = cases[92].ru[0]; }, /M093\/en/],
-  ["missing hint locale", cases => { Reflect.deleteProperty(cases[44].extraHints!, "ru"); }, /extraHints/],
-  ["missing specific clue", cases => { cases[44].extraHints!.en.pop(); }, /extraHints/],
+  ["wrong script in teaching text", cases => { cases[92].en[0] = cases[92].ru[0]; }, /M093\/en: expected localized teaching text in question/],
+  ["wrong script in figure alternative", cases => { cases[92].en[3] = cases[92].ru[3]; }, /M093\/en: expected localized teaching text in figure\.alt/],
+  ["complete Russian edition copied to Ukrainian", cases => { cases[44].uk = [...cases[44].ru]; }, /M045\/uk,ru: copied edition/],
+  ["missing staged hints", cases => { delete cases[80].extraHints; }, /M081: extraHints.*en, uk and ru/],
+  ["missing hint locale", cases => { Reflect.deleteProperty(cases[44].extraHints!, "ru"); }, /M045: extraHints\.ru/],
+  ["missing specific clue", cases => { cases[44].extraHints!.en.pop(); }, /M045: extraHints\.en:.*>=2 items/],
   ["repeated hint step", cases => { cases[44].extraHints!.en[0] = cases[44].en[1]; }, /three distinct hints/],
-  ["wrong script in extra clue", cases => { cases[44].extraHints!.en[1] = cases[44].ru[1]; }, /M045\/en/],
+  ["wrong script in extra clue", cases => { cases[44].extraHints!.en[1] = cases[44].ru[1]; }, /M045\/en: expected localized teaching text in extraHints\.1/],
   ["missing related examples", cases => { delete cases[44].variants; }, /M045: expected two related examples/],
   ["unexpected related examples", cases => { cases[0].variants = cases[44].variants; }, /M001: unexpected related examples/],
   ["misordered related examples", cases => { cases[44].variants!.reverse(); }, /M045: related examples must have the expected owner, order and kind/],

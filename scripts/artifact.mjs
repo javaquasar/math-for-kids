@@ -2,7 +2,12 @@ import { createHash } from "node:crypto";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
 import { editions } from "../src/content/editions.ts";
+import { libraryPath } from "../src/library-route.ts";
 import { base, buildRevision, output } from "../site.mjs";
+
+const libraryEntry = libraryPath.slice(1) + "/index.html";
+const libraryUrl = base + libraryPath.slice(1) + "/";
+const libraryEditions = new Map(["en", "uk", "ru"].map(locale => ["steps/library-" + locale + ".json", locale]));
 
 export const buildInventory = join(dirname(output), "client-build.sha256");
 export const fontLicense = "node_modules/@fontsource-variable/nunito/LICENSE";
@@ -89,12 +94,12 @@ export function publicationInventory({ routes, media, generatedMedia = {}, steps
   };
 }
 
-export async function scanClient(directories) {
-  if (!(await lstat(output)).isDirectory()) throw new Error("Expected an ordinary client directory: " + output);
+export async function scanClient(directories, clientDir = output) {
+  if (!(await lstat(clientDir)).isDirectory()) throw new Error("Expected an ordinary client directory: " + clientDir);
   const entries = new Map();
-  for (const entry of await readdir(output, { recursive: true, withFileTypes: true })) {
+  for (const entry of await readdir(clientDir, { recursive: true, withFileTypes: true })) {
     const path = join(entry.parentPath, entry.name);
-    const key = relative(output, path).split(sep).join("/");
+    const key = relative(clientDir, path).split(sep).join("/");
     if (entry.isDirectory() && directories.has(key)) continue;
     const info = await lstat(path);
     if (!info.isFile() || info.nlink !== 1) throw new Error("Unexpected item in public client: " + key);
@@ -122,9 +127,9 @@ export async function snapshotBuild(entries) {
   return lines.join("\n") + "\n";
 }
 
-async function buildHashes() {
+async function buildHashes(inventory) {
   const hashes = new Map();
-  for (const line of (await readFile(buildInventory, "utf8")).trimEnd().split("\n")) {
+  for (const line of (await readFile(inventory, "utf8")).trimEnd().split("\n")) {
     const [checksum, key] = line.split("  ");
     if (!/^[0-9a-f]{64}$/.test(checksum) || !key || (key !== "index.html" && !bundledFile.test(key)) ||
         line !== checksum + "  " + key || hashes.has(key)) throw new Error("Invalid client build inventory: " + line);
@@ -134,15 +139,70 @@ async function buildHashes() {
   return hashes;
 }
 
-export async function inspectClient() {
-  const { routeEntries, mediaEntries, generatedMedia, stepEntries, directories } = publicationInventory();
-  const entries = await scanClient(directories);
-  const hashes = await buildHashes();
+function changedField(approved, actual, field = "") {
+  if (approved === actual) return undefined;
+  if (approved === null || actual === null || typeof approved !== "object" || typeof actual !== "object" ||
+      Array.isArray(approved) !== Array.isArray(actual)) return field || "problem";
+  for (const [key, value] of Object.entries(approved)) {
+    const path = Array.isArray(approved) ? field + "[" + key + "]" : field ? field + "." + key : key;
+    if (!Object.hasOwn(actual, key)) return path;
+    const change = changedField(value, actual[key], path);
+    if (change) return change;
+  }
+  if (Object.keys(actual).length !== Object.keys(approved).length) return field || "problem";
+  return undefined;
+}
+
+function libraryDifference(key, locale, expectedBytes, actualBytes) {
+  const label = "Library release " + locale;
+  const approved = JSON.parse(expectedBytes);
+  let actual;
+  try {
+    actual = JSON.parse(actualBytes.toString("utf8"));
+  } catch {
+    return label + " contains invalid JSON in " + key;
+  }
+  if (actual?.locale !== locale) return label + " locale differs from the approved edition in " + key;
+  if (!Array.isArray(actual.problems)) return label + " problems must be an array in " + key;
+  const approvedIds = new Set(approved.problems.map(problem => problem.id));
+  const byId = new Map();
+  for (const [index, problem] of actual.problems.entries()) {
+    if (!approvedIds.has(problem?.id)) return label + " problems[" + index + "].id is unapproved in " + key;
+    if (byId.has(problem.id)) return label + " " + problem.id + " is duplicated in " + key;
+    byId.set(problem.id, problem);
+  }
+  for (const [index, problem] of approved.problems.entries()) {
+    const published = byId.get(problem.id);
+    const context = label + " " + problem.id;
+    if (!published) return context + " is missing from " + key;
+    if (actual.problems[index].id !== problem.id) return context + " is out of approved order in " + key;
+    const field = changedField(problem, published);
+    if (field) return context + " " + field + " differs from the approved value in " + key;
+  }
+  return label + " differs from the approved publication bytes in " + key;
+}
+
+function checkRequiredLibrary(routeEntries, stepEntries, entries) {
+  if (!routeEntries.has(libraryEntry)) throw new Error("Library release requires the complete approved library at " + libraryUrl);
+  if (!entries.has(libraryEntry)) throw new Error("Missing library route " + libraryUrl);
+  for (const [key, locale] of libraryEditions) {
+    if (!stepEntries.has(key)) throw new Error("Library release requires an approved " + locale + " edition at " + base + key);
+    if (!entries.has(key)) throw new Error("Missing library edition " + locale + " at " + base + key);
+  }
+}
+
+/** @param {{ requireLibrary?: boolean, root?: string }} [options] */
+export async function inspectClient({ requireLibrary = false, root = "." } = {}) {
+  const content = join(root, "content");
+  const { routeEntries, mediaEntries, generatedMedia, stepEntries, directories } = publicationInventory(editions(content));
+  const entries = await scanClient(directories, join(root, output));
+  if (requireLibrary) checkRequiredLibrary(routeEntries, stepEntries, entries);
+  const hashes = await buildHashes(join(root, buildInventory));
   for (const key of routeEntries) hashes.set(key, hashes.get("index.html"));
-  for (const key of mediaEntries) hashes.set(key, hash(generatedMedia[key] ?? await readFile(join("content", key))));
+  for (const key of mediaEntries) hashes.set(key, hash(generatedMedia[key] ?? await readFile(join(content, key))));
   for (const [key, bytes] of stepEntries) hashes.set(key, hash(bytes));
   hashes.set("404.html", hash(recoveryPage));
-  hashes.set("nunito-license.txt", hash(await readFile(fontLicense)));
+  hashes.set("nunito-license.txt", hash(await readFile(join(root, fontLicense))));
   hashes.set("revision.txt", hash(revisionMarker()));
 
   const digest = createHash("sha256");
@@ -150,8 +210,15 @@ export async function inspectClient() {
   for (const key of files) {
     if (!hashes.has(key)) throw new Error("Unexpected item in public client: " + key);
     const bytes = await readFile(entries.get(key));
+    if (key === libraryEntry && !bytes.includes(base + "assets/")) {
+      throw new Error("Invalid project asset prefix at library route " + libraryUrl);
+    }
     if (!bytes.length) throw new Error("Empty public file: " + key);
-    if (hash(bytes) !== hashes.get(key)) throw new Error("Public file differs from expected bytes: " + key);
+    if (hash(bytes) !== hashes.get(key)) {
+      const locale = libraryEditions.get(key);
+      if (locale) throw new Error(libraryDifference(key, locale, stepEntries.get(key), bytes));
+      throw new Error("Public file differs from expected bytes: " + (key === libraryEntry ? libraryUrl : key));
+    }
     hashes.delete(key);
     digest.update(JSON.stringify([key, bytes.length])).update(bytes);
   }
