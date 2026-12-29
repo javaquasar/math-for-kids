@@ -53,6 +53,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA45 | [Compare a checked response with a requested clue](#checking-library-prompts) on M020, M054, M066 and M104. | The prompt fits the task and leaves a decision to the learner. Checked work, experiments, hints and solutions remain distinct. | Three-language boundary checks, optional constructions, saved-state and editorial review. |
 | QA46 | [Read the symbols and try a visual model](#checking-library-visuals) in four library problems. | A learner can interpret the original, record counts and compare a landing point with the target without revealing the final answer. | Three-language checks, all 36 selections, seven frames, return with older drafts and compact layouts. |
 | QA47 | [Check access to library problems](#checking-library-access) with enlarged text, touch, keyboard and speech. | The original remains readable, help stays optional, controls are reachable and a return recovers the right work. | Record the compact sweep separately from real devices, spoken output, open combinations and retests. |
+| QA48 | [Rehearse admission](#checking-library-admission) against two pairs and six temporary examples. | A second reader reproduces the answers, ownership and draft decisions and identifies all five faults. | Completed English review, independent calculations, rejection reasons and corrections. |
 
 ## Recall across activities
 
@@ -1146,6 +1147,15 @@ Use the [W48 session card and results](library-access.md) with the [stage requir
 - **Originals.** Under QA03 and QA43 open all 37 illustrated cases in all three languages at 320 CSS px with doubled text. Expand each original when necessary. Compare its visible givens and accessible name with that case, including the individual squares in M091 and both M102 boards. Inspect shape, spacing and direction at ordinary and doubled text. After one move and a resize, the original must remain unchanged.
 - **Interaction.** Apply QA02 and QA06 at 320, 360, 768 and 944 CSS px. Check 44 × 44 px interactive targets, visible focus, hint boundaries, answer feedback and recovery. Include the W47 trials under [QA46](#checking-library-visuals) and the [mixed return](#return-to-a-library-set) under QA31 and QA40. A smaller simulated viewport does not establish that the real software keyboard leaves the answer accessible.
 - **Physical sessions.** Follow the same journeys with the actual input method. Listen for selected-language labels, givens and feedback in a sensible order. Record any obstruction or disclosure with a reproducible step and repeat it after a fix. Browser accessibility snapshots can document names and structure. Only a listening session establishes what was spoken.
+
+## Checking library admission
+
+Run this as a paper review of the [recorded W49 cases](library-admission.md). Give the second reader the pinned questions, illustrations and hypothetical submissions before sharing the first reader's decisions. Compare results by ID and edition. Resolve any discrepancy against the givens and repeat the affected check.
+
+1. For [QA22](#related-problem-checks), switch the last-piece rule and then the parity rule. Check the winning reply for every opening and count distinct numbers by final digit. Explain what would happen to a checked response if either rule were silently replaced.
+2. For [QA29](#related-example-checks), solve each parent and both examples from their givens. Identify the requested quantity, the proof of completeness, which figures belong on screen, when help appears and what survives closing the panel, leaving the problem or changing language.
+3. Use [QA43](#library-audit-checks) to compare the three editions, answer keys and complete explanations. Record a decision, the failing condition and a repair for each [hypothetical submission](library-admission.md#rejection-rehearsal). A correct number alone cannot establish that the submitted explanation, diagram or edition matches.
+4. Respect the [QA14 import boundary](#problem-library-checks). Confirm that the review changes only documentation. Run the documentation checks, including links to the new file. Keep product tests, source reconciliation and generator runs separate from this evidence.
 
 ## Two-visit comparison checks
 

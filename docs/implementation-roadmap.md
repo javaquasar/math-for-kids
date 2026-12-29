@@ -241,7 +241,7 @@ W33–W36 shipped together in [v0.6.0](https://github.com/javaquasar/math-for-ki
 
 **W44 · Documentation review.** The [audit](library-quality-audit.md) and [register](library-audit-register.md) cover M001–M123 in Ukrainian, Russian and English against the W43 baseline. See [QA43](quality-assurance.md#library-audit-checks). Keep the findings separate from the open two-visit comparisons.
 
-The [library plan](library-quality-plan.md) stays within the existing milestones. [W45 reached Pages](deployment.md#w45-publication-record). [W46 reached Pages](deployment.md#w46-publication-record). [W47 reached Pages](deployment.md#w47-publication-record). [W48](library-access.md) is in progress. W49–W50 remain proposals.
+The [library plan](library-quality-plan.md) stays within the existing milestones. [W45 reached Pages](deployment.md#w45-publication-record). [W46 reached Pages](deployment.md#w46-publication-record). [W47 reached Pages](deployment.md#w47-publication-record). [W48 reached Pages](deployment.md#w48-publication-record) with [physical checks open](library-access.md#hands-on-sessions). [W49](library-admission.md) is a local editorial rehearsal. W50 remains a proposal.
 
 | Item | Proposed result | Acceptance evidence |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 | [W46](library-quality-plan.md#w46) | Ask a focused question after a matching numeric response or offer a first hint on request. | [QA45](quality-assurance.md#checking-library-prompts) checks four cases, the related editorial changes, protected words, help and return. |
 | [W47](library-quality-plan.md#w47) | Explain symbols, keep per-picture counts and try one set of jumps. | [QA46](quality-assurance.md#checking-library-visuals) checks both legends, the seven frames, all 36 selections and restored drafts. |
 | [W48](library-quality-plan.md#w48) | Verify real mobile and assistive use. | [QA47](quality-assurance.md#checking-library-access) separates a compact browser sweep from device and speech observations, reproductions and retests. |
-| [W49](library-quality-plan.md#w49) | Define admission criteria for future adaptations and generated variants. | Dry run against existing examples and explicit rejection cases. |
+| [W49](library-quality-plan.md#w49) | Define admission criteria for future adaptations and generated variants. | [QA48](quality-assurance.md#checking-library-admission) compares separate drafts with temporary examples and reproduces five rejection decisions. |
 | [W50](library-quality-plan.md#w50) | Automate repeatable content checks for each release. | An isolated fault for each rule fails with useful diagnostics. The unchanged pack passes. |
 
 ## Handoff record
