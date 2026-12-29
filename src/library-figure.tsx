@@ -162,6 +162,7 @@ function tileMove(rows: string[]) {
 }
 
 const figurePresentations: Readonly<Partial<Record<string, string>>> = {
+  M091: "printer-rates",
   M119: "stars", M120: "digit-tiles",
   M121: "robots", M122: "choice-tiles", M123: "apple-trees",
 };

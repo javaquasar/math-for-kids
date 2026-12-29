@@ -273,8 +273,13 @@
   max-inline-size: 21rem;
   margin-inline: auto;
   color: var(--library-forest);
-  font-size: 1.5rem;
+  font-size: min(1.5rem, 12cqi);
   font-weight: 800;
+}
+
+.library-tile-move > .library-figure-grid { container-type: inline-size; }
+.library-tile-move .library-figure-grid > span {
+  font-size: min(1em, calc(80cqi / var(--library-columns)));
 }
 
 .library-drawing {
@@ -308,6 +313,11 @@
   font: 700 min(1.35rem, calc(100cqi / var(--library-columns) / .77))/1.2 ui-monospace, Consolas, monospace;
   font-variant-emoji: text;
   white-space: pre;
+}
+
+.library-figure[data-library-figure="printer-rates"] .library-diagram {
+  font-size: min(1.35rem, calc(100cqi / var(--library-columns) / .95));
+  letter-spacing: .22em;
 }
 
 .library-answer { align-items: end; margin-block-start: 1.05rem; }
