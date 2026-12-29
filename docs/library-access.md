@@ -1,6 +1,6 @@
 # Library access checks
 
-**W48 is in progress.** Use this sheet with [QA47](quality-assurance.md#checking-library-access) to check whether a child can read the original, answer and return to the same work. The baseline is the [W47 Pages release](deployment.md#w47-publication-record) at `75b0c52838245ed4ea157b895274f776f25513eb`. Open the [public library](https://javaquasar.github.io/math-for-kids/practice/library/) for a hosted session. Check the [served revision](https://javaquasar.github.io/math-for-kids/revision.txt) before and after each session. If the revision changes, repeat on one build. Keep local candidate results separate.
+**[W48 reached Pages](deployment.md#w48-publication-record). Physical sessions remain open.** Use this sheet with [QA47](quality-assurance.md#checking-library-access) to check whether a child can read the original, answer and return to the same work. The baseline is the [W47 Pages release](deployment.md#w47-publication-record) at `75b0c52838245ed4ea157b895274f776f25513eb`. Open the [public library](https://javaquasar.github.io/math-for-kids/practice/library/) for a hosted session. Check the [served revision](https://javaquasar.github.io/math-for-kids/revision.txt) before and after each session. If the revision changes, repeat on one build. Keep local candidate results separate.
 
 ## Hands-on sessions
 

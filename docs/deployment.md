@@ -155,6 +155,17 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W48 publication record
+
+[PR 70](https://github.com/javaquasar/math-for-kids/pull/70) published the M091 and M102 drawing fixes on 29 December 2026. [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/52475806810/job/162338138626) passed at 07:58:10 UTC. The verified head `dd06f9435d5456ebf41639d1aaefa713e54deb7a` merged at 07:58:37. Both the PR and [main verification](https://github.com/javaquasar/math-for-kids/actions/runs/52477329536/job/162343171183) passed 2,904 Vitest and 841 Playwright tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `92e6d13e13fdd14ac64fd0c2c693c72a16a0d137` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52477329536/artifacts/18127530232) | Client SHA-256 `608bfc712bdb807ccfc190859bed473481d26ba9dec95ebd05150ceb94301a8e` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52477329536/job/162348461017) | Deployment completed at 08:10:23 UTC. The hosted check with the library passed in 22.0 seconds. |
+| Independent [site visit](https://javaquasar.github.io/math-for-kids/) | The revision matched before and after the visit. All 13 routes returned HTTP 200. The browser completed 31 navigation and recovery checks. M091 and M102 were checked in three languages at 320 CSS px with ordinary and doubled text and at desktop width. The [physical device and speech sessions](library-access.md#hands-on-sessions) remain open. |
+
 ## W47 publication record
 
 [PR 69](https://github.com/javaquasar/math-for-kids/pull/69) published the visual aids on 29 December 2026. [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/52411668602/job/162124967386) passed at 00:03:56 UTC. The verified head `048b7981ace46a1dba208dd5b84f2d223f82059b` merged at 00:04:39. [Main verification](https://github.com/javaquasar/math-for-kids/actions/runs/52413744575/job/162131934509) passed at 00:14:39. Each run passed 2,904 Vitest and 835 Playwright tests.
