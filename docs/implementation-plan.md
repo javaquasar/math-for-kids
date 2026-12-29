@@ -28,7 +28,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W46](library-quality-plan.md#w46) reached Pages through [PR 68](https://github.com/javaquasar/math-for-kids/pull/68).** M020 and M104 now offer different questions after a checked 7. M054 and M066 leave the key choice to the learner. The [editorial decisions](library-quality-plan.md#w46-editorial-decisions) cover all 23 wording and reasoning findings. [QA45](quality-assurance.md#checking-library-prompts) separates feedback, optional hints and worked solutions. See the [hosted checks](deployment.md#w46-publication-record) for `9b1ccd0`.
 
-**[W47](library-quality-plan.md#w47) is implemented locally.** M065 and M067 explain their symbols beside the original drawings. A learner can keep a tally in M104 and inspect one selection of jumps in M107. [QA46](quality-assurance.md#checking-library-visuals) covers these changes. Real device and screen reader checks remain open for W48.
+**[W47 reached Pages](deployment.md#w47-publication-record).** M065 and M067 explain their symbols beside the original drawings. A learner can keep a tally in M104 and inspect one selection of jumps in M107. [QA46](quality-assurance.md#checking-library-visuals) covers these changes. [W48](library-access.md) tracks compact browser checks and separate sessions with physical devices and screen readers. Record an unavailable combination as open.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 

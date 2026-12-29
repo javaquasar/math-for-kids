@@ -52,6 +52,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA44 | [Revisit the seven W45 conditions and check the skill map](#library-clarification-and-map-checks). | The learner can identify the allowed responses before help. Existing drafts and illustrated cases retain their meaning. | Counterexamples in three languages, saved-work checks and complete map reconciliation. |
 | QA45 | [Compare a checked response with a requested clue](#checking-library-prompts) on M020, M054, M066 and M104. | The prompt fits the task and leaves a decision to the learner. Checked work, experiments, hints and solutions remain distinct. | Three-language boundary checks, optional constructions, saved-state and editorial review. |
 | QA46 | [Read the symbols and try a visual model](#checking-library-visuals) in four library problems. | A learner can interpret the original, record counts and compare a landing point with the target without revealing the final answer. | Three-language checks, all 36 selections, seven frames, return with older drafts and compact layouts. |
+| QA47 | [Check access to library problems](#checking-library-access) with enlarged text, touch, keyboard and speech. | The original remains readable, help stays optional, controls are reachable and a return recovers the right work. | Record the compact sweep separately from real devices, spoken output, open combinations and retests. |
 
 ## Recall across activities
 
@@ -1137,6 +1138,14 @@ For [W47](interactive-models.md#library-visual-aids) use the local packaged site
 | Recovery | Reopen [earlier drafts](data-model.md#visual-aid-drafts) without the new fields. Preserve frame, trial, hint, original, saved choice, mixed position, previous assessed evidence and due dates as applicable. Test reload, language switch and return to each case. |
 
 Check the [optional library build](#checking-newer-activities) and [deferred activity loading](#library-delivery-checks). Retain QA07, QA15, QA19, QA20, QA31, QA32, QA43 and QA45. A mathematical comparison of the representations supports the design choice. Observing how a child uses them requires a separate session.
+
+## Checking library access
+
+Use the [W48 session card and results](library-access.md) with the [stage requirements](library-quality-plan.md#w48). Begin from the packaged library. Keep an unmodified baseline for every repair. Identify the tested revision, edition and viewport or device before interpreting a result.
+
+- **Originals.** Under QA03 and QA43 open all 37 illustrated cases in all three languages at 320 CSS px with doubled text. Expand each original when necessary. Compare its visible givens and accessible name with that case, including the individual squares in M091 and both M102 boards. Inspect shape, spacing and direction at ordinary and doubled text. After one move and a resize, the original must remain unchanged.
+- **Interaction.** Apply QA02 and QA06 at 320, 360, 768 and 944 CSS px. Check 44 × 44 px interactive targets, visible focus, hint boundaries, answer feedback and recovery. Include the W47 trials under [QA46](#checking-library-visuals) and the [mixed return](#return-to-a-library-set) under QA31 and QA40. A smaller simulated viewport does not establish that the real software keyboard leaves the answer accessible.
+- **Physical sessions.** Follow the same journeys with the actual input method. Listen for selected-language labels, givens and feedback in a sensible order. Record any obstruction or disclosure with a reproducible step and repeat it after a fix. Browser accessibility snapshots can document names and structure. Only a listening session establishes what was spoken.
 
 ## Two-visit comparison checks
 
