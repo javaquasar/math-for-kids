@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. W51 is implemented locally. The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. W52–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52](problem-practice.md#trying-a-square-or-a-letter-puzzle) is implemented locally. W53–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -47,7 +47,7 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 **Magic squares and cryptarithms.** Try placements in M003 and assign digits to letters in M038. Ask how a move affects several lines or columns at once.
 
-**QA51** — Accept a rotated valid square. Require each tile exactly once and equal sums on all eight lines, including both diagonals. Verify `494 + 494 = 988`. Reject repeated digits for different letters and leading zeroes.
+**[QA51](quality-assurance.md#checking-squares-and-letter-puzzles)** — Accept a rotated valid square. Require each tile exactly once and equal sums on all eight lines, including both diagonals. Verify `494 + 494 = 988`. Reject repeated digits for different letters and leading zeroes.
 
 ## W53
 

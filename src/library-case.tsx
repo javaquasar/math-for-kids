@@ -4,6 +4,7 @@ import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryMistak
   type LibraryDraft } from "./learning/library";
 import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
 import { blankLibraryConstruction, constructionForLibraryProblem, editLibraryConstruction } from "./learning/library-construction";
+import { arrangementForLibraryProblem, editLibraryArrangement, readLibraryArrangement } from "./learning/library-arrangement";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
 import { libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
@@ -16,6 +17,7 @@ import { editLibraryJumps, viewLibraryJumps } from "./learning/library-jumps";
 import { strategyCardForProblem } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { isFoundationLibraryProblem } from "./content/library-related";
+import { LibraryArrangement } from "./library-arrangement";
 import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryJumps } from "./library-jumps";
@@ -62,6 +64,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const model = modelForLibraryProblem(item);
   const exploration = explorationForLibraryProblem(item);
   const construction = constructionForLibraryProblem(item.id);
+  const arrangement = arrangementForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
   const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
@@ -193,6 +196,9 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       draft={draft.construction ?? blankLibraryConstruction} open={draft.constructionOpen ?? false}
       toggle={() => save(old => ({ ...old, constructionOpen: !old.constructionOpen }))}
       edit={action => save(old => ({ ...old, construction: editLibraryConstruction(construction, old.construction, action) }))} />}
+
+    {arrangement && <LibraryArrangement key={attempt} draft={readLibraryArrangement(arrangement, draft.arrangement)} locale={locale}
+      edit={action => save(old => ({ ...old, arrangement: editLibraryArrangement(arrangement, old.arrangement, action) }))} />}
 
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}

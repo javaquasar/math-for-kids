@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W51 publication record
+
+[PR 73](https://github.com/javaquasar/math-for-kids/pull/73) published the [subject filter](library-development-plan.md#w51) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52649578907/job/162931270197) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52651509986/job/162937640938) each passed 2,953 Vitest and 850 Playwright tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `5cebd3a399655324dd8160cf7c73aabdbf4344a1` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52651509986/artifacts/18200191304) | 1,095 files. Client SHA-256 `855d62b056150e0cfdfdfda3c94b446f90f8689661492e0d01105566fef14a56` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52651509986/job/162942083403) | The hosted check confirmed the expected revision and required library at 01:19:51 UTC. |
+| Independent [catalogue visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 12 checks passed. Desktop and narrow touch visits covered all three editions. Each exposed 14 subjects, found M118 and M075 through two subjects each, and returned to 123 results after clearing conflicting filters. |
+
+The [test repair](https://github.com/javaquasar/math-for-kids/commit/b3b25dc861f7839f54fa893a002dfe6ec1cffb9b) separates the 45-second C05 keyboard setup from the interaction checks. The local smoke fixture reports a stalled stage after 75 seconds without progress and bounds the whole child process. The hosted command retains its seven-minute budget. The two complete post-repair runs above were on GitHub Actions. Local checks also exercised slow startup, stalled output and continuous progress up to the process limit.
+
 ## W50 publication record
 
 [PR 72](https://github.com/javaquasar/math-for-kids/pull/72) published the [library release checks](library-release-checks.md) on 29 December 2026. [PR verification](https://github.com/javaquasar/math-for-kids/actions/runs/52520919712/job/162489873697) and [main verification](https://github.com/javaquasar/math-for-kids/actions/runs/52522954920/job/162496747106) each passed 2,930 Vitest and 841 Playwright tests.

@@ -56,7 +56,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA48 | [Rehearse admission](#checking-library-admission) against two pairs and six temporary examples. | A second reader reproduces the answers, ownership and draft decisions and identifies all five faults. | Completed English review, independent calculations, rejection reasons and corrections. |
 | QA49 | [Check a library release](#checking-library-releases) from edited source through the packaged site. | The approved editions pass. Isolated faults fail at a named check before publication. | Fault diagnostics, timings, inventory, browser results and separate evidence for the optional package. |
 | QA50 | [Find a problem by subject](#checking-library-topic-filters) | All 123 remain reachable across 14 overlapping subjects and eight primary topics. | Membership, intersections, keyboard, touch and saved navigation. |
-| QA51 | [Fill a grid and a letter puzzle](#checking-library-extensions) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
+| QA51 | [Fill a grid and a letter puzzle](#checking-squares-and-letter-puzzles) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
 | QA52 | [List the divisors of a product](#checking-library-extensions) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
 | QA53 | [Plan balance comparisons](#checking-library-extensions) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
 | QA54 | [Assemble a shape](#checking-library-extensions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
@@ -1177,6 +1177,19 @@ For [W51](library-development-plan.md#w51), use the W50 editions and a fresh pro
 3. Enter a draft, return to the catalogue, switch language and reload. Check the selected key, translated label, per-language query, page bounds and return focus. A missing or unrecognized saved subject leaves other valid fields intact. Check a paused mixed set separately.
 4. Inspect the visible text and accessibility tree at desktop width and 320 CSS px with 200% text. Use keyboard and touch. Check long labels, option names, feedback and clearing. Respect [recall protections](#recall-across-activities) throughout. Browsing alone cannot grade an answer or record help.
 5. Repeat the [release checks](#checking-library-releases) on the intact library. Keep the optional local omission rehearsal available. Record local verification separately from any later deployment.
+
+## Checking squares and letter puzzles
+
+Use the [W52 practice guide](problem-practice.md#trying-a-square-or-a-letter-puzzle). Check the optional trial independently of the ordinary answer and the worked solution. Start with a blank case and repeat with an older draft.
+
+| Scope | Independent check | Evidence of a useful failure |
+| --- | --- | --- |
+| M003 · all eight lines | The nine tiles total 90. The three equal rows therefore total 30 each. Accept the rows `16 2 12 / 6 10 14 / 8 18 4` and every rotation and reflection. | In `10 6 14 / 2 16 12 / 18 8 4`, all rows, columns and one diagonal total 30. The other diagonal totals 48. Mirror it to isolate the opposite diagonal. Check missing and repeated tiles separately. |
+| M038 · digit assignment | Enumerate different digits with nonzero A and B. Double the value of ABA and compare it with BCC. The sole solution is `494 + 494 = 988`. | With digits in A, B, C order, try `3 7 4`, `3 7 6` and `3 8 6`. The first conflict is in the units, tens and hundreds respectively. Reject a fourth digit, a leading zero and two letters sharing one digit. Zero is allowed for C. |
+| Both trials | Enter an unfinished paper response. Check a trial, change one choice, undo, clear and retry the entire case. Return through the catalogue, reload and switch editions. | Feedback follows the current values and language. A trial never supplies a value to the paper field, requests help or opens a solution. Older or malformed trial data cannot erase the ordinary response. |
+| Layout and access | Use keyboard alone and a narrow touch viewport at 320 CSS px with 200% text. Inspect all three languages. | Verify that a learner can identify a cell or letter, follow a conflict without colour, read all digits, revise a choice and reach the main answer. Check visible and accessible text before and after each disclosure. |
+
+Retain the six existing Activity results, all 123 cases and their 37 original drawings. Compare the saved attempts, due reviews and awards before and after trying both panels. Record real-device and learner observations separately.
 
 ## Checking library extensions
 

@@ -520,6 +520,16 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 **Two independent decisions.** Checking the trial never fills the number field, selects Yes or No, submits an answer or opens the solution. Typing clears feedback from the previous trial. Clear the trial to start a new one with the original response intact. Retry the whole problem to start both again. Keep the existing diagram for M067 available from the catalogue and its strategy path. All three activities use the current language and remain outside the assessed skills.
 
+### Trying a square or a letter puzzle
+
+From **Practice** open **Problem library** and search for M003 or M038. A child can answer on paper, or open the optional work area below the ordinary answer. Both problems keep their original numbers and questions. The two work areas follow the [trial rules](#checking-your-work) and stay separate from the six activities found with the interactive filter.
+
+**M003 · Magic square.** Choose a cell, then one of the nine even tiles from 2 through 18. The highlighted lines and their names show what the move affects. To use a tile somewhere else, select its current cell and remove the tile first. Check once before the grid is full, then try filling every space. With a complete set, compare the three rows, three columns and both long diagonals. A rotated or reflected solution works too. Ask which lines a corner changes and which lines the centre changes. A working square gives an example. A further explanation is needed to show why the centre must always have that value.
+
+**M038 · Letter puzzle.** Choose a digit in each of the A, B and C selectors. Follow each change in the vertical addition. Every occurrence of the chosen letter changes together in ABA + ABA = BCC. Different letters need different digits. A and B start three-digit numbers, so neither can be zero. Read the addition from the units column towards the hundreds. If a column fails, check what the previous column carries into it. A carry beyond the hundreds cannot fit the result.
+
+Let the child act on the feedback before offering a hint. A trial check never fills in the answer, submits the problem or opens the worked solution. Try changing one value and undoing the change. Closing and reopening keeps the trial. Clearing leaves the paper response and any open hint in place. A whole-case retry starts over. See [draft recovery](data-model.md#problem-library-drafts) and [QA51](quality-assurance.md#checking-squares-and-letter-puzzles).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
