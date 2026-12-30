@@ -1,14 +1,16 @@
-import { execFile } from "node:child_process";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, isAbsolute, relative, resolve } from "node:path";
-import { promisify } from "node:util";
+import { createInterface } from "node:readline";
 import { expect, test } from "@playwright/test";
 import { base, output } from "../../site.mjs";
 
-const run = promisify(execFile);
+const stageIdleMs = 75_000;
+// The smoke CLI owns its seven-minute budget. Allow it time to report and close.
+const smokeProcessMs = 7 * 60_000 + 10_000;
 const packageRoot = resolve(output);
 const types: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
@@ -62,7 +64,47 @@ async function smoke(site: string, revision: string, library: "required" | "abse
   if (library === "absent") env.SMOKE_EXPECT_LIBRARY = library;
   else delete env.SMOKE_EXPECT_LIBRARY;
   delete env.GITHUB_STEP_SUMMARY;
-  return run(process.execPath, ["scripts/smoke.mjs"], { env, timeout: 75_000 });
+  const child = spawn(process.execPath, ["scripts/smoke.mjs"], { env, stdio: ["ignore", "pipe", "pipe"] });
+  const closed = once(child, "close");
+  const lines = createInterface({ input: child.stdout });
+  let stage = "process startup";
+  let stdout = "";
+  let stderr = "";
+  let watchdogFailure: string | undefined;
+
+  function stop(reason: string) {
+    if (watchdogFailure) return;
+    watchdogFailure = reason;
+    child.kill("SIGKILL");
+    child.stdout.destroy();
+    child.stderr.destroy();
+  }
+
+  const idle = setTimeout(() => stop("No stage progress for 75 seconds"), stageIdleMs);
+  const deadline = setTimeout(() => stop("Smoke child exceeded its process deadline"), smokeProcessMs);
+  lines.on("line", (line: string) => {
+    stdout += line + "\n";
+    if (line.startsWith("Checking ")) {
+      stage = line.slice("Checking ".length);
+      idle.refresh();
+    } else if (line.startsWith("Verified ")) {
+      stage = "process shutdown";
+      idle.refresh();
+    }
+  });
+  child.stderr.setEncoding("utf8").on("data", (chunk: string) => { stderr += chunk; });
+
+  try {
+    const [code, signal] = await closed as [number | null, NodeJS.Signals | null];
+    const details = "Last stage: " + stage + "\nstdout:\n" + stdout + "\nstderr:\n" + stderr;
+    if (watchdogFailure) throw new Error("Smoke fixture watchdog: " + watchdogFailure + "\n" + details);
+    if (code === null || signal) throw new Error("Smoke child terminated with signal " + signal + "\n" + details);
+    return { code, stdout, stderr, details };
+  } finally {
+    clearTimeout(idle);
+    clearTimeout(deadline);
+    lines.close();
+  }
 }
 
 async function marker() {
@@ -70,18 +112,20 @@ async function marker() {
 }
 
 async function rejectsAt(site: string, revision: string, stage: RegExp) {
-  const failure = await smoke(site, revision).then(() => null, (error: unknown) => error);
-  expect(failure).toMatchObject({ code: 1, stderr: expect.stringMatching(stage) });
+  const result = await smoke(site, revision);
+  expect(result.code, result.details).toBe(1);
+  expect(result.stderr, result.details).toMatch(stage);
 }
 
 test.describe("W37 hosted smoke on a packaged loopback fixture", () => {
-  test.setTimeout(90_000);
+  test.setTimeout(smokeProcessMs + 15_000);
 
   if (process.env.GITHUB_ACTIONS === "true" || existsSync("content/library.json")) {
     test("opens all expected activities and restores the illustrated mixed position", async () => {
       const revision = await marker();
       await serve(undefined, async site => {
         const result = await smoke(site, revision);
+        expect(result.code, result.details).toBe(0);
         expect(result.stdout).toContain("Verified " + revision);
       });
     });
@@ -98,6 +142,7 @@ test.describe("W37 hosted smoke on a packaged loopback fixture", () => {
       const revision = await marker();
       await serve(undefined, async site => {
         const result = await smoke(site, revision, "absent");
+        expect(result.code, result.details).toBe(0);
         expect(result.stdout).toContain("Verified " + revision);
         expect(result.stdout).toContain("(library absent)");
       });

@@ -10,11 +10,41 @@ const editions = {
     correct: "Верно!", assisted: "Верно с подсказкой!", another: "Другой пример" },
 };
 
-async function open(page: Page, locale: string, card: "C05" | "C07") {
+type Locale = keyof typeof editions;
+
+async function setLocale(page: Page, locale: Locale) {
   await page.addInitScript(active => localStorage.setItem("math-for-kids.language", active), locale);
+}
+
+async function open(page: Page, locale: Locale, card: "C05" | "C07") {
+  await setLocale(page, locale);
   await page.goto(`review/${card}/`);
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
 }
+
+const keyboardTest = test.extend<{ keyboardLocale: Locale; keyboardCard: Page }>({
+  keyboardLocale: ["en", { option: true }],
+  keyboardCard: [async ({ page, keyboardLocale }, use) => {
+    await setLocale(page, keyboardLocale);
+    await page.goto("review/C05/", { waitUntil: "commit" });
+
+    const input = page.locator('[data-save-state="ready"]').getByRole("textbox", {
+      name: editions[keyboardLocale].label, exact: true,
+    });
+    await input.waitFor({ state: "visible" });
+    await expect(input).toBeEditable();
+    await expect(page.locator("html")).toHaveAttribute("lang", keyboardLocale);
+    await page.locator("#sharing-work-tools").waitFor({ state: "visible" });
+    await page.locator("#sharing-work-return").waitFor({ state: "visible" });
+    await page.getByTestId("division-board").waitFor({ state: "visible" });
+
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await expect(page.locator("html")).toHaveCSS("font-size", "32px");
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await use(page);
+  // Give cold startup a bounded budget of its own. Keyboard interactions keep the default test timeout.
+  }, { timeout: 45_000 }],
+});
 
 async function expectTarget(control: Locator) {
   await expect(control).toBeVisible();
@@ -48,7 +78,8 @@ async function expectBoardAndResponse(page: Page, nodes: Locator) {
 
 test.use({ reducedMotion: "reduce", hasTouch: true });
 
-for (const [locale, copy] of Object.entries(editions)) {
+for (const locale of Object.keys(editions) as Locale[]) {
+  const copy = editions[locale];
   test(`C05 keeps the full picture and labelled response together at 360 × 744 (${locale})`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 744 });
     await open(page, locale, "C05");
@@ -96,42 +127,43 @@ for (const [locale, copy] of Object.entries(editions)) {
     await expect(heading(page, copy.assisted)).toBeVisible();
   });
 
-  test(`C05 can reach the same board by keyboard at 320 × 640 and 200% text (${locale})`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    await open(page, locale, "C05");
-    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    const input = page.getByRole("textbox", { name: copy.label, exact: true });
-    const tools = page.locator("#sharing-work-tools");
-    const returnLink = page.locator("#sharing-work-return");
-    const target = page.locator("#sharing-work-board");
-    const board = page.getByTestId("division-board");
-    const select = page.getByRole("button", { name: copy.select, exact: true });
-    const give = page.getByRole("button", { name: copy.give, exact: true });
+  keyboardTest.describe(() => {
+    keyboardTest.use({ keyboardLocale: locale, viewport: { width: 320, height: 640 } });
 
-    await input.focus();
-    await expect(input).toBeInViewport({ ratio: 1 });
-    await expect(input).toHaveValue("");
-    await expectTarget(returnLink);
-    await returnLink.press("Enter");
-    await expect(target).toBeFocused();
-    await expect(board).toBeInViewport();
-    expect(await overflow(page)).toBe(false);
+    keyboardTest(`C05 can reach the same board by keyboard at 320 × 640 and 200% text (${locale})`, async ({ keyboardCard: page }) => {
+      const input = page.getByRole("textbox", { name: copy.label, exact: true });
+      const tools = page.locator("#sharing-work-tools");
+      const returnLink = page.locator("#sharing-work-return");
+      const target = page.locator("#sharing-work-board");
+      const board = page.getByTestId("division-board");
+      const select = page.getByRole("button", { name: copy.select, exact: true });
+      const give = page.getByRole("button", { name: copy.give, exact: true });
 
-    await tools.press("Enter");
-    await expectTarget(select);
-    await expectTarget(give);
-    await select.press("Enter");
-    await give.press("Enter");
-    await expect(board).toHaveAttribute("data-loose", "10");
-    await expect(input).toHaveValue("");
-    await input.fill("3");
-    await tools.press("Enter");
-    await expect(select).toBeHidden();
-    await returnLink.press("Enter");
-    await expect(target).toBeFocused();
-    await expect(board).toHaveAttribute("data-loose", "10");
-    await expect(input).toHaveValue("3");
-    expect(await overflow(page)).toBe(false);
+      await input.focus();
+      await expect(input).toBeInViewport({ ratio: 1 });
+      await expect(input).toHaveValue("");
+      await expectTarget(returnLink);
+      await returnLink.press("Enter");
+      await expect(target).toBeFocused();
+      await expect(board).toBeInViewport();
+      expect(await overflow(page)).toBe(false);
+
+      await tools.press("Enter");
+      await expectTarget(select);
+      await expectTarget(give);
+      await select.press("Enter");
+      await give.press("Enter");
+      await expect(board).toHaveAttribute("data-loose", "10");
+      await expect(input).toHaveValue("");
+      await input.fill("3");
+      await tools.press("Enter");
+      await expect(select).toBeHidden();
+      await returnLink.press("Enter");
+      await expect(target).toBeFocused();
+      await expect(board).toHaveAttribute("data-loose", "10");
+      await expect(input).toHaveValue("3");
+      expect(await overflow(page)).toBe(false);
+    });
   });
 
   test(`C07 idle choice boundaries maintain contrast and selection (${locale})`, async ({ page }) => {
