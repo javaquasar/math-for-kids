@@ -9,6 +9,7 @@ import { isFoundationLibraryProblem, relatedLibraryCase } from "../../src/conten
 import { strategyCardForProblem } from "../../src/content/library-strategy-cards";
 import { constructionForLibraryProblem } from "../../src/learning/library-construction";
 import { arrangementForLibraryProblem } from "../../src/learning/library-arrangement";
+import { productsForLibraryProblem } from "../../src/learning/library-products";
 import { libraryLaterOffer } from "../../src/learning/library-later";
 
 const document = readFileSync("docs/library-skill-map.md", "utf8");
@@ -35,6 +36,7 @@ const boardLabels = {
 };
 const checkLabels = { list: "List check", expression: "Expression check", counterexample: "Counterexample check" };
 const arrangementLabels = { square: "Magic square", letters: "Letter puzzle" };
+const productsLabels = { bags: "Factor pairs", primes: "Prime choices" };
 
 function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
   const { id } = problem;
@@ -42,6 +44,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
   const board = modelForLibraryProblem(problem) ?? explorationForLibraryProblem(problem);
   const construction = constructionForLibraryProblem(id);
   const arrangement = arrangementForLibraryProblem(id);
+  const products = productsForLibraryProblem(id);
   const trails = libraryPaths(locale).filter(trail => trail.steps.some(step => step.id === id));
   const supports = [
     problem.figure && figureLabels[problem.figure.kind],
@@ -49,6 +52,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
     hasLibraryJumpModel(problem) && "Jump model",
     construction && checkLabels[construction],
     arrangement && arrangementLabels[arrangement],
+    products && productsLabels[products],
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",
     problem.firstSteps && "Method choices",

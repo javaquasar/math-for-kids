@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52](problem-practice.md#trying-a-square-or-a-letter-puzzle) is implemented locally. W53–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53](problem-practice.md#building-a-complete-list) is implemented locally. W54–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -53,7 +53,7 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 **Primes, factors and exhaustive lists.** Build factor pairs for M064 and compare them with the exponent choices in M072. Ask how the learner knows the list is complete.
 
-**QA52** — Derive all 12 positive divisors of 90. Exclude 90 as a bag size because it would fill only one bag. Accept reordered lists of the 11 valid sizes. Catch a duplicate replacing a missing size.
+**[QA52](quality-assurance.md#checking-complete-lists)** — Derive all 12 positive divisors of 90. Exclude 90 as a bag size because it would fill only one bag. Accept reordered lists of the 11 valid sizes. Catch a duplicate replacing a missing size. In M072, check all 24 choices of copies, including the empty product and the original number. Ask the learner to explain how they know the list is complete.
 
 ## W54
 

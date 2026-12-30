@@ -5,6 +5,7 @@ import type { LibraryConstructionDraft } from "./library-construction";
 import type { LibraryExplorationDraft } from "./library-exploration";
 import type { LibraryJumpsDraft } from "./library-jumps";
 import type { LibraryArrangementDraft } from "./library-arrangement";
+import type { LibraryProductsDraft } from "./library-products";
 
 export type LibraryDraft = {
   value: string | boolean | null;
@@ -18,6 +19,7 @@ export type LibraryDraft = {
   construction?: LibraryConstructionDraft;
   constructionOpen?: boolean;
   arrangement?: LibraryArrangementDraft;
+  products?: LibraryProductsDraft;
 };
 
 export const blankLibraryDraft: LibraryDraft = { value: null, phase: "editing", invalid: false, hint: false };

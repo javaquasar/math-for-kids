@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W52 publication record
+
+[PR 74](https://github.com/javaquasar/math-for-kids/pull/74) published the [magic square and letter puzzle](problem-practice.md#trying-a-square-or-a-letter-puzzle) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52698782601/job/163092858051) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52700690558/job/163099092211) each passed 2,963 Vitest and 858 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `d6165c4fae81249647aab40eda65e45592cf755e` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52700690558/artifacts/18220791176) | 1,095 files. Client SHA-256 `17cd3f281edc24aaf0a5d8fc8dfa1acdb66bb4ac07ba6427f4b291c621cf0731` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52700690558/job/163105265479) | Hosted smoke verified the served revision and required library at 07:24:54 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 24 checks passed across three languages at desktop and narrow touch sizes. The marker matched before and after the visit. Each edition retained 123 problems, 37 drawings and six examples. |
+
+The browser checks covered navigation, correct and incorrect work in M003 and M038, draft recovery on reload and language change, and separation from answer submission and assessment. Touch sizes were emulated. These checks do not measure learning.
+
 ## W51 publication record
 
 [PR 73](https://github.com/javaquasar/math-for-kids/pull/73) published the [subject filter](library-development-plan.md#w51) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52649578907/job/162931270197) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52651509986/job/162937640938) each passed 2,953 Vitest and 850 Playwright tests.

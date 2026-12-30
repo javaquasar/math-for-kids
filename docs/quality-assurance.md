@@ -57,7 +57,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA49 | [Check a library release](#checking-library-releases) from edited source through the packaged site. | The approved editions pass. Isolated faults fail at a named check before publication. | Fault diagnostics, timings, inventory, browser results and separate evidence for the optional package. |
 | QA50 | [Find a problem by subject](#checking-library-topic-filters) | All 123 remain reachable across 14 overlapping subjects and eight primary topics. | Membership, intersections, keyboard, touch and saved navigation. |
 | QA51 | [Fill a grid and a letter puzzle](#checking-squares-and-letter-puzzles) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
-| QA52 | [List the divisors of a product](#checking-library-extensions) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
+| QA52 | [List the divisors of a product](#checking-complete-lists) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
 | QA53 | [Plan balance comparisons](#checking-library-extensions) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
 | QA54 | [Assemble a shape](#checking-library-extensions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
 | QA55 | [Explore moves and connections](#checking-library-extensions) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
@@ -1190,6 +1190,19 @@ Use the [W52 practice guide](problem-practice.md#trying-a-square-or-a-letter-puz
 | Layout and access | Use keyboard alone and a narrow touch viewport at 320 CSS px with 200% text. Inspect all three languages. | Verify that a learner can identify a cell or letter, follow a conflict without colour, read all digits, revise a choice and reach the main answer. Check visible and accessible text before and after each disclosure. |
 
 Retain the six existing Activity results, all 123 cases and their 37 original drawings. Compare the saved attempts, due reviews and awards before and after trying both panels. Record real-device and learner observations separately.
+
+## Checking complete lists
+
+Follow the [W53 walkthrough](problem-practice.md#building-a-complete-list). Derive the expected sets independently of the learner controls. Test an empty list, a single valid entry, a partial list and a complete list in different orders. Replacing a missing entry with a second copy of another must never pass.
+
+| Case | Independent calculation | Checks |
+| --- | --- | --- |
+| M064 · bag sizes | Divide 90 by every integer from 1 to 90. The exact pairs are 1 × 90, 2 × 45, 3 × 30, 5 × 18, 6 × 15 and 9 × 10. Either position can be the size if the other is at least two. | Accept 1, 2, 3, 5, 6, 9, 10, 15, 18, 30 and 45. Reject 90 for one bag and 7 for uneven packing. Try zero, a non-integer, an oversized value and a repeated size entered as 03 and 3. Replace 45 with a second 30. |
+| M072 · prime copies | For an independent numerical check choose 2, 3, 5 and 7. Count the positive integers that divide 420 exactly. Match them to products of the four primes with copy limits 2, 1, 1, 1. | Accept all 24 distinct choices, including the empty product and the full product. Remove an interior choice. Reject the resulting short list, a repeated choice in its place and extra copies of any prime. The child sees symbolic primes throughout. |
+
+Verify a change, removal, undo, clear, close, reload, catalogue return and language switch. Confirm that a malformed trial cannot erase an ordinary answer or open hint. Retry one case and reopen the other. Compare the answers, help state, attempts, reviews and achievements before and after the trials. A complete list provides no evidence of an independent explanation.
+
+Inspect all three languages with keyboard and touch, including a wide view and 320 CSS px with 200% text. Compare visible and accessible names for the two roles in a pair and the repeated letters in a product. Check for premature answers, missing entries supplied by the interface or protected words exposed before disclosure. Retain the M064 tree, its description, all 123 cases, 37 drawings and six Activity results.
 
 ## Checking library extensions
 
