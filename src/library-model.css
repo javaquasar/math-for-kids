@@ -166,7 +166,7 @@ button.library-model-cell:focus-visible, .library-model-card:focus-visible, .lib
 .library-filter-picker select, .library-filter-caption { grid-area: picker; }
 .library-filter-caption { display: none; }
 .problem-library { container-type: inline-size; }
-@container (max-width: 14rem) {
+@container (max-width: 20rem) {
   .library-filter-picker select { appearance: none; color: transparent; padding-inline: 0; }
   .library-filter-picker select option { color: var(--library-ink); }
   .library-filter-caption {

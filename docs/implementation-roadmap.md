@@ -254,7 +254,7 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 
 ## Library exploration and reasoning
 
-The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). Deliver W51 first. W52–W59 are proposals for separate implementation decisions. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
+The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). W51 is implemented locally. See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). W52–W59 are proposals for separate implementation decisions. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
 
 | Stage | Learner or reviewer task | Evidence |
 | --- | --- | --- |

@@ -36,7 +36,7 @@ The [learning architecture](architecture.md) sets the boundaries for the nine mi
 
 **[W50 reached Pages](deployment.md#w50-publication-record).** [QA49](quality-assurance.md#checking-library-releases) checks the source, the published answer register, related cases, illustration ownership and the complete library in the packaged client. The normal verification command requires the library before the browser run. Keep the optional local rehearsal, editorial review and physical checks separate.
 
-**[W51–W60](implementation-roadmap.md#library-exploration-and-reasoning) extend problem practice.** Start with [W51](library-development-plan.md#w51), a finer way to find existing problems. Later proposals let a child show a construction, a complete list, a plan or an argument. [QA50–QA59](quality-assurance.md#checking-library-topic-filters) distinguish what the site can verify from what still needs human review. Keep the existing nine milestones.
+**[W51–W60](implementation-roadmap.md#library-exploration-and-reasoning) extend problem practice.** [W51](library-development-plan.md#w51) is implemented locally. The Subject filter narrows the catalogue by mathematical idea without changing the primary topic of a problem. Later proposals let a child show a construction, a complete list, a plan or an argument. [QA50–QA59](quality-assurance.md#checking-library-topic-filters) distinguish what the site can verify from what still needs human review. Keep the existing nine milestones.
 
 **W14 pilot review is in progress.** The [readiness report](pilot-readiness.md) tracks the candidate, delivery checks and outstanding evidence. The [two-visit observation sheet](pilot-observation.md) is a blank form for QA13 B. Pilot sign-off and curriculum expansion remain open.
 
