@@ -1,6 +1,6 @@
 # Library development plan for W45–W50
 
-**[W45](deployment.md#w45-publication-record), [W46](deployment.md#w46-publication-record), [W47](deployment.md#w47-publication-record) and [W48](deployment.md#w48-publication-record) reached Pages.** The [register](library-audit-register.md) preserves the W44 audit baseline. [Physical checks](library-access.md#hands-on-sessions) remain open. [W49 reached Pages](deployment.md#w49-publication-record). [W50](library-release-checks.md) is implemented locally. Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
+**[W45](deployment.md#w45-publication-record), [W46](deployment.md#w46-publication-record), [W47](deployment.md#w47-publication-record) and [W48](deployment.md#w48-publication-record) reached Pages.** The [register](library-audit-register.md) preserves the W44 audit baseline. [Physical checks](library-access.md#hands-on-sessions) remain open. [W49 reached Pages](deployment.md#w49-publication-record). [W50 reached Pages](deployment.md#w50-publication-record). Imports, publication and learner observations are separate decisions. Track delivery in the [roadmap](implementation-roadmap.md#library-quality-and-coverage).
 
 ## Order of work
 

@@ -124,6 +124,7 @@
 }
 
 .library-search { grid-column: 1 / -1; }
+.library-subject { container-type: inline-size; }
 .problem-library .wb-field { min-inline-size: 0; font-weight: 750; }
 .problem-library .wb-input {
   min-inline-size: 0;

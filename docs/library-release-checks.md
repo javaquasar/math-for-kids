@@ -56,4 +56,4 @@ The content editor checks natural wording, mathematical equivalence and grammar 
 
 Use the [QA36 local procedure](deployment.md#w37-browser-checks) for a disposable build without the optional library. The normal verification command must reject that build. The separate local build, artifact inspection and explicitly opted-in loopback smoke remain available. No partial enabled edition is allowed.
 
-For an authorized release, follow the [delivery path](deployment.md#release-path). Record the PR revision and result, main revision, verified client digest and Pages job separately. Confirm the served marker and open the project-prefixed route. W49 is evidence for the preceding delivery. W50 requires its own authorized PR and hosted results.
+For an authorized release, follow the [delivery path](deployment.md#release-path). Record the PR revision and result, main revision, verified client digest and Pages job separately. Confirm the served marker and open the project-prefixed route. W49 is evidence for the preceding delivery. The [W50 publication record](deployment.md#w50-publication-record) reports the new verification and the served revision.

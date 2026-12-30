@@ -2,6 +2,7 @@ import type { LibraryLevel, LibraryProblem, LibraryTopic } from "./library";
 import type { Locale } from "./publication";
 import { isInteractiveLibraryProblem } from "./library-models";
 import { isFoundationLibraryProblem } from "./library-related";
+import { hasLibrarySubject, readLibrarySubject, type LibrarySubject } from "./library-subjects";
 
 export type LibraryFilters = {
   queries: Partial<Record<Locale, string>>;
@@ -9,9 +10,17 @@ export type LibraryFilters = {
   level: LibraryLevel | "";
   pictures: "" | "with" | "without";
   activity?: "" | "interactive" | "foundation";
+  subject?: LibrarySubject | "";
 };
 
 export const blankLibraryFilters: LibraryFilters = { queries: {}, topic: "", level: "", pictures: "" };
+
+export function clearLibraryFilters(filters: LibraryFilters, locale: Locale): LibraryFilters {
+  return {
+    ...filters, ...blankLibraryFilters, activity: "", subject: "",
+    queries: { ...filters.queries, [locale]: "" },
+  };
+}
 
 export function findLibraryProblems(
   problems: LibraryProblem[], filters: LibraryFilters, topics: Record<LibraryTopic, string>, locale: Locale,
@@ -20,8 +29,10 @@ export function findLibraryProblems(
   const query = clean(filters.queries[locale]?.trim() ?? "");
   const number = /^m?0*([0-9]+)$/.exec(query)?.[1];
   const tokens = query.split(/\s+/);
+  const subject = readLibrarySubject(filters.subject);
   return problems.filter(item => {
     if (filters.topic && filters.topic !== item.topic) return false;
+    if (subject && !hasLibrarySubject(item.id, subject)) return false;
     if (filters.level && filters.level !== item.level) return false;
     if (filters.pictures && Boolean(item.figure) !== (filters.pictures === "with")) return false;
     if (filters.activity === "interactive" && !isInteractiveLibraryProblem(item)) return false;

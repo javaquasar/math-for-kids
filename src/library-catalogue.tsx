@@ -11,7 +11,8 @@ import { isFoundationLibraryProblem, relatedLibraryCase } from "./content/librar
 import { strategyCardForPath } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { libraryPathWords, type LibraryPath } from "./content/library-paths";
-import { blankLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
+import { blankLibraryFilters, clearLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
+import { librarySubjects, librarySubjectWords, readLibrarySubject } from "./content/library-subjects";
 import { useLearner, useProgress, useSaved } from "./learner";
 import { editLibraryLater, libraryLaterKey, libraryLaterOffer, resolveLibraryLater, type LibraryLaterAction } from "./learning/library-later";
 import { LibraryCase } from "./library-case";
@@ -38,13 +39,15 @@ const trailMarks: Record<string, string> = {
   reverse: "↶", pairs: "••", remainders: "□·", always: "?", boards: "▦", cuts: "◫",
 };
 
-function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
-  copy: LibraryCopy; modelCopy: LibraryModelCopy; filters: LibraryFilters; query: string;
+function FilterControls({ copy, modelCopy, locale, filters, query, update, clear }: {
+  copy: LibraryCopy; modelCopy: LibraryModelCopy; locale: Locale; filters: LibraryFilters; query: string;
   update: (patch: Partial<LibraryFilters>, text?: string) => void; clear?: () => void;
 }) {
   const pictureCaption = filters.pictures === "with" ? copy.withPictures
     : filters.pictures === "without" ? copy.withoutPictures : copy.anyPictures;
   const activity = filters.activity === "interactive" || filters.activity === "foundation" ? filters.activity : "";
+  const subject = readLibrarySubject(filters.subject);
+  const subjectCopy = librarySubjectWords(locale);
   return <div className="library-filters">
     <label className="wb-field library-search">{copy.search}
       <input id="library-search" className="wb-input" value={query} type="search" autoComplete="off"
@@ -90,7 +93,16 @@ function FilterControls({ copy, modelCopy, filters, query, update, clear }: {
         </select>
       </LibraryPicker>
     </label>
-    {clear && (query || filters.topic || filters.level || filters.pictures || filters.activity) &&
+    <label className="wb-field library-subject">{subjectCopy.subject}
+      <LibraryPicker caption={subject ? subjectCopy.subjects[subject] : subjectCopy.anySubject}>
+        <select id="library-subject" className="wb-input" value={subject}
+          onChange={event => update({ subject: readLibrarySubject(event.target.value) })}>
+          <option value="">{subjectCopy.anySubject}</option>
+          {librarySubjects.map(key => <option key={key} value={key}>{subjectCopy.subjects[key]}</option>)}
+        </select>
+      </LibraryPicker>
+    </label>
+    {clear && (query || filters.topic || filters.level || filters.pictures || filters.activity || subject) &&
       <Button className="library-clear" variant="quiet" onClick={clear}>{copy.clear}</Button>}
   </div>;
 }
@@ -306,7 +318,8 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
   }
 
   function clearFilters() {
-    update({ topic: "", level: "", pictures: "", activity: "" }, "");
+    setFilters(old => clearLibraryFilters(old, locale));
+    setPage(0);
     document.getElementById("library-search")?.focus();
   }
 
@@ -453,7 +466,7 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
     </div>
     {later && <LibraryLaterCard locale={locale} id={later} open={() => show(later)}
       remove={() => changeLater({ kind: "remove", targetId: later }, "library-list-heading")} />}
-    <FilterControls copy={copy} modelCopy={modelCopy} filters={filters} query={query} update={update}
+    <FilterControls copy={copy} modelCopy={modelCopy} locale={locale} filters={filters} query={query} update={update}
       clear={results.length ? clearFilters : undefined} />
     <p className="library-count" role="status">{results.length ? <>{copy.results} <strong>{results.length}</strong></> : copy.noResults}</p>
     {!results.length && <Button className="library-clear" variant="secondary" onClick={clearFilters}>{copy.clear}</Button>}

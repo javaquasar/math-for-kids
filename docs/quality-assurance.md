@@ -55,6 +55,16 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA47 | [Check access to library problems](#checking-library-access) with enlarged text, touch, keyboard and speech. | The original remains readable, help stays optional, controls are reachable and a return recovers the right work. | Record the compact sweep separately from real devices, spoken output, open combinations and retests. |
 | QA48 | [Rehearse admission](#checking-library-admission) against two pairs and six temporary examples. | A second reader reproduces the answers, ownership and draft decisions and identifies all five faults. | Completed English review, independent calculations, rejection reasons and corrections. |
 | QA49 | [Check a library release](#checking-library-releases) from edited source through the packaged site. | The approved editions pass. Isolated faults fail at a named check before publication. | Fault diagnostics, timings, inventory, browser results and separate evidence for the optional package. |
+| QA50 | [Find a problem by subject](#checking-library-topic-filters) | All 123 remain reachable across 14 overlapping subjects and eight primary topics. | Membership, intersections, keyboard, touch and saved navigation. |
+| QA51 | [Fill a grid and a letter puzzle](#checking-library-extensions) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
+| QA52 | [List the divisors of a product](#checking-library-extensions) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
+| QA53 | [Plan balance comparisons](#checking-library-extensions) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
+| QA54 | [Assemble a shape](#checking-library-extensions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
+| QA55 | [Explore moves and connections](#checking-library-extensions) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
+| QA56 | [Compare chance and frequency](#checking-library-extensions) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
+| QA57 | [Explain a conclusion](#checking-library-extensions) | A checked step alone gives no credit for a complete proof. | Valid alternative arguments, missing steps and disclosure order. |
+| QA58 | [Solve a changed example](#checking-library-extensions) | The worked method matches its own givens in all languages. | Independent solutions, identity checks and stale solutions. |
+| QA59 | [Audit problem practice](#checking-library-extensions) | Observed behaviour and outstanding questions remain distinguishable. | Revision, inventory, prioritized findings and reproducible checks. |
 
 ## Recall across activities
 
@@ -1157,6 +1167,22 @@ Run this as a paper review of the [recorded W49 cases](library-admission.md). Gi
 2. For [QA29](#related-example-checks), solve each parent and both examples from their givens. Identify the requested quantity, the proof of completeness, which figures belong on screen, when help appears and what survives closing the panel, leaving the problem or changing language.
 3. Use [QA43](#library-audit-checks) to compare the three editions, answer keys and complete explanations. Record a decision, the failing condition and a repair for each [hypothetical submission](library-admission.md#rejection-rehearsal). A correct number alone cannot establish that the submitted explanation, diagram or edition matches.
 4. Respect the [QA14 import boundary](#problem-library-checks). Confirm that the review changes only documentation. Run the documentation checks, including links to the new file. Keep product tests, source reconciliation and generator runs separate from this evidence.
+
+## Checking library topic filters
+
+For [W51](library-development-plan.md#w51), use the W50 editions and a fresh profile in each language. Repeat with an older saved selection. Derive expected subjects from the mathematical work in the published cases.
+
+1. Reconcile all 123 IDs and fourteen nonempty subject groups. Challenge the map with a missing case, unknown identifier, invalid subject and duplicate assignment. M118 belongs to counting and probability. M075 connects the pigeonhole principle and divisibility. Each result occurs once in catalogue order.
+2. Combine the subject with the primary topic, level, picture, activity and local search. Check a multi-page result, a single ID and a contradiction. Changing the filter starts at the first page. Clear an empty result and verify the full list and focus. Preserve the six interactive cases and the three first steps.
+3. Enter a draft, return to the catalogue, switch language and reload. Check the selected key, translated label, per-language query, page bounds and return focus. A missing or unrecognized saved subject leaves other valid fields intact. Check a paused mixed set separately.
+4. Inspect the visible text and accessibility tree at desktop width and 320 CSS px with 200% text. Use keyboard and touch. Check long labels, option names, feedback and clearing. Respect [recall protections](#recall-across-activities) throughout. Browsing alone cannot grade an answer or record help.
+5. Repeat the [release checks](#checking-library-releases) on the intact library. Keep the optional local omission rehearsal available. Record local verification separately from any later deployment.
+
+## Checking library extensions
+
+Use the [stage criteria](library-development-plan.md) with QA51–QA59 in the [verification matrix](#verification-matrix). For each implemented activity, start with a valid solution and an independently derived alternative where one exists. Introduce one invalid step, recover, reopen the draft and compare all three editions. Test the same mathematical decision with keyboard and touch. Inspect what is visible and spoken before help, after a hint and after disclosure. Check existing records before and after the activity. A successful construction, a selected explanation and an independent argument are different evidence.
+
+At [W60](library-development-plan.md#w60), report which stages and versions were actually available. Reproduce the most consequential failure in each area. Record evidence gaps explicitly, including any missing learner observations, physical devices or assistive technology checks.
 
 ## Checking library releases
 
