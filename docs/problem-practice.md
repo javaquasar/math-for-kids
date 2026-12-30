@@ -540,6 +540,18 @@ Search for **M064** or **M072** in **Practice → Problem library**. Open the wo
 
 Let the child correct or remove entries and undo a change. Check the list again after editing. A partial list does not reveal the missing entries. A complete list leaves the counting and explanation to the child. Keep the final answer, hints and solution separate from the work area. Clearing the list preserves the ordinary response. Retrying the whole problem starts over. See [draft recovery](data-model.md#problem-library-drafts) and [QA52](quality-assurance.md#checking-complete-lists).
 
+### Planning balance comparisons
+
+Open **Practice → Problem library**, search for **M028** and expand the work area below the ordinary answer. The letters A, B, C and D help track the four tiles. Any one of them might be lighter or heavier than the others.
+
+Choose a comparison with the same number of tiles on each pan. A tile can appear only once in the comparison. Equal counts let the scale reveal a difference without assuming how much heavier or lighter the odd tile is. Try one tile on each side, then try using all four. Which readings are possible in each case?
+
+Plan a next comparison for each reading the scale could give. The lower pan is heavier. A level beam means equal weight. Read the branch labels as alternatives. Only one of them would occur on a real scale. Changing the opening clears the old branches. Undo brings the earlier plan back.
+
+Check the plan. A missing move points to a reading that still needs a decision. If different tiles can produce the same sequence of readings, trace that sequence with each candidate and change the comparison. The checker leaves the choice of a new move to the child. Two different weights for a single remaining tile are fine because the question asks which tile differs.
+
+A successful plan shows that its moves are sufficient. Ask the child to explain why fewer moves could not work. The planner leaves the ordinary answer blank until the child enters it. It does not award credit for an explanation. See [draft recovery](data-model.md#problem-library-drafts) and [QA53](quality-assurance.md#checking-weighing-plans).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.

@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W53 publication record
+
+[PR 75](https://github.com/javaquasar/math-for-kids/pull/75) published [factor pairs and prime choices](problem-practice.md#building-a-complete-list) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52715435375/job/163147747464) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52717043845/job/163153176999) each passed 2,991 Vitest and 867 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `44649859cb29645155d872651b9edb3232d087f4` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52717043845/artifacts/18227770346) | 1,095 files. Client SHA-256 `cc9fbe6b99712eb0b6f822d9c161c1bec99b501c16aa1014eb68c87591a3c12b` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52717043845/job/163158145577) | Hosted smoke verified the served revision and required library at 09:12:11 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 24 checks passed. The revision matched before and after the visit. Each language worked on desktop and at 320 CSS px with emulated touch and 200% text in the work areas. |
+
+The browser checks covered the catalogue, all 11 bag sizes in M064 and 24 products in M072, partial lists, duplicates, completed lists and draft recovery. Reloading M064 showed the original figure again and recorded its expected cue. Using either work area left the ordinary answer and assessment unchanged. These checks cover browser behavior. Learner observations remain open.
+
 ## W52 publication record
 
 [PR 74](https://github.com/javaquasar/math-for-kids/pull/74) published the [magic square and letter puzzle](problem-practice.md#trying-a-square-or-a-letter-puzzle) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52698782601/job/163092858051) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52700690558/job/163099092211) each passed 2,963 Vitest and 858 Chromium tests.

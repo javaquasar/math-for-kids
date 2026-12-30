@@ -10,6 +10,7 @@ import { strategyCardForProblem } from "../../src/content/library-strategy-cards
 import { constructionForLibraryProblem } from "../../src/learning/library-construction";
 import { arrangementForLibraryProblem } from "../../src/learning/library-arrangement";
 import { productsForLibraryProblem } from "../../src/learning/library-products";
+import { balanceForLibraryProblem } from "../../src/learning/library-balance";
 import { libraryLaterOffer } from "../../src/learning/library-later";
 
 const document = readFileSync("docs/library-skill-map.md", "utf8");
@@ -53,6 +54,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
     construction && checkLabels[construction],
     arrangement && arrangementLabels[arrangement],
     products && productsLabels[products],
+    balanceForLibraryProblem(id) && "Weighing plan",
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",
     problem.firstSteps && "Method choices",

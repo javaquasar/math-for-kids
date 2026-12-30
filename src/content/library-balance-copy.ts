@@ -1,0 +1,103 @@
+import type { Locale } from "./publication";
+
+const en = {
+  title: "Plan the weighings",
+  instructions: "Name the tiles A, B, C and D. Put the same number of tiles on each pan, with at least one on each. Pick a first comparison, then plan what to compare for each possible reading.",
+  optionOrder: "Each option shows the left pan first, followed by the right pan.",
+  tiles: (letters: string) => "Tiles " + letters,
+  leftPan: "Left pan",
+  rightPan: "Right pan",
+  pans: (left: string, right: string) => "Left pan — " + left + ". Right pan — " + right + ".",
+  emptyPan: "empty",
+  planned: "Planned comparison",
+  first: "First comparison",
+  next: "Next comparison",
+  choose: "Choose a comparison",
+  outcomes: {
+    left: "Left pan is heavier",
+    balance: "Pans are level",
+    right: "Right pan is heavier",
+  },
+  branches: "Possible first readings",
+  check: "Check my plan",
+  undo: "Undo",
+  clear: "Clear plan",
+  openingChanged: "The first comparison changed. Plan again for its possible readings.",
+  undone: "Last change undone.",
+  cleared: "Plan cleared.",
+  missingOpening: "Choose a first comparison.",
+  missingFollowUp: (reading: string) => "Choose what to compare next for this first reading — " + reading + ".",
+  unresolved: (first: string, next: string, tiles: string) =>
+    "First reading — " + first + ". Next reading — " + next + ". These tiles can each be the odd one — " + tiles + ".",
+  guaranteed: "With this plan, every possible path identifies one tile.",
+  reflection: "How many different readings can the scale give? Would that be enough to tell all the tiles apart?",
+};
+
+const uk: typeof en = {
+  title: "Спланувати зважування",
+  instructions: "Назви плитки A, B, C і D. На обох шальках має бути порівну плиток і щонайменше по одній. Вибери перше зважування, а потім сплануй наступне для кожного можливого результату.",
+  optionOrder: "У кожному варіанті спочатку показано ліву шальку, а потім праву.",
+  tiles: letters => "Плитки " + letters,
+  leftPan: "Ліва шалька",
+  rightPan: "Права шалька",
+  pans: (left, right) => "Ліва шалька — " + left + ". Права шалька — " + right + ".",
+  emptyPan: "порожня",
+  planned: "Заплановане зважування",
+  first: "Перше зважування",
+  next: "Наступне зважування",
+  choose: "Вибери зважування",
+  outcomes: {
+    left: "Ліва шалька важча",
+    balance: "Шальки врівноважені",
+    right: "Права шалька важча",
+  },
+  branches: "Можливі результати першого зважування",
+  check: "Перевірити мій план",
+  undo: "Скасувати дію",
+  clear: "Очистити план",
+  openingChanged: "Перше зважування змінилося. Сплануй наступні кроки для його можливих результатів.",
+  undone: "Останню дію скасовано.",
+  cleared: "План очищено.",
+  missingOpening: "Вибери перше зважування.",
+  missingFollowUp: reading => "Вибери наступне зважування для цього результату — " + reading + ".",
+  unresolved: (first, next, tiles) =>
+    "Перший результат — " + first + ". Наступний результат — " + next + ". Незвичайною може бути кожна з цих плиток — " + tiles + ".",
+  guaranteed: "За цим планом кожна можлива послідовність результатів указує на одну плитку.",
+  reflection: "Скільки різних результатів можуть показати терези? Чи вистачить цього, щоб розрізнити всі плитки?",
+};
+
+const ru: typeof en = {
+  title: "Спланировать взвешивания",
+  instructions: "Назови плитки A, B, C и D. На обеих чашах должно быть поровну плиток и хотя бы по одной. Выбери первое взвешивание, затем запланируй следующее для каждого возможного результата.",
+  optionOrder: "В каждом варианте сначала показана левая чаша, а затем правая.",
+  tiles: letters => "Плитки " + letters,
+  leftPan: "Левая чаша",
+  rightPan: "Правая чаша",
+  pans: (left, right) => "Левая чаша — " + left + ". Правая чаша — " + right + ".",
+  emptyPan: "пустая",
+  planned: "Запланированное взвешивание",
+  first: "Первое взвешивание",
+  next: "Следующее взвешивание",
+  choose: "Выбери взвешивание",
+  outcomes: {
+    left: "Левая чаша тяжелее",
+    balance: "Чаши в равновесии",
+    right: "Правая чаша тяжелее",
+  },
+  branches: "Возможные результаты первого взвешивания",
+  check: "Проверить мой план",
+  undo: "Отменить действие",
+  clear: "Очистить план",
+  openingChanged: "Первое взвешивание изменилось. Спланируй следующие шаги для его возможных результатов.",
+  undone: "Последнее действие отменено.",
+  cleared: "План очищен.",
+  missingOpening: "Выбери первое взвешивание.",
+  missingFollowUp: reading => "Выбери следующее взвешивание для этого результата — " + reading + ".",
+  unresolved: (first, next, tiles) =>
+    "Первый результат — " + first + ". Следующий результат — " + next + ". Необычной может быть любая из этих плиток — " + tiles + ".",
+  guaranteed: "По этому плану каждая возможная последовательность результатов указывает на одну плитку.",
+  reflection: "Сколько разных результатов могут показать весы? Хватит ли этого, чтобы различить все плитки?",
+};
+
+export type LibraryBalanceCopy = typeof en;
+export const libraryBalanceWords = (locale: Locale): LibraryBalanceCopy => ({ en, uk, ru })[locale];
