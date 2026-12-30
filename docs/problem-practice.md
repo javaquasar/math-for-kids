@@ -530,6 +530,16 @@ From **Practice** open **Problem library** and search for M003 or M038. A child 
 
 Let the child act on the feedback before offering a hint. A trial check never fills in the answer, submits the problem or opens the worked solution. Try changing one value and undoing the change. Closing and reopening keeps the trial. Clearing leaves the paper response and any open hint in place. A whole-case retry starts over. See [draft recovery](data-model.md#problem-library-drafts) and [QA51](quality-assurance.md#checking-squares-and-letter-puzzles).
 
+### Building a complete list
+
+Search for **M064** or **M072** in **Practice → Problem library**. Open the work area below the ordinary answer. Ask the child to find a single example first. After a few more entries, ask how they could tell if they missed one. Adding an entry checks that example. The list check considers only entries already added. Ask whether they cover every possibility.
+
+**M064 · Packing rolls.** Keep the original tree from 90 to 9 and 10 in sight. Enter 9 rolls per bag and look at the pair with 10 bags. Swap their roles. The same product now describes another possible size. Try swapping 1 and 90. Which arrangement breaks the rule about using at least two bags? Ask the child to look for pairs in order of their smaller number and explain when the next pair would repeat an earlier one.
+
+**M072 · Choosing copies.** A stands for the prime used twice. B, C and D stand for the three other primes. Choose how many copies of each to keep and look at the product. Choosing none gives 1. Choosing every copy gives the original number. Ask the child to hold the number of As fixed and vary the other choices. What changes if they keep one more A? Compare how they looked for gaps in the two lists. In the bakery, swapping the roles can change the bag size. Here, rearranging the same letters keeps the same product.
+
+Let the child correct or remove entries and undo a change. Check the list again after editing. A partial list does not reveal the missing entries. A complete list leaves the counting and explanation to the child. Keep the final answer, hints and solution separate from the work area. Clearing the list preserves the ordinary response. Retrying the whole problem starts over. See [draft recovery](data-model.md#problem-library-drafts) and [QA52](quality-assurance.md#checking-complete-lists).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
