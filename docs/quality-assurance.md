@@ -58,7 +58,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA50 | [Find a problem by subject](#checking-library-topic-filters) | All 123 remain reachable across 14 overlapping subjects and eight primary topics. | Membership, intersections, keyboard, touch and saved navigation. |
 | QA51 | [Fill a grid and a letter puzzle](#checking-squares-and-letter-puzzles) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
 | QA52 | [List the divisors of a product](#checking-complete-lists) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
-| QA53 | [Plan balance comparisons](#checking-library-extensions) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
+| QA53 | [Plan balance comparisons](#checking-weighing-plans) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
 | QA54 | [Assemble a shape](#checking-library-extensions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
 | QA55 | [Explore moves and connections](#checking-library-extensions) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
 | QA56 | [Compare chance and frequency](#checking-library-extensions) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
@@ -1203,6 +1203,23 @@ Follow the [W53 walkthrough](problem-practice.md#building-a-complete-list). Deri
 Verify a change, removal, undo, clear, close, reload, catalogue return and language switch. Confirm that a malformed trial cannot erase an ordinary answer or open hint. Retry one case and reopen the other. Compare the answers, help state, attempts, reviews and achievements before and after the trials. A complete list provides no evidence of an independent explanation.
 
 Inspect all three languages with keyboard and touch, including a wide view and 320 CSS px with 200% text. Compare visible and accessible names for the two roles in a pair and the repeated letters in a product. Check for premature answers, missing entries supplied by the interface or protected words exposed before disclosure. Retain the M064 tree, its description, all 123 cases, 37 drawings and six Activity results.
+
+## Checking weighing plans
+
+For [W54](problem-practice.md#planning-balance-comparisons), use an independent physical model for M028. Give standard tiles mass 2. In turn, give each of A, B, C and D mass 1 or 3. Sum the masses on each pan. Write L when the left pan is heavier, R when the right is heavier and = for balance. In the table, A/B means A on the left and B on the right. A plus sign marks a heavier tile and a minus sign a lighter one.
+
+| Odd tile | A+ | A− | B+ | B− | C+ | C− | D+ | D− |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A/B, then A/C for every reading | LL | RR | R= | L= | =R | =L | == | == |
+| A/B, then AB/CD after either tilt or D/B after balance | LL | RR | RL | LR | == | == | =L | =R |
+| AB/CD, then A/B after L or C/D after R | LL | R= | LR | R= | RL | L= | RR | L= |
+
+The first two plans both work. Each final path identifies a single tile even when its weight difference is unknown. The last plan works for every heavy tile but fails for light tiles. L= still permits C or D. R= still permits A or B. AB/CD cannot balance, so the checker must never demand that branch. Each tilt after this opening leaves four identities for at most three further readings.
+
+- Admit 12 oriented single-tile comparisons and six oriented two-against-two comparisons. Reject reused tiles, missing tiles on one pan, unequal counts, unknown labels and invalid branches. Verify the guarantee by grouping reachable paths by tile identity. Permuting tile names or swapping the pans with the corresponding branches preserves the result.
+- Check blank, incomplete, ambiguous and successful plans. Check the first plan again after removing just one reachable follow-up. Change the opening, undo, clear, reopen, reload, switch language and retry. Reject corrupt plans and histories without losing the ordinary response or hint.
+- Compare the visible pans, their spoken equivalents and feedback in English, Ukrainian and Russian with a keyboard and emulated touch. Check a wide screen and 320 CSS px at 200% text. Inspect before checking, after checking and after opening help. Never supply the minimum, a replacement comparison or a proof in the planner.
+- Verify the original answer separately. One weighing gives at most three readings for four identities. A successful plan with two weighings and this lower bound establish the minimum together. Check that the planner changes no assessed attempts, reviews or awards. Keep 123 cases, 37 drawings and six Activity results.
 
 ## Checking library extensions
 

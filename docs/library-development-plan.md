@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53](problem-practice.md#building-a-complete-list) is implemented locally. W54–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54](problem-practice.md#planning-balance-comparisons) is implemented locally. W55–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -59,7 +59,7 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 **Balance scales and decision trees.** In M028, choose a weighing and plan a next move for each possible outcome. The goal is to identify the odd tile even when its weight difference is unknown.
 
-**QA53** — Trace all four tiles as both lighter and heavier. Require a strategy that identifies the tile in at most two weighings. One weighing has only three outcomes. Reject a tree that succeeds only when the odd tile is heavier.
+**[QA53](quality-assurance.md#checking-weighing-plans)** — Trace all four tiles as both lighter and heavier. Require a strategy that identifies the tile in at most two weighings. One weighing has only three outcomes. Reject a tree that succeeds only when the odd tile is heavier. Accept a path that leaves two possible weights for the same tile. Ask separately why a shorter plan cannot work.
 
 ## W55
 

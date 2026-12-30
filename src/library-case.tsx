@@ -5,6 +5,7 @@ import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryMistak
 import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
 import { blankLibraryConstruction, constructionForLibraryProblem, editLibraryConstruction } from "./learning/library-construction";
 import { arrangementForLibraryProblem, editLibraryArrangement, readLibraryArrangement } from "./learning/library-arrangement";
+import { balanceForLibraryProblem, editLibraryBalance, readLibraryBalance } from "./learning/library-balance";
 import { editLibraryProducts, productsForLibraryProblem, readLibraryProducts } from "./learning/library-products";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
@@ -19,6 +20,7 @@ import { strategyCardForProblem } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { isFoundationLibraryProblem } from "./content/library-related";
 import { LibraryArrangement } from "./library-arrangement";
+import { LibraryBalance } from "./library-balance";
 import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryJumps } from "./library-jumps";
@@ -68,6 +70,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const construction = constructionForLibraryProblem(item.id);
   const arrangement = arrangementForLibraryProblem(item.id);
   const products = productsForLibraryProblem(item.id);
+  const balance = balanceForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
   const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
@@ -205,6 +208,9 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
 
     {products && <LibraryProducts key={attempt} draft={readLibraryProducts(products, draft.products)} locale={locale}
       edit={action => save(old => ({ ...old, products: editLibraryProducts(products, old.products, action) }))} />}
+
+    {balance && <LibraryBalance key={attempt} draft={readLibraryBalance(draft.balance)} locale={locale}
+      edit={action => save(old => ({ ...old, balance: editLibraryBalance(old.balance, action) }))} />}
 
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}
