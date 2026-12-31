@@ -28,8 +28,13 @@ async function savedReview(page: Page) {
 test("both published guides can be opened from Learn and the glossary and return focus", async ({ page, request }) => {
   for (const path of [divPath, opsPath]) expect((await request.get(path)).status()).toBe(200);
   await page.goto("learn/");
-  for (const from of ["Learn", "Terms and rules"]) {
+  for (const [from, source] of [["Learn", /\/learn\/$/], ["Terms and rules", /\/reference\/$/]] as const) {
     if (from === "Terms and rules") await page.locator("#reference").press("Enter");
+    const expectSource = async () => {
+      await expect(page).toHaveURL(source);
+      await expect(page.getByRole("heading", { name: from, exact: true, level: 1 })).toBeVisible();
+    };
+    await expectSource();
     for (const [guide, path, title] of [
       ["divisibility", divPath, "Divisibility rules"],
       ["operations", opsPath, "Names of numbers in arithmetic"],
@@ -37,10 +42,12 @@ test("both published guides can be opened from Learn and the glossary and return
       const link = page.locator("#" + guide + "-guide-link");
       await expect(link).toHaveAttribute("href", "/math-for-kids/" + path);
       await link.press("Enter");
+      await expect(page).toHaveURL(new RegExp("/" + path + "$"));
       const heading = page.getByRole("heading", { name: title, exact: true, level: 1 });
       await expect(heading).toBeFocused();
       const back = page.getByRole("link", { name: "Back to " + from, exact: true });
       await back.press("Enter");
+      await expectSource();
       await expect(link).toBeFocused();
     }
   }

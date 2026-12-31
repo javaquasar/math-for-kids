@@ -90,7 +90,9 @@ test("search, full set and visual rule preserve the original draft and return li
   await page.locator("#problem-rule").press("Enter");
   await expect(page).toHaveURL(/\/reference\/rule\/R2\/$/);
   await expect(page.locator('[data-asset$="garden-rule.svg"] img')).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The remainder rule", exact: true, level: 1 })).toBeFocused();
   await page.getByRole("link", { name: "Back to my problem", exact: true }).press("Enter");
+  await expect(page).toHaveURL(/\/problems\/P01\/$/);
   await expect(response(page)).toHaveValue("3");
   await expect(response(page)).toBeFocused();
   expect(await sequence()).toEqual(before);
@@ -106,6 +108,37 @@ test("search, full set and visual rule preserve the original draft and return li
   await page.locator("#problem-clear").press("Enter");
   await expect(search).toHaveValue("");
   await expect(page.locator("#problem-P03")).toBeVisible();
+});
+
+test("Garden Back keeps keyboard focus while the R2 picture finishes loading", async ({ page }) => {
+  let releasePicture!: () => void;
+  const heldPicture = new Promise<void>(resolve => { releasePicture = resolve; });
+  await page.route("**/media/garden-rule.svg", async route => {
+    await heldPicture;
+    await route.continue();
+  });
+  const back = page.getByRole("link", { name: "Back to my problem", exact: true });
+  const picture = page.locator('[data-asset$="garden-rule.svg"] img');
+  try {
+    await page.goto("problems/P01/");
+    await response(page).fill("3");
+    await page.locator("#problem-rule").press("Enter");
+    await expect(page).toHaveURL(/\/reference\/rule\/R2\/$/);
+    await back.focus();
+    await expect(back).toBeFocused();
+    await expect(picture).toHaveCount(0);
+  } finally {
+    releasePicture();
+  }
+
+  await expect(picture).toBeVisible();
+  // Garden updates the title in the same frame as its entry focus.
+  await expect(page).toHaveTitle("The remainder rule · Math for Kids");
+  await expect(back).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/problems\/P01\/$/);
+  await expect(response(page)).toHaveValue("3");
+  await expect(response(page)).toBeFocused();
 });
 
 test("missing P01 pots block grading and retry restores the original figure", async ({ page }) => {

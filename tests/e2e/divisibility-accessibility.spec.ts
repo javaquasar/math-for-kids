@@ -86,29 +86,47 @@ async function tapAnswer(page: Page, firstAnswer: Locator) {
 
 test.use({ viewport: { width: 360, height: 744 }, hasTouch: true, reducedMotion: "reduce" });
 
-for (const locale of ["en", "uk", "ru"]) for (const zoom of [100, 200]) {
-  test(`D20 ${locale} at ${zoom}% reaches the first answer in every workbook activity and lesson path`, async ({ page }) => {
-    await open(page, locale, trainer, zoom);
-    await expect(page.locator("#dv-jump")).toBeVisible();
-    expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-    for (const [view, heading, selector] of activities) {
-      await chooseActivity(page, view);
-      const firstAnswer = page.locator(selector).first();
-      await expect(firstAnswer).toBeVisible();
-      for (const [width, height] of sizes) {
-        const step = `${locale}/${zoom}%/${view}/${width}×${height}`;
-        await page.setViewportSize({ width, height });
-        await dimensions(panel(page), width, step);
-        await targetAnswer(page, page.locator(heading), firstAnswer, step);
-      }
-      if (zoom === 200) {
-        await page.setViewportSize({ width: 320, height: 640 });
-        await tapAnswer(page, firstAnswer);
-      }
-    }
+async function openMatrixProfile(page: Page, locale: string, zoom: number) {
+  await open(page, locale, trainer, zoom);
+  await expect(page.locator("#dv-jump")).toBeVisible();
+  expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+}
 
+async function checkFirstAnswer(page: Page, question: Locator, firstAnswer: Locator, step: string, zoom: number) {
+  await expect(firstAnswer, step).toBeVisible();
+  for (const [width, height] of sizes) {
+    const size = step + `/${width}×${height}`;
+    await page.setViewportSize({ width, height });
+    await dimensions(panel(page), width, size);
+    await targetAnswer(page, question, firstAnswer, size);
+  }
+  if (zoom === 200) {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await tapAnswer(page, firstAnswer);
+  }
+}
+
+const activityGroups = [activities.slice(0, 4), activities.slice(4)];
+
+for (const locale of ["en", "uk", "ru"]) for (const zoom of [100, 200]) {
+  const profile = `D20 ${locale} at ${zoom}%`;
+  for (const group of activityGroups) {
+    test(`${profile} reaches the first answer in ${group.map(([view]) => view).join(", ")}`, async ({ page }) => {
+      await openMatrixProfile(page, locale, zoom);
+      for (const [view, heading, selector] of group) {
+        await chooseActivity(page, view);
+        await checkFirstAnswer(page, page.locator(heading), page.locator(selector).first(), `${locale}/${zoom}%/${view}`, zoom);
+      }
+    });
+  }
+
+  test(`${profile} reaches the first answer in every workbook lesson path`, async ({ page }) => {
+    await openMatrixProfile(page, locale, zoom);
+    await chooseActivity(page, "stories");
+    await expect(page.locator("#stories-heading")).toBeVisible();
     await press(page, "back");
     await expect(page).toHaveURL(/\/practice\/$/);
+
     for (const [path, selector] of paths) {
       const entry = page.locator("#dv-path-" + path);
       await entry.tap();
@@ -122,19 +140,8 @@ for (const locale of ["en", "uk", "ru"]) for (const zoom of [100, 200]) {
         await focusInView(intro, `${locale}/${path} open introduction disclosure`);
       }
       await press(page, "path-step-transfer");
-      const firstAnswer = page.locator(selector);
-      await expect(firstAnswer).toBeVisible();
-      for (const [width, height] of sizes) {
-        const step = `${locale}/${zoom}%/${path}/${width}×${height}`;
-        await page.setViewportSize({ width, height });
-        await dimensions(panel(page), width, step);
-        await targetAnswer(page, page.locator("#transfer-heading"), firstAnswer, step);
-      }
-      if (zoom === 200) {
-        await page.setViewportSize({ width: 320, height: 640 });
-        await tapAnswer(page, firstAnswer);
-      }
-      await page.locator("#back").press("Enter");
+      await checkFirstAnswer(page, page.locator("#transfer-heading"), page.locator(selector), `${locale}/${zoom}%/${path}`, zoom);
+      await press(page, "back");
       await expect(entry).toBeFocused();
     }
   });

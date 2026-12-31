@@ -21,9 +21,10 @@ function problem(id: string, locale: Locale) {
 
 async function start(page: Page, id: string, locale: Locale) {
   await startLocale(page, locale);
-  await page.goto("practice/library/");
-  await ready(page);
-  await page.locator("#library-search").fill(id);
+  expect((await page.goto("practice/library/", { waitUntil: "domcontentloaded" }))?.status()).toBe(200);
+  const search = page.locator('[data-save-state="ready"] #library-search');
+  await expect(search, "Library search after the learner and catalogue have opened").toBeEditable({ timeout: 15_000 });
+  await search.fill(id);
   await page.locator("#library-item-" + id).press("Enter");
   await expect(page.locator("#library-question")).toHaveText(libraryWords(locale).problem + " " + id);
 }
