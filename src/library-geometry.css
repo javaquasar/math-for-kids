@@ -1,0 +1,335 @@
+.library-geometry {
+  --geometry-edge: #658078;
+  --geometry-grid-edge: #728b82;
+  --geometry-paper: #fffdfa;
+  --geometry-piece-a: #cfebdb;
+  --geometry-piece-b: #f9e3aa;
+  --geometry-overlap: #713e2a;
+  min-inline-size: 0;
+  margin-block-start: .85rem;
+  border: 1px solid var(--library-line);
+  border-radius: .8rem;
+  background: #edf5f1;
+}
+
+.library-geometry :is(h3, h4, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.library-geometry h3 { font-size: 1em; }
+
+.library-geometry .wb-button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding-inline: clamp(8px, 2.5vw, .75rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.library-geometry #library-geometry-toggle {
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: .45em;
+  border-color: transparent;
+  background: transparent;
+  color: var(--library-forest);
+  text-align: start;
+}
+
+#library-geometry-toggle > span:first-child { min-inline-size: 0; }
+#library-geometry-toggle > [aria-hidden] { flex: none; }
+
+@media (hover: hover) {
+  .library-geometry #library-geometry-toggle:hover { background: var(--library-mint); }
+}
+
+#library-geometry-work, #library-geometry-measurement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: .65rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+#library-geometry-work {
+  border-block-start: 1px solid var(--library-line);
+  padding: .65rem clamp(7px, 2.5vw, .75rem);
+}
+
+.library-geometry-assembly, .library-geometry-centre {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  justify-items: start;
+  column-gap: .8rem;
+  row-gap: .5rem;
+  inline-size: 100%;
+}
+
+.library-geometry-assembly[data-cut="false"] { align-items: center; }
+
+.library-geometry-board {
+  container-type: inline-size;
+  inline-size: min(100%, 20rem);
+  min-inline-size: 0;
+}
+
+.library-geometry-assembly[data-cut="false"] .library-geometry-board { max-inline-size: 12rem; }
+
+.library-geometry-grid {
+  inline-size: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: #233f37;
+  text-align: center;
+}
+
+.library-geometry-grid caption {
+  padding-block-end: .28rem;
+  color: var(--library-forest);
+  font-weight: 750;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.library-geometry-grid th, .library-geometry-grid tbody td {
+  padding: 0;
+  font-size: min(1em, 6.1cqi);
+  font-weight: 800;
+}
+
+.library-geometry-grid td:first-child { inline-size: auto; }
+.library-geometry-grid[data-cut="true"] tr > :first-child { inline-size: 9%; }
+.library-geometry-grid[data-cut="false"] td { font-size: min(1em, 14cqi); }
+
+.library-geometry-grid tbody td {
+  border-inline-end: 1px solid var(--geometry-grid-edge);
+  border-block-end: 1px solid var(--geometry-grid-edge);
+  background: var(--geometry-paper);
+}
+
+.library-geometry-grid tbody td:first-of-type { border-inline-start: 1px solid var(--geometry-grid-edge); }
+.library-geometry-grid tbody tr:first-child td { border-block-start: 1px solid var(--geometry-grid-edge); }
+
+.library-geometry-grid tbody td > span:first-child {
+  display: grid;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  line-height: 1;
+}
+
+.library-geometry-grid td[data-pieces="A"], .library-geometry-piece-picker label[data-piece="A"] {
+  background: var(--geometry-piece-a);
+}
+
+.library-geometry-grid td[data-pieces="B"], .library-geometry-piece-picker label[data-piece="B"] {
+  background: var(--geometry-piece-b);
+}
+
+.library-geometry-grid td[data-issue="overlap"] {
+  color: #482318;
+  background: repeating-linear-gradient(135deg, #fff4e8 0 3px, #e1b5a2 3px 6px);
+  box-shadow: inset 0 0 0 1px var(--geometry-overlap);
+}
+
+.library-geometry-grid td[data-issue="gap"] {
+  color: var(--geometry-overlap);
+  background: #fae9df;
+  box-shadow: inset 0 0 0 1px var(--geometry-overlap);
+}
+
+.library-geometry-grid[data-cut="false"] tr:nth-child(3) td {
+  border-block-start: 3px dashed var(--geometry-overlap);
+}
+
+.library-geometry p.library-geometry-scale {
+  margin-block-start: .32rem;
+  color: var(--library-forest);
+  font-size: .9em;
+}
+
+.library-geometry-manipulate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: start;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+
+.library-geometry :is(.library-geometry-piece-picker, .library-geometry-spokes) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.library-geometry legend {
+  margin-block-end: .3rem;
+  color: var(--library-forest);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.library-geometry-piece-picker > div, .library-geometry-spokes > div, .library-geometry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.library-geometry-piece-picker label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  gap: .3em;
+  padding: .2em .35em;
+  border: 1px solid var(--geometry-edge);
+  border-radius: .45rem;
+  color: #233f37;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.library-geometry-piece-picker label:has(input:checked) {
+  border-color: var(--library-forest);
+  box-shadow: inset 0 0 0 1px var(--library-forest);
+}
+
+.library-geometry-piece-picker input {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  accent-color: var(--library-forest);
+}
+
+.library-geometry-piece-picker label:has(input:focus-visible) {
+  outline: 3px solid #207180;
+  outline-offset: 2px;
+}
+
+.library-geometry-moves {
+  display: grid;
+  grid-template-columns: repeat(3, max(44px, 1.65em));
+  grid-template-areas: ". up ." "left down right";
+  gap: 5px;
+}
+
+#library-geometry-move-up { grid-area: up; }
+#library-geometry-move-left { grid-area: left; }
+#library-geometry-move-down { grid-area: down; }
+#library-geometry-move-right { grid-area: right; }
+
+.library-geometry .library-geometry-moves .wb-button {
+  padding: 0 .25em;
+  min-inline-size: 44px;
+  font-size: 1.15em;
+  line-height: 1.1;
+}
+
+.library-geometry .wb-button[aria-disabled="true"] {
+  border-color: var(--geometry-edge);
+  color: #52635c;
+  cursor: default;
+  background: transparent;
+}
+
+#library-geometry-square {
+  display: block;
+  inline-size: min(100%, 16rem);
+  block-size: auto;
+  border: 1px solid var(--geometry-edge);
+  border-radius: .5rem;
+  background: var(--geometry-paper);
+  color: #233f37;
+}
+
+.library-geometry-square-paper {
+  fill: #f6f7ee;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+#library-geometry-hatch path {
+  stroke: #75998a;
+  stroke-width: 1;
+}
+
+#library-geometry-square polygon { fill: url(#library-geometry-hatch); }
+#library-geometry-square line { stroke: currentColor; stroke-width: 2.5; }
+#library-geometry-square circle { fill: currentColor; }
+
+#library-geometry-square text {
+  fill: currentColor;
+  stroke: var(--geometry-paper);
+  stroke-width: 2.4;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font: 800 14px system-ui, sans-serif;
+}
+
+#library-geometry-square .library-geometry-centre-label { stroke-width: 3.2; }
+
+.library-geometry-spokes .wb-button[aria-pressed="true"] {
+  border-color: var(--library-forest);
+  background: var(--geometry-piece-a);
+  color: #233f37;
+  box-shadow: inset 0 0 0 1px var(--library-forest);
+}
+
+#library-geometry-position, #library-geometry-feedback, #library-geometry-measurement-feedback {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+#library-geometry-position:empty, #library-geometry-feedback:empty, #library-geometry-measurement-feedback:empty {
+  margin-block-start: -.65rem;
+}
+
+#library-geometry-position:not(:empty), #library-geometry-feedback:not(:empty) {
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--geometry-edge);
+}
+
+#library-geometry-feedback:is([data-result="overlap"], [data-result="gap"], [data-result="incomplete-cuts"]) {
+  border-inline-start-color: var(--geometry-overlap);
+}
+
+#library-geometry-feedback p, #library-geometry-measurement-feedback p + p { margin-block-start: .3rem; }
+
+#library-geometry-measurement {
+  padding-block-start: .6rem;
+  border-block-start: 1px solid var(--geometry-edge);
+}
+
+.library-geometry-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .45rem;
+  inline-size: 100%;
+}
+
+.library-geometry-fields label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.library-geometry-fields input {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  inline-size: 100%;
+}

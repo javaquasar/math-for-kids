@@ -44,6 +44,17 @@ Keep coordinates one-based in visible labels, accessible names and feedback. Kee
 
 The Math Engine derives the board from the selected problem's rows and compares layouts. The Learning Engine handles the learner's actions and duplicate decisions. Localized content names actions and describes feedback. Keep a [draft](data-model.md#problem-library-drafts) for each problem. Never expose the answer through a remaining count or automatic completion of the number field.
 
+### Geometry work areas
+
+The [W55 activities](problem-practice.md#cutting-and-assembling-shapes) keep the original drawing above the ordinary answer. Open an independent work area for the same problem. Operate it with visible buttons, keyboard or touch. Keep focus visible and name every action in the selected language. Avoid colour-only cues. The six catalogue activities keep their existing membership.
+
+| Case | Working drawing | Feedback boundary |
+| --- | --- | --- |
+| M100 | Start from the four rows marked A, A, B and B. Cut along the shared boundary. Show both rigid pieces on an eight-by-eight grid. Use the upper left cell as the anchor. Distinguish A, B and overlaps. | Check cell coverage and unequal side lengths before showing the length trial. Ask for the long edge in cells and centimetres. Leave the conversion and the ordinary answer to the learner. |
+| M109 | Keep A at the upper left, then B, C and D clockwise around O. Toggle the segments from O to the corners. A completed triangular region needs both segments to the ends of its outer side. | Show which segments are present and which regions close. A straight line through O alone does not make O a vertex. Reserve the lower-bound explanation for the existing help and solution. |
+
+Use [QA54](quality-assurance.md#checking-geometric-constructions) to compare the drawings, accessible descriptions and mathematical decisions in each language.
+
 ### Snapshots and support
 
 **M104 · What changes in one second?** Start with snapshot 1, the six lamps in the original two rows. Ask the learner to point to a lamp and predict its next state. Advance one second on request. Show the previous and current snapshots with their numbers and distinguish lit and dark positions by shape and accessible text. Stop at snapshot 7. A step back returns to the preceding comparison. Reset returns to the single starting picture.

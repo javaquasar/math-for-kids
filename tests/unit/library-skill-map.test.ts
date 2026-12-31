@@ -11,6 +11,7 @@ import { constructionForLibraryProblem } from "../../src/learning/library-constr
 import { arrangementForLibraryProblem } from "../../src/learning/library-arrangement";
 import { productsForLibraryProblem } from "../../src/learning/library-products";
 import { balanceForLibraryProblem } from "../../src/learning/library-balance";
+import { geometryForLibraryProblem } from "../../src/learning/library-geometry";
 import { libraryLaterOffer } from "../../src/learning/library-later";
 
 const document = readFileSync("docs/library-skill-map.md", "utf8");
@@ -38,6 +39,7 @@ const boardLabels = {
 const checkLabels = { list: "List check", expression: "Expression check", counterexample: "Counterexample check" };
 const arrangementLabels = { square: "Magic square", letters: "Letter puzzle" };
 const productsLabels = { bags: "Factor pairs", primes: "Prime choices" };
+const geometryLabels = { assembly: "Piece assembly", centre: "Centre cuts" };
 
 function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
   const { id } = problem;
@@ -46,6 +48,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
   const construction = constructionForLibraryProblem(id);
   const arrangement = arrangementForLibraryProblem(id);
   const products = productsForLibraryProblem(id);
+  const geometry = geometryForLibraryProblem(problem);
   const trails = libraryPaths(locale).filter(trail => trail.steps.some(step => step.id === id));
   const supports = [
     problem.figure && figureLabels[problem.figure.kind],
@@ -55,6 +58,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
     arrangement && arrangementLabels[arrangement],
     products && productsLabels[products],
     balanceForLibraryProblem(id) && "Weighing plan",
+    geometry && geometryLabels[geometry],
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",
     problem.firstSteps && "Method choices",

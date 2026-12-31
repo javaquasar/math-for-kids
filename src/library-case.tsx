@@ -6,6 +6,7 @@ import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
 import { blankLibraryConstruction, constructionForLibraryProblem, editLibraryConstruction } from "./learning/library-construction";
 import { arrangementForLibraryProblem, editLibraryArrangement, readLibraryArrangement } from "./learning/library-arrangement";
 import { balanceForLibraryProblem, editLibraryBalance, readLibraryBalance } from "./learning/library-balance";
+import { editLibraryGeometry, geometryForLibraryProblem, readLibraryGeometry } from "./learning/library-geometry";
 import { editLibraryProducts, productsForLibraryProblem, readLibraryProducts } from "./learning/library-products";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
@@ -25,6 +26,7 @@ import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryJumps } from "./library-jumps";
 import { LibraryFigureView } from "./library-figure";
+import { LibraryGeometry } from "./library-geometry";
 import { LibraryModelBoard } from "./library-model";
 import { LibraryProducts } from "./library-products";
 import { LibraryStrategyCardView } from "./library-strategy-card";
@@ -71,6 +73,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const arrangement = arrangementForLibraryProblem(item.id);
   const products = productsForLibraryProblem(item.id);
   const balance = balanceForLibraryProblem(item.id);
+  const geometry = geometryForLibraryProblem(item);
   const modelCopy = libraryModelWords(locale);
   const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
@@ -211,6 +214,9 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
 
     {balance && <LibraryBalance key={attempt} draft={readLibraryBalance(draft.balance)} locale={locale}
       edit={action => save(old => ({ ...old, balance: editLibraryBalance(old.balance, action) }))} />}
+
+    {geometry && <LibraryGeometry key={attempt} draft={readLibraryGeometry(geometry, draft.geometry)} locale={locale}
+      edit={action => save(old => ({ ...old, geometry: editLibraryGeometry(geometry, old.geometry, action) }))} />}
 
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}

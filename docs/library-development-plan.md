@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54](problem-practice.md#planning-balance-comparisons) is implemented locally. W55–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55](problem-practice.md#cutting-and-assembling-shapes) is implemented locally. W56–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -63,9 +63,9 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 ## W55
 
-**Geometric constructions.** Cut and reassemble the two pieces in M100 and explain how a length on the grid becomes a measurement. Reuse the [picture controls](problem-practice.md#working-on-a-picture) for keyboard and touch.
+**Geometric constructions.** Cut and reassemble the two pieces in M100 and explain how a length on the grid becomes a measurement. In M109, draw segments from the centre and inspect which regions have the centre as a vertex. Both [construction activities](problem-practice.md#cutting-and-assembling-shapes) use the [picture controls](problem-practice.md#working-on-a-picture) for keyboard and touch.
 
-**QA54** — Accept both orientations of a 2 × 8 rectangle and check the longer side at 2 cm per cell. Reject an overlap, a gap and the original square even when the total area is right. In M109, check the four-triangle construction and separately explain why all four sides need a triangle.
+**[QA54](quality-assurance.md#checking-geometric-constructions)** — Accept both orientations of a 2 × 8 rectangle and check the longer side at 2 cm per cell. Reject an overlap, a gap and the original square even when the total area is right. In M109, check the four-triangle construction and separately explain why all four sides need a triangle.
 
 ## W56
 
