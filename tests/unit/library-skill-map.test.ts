@@ -14,6 +14,7 @@ import { balanceForLibraryProblem } from "../../src/learning/library-balance";
 import { gameForLibraryProblem } from "../../src/learning/library-game";
 import { geometryForLibraryProblem } from "../../src/learning/library-geometry";
 import { graphForLibraryProblem } from "../../src/learning/library-graph";
+import { probabilityForLibraryProblem } from "../../src/learning/library-probability";
 import { libraryLaterOffer } from "../../src/learning/library-later";
 
 const document = readFileSync("docs/library-skill-map.md", "utf8");
@@ -63,6 +64,7 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
     geometry && geometryLabels[geometry],
     gameForLibraryProblem(id) && "Game strategy",
     graphForLibraryProblem(id) && "Path network",
+    probabilityForLibraryProblem(problem) && "Probability experiment",
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",
     problem.firstSteps && "Method choices",

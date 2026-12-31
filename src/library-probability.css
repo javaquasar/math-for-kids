@@ -1,0 +1,79 @@
+.library-probability-prediction-form,
+.library-probability-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: .55rem;
+  inline-size: min(100%, 32rem);
+}
+
+.library-probability-prediction-form .wb-button { justify-self: start; }
+
+#library-probability-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+  inline-size: min(100%, 17rem);
+}
+
+#library-probability-tray > span {
+  display: grid;
+  grid-template-rows: auto 1rem;
+  place-items: center;
+  min-block-size: 52px;
+  padding-block: .2em;
+  border: 2px solid #2b695c;
+  border-radius: .5rem;
+  background: #fffdfa;
+  color: #233f37;
+  font-weight: 800;
+}
+
+#library-probability-tray > [data-draw] {
+  background: #ffe193;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+}
+
+.library-probability-draw-order {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.library-probability-observations,
+.library-probability-comparison,
+#library-probability-observed {
+  display: grid;
+  gap: .35rem;
+  min-inline-size: 0;
+}
+
+#library-probability-observed-percent,
+#library-probability-fraction,
+#library-probability-exact { font-weight: 800; }
+
+#library-probability-pairs {
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#library-probability-pairs > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .3rem;
+  border-block-start: 1px solid var(--library-line);
+}
+
+#library-probability-pairs > li > span { min-inline-size: 0; }
+
+.library-probability .library-probability-comparison {
+  padding: .65rem;
+  border: 1px solid var(--library-line);
+  border-radius: .5rem;
+  background: #fffdfa;
+}

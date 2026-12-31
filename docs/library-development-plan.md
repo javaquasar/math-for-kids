@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56](problem-practice.md#testing-a-strategy-and-drawing-a-network) is implemented locally. W57–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57](problem-practice.md#comparing-draws-with-all-possible-pairs) is implemented locally. W58–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -75,9 +75,9 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 ## W57
 
-**Probability and counting experiments.** Predict a result in M118, draw two tiles without replacement and compare repeated trials with a complete list of unordered pairs. Use the listing approach from W53 if available.
+**Probability and counting experiments.** In [M118](problem-practice.md#comparing-draws-with-all-possible-pairs), offer a prediction before the first draw. Draw two tiles without replacement and return both before the next trial. Follow [W53](#w53) by checking the learner's entries separately from the completeness of the list. A run with two wins in five draws can match the exact chance by coincidence. Only the complete list establishes the fraction in this experiment.
 
-**QA56** — Verify 6 winning pairs out of 15 and the exact chance of 40%. Exclude self-pairs and reversed duplicates. Keep the observed frequency separate and allow it to differ from 40%.
+**[QA56](quality-assurance.md#checking-chance-and-frequency)** — Exclude self-pairs and reversed duplicates from the list. Verify 6 wins among 15 equally likely pairs. Showing 40% automatically on a successful list check would answer the original question. Show the fraction and leave the conversion to the learner. Compare the exact percentage with the observed frequency after a correct answer or an explicit solution request.
 
 ## W58
 

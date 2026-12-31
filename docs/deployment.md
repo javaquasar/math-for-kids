@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W56 publication record
+
+[PR 78](https://github.com/javaquasar/math-for-kids/pull/78) published the [game and network activities](problem-practice.md#testing-a-strategy-and-drawing-a-network) on 31 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52976055401/job/164023470945) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52978203129/job/164030599231) each passed 3,021 Vitest and 912 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `7694439bcb1a795c060e39832a34f30d427c16bb` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52978203129/artifacts/18334909640) | 1,095 files. Client SHA-256 `26b27ad6e30fd945964fa7c4645759ea44c03fdd9a58a702743294b96928493d` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52978203129/job/164037575582) | Deployment completed at 14:18:57 UTC. The hosted browser check passed at 14:19:17 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 31 checks passed. The served revision matched before and after the visit. Each edition retained 123 problems, 37 original drawings and six results under Activity. |
+
+The browser visit covered the menu, M013 and M119 strategies and the M022 network in all three languages on desktop and at 320 CSS px. Both reference guides returned keyboard focus to their openers from Learn and from Terms and rules. Learner observations remain open.
+
 ## W55 publication record
 
 [PR 77](https://github.com/javaquasar/math-for-kids/pull/77) published the [geometry work areas](problem-practice.md#cutting-and-assembling-shapes) and a revised workbook menu on 31 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52956853629/job/163959851828) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52959672656/job/163969168859) each passed 3,013 Vitest and 898 Chromium tests.
