@@ -164,7 +164,9 @@ In the [published W53 activities](docs/problem-practice.md#building-a-complete-l
 
 The [published W54 weighing planner](docs/problem-practice.md#planning-balance-comparisons) opens inside **M028**. Choose what to put on the scale and decide what to try next for each possible reading. Check whether the plan always finds the odd tile.
 
-The local [W55 geometry activities](docs/problem-practice.md#cutting-and-assembling-shapes) let a child cut a square and measure a new rectangle in **M100**, then explore how cuts from the centre divide a square in **M109**. The original drawing and the ordinary answer stay available. See the [roadmap](docs/implementation-roadmap.md#library-exploration-and-reasoning) for the evidence expected at each step.
+The [W55 release](docs/deployment.md#w55-publication-record) includes [geometry activities](docs/problem-practice.md#cutting-and-assembling-shapes) that let a child cut a square and measure a new rectangle in **M100**, then explore how cuts from the centre divide a square in **M109**. The original drawing and the ordinary answer stay available.
+
+In the local [W56 activities](docs/problem-practice.md#testing-a-strategy-and-drawing-a-network), play both sides of **M013** or **M119**, then test a plan against every move the other player could make. What changes when taking the last object wins? In **M022**, join nine markers with paths and try to reduce the number of markers with even counts. See the [roadmap](docs/implementation-roadmap.md#library-exploration-and-reasoning) for the evidence expected at each step.
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).

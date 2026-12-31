@@ -242,6 +242,15 @@ Editing or undoing removes the old check result. Clearing a nonempty trial is it
 
 After a piece moves or turns, require a new shape check before showing the measurement inputs again. A retained input cannot carry a previous success into a new construction. Resetting the work area is undoable. Validate the case, placements or segments and history before restoring a trial. If this field is missing or invalid, start with a closed blank work area and keep the ordinary response and hint. Retrying the whole case clears only that case.
 
+[W56](problem-practice.md#testing-a-strategy-and-drawing-a-network) uses two optional fields in the revision 1 case draft. Restore mathematical choices across language changes. Resolve messages in the current edition. Keep the open and checked flags and at most 20 undo snapshots. Validate the current state and history. A missing or malformed trial starts closed and empty. Keep the ordinary answer and any open hint.
+
+| Field | Saved choices | Effect of a change |
+| --- | --- | --- |
+| `game` · M013 or M119 | Moves in order, opening and four responses keyed by the other player's take. Each case owns a separate plan and play. | Editing the plan invalidates its check. Playing another move or starting a new game leaves the plan intact. Reset clears both. |
+| `graph` · M022 | Selected endpoint, paths and a separate explanation of up to 400 characters for each language. | Recompute counts from paths. Changing the drawing invalidates its check. Reset clears the drawing and preserves explanations. A language change shows only the explanation written in that language. |
+
+Restore the work when reopening the panel or returning to the case. Retrying the whole case clears its trial, explanations and history. Neither field creates an attempt or a scheduled review.
+
 [W21](interactive-models.md#snapshots-and-support) stores an optional trial on the existing M104 or M113 case. An older draft opens at the first snapshot or the empty tray with its fixed cells. Preserve the learner's number and help state. Recreate both snapshots from the current step and the original figure. For the tray, keep accepted placements in order. A rejected move changes feedback without consuming a bar or an undo step. Restore explanations in the selected language. Undo reverses one step, a board reset keeps the answer, and retry clears the whole case. Keep other cases and assessed history intact.
 
 [W22](problem-practice.md#strategy-cards) keeps the open card and its explanation in the current view only. Both begin closed. Changing the path, problem or language, or reloading, closes them. A card toggle leaves the library's stored navigation, filters and case draft intact. In particular, M067 keeps its Yes/No choice and bead trial. A comparison on paper produces no saved attempt, mastery evidence or award.

@@ -8,6 +8,8 @@ import type { LibraryArrangementDraft } from "./library-arrangement";
 import type { LibraryProductsDraft } from "./library-products";
 import type { LibraryBalanceDraft } from "./library-balance";
 import type { LibraryGeometryDraft } from "./library-geometry";
+import type { LibraryGameDraft } from "./library-game";
+import type { LibraryGraphDraft } from "./library-graph";
 
 export type LibraryDraft = {
   value: string | boolean | null;
@@ -24,6 +26,8 @@ export type LibraryDraft = {
   products?: LibraryProductsDraft;
   balance?: LibraryBalanceDraft;
   geometry?: LibraryGeometryDraft;
+  game?: LibraryGameDraft;
+  graph?: LibraryGraphDraft;
 };
 
 export const blankLibraryDraft: LibraryDraft = { value: null, phase: "editing", invalid: false, hint: false };

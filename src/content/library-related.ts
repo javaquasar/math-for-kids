@@ -14,15 +14,15 @@ const pairs: readonly RelatedPair[] = [
     ids: ["M013", "M119"],
     copy: {
       en: {
-        contrast: "In one game, taking the last piece loses the game. In the other, taking it wins.",
+        contrast: "Both games start with the same pile size and allow the same moves. In the shell game, taking the last piece loses the game. In the star game, taking it wins.",
         reflection: "How does the new rule change what you want to leave for the other player?",
       },
       uk: {
-        contrast: "В одній грі той, хто бере останній предмет, програє. В іншій він виграє.",
+        contrast: "В обох іграх розмір купки й дозволені ходи однакові. У грі з мушлями той, хто бере останню мушлю, програє. У грі із зірочками той, хто бере останню зірочку, виграє.",
         reflection: "Як зміна правила впливає на те, скільки ти хочеш залишити іншому гравцеві?",
       },
       ru: {
-        contrast: "В одной игре тот, кто берёт последний предмет, проигрывает. В другой он выигрывает.",
+        contrast: "В обеих играх размер кучки и допустимые ходы одинаковы. В игре с ракушками тот, кто берёт последнюю ракушку, проигрывает. В игре со звёздочками тот, кто берёт последнюю звёздочку, выигрывает.",
         reflection: "Как изменение правила влияет на то, сколько ты хочешь оставить другому игроку?",
       },
     },

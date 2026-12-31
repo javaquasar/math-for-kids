@@ -564,6 +564,20 @@ Check the shape. Once it is a rectangle with unequal sides, count the cells alon
 
 Undo a move or reset the work area without changing the ordinary answer or open hint. A whole-case retry resets that problem. See [draft recovery](data-model.md#problem-library-drafts) and [QA54](quality-assurance.md#checking-geometric-constructions).
 
+### Testing a strategy and drawing a network
+
+In **Practice → Problem library**, find **M013**, **M119** or **M022**. Open the work area below the ordinary answer. The child can still work on paper, ask for a hint and enter a number independently.
+
+**M013 and M119 · Play a game and plan.** Start with one pile of 18. Choose how many objects each player takes in turn. Read the moves and the number left. Whoever takes the last shell loses in M013. Whoever takes the last star wins in M119. Use the [related problem](#related-problems) to try the same moves under the other rule. Who wins now?
+
+**Test a plan.** A child who wins one game can ask what might happen if the other player changed a move. Choose an opening and decide how to respond when the other player takes one, two, three or four. Reuse those replies on every turn. Check the plan against all possible opposing moves. If it fails, trace the moves to find where the plan breaks down. Change one reply and try again. Choose **Start a new game** to try another play with the same plan. Ask why another opening might allow the opponent to take control.
+
+**M022 · Draw paths between markers.** Choose two different markers to join them. Watch both counts change. Before removing a path, predict which counts will change back. Give every marker at least one path and keep at least two markers with even counts. Can the child reduce the number of even counts while both conditions still hold?
+
+Could exactly two markers have even counts? Ask the child for a reason that applies to every drawing. They can write their reasoning in the work area or on paper and compare it with the solution when ready. The drawing check evaluates the paths. The learner judges the explanation.
+
+Closing a work area preserves the trial. Resetting it leaves the ordinary answer and hint alone. Retrying the whole problem starts that case over. See [draft recovery](data-model.md#problem-library-drafts) and [QA55](quality-assurance.md#checking-games-and-graphs).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.
