@@ -60,7 +60,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA52 | [List the divisors of a product](#checking-complete-lists) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
 | QA53 | [Plan balance comparisons](#checking-weighing-plans) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
 | QA54 | [Assemble a shape](#checking-geometric-constructions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
-| QA55 | [Explore moves and connections](#checking-library-extensions) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
+| QA55 | [Explore moves and connections](#checking-games-and-graphs) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
 | QA56 | [Compare chance and frequency](#checking-library-extensions) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
 | QA57 | [Explain a conclusion](#checking-library-extensions) | A checked step alone gives no credit for a complete proof. | Valid alternative arguments, missing steps and disclosure order. |
 | QA58 | [Solve a changed example](#checking-library-extensions) | The worked method matches its own givens in all languages. | Independent solutions, identity checks and stale solutions. |
@@ -1237,6 +1237,37 @@ Use the [W55 walkthrough](problem-practice.md#cutting-and-assembling-shapes). Ch
 For M109, the original square must still show the four corners and centre without cuts. In the trial, an unbroken diagonal through O leaves O on the shared edge. Neither resulting triangle has O as a vertex. The construction proves sufficiency. Verify the lower bound separately in the existing solution. Every outer side needs a triangle, and a triangle with O as a vertex can cover at most one outer side.
 
 For both cases, use the keyboard and emulated touch in Ukrainian, Russian and English. Inspect the drawings, accessible labels, visible focus, feedback and ordinary answer at desktop width and 320 CSS px with 200% text. Check the original figures before and after disclosure. Inspect undo, reset, closing, reloading, language changes, retry, older drafts and malformed history. Confirm that work never writes the answer, opens help or creates assessed progress. Retain all 123 cases, 37 drawings and six Activity results.
+
+## Checking games and graphs
+
+Follow the [W56 walkthrough](problem-practice.md#testing-a-strategy-and-drawing-a-network). Derive the losing positions independently. Work up from a pile of one. A player can win by taking the last object under the winning rule or by leaving a losing position to the opponent. Treat taking the last shell in M013 as an immediate loss. Only consider moves from 1 to 4 that fit the pile.
+
+| Case | Winning plan | Countermoves to every other opening |
+| --- | --- | --- |
+| M013 · shells | Take 2 to leave 16. After the opponent takes 1, 2, 3 or 4, reply with 4, 3, 2 or 1 respectively. Leave 11, then 6, then 1. The opponent takes the last shell and loses. | Against openings 1, 3 and 4, the opponent takes 1, 4 and 3 respectively, leaving 16, 11 and 11. The opponent can now use the same reply rule. |
+| M119 · stars | Take 3 to leave 15. Use the same four replies to leave 10, then 5, then 0. The first player takes the last star and wins. | Against openings 1, 2 and 4, the opponent takes 2, 1 and 4 respectively, leaving 15, 15 and 10. The opponent can now use the same reply rule. |
+
+Check the same sequence of takes in both games. For example, 4, 4, 4, 4, 2 ends with the first player losing M013 and winning M119. No further move is legal. The result describes only this play.
+
+For each game, try an incomplete plan, then check every legal opponent move at every reachable position until play ends. A reply larger than the remaining pile is illegal. In M119, for example, open with 3 and always reply with 4. If the opponent takes 4 on each turn, the pile falls from 15 to 11, then 7, then 3. Reject the next planned 4 without making that move.
+
+In M013, open with 2 and always reply with 4. The first player wins if the opponent always takes 1, but loses when the opponent takes 4 twice. In M119, open with 3 and always reply with 1. The first player wins against repeated takes of 4 and loses against repeated takes of 1. Reject both plans. Replay any reported counterexample against the submitted choices. A failing example must leave the repair to the learner.
+
+For M022 count the two endpoints of each path independently. Count a marker towards the target only if its degree is positive and even. A crossing adds no marker. Selecting one marker twice or trying to add an existing pair in reverse order must leave all counts unchanged. Removing a path reduces both endpoint counts by one. Check these drawings in different orders.
+
+| Drawing on nine markers | Expected decision |
+| --- | --- |
+| Triangle and two disjoint pairs, with two markers unused | Three positive even counts, but two markers have no path. Reject. |
+| One central marker joined to the other eight | One even count. Every marker has a path, but the question requires at least two even counts. |
+| A cycle through all nine markers | Nine even counts. The drawing meets both conditions and can be improved. |
+| Triangle and three disjoint pairs | Three markers of degree two and six of degree one. Accept. |
+| A chain of five markers and two disjoint pairs | The three internal markers have degree two. Accept this different minimum as well. |
+
+Inspect the M022 explanation prompt before the first move. Ask whether two even counts are possible. A heading such as “Explain why two cannot work” gives away the first decision. Leave the conclusion and the endpoint argument out of the initial instructions and accessible descriptions.
+
+Check the lower bound separately. Every path contributes two ends, so the sum of degrees is even. Exactly two even degrees would leave seven odd degrees and an odd sum. The two constructions with three even degrees establish attainability. Compare this reasoning with the disclosed solution. Neither a drawing nor text entered in the explanation field certifies a proof.
+
+Use keyboard and emulated touch in Ukrainian, Russian and English on a wide screen and at 320 CSS px with 200% text. Compare visible focus, move logs, paths, counts and feedback with the accessible descriptions. Inspect all channels before help, after a hint and after deliberate disclosure. Check undo, reset, closing, reloading, related-case return, a language switch, case retry and older or malformed drafts. Keep the two game drafts separate. Restore the drawing across languages and each explanation only in its own language. Check the original figures and ordinary answers independently. Preserve help, attempts, reviews, awards, 123 cases, 37 original drawings and six Activity results.
 
 ## Checking library extensions
 

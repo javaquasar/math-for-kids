@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55](problem-practice.md#cutting-and-assembling-shapes) is implemented locally. W56–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56](problem-practice.md#testing-a-strategy-and-drawing-a-network) is implemented locally. W57–W60 are proposals for separate decisions.
 
 ## W51
 
@@ -69,9 +69,9 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 ## W56
 
-**Game strategies and graphs.** Connect positions by legal moves. Compare the same pile of 18 under the two last-move rules in M013 and M119. In M022, draw a network with as few even counts as possible.
+**Game strategies and graphs.** [Play both sides](problem-practice.md#testing-a-strategy-and-drawing-a-network) from one pile of 18, then test a repeating reply for every choice the opponent can make. Taking the last shell loses in M013. Taking the last star wins in M119. In M022, draw paths between pairs of markers so each of the nine markers touches a path. Minimize the number of even counts while keeping at least two.
 
-**QA55** — Check every legal reply after taking two in M013 or three in M119. Reject a strategy that relies on one cooperative reply. A triangle and three disjoint pairs attain three even counts in M022. Require the separate argument that counting both ends of each path rules out exactly two.
+**[QA55](quality-assurance.md#checking-games-and-graphs)** — Check every legal reply after taking two in M013 or three in M119. Reject a strategy that relies on one cooperative reply. A triangle and three disjoint pairs attain three even counts in M022. Require the separate argument that counting both ends of each path rules out exactly two.
 
 ## W57
 

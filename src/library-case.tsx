@@ -7,6 +7,8 @@ import { blankLibraryConstruction, constructionForLibraryProblem, editLibraryCon
 import { arrangementForLibraryProblem, editLibraryArrangement, readLibraryArrangement } from "./learning/library-arrangement";
 import { balanceForLibraryProblem, editLibraryBalance, readLibraryBalance } from "./learning/library-balance";
 import { editLibraryGeometry, geometryForLibraryProblem, readLibraryGeometry } from "./learning/library-geometry";
+import { editLibraryGame, gameForLibraryProblem, readLibraryGame } from "./learning/library-game";
+import { editLibraryGraph, graphForLibraryProblem, readLibraryGraph } from "./learning/library-graph";
 import { editLibraryProducts, productsForLibraryProblem, readLibraryProducts } from "./learning/library-products";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
@@ -26,7 +28,9 @@ import { LibraryConstruction } from "./library-construction";
 import { LibraryExplorationBoard } from "./library-exploration";
 import { LibraryJumps } from "./library-jumps";
 import { LibraryFigureView } from "./library-figure";
+import { LibraryGame } from "./library-game";
 import { LibraryGeometry } from "./library-geometry";
+import { LibraryGraph } from "./library-graph";
 import { LibraryModelBoard } from "./library-model";
 import { LibraryProducts } from "./library-products";
 import { LibraryStrategyCardView } from "./library-strategy-card";
@@ -74,6 +78,8 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const products = productsForLibraryProblem(item.id);
   const balance = balanceForLibraryProblem(item.id);
   const geometry = geometryForLibraryProblem(item);
+  const game = gameForLibraryProblem(item.id);
+  const graph = graphForLibraryProblem(item.id);
   const modelCopy = libraryModelWords(locale);
   const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
@@ -217,6 +223,12 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
 
     {geometry && <LibraryGeometry key={attempt} draft={readLibraryGeometry(geometry, draft.geometry)} locale={locale}
       edit={action => save(old => ({ ...old, geometry: editLibraryGeometry(geometry, old.geometry, action) }))} />}
+
+    {game && <LibraryGame key={attempt} draft={readLibraryGame(game, draft.game)} rule={game} locale={locale}
+      edit={action => save(old => ({ ...old, game: editLibraryGame(game, old.game, action) }))} />}
+
+    {graph && <LibraryGraph key={attempt} draft={readLibraryGraph(draft.graph)} locale={locale}
+      edit={action => save(old => ({ ...old, graph: editLibraryGraph(old.graph, action) }))} />}
 
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}

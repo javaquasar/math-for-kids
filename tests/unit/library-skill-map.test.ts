@@ -11,7 +11,9 @@ import { constructionForLibraryProblem } from "../../src/learning/library-constr
 import { arrangementForLibraryProblem } from "../../src/learning/library-arrangement";
 import { productsForLibraryProblem } from "../../src/learning/library-products";
 import { balanceForLibraryProblem } from "../../src/learning/library-balance";
+import { gameForLibraryProblem } from "../../src/learning/library-game";
 import { geometryForLibraryProblem } from "../../src/learning/library-geometry";
+import { graphForLibraryProblem } from "../../src/learning/library-graph";
 import { libraryLaterOffer } from "../../src/learning/library-later";
 
 const document = readFileSync("docs/library-skill-map.md", "utf8");
@@ -59,6 +61,8 @@ function existingSupport(problem: LibraryProblem, edition: LibraryEdition) {
     products && productsLabels[products],
     balanceForLibraryProblem(id) && "Weighing plan",
     geometry && geometryLabels[geometry],
+    gameForLibraryProblem(id) && "Game strategy",
+    graphForLibraryProblem(id) && "Path network",
     problem.hints && "Extra hints",
     problem.mistakeFeedback && "Targeted feedback",
     problem.firstSteps && "Method choices",

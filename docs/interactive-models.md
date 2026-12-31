@@ -55,6 +55,18 @@ The [W55 activities](problem-practice.md#cutting-and-assembling-shapes) keep the
 
 Use [QA54](quality-assurance.md#checking-geometric-constructions) to compare the drawings, accessible descriptions and mathematical decisions in each language.
 
+### Game moves and paths
+
+In the [W56 activities](problem-practice.md#testing-a-strategy-and-drawing-a-network), use buttons and selectors reachable by keyboard and touch. Keep focus and the selected state visible. Give the same information through text and accessible names in the chosen language.
+
+| Case | What changes | What a check establishes |
+| --- | --- | --- |
+| M013 and M119 · one play | Keep the original picture of 18 objects. Each move connects the previous pile to the remaining pile. Identify whose turn it is and show the takes in order. Disable moves larger than the remaining pile and stop at zero. | The last move determines the winner of this play under the current rule. |
+| M013 and M119 · strategy | Keep the opening and the four repeating responses separate from the played moves. Leave the choices to the learner. | Identify an incomplete plan or show where a plan can fail. A successful plan covers every legal reply from the chosen opening. Ask separately why the opening is the only one that works. |
+| M022 · paths | Select two different endpoints on a ring of nine markers labelled A to I. Each pair can have one path. Show the selected endpoint, each marker's count and the list of paths. Remove a path by its two ends. Crossings create no extra connections. | Check for unused markers, then the required number of even counts and whether the drawing reaches the minimum. The existing solution supplies the general argument on request or after a correct answer. |
+
+Use [QA55](quality-assurance.md#checking-games-and-graphs) to compare the work areas with independent calculations. The working network belongs to the case draft. It adds no original illustration or catalogue activity.
+
 ### Snapshots and support
 
 **M104 · What changes in one second?** Start with snapshot 1, the six lamps in the original two rows. Ask the learner to point to a lamp and predict its next state. Advance one second on request. Show the previous and current snapshots with their numbers and distinguish lit and dark positions by shape and accessible text. Stop at snapshot 7. A step back returns to the preceding comparison. Reset returns to the single starting picture.

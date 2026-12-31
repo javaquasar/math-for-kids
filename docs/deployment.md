@@ -157,6 +157,21 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W55 publication record
+
+[PR 77](https://github.com/javaquasar/math-for-kids/pull/77) published the [geometry work areas](problem-practice.md#cutting-and-assembling-shapes) and a revised workbook menu on 31 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52956853629/job/163959851828) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52959672656/job/163969168859) each passed 3,013 Vitest and 898 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `6e7be7c45c750737d5d7c68112f4c67ac97812f7` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52959672656/artifacts/18328795373) | 1,095 files. Client SHA-256 `253bc1c7c6a32e12e47a16a76c7fc3be048c17bfb49ddd2d3814cee137f901f2` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52959672656/job/163974255881) | Deployment completed at 12:04:42 UTC. The hosted browser check passed at 12:05:03 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 25 checks passed with the same revision before and after the visit. Each edition retained 123 problems and 37 original drawings. The menu and library worked on desktop and at 320 CSS px. |
+
+The browser visit covered M100 measurements and M109 partitions in all three languages, including 200% text on narrow screens. The original figures stayed intact, drafts returned after a language change and assessed records stayed unchanged. Both reference guides returned keyboard focus to their openers from Learn and from Terms and rules.
+
+A separate local check reproduced a focus problem when the Garden rule picture loaded late. With the fix, pressing Enter on Back restored the P01 response and input focus. The delayed-picture check used a local fixture. Learner observations remain open.
+
 ## W54 publication record
 
 [PR 76](https://github.com/javaquasar/math-for-kids/pull/76) published the [weighing planner](problem-practice.md#planning-balance-comparisons) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52730442346/job/163198338288) and [successful main check](https://github.com/javaquasar/math-for-kids/actions/runs/52732411346/job/163212098264) each passed 3,002 Vitest and 875 Chromium tests.
