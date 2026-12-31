@@ -578,6 +578,18 @@ Could exactly two markers have even counts? Ask the child for a reason that appl
 
 Closing a work area preserves the trial. Resetting it leaves the ordinary answer and hint alone. Retrying the whole problem starts that case over. See [draft recovery](data-model.md#problem-library-drafts) and [QA55](quality-assurance.md#checking-games-and-graphs).
 
+### Comparing draws with all possible pairs
+
+In **Practice → Problem library**, search for **M118**. Look at the six tiles in the question. A winning pair needs two different numbers and two different shapes. For example, a 1 with a circle and a 2 with a circle have different numbers. Which condition do they miss?
+
+**Try a few draws.** Open the experiment below the ordinary answer. Before the first draw, the child can save a prediction as a whole percent or go straight to drawing. Draw two tiles and read them in order. The first tile stays out until the second one is drawn. Both go back before the next trial. Run ten more trials and compare the number of wins with the total number of trials. What changed about the observed percentage? Would another ten trials have to give the same result?
+
+**Make a list.** The child can start here without a prediction or any draws. Choose two different tiles, add the pair and see whether it wins. Try swapping the tiles. Why can a pair turn up again in a later draw but count only once in the list? Keep one tile fixed and vary its partner. How could the child tell when every pair is present?
+
+**Compare the results.** Check the list. An incomplete list leaves the missing pairs for the child to find. A complete list gives the fraction of all possible pairs that win. Ask the child to convert that fraction to a percentage and enter it in the ordinary answer. After a correct answer or a request to see the solution, compare the exact percentage with the results of the draws. The two percentages can agree by chance.
+
+Undo or reset the experiment without changing the answer or hint. Closing the work area keeps the experiment. Retrying the whole problem starts over. See [draft recovery](data-model.md#problem-library-drafts) and [QA56](quality-assurance.md#checking-chance-and-frequency).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.

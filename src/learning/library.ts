@@ -10,6 +10,7 @@ import type { LibraryBalanceDraft } from "./library-balance";
 import type { LibraryGeometryDraft } from "./library-geometry";
 import type { LibraryGameDraft } from "./library-game";
 import type { LibraryGraphDraft } from "./library-graph";
+import type { LibraryProbabilityDraft } from "./library-probability";
 
 export type LibraryDraft = {
   value: string | boolean | null;
@@ -28,6 +29,7 @@ export type LibraryDraft = {
   geometry?: LibraryGeometryDraft;
   game?: LibraryGameDraft;
   graph?: LibraryGraphDraft;
+  probability?: LibraryProbabilityDraft;
 };
 
 export const blankLibraryDraft: LibraryDraft = { value: null, phase: "editing", invalid: false, hint: false };

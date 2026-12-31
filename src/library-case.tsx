@@ -9,6 +9,7 @@ import { balanceForLibraryProblem, editLibraryBalance, readLibraryBalance } from
 import { editLibraryGeometry, geometryForLibraryProblem, readLibraryGeometry } from "./learning/library-geometry";
 import { editLibraryGame, gameForLibraryProblem, readLibraryGame } from "./learning/library-game";
 import { editLibraryGraph, graphForLibraryProblem, readLibraryGraph } from "./learning/library-graph";
+import { editLibraryProbability, probabilityForLibraryProblem, readLibraryProbability } from "./learning/library-probability";
 import { editLibraryProducts, productsForLibraryProblem, readLibraryProducts } from "./learning/library-products";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
@@ -32,6 +33,7 @@ import { LibraryGame } from "./library-game";
 import { LibraryGeometry } from "./library-geometry";
 import { LibraryGraph } from "./library-graph";
 import { LibraryModelBoard } from "./library-model";
+import { LibraryProbability } from "./library-probability";
 import { LibraryProducts } from "./library-products";
 import { LibraryStrategyCardView } from "./library-strategy-card";
 import { LibraryWorkedReasoning } from "./library-worked-reasoning";
@@ -80,6 +82,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const geometry = geometryForLibraryProblem(item);
   const game = gameForLibraryProblem(item.id);
   const graph = graphForLibraryProblem(item.id);
+  const probability = probabilityForLibraryProblem(item);
   const modelCopy = libraryModelWords(locale);
   const strategy = strategyCardForProblem(item.id, locale);
   const retryNoteId = draft.model?.found.length ? "library-case-retry-note" : undefined;
@@ -229,6 +232,10 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
 
     {graph && <LibraryGraph key={attempt} draft={readLibraryGraph(draft.graph)} locale={locale}
       edit={action => save(old => ({ ...old, graph: editLibraryGraph(old.graph, action) }))} />}
+
+    {probability && <LibraryProbability key={attempt} draft={readLibraryProbability(draft.probability)} locale={locale}
+      answerDisclosed={result === "correct" || (result === "revealed" && !solutionHidden && (solutionApproved || !solutionWords))}
+      edit={action => save(old => ({ ...old, probability: editLibraryProbability(old.probability, action) }))} />}
 
     {!done && <div className="library-help">
       {item.hints ? <LibraryHints item={item} copy={copy} draft={draft}

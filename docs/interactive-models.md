@@ -67,6 +67,19 @@ In the [W56 activities](problem-practice.md#testing-a-strategy-and-drawing-a-net
 
 Use [QA55](quality-assurance.md#checking-games-and-graphs) to compare the work areas with independent calculations. The working network belongs to the case draft. It adds no original illustration or catalogue activity.
 
+### Drawing and counting tile pairs
+
+For [M118](problem-practice.md#comparing-draws-with-all-possible-pairs), keep the original two rows of three tiles in the question. In the experiment, name each tile by number and shape in the chosen language. Mark the first and second tiles of the latest draw in the working grid. Give the same order and outcome in text. Use keyboard and touch controls with visible focus.
+
+| Activity | What the learner sees |
+| --- | --- |
+| Prediction | Let the child save a whole percent from 0 to 100 or draw without guessing. Treat zero as a prediction. Keep the saved prediction fixed once drawing starts. |
+| Draws | Draw once or run ten trials. Report the last pair, cumulative wins and trial count. Show the observed percentage only after a trial. Mark a rounded value as approximate. Disable a batch that would exceed 1,000 trials. At the limit explain how to start over. |
+| List | Choose both tiles, add a pair or remove a row. Identify a repeated tile or an existing pair in either order. Classify the learner's entries without supplying missing pairs. Editing the list invalidates its check. |
+| Comparison | After a complete list check, show the winning fraction. Add the exact percentage once the child answers correctly or chooses to see the solution and it opens. Label observations separately, even when the percentages match. |
+
+Keep the list independent of the draws. An observed percentage can rise or fall after more trials. Use [QA56](quality-assurance.md#checking-chance-and-frequency) to compare visible and accessible information before and after each disclosure.
+
 ### Snapshots and support
 
 **M104 · What changes in one second?** Start with snapshot 1, the six lamps in the original two rows. Ask the learner to point to a lamp and predict its next state. Advance one second on request. Show the previous and current snapshots with their numbers and distinguish lit and dark positions by shape and accessible text. Stop at snapshot 7. A step back returns to the preceding comparison. Reset returns to the single starting picture.

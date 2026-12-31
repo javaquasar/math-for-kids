@@ -61,7 +61,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA53 | [Plan balance comparisons](#checking-weighing-plans) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
 | QA54 | [Assemble a shape](#checking-geometric-constructions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
 | QA55 | [Explore moves and connections](#checking-games-and-graphs) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
-| QA56 | [Compare chance and frequency](#checking-library-extensions) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
+| QA56 | [Compare chance and frequency](#checking-chance-and-frequency) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
 | QA57 | [Explain a conclusion](#checking-library-extensions) | A checked step alone gives no credit for a complete proof. | Valid alternative arguments, missing steps and disclosure order. |
 | QA58 | [Solve a changed example](#checking-library-extensions) | The worked method matches its own givens in all languages. | Independent solutions, identity checks and stale solutions. |
 | QA59 | [Audit problem practice](#checking-library-extensions) | Observed behaviour and outstanding questions remain distinguishable. | Revision, inventory, prioritized findings and reproducible checks. |
@@ -1268,6 +1268,21 @@ Inspect the M022 explanation prompt before the first move. Ask whether two even 
 Check the lower bound separately. Every path contributes two ends, so the sum of degrees is even. Exactly two even degrees would leave seven odd degrees and an odd sum. The two constructions with three even degrees establish attainability. Compare this reasoning with the disclosed solution. Neither a drawing nor text entered in the explanation field certifies a proof.
 
 Use keyboard and emulated touch in Ukrainian, Russian and English on a wide screen and at 320 CSS px with 200% text. Compare visible focus, move logs, paths, counts and feedback with the accessible descriptions. Inspect all channels before help, after a hint and after deliberate disclosure. Check undo, reset, closing, reloading, related-case return, a language switch, case retry and older or malformed drafts. Keep the two game drafts separate. Restore the drawing across languages and each explanation only in its own language. Check the original figures and ordinary answers independently. Preserve help, attempts, reviews, awards, 123 cases, 37 original drawings and six Activity results.
+
+## Checking chance and frequency
+
+Use the [W57 walkthrough](problem-practice.md#comparing-draws-with-all-possible-pairs). Derive expectations from the original M118 grid. For each of six first tiles there are five choices left. The other row has two tiles with a different shape. That gives 12 wins in 30 equally likely ordered draws. Each unordered pair has two orders, so 6 of 15 pairs win and the exact chance is 40%.
+
+| Check | Independent expectation |
+| --- | --- |
+| Sampling | Supply repeatable choices covering all six first positions and each of the five remaining positions. Each ordered pair occurs once across these 30 choices. Reject any self-pair. Restore the full tray before each new trial. |
+| Prediction | Try no prediction, 0, 100, a fraction and a value above 100. Save only whole percentages in range. Freeze a saved prediction on the first draw. At zero trials show no observed percentage. |
+| Frequency | Use one win and one loss to show 50%. Add one win and two losses to reach 40%. In both cases the percentage describes the sample. For one win in three, mark 33.3% as approximate in the current locale. Repeating a pair in separate draws is legal. No sample establishes the exact chance. |
+| Batches | Compare two successive batches of ten with the same 20 single draws. Match the cumulative counts and last pair. Allow ten at 990, only singles at 991 and no draws at 1,000. Check restart and undo. |
+| List | Build in another order without drawing. Accept a pair once. Reject a tile with itself, a duplicate and its reverse. Check a list of 14 without identifying the missing pair. Add it, check again, then remove a pair and confirm that the previous success disappears. |
+| Disclosure | With a complete checked list, show 6 out of 15 and ask for the conversion. A prediction, a hint, a wrong answer or a matching sample cannot unlock the exact percentage. Keep the complete list in place and test both ways to see the exact percentage. First submit a correct answer. In a separate visit, request the solution and wait for it to open. Neither route supplies a missing list. Inspect visible text, accessible names and announcements. |
+
+Use keyboard and emulated touch in Ukrainian, Russian and English on a wide screen and at 320 CSS px with 200% text. Compare the original grid, latest draw, tile names, counts and feedback. Check closing, reload, language change, undo, reset, whole-case retry, earlier saves and malformed history. Verify that working in the experiment leaves the ordinary response, help and solution state alone. Preserve assessed attempts, reviews, awards, 123 problems, 37 original drawings and six Activity results.
 
 ## Checking library extensions
 
