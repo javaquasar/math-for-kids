@@ -59,7 +59,7 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA51 | [Fill a grid and a letter puzzle](#checking-squares-and-letter-puzzles) | Equivalent solutions work. A conflicting line or inconsistent letter assignment is identifiable. | Valid alternatives, contradictions, undo and restoration. |
 | QA52 | [List the divisors of a product](#checking-complete-lists) | A valid partial set stays incomplete. | Independent enumeration, boundary values and duplicate entries. |
 | QA53 | [Plan balance comparisons](#checking-weighing-plans) | An unresolved branch prevents a guarantee. | Exhaustive hidden cases and a deliberately ambiguous branch. |
-| QA54 | [Assemble a shape](#checking-library-extensions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
+| QA54 | [Assemble a shape](#checking-geometric-constructions) | Coverage and legal transformations are checked separately from optimality. | Alternate tilings, gaps, overlaps and keyboard moves. |
 | QA55 | [Explore moves and connections](#checking-library-extensions) | The result of one play or one drawing stays distinct from a general result. | Countermoves and independent graph checks. |
 | QA56 | [Compare chance and frequency](#checking-library-extensions) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
 | QA57 | [Explain a conclusion](#checking-library-extensions) | A checked step alone gives no credit for a complete proof. | Valid alternative arguments, missing steps and disclosure order. |
@@ -1220,6 +1220,23 @@ The first two plans both work. Each final path identifies a single tile even whe
 - Check blank, incomplete, ambiguous and successful plans. Check the first plan again after removing just one reachable follow-up. Change the opening, undo, clear, reopen, reload, switch language and retry. Reject corrupt plans and histories without losing the ordinary response or hint.
 - Compare the visible pans, their spoken equivalents and feedback in English, Ukrainian and Russian with a keyboard and emulated touch. Check a wide screen and 320 CSS px at 200% text. Inspect before checking, after checking and after opening help. Never supply the minimum, a replacement comparison or a proof in the planner.
 - Verify the original answer separately. One weighing gives at most three readings for four identities. A successful plan with two weighings and this lower bound establish the minimum together. Check that the planner changes no assessed attempts, reviews or awards. Keep 123 cases, 37 drawings and six Activity results.
+
+## Checking geometric constructions
+
+Use the [W55 walkthrough](problem-practice.md#cutting-and-assembling-shapes). Check the original figure and the editable drawing separately. Positions below give the row and column of the upper left cell, starting at 1. Count occupied grid cells independently of the shape checker.
+
+| Trial | Independent expectation |
+| --- | --- |
+| M100 · horizontal pieces at A(1,1) and B(1,5) | Two rows of eight cells. Accept the translated shape and swapped pieces. |
+| M100 · vertical pieces at A(1,1) and B(5,1) | Eight rows of two cells. Accept either orientation without requiring a particular move sequence. |
+| M100 · horizontal A(1,1) | Reject horizontal B(2,1) for overlap, B(4,1) for a gap, B(3,2) for an offset and B(3,1) for a square. Keep the pieces inside the board. |
+| M100 · horizontal A(1,1) and vertical B(1,3) | The outer box has area 16 but four cells are double-covered and four are empty. Reject even if the area totals agree. |
+| M100 · length | The long edge spans eight cells. At 2 cm per cell it measures 16 cm. Check both entries. Reject 8 and 8, 2 and 4, missing values and fractional input. After a move, recheck the construction before accepting a measurement. |
+| M109 · segments | Enumerate the 16 subsets of OA, OB, OC and OD in different orders. Only the full set works. For each of AB, BC, CD and DA, check that both endpoints connect to O. Reject a diagonal on its own and any three segments. Removing a segment must invalidate success. |
+
+For M109, the original square must still show the four corners and centre without cuts. In the trial, an unbroken diagonal through O leaves O on the shared edge. Neither resulting triangle has O as a vertex. The construction proves sufficiency. Verify the lower bound separately in the existing solution. Every outer side needs a triangle, and a triangle with O as a vertex can cover at most one outer side.
+
+For both cases, use the keyboard and emulated touch in Ukrainian, Russian and English. Inspect the drawings, accessible labels, visible focus, feedback and ordinary answer at desktop width and 320 CSS px with 200% text. Check the original figures before and after disclosure. Inspect undo, reset, closing, reloading, language changes, retry, older drafts and malformed history. Confirm that work never writes the answer, opens help or creates assessed progress. Retain all 123 cases, 37 drawings and six Activity results.
 
 ## Checking library extensions
 

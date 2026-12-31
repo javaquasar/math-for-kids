@@ -254,7 +254,7 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 
 ## Library exploration and reasoning
 
-The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54](problem-practice.md#planning-balance-comparisons) is implemented locally. W55–W59 are proposals for separate implementation decisions. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
+The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55](problem-practice.md#cutting-and-assembling-shapes) is implemented locally. W56–W59 are proposals for separate implementation decisions. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
 
 | Stage | Learner or reviewer task | Evidence |
 | --- | --- | --- |
@@ -262,7 +262,7 @@ The [W51–W60 plan](library-development-plan.md) builds on the [published W50 c
 | [W52](library-development-plan.md#w52) | Complete a magic square or a letter puzzle | [QA51](quality-assurance.md#checking-squares-and-letter-puzzles) Check the arrangement and accept other solutions that satisfy every constraint. |
 | [W53](library-development-plan.md#w53) | Build products and list divisors | [QA52](quality-assurance.md#checking-complete-lists) Distinguish a valid entry from a complete set and explain where to stop. |
 | [W54](library-development-plan.md#w54) | Plan a sequence of weighings | [QA53](quality-assurance.md#checking-weighing-plans) Identify an unresolved outcome before calling a strategy conclusive. |
-| [W55](library-development-plan.md#w55) | Cut and assemble shapes | [QA54](quality-assurance.md#checking-library-extensions) Check the geometry of each construction and treat optimality as a separate question. |
+| [W55](library-development-plan.md#w55) | Cut and assemble shapes | [QA54](quality-assurance.md#checking-geometric-constructions) Check the geometry of each construction and treat optimality as a separate question. |
 | [W56](library-development-plan.md#w56) | Explore games and graphs | [QA55](quality-assurance.md#checking-library-extensions) Compare a played line with a strategy and a drawn graph with a rule about all graphs. |
 | [W57](library-development-plan.md#w57) | Count outcomes and compare chances | [QA56](quality-assurance.md#checking-library-extensions) Distinguish an exact probability from an observed frequency. |
 | [W58](library-development-plan.md#w58) | Build an argument in steps | [QA57](quality-assurance.md#checking-library-extensions) Keep verified steps separate from the learner's own assessment of a proof. |

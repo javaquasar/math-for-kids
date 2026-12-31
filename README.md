@@ -162,7 +162,9 @@ The [W51 release](docs/deployment.md#w51-publication-record) adds **Subject** to
 
 In the [published W53 activities](docs/problem-practice.md#building-a-complete-list), try packing 90 rolls in **M064** or building products from four different primes in **M072**. A child can check one entry and then ask whether the list covers every possibility.
 
-The local [W54 weighing planner](docs/problem-practice.md#planning-balance-comparisons) opens inside **M028**. Choose what to put on the scale and decide what to try next for each possible reading. Check whether the plan always finds the odd tile. See the [roadmap](docs/implementation-roadmap.md#library-exploration-and-reasoning) for the evidence expected at each step.
+The [published W54 weighing planner](docs/problem-practice.md#planning-balance-comparisons) opens inside **M028**. Choose what to put on the scale and decide what to try next for each possible reading. Check whether the plan always finds the odd tile.
+
+The local [W55 geometry activities](docs/problem-practice.md#cutting-and-assembling-shapes) let a child cut a square and measure a new rectangle in **M100**, then explore how cuts from the centre divide a square in **M109**. The original drawing and the ordinary answer stay available. See the [roadmap](docs/implementation-roadmap.md#library-exploration-and-reasoning) for the evidence expected at each step.
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).

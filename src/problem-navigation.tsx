@@ -61,6 +61,8 @@ export function useGardenFocus(ready = true, targetOnly = false) {
     const frame = requestAnimationFrame(() => {
       const heading = document.querySelector<HTMLElement>("main h1");
       if (heading) document.title = heading.innerText + " · " + t("Math for Kids");
+      // Keep Back focused if the learner reached it before the rule picture was ready.
+      if (!target && document.activeElement?.matches("main #back")) return;
       // PageLink already restored its own origin before this Garden callback ran.
       if (document.activeElement?.closest(
         "header, #divisibility-link, #dv-workshop-link, #puzzles-link, #library-link, #library-mixed-return, #terminology-link, [id^='dv-path-']",

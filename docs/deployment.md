@@ -157,6 +157,21 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W54 publication record
+
+[PR 76](https://github.com/javaquasar/math-for-kids/pull/76) published the [weighing planner](problem-practice.md#planning-balance-comparisons) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52730442346/job/163198338288) and [successful main check](https://github.com/javaquasar/math-for-kids/actions/runs/52732411346/job/163212098264) each passed 3,002 Vitest and 875 Chromium tests.
+
+The [first main check](https://github.com/javaquasar/math-for-kids/actions/runs/52732411346/job/163204971183) passed 874 browser scenarios and timed out while waiting for the link back to Terms and rules. That attempt skipped deployment. The same test passed ten consecutive times on the local package. Rerunning the failed job on the same revision passed without changes to the code, tests or workflow. The cause of the timeout remains unconfirmed.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `68f72d3d27a5e454e42baf061ac3f4c4320dda35` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/52732411346/artifacts/18234693494) | 1,095 files. Client SHA-256 `77ff06b02c350b1c867f90cdec28d67a9afce7743500107795953bb62cf06976` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52732411346/job/163219473944) | Hosted smoke verified the served revision and required library at 11:05:33 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 25 checks passed with the same revision before and after the visit. All three languages worked on desktop and at 320 CSS px with emulated touch and 200% text in the planner. |
+
+The browser checks covered navigation, incomplete, ambiguous and successful M028 plans, pan positions, tile placement, disclosure and draft recovery. Both reference guides returned to the expected page and restored keyboard focus from Learn and from Terms and rules. These were browser checks. Learner observations remain open.
+
 ## W53 publication record
 
 [PR 75](https://github.com/javaquasar/math-for-kids/pull/75) published [factor pairs and prime choices](problem-practice.md#building-a-complete-list) on 30 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52715435375/job/163147747464) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52717043845/job/163153176999) each passed 2,991 Vitest and 867 Chromium tests.

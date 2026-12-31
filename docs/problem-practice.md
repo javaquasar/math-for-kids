@@ -552,6 +552,18 @@ Check the plan. A missing move points to a reading that still needs a decision. 
 
 A successful plan shows that its moves are sufficient. Ask the child to explain why fewer moves could not work. The planner leaves the ordinary answer blank until the child enters it. It does not award credit for an explanation. See [draft recovery](data-model.md#problem-library-drafts) and [QA53](quality-assurance.md#checking-weighing-plans).
 
+### Cutting and assembling shapes
+
+Search for **M100** or **M109** in **Practice → Problem library**. Open the work area below the ordinary answer. Compare the working drawing with the original figure, which stays in the question. Use the same [picture controls](#working-on-a-picture) with a keyboard or touch. Neither activity requires dragging.
+
+**M100 · Piece assembly.** Cut the starting square along the boundary between A and B. Choose a piece and move it one cell at a time or turn it. Its position is the row and column of its upper left corner. Ask the child to trace the outside of the new shape. Do the two pieces cover every cell inside that outline exactly once? A square uses all the cells but does not meet the question.
+
+Check the shape. Once it is a rectangle with unequal sides, count the cells along the longer edge. Enter that count and the length in centimetres separately. Each cell edge measures 2 cm. Ask why counting every cell in the rectangle would measure something different. Turn the pieces and compare the measurements in another orientation.
+
+**M109 · Centre cuts.** Choose corners to draw or remove segments from O. Try joining O to opposite corners. Follow the straight line through O. Is O a corner of either triangle? Change one segment and check again. After a successful partition, ask the child to trace the outer sides and explain whether fewer triangles could work. A correct drawing shows what is possible. The explanation establishes the minimum.
+
+Undo a move or reset the work area without changing the ordinary answer or open hint. A whole-case retry resets that problem. See [draft recovery](data-model.md#problem-library-drafts) and [QA54](quality-assurance.md#checking-geometric-constructions).
+
 ### Choosing a starting point
 
 The current library has 37 illustrated problems. The topic counts below refer to distinct mathematical questions. Changing the language keeps the same problem number.

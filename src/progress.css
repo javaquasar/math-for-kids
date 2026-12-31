@@ -15,6 +15,46 @@
   .journey-header nav { gap: .1rem; }
   .journey-header > a span { display: none; }
 }
+/* The translated navigation needs more room than the workbook paper. */
+@media (width > 70rem) {
+  .journey-header:is(:lang(ru), :lang(uk)) {
+    --header-width: min(calc(100vw - 3rem), 82rem);
+    container: workbook-header / inline-size;
+    inline-size: var(--header-width);
+    margin-inline: calc((100% - var(--header-width)) / 2);
+    padding-inline: .5rem;
+    gap: .5rem;
+  }
+}
+
+@container workbook-header (width >= 62rem) {
+  .journey-header nav,
+  .journey-header nav a,
+  .journey-header > a,
+  .journey-header .language-tools {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .journey-header nav { gap: .125rem; }
+  .journey-header nav a { gap: .25rem; padding-inline: .25rem; }
+}
+
+@container workbook-header (width < 62rem) {
+  .journey-header > a { grid-area: 1 / 1 / 2 / 3; }
+  .journey-header .language-tools { grid-area: 1 / 3; }
+  .journey-header nav { grid-area: 2 / 1 / 3 / -1; }
+}
+
+@container workbook-header (62rem <= width < 75.5rem) {
+  .journey-header > a span { display: none; }
+}
+
+@container workbook-header (width >= 78rem) {
+  .journey-header nav { gap: .2rem; }
+  .journey-header nav a { gap: .5rem; padding-inline: .5rem; }
+}
+
 .progress-map {
   --inset: clamp(.85rem, 3cqi, 1.65rem);
   font-weight: 650;

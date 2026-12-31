@@ -31,6 +31,14 @@ async function saved(page: Page) {
   }));
 }
 
+async function waitForReflection(page: Page, stage: string) {
+  const ready = page.locator("#reflect-another-round:enabled");
+  const error = page.locator('main [role="alert"]:visible').first();
+  // Compare and reload can both need the verified solution and its drawing.
+  await expect(ready.or(error).first(), `P02 reflection ${stage} or load error`).toBeVisible({ timeout: 15_000 });
+  if (await error.isVisible()) throw new Error(`P02 reflection ${stage} failed to load: ${await error.innerText()}`);
+}
+
 test.use({ viewport: { width: 360, height: 744 }, hasTouch: true, timezoneId: "UTC", reducedMotion: "reduce" });
 
 for (const [locale, copy] of Object.entries(editions)) {
@@ -50,6 +58,7 @@ for (const [locale, copy] of Object.entries(editions)) {
       await expect(page.locator('[data-figure="solution"]')).toHaveCount(0);
       await expect(page.locator("#problem-compare")).toBeEnabled();
       await page.locator("#problem-compare").press("Enter");
+      await waitForReflection(page, "after Compare");
       const reflection = page.locator("#problem-reflection");
       const first = reflection.getByRole("checkbox", { name: copy.first, exact: true });
       const last = reflection.getByRole("checkbox", { name: copy.last, exact: true });
@@ -71,6 +80,7 @@ for (const [locale, copy] of Object.entries(editions)) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
       await expect(page.locator('[data-save-state="ready"]')).toBeVisible();
       await page.reload();
+      await waitForReflection(page, "after reload");
       await expect(first).toBeChecked({ checked: firstDone });
       await expect(last).toBeChecked({ checked: lastDone });
       await expect(page.locator('input[name="rating"]:checked')).toHaveCount(0);

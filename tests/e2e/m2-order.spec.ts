@@ -43,6 +43,14 @@ for (const [card, expected] of Object.entries(orders)) {
   });
 }
 
+async function waitForC01Prompt(page: Page, caseId: string) {
+  const prompt = page.locator(`main [data-return-scope="C01-${caseId}prompt"]`);
+  const error = page.locator("main .picture-error [role=alert]");
+  // Wait for this case's verified prompt, whether fetched or served from the in-memory cache.
+  await expect(prompt.or(error).first(), `C01 case ${caseId} prompt or load error`).toBeVisible({ timeout: 15_000 });
+  if (await error.isVisible()) throw new Error(`C01 case ${caseId} failed to load: ${await error.innerText()}`);
+}
+
 for (const [language, labels] of Object.entries(copy)) {
   test(`C01 moves the loose group without moving the meaning of either response in ${language}`, async ({ page }) => {
     await locale(page, language);
@@ -52,7 +60,8 @@ for (const [language, labels] of Object.entries(copy)) {
     const plates = page.locator('[data-region="plates"]');
     const responses = page.getByRole("main").getByRole("radio");
     const position = (region: typeof loose) => region.locator("rect").first().getAttribute("y").then(Number);
-    for (const i of [0, 1, 2, 3, 4, 5]) {
+    for (const [i, caseId] of ["A", "B", "D", "C", "E", "F"].entries()) {
+      await waitForC01Prompt(page, caseId);
       await expect(loose).toBeVisible();
       expect(await position(loose) < await position(plates)).toBe([1, 2, 5].includes(i)); // A, B, D, C, E, F
       await expect(responses).toHaveCount(2);
