@@ -510,17 +510,20 @@ Keep the [strategy card](#strategy-cards) on M075, the [drawing and notes](#test
 
 ### Related examples
 
-W30 gives the learner another chance to use a method after reading a solution. In M045, M081 or M090, check a correct answer or open the full solution. Either route offers the same two examples. Reading the [walkthrough](#worked-reasoning) first is optional.
+Open **Practice → Problem library**. In M045, M068, M081 or M090, check a correct answer or open the full solution. Choose **Try a related example** to practise the same idea with new givens. W30 introduced this choice on the three problems with [graduated hints](#help-with-a-problem). [W59](library-development-plan.md#w59) adds it to M068, which has a single hint and no walkthrough.
 
 | Problem | First example | Second example | What to reconsider |
 | --- | --- | --- | --- |
 | M045 | AB × 3 = BAC | AB × 9 = BAC | The carry can change. Assign different digits to A, B and C, with A and B nonzero. Read the diagram for the selected example and find A. |
+| M068 | Draw from four shapes. Guarantee three of one shape. | Draw from five shapes. Guarantee two of one shape. | How many tiles of each shape can you take while still avoiding the match? |
 | M081 | Groups of 2, 3 or 5 always leave one. Find the smallest total above 80. | Groups of 3, 5 or 8 always leave two. Find the smallest total above 150. | Set aside the common remainder. Which full groups clear the new lower bound once the remainder is restored? |
 | M090 | Divide the product from 1 through 29 repeatedly by 5. | Divide the product from 1 through 28 repeatedly by 3. | Count every exact division. Does any number contribute a third division? |
 
+In M068, start from five shapes and a target of three. Each example changes one of these conditions. The box holds at least three tiles of every shape. Draw without looking and keep the tiles out. Ask for the fewest draws that guarantee a match of **any** one shape. A child who finds one lucky draw can try to make the match happen as late as possible.
+
 Let the learner choose either example first. Keep the other example’s answer and explanation hidden. A wrong answer leaves room for another attempt. A correct check or an explicit request opens the selected explanation. The child can retry just that example, switch to the other one or return to the original solution.
 
-These six examples belong to the three solutions. The [W23 pairs](#related-problems) have separate catalogue entries and saved drafts. Here, unfinished work lasts only for the [current visit](data-model.md#problem-library-drafts). Check the mathematics and language of every example under [QA29](quality-assurance.md#related-example-checks). Success after a worked solution supplies no evidence of unaided recall.
+These eight examples belong to four solutions. The [W23 pairs](#related-problems) have separate catalogue entries and saved drafts. Here, unfinished work lasts only for the [current visit](data-model.md#problem-library-drafts). Use [QA29](quality-assurance.md#related-example-checks) for the original six examples and [QA58](quality-assurance.md#checking-tile-guarantees) for the two tile problems. Success after a worked solution supplies no evidence of unaided recall.
 
 ### Checking your work
 

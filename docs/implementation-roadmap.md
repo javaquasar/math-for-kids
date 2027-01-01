@@ -254,7 +254,7 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 
 ## Library exploration and reasoning
 
-The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58](problem-practice.md#building-an-argument) is implemented locally. W59 remains a separate proposal. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
+The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). The [W59 examples](problem-practice.md#related-examples) are implemented locally. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
 
 | Stage | Learner or reviewer task | Evidence |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ The [W51–W60 plan](library-development-plan.md) builds on the [published W50 c
 | [W56](library-development-plan.md#w56) | Explore games and graphs | [QA55](quality-assurance.md#checking-games-and-graphs) Compare a played line with a strategy and a drawn graph with a rule about all graphs. |
 | [W57](library-development-plan.md#w57) | Count outcomes and compare chances | [QA56](quality-assurance.md#checking-chance-and-frequency) Distinguish an exact probability from an observed frequency. |
 | [W58](library-development-plan.md#w58) | Build an argument in steps | [QA57](quality-assurance.md#checking-stepwise-arguments) Check only the submitted choice or number. Leave the guarantee, minimum argument and exact count for the learner to explain. |
-| [W59](library-development-plan.md#w59) | Try another version of a method | [QA58](quality-assurance.md#checking-library-extensions) Review changed givens, independent solutions and identity before admitting a variant. |
+| [W59](library-development-plan.md#w59) | Apply the M068 guarantee after changing one condition | [QA58](quality-assurance.md#checking-tile-guarantees) Check the largest draw that can avoid a match and the first that forces it. Keep both examples temporary. |
 | [W60](library-development-plan.md#w60) | Audit the resulting library | [QA59](quality-assurance.md#checking-library-extensions) Reconcile content, usability and access findings with the release and the evidence available. |
 
 ## Handoff record

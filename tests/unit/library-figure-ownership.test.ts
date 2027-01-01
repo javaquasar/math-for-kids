@@ -71,13 +71,15 @@ function checkInitialSnapshot(item: LibraryProblem, locale: Locale, model: Retur
 }
 
 const source = readLibrary("content");
-test.runIf(Boolean(source)).each(locales)("binds 123 cases, 37 drawings and six examples to %s", locale => {
+test.runIf(Boolean(source)).each(locales)("binds 123 cases, 37 drawings and eight examples to %s", locale => {
   const { problems } = libraryEdition(source!, locale);
   expect(problems, locale + " base presentations").toHaveLength(123);
   checkOwnedFigures(problems, locale);
   const variants = problems.flatMap(problem => problem.variants ?? []);
   expect(variants.map(variant => variant.key), locale + " temporary presentations")
-    .toEqual(["M045-v1", "M045-v2", "M081-v1", "M081-v2", "M090-v1", "M090-v2"]);
+    .toEqual(["M045-v1", "M045-v2", "M068-v1", "M068-v2", "M081-v1", "M081-v2", "M090-v1", "M090-v2"]);
+  expect(variants.filter(variant => variant.figure).map(variant => variant.key), locale + " temporary figure owners")
+    .toEqual(["M045-v1", "M045-v2"]);
   const snapshot = problems.find(item => item.id === "M104")!;
   checkInitialSnapshot(snapshot, locale, explorationForLibraryProblem(snapshot));
 });

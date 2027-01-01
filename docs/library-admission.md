@@ -1,6 +1,6 @@
 # Library admission rehearsal
 
-This [W49 paper review](library-quality-plan.md#w49) uses the library at W48 revision `92e6d13e13fdd14ac64fd0c2c693c72a16a0d137`. It covers four published cases, the three parents of six temporary examples and the six examples themselves. The decisions below concern the existing records. Any import, generator or catalogue expansion requires its own authorization.
+This [W49 paper review](library-quality-plan.md#w49) uses the library at W48 revision `92e6d13e13fdd14ac64fd0c2c693c72a16a0d137`. It covers four published cases, the three parents of six temporary examples and the six examples themselves. The rehearsal and its second review concern those records. The separate [W59 intake](#w59-tile-draws) applies the worksheet to two new temporary examples. Any import, generator or catalogue expansion requires its own authorization.
 
 ## Intake worksheet
 
@@ -115,3 +115,34 @@ A future proposal needs an explicitly reviewed finite parameter space. The [curr
 ## Second review
 
 The math-tester and math-reviewer independently reproduced the four published answers, the three parent answers and all six temporary answers from the prompts. Both also rejected all five hypothetical submissions. For a repeat review, use the same revision and read each prompt and owned figure before looking at its key or the decision tables. Derive the two sets of winning openings, enumerate the tile arrangements without labeling the two 2s, and solve each parent and example. Compare all three editions and phase-specific assistance with the solved task. Decide the five hypothetical submissions independently, then compare the evidence and record any disagreement by case and edition. [QA22](quality-assurance.md#related-problem-checks), [QA29](quality-assurance.md#related-example-checks) and [QA43](quality-assurance.md#library-audit-checks) define the evidence to record. A paper rehearsal establishes the specified mathematics and editorial decisions. Browser runs and learner observations have separate evidence.
+
+## W59 tile draws
+
+**Decision.** Admit two authored, temporary examples under M068 revision 1. The [W58 baseline](deployment.md#w58-publication-record) gives this level 1 Logic problem one hint and a solution. In [all three original editions](../content/library.json), the hint asks how many tiles can be drawn while keeping every shape below three. The solution gives a largest such draw and proves that the next one forces a triple. Keep that question, hint, solution and saved work unchanged.
+
+**Goal and domain.** Practise grouping by shape and counting how long a match can be avoided. Draw whole tiles blindly, keeping each one out. Every listed shape has at least three tiles. Ask for the least number of draws that guarantees at least the target count of **some** shape in every possible draw order. The answer counts drawn tiles. A match can appear earlier by luck. Naming a particular shape in advance changes the question. For example, with three tiles of each of four shapes, the first nine could all be from the other three shapes.
+
+| Owner or example | Change from M068 | Largest draw without a match | Why the next draw forces one |
+| --- | --- | --- | --- |
+| M068 · Retain | Five shapes, target three | Draw two of each. All 10 tiles can be held without a triple. | Avoiding a triple allows at most two per shape, so **11** forces a third. |
+| M068-v1 · Admit at position 1 | Reduce the number of shapes to four. Keep the target at three. | Two of each give 2 + 2 + 2 + 2 = 8. | Without a triple, at most two per shape are possible. Any **9** tiles exceed that limit. |
+| M068-v2 · Admit at position 2 | Keep all five shapes. Reduce the target to two. | One of each gives 1 + 1 + 1 + 1 + 1 = 5. | Without a pair, at most one per shape is possible. Among any **6** tiles a shape must repeat. |
+
+Each largest draw is possible with the minimum stock and bounds all larger stocks as well. The first change affects the number of groups. The second affects the limit in each group. The answer six also occurs in M069, where the learner counts different pictures given a guarantee. The requested quantity and constraints differ.
+
+### Edition handoff
+
+The source review compared each [localized prompt](../src/content/library-variant-content.ts) and its three [solution steps](../content/library.json) with the decisions above. All six prompts ask for the minimum, specify blind draws without replacement and promise at least three tiles **per shape**. Each solution gives a possible draw, a bound and the minimum. The examples have no figures, hints or walkthroughs. Check rendered wording, feedback and accessible descriptions separately under [QA58](quality-assurance.md#checking-tile-guarantees).
+
+| Example | Edition | Prompt check | Solution check |
+| --- | --- | --- | --- |
+| M068-v1 | uk | The box changes to four shapes. The target stays at three. | Taking two of each gives eight. Nine guarantee three alike. |
+| M068-v1 | ru | The three tiles must share one of the four shapes. | Two per shape is the limit. Eight can miss and nine must succeed. |
+| M068-v1 | en | The goal is still three alike, now among four shapes. | Eight can be split evenly. Any nine exceed two per shape. |
+| M068-v2 | uk | The box keeps five shapes. The new target is two. | One of each gives five. Six guarantee two alike. |
+| M068-v2 | ru | The goal is two alike among five shapes, with at least three available per shape. | One per shape is the limit. Five can miss and six must succeed. |
+| M068-v2 | en | The five shapes stay the same. A pair now suffices. | Five can all differ. Any six include a pair. |
+
+**Identity and help.** Replacing the original givens would invalidate a saved 11 and its disclosure state. Open [related examples](problem-practice.md#related-examples) only inside a visible parent solution after a correct check or an explicit request. An incorrect number leaves the reasoning for the learner. A correct check or a requested reveal shows only the selected explanation. Apply the [W30 visit rules](data-model.md#problem-library-drafts). Checking a number after seeing the method gives no independent proof or review credit.
+
+The six original examples and this pair give eight examples in each language, or 24 presentations in addition to the 369 catalogue presentations. The 123 public IDs and 37 original figure owners stay fixed. Record [QA58](quality-assurance.md#checking-tile-guarantees) results separately by key and edition. This admission covers no new saved case, source import or generator.

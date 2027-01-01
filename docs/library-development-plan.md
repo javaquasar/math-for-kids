@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58](problem-practice.md#building-an-argument) is implemented locally. W59–W60 remain proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). The [W59 examples](#w59) are implemented locally. W60 remains a separate proposal.
 
 ## W51
 
@@ -89,9 +89,9 @@ W58 extends [W29](problem-practice.md#worked-reasoning) and [W40](problem-practi
 
 ## W59
 
-**More authored variants.** After reviewing the chosen parent and its explanation, use the [admission worksheet](library-admission.md#intake-worksheet) to vary one constraint. For example, compare the M068 guarantee for five shapes with four shapes, still seeking three alike with at least three of each shape available.
+**Try the same guarantee with one change.** The [admission review](library-admission.md#w59-tile-draws) selects two authored examples for M068. Start from five shapes and a target of three alike. In the first example, reduce the number of shapes to four. In the second, return to five shapes and seek a pair. Each box holds at least three tiles of each shape. Draw without looking and keep each tile out.
 
-**QA58** — For four shapes show how eight draws can avoid a triple and why nine force one. Verify each language and the [temporary example](problem-practice.md#related-examples) lifecycle. Keep the parent draft intact. A separately saved case, new import or generator needs its own decision.
+**[QA58](quality-assurance.md#checking-tile-guarantees)** — For four shapes show how eight draws can avoid a triple and why nine force one. For five shapes show how five draws can avoid a pair and why six force one. Use the [W30 panel](problem-practice.md#related-examples) after a correct response or solution request. Check the three editions, separate temporary work and the unchanged parent draft. A separately saved case, new import or generator needs its own decision.
 
 ## W60
 
