@@ -10,13 +10,15 @@ function beforeSolution(plan: LibraryWorkedReasoningPlan) {
   return [...plan.steps.flatMap(step => [step.prompt, step.explanation]), plan.final.prompt].join(" ");
 }
 
-test.runIf(published)("all worked stages belong to exactly three numeric cases in every edition", () => {
+test.runIf(published)("only the six approved cases have worked stages in every edition", () => {
   const cases = readLibrary("content")!;
   for (const locale of ["en", "uk", "ru"] as const) {
     const { problems } = libraryEdition(cases, locale);
     const guides = problems.filter(problem => problem.workedReasoning);
-    expect(guides.map(problem => [problem.id, problem.answer])).toEqual([["M045", 2], ["M081", 170], ["M090", 7]]);
-    const [digits, seedlings, fives] = guides.map(problem => problem.workedReasoning!);
+    expect(guides.map(problem => [problem.id, problem.answer])).toEqual([
+      ["M022", 3], ["M045", 2], ["M075", true], ["M081", 170], ["M090", 7], ["M118", 40],
+    ]);
+    const [network, digits, ticket, seedlings, fives, chance] = guides.map(problem => problem.workedReasoning!);
     expect(digits.steps[0].explanation).toContain("594");
     expect(digits.steps[1].explanation).toContain("B = 1");
     expect(beforeSolution(digits)).not.toMatch(/\b(?:2|21|126)\b/u);
@@ -29,6 +31,30 @@ test.runIf(published)("all worked stages belong to exactly three numeric cases i
     expect(beforeSolution(fives)).not.toMatch(/\b7\b|\bfactors?\b|множник|множител/iu);
     expect(seedlings.final.bridge).toBeUndefined();
     expect(fives.final.bridge).toBeUndefined();
+    expect([network.final.bridge, ticket.final.bridge, chance.final.bridge]).toEqual([undefined, undefined, undefined]);
+    expect(beforeSolution(network)).not.toMatch(/\b3\b|\bthree\b|(?<!\p{L})(?:трьох|трёх|трех|три)(?!\p{L})/iu);
+    expect(ticket.steps[0].prompt).toMatch(/\b8\b.*\b14\b/u);
+    expect(ticket.steps[0].prompt).toContain({ en: "Why?", uk: "Чому?", ru: "Почему?" }[locale]);
+    expect(ticket.steps[0].prompt).toContain({ en: "one number in each box", uk: "щонайбільше один номер", ru: "не больше одного номера" }[locale]);
+    expect(ticket.steps[0].explanation).toContain({ en: "full groups of 6", uk: "повні групи по 6", ru: "полные группы по 6" }[locale]);
+    expect(ticket.steps[0].explanation).toMatch(/0, 1, 2, 3, 4[^5]*5/u);
+    expect(beforeSolution(ticket)).not.toMatch(/(?:^|[.!?]\s+)(?:Yes|Так|Да)[.!]|\b(?:remainders?|factors?)\b|остач|остаток|остатк/iu);
+    expect(beforeSolution(chance)).not.toMatch(/\b(?:40|15)\b|%/u);
+  }
+});
+
+test("the ticket argument uses six possible groups, including the group with nothing left", () => {
+  const stops = [19, 26, 33, 40, 47, 54];
+  const group = (stop: number) => stop % 6;
+  expect(new Set(stops.map(group)).size).toBe(6);
+  expect(stops.map(group)).toContain(0);
+  for (const extra of [72, 73, 74, 75, 76, 77]) {
+    const all = [...stops, extra];
+    expect(new Set(all).size).toBe(7);
+    const earlier = stops.find(stop => group(stop) === group(extra))!;
+    const difference = extra - earlier;
+    expect(difference).toBeGreaterThan(0);
+    expect(difference).toBe(6 * (Math.floor(extra / 6) - Math.floor(earlier / 6)));
   }
 });
 
@@ -77,12 +103,15 @@ test("M090 counts one division for each multiple of five, one more from 25 and n
   expect(divisions).toBe(7);
 });
 
-test.runIf(published)("W40 reviews the same three published arguments without predictions or protected words", () => {
+test.runIf(published)("post-solution method review uses the same steps without predictions or protected words", () => {
   const cases = readLibrary("content")!;
   const expected = [
+    { id: "M022", keys: ["count-ends", "pair-odd-counts", "finish-network"] },
     { id: "M045", keys: ["bounds", "carry", "choose-digit"], finish: "21 × 6 = 126" },
+    { id: "M075", keys: ["group-stops", "subtract-stops", "finish-ticket"], finish: "6" },
     { id: "M081", keys: ["set-aside", "common-step", "cross-boundary"], finish: "170" },
     { id: "M090", keys: ["first-fives", "repeat-fives", "combine-fives"], finish: "6 + 1 = 7" },
+    { id: "M118", keys: ["compare-draws", "list-once", "finish-chance"], finish: "6 ÷ 15 = 40%" },
   ];
   for (const locale of ["en", "uk", "ru"] as const) {
     const { problems } = libraryEdition(cases, locale);
@@ -95,7 +124,7 @@ test.runIf(published)("W40 reviews the same three published arguments without pr
       const plan = item.workedReasoning!;
       expect(steps.map(({ key }) => key)).toEqual(expected[index].keys);
       expect(steps.slice(0, 2).map(({ explanation }) => explanation)).toEqual(plan.steps.map(step => step.explanation));
-      expect(steps[2].explanation).toContain(expected[index].finish);
+      if (expected[index].finish) expect(steps[2].explanation).toContain(expected[index].finish);
       if (plan.final.bridge) expect(steps[2].explanation).not.toContain(plan.final.bridge);
       const review = steps.map(({ title, explanation }) => title + " " + explanation).join(" ");
       for (const { prompt } of [...plan.steps, plan.final]) expect(review).not.toContain(prompt);

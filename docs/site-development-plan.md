@@ -82,7 +82,7 @@ Review the [five operand families](../src/content/terminology.ts). Build contras
 
 Start with M045. Offer a separate optional reading of the elementary steps after the solution, including after reload. Retain the completed answer, diagram and W30 examples. Compare M081 and M090 using the same interaction. Keep predictions available before a step is shown. Once the answer is known, label the explanation as a review. Avoid asking a child to pretend to predict a result already visible.
 
-**Accept with [QA39](quality-assurance.md#method-review-checks), QA17 and QA28–QA31.** Cover direct solution, correct first response, partial walkthrough, all steps, reload, language switch, keyboard return and revisiting from a mixed set. The explanation is reachable without retrying the problem. No reset, duplicate figure, accidental reveal before solving or new independent evidence. Review the mathematics aloud in each edition. Defer applying this sequence to more problems until the first comparison in W43.
+**Accept with [QA39](quality-assurance.md#method-review-checks), QA17 and QA28–QA31.** Cover direct solution, correct first response, partial walkthrough, all steps, reload, language switch, keyboard return and revisiting from a mixed set. The explanation is reachable without retrying the problem. No reset, duplicate figure, accidental reveal before solving or new independent evidence. Review the mathematics aloud in each edition. The [W43 comparison](return-and-transfer.md#w40--what-carries-over-after-solving) remains open. [W58](library-development-plan.md#w58) separately extends the walkthrough to M075, M022 and M118. Defer broader adoption until there is evidence from the comparison.
 
 ### W41 · Make an unfinished set easy to find
 

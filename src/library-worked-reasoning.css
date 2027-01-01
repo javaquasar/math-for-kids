@@ -87,19 +87,21 @@
   overflow-wrap: anywhere;
 }
 
-/* Give the review more room while keeping it inside the solution border. */
+/* Give both reading panels more room at narrow widths. */
 @container (max-width: 430px) {
   .library-solution:has(> .library-method-review) { margin-inline: -3px; }
 
-  #library-method-review-panel,
-  #library-method-review-panel :is(.library-worked-history, .library-worked-step) {
+  :is(#library-worked-panel, #library-method-review-panel),
+  :is(#library-worked-panel, #library-method-review-panel) :is(.library-worked-history, .library-worked-step, .library-worked-pending) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #library-method-review-panel { padding-inline: 4px; }
-  #library-method-review-panel .library-worked-step { padding-inline: 3px; }
+  :is(#library-worked-panel, #library-method-review-panel) { padding-inline: 4px; }
+  :is(#library-worked-panel, #library-method-review-panel) :is(.library-worked-step, .library-worked-pending) { padding-inline: 3px; }
 
-  .library-method-review :is(h4, h5, p) {
+  :is(#library-worked-panel, #library-method-review-panel) :is(h3, h4, h5, p) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     hyphens: auto;
     hyphenate-limit-chars: 9 3 3;
     overflow-wrap: break-word;

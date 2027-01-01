@@ -43,12 +43,15 @@ A key comparison detects a change to an approved answer. It does not derive a re
 | --- | --- | --- |
 | [Changed rules](../tests/unit/library-related.test.ts) | M013, M119, M050, M120 | Compute both terminal rules and enumerate distinct numbers with a nonzero first digit. |
 | [Clarified domains](../tests/unit/library-clarifications.test.ts) | M020, M043, M060, M095, M104, M107, M114 | Enumerate tickets, count splits, search allowed digits, enumerate addends, total lamp states, count bounded triples and infer a ruler position. |
-| [Worked reasoning](../tests/unit/library-worked-reasoning.test.ts) | M045, M081, M090 | Check possible digit assignments, threshold crossings and repeated divisions independently of the prose. |
+| [Worked reasoning](../tests/unit/library-worked-reasoning.test.ts) | M045, M075, M081, M090 | Check possible digit assignments, all six groups for a seventh stop, threshold crossings and repeated divisions independently of the prose. |
+| [Path counts](../tests/unit/library-graph.test.ts) and [tile pairs](../tests/unit/library-probability.test.ts) | M022, M118 | Check both minimum constructions and the endpoint counts. Enumerate 30 ordered draws and recover 15 distinct pairs. |
 | [Board enumeration](../tests/unit/library-model.test.ts) | M071, M079 | Enumerate row masks and light patterns against the given clues. |
 | [First steps](../tests/unit/library-foundations.test.ts) | M121, M122, M123 | Enumerate orders, badge combinations and opposing moves. |
 | [Temporary examples](../tests/unit/library-variants.test.ts) | M045-v1, M045-v2, M081-v1, M081-v2, M090-v1, M090-v2 | Independently solve the six sets of changed givens. Check the multiplier, strict lower bound or highest contributing power as appropriate. |
 
 For every other catalogue ID, use the register's proof for the complete answer decision. Some have additional, narrower checks. [Construction checks](../tests/unit/library-construction.test.ts) exercise a witness for M054 and a counterexample for M067. [Tile moves](../tests/e2e/library-tile-access.spec.ts) and [tray placement](../tests/unit/library-exploration.test.ts) check M102 and M113 interactions. Inspect the optimality argument separately. A successful interaction does not establish a minimum.
+
+For the [W58 walkthroughs](quality-assurance.md#checking-stepwise-arguments), check the general argument separately from any example. In M075 a correct selection cannot show why every ticket works. For M022 verify both the lower bound and a drawing that attains it. For M118 reconcile the count of unordered pairs with the five possible second choices after any first tile. Check all six walkthroughs and method reviews against the [support inventory](library-skill-map.md).
 
 ## Review and publication
 

@@ -26,10 +26,14 @@ const required = [
 type Candidate = NonNullable<ReturnType<typeof readLibrary>>;
 
 const workedKeys = new Map<string, [string, string, string]>([
+  ["M022", ["count-ends", "pair-odd-counts", "finish-network"]],
   ["M045", ["bounds", "carry", "choose-digit"]],
+  ["M075", ["group-stops", "subtract-stops", "finish-ticket"]],
   ["M081", ["set-aside", "common-step", "cross-boundary"]],
   ["M090", ["first-fives", "repeat-fives", "combine-fives"]],
+  ["M118", ["compare-draws", "list-once", "finish-chance"]],
 ]);
+const stagedProblems = ["M045", "M081", "M090"];
 
 function workedFixture(id: string): Candidate[number]["workedReasoning"] {
   const keys = workedKeys.get(id);
@@ -122,11 +126,11 @@ function fixture(): Candidate {
       id,
       topic: "logic",
       level: 2,
-      answer: id === "M001" || id === "M080" || workedKeys.has(id) ? 0 : false,
+      answer: id === "M075" ? true : id === "M001" || id === "M080" || workedKeys.has(id) ? 0 : false,
       workedReasoning: workedFixture(id),
       variants: variantFixture(id),
       firstSteps: firstStepsFixture(id),
-      ...(workedKeys.has(id) ? {
+      ...(stagedProblems.includes(id) ? {
         extraHints: {
           en: ["An English reminder", "An English clue"],
           uk: ["Приклад нагадування", "Приклад підказки"],
@@ -279,6 +283,13 @@ const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
   ["missing worked reasoning", cases => { delete cases[44].workedReasoning; }, /M045: expected worked reasoning/],
   ["unexpected worked reasoning", cases => { cases[0].workedReasoning = cases[44].workedReasoning; }, /M001: unexpected worked reasoning/],
   ["worked reasoning on a yes/no case", cases => { cases[44].answer = false; }, /M045: expected worked reasoning on a numeric problem/],
+  ["numeric answer in ticket walkthrough", cases => { cases[74].answer = 1; }, /M075: expected worked reasoning on a yes\/no problem/],
+  ["Boolean answer in another new walkthrough", cases => { cases[21].answer = true; }, /M022: expected worked reasoning on a numeric problem/],
+  ["missing ticket walkthrough", cases => { delete cases[74].workedReasoning; }, /M075: expected worked reasoning/],
+  ["reordered ticket steps", cases => { cases[74].workedReasoning!.ru.steps.reverse(); }, /M075\/ru: worked reasoning steps/],
+  ["premature bridge on a probability walkthrough", cases => {
+    cases[117].workedReasoning!.uk.final.bridge = "Міркування для заключного кроку.";
+  }, /M118\/uk: only the carry walkthrough/],
   ["missing worked locale", cases => { Reflect.deleteProperty(cases[44].workedReasoning!, "ru"); }, /workedReasoning/],
   ["reordered worked steps", cases => { cases[44].workedReasoning!.en.steps.reverse(); }, /M045\/en: worked reasoning steps/],
   ["wrong worked case steps", cases => { cases[44].workedReasoning!.en = cases[80].workedReasoning!.en; }, /M045\/en: worked reasoning steps/],
@@ -320,7 +331,6 @@ test("disclosure persists through editing and retry restores a fresh attempt", (
   expect(editLibraryDraft(0, revealed, { kind: "retry" })).toEqual(blankLibraryDraft);
 });
 
-const stagedProblems = ["M045", "M081", "M090"];
 const auditedValues = { M020: 7, M080: 17, M081: 86, M088: 8, M090: 6, M103: 6, M104: 7 };
 
 test.runIf(existsSync("content/library.json"))("publishes only the staged IDs and audited numeric values", () => {
