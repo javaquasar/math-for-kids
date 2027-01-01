@@ -439,7 +439,7 @@ The child can change their choice or leave without choosing. No method receives 
 
 ### Worked reasoning
 
-W29 offers a second way to use the three problems with [graduated hints](#help-with-a-problem). A clue can help a child who wants to keep working alone. The walkthrough is for a child who wants to follow an argument one decision at a time.
+W29 offers a second way to use the three problems with [graduated hints](#help-with-a-problem). [W58](#building-an-argument) applies the same sequence to three more problems. A clue can help a child who wants to keep working alone. The walkthrough is for a child who wants to follow an argument one decision at a time.
 
 ```mermaid
 flowchart TD
@@ -479,7 +479,7 @@ flowchart TD
     Gate -->|Solution visible| Solution[Read the solution]
     Solution -->|Optional| Method[Review the method]
     Method -->|Close| Solution
-    Solution -->|Optional| Examples[Try either related example]
+    Solution -->|If available| Examples[Try either related example]
 ```
 
 | Problem | First observation | Reasoning | Conclusion |
@@ -490,7 +490,23 @@ flowchart TD
 
 Opening the review shows the first explanation. Each request for the next step adds one explanation below the earlier ones. After the third step all three remain readable. Close the panel with its button or Escape. Reopen it during the same visit to read the steps already shown.
 
-Keep the parent result, any original drawing and both [related examples](#related-examples) in place. Opening the review should never require a retry or a prior walkthrough. After a reload, offer it again on the saved solution. See [draft boundaries](data-model.md#problem-library-drafts) and [QA39](quality-assurance.md#method-review-checks).
+Keep the parent result, any original drawing and any [related examples](#related-examples) in place. Opening the review should never require a retry or a prior walkthrough. After a reload, offer it again on the saved solution. See [draft boundaries](data-model.md#problem-library-drafts) and [QA39](quality-assurance.md#method-review-checks).
+
+### Building an argument
+
+W58 adds **Step-by-step reasoning** and **Review the method** to M075, M022 and M118. Together with [the first three walkthroughs](#worked-reasoning), six problems now offer both routes. Each new walkthrough leaves the problem's single hint in place. Open any of them from **Practice → Problem library**. The walkthrough works even if the child has never opened the hint or used a work area.
+
+**Before solving**, ask for a prediction aloud or on paper. Choose **Explain this step** once to see one reason and the next question. After two explanations, let the child finish the argument. They can go back to the original question, change their answer or ask for the full solution at any time.
+
+| Problem | First explanation | Second explanation | What is left to explain? |
+| --- | --- | --- | --- |
+| M075 · Seven stops | A ticket with stops 8 and 14 gives one example. Sort any seven numbers by how many are left over after making groups of six. With six possibilities, from 0 to 5, at least two numbers land in the same group. | Subtract the smaller stop number from the larger within that group. The equal amounts left over cancel. | What does subtracting the full groups tell you? Why does that settle the question for every ticket? |
+| M022 · Nine markers | Each path contributes one end at each of two markers. The total is even. | The odd counts must come in pairs. With nine markers, that leaves an odd number of markers with even counts. | How few markers can touch an even number of paths under both rules? How can you draw it and rule out every smaller count? |
+| M118 · Drawing two tiles | The share of wins can change between experiments. For the exact chance, consider every equally likely pair. | Read across the first row and then the second. Pair each tile only with the ones after it so that each possible pair appears once. | How many pairs differ in both number and shape? What percentage of all possible pairs is that? |
+
+**After a correct answer**, the feedback confirms only the choice or number. A correct Yes on M075 leaves the proof for the child to judge. Asking to see the solution earns no credit. Once the solution is visible, compare the child's own argument with the explanation. Open [Review the method](#reviewing-a-method-after-solving) to read the reasons one at a time, including the conclusion. For example, the M022 solution uses a triangle and three separate pairs. The method review uses three separate chains of three markers. Which markers have even counts in each drawing?
+
+Keep the [strategy card](#strategy-cards) on M075, the [drawing and notes](#testing-a-strategy-and-drawing-a-network) on M022 and the [tile grid, trials and list](#comparing-draws-with-all-possible-pairs) on M118 available independently. Reading a step never fills in an answer or generates a trial. See [draft behavior](data-model.md#problem-library-drafts) and [QA57](quality-assurance.md#checking-stepwise-arguments).
 
 ### Related examples
 

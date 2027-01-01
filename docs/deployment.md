@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W57 publication record
+
+[PR 79](https://github.com/javaquasar/math-for-kids/pull/79) published the [M118 probability experiment](problem-practice.md#comparing-draws-with-all-possible-pairs) on 31 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53010443515/job/164138656361) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/53012087663/job/164144159400) each passed 3,029 Vitest and 923 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `6df9355ce475d803fef646d912c9143b5d7b617c` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/53012087663/artifacts/18350062191) | 1,095 files. Client SHA-256 `0377dbf8205374602e0a27bc2b18724a277342e22df3bc98aa113a746cecb636` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/53012087663/job/164149269698) | Deployment completed at 18:05:02 UTC. The hosted browser check passed at 18:05:19 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 25 checks passed. The served revision matched before and after the visit. Each edition retained 123 problems, 37 original drawings and six results under Activity. |
+
+The browser visit covered the menu, catalogue and experiment in all three languages. A controlled sequence of 12 draws gave six wins (50%). The list of 15 possible pairs contained six wins (40%). After reload the wide view used a correct answer and the 320 CSS px view used a solution request to disclose the exact percentage. Both reference guides returned keyboard focus to their openers from Learn and from Terms and rules. Learner observations remain open.
+
 ## W56 publication record
 
 [PR 78](https://github.com/javaquasar/math-for-kids/pull/78) published the [game and network activities](problem-practice.md#testing-a-strategy-and-drawing-a-network) on 31 December 2026. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/52976055401/job/164023470945) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/52978203129/job/164030599231) each passed 3,021 Vitest and 912 Chromium tests.

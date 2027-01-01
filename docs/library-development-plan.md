@@ -1,6 +1,6 @@
 # Problem library development plan for W51–W60
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57](problem-practice.md#comparing-draws-with-all-possible-pairs) is implemented locally. W58–W60 are proposals for separate decisions.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58](problem-practice.md#building-an-argument) is implemented locally. W59–W60 remain proposals for separate decisions.
 
 ## W51
 
@@ -81,9 +81,11 @@ For [QA51–QA59](quality-assurance.md#checking-library-extensions), derive expe
 
 ## W58
 
-**Stepwise arguments.** Extend the [worked reasoning](problem-practice.md#worked-reasoning) pattern to selected earlier activities once their mathematics is stable. In M075, ask why two stops must share a group and why their difference then works.
+**Stepwise arguments.** A learner can select Yes on M075 after testing just 8 and 14. The check accepts the choice even though one example says nothing about a ticket missing those stops. Use [two intermediate explanations and a final question](problem-practice.md#building-an-argument) to draw attention to what is still missing. After a correct answer or an explicit reveal, offer the method again inside the solution. A different valid argument is welcome.
 
-**QA57** — Reveal one justification at a time. A single successful pair cannot establish a guarantee. Leave the conclusion for the learner until a correct answer or explicit reveal. A checked Yes never certifies the proof.
+W58 extends [W29](problem-practice.md#worked-reasoning) and [W40](problem-practice.md#reviewing-a-method-after-solving) to three cases. M075 asks for a guarantee. In M022 a learner can [draw a network](#w56) and still need to rule out a smaller count. In M118 even a [sample frequency](#w57) that matches the exact chance can be a coincidence. The work areas are optional. Keep the existing single hints on these problems. Using a walkthrough cannot establish independent understanding. Leave broader adoption open pending the [W43 comparison](return-and-transfer.md#w40--what-carries-over-after-solving).
+
+**[QA57](quality-assurance.md#checking-stepwise-arguments)** — Reveal one justification at a time. Keep the walkthrough's conclusion behind a correct answer or explicit reveal. A checked Yes never certifies the proof. Preserve the hint and solution safeguards, earlier trials, saved work and scheduled reviews.
 
 ## W59
 

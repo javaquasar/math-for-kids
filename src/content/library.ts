@@ -28,6 +28,11 @@ export type LibraryWorkedReasoningPlan = {
   steps: [LibraryWorkedStep, LibraryWorkedStep];
   final: { key: string; prompt: string; bridge?: string };
 };
+
+export function isLibraryArgumentWalkthrough(id: string) {
+  return id === "M022" || id === "M075" || id === "M118";
+}
+
 export type LibraryProblem = {
   id: string;
   topic: LibraryTopic;

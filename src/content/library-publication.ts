@@ -2,7 +2,7 @@ import { lstatSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import type { Locale } from "./publication.ts";
-import { libraryTopics, type LibraryEdition, type LibraryVariants } from "./library.ts";
+import { isLibraryArgumentWalkthrough, libraryTopics, type LibraryEdition, type LibraryVariants } from "./library.ts";
 import { localLibraryVariant } from "./library-variant-content.ts";
 import { libraryVariantAnswer } from "../math/library-variants.ts";
 
@@ -55,9 +55,12 @@ const firstStepPlan = z.strictObject({
 });
 const firstStepsSchema = z.strictObject({ en: firstStepPlan, uk: firstStepPlan, ru: firstStepPlan });
 const workedReasoningOrder = new Map([
+  ["M022", ["count-ends", "pair-odd-counts", "finish-network"]],
   ["M045", ["bounds", "carry", "choose-digit"]],
+  ["M075", ["group-stops", "subtract-stops", "finish-ticket"]],
   ["M081", ["set-aside", "common-step", "cross-boundary"]],
   ["M090", ["first-fives", "repeat-fives", "combine-fives"]],
+  ["M118", ["compare-draws", "list-once", "finish-chance"]],
 ]);
 const workedStepSchema = z.strictObject({
   key: teachingText,
@@ -223,11 +226,15 @@ function validate(source: unknown): LibraryCase[] {
       throw new Error(id + ": mistake feedback needs a numeric value different from the answer");
     }
     const order = workedReasoningOrder.get(id);
-    if (order && (!workedReasoning || typeof answer !== "number")) {
-      throw new Error(id + ": expected worked reasoning on a numeric problem");
-    }
-    if (!order && workedReasoning) throw new Error(id + ": unexpected worked reasoning");
-    if (order && !extraHints) throw new Error(id + ": extraHints: expected staged hints in en, uk and ru");
+    if (order) {
+      const choice = id === "M075";
+      if (!workedReasoning || typeof answer !== (choice ? "boolean" : "number")) {
+        throw new Error(id + ": expected worked reasoning on a " + (choice ? "yes/no" : "numeric") + " problem");
+      }
+      if (!isLibraryArgumentWalkthrough(id) && !extraHints) {
+        throw new Error(id + ": extraHints: expected staged hints in en, uk and ru");
+      }
+    } else if (workedReasoning) throw new Error(id + ": unexpected worked reasoning");
     // Individual phrases can be shared across editions. A full copied edition is a separate error.
     if (item.uk.every((block, index) => block === item.ru[index])) {
       throw new Error(id + "/uk,ru: copied edition (question, hint, solution and any figure alternative)");

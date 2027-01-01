@@ -13,7 +13,7 @@ import { editLibraryProbability, probabilityForLibraryProblem, readLibraryProbab
 import { editLibraryProducts, productsForLibraryProblem, readLibraryProducts } from "./learning/library-products";
 import { Button } from "./ui";
 import type { LibraryCopy } from "./content/library-copy";
-import { libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
+import { isLibraryArgumentWalkthrough, libraryHintLevels, type LibraryHintLevel, type LibraryProblem } from "./content/library";
 import { libraryModelWords } from "./content/library-model-copy";
 import { explorationForLibraryProblem, hasLibraryJumpModel, modelForLibraryProblem } from "./content/library-models";
 import { libraryJumpsWords } from "./content/library-jumps-copy";
@@ -39,6 +39,7 @@ import { LibraryStrategyCardView } from "./library-strategy-card";
 import { LibraryWorkedReasoning } from "./library-worked-reasoning";
 import { LibraryMethodReview } from "./library-method-review";
 import { libraryMethodReview } from "./content/library-method-review";
+import { libraryWorkedReasoningWords } from "./content/library-worked-reasoning-copy";
 import { LibraryVariants } from "./library-variants";
 import { LibraryFirstSteps } from "./library-first-steps";
 import { libraryDraftKey } from "./learning/library-answer-edits";
@@ -108,9 +109,11 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const result = libraryResult(item.answer, draft);
   const done = result === "correct" || result === "revealed";
   const mistake = libraryMistakeFeedback(item, draft);
-  const feedback = mistake ?? (result === "blank" && typeof item.answer === "boolean" ? copy.choose
-    : result && result !== "revealed" ? copy[result] : "");
   const choice = typeof item.answer === "boolean";
+  const argumentCopy = item.workedReasoning && isLibraryArgumentWalkthrough(item.id) ? libraryWorkedReasoningWords(locale) : undefined;
+  const feedback = mistake ?? (result === "blank" && choice ? copy.choose
+    : result === "correct" && argumentCopy ? (choice ? argumentCopy.checkedChoice : argumentCopy.checkedNumber)
+    : result && result !== "revealed" ? copy[result] : "");
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const answerField = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
@@ -163,7 +166,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
       edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
-    {exploration && <LibraryExplorationBoard key={attempt} view={viewLibraryExploration(exploration, draft.exploration)}
+    {exploration && <LibraryExplorationBoard key={"exploration-" + attempt} view={viewLibraryExploration(exploration, draft.exploration)}
       copy={libraryExplorationWords(locale)} boardCopy={modelCopy}
       edit={action => save(old => ({ ...old, exploration: editLibraryExploration(exploration, old.exploration, action) }))} />}
     {item.figure && (model || exploration ? <details className="library-model-original">
@@ -215,25 +218,25 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       toggle={() => save(old => ({ ...old, constructionOpen: !old.constructionOpen }))}
       edit={action => save(old => ({ ...old, construction: editLibraryConstruction(construction, old.construction, action) }))} />}
 
-    {arrangement && <LibraryArrangement key={attempt} draft={readLibraryArrangement(arrangement, draft.arrangement)} locale={locale}
+    {arrangement && <LibraryArrangement key={"arrangement-" + attempt} draft={readLibraryArrangement(arrangement, draft.arrangement)} locale={locale}
       edit={action => save(old => ({ ...old, arrangement: editLibraryArrangement(arrangement, old.arrangement, action) }))} />}
 
-    {products && <LibraryProducts key={attempt} draft={readLibraryProducts(products, draft.products)} locale={locale}
+    {products && <LibraryProducts key={"products-" + attempt} draft={readLibraryProducts(products, draft.products)} locale={locale}
       edit={action => save(old => ({ ...old, products: editLibraryProducts(products, old.products, action) }))} />}
 
-    {balance && <LibraryBalance key={attempt} draft={readLibraryBalance(draft.balance)} locale={locale}
+    {balance && <LibraryBalance key={"balance-" + attempt} draft={readLibraryBalance(draft.balance)} locale={locale}
       edit={action => save(old => ({ ...old, balance: editLibraryBalance(old.balance, action) }))} />}
 
-    {geometry && <LibraryGeometry key={attempt} draft={readLibraryGeometry(geometry, draft.geometry)} locale={locale}
+    {geometry && <LibraryGeometry key={"geometry-" + attempt} draft={readLibraryGeometry(geometry, draft.geometry)} locale={locale}
       edit={action => save(old => ({ ...old, geometry: editLibraryGeometry(geometry, old.geometry, action) }))} />}
 
-    {game && <LibraryGame key={attempt} draft={readLibraryGame(game, draft.game)} rule={game} locale={locale}
+    {game && <LibraryGame key={"game-" + attempt} draft={readLibraryGame(game, draft.game)} rule={game} locale={locale}
       edit={action => save(old => ({ ...old, game: editLibraryGame(game, old.game, action) }))} />}
 
-    {graph && <LibraryGraph key={attempt} draft={readLibraryGraph(draft.graph)} locale={locale}
+    {graph && <LibraryGraph key={"graph-" + attempt} draft={readLibraryGraph(draft.graph)} locale={locale}
       edit={action => save(old => ({ ...old, graph: editLibraryGraph(old.graph, action) }))} />}
 
-    {probability && <LibraryProbability key={attempt} draft={readLibraryProbability(draft.probability)} locale={locale}
+    {probability && <LibraryProbability key={"probability-" + attempt} draft={readLibraryProbability(draft.probability)} locale={locale}
       answerDisclosed={result === "correct" || (result === "revealed" && !solutionHidden && (solutionApproved || !solutionWords))}
       edit={action => save(old => ({ ...old, probability: editLibraryProbability(old.probability, action) }))} />}
 
@@ -258,7 +261,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
     {!done && item.firstSteps && <LibraryFirstSteps key={"first-steps-" + attempt} plan={item.firstSteps} locale={locale}
       focusAnswer={() => answerField.current?.focus()} />}
 
-    {!done && worked && <LibraryWorkedReasoning key={attempt} plan={worked} locale={locale}
+    {!done && worked && <LibraryWorkedReasoning key={"worked-" + attempt} plan={worked} locale={locale}
       shown={workedShown} onShownChange={setWorkedShown} focusProblem={focusProblem} reveal={reveal} />}
 
     {strategy && <LibraryStrategyCardView key={contextId ?? "catalogue"} card={strategy} locale={locale} />}
@@ -273,6 +276,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       <h3 ref={solution} id="library-solution-heading" tabIndex={-1}>{copy.solution}</h3>
       {workedResolution && <p id="library-worked-resolution">{workedResolution}</p>}
       <p>{item.solution}</p>
+      {argumentCopy && <p id="library-worked-reflection">{argumentCopy.reflection}</p>}
       {practiceNote && <p id="library-mixed-solution-note">{practiceNote}</p>}
       {methodReview && <LibraryMethodReview steps={methodReview} locale={locale} />}
       {retryNote}
