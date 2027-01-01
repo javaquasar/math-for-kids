@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage } from "./workshop-controls";
+import { restartButton, restartProblem } from "./library-restart-controls";
 
 type Cell = readonly [number, number];
 const mosaicLayouts: readonly Cell[][] = [
@@ -136,8 +137,8 @@ test("W16 mosaic rejects an incomplete layout, records three different ones and 
   await button(page, "Check answer").press("Enter");
   await expect(page.locator("#library-feedback")).toHaveAttribute("data-result", "correct");
   await expect(workedSolution(page)).toBeFocused();
-  await expect(button(page, "Try again")).toHaveAccessibleDescription("Trying again clears this board and its saved layouts.");
-  await button(page, "Try again").press("Enter");
+  await expect(restartButton(page)).toHaveAccessibleDescription("Trying again clears this board and its saved layouts.");
+  await restartProblem(page, "confirm");
   await expect(filled(board)).toHaveCount(0);
   await expect(saved(board)).toHaveCount(0);
   await expect(answer(page)).toHaveValue("");
@@ -318,11 +319,11 @@ test("W16 moves use select and place, support undo and reset, and never grade an
 test("W16 revised explanations make their reasoning visible without a hint in each edition", async ({ page }) => {
   await openLibrary(page);
   const languages = {
-    en: { show: "Show solution", back: "Back to the list", retry: "Try again", hint: "Show hint",
+    en: { show: "Show solution", back: "Back to the list", hint: "Show hint",
       sensorPrompt: "including a new one", rectangleHint: "joining equal edges" },
-    uk: { show: "Показати розв’язок", back: "Назад до списку", retry: "Спробувати ще раз", hint: "Показати підказку",
+    uk: { show: "Показати розв’язок", back: "Назад до списку", hint: "Показати підказку",
       sensorPrompt: "новий з кожним наявним", rectangleHint: "з’єднуючи рівні сторони" },
-    ru: { show: "Показать решение", back: "Назад к списку", retry: "Попробовать ещё раз", hint: "Показать подсказку",
+    ru: { show: "Показать решение", back: "Назад к списку", hint: "Показать подсказку",
       sensorPrompt: "новый с каждым из имеющихся", rectangleHint: "соединяя равные стороны" },
   };
   const cases = [
@@ -347,12 +348,12 @@ test("W16 revised explanations make their reasoning visible without a hint in ea
       const explanation = workedSolution(page).locator("..").locator("p");
       for (const step of steps) await expect(explanation).toContainText(step);
       if (reasons) await expect(explanation).toContainText(reasons[index]);
-      await button(page, copy.retry).press("Enter");
+      await restartProblem(page, "direct");
       if (id === "M100") {
         await button(page, copy.hint).press("Enter");
         await expect(page.locator("#library-hint")).toContainText(copy.rectangleHint);
         await button(page, copy.show).press("Enter");
-        await button(page, copy.retry).press("Enter");
+        await restartProblem(page, "direct");
       }
       await button(page, copy.back).press("Enter");
     }

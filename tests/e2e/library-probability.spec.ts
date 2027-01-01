@@ -3,6 +3,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, sizes, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const source = readLibrary("content");
 const locales = ["en", "uk", "ru"] as const;
@@ -23,7 +24,7 @@ const fraction = (page: Page) => tool(page, "fraction");
 const exact = (page: Page) => tool(page, "exact");
 const result = (page: Page) => tool(page, "pair-status");
 const rows = (page: Page) => tool(page, "pairs").locator("li[data-first][data-second]");
-const button = (page: Page, locale: Locale, label: "hint" | "reveal" | "retry" | "check" | "backToList") =>
+const button = (page: Page, locale: Locale, label: "hint" | "reveal" | "check" | "backToList") =>
   page.getByRole("button", { name: libraryWords(locale)[label], exact: true });
 const activate = (locator: Locator, touch = false) => touch ? locator.tap() : locator.press("Enter");
 const wins = ([first, second]: Pair) => first[0] !== second[0] && first.slice(2) !== second.slice(2);
@@ -338,7 +339,7 @@ for (const locale of locales) {
     await observed(page, 2, 1, 50);
     await picture(page, locale);
     await snap(panel, info, "w57-" + locale + "-50-and-40");
-    await activate(button(page, locale, "retry"));
+    await restartProblem(page, "confirm");
     await open(page);
     await observed(page, 0, 0);
     await inspectPairs(page, []);

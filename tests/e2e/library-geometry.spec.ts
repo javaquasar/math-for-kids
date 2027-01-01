@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page, type TestInfo } from "@playwrigh
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const node = (page: Page, suffix: string) => page.locator("#library-geometry-" + suffix);
 const paper = (page: Page) => page.locator("#library-answer");
@@ -457,7 +458,7 @@ test("W55 preserves ordinary and construction drafts through reload, locale chan
   await expect(page.locator("#library-feedback")).toHaveAttribute("data-result", "correct");
   await expect(page.locator("#library-solution-heading")).toBeVisible();
   await expect(original(page, "uk", "M100")).toBeVisible();
-  await page.getByRole("button", { name: words.retry, exact: true }).press("Enter");
+  await restartProblem(page, "confirm");
   await noPaperEffect(page);
   await openModel(page, "assembly");
   await expect(node(page, "source")).toBeVisible();

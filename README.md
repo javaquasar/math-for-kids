@@ -96,7 +96,7 @@ Use the [implementation readiness review](docs/implementation-readiness.md) for 
 
 **[Return to a mixed library set](docs/information-architecture.md#returning-to-a-library-set).** With a mixed library set open, go to Practice. Follow the link showing your position to return, or choose the main library entry to browse. Once you leave the set for the catalogue, you can still resume it from there.
 
-**[Mix library topics](docs/problem-practice.md#mixed-library-sets).** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a problem whose solution is already visible, use its retry button.
+**[Mix library topics](docs/problem-practice.md#mixed-library-sets).** Choose two or three topics in the problem library. Try two problems from each topic in alternating order. Revisit any question from the overview, resume after a break or ask for another set. A problem keeps the same answer and drawing wherever you open it. To try a solved problem again, use the restart action in its worked solution.
 
 **[Choose a first step](docs/problem-practice.md#choosing-a-method).** In the problem library, open M045, M081 or M090 before viewing the solution. Compare two ways to start or choose your own. Explain your choice aloud or on paper, then return to your answer. You can change your mind.
 
@@ -176,7 +176,7 @@ The [W59 release](docs/deployment.md#w59-publication-record) adds two [related e
 
 The [W60 teaching and usability audit](docs/library-teaching-usability-audit.md) follows the published library from choosing a subject to revising an answer and returning to related work. See which actions keep a drawing, a list or an explanation and which start over. The [two-visit questions](docs/library-teaching-usability-audit.md#questions-for-two-visits) still need learner observations.
 
-The [W61–W65 plan](docs/library-development-plan.md#follow-up-to-the-w60-audit) starts with making it clear how to fix an answer without losing earlier work. Later stages cover finding activities, returning to a missing move, understanding when examples start fresh and reviewing two possible clues.
+The first change in the [W61–W65 plan](docs/library-development-plan.md#follow-up-to-the-w60-audit) is in local development. [W61](docs/problem-practice.md#correcting-an-answer-or-starting-over) separates fixing an answer from starting the problem over. Later stages cover finding activities, returning to a missing move, understanding when examples start fresh and reviewing two possible clues.
 
 - [Stage 1 learning architecture](docs/learning-architecture.md) maps the pilot curriculum to assessed skills and follows [one learner across several days](docs/learning-architecture.md#worked-learner-journey).
 - [Stage 2 design system](docs/design-system.md) shows a [lesson](docs/design-system.md#lesson), [recall card](docs/design-system.md#recall) and [worked solution](docs/design-system.md#worked-solution) on phone and tablet. See the [visual foundations](docs/design-system.md#visual-foundations) and [rule examples](docs/design-system.md#three-visual-models).

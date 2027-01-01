@@ -4,6 +4,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { ready, switchLanguage, type Locale } from "./workshop-controls";
 import { studySnapshot } from "./workbook-study";
+import { restartProblem } from "./library-restart-controls";
 
 const route = "practice/library/";
 const cases = {
@@ -245,7 +246,7 @@ test("W59 forgets temporary M068 work across language, reload, case and parent r
   await select(page, 2);
   await expect(answer).toHaveValue("");
   await answer.fill("5");
-  await activate(parent(page, libraryWords("uk").retry), false);
+  await restartProblem(page, "confirm");
   await expect(toggle(page)).toHaveCount(0);
   await expect(lib(page, "answer")).toHaveValue("");
   await expect(lib(page, "hint")).toHaveCount(0);

@@ -251,7 +251,17 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
-- Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+- [Correct an answer or start over](#correcting-an-answer-or-starting-over). Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### Correcting an answer or starting over
+
+A learner can draw a valid network in M022, explain the count and still mistype the number. After an incorrect check, let the learner edit directly or choose **Edit my answer** to return to the number field or the selected Yes or No choice. Moving focus keeps the checked response and feedback. Changing the response clears the old feedback and leaves the drawing, explanation and hint in place.
+
+Offer **Start this problem over** after an incorrect check and in a visible solution. If there is [separate work to lose](library-development-plan.md#work-at-risk), first describe what will be cleared in the selected language. Include work behind closed panels, notes in other languages, work recoverable through Undo and answers in either [temporary example](#related-examples). An ordinary answer, a hint or an unused tool alone allows an immediate restart.
+
+In the confirmation dialog, focus **Keep my work** first. That choice or Escape returns to the restart button with everything intact. Confirming starts only this problem afresh. After a miss, return focus to the answer field or first choice. From a solution, return to the question heading. Resetting the drawing still keeps the notes. Retrying one example still keeps the other.
+
+Use the same [W61 rules](library-development-plan.md#w61) wherever the learner opens the problem. [QA60](quality-assurance.md#checking-a-problem-restart) checks both restart locations and the independent controls inside the work areas.
 
 ### Editorial skill map
 
@@ -398,7 +408,7 @@ Ask the learner to draw, explain aloud or work on paper. Reveal the explanation 
 | M081 · Seedlings | Use the same two seedlings outside each grouping. Ask which possible total first clears the lower bound. |
 | M090 · Repeated division | Look for a number in the product that can be divided by 5 twice. Let the learner count the divisions. |
 
-The other 120 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
+The other 120 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. [Starting the problem over](#correcting-an-answer-or-starting-over) closes the hint.
 
 **W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
 

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const toggle = (page: Page) => page.locator("#library-jumps-toggle");
 const panel = (page: Page) => page.locator("#library-jumps");
@@ -86,7 +87,7 @@ test("W47 M107 shows canonical arcs and target coincidence while keeping a separ
   await expect(answer(page)).toHaveValue("8");
   await pressAdd(page, [1]);
   await page.getByRole("button", { name: "Показати розв’язок", exact: true }).press("Enter");
-  await page.getByRole("button", { name: "Спробувати ще раз", exact: true }).press("Enter");
+  await restartProblem(page, "confirm");
   await expect(page.locator("#library-question")).toBeFocused();
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
   await expect(answer(page)).toHaveValue("");

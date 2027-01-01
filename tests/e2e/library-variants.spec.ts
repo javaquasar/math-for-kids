@@ -4,6 +4,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { ready, switchLanguage, type Locale } from "./workshop-controls";
 import { studySnapshot } from "./workbook-study";
+import { restartProblem } from "./library-restart-controls";
 
 const route = "practice/library/";
 const cases = {
@@ -204,7 +205,7 @@ test("W30 discards local variant state on a new edition, reload, another problem
   await selectVariant(page, 2);
   await expect(response(page)).toHaveValue("");
   await response(page).fill("4");
-  await baseActions(page, libraryWords("uk").retry).press("Enter");
+  await restartProblem(page, "confirm");
   await expect(toggle(page)).toHaveCount(0);
   await baseActions(page, libraryWords("uk").reveal).press("Enter");
   await open(page);
@@ -244,9 +245,3 @@ test.describe("W30 narrow touch and enlarged text", () => {
     });
   }
 });
-
-
-
-
-
-

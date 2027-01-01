@@ -16,7 +16,7 @@ export type LibraryJumpsAction =
 const initial: LibraryJumpsDraft = { open: false, counts: emptyLibraryJumpCounts, history: [] };
 const historyLimit = 20;
 
-function readLibraryJumps(saved: LibraryJumpsDraft | undefined): LibraryJumpsDraft {
+export function readLibraryJumps(saved: LibraryJumpsDraft | undefined): LibraryJumpsDraft {
   if (!saved) return initial;
   const open = saved.open === true;
   if (!isLibraryJumpCounts(saved.counts)) return { ...initial, open };

@@ -1335,7 +1335,7 @@ Use the [priorities and retests](library-teaching-usability-audit.md#priorities-
 
 ## Checking the audit follow-up
 
-Use [W61–W65](library-development-plan.md#follow-up-to-the-w60-audit) and the [W60 baseline](library-teaching-usability-audit.md#priorities-and-retests). These are acceptance checks for planned changes. Record the revision, problem, language, route, starting work, expected and actual states, focus, failure and retest. Use synthetic profiles. Compare Ukrainian, Russian and English, keyboard and touch, wide and 320 CSS px views with text enlarged to 200%. Check visible focus, 44 × 44 CSS px targets, wrapping, accessible names and descriptions. Keep physical device, screen reader and learner observations separate from browser automation.
+Use [W61–W65](library-development-plan.md#follow-up-to-the-w60-audit) and the [W60 baseline](library-teaching-usability-audit.md#priorities-and-retests). For W61, apply the [restart rules](problem-practice.md#correcting-an-answer-or-starting-over) wherever a check calls for retrying the whole problem. Record the revision, problem, language, route, starting work, expected and actual states, focus, failure and retest. Use synthetic profiles. Compare Ukrainian, Russian and English, keyboard and touch, wide and 320 CSS px views with text enlarged to 200%. Check visible focus, 44 × 44 CSS px targets, wrapping, accessible names and descriptions. Keep physical device, screen reader and learner observations separate from browser automation.
 
 ### Checking a problem restart
 

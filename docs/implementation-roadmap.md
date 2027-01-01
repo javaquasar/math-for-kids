@@ -271,7 +271,7 @@ The [library plan](library-development-plan.md) builds on the [published W50 che
 
 ## Library follow-up
 
-The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. The owner requested W61 implementation after publication of the audit and plan to GitHub. W62–W65 are planned separately. W62 uses the W51 filter contract and W63 uses the W56 strategy checks. Coordinate W64 with the W61 example controls and W65 with the W62 catalogue wording.
+The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. The [W61 restart controls](problem-practice.md#correcting-an-answer-or-starting-over) are in local development. W62–W65 are planned separately. W62 uses the W51 filter contract and W63 uses the W56 strategy checks. Coordinate W64 with the W61 example controls and W65 with the W62 catalogue wording.
 
 | Stage | Learner or reviewer task | Acceptance evidence |
 | --- | --- | --- |

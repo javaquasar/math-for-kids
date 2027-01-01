@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const question = (page: Page) => page.locator("#library-question");
 const search = (page: Page) => page.locator("#library-search");
@@ -188,7 +189,7 @@ test("W24 checks the badge count and all three apple-game input states through o
   await page.getByRole("radio", { name: "Yes", exact: true }).press("Space");
   await button(page, "Check answer").press("Enter");
   await expect(solution(page)).toBeFocused();
-  await button(page, "Try again").press("Enter");
+  await restartProblem(page, "direct");
   await expect(question(page)).toBeFocused();
   await expect(page.getByRole("radio", { name: "Yes", exact: true })).not.toBeChecked();
   await expect(solution(page)).toHaveCount(0);

@@ -4,6 +4,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { ready, switchLanguage, type Locale } from "./workshop-controls";
 import { studySnapshot } from "./workbook-study";
+import { restartProblem } from "./library-restart-controls";
 
 const route = "practice/library/";
 const methods = {
@@ -184,7 +185,7 @@ test("W31 expires a choice on retry, reload, language and case changes", async (
   await expect(el(page, "feedback")).toHaveAttribute("data-result", "incorrect");
   await expect(strategy(page, "toggle")).toHaveCount(1);
   await expect(choice(page, "own")).toBeChecked();
-  await button(page, libraryWords("en").retry).press("Enter");
+  await restartProblem(page, "direct");
   await expect(strategy(page, "toggle")).toHaveCount(1);
   await reset();
   await own();
@@ -237,6 +238,3 @@ test.describe("W31 enlarged touch", () => {
     });
   }
 });
-
-
-

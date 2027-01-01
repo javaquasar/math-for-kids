@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const libraryPath = "practice/library/";
 const libraryAsset = (url: URL) => /\/steps\/library-(en|uk|ru)\.json$/.test(url.pathname);
@@ -136,7 +137,7 @@ test("W15 checks blank, invalid and integer inputs and keeps separate saved draf
   await answer(page).fill("0");
   await check(page);
   await result(page, "incorrect");
-  await button(page, "Try again").press("Enter");
+  await restartProblem(page, "direct");
   await expect(answer(page)).toHaveValue("");
   await expect(answer(page)).toBeFocused();
   await answer(page).fill("48");
@@ -159,7 +160,7 @@ test("W15 checks blank, invalid and integer inputs and keeps separate saved draf
   expect((await page.reload())?.status()).toBe(200);
   await expect(question(page)).toHaveText("Problem M093");
   await expect(solution(page)).toBeVisible();
-  await button(page, "Try again").press("Enter");
+  await restartProblem(page, "direct");
   await expect(question(page)).toBeFocused();
   await expect(page.getByRole("radio", { name: "No", exact: true })).not.toBeChecked();
   await button(page, "Back to the list").press("Enter");
@@ -291,7 +292,7 @@ test("W15 explains the tiling proof in M033 even when the hint was never opened"
   await result(page, "correct");
   const explanation = solution(page).locator("..").locator("p");
   for (const row of ["ABCAB", "BCABC", "CABCA"]) await expect(explanation).toContainText(row);
-  await button(page, "Try again").press("Enter");
+  await restartProblem(page, "direct");
   await expect(page.locator("#library-hint")).toHaveCount(0);
   await button(page, "Show solution").press("Enter");
   await result(page, "revealed");
