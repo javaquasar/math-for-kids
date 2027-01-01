@@ -5,6 +5,7 @@ import { readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { studySnapshot } from "./workbook-study";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const source = readLibrary("content");
 const locales = ["en", "uk", "ru"] as const;
@@ -24,7 +25,7 @@ const reflection = (page: Page) => worked(page, "reflection");
 const currentCase = (page: Page) => page.locator(".library-case");
 const solution = (page: Page) => lib(page, "solution-heading");
 const revealed = (page: Page) => workPanel(page).locator("[data-worked-explanation]");
-const button = (page: Page, locale: Locale, label: "hint" | "reveal" | "retry" | "check" | "backToList") =>
+const button = (page: Page, locale: Locale, label: "hint" | "reveal" | "check" | "backToList") =>
   page.getByRole("button", { name: libraryWords(locale)[label], exact: true });
 const activate = (loc: Locator, touch = false) => touch ? loc.tap() : loc.press("Enter");
 const protectedTerm = { en: /\bremainders?\b/iu, uk: /остач/iu, ru: /остат(?:ок|к)/iu };
@@ -384,7 +385,7 @@ for (const locale of locales) {
       await expect(method(page, "toggle")).toBeFocused();
       await expect(methodPanel(page)).toHaveCount(0);
 
-      await activate(button(page, locale, "retry"));
+      await restartProblem(page, id === "M075" ? "direct" : "confirm");
       await expect(lib(page, "question")).toBeFocused();
       await expect(worked(page, "toggle")).toHaveAttribute("aria-expanded", "false");
       await singleModel(page, id, false);

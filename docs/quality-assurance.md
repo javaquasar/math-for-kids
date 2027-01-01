@@ -64,7 +64,12 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA56 | [Compare chance and frequency](#checking-chance-and-frequency) | A simulated frequency can differ from an exact probability. | Enumerated outcomes and reproducible trials. |
 | QA57 | [Explain a conclusion](#checking-stepwise-arguments) in M075, M022 and M118. | The check applies to the submitted choice or number. The learner judges the reasoning. | Valid alternative arguments, missing steps and disclosure order. |
 | QA58 | [Change one condition in M068](#checking-tile-guarantees) | Each temporary example explains why its guarantee is the smallest possible. | Independent solutions, edition checks, stale explanations and draft isolation. |
-| QA59 | [Audit problem practice](#checking-library-extensions) | Observed behaviour and outstanding questions remain distinguishable. | Revision, inventory, prioritized findings and reproducible checks. |
+| QA59 | [Audit problem practice](#checking-library-extensions) | Observed behaviour and outstanding questions remain distinguishable. | [W60 evidence](library-teaching-usability-audit.md), revision, inventory, prioritized findings and reproducible checks. |
+| QA60 | [Correct an answer or start over](#checking-a-problem-restart) | Editing and cancellation keep separate work. Deliberate restart clears just this problem. | Both restart locations, all work types, focus, recovery and stored drafts. |
+| QA61 | [Find a work area](#checking-work-area-discovery) | The six existing Activity results remain stable. | Exact queries, real misses, saved filters and return focus. |
+| QA62 | [Correct a strategy](#checking-focus-after-a-strategy-error) | Focus reaches the field identified on check. | Both games, incomplete and complete plans, feedback and keyboard routes. |
+| QA63 | [Explain temporary answers](#checking-the-example-notice) | The notice agrees with when both answers disappear. | Eight examples, two restart scopes and each visit boundary. |
+| QA64 | [Review two possible clues](#checking-the-weighing-hint-and-subject-label) | The weighing hint and subject label allow the learner to reason. | Independent reasoning, subject membership and editorial decisions by language. |
 
 ## Recall across activities
 
@@ -935,7 +940,7 @@ Run [W16](implementation-roadmap.md#interactive-library-practice) against the op
 
 | Case or state | Expected result |
 | --- | --- |
-| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21 and [M107](#checking-library-visuals) from W47. Combine other filters, clear an empty search and return from a problem. The other 117 cases keep their existing controls. |
+| Discovery | **Boards and visual models** shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21 and [M107](#checking-library-visuals) from W47. Combine other filters, clear an empty search and return from a problem. The other 117 cases keep their existing controls. |
 | M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
 | M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
 | M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
@@ -989,7 +994,7 @@ For [W21](interactive-models.md#snapshots-and-support), check all three editions
 
 | Check | Expected result |
 | --- | --- |
-| Discovery | Six interactive problems, two in Geometry (M102 and M113). M104 belongs to Patterns and M107 to Counting. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
+| Discovery | Six problems under **Boards and visual models**, two in Geometry (M102 and M113). M104 belongs to Patterns and M107 to Counting. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
 | M104 | Start with lit positions 1, 3, 4 and 5 in reading order. At every step each of the six lamps changes state. Compare the previous and current images through frame 7. Check both ends, step back and reset. Verify that neither the visible nor spoken output gives a running total. |
 | M113 · Support | Try A on the top row, across a fixed cell and beyond the edge. Each rejection explains the failed condition without altering the tray. After A starts at bottom 1, all four upper starts for B are legal. Starting at 2 or 3 leaves no continuous space for C. Reject a collision, then undo B in one action. |
 | M113 · Alternatives | Complete the top row with B at 1 and C at 3. Undo, then build it with B at 4 and C at 1. Accept both arrangements and leave the minimum for the learner. |
@@ -1030,7 +1035,7 @@ Run [W24](problem-practice.md#first-steps) in English, Ukrainian and Russian. Ke
 | Area | Expected result |
 | --- | --- |
 | Publication | Compare M001–M120 with the W23 release. Require M121–M123 and their three drawings and alternatives. Check exactly 123 IDs and 37 drawing owners, reject M124 and misplaced art, and repeat the optional build without a library. |
-| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. Interactive returns [six cases](#checking-library-visuals) when no additional filters are active. The unfiltered last page is page 16. |
+| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. **Boards and visual models** returns [six cases](#checking-library-visuals) when no additional filters are active. The unfiltered last page is page 16. |
 | M121 | Try every departure order. Only 3, 1, 2 meets both clues. Check that the input asks for the first robot's label. The drawing shows a roster. M046 asks for a count under a partial order. |
 | M122 | Pair each of the two letters with each of the three shapes exactly once. Check all six outcomes independently. The picture shows choices, keeping the complete list for the learner. M094 adds restrictions on the first digit. |
 | M123 | Check both openings from two groups of two. Taking two allows the second player to finish immediately. Taking one lets the second player leave one on each tree and win on the next reply. Verify Yes, No and no selection separately. M024 changes both the initial position and the requested decision. |
@@ -1142,7 +1147,7 @@ For [W47](interactive-models.md#library-visual-aids) use the local packaged site
 
 | Check | Expected result |
 | --- | --- |
-| Catalogue | Six interactive cases. The picture filter keeps M071, M079, M102, M104 and M113. The intersection with no picture contains M107 alone. Retain the 123 IDs and 37 required original figures. |
+| Catalogue | **Boards and visual models** returns six cases. The picture filter keeps M071, M079, M102, M104 and M113. The intersection with no picture contains M107 alone. Retain the 123 IDs and 37 required original figures. |
 | Legends | Compare M065 with the six shelves and M067 with the three divisions. Match the visible caption to the accessible description once. Preserve symbols, unknowns, construction controls and protected words on the universal-claim trail. |
 | M104 | Inspect the original and the six transitions under [QA20](#snapshot-and-tray-checks). Enter an intentionally different count, zero and blank. Correct an earlier entry. Retain the others through navigation. Leave all seven counts ungraded and unsummed, including after reload and a language switch. |
 | M107 | Independently enumerate a = 0…2, b = 0…3 and c = 0…2. Compare each endpoint with 4a + 2b + c. Only (1, 2, 2), (1, 3, 0), (2, 0, 2) and (2, 1, 0) reach 10. Compare the text sequence with the drawn path. Distinguish a stop at 10 followed by a jump to 11 from a final landing at 10. Check the starting point 0, maximum 16, an overshoot, coincident markers, undo, reset and equivalent edit orders. |
@@ -1321,6 +1326,49 @@ For [W59](library-development-plan.md#w59), start with [M068 and its two example
 Use the [stage criteria](library-development-plan.md) with QA51–QA59 in the [verification matrix](#verification-matrix). For each implemented activity, start with a valid solution and an independently derived alternative where one exists. Introduce one invalid step, recover, reopen the draft and compare all three editions. Test the same mathematical decision with keyboard and touch. Inspect what is visible and spoken before help, after a hint and after disclosure. Check existing records before and after the activity. A successful construction, a selected explanation and an independent argument are different evidence.
 
 At [W60](library-development-plan.md#w60), report which stages and versions were actually available. Reproduce the most consequential failure in each area. Record evidence gaps explicitly, including any missing learner observations, physical devices or assistive technology checks.
+
+### QA59 audit record
+
+The [W60 audit](library-teaching-usability-audit.md) uses the [W59 publication](deployment.md#w59-publication-record) at `c95ac1526782362480c5e994edf9096ab10e3a56`. Follow its [stage checks](library-teaching-usability-audit.md#stage-checks) and [journeys](library-teaching-usability-audit.md#learner-journeys) with a synthetic profile. Compare the same ordinary answer after an edit, a trial reset and a whole-problem retry. Check the original draft and visit-only work separately on return. Record the revision, language, route, input method, viewport, disclosure state, expected and actual result for each failure and retest.
+
+Use the [priorities and retests](library-teaching-usability-audit.md#priorities-and-retests) to reproduce a specific concern. Distinguish a rejected strategy and an intentional reset from a failed save. Keep [two-visit evidence](library-teaching-usability-audit.md#questions-for-two-visits), device sessions and human editorial review open until observed.
+
+## Checking the audit follow-up
+
+Use [W61–W65](library-development-plan.md#follow-up-to-the-w60-audit) and the [W60 baseline](library-teaching-usability-audit.md#priorities-and-retests). For W61, apply the [restart rules](problem-practice.md#correcting-an-answer-or-starting-over) wherever a check calls for retrying the whole problem. Record the revision, problem, language, route, starting work, expected and actual states, focus, failure and retest. Use synthetic profiles. Compare Ukrainian, Russian and English, keyboard and touch, wide and 320 CSS px views with text enlarged to 200%. Check visible focus, 44 × 44 CSS px targets, wrapping, accessible names and descriptions. Keep physical device, screen reader and learner observations separate from browser automation.
+
+### Checking a problem restart
+
+For [W61](library-development-plan.md#w61), test each row of [work at risk](library-development-plan.md#work-at-risk) independently against a fresh draft and the same tool opened with no work. Include previous saves without the optional field and rejected malformed states where a reader already validates them. Exercise these paths in the browser.
+
+1. **Correct.** Recreate [the two failed checks](library-teaching-usability-audit.md#correcting-a-number-without-starting-over). Use six paths, a checked minimum, a note, a hint and 4 in M022. In M118 use a 30% prediction, two controlled trials with one win, two listed pairs, an incomplete result, a hint and 41. Choose **Edit my answer**. Verify focus, the original value and unchanged feedback, help and work before typing. Replace the values with 3 and 40 and check again. Compare direct editing. On M075 check No and focus that selected radio without changing it. Moving focus alone must never submit or save.
+2. **Keep.** From each miss and again after a correct check or an explicit reveal, request a restart. Include a closed work area. Inspect what the dialog names and describes. Test Tab and Shift+Tab, Enter on the initially focused **Keep my work**, Escape and touch cancellation. Return to the initiating button with the same answer, hint or solution, work, Undo and saved data. Check that dismissal cannot activate an underlying control. Preserve the existing saved-layout description at both entry points.
+3. **Restart.** Confirm from both locations. Verify one reset and focus on the answer after a miss or on the question heading after a solution. Wait for save, reload and reopen the same problem. Expect a blank answer, no open help or solution and fresh tools with no prior notes, trials, layouts or recoverable history. Check another problem, filters, saved choices, mixed sets and assessed records for unrelated changes.
+4. **Try the boundaries.** Open, close or check an unused area. Ordinary input and help alone still allow a direct restart. Repeat with only a note in another language in M022, an unfinished M118 prediction, a stored zero, one tile of a pair and an empty tool with prior work still available through Undo. Each must prompt. **Reset drawing** still keeps notes. Resetting the working board still keeps saved layouts. A whole-problem restart must protect those remnants too.
+5. **Compare temporary answers.** Enter different values in the M068 examples. Retry one, switch to the blank one and close the panel. The hidden answer alone requires confirmation. Cancel and reopen to verify both states. Confirm a parent restart and return to the solution to verify both are fresh. A completely empty pair must allow immediate restart. Keep all temporary entries and the dialog out of storage.
+6. **Check isolation.** Revisit the same draft through another available route. Verify that a stale confirmation cannot reset a different problem. Repeat [QA34](#competing-drafts) with a rejected numeric edit. Editing, cancelling and restarting must never silently accept or discard the pending replacement. Exercise the [word safeguards](#recall-across-activities) separately. Restart consent must never count as permission to disclose a word. Compare the stored draft and the 15 assessed skill histories before and after each branch.
+
+### Checking work area discovery
+
+Use the [W62 catalogue rules](problem-practice.md#finding-a-work-area) in all three languages. Repeat the [W51 checks](#checking-library-topic-filters), including an older saved `interactive` filter, a language switch, reload and return to the focused result. Compare the selected label, accessible option and badges on the [six problems](library-development-plan.md#w62). Check that long labels fit in narrow columns even on a wide screen.
+
+1. With **Boards and visual models** selected, search for M013 under the games subject and M118 under probability. In both cases also try Games as Topic, level 3 and an illustration. Check the status message and activate **Search all activities**. Expect **Any activity**, the same query and other filters, and focus on the first result without opening it. Repeat with just the games subject and the board filter, leaving the query blank. Expect several results starting at M013. Changing the selector directly keeps focus there.
+2. Repeat with a conflicting topic, an unknown ID or **First steps**. Expect no shortcut. Check the separate **Clear filters** action and its return to search.
+3. Start with only the board filter active. Compare the English queries `M078 sorter`, `M078 remainder` and `M078 eight slots`. Only the first matches both the original and the neutral preview. Only that query should offer the shortcut. Repeat with equivalent words in the other editions. An exact M078 search can offer it. Inspect the status, controls and restored preview for [protected words](#recall-across-activities). Keep the C06 draft, help history and assessed records unchanged.
+
+### Checking focus after a strategy error
+
+For [W63](library-development-plan.md#w63), activate **Check strategy** on a blank plan with the keyboard. In both games focus should reach the opening immediately. Omit a reply, then submit an illegal reply. Match the focused field, invalid state and associated message. Keep the line of play and the other choices. Compare a legal losing strategy with a winning one under [both last-move rules](#checking-games-and-graphs). Check the counterexample, edit, undo and reload without triggering an unsolicited focus change. Verify the spoken result separately on a device.
+
+### Checking the example notice
+
+For [W64](library-development-plan.md#w64), find the notice before typing on M045, M068, M081 and M090. Check its reading order and association with the example choice. Use both answers on each parent. Switch, close and reopen, retry one and cancel a parent restart. Recreate both entries before testing each boundary separately. Leave and return, reload, switch language and finally confirm a parent restart. The first three preserve the saved parent solution. The last resets the parent too. All four clear both temporary entries. Verify the [original example rules](problem-practice.md#related-examples) and no new persistent data.
+
+### Checking the weighing hint and subject label
+
+For [W65](library-development-plan.md#w65), compare each wording with the [audit examples](library-teaching-usability-audit.md#priorities-and-retests) and record a reason to keep or change it in each edition. Distinguish left heavier, balance and right heavier for A against B. AB against CD cannot balance. Check text, pan positions and accessible descriptions against the [eight hidden cases](#checking-weighing-plans). Ask why one weighing cannot suffice before showing a planner that suggests the depth.
+
+Compare a privately prepared direct M075 start with the catalogue and strategy path. Inspect the label, preview and announcements before the learner answers. Keep M028, M068, M069, M075 and M078 under the same subject key. Verify neutral M078 previews and [C06 protections](#recall-across-activities). A Yes response alone provides no evidence of a proof.
 
 ## Checking library releases
 

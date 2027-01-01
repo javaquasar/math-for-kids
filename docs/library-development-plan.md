@@ -1,6 +1,6 @@
-# Problem library development plan for W51–W60
+# Problem library development plan for W51–W65
 
-Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). The [W59 examples](#w59) are implemented locally. W60 remains a separate proposal.
+Help a child find a mathematical idea, try it and explain why it works in a different problem. Start with the [W50 library](library-release-checks.md) at `41075b5`. The [roadmap](implementation-roadmap.md#library-exploration-and-reasoning) tracks delivery. [W51 reached Pages](deployment.md#w51-publication-record). The [subject index](../src/content/library-subjects.ts) and [filter](../src/content/find-library.ts) apply to the existing public cases. [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). [W59 reached Pages](deployment.md#w59-publication-record). The [W60 audit](library-teaching-usability-audit.md) covers the published work. The [follow-up plan](#follow-up-to-the-w60-audit) starts with W61. Learner observations remain open.
 
 ## W51
 
@@ -97,4 +97,69 @@ W58 extends [W29](problem-practice.md#worked-reasoning) and [W40](problem-practi
 
 **Teaching and usability audit.** Review the delivered W51–W59 journeys. Follow a child from choosing a subject through a first attempt, a clue, a revised argument and a return to a related problem. Use the [two-visit guide](library-session-review.md) for any observed sessions.
 
-**QA59** — Record where the learner could act unaided, what help exposed and what remains untested. Distinguish a software defect from a teaching question. Prioritize leaked answers, incorrect models and lost work. Give each finding a reproducible example, proposed repair and retest. Keep personal notes private and leave unobserved learning outcomes open.
+**[QA59](quality-assurance.md#checking-library-extensions)** — Record where the learner could act unaided, what help exposed and what remains untested. Distinguish a software defect from a teaching question. Prioritize leaked answers, incorrect models and lost work. Give each finding a reproducible example, proposed repair and retest. Keep personal notes private and leave unobserved learning outcomes open.
+
+The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) traces each stage to its publication and checks how the activities work together. Use [the priorities and retests](library-teaching-usability-audit.md#priorities-and-retests) to scope a possible repair. Keep [questions for two visits](library-teaching-usability-audit.md#questions-for-two-visits) separate from the software results. The audit itself changed no application behaviour.
+
+## Follow-up to the W60 audit
+
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61](problem-practice.md#correcting-an-answer-or-starting-over) is implemented locally. [W62](problem-practice.md#finding-a-work-area) is in local development. W63–W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+
+Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
+
+## W61
+
+**Correct an answer or start the problem over.** In [the W60 comparison](library-teaching-usability-audit.md#correcting-a-number-without-starting-over), editing 4 to 3 in M022 kept six paths and a note. **Try again** erased both. The same choice in M118 erased a prediction, two trials and a partial list. A learner should be able to fix the number without wondering which work will survive.
+
+1. After an incorrect check, offer **Edit my answer** before the restart action. Focus the existing number field or the selected Yes or No choice, including No. Retain the answer, feedback, hint and separate work. Moving focus causes no edit, check, disclosure or save. Keep direct editing available.
+2. Use **Start this problem over** for the whole-problem action after a miss and inside a visible solution, whether earned or requested. If there is no separate work, keep a single activation. The ordinary answer, an open hint, reading a walkthrough, choosing a method or opening and checking an empty tool alone need no confirmation.
+3. When [separate work](#work-at-risk) exists, ask first. Give the dialog a visible, accessible name and description. Explain that starting over clears this problem's answer and help state. Name the work at risk in familiar terms, such as the drawing and notes in every language or the prediction, draws and pair list. Include temporary answers where applicable. Keep the existing saved-layout warning visible and associated with the restart button. Never quote a note, supply an answer or reveal protected words.
+4. Focus **Keep my work** first. Keep keyboard focus inside the dialog. That button, Escape and any other dismissal cancel without changing the draft, its history, recovery controls, disclosure state or visit-only work. Restore focus to the initiating button. Only an explicit restart in that dialog can confirm. Never apply a pending confirmation to a different problem or visit.
+5. On restart run the existing whole-problem retry once. Clear the current problem's answer, feedback, help and solution state, work areas, notes across languages, histories, saved layouts and both temporary examples. After a miss focus the answer field or first radio. From the solution focus the question heading. After a successful save, reopening must show the fresh draft. Preserve unrelated work and [recovery after a rejected save](quality-assurance.md#competing-drafts).
+
+### Work at risk
+
+Use the current problem's validated draft, including meaningful work recoverable through Undo, plus both temporary example entries. A closed panel can contain work. Default pieces, an empty check, selecting a blank square or choosing tray coordinates without trying a placement do not count. A saved object or an open flag alone is insufficient.
+
+| [Draft](../src/learning/library.ts) or visit state | Examples requiring confirmation even in isolation |
+| --- | --- |
+| Boards, M071, M079 and M102 | A mark, exclusion, pending move, changed position or saved layout. Compare with the actual starting board. |
+| Explorations, M104 and M113 | A later snapshot, any recorded tally including zero, a placed bar or the retained coordinates of a rejected placement. |
+| Jumps, M107 | A changed jump count or recoverable earlier counts. |
+| Constructions, M020, M054 and M067 | A nonempty list, expression or counterexample, including unfinished input. |
+| Arrangements, M003 and M038 | A single placed number or assigned digit, including zero. |
+| Products, M064 and M072 | A size being typed or edited, a changed choice of prime copies or a listed entry, including the empty product. |
+| Balance, M028 | A chosen comparison, even in an unfinished plan. |
+| Geometry, M100 and M109 | A cut, transformed piece, measurement entry or selected segment. |
+| Games, M013 and M119 | A played move, opening or reply, even if the opening is missing. |
+| Graph, M022 | A first endpoint, path or nonempty explanation in **any** edition, even on an empty drawing. |
+| Probability, M118 | Prediction text, a saved prediction including 0%, a trial, one tile of a pair or a listed pair. |
+| [Temporary examples](../src/library-variants.tsx), M045, M068, M081 and M090 | An entry in either example, including incomplete input or an answered example hidden by switching or closing. Keep these attempts in memory only. |
+
+Use the [case view](../src/library-case.tsx) for the two entry points and focus. Keep the decision about saved work with the learning rules. The example panel need only report whether either answer is at risk. Preserve the behaviour of each tool's own reset, clear and undo controls and the retry for a single example. Leave save recovery, word consent and solution gates independent.
+
+**[QA60](quality-assurance.md#checking-a-problem-restart)** — Verify correction, cancellation and confirmed restart as distinct outcomes. Check all rows above against their empty states. Repeat with saved, hidden and temporary work, after a miss and from a solution. Only a deliberate restart may discard separate work.
+
+## W62
+
+**Find games and experiments through the catalogue.** In the [W60 audit](library-teaching-usability-audit.md#priorities-and-retests), **Interactive** hid M013 even with the right subject and ID. Label the option and badges **Boards and visual models**. Keep the [saved value](data-model.md#problem-library-drafts) and the same six IDs, M071, M079, M102, M104, M107 and M113. Offer [a change to Activity alone](problem-practice.md#finding-a-work-area) beside an empty list when a match can be shown without confirming a hidden word.
+
+**[QA61](quality-assurance.md#checking-work-area-discovery)** — Recover M013 and M118 by changing only Activity. Keep a genuine miss accurate. Verify all six results, a saved filter, a language switch and focus on return under the [W51 rules](#catalogue-behaviour).
+
+## W63
+
+**Return to the missing move.** In both [W56 games](#w56) a blank strategy takes five presses of Shift+Tab to reach the opening after a check. On an explicit check, focus the first missing or illegal choice identified by the feedback and associate its explanation with the field. Keep the played line and other choices. A complete legal strategy that loses should still lead to a counterexample.
+
+**[QA62](quality-assurance.md#checking-focus-after-a-strategy-error)** — In M013 and M119 check a blank opening, one missing reply, an illegal reply and complete losing and winning plans. Check focus and feedback together. A restored draft must never move focus as if a new check had been requested.
+
+## W64
+
+**Explain when examples start fresh.** In [the example panel](problem-practice.md#related-examples), closing and reopening preserves both answers. Reloading restores the parent solution with both examples empty. Before entry, explain near **Choose an example** that switching or closing keeps the answers here. Leaving the problem, reloading, changing language or starting the whole problem over clears both.
+
+**[QA63](quality-assurance.md#checking-the-example-notice)** — Check the notice and each return boundary on all four parents. A single-example retry clears only that example. Reuse the [W61](#w61) decision for a parent restart. Cancelling keeps both answers. Keep all eight examples temporary.
+
+## W65
+
+**Review two possible clues.** The English M028 hint refers to “either outcome”. Balance and tilt are two cases, but either side can be heavier. The subject **When matches are certain** may suggest Yes in M075. Review both with editors across the three editions before adopting wording. Compare “For each possible reading, find a tile that must have the standard weight” and **Can you guarantee a match?** with the existing text. Record the decision on each separately.
+
+**[QA64](quality-assurance.md#checking-the-weighing-hint-and-subject-label)** — Explain the three readings for A against B and the two for AB against CD. Compare direct and supported starts on M075. Recheck all five subject assignments, the [W62](#w62) filter behaviour, neutral previews and protected words. Keep any inference about independent reasoning open for observation.

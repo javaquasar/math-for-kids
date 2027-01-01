@@ -3,6 +3,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { libraryEdition, readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const source = readLibrary("content");
 const heading = (page: Page) => page.locator("#library-question");
@@ -97,7 +98,7 @@ test("W46 M104 restores an open pairing hint and checked feedback in the selecte
   await button(page, libraryWords("ru").reveal).press("Enter");
   await expect(status(page)).toHaveAttribute("data-result", "revealed");
   await expect(solution(page)).toBeFocused();
-  await button(page, libraryWords("ru").retry).press("Enter");
+  await restartProblem(page, "direct");
   await expect(heading(page)).toBeFocused();
   await expect(answer(page)).toHaveValue("");
   await expect(hint(page)).toHaveCount(0);

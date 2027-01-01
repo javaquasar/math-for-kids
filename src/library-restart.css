@@ -1,0 +1,62 @@
+.library-restart-content { display: contents; }
+
+.library-restart-content > .library-restart-actions { margin-block-start: .65rem; }
+.library-restart-content .library-retry { margin: 0; }
+
+.library-restart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.library-restart-dialog :is(h2, p, li),
+.library-restart-actions .wb-button {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.library-restart-dialog .wb-dialog-description {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.library-restart-dialog .wb-dialog-description:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+.library-restart-dialog .wb-dialog-description p { margin: 0; }
+
+.library-restart-dialog .wb-dialog-description ul {
+  margin-block: 0 .4rem;
+  padding-inline-start: 1.15em;
+}
+
+.library-restart-actions .wb-button {
+  max-inline-size: 100%;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  white-space: normal;
+  text-align: start;
+}
+
+@media (max-width: 24rem) {
+  .library-restart-dialog {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: .45rem;
+    padding: 12px;
+  }
+
+  .library-restart-dialog .wb-dialog-description {
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 24rem) and (max-height: 36rem) {
+  .library-restart-dialog .wb-dialog-description { line-height: 1.375; }
+  .library-restart-dialog .library-restart-actions .wb-button { padding-block: .25rem; }
+}

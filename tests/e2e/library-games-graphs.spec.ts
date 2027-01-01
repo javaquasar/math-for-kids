@@ -3,6 +3,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, sizes, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const source = readLibrary("content");
 const locales = ["en", "uk", "ru"] as const;
@@ -23,7 +24,7 @@ const solution = (page: Page) => page.locator("#library-solution-heading");
 const marker = (page: Page, letter: string) => graph(page, "marker-" + letter);
 const activation = (locator: Locator, input: Input) =>
   input === "touch" ? locator.tap() : locator.press("Enter");
-const inLibrary = (page: Page, locale: Locale, label: "hint" | "reveal" | "retry") =>
+const inLibrary = (page: Page, locale: Locale, label: "hint" | "reveal") =>
   page.getByRole("button", { name: libraryWords(locale)[label], exact: true });
 
 function record(id: CaseId) {
@@ -424,7 +425,7 @@ for (const locale of locales) {
     const worked = solution(page).locator("..");
     await expect(worked).toContainText(proof[locale]);
     await expect(worked).toContainText(record("M022")[locale][2]);
-    await inLibrary(page, locale, "retry").press("Enter");
+    await restartProblem(page, "confirm");
     await openPanel(graph(page, "toggle"));
     await assertGraph(page, []);
     await expect(graph(page, "explanation")).toHaveValue("");
@@ -465,7 +466,7 @@ test("W56 preserves case game drafts and graph numerics with edition-specific ex
   await game(page, "take-1").press("Enter");
   await inLibrary(page, "en", "reveal").press("Enter");
   await expect(solution(page)).toBeFocused();
-  await inLibrary(page, "en", "retry").press("Enter");
+  await restartProblem(page, "confirm");
   await openPanel(game(page, "toggle"));
   await turn(page, 18, "learner");
   await page.locator("#library-related-back").press("Enter");
@@ -614,4 +615,3 @@ test.describe("W56 emulated touch and text enlargement", () => {
     });
   }
 });
-

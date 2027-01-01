@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page, type TestInfo } from "@playwrigh
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const node = (page: Page, suffix: string) => page.locator("#library-balance-" + suffix);
 const search = (page: Page) => page.locator("#library-search");
@@ -340,7 +341,7 @@ test("W54 retains a checked plan through collapse, reload and language selection
   await page.getByRole("button", { name: words.check, exact: true }).press("Enter");
   await expect(page.locator("#library-feedback")).toHaveAttribute("data-result", "correct");
   await expect(page.locator("#library-solution-heading")).toBeVisible();
-  await page.getByRole("button", { name: words.retry, exact: true }).press("Enter");
+  await restartProblem(page, "confirm");
   await verifyNoPaperResult(page);
   await expect(page.locator("#library-hint")).toHaveCount(0);
   await openPanel(page);

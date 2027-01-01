@@ -124,7 +124,7 @@
 }
 
 .library-search { grid-column: 1 / -1; }
-.library-subject { container-type: inline-size; }
+.library-activity, .library-subject { container-type: inline-size; }
 .problem-library .wb-field { min-inline-size: 0; font-weight: 750; }
 .problem-library .wb-input {
   min-inline-size: 0;
@@ -135,6 +135,11 @@
 
 .library-clear { justify-self: start; }
 .library-count { color: var(--library-forest); margin-block: .85rem .55rem; }
+#library-activity-discovery {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.library-empty-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .library-results { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 
 .library-result {

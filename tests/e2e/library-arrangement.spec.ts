@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page, type TestInfo } from "@playwrigh
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const id = (page: Page, suffix: string) => page.locator("#library-arrangement-" + suffix);
 const search = (page: Page) => page.locator("#library-search");
@@ -299,7 +300,7 @@ test("W52 ordinary retry clears a Russian square trial and leaves the sibling le
   await page.getByRole("button", { name: words.check, exact: true }).press("Enter");
   await expect(page.locator("#library-feedback")).toHaveAttribute("data-result", "correct");
   await expect(page.locator("#library-solution-heading")).toBeVisible();
-  await page.getByRole("button", { name: words.retry, exact: true }).press("Enter");
+  await restartProblem(page, "confirm");
   await verifyNoPaperResult(page);
   await openPanel(page, "square");
   for (let index = 0; index < 9; index++) await expect(cell(page, index)).toHaveAttribute("data-value", "");

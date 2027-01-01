@@ -4,6 +4,7 @@ import { libraryExplorationWords } from "../../src/content/library-exploration-c
 import { libraryEdition, readLibrary } from "../../src/content/library-publication";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const source = readLibrary("content");
 const mark = (page: Page) => page.locator("#library-snapshot-mark");
@@ -90,7 +91,7 @@ test("M104 keeps a manual tally separate from the checked answer and original", 
 
   await mark(page).selectOption("1");
   await exactButton(page, libraryWords("uk").reveal).press("Enter");
-  await exactButton(page, libraryWords("uk").retry).press("Enter");
+  await restartProblem(page, "confirm");
   await expect(mark(page)).toHaveValue("");
   await expect(answer(page)).toHaveValue("");
   expect(await noteValues(page)).toEqual(["", "", "", "", "", "", ""]);

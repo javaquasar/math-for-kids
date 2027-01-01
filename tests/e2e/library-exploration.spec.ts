@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const caseView = (page: Page) => page.locator(".library-case");
 const question = (page: Page) => page.locator("#library-question");
@@ -180,7 +181,7 @@ test("W21 reports illegal tray moves and accepts either completed arrangement", 
   await tryPosition(page, 2, 1);
   await button(page, libraryWords("ru").reveal).press("Enter");
   await expect(solution(page)).toBeFocused();
-  await button(page, libraryWords("ru").retry).press("Enter");
+  await restartProblem(page, "confirm");
   await expect(question(page)).toBeFocused();
   await expect(nextBar(page)).toHaveAttribute("data-next-bar", "A");
   await expect(row(page)).toHaveValue("");

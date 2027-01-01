@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { useSaved } from "./learner";
+import { useLocation } from "react-router";
+import { useProgress, useSaved } from "./learner";
 import { blankLibraryDraft, editLibraryDraft, libraryIntegerEntry, libraryMistakeFeedback, libraryResult, openLibraryHint,
   type LibraryDraft } from "./learning/library";
 import { blankLibraryModel, editLibraryModel } from "./learning/library-model";
@@ -44,8 +45,20 @@ import { LibraryVariants } from "./library-variants";
 import { LibraryFirstSteps } from "./library-first-steps";
 import { libraryDraftKey } from "./learning/library-answer-edits";
 import { useLibraryAnswerRecovery } from "./library-answer-recovery";
+import { libraryWorkAtRisk, type LibraryWorkAtRisk } from "./learning/library-restart";
+import { libraryRestartWords } from "./content/library-restart-copy";
+import { LibraryRestartDialog } from "./library-restart-dialog";
 import { libraryRecallWords } from "./content/library-recall-words";
 import { ReferenceGuideWords, useWordConfirmation } from "./reference";
+
+type RestartFocus = "answer" | "question";
+type RestartSave = {
+  visit: string;
+  draft: LibraryDraft;
+  focus: RestartFocus;
+  opener: HTMLButtonElement;
+};
+type RestartRequest = RestartSave & { exampleAnswers: boolean; work: LibraryWorkAtRisk[] };
 
 function LibraryHints({ item, copy, draft, toggle }: {
   item: LibraryProblem; copy: LibraryCopy; draft: LibraryDraft; toggle: (level: LibraryHintLevel) => void;
@@ -73,7 +86,13 @@ function LibraryHints({ item, copy, draft, toggle }: {
 export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote }: {
   item: LibraryProblem; copy: LibraryCopy; locale: Locale; leave: () => void; contextId?: string; practiceNote?: string;
 }) {
-  const [draft, save] = useSaved(libraryDraftKey(item.id), blankLibraryDraft);
+  const [savedDraft, save] = useSaved(libraryDraftKey(item.id), blankLibraryDraft);
+  const { status } = useProgress();
+  const [restartSave, setRestartSave] = useState<RestartSave>();
+  const visit = [useLocation().key, item.id, locale, contextId].join("/");
+  const waitingForRestart = restartSave?.visit === visit && (status === "saving" || status === "draftFailed");
+  // Keep the working view mounted while the blank draft is only an optimistic write.
+  const draft = waitingForRestart ? restartSave.draft : savedDraft;
   const model = modelForLibraryProblem(item);
   const exploration = explorationForLibraryProblem(item);
   const construction = constructionForLibraryProblem(item.id);
@@ -95,6 +114,14 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const [hintApproved, setHintApproved] = useState(false);
   const [solutionApproved, setSolutionApproved] = useState(false);
   const [solutionHidden, setSolutionHidden] = useState(false);
+  const [exampleAnswers, setExampleAnswers] = useState(false);
+  const [restartRequest, setRestartRequest] = useState<RestartRequest>();
+  const restartCopy = libraryRestartWords(locale);
+  const activeVisit = useRef<string | null>(null);
+  const modalFocus = useRef<{ visit: string; opener: HTMLButtonElement } | null>(null);
+  const restartFocus = useRef<RestartFocus | null>(null);
+  const activeRestart = restartRequest?.visit === visit && restartRequest.draft === draft &&
+    restartRequest.exampleAnswers === exampleAnswers ? restartRequest : undefined;
   const { confirm, dialog } = useWordConfirmation();
   const questionWords = [...new Set([
     ...libraryRecallWords(item.id, locale, "question"),
@@ -116,9 +143,43 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
     : result && result !== "revealed" ? copy[result] : "");
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const answerField = useRef<HTMLInputElement>(null);
+  const noAnswer = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
   const requested = useRef(false);
   const { stage, recovery } = useLibraryAnswerRecovery(item, locale, answerField, questionHeading);
+
+  useLayoutEffect(() => {
+    activeVisit.current = visit;
+    return () => { activeVisit.current = null; };
+  }, [visit]);
+
+  useLayoutEffect(() => {
+    if (restartRequest && !activeRestart) setRestartRequest(undefined);
+  }, [restartRequest, activeRestart]);
+
+  useLayoutEffect(() => {
+    if (!restartSave || waitingForRestart) return;
+    setRestartSave(undefined);
+    if (restartSave.visit !== visit) return;
+    if (status !== "ready" || savedDraft !== blankLibraryDraft) {
+      if (restartSave.opener.isConnected) restartSave.opener.focus();
+      return;
+    }
+    restartFocus.current = restartSave.focus;
+    setInput("");
+    setWorkedShown(0);
+    setHintApproved(false);
+    setSolutionApproved(false);
+    setSolutionHidden(false);
+    setAttempt(value => value + 1);
+  }, [restartSave, waitingForRestart, visit, status, savedDraft]);
+
+  useLayoutEffect(() => {
+    const target = restartFocus.current;
+    if (!target) return;
+    restartFocus.current = null;
+    (target === "answer" ? answerField.current : questionHeading.current)?.focus();
+  }, [attempt]);
 
   useLayoutEffect(() => {
     if (requested.current && done) solution.current?.focus();
@@ -148,14 +209,41 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
     });
   }
 
-  function retry() {
-    setInput("");
-    setWorkedShown(0);
-    setHintApproved(false);
-    setSolutionApproved(false);
-    setSolutionHidden(false);
-    setAttempt(value => value + 1);
-    act({ kind: "retry" });
+  function retry(request: RestartSave) {
+    let accepted = false;
+    // The coordinator evaluates this edit against its current view before queuing a write.
+    save(old => {
+      if (old !== request.draft) return old;
+      const reset = editLibraryDraft(item.answer, old, { kind: "retry" });
+      accepted = reset !== old;
+      return reset;
+    });
+    if (accepted) setRestartSave(request);
+  }
+
+  function requestRestart(focus: RestartFocus, opener: HTMLButtonElement) {
+    if (waitingForRestart) return;
+    const request = { visit, draft, focus, opener };
+    const work = libraryWorkAtRisk(item, draft, exampleAnswers);
+    if (!work.length) {
+      retry(request);
+      return;
+    }
+    modalFocus.current = { visit, opener };
+    setRestartRequest({ ...request, exampleAnswers, work });
+  }
+
+  function confirmRestart() {
+    setRestartRequest(undefined);
+    if (!activeRestart || activeVisit.current !== activeRestart.visit || !activeRestart.opener.isConnected) return;
+    retry(activeRestart);
+  }
+
+  function returnRestartFocus() {
+    const target = modalFocus.current;
+    modalFocus.current = null;
+    if (!target || target.visit !== activeVisit.current) return;
+    if (target.opener.isConnected && !target.opener.closest("[inert]")) target.opener.focus();
   }
 
   const worked = item.workedReasoning;
@@ -163,6 +251,7 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
   const workedResolution = done && worked && workedShown === worked.steps.length ? worked.final.bridge : undefined;
 
   const exercise = <>
+    <div className="library-restart-content" inert={waitingForRestart}>
     <p className="library-problem-text">{item.question}</p>
     {model && <LibraryModelBoard model={model} draft={draft.model ?? blankLibraryModel(model)} copy={modelCopy}
       edit={action => save(old => ({ ...old, model: editLibraryModel(model, old.model, action) }))} />}
@@ -185,7 +274,8 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
         <div className="library-options">
           {[true, false].map(value =>
             <label key={String(value)} className="library-option">
-              <input ref={value ? answerField : undefined} type="radio" name="library-answer"
+              <input id={value ? "library-answer-yes" : "library-answer-no"} ref={value ? answerField : noAnswer}
+                type="radio" name="library-answer"
                 checked={draft.value === value} onChange={() => act({ kind: "enter", value })} />
               {value ? copy.yes : copy.no}
             </label>)}
@@ -280,21 +370,25 @@ export function LibraryCase({ item, copy, locale, leave, contextId, practiceNote
       {practiceNote && <p id="library-mixed-solution-note">{practiceNote}</p>}
       {methodReview && <LibraryMethodReview steps={methodReview} locale={locale} />}
       {retryNote}
-      <Button variant="secondary" aria-describedby={retryNoteId} onClick={() => {
-        retry();
-        focusProblem();
-      }}>{copy.retry}</Button>
+      <Button id="library-restart" variant="secondary" aria-describedby={retryNoteId}
+        onClick={event => requestRestart("question", event.currentTarget)}>{restartCopy.restart}</Button>
       {item.variants && <LibraryVariants variants={item.variants} locale={locale} copy={copy}
-        focusSource={() => solution.current?.focus()} />}
+        focusSource={() => solution.current?.focus()} reportAnswers={setExampleAnswers} />}
     </section></ReferenceGuideWords>)}
     {!done && result === "incorrect" && <>
       {retryNote}
-      <Button variant="quiet" className="library-retry" aria-describedby={retryNoteId} onClick={() => {
-        retry();
-        answerField.current?.focus();
-      }}>{copy.retry}</Button>
+      <div className="library-restart-actions">
+        <Button id="library-edit-answer" variant="secondary" onClick={() => {
+          (choice && draft.value === false ? noAnswer.current : answerField.current)?.focus();
+        }}>{restartCopy.edit}</Button>
+        <Button id="library-restart" variant="quiet" className="library-retry" aria-describedby={retryNoteId}
+          onClick={event => requestRestart("answer", event.currentTarget)}>{restartCopy.restart}</Button>
+      </div>
     </>}
+    </div>
     {dialog}
+    <LibraryRestartDialog locale={locale} work={activeRestart?.work} dismiss={() => setRestartRequest(undefined)}
+      confirm={confirmRestart} returnFocus={returnRestartFocus} />
   </>;
 
   return <>

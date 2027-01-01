@@ -11,16 +11,18 @@ import "./library-variants.css";
 const emptyAttempt = { draft: blankLibraryDraft, input: "" };
 type VariantAction = { kind: "enter"; value: string } | { kind: "check" | "reveal" | "retry" };
 
-export function LibraryVariants({ variants, locale, copy, focusSource }: {
+export function LibraryVariants({ variants, locale, copy, focusSource, reportAnswers }: {
   variants: VariantPair;
   locale: Locale;
   copy: LibraryCopy;
   focusSource: () => void;
+  reportAnswers: (started: boolean) => void;
 }) {
   const words = libraryVariantWords(locale);
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<LibraryVariantNumber>(1);
   const [attempts, setAttempts] = useState({ 1: emptyAttempt, 2: emptyAttempt });
+  const hasAnswers = libraryVariantNumbers.some(number => attempts[number].input.trim().length > 0);
   const variant = variants[selected - 1];
   const attempt = attempts[selected];
   const result = libraryResult(variant.answer, attempt.draft);
@@ -31,6 +33,9 @@ export function LibraryVariants({ variants, locale, copy, focusSource }: {
   const answer = useRef<HTMLInputElement>(null);
   const solution = useRef<HTMLHeadingElement>(null);
   const requested = useRef<"heading" | "answer" | "result" | null>(null);
+
+  useLayoutEffect(() => { reportAnswers(hasAnswers); }, [hasAnswers, reportAnswers]);
+  useLayoutEffect(() => () => reportAnswers(false), [reportAnswers]);
 
   useLayoutEffect(() => {
     if (!open || !requested.current) return;

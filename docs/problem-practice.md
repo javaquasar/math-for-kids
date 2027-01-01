@@ -247,11 +247,27 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 
 [W51](library-development-plan.md#w51) adds a subject filter alongside the eight primary topics. For instance, in English leave Topic unrestricted and choose **What are the chances?** under Subject to find M118. Switch to **Counting and choices** to find the same problem alongside other counting questions. Choose one subject at a time. Other filters still apply, so a conflicting topic can leave the result empty. Clearing the filters restores the full catalogue. The child can also clear just the subject by choosing its unrestricted option. The catalogue never lists the same problem twice.
 
-- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, subject, level, illustration and activity filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
+- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, subject, level, illustration and activity filters. The list shows up to eight results at a time. If Activity hides a match, [change just that filter](#finding-a-work-area).
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
-- Retry starts the current problem again. Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+- [Correct an answer or start over](#correcting-an-answer-or-starting-over). Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### Finding a work area
+
+Choose **Boards and visual models** under Activity for [six problems](#working-on-a-picture). To find a game, select **Game moves and strategies** under Subject and enter M013. The board filter excludes this game. The message beside the empty list explains how **Any activity** can include games and experiments. Choose **Search all activities** to keep the query and all other filters. Focus moves to the first result on page one. Open the problem to try the game. **Clear filters** remains a separate choice that returns focus to search.
+
+[W62](library-development-plan.md#w62) offers this shortcut only when the board filter leaves the list empty and removing it gives a match. Keep the [ordinary search](../src/content/find-library.ts) unchanged. For a text query, at least one of those same matches must also satisfy the query using its ID, localized topic and [safe preview](../src/content/library-recall-words.ts). This prevents the advice from confirming a word hidden in the question. Empty queries and exact numbers keep their usual matching rules.
+
+### Correcting an answer or starting over
+
+A learner can draw a valid network in M022, explain the count and still mistype the number. After an incorrect check, let the learner edit directly or choose **Edit my answer** to return to the number field or the selected Yes or No choice. Moving focus keeps the checked response and feedback. Changing the response clears the old feedback and leaves the drawing, explanation and hint in place.
+
+Offer **Start this problem over** after an incorrect check and in a visible solution. If there is [separate work to lose](library-development-plan.md#work-at-risk), first describe what will be cleared in the selected language. Include work behind closed panels, notes in other languages, work recoverable through Undo and answers in either [temporary example](#related-examples). An ordinary answer, a hint or an unused tool alone allows an immediate restart.
+
+In the confirmation dialog, focus **Keep my work** first. That choice or Escape returns to the restart button with everything intact. Confirming starts only this problem afresh. After a miss, return focus to the answer field or first choice. From a solution, return to the question heading. Resetting the drawing still keeps the notes. Retrying one example still keeps the other.
+
+Use the same [W61 rules](library-development-plan.md#w61) wherever the learner opens the problem. [QA60](quality-assurance.md#checking-a-problem-restart) checks both restart locations and the independent controls inside the work areas.
 
 ### Editorial skill map
 
@@ -342,7 +358,7 @@ Return to the first problem to compare your reasoning or go back to the filtered
 
 ### Working on a picture
 
-Use the interactive filter to find six activities. Five have an [original figure](interactive-models.md#problem-library-boards). Move tiles in M102, shade a mosaic in M071 or place lights in M079. In [M104 and M113](interactive-models.md#snapshots-and-support), compare consecutive snapshots or build a tray one bar at a time. In [M107](interactive-models.md#library-visual-aids) a learner can try a jump selection on a number line. The full problem fits in the question text, so this case also appears under interactive problems without a picture. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
+Choose [Boards and visual models](#finding-a-work-area) to find six activities. Five have an [original figure](interactive-models.md#problem-library-boards). Move tiles in M102, shade a mosaic in M071 or place lights in M079. In [M104 and M113](interactive-models.md#snapshots-and-support), compare consecutive snapshots or build a tray one bar at a time. In [M107](interactive-models.md#library-visual-aids) a learner can try a jump selection on a number line. The full question fits in text, so M107 also appears when the learner selects **Without an illustration**. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
 
 A valid board answers a smaller question. For M102 the trial shows how to reach a target. Ask why fewer moves would fail. For M071 and M079 each recorded board shows one possibility. Ask how to rule out any others. In M104, ask what happens to one lamp over two frames and let the learner record a separate count for each picture. In M107, ask how changing the number of short jumps moves the landing point. Reordering the same jumps leaves the selection unchanged. In M113, ask whether moving the second bar could leave a better space for the last one. Keep the final explanation available after a correct number or an explicit reveal.
 
@@ -398,7 +414,7 @@ Ask the learner to draw, explain aloud or work on paper. Reveal the explanation 
 | M081 · Seedlings | Use the same two seedlings outside each grouping. Ask which possible total first clears the lower bound. |
 | M090 · Repeated division | Look for a number in the product that can be divided by 5 twice. Let the learner count the divisions. |
 
-The other 120 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. Retry starts that problem again.
+The other 120 problems keep their single hint. Reading a clue preserves the answer field. Returning to the problem restores the selected support in the active language. [Starting the problem over](#correcting-an-answer-or-starting-over) closes the hint.
 
 **W19 · Reconsider a checked answer.** Use the [five feedback examples](library-audit.md#feedback-examples) to offer one action a learner can carry out. For M088, 8 describes the buttons already in the last tray. Ask how many spaces are still empty. A number alone cannot tell us how a child reasoned. Avoid claiming to know which mistake they made.
 
@@ -541,7 +557,7 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 ### Trying a square or a letter puzzle
 
-From **Practice** open **Problem library** and search for M003 or M038. A child can answer on paper, or open the optional work area below the ordinary answer. Both problems keep their original numbers and questions. The two work areas follow the [trial rules](#checking-your-work) and stay separate from the six activities found with the interactive filter.
+From **Practice** open **Problem library** and search for M003 or M038. A child can answer on paper, or open the optional work area below the ordinary answer. Both problems keep their original numbers and questions. The two work areas follow the [trial rules](#checking-your-work) and stay separate from the six activities under [Boards and visual models](#finding-a-work-area).
 
 **M003 · Magic square.** Choose a cell, then one of the nine even tiles from 2 through 18. The highlighted lines and their names show what the move affects. To use a tile somewhere else, select its current cell and remove the tile first. Check once before the grid is full, then try filling every space. With a complete set, compare the three rows, three columns and both long diagonals. A rotated or reflected solution works too. Ask which lines a corner changes and which lines the centre changes. A working square gives an example. A further explanation is needed to show why the centre must always have that value.
 

@@ -4,6 +4,7 @@ import type { LibraryEdition, LibraryProblem } from "../../src/content/library";
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const libraryPath = "practice/library/";
 const caseView = (page: Page) => page.locator(".library-case");
@@ -102,7 +103,7 @@ for (const locale of locales) {
       await expect(status(page)).toHaveAttribute("data-result", "revealed");
       await expect(solution(page)).toBeFocused();
       await expect(caseView(page)).toContainText(item.solution);
-      await button(page, copy.retry).press("Enter");
+      await restartProblem(page, "direct");
       await expect(question(page)).toBeFocused();
       await expectClosed(page, locale, clueTexts);
 

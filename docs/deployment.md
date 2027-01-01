@@ -157,6 +157,19 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W59 publication record
+
+[PR 81](https://github.com/javaquasar/math-for-kids/pull/81) published the [two M068 examples](library-admission.md#w59-tile-draws) on 1 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53159307821/job/164616002522) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/53160717775/job/164620432068) each passed 3,054 Vitest and 947 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `c95ac1526782362480c5e994edf9096ab10e3a56` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/53160717775/artifacts/18410661550) | 1,095 files. Client SHA-256 `11beef85d478bbe360d4ff1e4b8005fb8578654af9b856ec9769caf822b04f63` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/53160717775/job/164624620515) | Deployment completed at 15:56:43 UTC. The hosted browser check passed at 15:57:00 UTC. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 25 checks passed. The served revision matched before and after the visit. Each edition had 123 problems, 37 original drawings and eight temporary examples. |
+
+The browser visit covered the menu, catalogue and both M068 examples in Ukrainian, Russian and English at 1,440 and 320 CSS px. Retrying one example left the other intact. Both started fresh after reload. The saved parent and assessed records stayed unchanged. Both reference guides returned keyboard focus to their openers from Learn and from Terms and rules. The [W60 audit](library-teaching-usability-audit.md) uses this release as its baseline.
+
 ## W58 publication record
 
 [PR 80](https://github.com/javaquasar/math-for-kids/pull/80) published [stepwise arguments](problem-practice.md#building-an-argument) on 1 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53147898187/job/164580219633) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/53149388262/job/164584891101) each passed 3,035 Vitest and 940 Chromium tests.

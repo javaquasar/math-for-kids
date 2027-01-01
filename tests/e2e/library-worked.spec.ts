@@ -5,6 +5,7 @@ import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
 import { studySnapshot } from "./workbook-study";
+import { restartProblem } from "./library-restart-controls";
 
 const route = "practice/library/";
 const ids = ["M045", "M081", "M090"] as const;
@@ -117,7 +118,7 @@ for (const locale of ["en", "uk", "ru"] as const) {
       await expect(worked(page, "next")).toHaveCount(0);
       await expect(worked(page, "reveal")).toHaveCount(0);
       await expect(worked(page, "restart")).toHaveCount(0);
-      await wording(page, libraryWords(locale).retry).press("Enter");
+      await restartProblem(page, "direct");
       await expect(question(page)).toBeFocused();
       await assertClosed(page);
       await expect(answer(page)).toHaveValue("");
@@ -179,7 +180,7 @@ test("W29 closing and revisiting the question preserve visit-only steps and the 
   await assertClosed(page);
   await openWorked(page);
   expect(await getEvidence(page)).toEqual(evidence);
-  await wording(page, libraryWords("ru").retry).press("Enter");
+  await restartProblem(page, "direct");
   await assertClosed(page);
   await expect(answer(page)).toHaveValue("");
 });
@@ -192,7 +193,7 @@ test("W29 ordinary checking and direct Show solution still work without reading 
   await wording(page, copy.reveal).first().press("Enter");
   await expect(solution(page)).toBeFocused();
   await expect(ui(page, "feedback")).toHaveAttribute("data-result", "revealed");
-  await wording(page, copy.retry).press("Enter");
+  await restartProblem(page, "direct");
   await assertClosed(page);
   await answer(page).fill("170");
   await wording(page, copy.check).press("Enter");
@@ -208,7 +209,7 @@ for (const finishing of ["direct solution", "correct answer"] as const) {
     await wording(page, copy.reveal).press("Enter");
     await expect(solution(page)).toBeFocused();
     await expect(worked(page, "resolution")).toHaveCount(0);
-    await wording(page, copy.retry).press("Enter");
+    await restartProblem(page, "direct");
     await openWorked(page);
     await step(page, 1);
     await step(page, 2);

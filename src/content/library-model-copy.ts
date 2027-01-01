@@ -3,7 +3,9 @@ import type { Locale } from "./publication";
 const en = {
   activity: "Activity",
   anyActivity: "Any activity",
-  interactive: "Interactive",
+  interactive: "Boards and visual models",
+  activityDiscovery: "No boards or visual models match. Choose Any activity to look for games and experiments too.",
+  showAllActivities: "Search all activities",
   foundation: "First steps",
   heading: "Try the board",
   original: "Original illustration",
@@ -46,7 +48,9 @@ const en = {
 const uk: typeof en = {
   activity: "Робота із задачею",
   anyActivity: "Будь-яка",
-  interactive: "Інтерактивна",
+  interactive: "Дошки й наочні моделі",
+  activityDiscovery: "Серед дощок і наочних моделей збігів немає. Обери «Будь-яка», щоб шукати також ігри й досліди.",
+  showAllActivities: "Шукати серед усіх видів роботи",
   foundation: "Перші кроки",
   heading: "Спробуй на дошці",
   original: "Початкова ілюстрація",
@@ -89,7 +93,9 @@ const uk: typeof en = {
 const ru: typeof en = {
   activity: "Работа с задачей",
   anyActivity: "Любая",
-  interactive: "Интерактивная",
+  interactive: "Доски и наглядные модели",
+  activityDiscovery: "Среди досок и наглядных моделей совпадений нет. Выбери «Любая», чтобы поискать и среди игр и опытов.",
+  showAllActivities: "Искать среди всех видов работы",
   foundation: "Первые шаги",
   heading: "Попробуй на доске",
   original: "Исходный рисунок",

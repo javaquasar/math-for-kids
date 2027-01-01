@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { libraryWords } from "../../src/content/library-copy";
 import { startLocale } from "./puzzle-controls";
 import { getEvidence, ready, switchLanguage, type Locale } from "./workshop-controls";
+import { restartProblem } from "./library-restart-controls";
 
 const question = (page: Page) => page.locator("#library-question");
 const search = (page: Page) => page.locator("#library-search");
@@ -166,7 +167,7 @@ test("W20 tests bead counts without disclosing the Yes or No answer", async ({ p
 
   await button(page, "Check answer").press("Enter");
   await expect(paperStatus(page)).toHaveAttribute("data-result", "incorrect");
-  await button(page, "Try again").press("Enter");
+  await restartProblem(page, "confirm");
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("radio", { name: "Yes", exact: true })).not.toBeChecked();
   await expect(paperStatus(page)).toBeEmpty();
