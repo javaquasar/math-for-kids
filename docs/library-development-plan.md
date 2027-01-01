@@ -103,7 +103,7 @@ The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) trace
 
 ## Follow-up to the W60 audit
 
-The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). Work on the [W61 interaction](problem-practice.md#correcting-an-answer-or-starting-over) is under way locally. W62–W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61](problem-practice.md#correcting-an-answer-or-starting-over) is implemented locally. [W62](problem-practice.md#finding-a-work-area) is in local development. W63–W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
 
 Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
 
@@ -142,7 +142,7 @@ Use the [case view](../src/library-case.tsx) for the two entry points and focus.
 
 ## W62
 
-**Find games and experiments through the catalogue.** The current **Interactive** filter hides M013 even when the subject and exact ID are right. It selects only M071, M079, M102, M104, M107 and M113. Preserve those six IDs and the saved value. Give the filter a more precise label such as **Boards and visual models**. Explain near the empty result how **Any activity** can restore games and experiments when Activity alone excludes a match. Keep the other filters and query intact.
+**Find games and experiments through the catalogue.** In the [W60 audit](library-teaching-usability-audit.md#priorities-and-retests), **Interactive** hid M013 even with the right subject and ID. Label the option and badges **Boards and visual models**. Keep the [saved value](data-model.md#problem-library-drafts) and the same six IDs, M071, M079, M102, M104, M107 and M113. Offer [a change to Activity alone](problem-practice.md#finding-a-work-area) beside an empty list when a match can be shown without confirming a hidden word.
 
 **[QA61](quality-assurance.md#checking-work-area-discovery)** — Recover M013 and M118 by changing only Activity. Keep a genuine miss accurate. Verify all six results, a saved filter, a language switch and focus on return under the [W51 rules](#catalogue-behaviour).
 

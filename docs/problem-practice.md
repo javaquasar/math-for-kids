@@ -247,11 +247,17 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 
 [W51](library-development-plan.md#w51) adds a subject filter alongside the eight primary topics. For instance, in English leave Topic unrestricted and choose **What are the chances?** under Subject to find M118. Switch to **Counting and choices** to find the same problem alongside other counting questions. Choose one subject at a time. Other filters still apply, so a conflicting topic can leave the result empty. Clearing the filters restores the full catalogue. The child can also clear just the subject by choosing its unrestricted option. The catalogue never lists the same problem twice.
 
-- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, subject, level, illustration and activity filters. The list shows up to eight results at a time. Clear filters to recover from an empty search.
+- Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, subject, level, illustration and activity filters. The list shows up to eight results at a time. If Activity hides a match, [change just that filter](#finding-a-work-area).
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
 - Enter a whole number or select Yes or No. A hint suggests a way to start. A wrong answer keeps the question available. A correct answer or an explicit request opens the worked solution. For a proof or construction, compare the argument yourself. The check covers only the requested value or decision.
 - [Correct an answer or start over](#correcting-an-answer-or-starting-over). Use previous and next within the selection, or return to the list. [Saved work](data-model.md#problem-library-drafts) stays separate from the workshop, Math puzzles and assessed practice.
+
+### Finding a work area
+
+Choose **Boards and visual models** under Activity for [six problems](#working-on-a-picture). To find a game, select **Game moves and strategies** under Subject and enter M013. The board filter excludes this game. The message beside the empty list explains how **Any activity** can include games and experiments. Choose **Search all activities** to keep the query and all other filters. Focus moves to the first result on page one. Open the problem to try the game. **Clear filters** remains a separate choice that returns focus to search.
+
+[W62](library-development-plan.md#w62) offers this shortcut only when the board filter leaves the list empty and removing it gives a match. Keep the [ordinary search](../src/content/find-library.ts) unchanged. For a text query, at least one of those same matches must also satisfy the query using its ID, localized topic and [safe preview](../src/content/library-recall-words.ts). This prevents the advice from confirming a word hidden in the question. Empty queries and exact numbers keep their usual matching rules.
 
 ### Correcting an answer or starting over
 
@@ -352,7 +358,7 @@ Return to the first problem to compare your reasoning or go back to the filtered
 
 ### Working on a picture
 
-Use the interactive filter to find six activities. Five have an [original figure](interactive-models.md#problem-library-boards). Move tiles in M102, shade a mosaic in M071 or place lights in M079. In [M104 and M113](interactive-models.md#snapshots-and-support), compare consecutive snapshots or build a tray one bar at a time. In [M107](interactive-models.md#library-visual-aids) a learner can try a jump selection on a number line. The full problem fits in the question text, so this case also appears under interactive problems without a picture. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
+Choose [Boards and visual models](#finding-a-work-area) to find six activities. Five have an [original figure](interactive-models.md#problem-library-boards). Move tiles in M102, shade a mosaic in M071 or place lights in M079. In [M104 and M113](interactive-models.md#snapshots-and-support), compare consecutive snapshots or build a tray one bar at a time. In [M107](interactive-models.md#library-visual-aids) a learner can try a jump selection on a number line. The full question fits in text, so M107 also appears when the learner selects **Without an illustration**. The number field remains available even if the learner works on paper. Undo revises the trial. A board reset lets the learner start another construction without erasing the answer or previously recorded arrangements. Retrying the whole problem starts fresh.
 
 A valid board answers a smaller question. For M102 the trial shows how to reach a target. Ask why fewer moves would fail. For M071 and M079 each recorded board shows one possibility. Ask how to rule out any others. In M104, ask what happens to one lamp over two frames and let the learner record a separate count for each picture. In M107, ask how changing the number of short jumps moves the landing point. Reordering the same jumps leaves the selection unchanged. In M113, ask whether moving the second bar could leave a better space for the last one. Keep the final explanation available after a correct number or an explicit reveal.
 
@@ -551,7 +557,7 @@ W20 lets a child try an idea before deciding on a final answer. Open the optiona
 
 ### Trying a square or a letter puzzle
 
-From **Practice** open **Problem library** and search for M003 or M038. A child can answer on paper, or open the optional work area below the ordinary answer. Both problems keep their original numbers and questions. The two work areas follow the [trial rules](#checking-your-work) and stay separate from the six activities found with the interactive filter.
+From **Practice** open **Problem library** and search for M003 or M038. A child can answer on paper, or open the optional work area below the ordinary answer. Both problems keep their original numbers and questions. The two work areas follow the [trial rules](#checking-your-work) and stay separate from the six activities under [Boards and visual models](#finding-a-work-area).
 
 **M003 · Magic square.** Choose a cell, then one of the nine even tiles from 2 through 18. The highlighted lines and their names show what the move affects. To use a tile somewhere else, select its current cell and remove the tile first. Check once before the grid is full, then try filling every space. With a complete set, compare the three rows, three columns and both long diagonals. A rotated or reflected solution works too. Ask which lines a corner changes and which lines the centre changes. A working square gives an example. A further explanation is needed to show why the centre must always have that value.
 

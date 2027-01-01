@@ -940,7 +940,7 @@ Run [W16](implementation-roadmap.md#interactive-library-practice) against the op
 
 | Case or state | Expected result |
 | --- | --- |
-| Discovery | The interactive filter shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21 and [M107](#checking-library-visuals) from W47. Combine other filters, clear an empty search and return from a problem. The other 117 cases keep their existing controls. |
+| Discovery | **Boards and visual models** shows M071, M079 and M102 plus [M104 and M113](#snapshot-and-tray-checks) from W21 and [M107](#checking-library-visuals) from W47. Combine other filters, clear an empty search and return from a problem. The other 117 cases keep their existing controls. |
 | M102 | From the initial state, select and cancel without counting a move. Try either pairing of the two misplaced tiles and the two missing positions. Both reach the goal in two moves. A detour can reach it in three. The model accepts the construction and leaves the minimum for the learner. |
 | M071 | Enumerate the legal boards independently. Exactly three layouts meet all four row totals and five column totals. Check an incomplete row and a wrong column with the correct row sums. Keep a valid board just once, then reopen it. |
 | M079 | Enumerate all subsets of the eight unnumbered cells. Three pass. Include diagonal neighbours and the zero clue. Exclusion marks never count as lights. The same lights with different notes still form a duplicate. |
@@ -994,7 +994,7 @@ For [W21](interactive-models.md#snapshots-and-support), check all three editions
 
 | Check | Expected result |
 | --- | --- |
-| Discovery | Six interactive problems, two in Geometry (M102 and M113). M104 belongs to Patterns and M107 to Counting. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
+| Discovery | Six problems under **Boards and visual models**, two in Geometry (M102 and M113). M104 belongs to Patterns and M107 to Counting. Clear a conflicting search, open M115 and verify that the ordinary picture and answer still work. |
 | M104 | Start with lit positions 1, 3, 4 and 5 in reading order. At every step each of the six lamps changes state. Compare the previous and current images through frame 7. Check both ends, step back and reset. Verify that neither the visible nor spoken output gives a running total. |
 | M113 · Support | Try A on the top row, across a fixed cell and beyond the edge. Each rejection explains the failed condition without altering the tray. After A starts at bottom 1, all four upper starts for B are legal. Starting at 2 or 3 leaves no continuous space for C. Reject a collision, then undo B in one action. |
 | M113 · Alternatives | Complete the top row with B at 1 and C at 3. Undo, then build it with B at 4 and C at 1. Accept both arrangements and leave the minimum for the learner. |
@@ -1035,7 +1035,7 @@ Run [W24](problem-practice.md#first-steps) in English, Ukrainian and Russian. Ke
 | Area | Expected result |
 | --- | --- |
 | Publication | Compare M001–M120 with the W23 release. Require M121–M123 and their three drawings and alternatives. Check exactly 123 IDs and 37 drawing owners, reject M124 and misplaced art, and repeat the optional build without a library. |
-| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. Interactive returns [six cases](#checking-library-visuals) when no additional filters are active. The unfiltered last page is page 16. |
+| Discovery | First steps returns only M121, M122 and M123. Check each topic, search, level 1, an incompatible level, the illustration filter, clearing and restoring the selection. **Boards and visual models** returns [six cases](#checking-library-visuals) when no additional filters are active. The unfiltered last page is page 16. |
 | M121 | Try every departure order. Only 3, 1, 2 meets both clues. Check that the input asks for the first robot's label. The drawing shows a roster. M046 asks for a count under a partial order. |
 | M122 | Pair each of the two letters with each of the three shapes exactly once. Check all six outcomes independently. The picture shows choices, keeping the complete list for the learner. M094 adds restrictions on the first digit. |
 | M123 | Check both openings from two groups of two. Taking two allows the second player to finish immediately. Taking one lets the second player leave one on each tree and win on the next reply. Verify Yes, No and no selection separately. M024 changes both the initial position and the requested decision. |
@@ -1147,7 +1147,7 @@ For [W47](interactive-models.md#library-visual-aids) use the local packaged site
 
 | Check | Expected result |
 | --- | --- |
-| Catalogue | Six interactive cases. The picture filter keeps M071, M079, M102, M104 and M113. The intersection with no picture contains M107 alone. Retain the 123 IDs and 37 required original figures. |
+| Catalogue | **Boards and visual models** returns six cases. The picture filter keeps M071, M079, M102, M104 and M113. The intersection with no picture contains M107 alone. Retain the 123 IDs and 37 required original figures. |
 | Legends | Compare M065 with the six shelves and M067 with the three divisions. Match the visible caption to the accessible description once. Preserve symbols, unknowns, construction controls and protected words on the universal-claim trail. |
 | M104 | Inspect the original and the six transitions under [QA20](#snapshot-and-tray-checks). Enter an intentionally different count, zero and blank. Correct an earlier entry. Retain the others through navigation. Leave all seven counts ungraded and unsummed, including after reload and a language switch. |
 | M107 | Independently enumerate a = 0…2, b = 0…3 and c = 0…2. Compare each endpoint with 4a + 2b + c. Only (1, 2, 2), (1, 3, 0), (2, 0, 2) and (2, 1, 0) reach 10. Compare the text sequence with the drawn path. Distinguish a stop at 10 followed by a jump to 11 from a final landing at 10. Check the starting point 0, maximum 16, an overshoot, coincident markers, undo, reset and equivalent edit orders. |
@@ -1350,7 +1350,11 @@ For [W61](library-development-plan.md#w61), test each row of [work at risk](libr
 
 ### Checking work area discovery
 
-For [W62](library-development-plan.md#w62), select the games subject and search for M013. Apply the six-problem Activity filter. Check its label and the advice beside the empty list. Switch only Activity to **Any activity** and open the game. Repeat with the probability subject and M118. Keep a conflicting topic or an unmatched query and verify that the message makes no false promise. Repeat the [catalogue checks](#checking-library-topic-filters), including the exact six IDs with no other restriction, an old saved value, a language change and return to the focused result.
+Use the [W62 catalogue rules](problem-practice.md#finding-a-work-area) in all three languages. Repeat the [W51 checks](#checking-library-topic-filters), including an older saved `interactive` filter, a language switch, reload and return to the focused result. Compare the selected label, accessible option and badges on the [six problems](library-development-plan.md#w62). Check that long labels fit in narrow columns even on a wide screen.
+
+1. With **Boards and visual models** selected, search for M013 under the games subject and M118 under probability. In both cases also try Games as Topic, level 3 and an illustration. Check the status message and activate **Search all activities**. Expect **Any activity**, the same query and other filters, and focus on the first result without opening it. Repeat with just the games subject and the board filter, leaving the query blank. Expect several results starting at M013. Changing the selector directly keeps focus there.
+2. Repeat with a conflicting topic, an unknown ID or **First steps**. Expect no shortcut. Check the separate **Clear filters** action and its return to search.
+3. Start with only the board filter active. Compare the English queries `M078 sorter`, `M078 remainder` and `M078 eight slots`. Only the first matches both the original and the neutral preview. Only that query should offer the shortcut. Repeat with equivalent words in the other editions. An exact M078 search can offer it. Inspect the status, controls and restored preview for [protected words](#recall-across-activities). Keep the C06 draft, help history and assessed records unchanged.
 
 ### Checking focus after a strategy error
 

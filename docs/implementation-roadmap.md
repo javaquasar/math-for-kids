@@ -271,12 +271,12 @@ The [library plan](library-development-plan.md) builds on the [published W50 che
 
 ## Library follow-up
 
-The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. The [W61 restart controls](problem-practice.md#correcting-an-answer-or-starting-over) are in local development. W62–W65 are planned separately. W62 uses the W51 filter contract and W63 uses the W56 strategy checks. Coordinate W64 with the W61 example controls and W65 with the W62 catalogue wording.
+The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. The [W61 restart controls](problem-practice.md#correcting-an-answer-or-starting-over) are implemented locally. Work on the [W62 catalogue](problem-practice.md#finding-a-work-area) continues locally under the W51 filter contract. W63–W65 are planned. W63 uses the W56 strategy checks. Coordinate W64 with the W61 example controls and W65 with the W62 catalogue wording.
 
 | Stage | Learner or reviewer task | Acceptance evidence |
 | --- | --- | --- |
 | [W61](library-development-plan.md#w61) | Correct a response without erasing a drawing, list or explanation | [QA60](quality-assurance.md#checking-a-problem-restart) Compare edit, cancellation and deliberate restart with visible, hidden and temporary work. |
-| [W62](library-development-plan.md#w62) | Find a game or experiment hidden by Activity | [QA61](quality-assurance.md#checking-work-area-discovery) Restore the exact match without changing the saved filter's six members. |
+| [W62](library-development-plan.md#w62) | Find a game or experiment hidden by Activity | [QA61](quality-assurance.md#checking-work-area-discovery) Focus the first match, retain other filters and keep protected wording out of the advice. |
 | [W63](library-development-plan.md#w63) | Reach a missing move directly after checking a strategy | [QA62](quality-assurance.md#checking-focus-after-a-strategy-error) Follow focus and feedback through both games without losing other choices. |
 | [W64](library-development-plan.md#w64) | Learn when temporary answers disappear | [QA63](quality-assurance.md#checking-the-example-notice) Compare the notice with all eight examples and each return path. |
 | [W65](library-development-plan.md#w65) | Review the weighing hint and subject label for unintended clues | [QA64](quality-assurance.md#checking-the-weighing-hint-and-subject-label) Compare readings, preview exposure and wording across all three editions. |

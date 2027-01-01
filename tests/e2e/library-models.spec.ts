@@ -68,7 +68,7 @@ test("The library discovers six interactive cases and can clear and restore cata
   await page.getByRole("combobox", { name: "Activity", exact: true }).selectOption("interactive");
   await expect(page.locator(".library-count")).toHaveText("Found 6");
   for (const id of ["M071", "M079", "M102", "M104", "M107", "M113"]) {
-    await expect(page.locator("#library-item-" + id).getByText("Interactive", { exact: true })).toBeVisible();
+    await expect(page.locator("#library-item-" + id).getByText("Boards and visual models", { exact: true })).toBeVisible();
   }
   const pictures = page.getByRole("combobox", { name: "Illustrations", exact: true });
   await pictures.selectOption("without");

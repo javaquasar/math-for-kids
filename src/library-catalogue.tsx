@@ -11,7 +11,7 @@ import { isFoundationLibraryProblem, relatedLibraryCase } from "./content/librar
 import { strategyCardForPath } from "./content/library-strategy-cards";
 import type { Locale } from "./content/publication";
 import { libraryPathWords, type LibraryPath } from "./content/library-paths";
-import { blankLibraryFilters, clearLibraryFilters, findLibraryProblems, type LibraryFilters } from "./content/find-library";
+import { blankLibraryFilters, clearLibraryFilters, searchLibraryCatalogue, type LibraryFilters } from "./content/find-library";
 import { librarySubjects, librarySubjectWords, readLibrarySubject } from "./content/library-subjects";
 import { useLearner, useProgress, useSaved } from "./learner";
 import { editLibraryLater, libraryLaterKey, libraryLaterOffer, resolveLibraryLater, type LibraryLaterAction } from "./learning/library-later";
@@ -81,7 +81,7 @@ function FilterControls({ copy, modelCopy, locale, filters, query, update, clear
         </select>
       </LibraryPicker>
     </label>
-    <label className="wb-field">{modelCopy.activity}
+    <label className="wb-field library-activity">{modelCopy.activity}
       <LibraryPicker caption={activity ? modelCopy[activity] : modelCopy.anyActivity}>
         <select id="library-activity" className="wb-input" value={activity} onChange={event => {
           const value = event.target.value;
@@ -209,7 +209,7 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
     ? relatedLibraryCase(catalogueCase.id, locale) : undefined;
   const compared = comparison ? byId.get(comparison.id) : undefined;
   const current = inTrails ? byId.get(trailStep?.id ?? "") : compared ?? catalogueCase;
-  const results = findLibraryProblems(problems, filters, copy.topics, locale);
+  const { results, firstWithoutActivity } = searchLibraryCatalogue(problems, filters, copy.topics, locale);
   const query = filters.queries[locale] ?? "";
   const pages = Math.ceil(results.length / pageSize);
   const savedPage = Number.isSafeInteger(page) && page >= 0 ? page : 0;
@@ -269,7 +269,7 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
       pending.current = null;
       target.focus();
     }
-  }, [position, shown, trailPlace, comparisonSource, creative, savedLater, savedMixed, choosingMixed, browsing]);
+  }, [position, filters, shown, trailPlace, comparisonSource, creative, savedLater, savedMixed, choosingMixed, browsing]);
 
   function changeMixed(action: LibraryMixedAction, focus: string) {
     if (editLibraryMixed(savedMixed, problems, action) === undefined) return;
@@ -321,6 +321,18 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
     setFilters(old => clearLibraryFilters(old, locale));
     setPage(0);
     document.getElementById("library-search")?.focus();
+  }
+
+  function showAllActivities() {
+    if (!firstWithoutActivity) return;
+    let updated = false;
+    setFilters(old => {
+      if (old !== filters) return old;
+      pending.current = "library-item-" + firstWithoutActivity.id;
+      updated = true;
+      return { ...old, activity: "" };
+    });
+    if (updated) setPage(0);
   }
 
   function show(id: string) {
@@ -468,8 +480,18 @@ export function LibraryCatalogue({ edition, copy }: { edition: LibraryEdition; c
       remove={() => changeLater({ kind: "remove", targetId: later }, "library-list-heading")} />}
     <FilterControls copy={copy} modelCopy={modelCopy} locale={locale} filters={filters} query={query} update={update}
       clear={results.length ? clearFilters : undefined} />
-    <p className="library-count" role="status">{results.length ? <>{copy.results} <strong>{results.length}</strong></> : copy.noResults}</p>
-    {!results.length && <Button className="library-clear" variant="secondary" onClick={clearFilters}>{copy.clear}</Button>}
+    <p className="library-count" role="status">
+      {results.length ? <>{copy.results} <strong>{results.length}</strong></>
+        : firstWithoutActivity ? <span id="library-activity-discovery">{modelCopy.activityDiscovery}</span> : copy.noResults}
+    </p>
+    {!results.length && <div className="library-empty-actions">
+      {firstWithoutActivity && <Button id="library-show-all-activities" variant="secondary" onClick={showAllActivities}>
+        {modelCopy.showAllActivities}
+      </Button>}
+      <Button className="library-clear" variant={firstWithoutActivity ? "quiet" : "secondary"} onClick={clearFilters}>
+        {copy.clear}
+      </Button>
+    </div>}
     {results.length > 0 && <ul className="library-results">
       {results.slice(start, start + pageSize).map(item =>
         <ResultCard key={item.id} item={item} copy={copy} modelCopy={modelCopy} locale={locale} open={() => show(item.id)} />)}
