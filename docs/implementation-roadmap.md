@@ -254,7 +254,7 @@ The [library plan](library-quality-plan.md) stays within the existing milestones
 
 ## Library exploration and reasoning
 
-The [W51–W60 plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). The [W59 examples](problem-practice.md#related-examples) are implemented locally. W60 reviews the work actually shipped. Keep the 15 assessed skills and the review schedule stable.
+The [library plan](library-development-plan.md) builds on the [published W50 checks](deployment.md#w50-publication-record). [W51 reached Pages](deployment.md#w51-publication-record). See the [subject assignments](../src/content/library-subjects.ts) and [catalogue checks](quality-assurance.md#checking-library-topic-filters). [W52 reached Pages](deployment.md#w52-publication-record). [W53 reached Pages](deployment.md#w53-publication-record). [W54 reached Pages](deployment.md#w54-publication-record). [W55 reached Pages](deployment.md#w55-publication-record). [W56 reached Pages](deployment.md#w56-publication-record). [W57 reached Pages](deployment.md#w57-publication-record). [W58 reached Pages](deployment.md#w58-publication-record). [W59 reached Pages](deployment.md#w59-publication-record). The [W60 audit](library-teaching-usability-audit.md) reviews W51–W59 on that release. The [follow-up](#library-follow-up) starts with correction after a mistake. Keep the 15 assessed skills and the review schedule stable.
 
 | Stage | Learner or reviewer task | Evidence |
 | --- | --- | --- |
@@ -267,7 +267,19 @@ The [W51–W60 plan](library-development-plan.md) builds on the [published W50 c
 | [W57](library-development-plan.md#w57) | Count outcomes and compare chances | [QA56](quality-assurance.md#checking-chance-and-frequency) Distinguish an exact probability from an observed frequency. |
 | [W58](library-development-plan.md#w58) | Build an argument in steps | [QA57](quality-assurance.md#checking-stepwise-arguments) Check only the submitted choice or number. Leave the guarantee, minimum argument and exact count for the learner to explain. |
 | [W59](library-development-plan.md#w59) | Apply the M068 guarantee after changing one condition | [QA58](quality-assurance.md#checking-tile-guarantees) Check the largest draw that can avoid a match and the first that forces it. Keep both examples temporary. |
-| [W60](library-development-plan.md#w60) | Audit the resulting library | [QA59](quality-assurance.md#checking-library-extensions) Reconcile content, usability and access findings with the release and the evidence available. |
+| [W60](library-development-plan.md#w60) | [Audit the published library](library-teaching-usability-audit.md) | [QA59](quality-assurance.md#checking-library-extensions) Reconcile content, usability and access findings with the release and the evidence available. |
+
+## Library follow-up
+
+The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. The owner requested W61 implementation after publication of the audit and plan to GitHub. W62–W65 are planned separately. W62 uses the W51 filter contract and W63 uses the W56 strategy checks. Coordinate W64 with the W61 example controls and W65 with the W62 catalogue wording.
+
+| Stage | Learner or reviewer task | Acceptance evidence |
+| --- | --- | --- |
+| [W61](library-development-plan.md#w61) | Correct a response without erasing a drawing, list or explanation | [QA60](quality-assurance.md#checking-a-problem-restart) Compare edit, cancellation and deliberate restart with visible, hidden and temporary work. |
+| [W62](library-development-plan.md#w62) | Find a game or experiment hidden by Activity | [QA61](quality-assurance.md#checking-work-area-discovery) Restore the exact match without changing the saved filter's six members. |
+| [W63](library-development-plan.md#w63) | Reach a missing move directly after checking a strategy | [QA62](quality-assurance.md#checking-focus-after-a-strategy-error) Follow focus and feedback through both games without losing other choices. |
+| [W64](library-development-plan.md#w64) | Learn when temporary answers disappear | [QA63](quality-assurance.md#checking-the-example-notice) Compare the notice with all eight examples and each return path. |
+| [W65](library-development-plan.md#w65) | Review the weighing hint and subject label for unintended clues | [QA64](quality-assurance.md#checking-the-weighing-hint-and-subject-label) Compare readings, preview exposure and wording across all three editions. |
 
 ## Handoff record
 
