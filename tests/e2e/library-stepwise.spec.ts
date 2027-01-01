@@ -564,7 +564,7 @@ test("W58 packaged plans belong to exactly six cases in all three language banks
       "M022", "M045", "M075", "M081", "M090", "M118",
     ]);
     expect(edition.problems.filter(item => item.hints).map(item => item.id)).toEqual(["M045", "M081", "M090"]);
-    expect(edition.problems.filter(item => item.variants).map(item => item.id)).toEqual(["M045", "M081", "M090"]);
+    expect(edition.problems.filter(item => item.variants).map(item => item.id)).toEqual(["M045", "M068", "M081", "M090"]);
     expect(edition.problems.filter(item => item.firstSteps).map(item => item.id)).toEqual(["M045", "M081", "M090"]);
   }
 });

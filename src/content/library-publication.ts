@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { Locale } from "./publication.ts";
 import { isLibraryArgumentWalkthrough, libraryTopics, type LibraryEdition, type LibraryVariants } from "./library.ts";
-import { localLibraryVariant } from "./library-variant-content.ts";
-import { libraryVariantAnswer } from "../math/library-variants.ts";
+import { hasLibraryShapeExplanationClaims, localLibraryVariant } from "./library-variant-content.ts";
+import { libraryShapeGuarantee, libraryVariantAnswer } from "../math/library-variants.ts";
 
 const libraryFile = "library.json";
 const locales = ["en", "uk", "ru"] as const;
@@ -73,11 +73,16 @@ const workedPlanSchema = z.strictObject({
 });
 const workedReasoningSchema = z.strictObject({ en: workedPlanSchema, uk: workedPlanSchema, ru: workedPlanSchema });
 const variantKinds = new Map([
-  ["M045", "digit-product"], ["M081", "equal-groups"], ["M090", "successive-divisions"],
+  ["M045", "digit-product"], ["M068", "shape-guarantee"], ["M081", "equal-groups"], ["M090", "successive-divisions"],
 ]);
+const shapeVariants = [{ shapes: 4, target: 3 }, { shapes: 5, target: 2 }] as const;
 const groupSize = z.number().int().min(2).max(12);
 const variantGivensSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("digit-product"), by: z.number().int().min(2).max(9) }),
+  z.strictObject({
+    kind: z.literal("shape-guarantee"), shapes: z.union([z.literal(4), z.literal(5)]),
+    target: z.union([z.literal(2), z.literal(3)]), available: z.literal(3),
+  }),
   z.strictObject({
     kind: z.literal("equal-groups"),
     above: z.number().int().min(10).max(500),
@@ -141,6 +146,22 @@ function checkArt(id: string, { kind, rows }: z.infer<typeof figureSchema>) {
   })) throw new Error(id + ": expected rectangular grid rows of at most 10 single-space separated cells");
 }
 
+function checkShapeExplanation(key: string, locale: Locale, givens: Extract<z.infer<typeof variantGivensSchema>, { kind: "shape-guarantee" }>,
+  steps: z.infer<typeof variantExplanation>) {
+  const { perShape, avoiding, minimum } = libraryShapeGuarantee(givens);
+  const expectedNumbers = [
+    [perShape, givens.shapes, perShape, avoiding],
+    [givens.target, perShape, avoiding, 1, minimum],
+    [minimum],
+  ];
+  if (!steps[0].includes(givens.shapes + " × " + perShape + " = " + avoiding) ||
+    !steps[1].includes(avoiding + " + 1 = " + minimum) ||
+    !hasLibraryShapeExplanationClaims(steps, locale, givens.target, perShape) ||
+    steps.some((step, index) => step.match(/\d+/g)?.join(",") !== expectedNumbers[index].join(","))) {
+    throw new Error(key + "/" + locale + ": shape explanation must show the avoiding draw, forcing draw and minimum for these givens");
+  }
+}
+
 function checkVariants({ id, answer, variants }: LibraryCase) {
   const expectedKind = variantKinds.get(id);
   if (!variants) {
@@ -155,11 +176,19 @@ function checkVariants({ id, answer, variants }: LibraryCase) {
     if (key !== id + "-v" + (index + 1) || givens.kind !== expectedKind) {
       throw new Error(id + ": related examples must have the expected owner, order and kind");
     }
+    if (givens.kind === "shape-guarantee" &&
+      (givens.shapes !== shapeVariants[index].shapes || givens.target !== shapeVariants[index].target)) {
+      throw new Error(key + ": expected the approved change to shapes or target");
+    }
     if (libraryVariantAnswer(givens) !== expectedAnswer || answers.has(expectedAnswer)) {
       throw new Error(key + ": expected a unique answer different from the parent and sibling answers");
     }
     answers.add(expectedAnswer);
     for (const locale of locales) {
+      if (givens.kind === "shape-guarantee") {
+        checkShapeExplanation(key, locale, givens, example.explanations[locale]);
+        continue;
+      }
       const expectedSteps = example.explanations.en;
       if (example.explanations[locale].some((step, position) =>
         step.match(/\d+/g)?.join(",") !== expectedSteps[position].match(/\d+/g)?.join(","))) {

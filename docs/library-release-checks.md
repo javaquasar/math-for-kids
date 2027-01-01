@@ -1,6 +1,6 @@
 # Library release checks
 
-The [W50 plan](library-quality-plan.md#w50) and [QA49](quality-assurance.md#checking-library-releases) cover the approved library. Start from the [W49 release](deployment.md#w49-publication-record) at `3ea55118f47f573456551669d49c9ef17f4a1051`. The current inventory is 123 catalogue problems in each of three languages. Of the 369 presentations, 111 have original figures belonging to 37 cases. The six [temporary examples](library-admission.md#temporary-example-decisions) add 18 presentations outside the catalogue.
+The [W50 plan](library-quality-plan.md#w50) and [QA49](quality-assurance.md#checking-library-releases) cover the approved library. Start from the [W49 release](deployment.md#w49-publication-record) at `3ea55118f47f573456551669d49c9ef17f4a1051`. The current inventory is 123 catalogue problems in each of three languages. Of the 369 presentations, 111 have original figures belonging to 37 cases. The six [W30 examples](library-admission.md#temporary-example-decisions) and two [W59 examples](library-admission.md#w59-tile-draws) give eight temporary examples per language, or 24 presentations outside the catalogue.
 
 ## Run order
 
@@ -47,7 +47,8 @@ A key comparison detects a change to an approved answer. It does not derive a re
 | [Path counts](../tests/unit/library-graph.test.ts) and [tile pairs](../tests/unit/library-probability.test.ts) | M022, M118 | Check both minimum constructions and the endpoint counts. Enumerate 30 ordered draws and recover 15 distinct pairs. |
 | [Board enumeration](../tests/unit/library-model.test.ts) | M071, M079 | Enumerate row masks and light patterns against the given clues. |
 | [First steps](../tests/unit/library-foundations.test.ts) | M121, M122, M123 | Enumerate orders, badge combinations and opposing moves. |
-| [Temporary examples](../tests/unit/library-variants.test.ts) | M045-v1, M045-v2, M081-v1, M081-v2, M090-v1, M090-v2 | Independently solve the six sets of changed givens. Check the multiplier, strict lower bound or highest contributing power as appropriate. |
+| [W30 examples](../tests/unit/library-variants.test.ts) | M045-v1, M045-v2, M081-v1, M081-v2, M090-v1, M090-v2 | Independently solve the six sets of changed givens. Check the multiplier, strict lower bound or highest contributing power as appropriate. |
+| [W59 tile draws](../tests/unit/library-variants.test.ts) | M068, M068-v1, M068-v2 | Enumerate counts for stocks of three and five tiles per shape. Check the general bound separately under [QA58](quality-assurance.md#checking-tile-guarantees). Compare each prompt and all three steps with the [admission decisions](library-admission.md#w59-tile-draws). |
 
 For every other catalogue ID, use the register's proof for the complete answer decision. Some have additional, narrower checks. [Construction checks](../tests/unit/library-construction.test.ts) exercise a witness for M054 and a counterexample for M067. [Tile moves](../tests/e2e/library-tile-access.spec.ts) and [tray placement](../tests/unit/library-exploration.test.ts) check M102 and M113 interactions. Inspect the optimality argument separately. A successful interaction does not establish a minimum.
 

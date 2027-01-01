@@ -52,11 +52,18 @@ test.skipIf(!existsSync("content/library.json"))("W50 checks the full public lib
   expect(accepted.sha256).toMatch(/^[a-f0-9]{64}$/);
   for (const locale of ["en", "uk", "ru"]) {
     const bankPath = join(root, output, "steps", "library-" + locale + ".json");
-    const bank: LibraryEdition = JSON.parse(readFileSync(bankPath, "utf8"));
+    const original = readFileSync(bankPath);
+    const bank: LibraryEdition = JSON.parse(original.toString());
     expect(bank.locale).toBe(locale);
     expect(bank.problems).toHaveLength(123);
     expect(bank.problems.filter(problem => problem.figure)).toHaveLength(37);
-    expect(bank.problems.flatMap(problem => problem.variants ?? [])).toHaveLength(6);
+    expect(bank.problems.flatMap(problem => problem.variants ?? [])).toHaveLength(8);
+    const shapeExamples = bank.problems.find(problem => problem.id === "M068")!.variants!;
+    expect(shapeExamples.map(variant => [variant.key, variant.answer])).toEqual([["M068-v1", 9], ["M068-v2", 6]]);
+    shapeExamples[1].solution[1] = shapeExamples[0].solution[1];
+    writeFileSync(bankPath, JSON.stringify(bank));
+    await expect(inspectClient(release)).rejects.toThrow("Library release " + locale + " M068 variants[1].solution[1] differs");
+    writeFileSync(bankPath, original);
   }
 
   const bankPath = join(root, output, "steps", "library-uk.json");

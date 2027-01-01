@@ -1,5 +1,6 @@
 export type LibraryVariantGivens =
   | { kind: "digit-product"; by: number }
+  | { kind: "shape-guarantee"; shapes: 4 | 5; target: 2 | 3; available: 3 }
   | { kind: "equal-groups"; above: number; sizes: [number, number, number]; outside: number }
   | { kind: "successive-divisions"; through: number; by: 3 | 5 };
 
@@ -32,6 +33,12 @@ function successiveDivisions({ through, by }: Extract<LibraryVariantGivens, { ki
   return total;
 }
 
+export function libraryShapeGuarantee({ shapes, target }: Extract<LibraryVariantGivens, { kind: "shape-guarantee" }>) {
+  const perShape = target - 1;
+  const avoiding = shapes * perShape;
+  return { perShape, avoiding, minimum: avoiding + 1 };
+}
+
 export function libraryVariantAnswer(givens: LibraryVariantGivens) {
   switch (givens.kind) {
     case "digit-product": {
@@ -39,6 +46,7 @@ export function libraryVariantAnswer(givens: LibraryVariantGivens) {
       return answers.length === 1 ? answers[0] : undefined;
     }
     case "equal-groups": return firstGroupTotal(givens);
+    case "shape-guarantee": return libraryShapeGuarantee(givens).minimum;
     case "successive-divisions": return successiveDivisions(givens);
   }
 }

@@ -102,6 +102,42 @@ function variantFixture(id: string): Candidate[number]["variants"] {
     ({ key: id + "-v" + number, givens, answer, explanations: structuredClone(explanations) });
   switch (id) {
     case "M045": return [make(1, { kind: "digit-product", by: 3 }, 5), make(2, { kind: "digit-product", by: 9 }, 8)];
+    case "M068": return [
+      { ...make(1, { kind: "shape-guarantee", shapes: 4, target: 3, available: 3 }, 9), explanations: {
+        en: [
+          "Take 2 of each for 4 × 2 = 8, and no shape appears three times.",
+          "To avoid 3 you can have at most 2 of each. At 8 + 1 = 9, one of the shapes must appear at least three times.",
+          "Only 9 or more guarantees three of the same shape.",
+        ],
+        uk: [
+          "Візьми по 2. Маємо 4 × 2 = 8, і жодна форма не трапиться тричі.",
+          "Без 3 кожна форма може трапитися щонайбільше 2 рази. Якщо взяти 8 + 1 = 9, якась форма обов’язково трапиться щонайменше тричі.",
+          "Щонайменше 9 гарантує три плитки однакової форми.",
+        ],
+        ru: [
+          "Возьми по 2. Итого 4 × 2 = 8, и ни одна форма не встретится трижды.",
+          "Чтобы избежать 3, каждой формы можно взять не больше 2. Из 8 + 1 = 9 хотя бы одна форма встретится не меньше трёх раз.",
+          "Чтобы точно получить три плитки одной формы, нужно взять не меньше 9 плиток.",
+        ],
+      } },
+      { ...make(2, { kind: "shape-guarantee", shapes: 5, target: 2, available: 3 }, 6), explanations: {
+        en: [
+          "Take 1 of each for 5 × 1 = 5, all of different shapes.",
+          "To avoid 2 you can have at most 1 of each. At 5 + 1 = 6, one of the shapes must appear at least twice.",
+          "Only 6 or more guarantees two of the same shape.",
+        ],
+        uk: [
+          "Візьми по 1. Маємо 5 × 1 = 5, і всі вони різної форми.",
+          "Без 2 кожна форма може трапитися щонайбільше 1 раз. Якщо взяти 5 + 1 = 6, якась форма обов’язково трапиться щонайменше двічі.",
+          "Щонайменше 6 гарантує дві плитки однакової форми.",
+        ],
+        ru: [
+          "Возьми по 1. Итого 5 × 1 = 5, и у каждой будет своя форма.",
+          "Чтобы избежать 2, каждой формы можно взять не больше 1. Из 5 + 1 = 6 хотя бы одна форма встретится не меньше двух раз.",
+          "Чтобы точно получить две плитки одной формы, нужно взять не меньше 6 плиток.",
+        ],
+      } },
+    ];
     case "M081": return [
       make(1, { kind: "equal-groups", above: 80, sizes: [2, 3, 5], outside: 1 }, 91),
       make(2, { kind: "equal-groups", above: 150, sizes: [3, 5, 8], outside: 2 }, 242),
@@ -126,7 +162,7 @@ function fixture(): Candidate {
       id,
       topic: "logic",
       level: 2,
-      answer: id === "M075" ? true : id === "M001" || id === "M080" || workedKeys.has(id) ? 0 : false,
+      answer: id === "M068" ? 11 : id === "M075" ? true : id === "M001" || id === "M080" || workedKeys.has(id) ? 0 : false,
       workedReasoning: workedFixture(id),
       variants: variantFixture(id),
       firstSteps: firstStepsFixture(id),
@@ -250,6 +286,50 @@ const corruptions: [string, (cases: Candidate) => void, RegExp][] = [
   ["missing related examples", cases => { delete cases[44].variants; }, /M045: expected two related examples/],
   ["unexpected related examples", cases => { cases[0].variants = cases[44].variants; }, /M001: unexpected related examples/],
   ["misordered related examples", cases => { cases[44].variants!.reverse(); }, /M045: related examples must have the expected owner, order and kind/],
+  ["misordered shape examples", cases => { cases[67].variants!.reverse(); }, /M068: related examples must have the expected owner, order and kind/],
+  ["a valid result for the wrong shape givens", cases => {
+    const example = cases[67].variants![0];
+    example.givens = { kind: "shape-guarantee", shapes: 4, target: 2, available: 3 };
+    example.answer = 5;
+  }, /M068-v1: expected the approved change to shapes or target/],
+  ["changed minimum stock", cases => {
+    Object.assign(cases[67].variants![1].givens, { available: 2 });
+  }, /variants/],
+  ["stale shape answer", cases => { cases[67].variants![0].answer = 11; }, /M068-v1: expected a unique answer/],
+  ["stale reasoning in all three shape example editions", cases => {
+    const [first, second] = cases[67].variants!;
+    second.explanations = structuredClone(first.explanations);
+  }, /M068-v2\/en: shape explanation/],
+  ["stale reasoning in just the second Ukrainian shape example", cases => {
+    cases[67].variants![1].explanations.uk[1] = cases[67].variants![0].explanations.uk[1];
+  }, /M068-v2\/uk: shape explanation/],
+  ["stale arithmetic sign in a Russian shape example with matching digits", cases => {
+    const example = cases[67].variants![0];
+    example.explanations.ru[0] = example.explanations.ru[0].replace("×", "+");
+  }, /M068-v1\/ru: shape explanation/],
+  ["wrong multiplicity word in the English forcing claim with matching digits", cases => {
+    const example = cases[67].variants![1];
+    example.explanations.en[1] = example.explanations.en[1].replace("twice", "three times");
+  }, /M068-v2\/en: shape explanation/],
+  ["wrong target word in the English minimum claim with matching digits", cases => {
+    const example = cases[67].variants![1];
+    example.explanations.en[2] = example.explanations.en[2].replace("two", "three");
+  }, /M068-v2\/en: shape explanation/],
+  ["wrong multiplicity word in the Ukrainian forcing claim with matching digits", cases => {
+    const example = cases[67].variants![1];
+    example.explanations.uk[1] = example.explanations.uk[1].replace("двічі", "тричі");
+  }, /M068-v2\/uk: shape explanation/],
+  ["wrong multiplicity word in the Russian forcing claim with matching digits", cases => {
+    const example = cases[67].variants![1];
+    example.explanations.ru[1] = example.explanations.ru[1].replace("двух", "трёх");
+  }, /M068-v2\/ru: shape explanation/],
+  ["reversed upper-bound claim in a Russian shape example with matching digits", cases => {
+    const example = cases[67].variants![1];
+    example.explanations.ru[1] = example.explanations.ru[1].replace("не больше 1", "не меньше 1");
+  }, /M068-v2\/ru: shape explanation/],
+  ["missing localized shape example", cases => {
+    Reflect.deleteProperty(cases[67].variants![1].explanations, "ru");
+  }, /variants/],
   ["mismatched method", cases => { cases[44].variants![0].givens = cases[80].variants![0].givens; }, /M045: related examples must have the expected owner, order and kind/],
   ["out-of-range related multiplier", cases => { cases[44].variants![0].givens = { kind: "digit-product", by: 10 }; }, /variants/],
   ["out-of-range left-out count", cases => {
