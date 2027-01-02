@@ -271,7 +271,7 @@ The [library plan](library-development-plan.md) builds on the [published W50 che
 
 ## Library follow-up
 
-The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record) together. [W63 reached Pages](deployment.md#w63-publication-record) with focus changes for the W56 strategy checks. W64 is in local development. Its [example notice](problem-practice.md#related-examples) covers the W30 and W59 examples and follows the W61 restart rules. W65 is planned. Review the subject label alongside the W62 catalogue wording.
+The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record) together. [W63 reached Pages](deployment.md#w63-publication-record) with focus changes for the W56 strategy checks. [W64 reached Pages](deployment.md#w64-publication-record) with a notice for the W30 and W59 examples that follows the W61 restart rules. W65 is in local development. Check the revised wording against the W54 planner, W51 subject filter and W62 catalogue behaviour.
 
 | Stage | Learner or reviewer task | Acceptance evidence |
 | --- | --- | --- |

@@ -247,6 +247,8 @@ Open **Problem library** from Practice or visit `/practice/library/` under the p
 
 [W51](library-development-plan.md#w51) adds a subject filter alongside the eight primary topics. For instance, in English leave Topic unrestricted and choose **What are the chances?** under Subject to find M118. Switch to **Counting and choices** to find the same problem alongside other counting questions. Choose one subject at a time. Other filters still apply, so a conflicting topic can leave the result empty. Clearing the filters restores the full catalogue. The child can also clear just the subject by choosing its unrestricted option. The catalogue never lists the same problem twice.
 
+[W65](library-development-plan.md#w65) uses **Matches and guarantees** for M028, M068, M069, M075 and M078. This label leaves the question open. In M075 the child still needs to decide whether every ticket works. The [strategy path](#strategy-paths) offers a separate prompt about full groups of six. Keep the subject name out of result cards and search text.
+
 - Search by problem number (for example, **93** or **M093**), topic or words from the question. Combine the topic, subject, level, illustration and activity filters. The list shows up to eight results at a time. If Activity hides a match, [change just that filter](#finding-a-work-area).
 - Choose a difficulty using levels 1 to 3. Level 1 usually asks for a direct step. Level 2 asks for a connection between steps. Level 3 may require systematic cases, a proof or a construction. These are editorial suggestions, not estimates of mastery.
 - Use the drawing or its text alternative to find the same givens. For M093, count how often a path contributes to the station totals. The picture, description and question must leave the decision to the learner.
@@ -581,7 +583,9 @@ Let the child correct or remove entries and undo a change. Check the list again 
 
 ### Planning balance comparisons
 
-Open **Practice → Problem library**, search for **M028** and expand the work area below the ordinary answer. The letters A, B, C and D help track the four tiles. Any one of them might be lighter or heavier than the others.
+Open **Practice → Problem library** and search for **M028**. Before expanding the work area below the ordinary answer, ask whether one weighing could distinguish all four tiles. The letters A, B, C and D help track the four tiles. Any one of them might be lighter or heavier than the others.
+
+The [W65 hint](library-development-plan.md#w65) asks for a standard tile for each possible reading. If A and B balance, both have standard weight. If either pan is heavier, C and D have standard weight. Leave the choice of a standard tile and the next comparison to the child.
 
 Choose a comparison with the same number of tiles on each pan. A tile can appear only once in the comparison. Equal counts let the scale reveal a difference without assuming how much heavier or lighter the odd tile is. Try one tile on each side, then try using all four. Which readings are possible in each case?
 

@@ -278,3 +278,15 @@ describe.skipIf(!source).each(locales)("W45 wording and answer boundaries in %s"
 it("M020 rejects an isolated parser result that accepts 066 as a valid partial entry", () => {
   expect(() => checkLeadingZeroResult("list-incomplete")).toThrow("M020 list parser must reject 066");
 });
+
+it.runIf(Boolean(source))("W65 gives M028 a hint for every possible reading in each edition", () => {
+  const hints = {
+    en: "Weigh one tile against another. For each possible reading, find a tile that must have the standard weight.",
+    uk: "Порівняй на терезах дві плитки. За будь-якого результату знайди плитку, що точно має звичайну вагу.",
+    ru: "Сравни на весах две плитки. При любом результате найди плитку, которая точно имеет обычный вес.",
+  };
+  for (const locale of locales) {
+    const item = libraryEdition(source!, locale).problems.find(problem => problem.id === "M028");
+    expect(item, locale).toMatchObject({ answer: 2, hint: hints[locale] });
+  }
+});

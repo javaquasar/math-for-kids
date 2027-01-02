@@ -103,7 +103,7 @@ The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) trace
 
 ## Follow-up to the W60 audit
 
-The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63 reached Pages](deployment.md#w63-publication-record). [W64](#w64) is in local development. W65 is planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63 reached Pages](deployment.md#w63-publication-record). [W64 reached Pages](deployment.md#w64-publication-record). [W65](#w65) is in local development. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
 
 Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
 
@@ -160,6 +160,16 @@ Use the [case view](../src/library-case.tsx) for the two entry points and focus.
 
 ## W65
 
-**Review two possible clues.** The English M028 hint refers to “either outcome”. Balance and tilt are two cases, but either side can be heavier. The subject **When matches are certain** may suggest Yes in M075. Review both with editors across the three editions before adopting wording. Compare “For each possible reading, find a tile that must have the standard weight” and **Can you guarantee a match?** with the existing text. Record the decision on each separately.
+**Review two possible clues.** These decisions address the [W60 findings](library-teaching-usability-audit.md#priorities-and-retests). The comparison baseline is [W64](deployment.md#w64-publication-record) at `def8089`. The editorial review was limited to the architect agent and an independent reviewer agent. External language review and observations of how children interpret the wording remain open.
+
+| Edition | [M028 hint](../content/library.json) | [Subject label](../src/content/library-subjects.ts) |
+| --- | --- | --- |
+| English | Use “Weigh one tile against another. For each possible reading, find a tile that must have the standard weight.” The old “either outcome” could suggest only two readings. The planner distinguishes both directions of tilt. | Use **Matches and guarantees**. “When matches are certain” could favour Yes in M075. The new label names the idea without predicting the answer. |
+| Ukrainian | Keep “За будь-якого результату”. It already includes balance and either tilt. | Use **Збіги й гарантії**. Removing “неминучий” avoids telling the learner that a match is inevitable. |
+| Russian | Keep “При любом результате”. It lets the learner consider every reading without giving the number of readings. | Use **Совпадения и гарантии**. The previous “неизбежно” implied certainty before the learner considered the ticket. |
+
+**Why a label?** “Can you guarantee a match?” and “Can you be sure of a match?” leave the answer open but read like another task. The shorter noun phrases fit all five cases. In M028, put A on the left and B on the right. The left pan drops if A is heavy. It also drops if B is light. Two possible causes give the same reading. In M068 and M069 the matches involve shapes and stamp pictures. In M075 and M078 they involve numbers in the same group.
+
+Keep the `pigeonhole` key, assignments, case revisions, answers, saved work and disclosure rules. The two wording decisions leave the mathematical tasks unchanged.
 
 **[QA64](quality-assurance.md#checking-the-weighing-hint-and-subject-label)** — Explain the three readings for A against B and the two for AB against CD. Compare direct and supported starts on M075. Recheck all five subject assignments, the [W62](#w62) filter behaviour, neutral previews and protected words. Keep any inference about independent reasoning open for observation.
