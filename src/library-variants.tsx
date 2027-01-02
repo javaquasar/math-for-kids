@@ -90,8 +90,12 @@ export function LibraryVariants({ variants, locale, copy, focusSource, reportAns
     </Button>
     {open && <section id="library-variants-panel" aria-labelledby="library-variants-title">
       <h4 id="library-variants-title" ref={heading} tabIndex={-1}>{words.title}</h4>
-      <fieldset className="library-variant-choices">
+      <fieldset className="library-variant-choices" aria-describedby="library-variant-notice">
         <legend>{words.choose}</legend>
+        <div id="library-variant-notice">
+          <p><strong>{words.answersStay[0]}</strong>{" "}{words.answersStay[1]}</p>
+          <p><strong>{words.answersClear[0]}</strong>{" "}{words.answersClear[1]}</p>
+        </div>
         <div className="library-variant-controls">
           {libraryVariantNumbers.map(number => <label key={number} className="library-option">
             <input type="radio" name="library-variant" value={number} checked={selected === number}
