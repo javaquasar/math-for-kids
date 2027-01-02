@@ -103,7 +103,7 @@ The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) trace
 
 ## Follow-up to the W60 audit
 
-The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63](#w63) is in local development. W64 and W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63 reached Pages](deployment.md#w63-publication-record). [W64](#w64) is in local development. W65 is planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
 
 Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
 
@@ -154,7 +154,7 @@ Use the [case view](../src/library-case.tsx) for the two entry points and focus.
 
 ## W64
 
-**Explain when examples start fresh.** In [the example panel](problem-practice.md#related-examples), closing and reopening preserves both answers. Reloading restores the parent solution with both examples empty. Before entry, explain near **Choose an example** that switching or closing keeps the answers here. Leaving the problem, reloading, changing language or starting the whole problem over clears both.
+**Explain when examples start fresh.** In [the example panel](problem-practice.md#related-examples), closing and reopening preserves both answers. Reloading restores the parent solution with both examples empty. Place a short notice under **Choose an example** before either option and use it as the group's accessible description. Explain that switching examples or closing this section keeps both answers. Leaving the problem, reloading, changing language or starting the whole problem over clears both.
 
 **[QA63](quality-assurance.md#checking-the-example-notice)** — Check the notice and each return boundary on all four parents. A single-example retry clears only that example. Reuse the [W61](#w61) decision for a parent restart. Cancelling keeps both answers. Keep all eight examples temporary.
 

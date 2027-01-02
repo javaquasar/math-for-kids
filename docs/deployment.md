@@ -157,6 +157,20 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W63 publication record
+
+[PR 83](https://github.com/javaquasar/math-for-kids/pull/83) published [focus after a strategy check](problem-practice.md#testing-a-strategy-and-drawing-a-network) on 2 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53288776382/job/165028183059) and [main run](https://github.com/javaquasar/math-for-kids/actions/runs/53290112560) each passed 3,074 Vitest and 992 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `7cc42cedfb8e5ba5950f90934120ddc96673d9c9` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/53290112560/artifacts/18463731257) | 1,095 files. Client SHA-256 `e5f173eaecabd8df4157b57050afbc028671b95e45b35edeca1d7654f631fa76` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/53290112560/job/165037845113) | Deployment completed at 11:37:21 UTC. The hosted browser check passed at 11:37:43 UTC. |
+| Served files | Eleven responses returned 200 and matched the verified client byte for byte, including all three library editions. An unpublished route and a missing image each returned 404. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 31 checks passed between 11:38:11 and 11:38:59 UTC. The served revision matched before and after the visit. Each edition had 123 problems, 37 original drawings and eight temporary examples. |
+
+The independent browser checks covered Ukrainian, Russian and English at 1,440 CSS px and at 320 CSS px with 200% text. In M013 and M119, the checks followed focus to a missing opening, a missing reply and an illegal reply, including repeated checks. They also covered a losing line and a guaranteed win. The game in progress, ordinary answer and hint survived the strategy checks. Returning to the catalogue restored focus to the result. The visit also covered navigation and both reference guides.
+
 ## W61 and W62 publication record
 
 [PR 82](https://github.com/javaquasar/math-for-kids/pull/82) published [answer correction and restart](problem-practice.md#correcting-an-answer-or-starting-over) and [Activity filter recovery](problem-practice.md#finding-a-work-area) together on 1 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53204875903/job/164760142906) and [main run](https://github.com/javaquasar/math-for-kids/actions/runs/53206797662) each passed 3,074 Vitest and 977 Chromium tests.

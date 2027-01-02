@@ -75,6 +75,17 @@
   font-weight: 750;
 }
 
+#library-variant-notice {
+  display: grid;
+  gap: .3em;
+  max-inline-size: 46ch;
+  margin-block-end: .55em;
+  padding-inline-start: .55em;
+  border-inline-start: 2px solid var(--variant-edge);
+  line-height: 1.375;
+  hyphens: auto;
+}
+
 .library-variant-controls {
   display: flex;
   flex-wrap: wrap;
@@ -133,6 +144,8 @@
     padding-inline: 6px;
     border-radius: 12px;
   }
+
+  #library-variant-notice { padding-inline-start: .3em; }
 
   .library-variant {
     padding: .5em 0 0;
