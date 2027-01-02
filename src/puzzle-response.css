@@ -1,0 +1,35 @@
+.puzzle-restart-dialog {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.puzzle-restart-dialog .wb-dialog-description {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.puzzle-restart-dialog .wb-dialog-description:focus-visible {
+  outline: 3px solid var(--workbook-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 24rem) {
+  .puzzle-restart-dialog {
+    gap: .45rem;
+    padding: 12px;
+  }
+
+  .puzzle-restart-dialog .wb-dialog-title { font-size: 1.125rem; }
+  .puzzle-restart-dialog .wb-dialog-description { line-height: 1.375; }
+  .puzzle-restart-dialog .wb-button {
+    padding-block: .3rem;
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 36rem) {
+  .puzzle-restart-dialog {
+    /* Leave two lines of warning and let the dialog itself scroll if needed. */
+    grid-template-rows: auto minmax(3rem, 1fr) auto;
+  }
+}

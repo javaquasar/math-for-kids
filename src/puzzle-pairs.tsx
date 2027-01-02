@@ -5,7 +5,7 @@ import { pairCases, pairWords, type PairCase } from "./content/puzzle-pairs";
 import { editPairs, pairDraft, pairView, type PairAction } from "./learning/puzzle-pairs";
 import { pairKey, type Pair, type PairMode } from "./math/puzzle-pairs";
 import { PuzzleCaseNav, puzzleQuestionId, puzzlesStorage, usePuzzleCase } from "./puzzle-cases";
-import { WorkshopResponse } from "./workshop-response";
+import { PuzzleResponse } from "./puzzle-response";
 import { Button } from "./ui";
 import "./puzzle-pairs.css";
 
@@ -95,11 +95,14 @@ function PairExercise({ item }: { item: PairCase }) {
         </li>)}
       </ul>
     </section>
-    <WorkshopResponse idPrefix="pairs" questionId={puzzleQuestionId} workedHeading="h3" result={current.result}
+    <PuzzleResponse idPrefix="pairs" result={current.result}
       feedback={current.result && copy[current.result]} done={done}
       hint={copy[ordered ? "orderedHint" : "unorderedHint"]} hintOpen={current.hinted}
       onCheck={() => act({ type: "check" })} onHint={() => act({ type: "hint" })}
-      onReveal={() => act({ type: "reveal" })} onRetry={() => act({ type: "retry" })} workedTitle={copy.worked}>
+      onReveal={() => act({ type: "reveal" })} workedTitle={copy.worked}
+      modeName={copy[draft.mode]} editTarget={current.slots[0] && !current.slots[1] ? "pairs-second" : "pairs-first"}
+      initialTarget="pairs-first"
+      onRestart={() => save(old => old.mode === draft.mode ? editPairs(ids, old, { type: "retry" }) : old)}>
       <p>{copy[ordered ? "orderedWhy" : "unorderedWhy"]}</p>
       <ul className="pairs-list pairs-families" aria-label={copy[ordered ? "orderedSet" : "unorderedSet"]}>
         {families.map(({ forward, reverse }) => <li key={pairKey(forward, "unordered")}>
@@ -112,6 +115,6 @@ function PairExercise({ item }: { item: PairCase }) {
         <dl><div><dt>{copy.orderedSet}</dt><dd>{comparison.ordered.toLocaleString(locale)}</dd></div>
           <div><dt>{copy.unorderedSet}</dt><dd>{comparison.unordered.toLocaleString(locale)}</dd></div></dl>
       </div>}
-    </WorkshopResponse>
+    </PuzzleResponse>
   </section>;
 }

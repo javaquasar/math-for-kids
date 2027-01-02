@@ -18,6 +18,11 @@ export const referenceGuideCopy = {
       description: "You can keep working or see the words and continue with help.",
       show: "Show the words",
     },
+    glossaryWarning: {
+      title: "This list can show answers to several word cards.",
+      description: "Each answer shown counts as help on that card. Changing or clearing filters here may show more answers.",
+      show: "Show terms and rules",
+    },
   },
   uk: {
     divisibility: {
@@ -32,6 +37,11 @@ export const referenceGuideCopy = {
       title: "Тут ти побачиш слова.",
       description: "Можеш працювати далі або побачити слова й продовжити з допомогою.",
       show: "Показати слова",
+    },
+    glossaryWarning: {
+      title: "У цьому списку можуть бути відповіді до кількох карток зі словами.",
+      description: "Кожна показана відповідь зараховується як підказка для цієї картки. Якщо змінити або скинути тут фільтри, можна побачити й інші відповіді.",
+      show: "Показати терміни й правила",
     },
   },
   ru: {
@@ -48,6 +58,11 @@ export const referenceGuideCopy = {
       description: "Можешь продолжить самостоятельно или посмотреть слова и продолжить с помощью.",
       show: "Показать слова",
     },
+    glossaryWarning: {
+      title: "В этом списке могут быть ответы на несколько карточек со словами.",
+      description: "Каждый показанный ответ считается подсказкой для этой карточки. Если изменить или сбросить фильтры, можно увидеть и другие ответы.",
+      show: "Показать термины и правила",
+    },
   },
 } satisfies Record<Locale, Record<Guide, { title: string; label: string; description: string }> &
-  { warning: { title: string; description: string; show: string } }>;
+  Record<"warning" | "glossaryWarning", { title: string; description: string; show: string }>>;

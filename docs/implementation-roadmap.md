@@ -283,12 +283,13 @@ The [five priorities from W60](library-teaching-usability-audit.md#priorities-an
 
 ## After W65
 
-The [site audit](site-audit-w65.md) informs eleven [proposals](site-development-plan-w65.md#sequence-and-dependencies). See [QA65–QA75](quality-assurance.md#proposed-checks-after-w65) for the corresponding checks. Implementation and any new study require separate decisions.
+The [site audit](site-audit-w65.md) sets the [order and dependencies](site-development-plan-w65.md#sequence-and-dependencies). **W66–W68 are local implementations.** [QA65–QA67](quality-assurance.md#checks-after-w65) cover the candidate. W69–W76 remain proposals, each subject to a separate decision.
 
-| Priority | Proposed stages |
+| Priority | Stages |
 | --- | --- |
 | Protect recall and interpretation | [W66 glossary consent](site-development-plan-w65.md#w66) and [W67 C09 wording and choice order](site-development-plan-w65.md#w67) |
-| Keep work and use a rule | [W68 puzzle correction](site-development-plan-w65.md#w68), [W69 Arithmetic words rounds](site-development-plan-w65.md#w69) and [W70 divisibility guide and practice](site-development-plan-w65.md#w70) |
+| Preserve unfinished work | [W68 puzzle correction](site-development-plan-w65.md#w68) |
+| Resume practice or try a rule | [W69 Arithmetic words rounds](site-development-plan-w65.md#w69) and [W70 divisibility guide and practice](site-development-plan-w65.md#w70) |
 | Explain the current state | [W71 Today summaries](site-development-plan-w65.md#w71) and [W72 motion settings](site-development-plan-w65.md#w72) |
 | Reach an activity and recover | [W73 narrow navigation](site-development-plan-w65.md#w73) and [W74 delayed loading](site-development-plan-w65.md#w74) |
 | Gather evidence before expanding | [W75 delivery comparison](site-development-plan-w65.md#w75) and [W76 device and learner decisions](site-development-plan-w65.md#w76) |

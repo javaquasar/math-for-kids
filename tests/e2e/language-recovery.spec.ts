@@ -83,7 +83,7 @@ test("the glossary list protects recent words and requires consent after a clue"
   await page.locator("#reference").click();
   await expect(page.getByRole("button", { name: "Keep trying" })).toBeVisible();
   expect(await page.getByRole("main").ariaSnapshot()).not.toMatch(/\bremainder\b/i);
-  await page.getByRole("button", { name: "Show the word" }).click();
+  await page.getByRole("button", { name: "Show terms and rules", exact: true }).click();
   await expect(page.locator(".reference-entry")).toHaveCount(15);
   await page.locator("#review").click();
   await page.locator("#open-C11").click();

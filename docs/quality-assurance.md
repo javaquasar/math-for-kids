@@ -71,15 +71,15 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA63 | [Explain temporary answers](#checking-the-example-notice) | The notice agrees with when both answers disappear. | Eight examples, two restart scopes and each visit boundary. |
 | QA64 | [Review two possible clues](#checking-the-weighing-hint-and-subject-label) | The weighing hint and subject label allow the learner to reason. | Independent reasoning, subject membership and editorial decisions by language. |
 
-## Proposed checks after W65
+## Checks after W65
 
-These scenarios map to the [site audit](site-audit-w65.md) and [proposed sequence](site-development-plan-w65.md#sequence-and-dependencies). Each linked stage gives the starting conditions, counterexamples and earlier checks to repeat. The rows record acceptance criteria only.
+QA65–QA67 apply to the local W66–W68 candidate. QA68–QA75 cover proposals. Use the [site audit](site-audit-w65.md#findings) for the released baseline and the [plan](site-development-plan-w65.md#sequence-and-dependencies) for dependencies. The scenarios below specify acceptance criteria.
 
 | ID | Exercise | Expected observation | Evidence |
 | --- | --- | --- | --- |
-| QA65 | [Explain the scope of glossary help](site-development-plan-w65.md#w66) | The warning covers every answer the learner might see. Only actual disclosure counts as help. | Three partial word cards, saved filters, cancellation, re-entry and cue history. |
-| QA66 | [Check C09 without a wording cue](site-development-plan-w65.md#w67) | Question wording and starting with a factor or the product no longer predict the correct position. | Both claims on six facts in three editions, old shortcuts, saved choices and review order. |
-| QA67 | [Continue a Math puzzle](site-development-plan-w65.md#w68) | Correction keeps existing work. An intentional restart clears just the stated scope. | Pair modes, grid marks, geometry, shared controls and workbook regressions. |
+| QA65 | [Explain the scope of glossary help](site-development-plan-w65.md#w66) | The warning covers every answer the learner might see. Only actual disclosure counts as help. | [Glossary consent](../tests/e2e/glossary-consent.spec.ts) with three partial answers, a failed load, saved filters, a new tab and assisted submission. |
+| QA66 | [Check C09 without a wording cue](site-development-plan-w65.md#w67) | Question wording and starting with a factor or the product no longer predict the correct position. | [Claims](../tests/unit/m2-claims.test.ts), [order](../tests/e2e/m2-order.spec.ts), [earlier selections and C11](../tests/e2e/c09-neutral-choice.spec.ts). |
+| QA67 | [Continue a Math puzzle](site-development-plan-w65.md#w68) | Correction keeps existing work. An intentional restart clears just the stated scope. | [Correction targets](../tests/unit/puzzles-w68.test.ts), [restart and recovery](../tests/e2e/puzzles-w68.spec.ts) and [workbook regressions](#workshop-checks). |
 | QA68 | [Choose an Arithmetic words round](site-development-plan-w65.md#w69) | The child can resume or explicitly replace an unfinished round in this language. | Mixed and Division, saved entry, changed scope, cancellation and replay. |
 | QA69 | [Move between divisibility rules and practice](site-development-plan-w65.md#w70) | Each supported topic opens the intended activity without overwriting earlier work. | All 17 guide singles and eight groups, independent arithmetic, return and exposure checks. |
 | QA70 | [Finish with an accurate summary](site-development-plan-w65.md#w71) | Today describes the relevant round and the actual reason for a return. | Fresh, closed and empty visits, assisted and independent answers, dates and progress. |
@@ -88,6 +88,12 @@ These scenarios map to the [site audit](site-audit-w65.md) and [proposed sequenc
 | QA73 | [Wait for or retry a delayed load](site-development-plan-w65.md#w74) | A learner can recover safely. An older response cannot replace newer work. | Held and failed requests, late delivery, return focus and pending writes. |
 | QA74 | [Measure library delivery](site-development-plan-w65.md#w75) | A controlled comparison supports a decision to retain or revise delivery. | Paired builds, same-build variation, requests, useful controls, saves and reloads. |
 | QA75 | [Separate device and learner evidence](site-development-plan-w65.md#w76) | Physical access and delayed reasoning each have their own decision or an explicit gap. | Existing device records and eligible two-visit comparisons with help recorded separately. |
+
+### Regression checks after W65
+
+- **QA65.** Open [Terms and rules](language-selection.md#glossary-and-term-practice) with C06, C11 and C15 drafts. Compare the warning and accessibility tree for a saved match and a miss. Approval alone creates no cue. Count help by displayed word, preserve input and verify one assisted C06 answer due the next day. With an approved empty result in one tab and a new protected draft in another, try clearing the search before the first tab regains focus. No title may flash before renewed consent. Recheck a direct entry, a guide and a different language.
+- **QA66.** For [C09](learning-cards.md#early-contrasts), recalculate both statements in all 18 presentations. Check names and order by keyboard, touch and accessibility tree. Test the old question-only shortcut and a fixed or alternating position. Each fails on at least one case. Restore an earlier `q` on A with and without a clue. Check the miss, reload and correct it. Expect assistance with the clue and a correction without it. Preserve the C11 recall guard.
+- **QA67.** Repeat the [puzzle checks](#math-puzzle-checks) with two pairs, then three, then 19 of 20. Compare continuing, cancelling and confirming after a reload. Protect the other mode, other grids and a pending placement. Follow each focus change. At 320 × 680 with doubled text check all three languages. At 320 × 480 with doubled Russian text, reach the geometry warning by Shift+Tab, read at least two lines, scroll to the end and press Escape to return to the restart button.
 
 ## Recall across activities
 
@@ -1102,7 +1108,7 @@ Run [W25](problem-practice.md#creative-mathematics) in English, Ukrainian and Ru
 
 ### Math puzzle checks
 
-Use the [D30–D32 plan](divisibility-development-plan.md#math-workshop) and [practice contract](problem-practice.md#math-puzzles). Verify a direct visit, a refresh under the project prefix and a return to the Practice entry. Exercise the keyboard and touch controls in English, Ukrainian and Russian. Check 44 px targets, focus, non-color cues, narrow layouts and 200% text. Inspect each initial diagram and its accessible equivalent for premature answers. Check a hint, a mistaken attempt, a correction, the worked answer and retry.
+Use the [D30–D32 plan](divisibility-development-plan.md#math-workshop) and [practice contract](problem-practice.md#math-puzzles). Verify a direct visit, a refresh under the project prefix and a return to the Practice entry. Exercise the keyboard and touch controls in English, Ukrainian and Russian. Check 44 px targets, focus, non-color cues, narrow layouts and 200% text. Inspect each initial diagram and its accessible equivalent for premature answers. Check a hint, a mistaken attempt, a correction, the worked answer and [a confirmed restart](#regression-checks-after-w65).
 
 Save a partial answer and change language in all six directions. Verify the same mathematical work with newly localized labels. Switch cases, reload and return to the draft. Check that existing practice, the 15 assessed skills, submitted attempts, queued reviews, language-specific terms and awards remain intact. Distinguish Chromium emulation from physical devices and assistive technology.
 

@@ -149,14 +149,22 @@ function fingerprint(scenes: Scene[]) {
   }).sort().join("|");
 }
 
-function checkFactorClaims(item: Example) {
+const firstFactorClaim: Partial<Record<Example["id"], "p" | "q">> = {
+  A: "p", B: "p", C: "p", D: "q", E: "q", F: "p",
+};
+
+function orderFactorClaims(item: Example): Example {
   const fact = item.scenes[0];
   const start = fact.kind === "fact" && String(["A", "C", "E"].includes(item.id) ? fact.left : fact.product);
-  const [first, second] = item.choices;
-  if (!start || item.choices.length !== 2 || first.id !== "q" || second.id !== "p" ||
+  const first = firstFactorClaim[item.id];
+  const p = item.choices.find(option => option.id === "p");
+  const q = item.choices.find(option => option.id === "q");
+  if (!start || !first || item.choices.length !== 2 || !p || !q ||
     item.choices.some(({ label }) => label.match(/^\d+/)?.[0] !== start)) {
-    throw new Error("Factor claims must begin with the same reviewed value in " + item.equivalenceId);
+    throw new Error("Expected both factor claims with the same reviewed leading value in " + item.equivalenceId);
   }
+  // Change only display order. The answer and stored responses still refer to the original IDs.
+  return { ...item, choices: first === "p" ? [p, q] : [q, p] };
 }
 
 export function withReviewCases(data: Inventory) {
@@ -179,13 +187,13 @@ export function withReviewCases(data: Inventory) {
       throw new Error("Equivalent picture reused for " + card.id);
     }
     const taught = data.lessons.find(lesson => lesson.id === card.lesson)?.scenes ?? [];
-    for (const item of cases) {
+    for (const [index, item] of cases.entries()) {
       if (fingerprint(taught) === fingerprint(item.scenes)) {
         throw new Error("Teaching picture reused for " + item.equivalenceId);
       }
       try {
         solveExample(card.id, item);
-        if (card.id === "C09") checkFactorClaims(item);
+        if (card.id === "C09") cases[index] = orderFactorClaims(item);
       } catch (error) {
         throw new Error("Invalid review case " + item.equivalenceId, { cause: error });
       }

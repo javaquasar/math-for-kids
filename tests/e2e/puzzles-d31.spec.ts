@@ -69,7 +69,9 @@ test("D31 cycles the same editable cell and detects row conflict, column conflic
   await press(page, "logic-check");
   await result(page, "complete");
   await expect(worked(page)).toBeVisible();
-  await press(page, "logic-retry");
+  await press(page, "logic-restart");
+  await press(page, "logic-restart-confirm");
+  await expect(cell(page, "ada", "window")).toBeFocused();
   await expect(worked(page)).toBeHidden();
   await expect(cell(page, "ada", "window")).toHaveAttribute("data-mark", "unknown");
 });
