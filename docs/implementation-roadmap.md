@@ -271,7 +271,7 @@ The [library plan](library-development-plan.md) builds on the [published W50 che
 
 ## Library follow-up
 
-The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record) together. [W63 reached Pages](deployment.md#w63-publication-record) with focus changes for the W56 strategy checks. [W64 reached Pages](deployment.md#w64-publication-record) with a notice for the W30 and W59 examples that follows the W61 restart rules. W65 is in local development. Check the revised wording against the W54 planner, W51 subject filter and W62 catalogue behaviour.
+The [five priorities from W60](library-teaching-usability-audit.md#priorities-and-retests) set the order. [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record) together. [W63 reached Pages](deployment.md#w63-publication-record) with focus changes for the W56 strategy checks. [W64 reached Pages](deployment.md#w64-publication-record) with a notice for the W30 and W59 examples that follows the W61 restart rules. [W65 reached Pages](deployment.md#w65-publication-record) with a clearer English M028 hint and a neutral subject label in all three editions.
 
 | Stage | Learner or reviewer task | Acceptance evidence |
 | --- | --- | --- |
@@ -280,6 +280,18 @@ The [five priorities from W60](library-teaching-usability-audit.md#priorities-an
 | [W63](library-development-plan.md#w63) | Reach a missing or illegal move directly after checking a strategy | [QA62](quality-assurance.md#checking-focus-after-a-strategy-error) Follow focus and feedback through both games without losing other choices. |
 | [W64](library-development-plan.md#w64) | Learn when temporary answers disappear | [QA63](quality-assurance.md#checking-the-example-notice) Compare the notice with all eight examples and each return path. |
 | [W65](library-development-plan.md#w65) | Review the weighing hint and subject label for unintended clues | [QA64](quality-assurance.md#checking-the-weighing-hint-and-subject-label) Compare readings, preview exposure and wording across all three editions. |
+
+## After W65
+
+The [site audit](site-audit-w65.md) informs eleven [proposals](site-development-plan-w65.md#sequence-and-dependencies). See [QA65–QA75](quality-assurance.md#proposed-checks-after-w65) for the corresponding checks. Implementation and any new study require separate decisions.
+
+| Priority | Proposed stages |
+| --- | --- |
+| Protect recall and interpretation | [W66 glossary consent](site-development-plan-w65.md#w66) and [W67 C09 wording and choice order](site-development-plan-w65.md#w67) |
+| Keep work and use a rule | [W68 puzzle correction](site-development-plan-w65.md#w68), [W69 Arithmetic words rounds](site-development-plan-w65.md#w69) and [W70 divisibility guide and practice](site-development-plan-w65.md#w70) |
+| Explain the current state | [W71 Today summaries](site-development-plan-w65.md#w71) and [W72 motion settings](site-development-plan-w65.md#w72) |
+| Reach an activity and recover | [W73 narrow navigation](site-development-plan-w65.md#w73) and [W74 delayed loading](site-development-plan-w65.md#w74) |
+| Gather evidence before expanding | [W75 delivery comparison](site-development-plan-w65.md#w75) and [W76 device and learner decisions](site-development-plan-w65.md#w76) |
 
 ## Handoff record
 

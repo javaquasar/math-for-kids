@@ -157,6 +157,20 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W65 publication record
+
+[PR 85](https://github.com/javaquasar/math-for-kids/pull/85) published the [weighing hint and subject label](library-development-plan.md#w65) on 2 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53314400981/job/165108559140) and [main run](https://github.com/javaquasar/math-for-kids/actions/runs/53315887514) each passed 3,076 Vitest and 1,013 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `2f64dcff8d3b6a98387a2d3c7513fc4c10b5d79e` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/53315887514/artifacts/18472129730) | 1,095 files. Client SHA-256 `f634cdd5a30a22de2ff9a0b23dafb40a83f2e8a3d5cfd2a3be07aad64f0d26b6` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/53315887514/job/165117971149) | Deployment completed at 15:27:17 UTC. The hosted browser check passed at 15:27:33 UTC. |
+| Served files | Eleven responses returned 200 and matched the verified client byte for byte, including all three library editions. An unpublished route and a missing image each returned 404. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 31 checks passed. The served revision matched at 15:28:05 UTC before the browser checks and 15:28:44 UTC afterwards. Each edition had 123 problems, 37 original drawings and eight temporary examples. |
+
+Six synthetic profiles covered English, Ukrainian and Russian with a keyboard at 1,440 CSS px and emulated touch at 320 CSS px with 200% text. They checked the five subject results, 18 openings of M075 by number, subject or strategy path, and 30 readings of the M028 scale diagrams. The selected subject and an unfinished weighing plan survived reload. The checks compared the visible pans and their accessible descriptions. Screen reader speech and children's reasoning remain open for observation.
+
 ## W64 publication record
 
 [PR 84](https://github.com/javaquasar/math-for-kids/pull/84) published the [notice about temporary answers](problem-practice.md#related-examples) on 2 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53297805197/job/165056568719) and [main run](https://github.com/javaquasar/math-for-kids/actions/runs/53299389940) each passed 3,074 Vitest and 1,007 Chromium tests.

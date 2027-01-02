@@ -71,6 +71,24 @@ W01 includes [automated verification](deployment.md#local-commands) for the docu
 | QA63 | [Explain temporary answers](#checking-the-example-notice) | The notice agrees with when both answers disappear. | Eight examples, two restart scopes and each visit boundary. |
 | QA64 | [Review two possible clues](#checking-the-weighing-hint-and-subject-label) | The weighing hint and subject label allow the learner to reason. | Independent reasoning, subject membership and editorial decisions by language. |
 
+## Proposed checks after W65
+
+These scenarios map to the [site audit](site-audit-w65.md) and [proposed sequence](site-development-plan-w65.md#sequence-and-dependencies). Each linked stage gives the starting conditions, counterexamples and earlier checks to repeat. The rows record acceptance criteria only.
+
+| ID | Exercise | Expected observation | Evidence |
+| --- | --- | --- | --- |
+| QA65 | [Explain the scope of glossary help](site-development-plan-w65.md#w66) | The warning covers every answer the learner might see. Only actual disclosure counts as help. | Three partial word cards, saved filters, cancellation, re-entry and cue history. |
+| QA66 | [Check C09 without a wording cue](site-development-plan-w65.md#w67) | Question wording and starting with a factor or the product no longer predict the correct position. | Both claims on six facts in three editions, old shortcuts, saved choices and review order. |
+| QA67 | [Continue a Math puzzle](site-development-plan-w65.md#w68) | Correction keeps existing work. An intentional restart clears just the stated scope. | Pair modes, grid marks, geometry, shared controls and workbook regressions. |
+| QA68 | [Choose an Arithmetic words round](site-development-plan-w65.md#w69) | The child can resume or explicitly replace an unfinished round in this language. | Mixed and Division, saved entry, changed scope, cancellation and replay. |
+| QA69 | [Move between divisibility rules and practice](site-development-plan-w65.md#w70) | Each supported topic opens the intended activity without overwriting earlier work. | All 17 guide singles and eight groups, independent arithmetic, return and exposure checks. |
+| QA70 | [Finish with an accurate summary](site-development-plan-w65.md#w71) | Today describes the relevant round and the actual reason for a return. | Fresh, closed and empty visits, assisted and independent answers, dates and progress. |
+| QA71 | [Explain Still steps](site-development-plan-w65.md#w72) | Settings agrees with the saved choice and the effect of reduced motion. | Reload, language change, save failure, both preferences and lab replay. |
+| QA72 | [Reach Learn and Today on a narrow screen](site-development-plan-w65.md#w73) | The first useful action is easier to reach and the other destinations remain accessible. | Paired measurements, menu focus and return, distinct Challenges links, keyboard and touch. |
+| QA73 | [Wait for or retry a delayed load](site-development-plan-w65.md#w74) | A learner can recover safely. An older response cannot replace newer work. | Held and failed requests, late delivery, return focus and pending writes. |
+| QA74 | [Measure library delivery](site-development-plan-w65.md#w75) | A controlled comparison supports a decision to retain or revise delivery. | Paired builds, same-build variation, requests, useful controls, saves and reloads. |
+| QA75 | [Separate device and learner evidence](site-development-plan-w65.md#w76) | Physical access and delayed reasoning each have their own decision or an explicit gap. | Existing device records and eligible two-visit comparisons with help recorded separately. |
+
 ## Recall across activities
 
 Reproduce [the two disclosure paths and their controls](site-audit.md#a1--a-disclosed-word-can-earn-independent-credit) in separate clean profiles. Identify the **first** visible or spoken disclosure for the chosen edition. The M036 question and hint can supply different words. Compare the library with the glossary on C06 and C11. Include C15, a term in the question itself, a list preview, a closed panel, a reopened hint and a language switch with a draft. Inspect both text and the accessibility tree.
