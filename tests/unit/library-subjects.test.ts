@@ -146,6 +146,13 @@ test("W51 gives the selector and every stable key distinct local and recall-safe
   checkCopy(copy);
 });
 
+test("W65 gives the five matching and guarantee cases a neutral subject label in each edition", () => {
+  expect(publishedIds.filter(id => hasLibrarySubject(id, "pigeonhole")))
+    .toEqual(["M028", "M068", "M069", "M075", "M078"]);
+  expect(locales.map(locale => copy[locale].subjects.pigeonhole))
+    .toEqual(["Matches and guarantees", "Збіги й гарантії", "Совпадения и гарантии"]);
+});
+
 test("W51 rejects missing and unknown locales, absent and repeated option labels, and foreign script", () => {
   expect(() => checkCopy({ en: copy.en, uk: copy.uk })).toThrow("Subject copy locales");
   expect(() => checkCopy({ ...copy, fr: copy.en })).toThrow("Subject copy locales");

@@ -669,7 +669,7 @@
     "answer": 2,
     "en": [
       "Four tiles look identical, but exactly one is lighter or heavier than the other three. You have a balance scale and no weights. What is the smallest number of weighings that guarantees finding the odd tile?",
-      "Weigh one tile against another. In either outcome, find a tile that must have the standard weight.",
+      "Weigh one tile against another. For each possible reading, find a tile that must have the standard weight.",
       "If the first pair balances, both tiles are standard. Compare one unweighed tile to a standard tile. An imbalance identifies the unweighed tile on the scale, and a balance identifies the fourth tile. If the first pair does not balance, the odd tile is one of that pair. Compare one of them with an unweighed tile, which is standard. A balance identifies the other tile from the first pair, and an imbalance identifies the tested one. One weighing has only three results for four possible odd tiles, so two are necessary."
     ],
     "uk": [
