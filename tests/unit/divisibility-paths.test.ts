@@ -38,7 +38,7 @@ test("path-only work cannot create or change the resume position", () => {
   const only = { "divisibility-path-v1/digits": "practice", "divisibility-path-v1/work/groups": groupRounds.initial() };
   expect(savedWorkbook(only)).toBeNull();
   const book = changeRound(startBook({}, 55), { index: 4 });
-  for (const version of [2, 3]) {
+  for (const version of [2, 3, 4]) {
     expect(savedWorkbook({ ...only, ["divisibility-book-v" + version]: book })).toEqual({ view: "practice", index: 4 });
   }
   expect(savedWorkbook({ "divisibility-position-v1": { topic: 0, mode: "one", index: 3 } })?.index).toBe(3);
@@ -49,8 +49,7 @@ test("resume reads the active activity, including old settings, without changing
   for (const mode of ["combine", "build"] as const) {
     const slices = { "divisibility-view-v1": mode, ["divisibility-lab-v1/" + mode]: moveLab(initialLab(mode), 2) };
     expect(savedWorkbook(slices)).toEqual({ view: mode, index: 2 });
-    expect(savedWorkbook({ ...slices, "divisibility-lab-v2/combine": moveLab(initialLab("combine"), 3) })?.index)
-      .toBe(mode === "combine" ? 3 : 2);
+    expect(savedWorkbook({ ...slices, ["divisibility-lab-v2/" + mode]: moveLab(initialLab(mode), 3) })?.index).toBe(3);
   }
   for (const version of [1, 2]) {
     expect(savedWorkbook({ "divisibility-view-v3": "reason", ["divisibility-reasoning-v" + version]:

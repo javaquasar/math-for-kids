@@ -2,12 +2,12 @@ import { modes, roundSize, topics, type Level, type Mode } from "../content/divi
 import type { Draft } from "./divisibility";
 
 export type Selection = { topic: number; mode: Mode; level: Level };
-export type Round = { generator?: 2 | 3; seed: number; index: number; drafts: Record<number, Draft> };
+export type Round = { generator?: 2 | 3 | 4; seed: number; index: number; drafts: Record<number, Draft> };
 export type Pair = { current: Round; previous?: Round; latest: number };
-export type Book = Selection & { generator?: 3; seed: number; groups: Record<string, Pair> };
+export type Book = Selection & { generator?: 3 | 4; seed: number; groups: Record<string, Pair> };
 
 export const key = ({ topic, mode, level }: Selection) => [topics[topic].join("-"), mode, level].join("/");
-export const blank = (seed: number, generator?: 2 | 3): Round => ({ ...(generator && { generator }), seed, index: 0, drafts: {} });
+export const blank = (seed: number, generator?: 2 | 3 | 4): Round => ({ ...(generator && { generator }), seed, index: 0, drafts: {} });
 
 export function startBook(slices: Record<string, unknown>, seed: number): Book {
   const position = slices["divisibility-position-v1"] as { topic: number; mode: Mode; index: number } | undefined;
@@ -31,7 +31,7 @@ export function startBook(slices: Record<string, unknown>, seed: number): Book {
       if (active || !selection) selection = here;
     }
   }
-  return { generator: 3, topic: 0, mode: "decide", level: 1, ...selection, seed, groups };
+  return { generator: 4, topic: 0, mode: "decide", level: 1, ...selection, seed, groups };
 }
 
 export function activeRounds(book: Book): Pair {

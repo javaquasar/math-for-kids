@@ -66,9 +66,11 @@ function multiset(tiles: readonly number[]) {
   return [...tiles].sort((a, b) => a - b).join("");
 }
 
-function construct(ds: readonly Divisor[], goal: BuildGoal, index: number, level: Level, seed: number) {
+function construct(ds: readonly Divisor[], goal: BuildGoal, index: number, level: Level, seed: number, generator: 1 | 2) {
   const draw = seededDraw(`${ds.join("-")}/${goal}/${level}`, seed);
-  const impossibleCount = 1 + draw(2);
+  const drawnCount = 1 + draw(2);
+  // Only a full search shows that tiles cannot make a multiple of 7. Newer rounds leave those sets out.
+  const impossibleCount = generator === 2 && ds.length === 1 && ds[0] === 7 ? 0 : drawnCount;
   const challenge = shuffled(Array.from({ length: roundSize }, (_, i) => i < impossibleCount), draw);
   const width = level + 3;
   const scale = 10 ** (width - 1);
@@ -123,9 +125,9 @@ function construct(ds: readonly Divisor[], goal: BuildGoal, index: number, level
   return tiles;
 }
 
-export function buildExercise(ds: readonly Divisor[], goal: BuildGoal, index: number, level: Level, seed: number): BuildExercise {
+export function buildExercise(ds: readonly Divisor[], goal: BuildGoal, index: number, level: Level, seed: number, generator: 1 | 2 = 1): BuildExercise {
   validate(ds, topics, index, level, seed);
   if (!buildGoals.includes(goal)) throw new RangeError("Unknown construction goal");
-  return { id: ["d4", "v1", ds.join("-"), goal, level, seed, index].join("/"), ds, goal,
-    tiles: construct(ds, goal, index, level, seed) };
+  return { id: ["d4", "v" + generator, ds.join("-"), goal, level, seed, index].join("/"), ds, goal,
+    tiles: construct(ds, goal, index, level, seed, generator) };
 }

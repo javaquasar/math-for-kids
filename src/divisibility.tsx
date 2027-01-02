@@ -162,11 +162,13 @@ function PathPractice() {
   return <Task q={pathExercise()} draft={draft} save={save} />;
 }
 
+const earlierBooks = ["divisibility-book-v3", "divisibility-book-v2"] as const;
+
 function Practice() {
   const { locale } = useLanguage();
   const copy = wording(locale);
   const { profile, status } = useProgress();
-  const [book, save] = useSaved<Book | null>("divisibility-book-v3", null, "divisibility-book-v2");
+  const [book, save] = useSaved<Book | null>("divisibility-book-v4", null, earlierBooks);
   const [learning, learn] = useState(false);
   const [recalling, recall] = useState(false);
   const focus = useRef(false);

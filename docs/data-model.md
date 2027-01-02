@@ -162,23 +162,27 @@ Exercise upgrades using **synthetic schema 1** records, including a pending subm
 
 ## Workbook versions
 
-Practice, Combine tests and Reasoning each read the earlier record only when the new key is absent. The first save writes a separate record and leaves the earlier one available to an older client. Once a new record exists, edits from a rolled-back client stay separate. There is no automatic merge.
+Practice, Combine tests, Build a number and Reasoning each read the most recent earlier record only when the new key is absent. The first save writes a separate record and leaves the earlier ones available to an older client. Once a new record exists, edits from a rolled-back client stay separate. There is no automatic merge.
 
-| Activity | Earlier key | D14 key |
+| Activity | Earlier keys, newest first | Current key |
 | --- | --- | --- |
-| Practice | `divisibility-book-v2` | `divisibility-book-v3` |
+| Practice | `divisibility-book-v3`, `divisibility-book-v2` | `divisibility-book-v4` |
 | Combine tests | `divisibility-lab-v1/combine` | `divisibility-lab-v2/combine` |
+| Build a number | `divisibility-lab-v1/build` | `divisibility-lab-v2/build` |
 | Reasoning | `divisibility-reasoning-v1` | `divisibility-reasoning-v2` |
 
-Build a number and D6–D9 keep their existing keys. New rounds record the generator version in `generator`. Restore both the current and previous rounds with their original seeds, positions, drafts and versions. Resolve a missing version from the historical activity and seed. Never upgrade a saved prompt in place.
+D6–D9 keep their existing keys. New rounds record the generator version in `generator`. Restore both the current and previous rounds with their original seeds, positions, drafts and versions. Resolve a missing version from the historical activity and seed. Never upgrade a saved prompt in place.
 
 | Activity | Earlier work | New rounds |
 | --- | --- | --- |
-| Practice (D1) | Seed 0 always uses the fixed bank. An unversioned positive seed uses generator v2. | v3 |
+| Practice (D1) | Seed 0 always uses the fixed bank. An unversioned positive seed uses generator v2. Rounds marked v3 keep that generator. | v4 |
 | Combine tests (D3) | An unversioned round uses v1. | v2 |
-| Build a number and D6–D9 | An unversioned round uses v1. | v1 |
+| Build a number (D4) | An unversioned round uses v1. Rounds marked v1 keep that generator. | v2 |
+| D6–D9 | An unversioned round uses v1. | v1 |
 
-An old D1 or D3 book can identify the current settings without storing a round for them. Preserve that implicit round with its historical generator even if the learner changes settings before answering. Previously unused settings and **New round** use the new generator. A swap exchanges the two saved rounds without rewinding `latest`. The seed search advances from `latest` and wraps from 2,147,483,647 to 1.
+Practice v4 limits each gap round to one question where every legal digit works. Build a number v2 leaves out impossible sets for 7 and otherwise repeats v1.
+
+An old D1, D3 or D4 book can identify the current settings without storing a round for them. Preserve that implicit round with its historical generator even if the learner changes settings before answering. Previously unused settings and **New round** use the new generator. A swap exchanges the two saved rounds without rewinding `latest`. The seed search advances from `latest` and wraps from 2,147,483,647 to 1.
 
 The [repeat check](problem-practice.md#returning-to-a-round) compares mathematical tasks. D1 uses the tests, activity and prompt or unordered options. D3 uses the tests and gaps. D4 uses the tests, goal and all tile values including repeats. D6 uses the number, target and set of candidates. D7 uses the total and group size. D8 uses both bounds, the last digit and the tests. D9 uses the starting total, direction and sizes regardless of the story theme.
 

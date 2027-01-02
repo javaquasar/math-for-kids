@@ -100,8 +100,8 @@ test("D14 restores old D1 and D3 prompts, exact order and partial work after a n
   await press(page, "dv-new");
   const newD1 = await numeral(page, ".dv-numeral");
   expect(newD1).not.toBe("6?98");
-  expect((await readProfile(page)).slices["divisibility-book-v3"]).toMatchObject({
-    groups: { "2-3/all/1": { current: { generator: 3 }, previous: { seed: 1 } } },
+  expect((await readProfile(page)).slices["divisibility-book-v4"]).toMatchObject({
+    groups: { "2-3/all/1": { current: { generator: 4 }, previous: { seed: 1 } } },
   });
   await press(page, "dv-previous-round");
   expect(await numeral(page, ".dv-numeral")).toBe("6?98");

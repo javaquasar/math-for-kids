@@ -56,8 +56,11 @@ function linkedSlots(digits: readonly string[], leading: boolean) {
   return slots;
 }
 
-function missingDigits(bounds: Bounds, period: number, level: Level, all: boolean, size: number, draw: Draw, focusUnits: boolean): Question[] {
+function missingDigits(bounds: Bounds, period: number, level: Level, all: boolean, size: number, draw: Draw,
+  focusUnits: boolean, limitFree: boolean): Question[] {
   const width = String(bounds.min).length;
+  // Raising every gap by one adds this amount. When the period divides it, every legal digit works.
+  const free = (slots: readonly number[]) => slots.reduce((sum, slot) => sum + 10 ** (width - 1 - slot), 0) % period === 0;
   // Save one fixed ending for reflection. The other five questions require the units digit.
   const positions = focusUnits ? [1 + draw(2), 3, 3, 3, 3, 3] : level === 1 ? [1, 2, 2, 3, 3, 3] : Array.from({ length: width - 1 }, (_, index) => index + 1);
   const placeOrder = shuffled(positions, draw);
@@ -65,16 +68,26 @@ function missingDigits(bounds: Bounds, period: number, level: Level, all: boolea
   const leadingCase = level > 1 ? 1 + draw(size - 1) : -1;
   const pairCases = level === 2 ? new Set(shuffled(Array.from({ length: size }, (_, i) => i), draw).slice(0, 3)) : new Set<number>();
   const used = new Set<string>();
+  const informative = positions.filter(slot => !free([slot]));
+  // Reserve the round's only free gap for the leading digit, where it may be unavoidable.
+  let freeAvailable = level === 1;
   return Array.from({ length: size }, (_, index) => {
     const leading = index === leadingCase;
+    const mayBeFree = !limitFree || leading || freeAvailable;
     const linked = all && (level === 3 || pairCases.has(index));
     for (const witness of candidates(bounds, period, 0, draw)) {
       const digits = [...String(witness)];
       const pairs = linked ? shuffled(linkedSlots(digits, leading), draw) : [[leading ? 0 : placeOrder[index % placeOrder.length]]];
-      for (const slots of pairs) {
+      for (const planned of pairs) {
+        let slots = planned;
+        if (!mayBeFree && free(planned)) {
+          if (linked) continue;
+          slots = [informative[index % informative.length]];
+        }
         const prompt = digits.map((digit, position) => slots.includes(position) ? "?" : digit).join("");
         if (used.has(prompt)) continue;
         used.add(prompt);
+        if (free(slots)) freeAvailable = false;
         return { prompt, options: Array.from({ length: 10 }, (_, digit) => digit) };
       }
     }
@@ -83,7 +96,7 @@ function missingDigits(bounds: Bounds, period: number, level: Level, all: boolea
 }
 
 export function generateRound(ds: readonly Divisor[], mode: Mode, level: Level, seed: number, size: number,
-  stream: "original" | "practice" | "combine" = "original"): Question[] {
+  stream: "original" | "practice" | "combine" = "original", limitFree = false): Question[] {
   const topic = ds.join("-");
   const draw = seededDraw(seed, stream === "combine" ? "combine/" + topic : topic, mode, level);
   const scale = 10 ** (level + 2);
@@ -95,7 +108,7 @@ export function generateRound(ds: readonly Divisor[], mode: Mode, level: Level, 
   const period = throughNextMultiple(1, ds);
   if (mode === "one" || mode === "all") {
     const focusUnits = stream === "practice" && level === 1 && [2, 5, 10].includes(period);
-    return missingDigits(bounds, period, level, mode === "all", size, draw, focusUnits);
+    return missingDigits(bounds, period, level, mode === "all", size, draw, focusUnits, limitFree);
   }
 
   const pickNumber = numberPicker(bounds, period, draw);

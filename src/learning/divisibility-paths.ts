@@ -23,14 +23,13 @@ export function savedWorkbook(slices: Record<string, unknown>): SavedPosition | 
     .find((value): value is View => views.some(view => view === value));
   const view = selected ?? "practice";
   if (view === "practice") {
-    const book = (slices["divisibility-book-v3"] ?? slices["divisibility-book-v2"]) as Book | undefined;
+    const book = (slices["divisibility-book-v4"] ?? slices["divisibility-book-v3"] ?? slices["divisibility-book-v2"]) as Book | undefined;
     if (!selected && !book && !slices["divisibility-position-v1"] &&
       !Object.keys(slices).some(key => key.startsWith("divisibility-v1/"))) return null;
     return { view, index: activeRounds(book ?? startBook(slices, 1)).current.index };
   }
   if (view === "combine" || view === "build") {
-    const lab = ((view === "combine" && slices["divisibility-lab-v2/combine"]) ||
-      slices["divisibility-lab-v1/" + view]) as LabBook | undefined;
+    const lab = (slices["divisibility-lab-v2/" + view] ?? slices["divisibility-lab-v1/" + view]) as LabBook | undefined;
     return { view, index: lab ? activeLab(lab).index : 0 };
   }
   if (view === "reason") {
