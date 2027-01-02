@@ -6,7 +6,7 @@ import { editGeometry, geometryView, initialGeometry, type GeometryAction } from
 import { pieceIds, type boardLayout, type PieceId } from "./math/puzzle-geometry";
 import { PuzzleCaseNav, puzzleQuestionId, puzzlesStorage, usePuzzleCase } from "./puzzle-cases";
 import { Button } from "./ui";
-import { WorkshopResponse } from "./workshop-response";
+import { PuzzleResponse } from "./puzzle-response";
 import "./puzzle-geometry.css";
 
 type Item = (typeof geometryCases)[number];
@@ -14,6 +14,7 @@ type Words = ReturnType<typeof geometryWords>;
 type Board = ReturnType<typeof boardLayout>;
 type Square = Board["cells"][number];
 type View = ReturnType<typeof geometryView>;
+const squareId = (board: string, key: string) => `geometry-${board}-${key}`;
 
 export function GeometryPuzzles() {
   const nav = usePuzzleCase<Item>("geometry", geometryCases);
@@ -47,6 +48,12 @@ function GeometryActivity({ item }: { item: Item }) {
 
   const cutErrors = { empty: copy.cutEmpty, split: copy.cutSplit, invalid: copy.cutInvalid };
   const result = resultCopy(view, copy);
+  const firstSource = view.source.cells.find(square => square.inside);
+  const initialTarget = firstSource ? squareId("source", firstSource.key) : puzzleQuestionId;
+  const unplaced = pieceIds.find(id => !draft.placements[id]);
+  const editTarget = view.result?.kind === "pendingPreview" ? "geometry-place" : hasCut ?
+    `geometry-piece-${draft.placements[draft.selected] ? unplaced ?? draft.selected : draft.selected}` :
+    draft.marks.length ? squareId("source", draft.marks[0]) : initialTarget;
 
   return <section className="dw-puzzle puzzle-activity geometry-activity" data-case={item.id} aria-labelledby={puzzleQuestionId}>
     <h2 id={puzzleQuestionId} tabIndex={-1}>{prompt.title}</h2>
@@ -109,12 +116,13 @@ function GeometryActivity({ item }: { item: Item }) {
         </>}
       </section>
     </div>}
-    <WorkshopResponse idPrefix="geometry" questionId={puzzleQuestionId} workedHeading="h3"
+    <PuzzleResponse idPrefix="geometry"
       result={view.result?.kind ?? null} feedback={result} done={view.done} hint={prompt.hint}
       hintOpen={draft.hint} onHint={() => act({ kind: "hint" })} onCheck={() => act({ kind: "check" })}
-      onReveal={() => act({ kind: "show" })} onRetry={() => act({ kind: "retry" })} workedTitle={copy.worked}>
+      onReveal={() => act({ kind: "show" })} workedTitle={copy.worked}
+      editTarget={editTarget} initialTarget={initialTarget} onRestart={() => act({ kind: "retry" })}>
       {view.worked ? <WorkedGeometry solution={view.worked} copy={copy} /> : <p>{copy.unavailable}</p>}
-    </WorkshopResponse>
+    </PuzzleResponse>
   </section>;
 }
 
@@ -175,7 +183,7 @@ function GeometryBoard({ board, name, label, copy, mode, onSquare, previewPiece,
       </span>;
       return <Fragment key={square.key}>
         {!small && square.column === 1 && <span className="geometry-axis" aria-hidden="true">{square.row}</span>}
-        {interactive ? <button {...tile} type="button" onClick={() => onSquare?.(square)}
+        {interactive ? <button {...tile} id={squareId(name, square.key)} type="button" onClick={() => onSquare?.(square)}
           aria-pressed={mode === "mark" ? square.pieces.length > 0 : square.anchor}
           aria-label={mode === "mark" ? copy.cell(square.row, square.column) : squareCopy(square, copy, previewPiece)}>
           {contents}

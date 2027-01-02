@@ -7,9 +7,9 @@ const orders = {
   C14: ["A", "B", "D", "C", "E", "F"],
 };
 const copy = {
-  en: { another: "Try another", correct: "You got it!" },
-  uk: { another: "Інший приклад", correct: "Правильно!" },
-  ru: { another: "Другой пример", correct: "Верно!" },
+  en: { another: "Try another", correct: "You got it!", claim: "Which statement is true?" },
+  uk: { another: "Інший приклад", correct: "Правильно!", claim: "Яке твердження правильне?" },
+  ru: { another: "Другой пример", correct: "Верно!", claim: "Какое утверждение верно?" },
 };
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -76,20 +76,36 @@ for (const [language, labels] of Object.entries(copy)) {
     }
   });
 
-  test(`C09 uses the same first number in both claims and still checks the relation in ${language}`, async ({ page }) => {
+  test(`W67 C09 shows neutral wording and stable visible and accessible claim order in ${language}`, async ({ page }) => {
     await locale(page, language);
     await page.goto("review/C09/");
     await expect(page.locator("html")).toHaveAttribute("lang", language);
-    for (const [index, answer] of ["p", "q", "q", "p", "p", "q"].entries()) {
-      const responses = page.getByRole("main").getByRole("radio");
+    const main = page.getByRole("main");
+    const delivery = [["A", "pq", "p"], ["B", "pq", "q"], ["D", "qp", "q"],
+      ["C", "pq", "p"], ["E", "qp", "p"], ["F", "pq", "q"]] as const;
+    for (const [index, [caseId, order, answer]] of delivery.entries()) {
+      await expect(main.locator(`[data-return-scope="C09-${caseId}prompt"]`)).toBeVisible({ timeout: 15_000 });
+      await expect(main.getByRole("heading", { name: labels.claim, exact: true })).toBeVisible();
+      const responses = main.getByRole("radio");
       await expect(responses).toHaveCount(2);
-      const firstNumbers = await responses.evaluateAll(items => items.map(item =>
-        (item as HTMLInputElement).labels?.[0]?.textContent?.match(/\d+/)?.[0]));
+      const choices = await responses.evaluateAll(items => items.map(item => {
+        const radio = item as HTMLInputElement;
+        return { id: radio.value, label: radio.labels?.[0]?.textContent?.trim() ?? "" };
+      }));
+      expect(choices.map(choice => choice.id).join("")).toBe(order);
+      const firstNumbers = choices.map(choice => choice.label.match(/^\d+/)?.[0]);
       expect(firstNumbers[0]).toBeTruthy();
       expect(firstNumbers[0]).toBe(firstNumbers[1]);
+      for (const [position, choice] of choices.entries()) {
+        await expect(responses.nth(position)).toHaveAccessibleName(choice.label);
+      }
+      const tree = await main.ariaSnapshot();
+      expect(tree).toContain(choices[0].label);
+      expect(tree.indexOf(choices[0].label)).toBeLessThan(tree.indexOf(choices[1].label));
       if (index % 2 === 0) await radio(page, answer).press("Space");
       else await radio(page, answer).tap();
       await expect(radio(page, answer)).toBeChecked();
+      expect(await responses.evaluateAll(items => items.map(item => (item as HTMLInputElement).value).join(""))).toBe(order);
       await page.locator("#check").press("Enter");
       await expect(heading(page, labels.correct)).toBeVisible();
       if (index < 5) await button(page, labels.another).click();

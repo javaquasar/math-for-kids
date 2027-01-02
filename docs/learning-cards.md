@@ -160,7 +160,17 @@ M2 changes what a learner encounters early. The canonical case IDs, targets and 
 | C13 · Explain the test for three | A → G → H → B → C → D → E → F → I → J | First only, both, neither, then second only. The learner chooses a conclusion with a reason. |
 | C14 · Test a claim | A → B → D → C → E → F | The qualifying number is on the left, right, right, left, left and right. |
 
-On C01 the loose group appears above the plates in B, D and F and below in A, C and E. Pointing to the drawing and selecting a named option must produce the same selection. Keep the spoken quantities independent of screen position. On C09 both claims start with the same number. A, C and E start with a factor. B, D and F start with the product. The learner has to distinguish the two relationships.
+On C01 the loose group appears above the plates in B, D and F and below in A, C and E. Pointing to the drawing and selecting a named option must produce the same selection. Keep the spoken quantities independent of screen position.
+
+**C09 (W67).** Both claims start with the same number. A, C and E start with a factor. B, D and F start with the product. Each language uses one neutral question throughout. In English, all six ask “Which statement is true?” Compare the direction of both relationships. For 3 × 7 = 21, 3 is a factor of 21 and 21 is a multiple of 3.
+
+| Delivery order | A | B | D | C | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| Multiplication | 3 × 7 | 4 × 5 | 6 × 4 | 2 × 8 | 5 × 7 | 8 × 3 |
+| Correct claim ID | `p` | `q` | `q` | `p` | `p` | `q` |
+| Correct position | 1 | 2 | 1 | 1 | 2 | 2 |
+
+The [reviewed order](../src/content/review-cases.ts) stays fixed for each case across selection, retry, reload and language changes. The same order applies to visible and accessible choices. Restore an [earlier selection](data-model.md#m2-delivery-and-saved-answers) by its meaning even if its position has changed since W65. Keep the C11 recall safeguard. [QA66](quality-assurance.md#checks-after-w65) checks all 18 presentations.
 
 **After C14.** The optional question asks whether 153 and 183 divide evenly by three because both end in three. Commit to a reason before choosing a counterexample. Both conclusions are true, since the sums are 9 and 12. The proposed rule fails for 163, whose sum is 10. Show these calculations only after the learner chooses. Preserve the scored decision and keep the comparison in the selected language. Avoid naming the answers to C06 and C15.
 

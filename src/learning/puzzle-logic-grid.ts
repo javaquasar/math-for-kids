@@ -17,6 +17,26 @@ export const logicDraft = (): LogicDraft => ({ marks: {}, result: null, feedback
 export const logicMark = (draft: LogicDraft, row: string, column: string): LogicMark => draft.marks[row]?.[column] ?? "unknown";
 const done = (draft: LogicDraft) => draft.result === "complete" || draft.result === "revealed";
 
+export function logicCorrectionCell(grid: LogicGrid, draft: LogicDraft) {
+  const cells = grid.rows.flatMap(row => grid.columns.map(column =>
+    ({ row: row.id, column: column.id, mark: logicMark(draft, row.id, column.id) })));
+  const { feedback, result } = draft;
+  if (feedback?.kind === "row" || feedback?.kind === "column") {
+    return cells.find(cell => cell[feedback.kind] === feedback.id && cell.mark === "yes") ?? cells[0];
+  }
+  if (result === "incomplete") {
+    const matched = new Set(cells.filter(cell => cell.mark === "yes").map(cell => cell.row));
+    return cells.find(cell => !matched.has(cell.row) && cell.mark === "unknown") ?? cells[0];
+  }
+  if (feedback?.kind === "clue") {
+    const clue = grid.clues.find(clue => clue.id === feedback.clue);
+    const marked = cells.find(cell => cell.mark !== "unknown" &&
+      (cell.row === clue?.row || (clue?.kind === "before" && cell.row === clue.other)));
+    if (marked) return marked;
+  }
+  return cells.find(cell => cell.mark !== "unknown") ?? cells[0];
+}
+
 function fitsMarks(grid: LogicGrid, draft: LogicDraft, matching: Matching) {
   return grid.rows.every(row => grid.columns.every(column => {
     const mark = logicMark(draft, row.id, column.id);

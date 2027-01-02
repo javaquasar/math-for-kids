@@ -359,7 +359,13 @@ No database migration or translation of a stored response is required. The [upgr
 
 [Free puzzles](problem-practice.md#math-puzzles) use the saved practice store under `puzzles-v1`. Remember the current topic and each topic’s position by stable IDs. Store the editable work and disclosure state for each topic and case separately. An item in a pair retains its identity when its label changes language. Rebuild text and diagrams in the selected edition. Only share equivalent, language-independent choices across editions.
 
-Retry clears the active puzzle. A move to another puzzle, a language switch or an ordinary return must not reset an unfinished case. A change to the meaning of the solution requires a new case ID. These drafts have no attempt, due date, award or term evidence.
+[W68](problem-practice.md#math-puzzles) keeps correction and the restart dialog outside the saved state. Continuing, cancelling or pressing Escape preserves the draft, including hints and checked or revealed work. A confirmed restart returns only the named scope to its initial state, including feedback and help.
+
+- D30 clears the active mode’s pair list and both choices. Keep the opposite mode and current mode selection.
+- D31 clears the current grid’s marks and returns its hints to the start.
+- D32 clears the current marks, cut, piece selection, turns, placements and preview. Undoing just the cut keeps the marks and hint.
+
+A move to another puzzle, a language switch or an ordinary return must not reset an unfinished case. A change to the meaning of the solution requires a new case ID. These drafts have no attempt, due date, award or term evidence.
 
 ## Workbook explanations
 
@@ -398,6 +404,8 @@ C11 advances from revision 1 to 2 in all three editions. The English A, C and E 
 The [delivery version](../src/review-catalog.ts) is independent of the content revision. Version 3 starts new runs in the [early contrast order](learning-cards.md#early-contrasts). Keep canonical indices in saved keys. Retain the previous version through retry, language changes and continuation. A version 2 C10 run goes from B to D. A version 2 C13 run goes from A to B. Preserve the existing unversioned C → D → E continuation. A reservation still selects its original case. A new review choice uses the current presentation rank and the unchanged eligibility policy.
 
 C01 changes region placement and C09 changes the wording of alternatives. For matching revision 1 drafts, accept an empty choice or the same semantic option IDs (`loose` and `plates`, or `p` and `q`). Keep prior help, disclosures, event revisions and due dates. The old C09 B and D calculations still protect C10 B and F.
+
+[W67](learning-cards.md#early-contrasts) keeps C09 revision 2 and its case and option IDs. A choice saved as `q` for A under W65 reopens on the same statement in its new second position. Restore the selected ID, clue state and prior evidence without making a new attempt. The presentation change requires no migration.
 
 Store optional comparison work by active edition. Keep the lesson, C04 and P02 sharing views separate. A previous single prediction cannot supply two decisions, so start a new sharing view without interpreting the old choice. Retain the child's C14 reason and P03 tray draft across a return. Keep model exposure separate from scored evidence. No database or scheduling version change is required.
 

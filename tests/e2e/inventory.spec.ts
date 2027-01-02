@@ -10,7 +10,7 @@ const initialQuestions = {
   C06: "What do we call the amount left after all full rounds?",
   C07: "Do all the tiles fit into full rows of 5?",
   C08: "Which factor pair matches this rectangle?",
-  C09: "Which statement matches this multiplication?",
+  C09: "Which statement is true?",
   C10: "Will 19 tiles fit a 3 × 6 frame exactly?",
   C11: "What do we call each number we multiply to make a product?",
   C12: "What do the digits of 203 add up to?",

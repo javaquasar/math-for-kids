@@ -2,14 +2,15 @@ import { useLanguage } from "./language";
 import { useSaved } from "./learner";
 import { logicGridCases, type LogicCase } from "./content/puzzle-logic-grid";
 import { logicWords } from "./content/puzzle-logic-copy";
-import { editLogicGrid, logicDraft, logicMark, logicView, type LogicAction } from "./learning/puzzle-logic-grid";
+import { editLogicGrid, logicCorrectionCell, logicDraft, logicMark, logicView, type LogicAction } from "./learning/puzzle-logic-grid";
 import { PuzzleCaseNav, puzzleQuestionId, puzzlesStorage, usePuzzleCase } from "./puzzle-cases";
-import { WorkshopResponse } from "./workshop-response";
+import { PuzzleResponse } from "./puzzle-response";
 import { Button } from "./ui";
 import "./puzzle-logic-grid.css";
 
 const topic = "logic-grid";
 const marks = { unknown: "·", yes: "✓", no: "×" };
+const cellId = (row: string, column: string) => `logic-cell-${row}-${column}`;
 
 export function LogicGrid() {
   const position = usePuzzleCase<LogicCase>(topic, logicGridCases);
@@ -26,6 +27,8 @@ function LogicExercise({ item }: { item: LogicCase }) {
   const [draft, save] = useSaved(`${puzzlesStorage}/${topic}/${item.id}`, logicDraft);
   const { done, worked } = logicView(item, draft);
   const { feedback, result, hint } = draft;
+  const correction = logicCorrectionCell(item, draft);
+  const initialTarget = cellId(item.rows[0].id, item.columns[0].id);
   const name = (tile: (typeof item.rows)[number]) => tile.name[locale];
   const columnName = (id: string) => item.columns.find(column => column.id === id)?.name[locale];
   function act(action: LogicAction) {
@@ -66,7 +69,7 @@ function LogicExercise({ item }: { item: LogicCase }) {
         {item.columns.map(column => {
           const mark = logicMark(draft, row.id, column.id);
           return <td key={column.id}>
-            <Button id={`logic-cell-${row.id}-${column.id}`} variant="secondary" data-mark={mark}
+            <Button id={cellId(row.id, column.id)} variant="secondary" data-mark={mark}
               aria-label={`${name(row)}, ${name(column)}, ${copy[mark]}`} disabled={done}
               onClick={() => act({ type: "mark", row: row.id, column: column.id })}>
               <span aria-hidden="true">{marks[mark]}</span>
@@ -75,7 +78,7 @@ function LogicExercise({ item }: { item: LogicCase }) {
         })}
       </tr>)}</tbody>
     </table>
-    <WorkshopResponse idPrefix="logic" questionId={puzzleQuestionId} workedHeading="h3" result={result}
+    <PuzzleResponse idPrefix="logic" result={result}
       feedback={feedback?.kind === "clue" ? <>
         <p>{copy[feedback.combined ? "combined" : "clue"]}</p><p>{edition.clueText[feedback.clue]}</p>
       </> : feedback?.kind === "row" ? <>
@@ -87,12 +90,14 @@ function LogicExercise({ item }: { item: LogicCase }) {
       done={done} hintOpen={hint !== 0} hintLabel={hint === 1 ? copy.nextHint : undefined}
       hint={hint > 0 && <span id={"logic-hint-" + hint}>{edition.hints[hint - 1]}</span>}
       onHint={() => act({ type: "hint" })} onCheck={() => act({ type: "check" })}
-      onReveal={() => act({ type: "reveal" })} onRetry={() => act({ type: "retry" })} workedTitle={copy.worked}>
+      onReveal={() => act({ type: "reveal" })} workedTitle={copy.worked}
+      editTarget={correction ? cellId(correction.row, correction.column) : initialTarget}
+      initialTarget={initialTarget} onRestart={() => act({ type: "retry" })}>
       <p>{copy.explain}</p>
       <ol className="logic-deductions">{edition.steps.map(step => <li key={step}>{step}</li>)}</ol>
       {worked && <dl className="logic-worked-matches" aria-label={copy.matches}>
         {item.rows.map(row => <div key={row.id}><dt>{name(row)}</dt><dd>{columnName(worked[row.id])}</dd></div>)}
       </dl>}
-    </WorkshopResponse>
+    </PuzzleResponse>
   </section>;
 }

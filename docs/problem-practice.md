@@ -654,7 +654,17 @@ The current library has 37 illustrated problems. The topic counts below refer to
 
 ## Math puzzles
 
-Open **Math puzzles** from Practice or visit `/practice/puzzles/` directly. Use one language throughout the activity. Try an answer, ask for a hint and check the reasoning in the worked solution. Another try starts the current puzzle again. Moving on keeps the [saved work](data-model.md#math-puzzle-drafts) for a return. Results stay outside the assessed lessons and scheduled reviews.
+Open **Math puzzles** from Practice or visit `/practice/puzzles/` directly. Use one language throughout the activity. Try an answer, ask for a hint and check the reasoning in the worked solution. Moving on keeps the [saved work](data-model.md#math-puzzle-drafts) for a return. Results stay outside the assessed lessons and scheduled reviews.
+
+**Correction and restart (W68).** After an incomplete or incorrect check, focus the feedback. The first action helps the learner continue. It moves focus without changing the draft, supplying a solution or submitting another check. The learner can also edit directly. A completed puzzle or a requested solution keeps its worked explanation and offers a separate restart.
+
+| Puzzle | Continue after a check | Deliberate restart |
+| --- | --- | --- |
+| Combinations | **Continue my list** focuses the second choice if only the first is filled, otherwise the first choice. | **Clear this list** names the active mode in the warning. Keep the other mode. |
+| Logic grid | **Edit my marks** focuses an existing match in the conflicting row or column, an undecided cell in an unmatched row, or a mark related to the reported clue. Fall back to an existing mark or the first cell. Never consult the solution to choose a cell. | **Clear this grid** removes the marks in this grid only. |
+| Cut and rearrange | **Continue building** returns to the source before a cut, to a piece after a cut, or to **Place piece here** for a pending preview. The learner still decides whether to place the piece. | **Start this puzzle over** clears this construction. **Undo cut** still returns to the existing marks. |
+
+The separate restart is available before and after checking. Always ask for confirmation. Focus **Keep my work** first. Keeping the work or pressing Escape restores the restart button and the original draft. After confirmation, focus the first choice, first grid cell or first source square. Keep the warning readable and keyboard-scrollable on short screens. See [QA67](quality-assurance.md#checks-after-w65).
 
 ### D30 · Does order matter?
 

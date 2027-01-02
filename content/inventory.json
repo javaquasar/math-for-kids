@@ -568,7 +568,7 @@
         {
           "id": "A",
           "equivalenceId": "C09-A",
-          "question": "Which statement matches this multiplication?",
+          "question": "Which statement is true?",
           "scenes": [
             {
               "kind": "fact",

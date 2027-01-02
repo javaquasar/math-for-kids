@@ -116,11 +116,21 @@ test("D30 distinguishes the swapped pair only when roles differ", async ({ page 
   await press(page, "pairs-show");
   await result(page, "revealed");
   await expect(worked(page)).toBeVisible();
-  await press(page, "pairs-retry");
+  await press(page, "pairs-restart");
+  await press(page, "pairs-restart-confirm");
+  await expect(first(page)).toBeFocused();
   await expect(worked(page)).toBeHidden();
   await expect(list(page).getByRole("button")).toHaveCount(0);
   await press(page, "pairs-mode-ordered");
   await result(page, "complete");
+  await press(page, "pairs-restart");
+  await page.keyboard.press("Escape");
+  await expect(node(page, "pairs-restart")).toBeFocused();
+  await result(page, "complete");
+  await press(page, "pairs-restart");
+  await press(page, "pairs-restart-confirm");
+  await expect(first(page)).toBeFocused();
+  await expect(list(page).locator("li")).toHaveCount(0);
 });
 
 test("D30 keeps the current case, hint and local draft through all six language switches and reload", async ({ page }) => {

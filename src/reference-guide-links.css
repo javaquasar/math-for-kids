@@ -91,3 +91,10 @@
     display: none;
   }
 }
+
+#reference-list-warning {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.15;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}

@@ -1,11 +1,12 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Notes } from "./content/inventory-schema";
 import type { Locale } from "./content/publication";
 import { factorComparisonCopy } from "./content/factor-comparison-copy";
 import { FactorComparison } from "./factor-comparison";
 import { useLanguage } from "./language";
+import { readSlice, useLearner, useProfileRefresh, useProgress } from "./learner";
 import { changedAddend, sceneTotal } from "./math/static";
 import { PageLink } from "./navigation";
 import { usePractice, type CardInfo } from "./practice-session";
@@ -267,15 +268,25 @@ function MultipleComparison({ locale }: { locale: Locale }) {
 type Filter = { topic: string; kind: string; search: string };
 const empty: Filter = { topic: "", kind: "", search: "" };
 
-export function Reference({ path, caller, children, onDisplayed, cancel, deferWords }: {
-  cancel?: ReactNode; deferWords?: boolean; path: string; caller?: CardInfo; children?: ReactNode; onDisplayed?: ReactNode }) {
+type ReferenceProps = {
+  cancel?: ReactNode; deferWords?: boolean; path: string; caller?: CardInfo; children?: ReactNode; onDisplayed?: ReactNode;
+};
+
+export function Reference(props: ReferenceProps) {
+  const { locale } = useLanguage();
+  const { key } = useLocation();
+  return props.path === "/reference"
+    ? <ReferenceList key={locale + "/" + key} caller={props.caller} cancel={props.cancel} />
+    : <ReferenceEntry {...props} />;
+}
+
+function ReferenceEntry({ path, caller, children, onDisplayed, cancel, deferWords }: ReferenceProps) {
   const { reference, workbook, t, locale } = useLanguage();
-  const { runs, filters, setFilters } = usePractice();
+  const { runs } = usePractice();
   const location = useLocation();
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState("");
-  const card = workbook.inventory.cards.find(c => unfinishedWord(c, runs) &&
-    (path === "/reference" || suppliedWord(path, locale) === c.id));
+  const card = workbook.inventory.cards.find(c => unfinishedWord(c, runs) && suppliedWord(path, locale) === c.id);
   const consent = card && [locale, card.id, card.revision, runs[card.id].index].join("/");
   const approved = card && caller === card && location.state?.disclosure === consent;
   const visit = [location.key, path, consent].join(":");
@@ -283,10 +294,6 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
   const { paths } = workbook;
   const origin = location.state?.origin;
   const back = caller?.path ?? [paths.learn, paths.lesson, paths.card, "/reference"].find(path => path === origin);
-  const filter = filters[locale] ?? empty;
-  function change(patch: Partial<Filter>) {
-    setFilters(old => ({ ...old, [locale]: { ...filter, ...patch } }));
-  }
   if (guarded) return <section className="study-copy">
     <h1 tabIndex={-1}>{t("This will show the word.")}</h1>
     <p>{t("You can keep working or see the word and continue with help.")}</p>
@@ -300,24 +307,110 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
     </div>
   </section>;
   if (children) return <>{!deferWords && <VisibleWords ids={suppliedWord(path, locale) ?? ""} />}{children}</>;
+  return <Step<ReferenceItem[]> file={reference}>{entries => {
+    const entry = entries.find(e => e.path === path);
+    const lesson = workbook.inventory.lessons.find(l => l.id === entry?.topic);
+    if (!entry || !lesson) return <h1 tabIndex={-1}>{t("Page unavailable")}</h1>;
+    return <Step<Notes> file={lesson.notes}>{notes => <>
+      {onDisplayed}
+      <VisibleWords ids={suppliedWord(path, locale) ?? ""} />
+      <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
+        <h1 tabIndex={-1}>{entry.name}</h1></div>
+      <StudyExample key={path} notes={notes} entry={entry} />
+      {path === "/reference/term/factor" && <FactorComparison />}
+      {path === "/reference/term/multiple" && <MultipleComparison key={locale + location.key} locale={locale} />}
+    </>}</Step>;
+  }}</Step>;
+}
+
+function VisibleGlossaryWords({ entries, pending, shown }: {
+  entries: readonly ReferenceItem[]; pending: ReadonlyMap<string, string>; shown: RefObject<Set<string>>;
+}) {
+  const { locale } = useLanguage();
+  const { presentWords } = usePractice();
+  useLayoutEffect(() => {
+    const visible = Object.keys(recallTerms).filter(id =>
+      entries.some(entry => suppliedWord(entry.path, locale, true) === id));
+    const newlyVisible = visible.filter(id => {
+      const key = pending.get(id) ?? id;
+      if (shown.current.has(key)) return false;
+      shown.current.add(id);
+      shown.current.add(key);
+      return true;
+    });
+    if (newlyVisible.length) presentWords(newlyVisible);
+  }, [entries, locale, pending, presentWords, shown]);
+  return null;
+}
+
+function ReferenceList({ caller, cancel }: Pick<ReferenceProps, "caller" | "cancel">) {
+  const { reference, workbook, t, locale } = useLanguage();
+  const { runs, filters, setFilters } = usePractice();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const learner = useLearner();
+  const { confirmedProfile } = useProgress();
+  useProfileRefresh();
+  const unfinished = usePendingWords(Object.keys(recallTerms).join(" "));
+  const pending = new Map(unfinished.map(({ card, index }) => [
+    card.id, [locale, card.id, card.revision, index, runs[card.id].identity, runs[card.id].check].join("/"),
+  ]));
+  const [accepted, setAccepted] = useState<ReadonlySet<string>>(() => new Set());
+  const shown = useRef(new Set<string>());
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focusOnReveal = useRef(false);
+  const accepting = useRef(false);
+  const guarded = [...pending.values()].some(key => !accepted.has(key));
+
+  useLayoutEffect(() => {
+    if (guarded || focusOnReveal.current) heading.current?.focus();
+    focusOnReveal.current = false;
+  }, [guarded]);
+
+  async function approve() {
+    if (accepting.current) return;
+    accepting.current = true;
+    // The scope comes from the in-language cases offered at activation. A
+    // replacement appearing during the read still needs its own approval.
+    const offered = [...pending.values()];
+    await learner.refresh();
+    accepting.current = false;
+    focusOnReveal.current = true;
+    setAccepted(previous => new Set([...previous, ...offered]));
+  }
+
+  const origin = location.state?.origin;
+  const { paths } = workbook;
+  const back = caller?.path ?? [paths.learn, paths.lesson, paths.card].find(path => path === origin);
+  const waitingCard = unfinished[0]?.card;
+  const warning = referenceGuideCopy[locale].glossaryWarning;
+  if (guarded) return <section className="study-copy">
+    <h1 id="reference-list-warning" ref={heading} tabIndex={-1}>{warning.title}</h1>
+    <p>{warning.description}</p>
+    <div className="division-actions">
+      {cancel ?? (back
+        ? <PageLink back id="keep-trying" to={back} role="button" className="wb-button" data-variant="primary">
+          {t("Keep trying")}
+        </PageLink>
+        : <Button id="keep-trying" onClick={() => waitingCard && void navigate(waitingCard.path + "/", { state: { resume: true } })}>
+          {t("Keep trying")}
+        </Button>)}
+      <Button id="reference-list-allow" variant="secondary" onClick={() => void approve()}>{warning.show}</Button>
+    </div>
+  </section>;
+
+  const filter = filters[locale] ?? empty;
+  // A stale tab may edit the filters, but it cannot expand the visible results
+  // until the edit is saved against the current profile revision.
+  const applied = readSlice<Partial<Record<Locale, Filter>>>(confirmedProfile, "filters", {})[locale] ?? empty;
+  function change(patch: Partial<Filter>) {
+    setFilters(old => ({ ...old, [locale]: { ...(old[locale] ?? empty), ...patch } }));
+  }
+
   const content = <Step<ReferenceItem[]> file={reference}>{entries => {
-    if (path !== "/reference") {
-      const entry = entries.find(e => e.path === path);
-      const lesson = workbook.inventory.lessons.find(l => l.id === entry?.topic);
-      if (!entry || !lesson) return <h1 tabIndex={-1}>{t("Page unavailable")}</h1>;
-      return <Step<Notes> file={lesson.notes}>{notes => <>
-        {onDisplayed}
-        <VisibleWords ids={suppliedWord(path, locale) ?? ""} />
-        <div className="journey-title"><p>{lesson.title} · {t(entry.kind === "rule" ? "Rule" : "Term")}</p>
-          <h1 tabIndex={-1}>{entry.name}</h1></div>
-        <StudyExample key={path} notes={notes} entry={entry} />
-        {path === "/reference/term/factor" && <FactorComparison />}
-        {path === "/reference/term/multiple" && <MultipleComparison key={locale + location.key} locale={locale} />}
-      </>}</Step>;
-    }
-    const query = filter.search.trim().toLocaleLowerCase(locale);
-    const results = entries.filter(entry => (!filter.topic || filter.topic === entry.topic) &&
-      (!filter.kind || filter.kind === entry.kind) &&
+    const query = applied.search.trim().toLocaleLowerCase(locale);
+    const results = entries.filter(entry => (!applied.topic || applied.topic === entry.topic) &&
+      (!applied.kind || applied.kind === entry.kind) &&
       [entry.name, ...entry.aliases].some(value => value.toLocaleLowerCase(locale).includes(query)));
     return <>
       <div className="reference-filters">
@@ -337,8 +430,7 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
       </div>
       {!results.length && <div className="study-copy"><p role="status">{t("No matches yet.")}</p>
         <Button onClick={() => change(empty)}>{t("Clear search")}</Button></div>}
-      <VisibleWords ids={Object.keys(recallTerms).filter(id =>
-        results.some(entry => suppliedWord(entry.path, locale, true) === id)).join(" ")} />
+      <VisibleGlossaryWords entries={results} pending={pending} shown={shown} />
       <div className="reference-grid">{results.map(entry =>
         <PageLink className="reference-entry" to={entry.path} key={entry.path} data-kind={entry.kind}
           id={"open-" + entry.path.split("/").at(-1)}>
@@ -347,9 +439,9 @@ export function Reference({ path, caller, children, onDisplayed, cancel, deferWo
         </PageLink>)}</div>
     </>;
   }}</Step>;
-  return path === "/reference" ? <>
-    <div className="journey-title"><p>{t("Learn")}</p><h1 tabIndex={-1}>{t("Terms and rules")}</h1></div>
+  return <>
+    <div className="journey-title"><p>{t("Learn")}</p><h1 id="reference-list-title" ref={heading} tabIndex={-1}>{t("Terms and rules")}</h1></div>
     <ReferenceGuideLinks />
     {content}
-  </> : content;
+  </>;
 }

@@ -108,8 +108,19 @@ test("direct and queued choices avoid fixed positions and perfect alternation", 
         positions.push(prompt.choices.findIndex(option => option.id === key) + 1);
         state = recordExposure(state, { case: next.case, clock, helped: false, exposed: true });
       }
-      expect(positions, card.id).toEqual(card.id === "C07" ? [1, 2, 1, 1, 2, 2] : [2, 1, 1, 2, 2, 1]);
-      if (card.id === "C07") expect(decisions).toEqual(["yes", "no", "no", "yes", "yes", "no"]);
+      switch (card.id) {
+        case "C01":
+          expect(positions, card.id).toEqual([2, 1, 1, 2, 2, 1]);
+          break;
+        case "C07":
+          expect(positions, card.id).toEqual([1, 2, 1, 1, 2, 2]);
+          expect(decisions, card.id).toEqual(["yes", "no", "no", "yes", "yes", "no"]);
+          break;
+        case "C09":
+          expect(positions, card.id).toEqual([1, 2, 1, 1, 2, 2]);
+          expect(decisions, card.id).toEqual(["p", "q", "q", "p", "p", "q"]);
+          break;
+      }
     }
   }
 });

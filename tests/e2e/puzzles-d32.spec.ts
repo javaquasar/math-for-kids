@@ -118,8 +118,9 @@ for (const locale of ["en", "uk", "ru"] as const) {
     expect(overflow).toEqual([]);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await page.screenshot({ path: testInfo.outputPath("geometry-320-200.png"), fullPage: true });
-    await node(page, "geometry-retry").tap();
-    await expect(node(page, "puzzles-question")).toBeFocused();
+    await node(page, "geometry-restart").tap();
+    await node(page, "geometry-restart-confirm").tap();
+    await expect(first).toBeFocused();
     await expect(first).toHaveAttribute("aria-pressed", "false");
     await expect(worked(page)).toBeHidden();
   });
@@ -155,7 +156,8 @@ test("D32 retains the cut, rotations and editable overlap across language change
   await expect(worked(page)).toContainText("different cut");
   await expect(board(page, "worked-source").locator("[data-cell][data-piece]")).toHaveCount(4);
   await expect(board(page, "worked-target").locator("[data-cell][data-piece]")).toHaveCount(4);
-  await press(page, "geometry-retry");
+  await press(page, "geometry-restart");
+  await press(page, "geometry-restart-confirm");
   await mark(page, "0,0", "1,0");
   await press(page, "geometry-cut");
   await place(page, 1, "0,0", 1);

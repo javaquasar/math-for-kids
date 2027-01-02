@@ -16,10 +16,12 @@ type Props = {
   onHint: () => void;
   onCheck: () => void;
   onReveal: () => void;
-  onRetry: () => void;
   workedTitle: string;
   children?: ReactNode;
-};
+} & (
+  | { onRetry: () => void; correction?: never; restart?: never }
+  | { onRetry?: never; correction?: ReactNode; restart: ReactNode }
+);
 
 export function WorkshopResponse(props: Props) {
   const { locale } = useLanguage();
@@ -39,13 +41,14 @@ export function WorkshopResponse(props: Props) {
       className={props.result ? (props.done ? "dv-ok" : "dv-retry") : undefined}
       tabIndex={-1} role="status">{props.feedback}</div>
     <div className="dw-actions">
-      {!props.done && <Button id={id("check")} onClick={() => {
+      {props.correction}
+      {!props.done && <Button id={id("check")} variant={props.correction ? "secondary" : "primary"} onClick={() => {
         requestFocus({ target: "feedback", from: document.activeElement });
         props.onCheck();
       }}>{words.check}</Button>}
-      {(props.done || props.result) && <Button id={id("retry")} variant={props.done ? "primary" : "secondary"}
+      {props.onRetry && (props.done || props.result) && <Button id={id("retry")} variant={props.done ? "primary" : "secondary"}
         onClick={() => {
-          props.onRetry();
+          props.onRetry?.();
           document.getElementById(props.questionId ?? "dw-question")?.focus();
         }}>{words.retry}</Button>}
       {!props.done && <>
@@ -56,6 +59,7 @@ export function WorkshopResponse(props: Props) {
           props.onReveal();
         }}>{words.show}</Button>
       </>}
+      {props.restart}
     </div>
     <p id={id("hint-text")} className="dw-hint" hidden={!props.hintOpen || props.done}>{props.hint}</p>
     {props.done && <div id={id("worked")} className="dw-worked">

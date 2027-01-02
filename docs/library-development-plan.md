@@ -103,7 +103,7 @@ The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) trace
 
 ## Follow-up to the W60 audit
 
-The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63 reached Pages](deployment.md#w63-publication-record). [W64 reached Pages](deployment.md#w64-publication-record). [W65](#w65) is in local development. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63 reached Pages](deployment.md#w63-publication-record). [W64 reached Pages](deployment.md#w64-publication-record). [W65 reached Pages](deployment.md#w65-publication-record). The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
 
 Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
 

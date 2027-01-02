@@ -69,7 +69,7 @@ for (const source of cases) {
         await expect(button(page, "Show next step")).toBeVisible();
         await expect(main).not.toContainText(source.form);
         expect(await main.ariaSnapshot()).not.toMatch(source.form);
-        const heading = source.id === "C09" ? "Which statement matches this multiplication?" : "Look closely";
+        const heading = source.id === "C09" ? "Which statement is true?" : "Look closely";
         await expect(main.getByRole("heading", { level: 1, name: heading })).toBeVisible();
         await expect(main.getByRole("img").first()).toBeVisible();
         await expect(button(page, "Show the word")).toHaveCount(0);
