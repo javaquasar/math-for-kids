@@ -112,6 +112,18 @@
   inline-size: 100%;
 }
 
+.library-game-plan-field {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  scroll-margin-block: .5rem;
+}
+
+.library-game-plan-field > .wb-field-error {
+  margin-block-start: .35rem;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .library-network .wb-field {
   min-inline-size: 0;
   max-inline-size: 100%;

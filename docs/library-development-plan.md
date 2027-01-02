@@ -103,7 +103,7 @@ The [audit of W59 revision `c95ac15`](library-teaching-usability-audit.md) trace
 
 ## Follow-up to the W60 audit
 
-The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61](problem-practice.md#correcting-an-answer-or-starting-over) is implemented locally. [W62](problem-practice.md#finding-a-work-area) is in local development. W63–W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
+The owner selected five stages in [priority order](library-teaching-usability-audit.md#priorities-and-retests). [W61 and W62 reached Pages](deployment.md#w61-and-w62-publication-record). [W63](#w63) is in local development. W64 and W65 are planned. The [roadmap](implementation-roadmap.md#library-follow-up) and [QA60–QA64](quality-assurance.md#checking-the-audit-follow-up) track each stage separately.
 
 Keep the existing 123 problems, 37 illustrated problems and eight temporary examples. Preserve the [library loading boundary](architecture.md#library-loading), [draft format](data-model.md#problem-library-drafts), disclosure safeguards and all routes to the same draft. These changes add no assessments, help records, awards or scheduled reviews. Apply each change in Ukrainian, Russian and English. Keep child-facing words in the content layer.
 
@@ -148,7 +148,7 @@ Use the [case view](../src/library-case.tsx) for the two entry points and focus.
 
 ## W63
 
-**Return to the missing move.** In both [W56 games](#w56) a blank strategy takes five presses of Shift+Tab to reach the opening after a check. On an explicit check, focus the first missing or illegal choice identified by the feedback and associate its explanation with the field. Keep the played line and other choices. A complete legal strategy that loses should still lead to a counterexample.
+**Return to the move that needs attention.** In the [W60 comparison](library-teaching-usability-audit.md#priorities-and-retests) a blank strategy took five presses of Shift+Tab to reach the opening after a check. In both [W56 games](#w56), use the [reported result](problem-practice.md#testing-a-strategy-and-drawing-a-network) to focus the missing or illegal choice and associate its explanation with the field. Preserve the played line, other choices and the existing priority of a concrete counterexample over a gap on another branch.
 
 **[QA62](quality-assurance.md#checking-focus-after-a-strategy-error)** — In M013 and M119 check a blank opening, one missing reply, an illegal reply and complete losing and winning plans. Check focus and feedback together. A restored draft must never move focus as if a new check had been requested.
 

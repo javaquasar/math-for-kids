@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { libraryGameWords, type LibraryGameCopy } from "./content/library-game-copy";
 import type { Locale } from "./content/publication";
 import { libraryGameAmounts, libraryGameStart, viewLibraryGame,
@@ -16,22 +17,25 @@ function GameMoves({ moves, copy }: { moves: readonly LibraryGameMove[]; copy: L
   </ol>;
 }
 
-function GameAmountSelect({ id, label, amount, copy, invalid, change }: {
-  id: string; label: string; amount?: LibraryGameAmount; copy: LibraryGameCopy; invalid: boolean;
+function GameAmountSelect({ id, label, amount, copy, error, change }: {
+  id: string; label: string; amount?: LibraryGameAmount; copy: LibraryGameCopy; error?: string;
   change: (amount: LibraryGameAmount | null) => void;
 }) {
-  return <label className="wb-field">
-    {label}
-    <select className="wb-input" id={id} value={amount ?? ""} aria-invalid={invalid || undefined}
-      aria-describedby={invalid ? "library-game-strategy-feedback" : undefined}
-      onChange={event => {
-        const value = Number(event.currentTarget.value);
-        change(libraryGameAmounts.find(option => option === value) ?? null);
-      }}>
-      <option value="">{copy.choose}</option>
-      {libraryGameAmounts.map(value => <option key={value} value={value}>{value}</option>)}
-    </select>
-  </label>;
+  return <div className="library-game-plan-field">
+    <label className="wb-field">
+      {label}
+      <select className="wb-input" id={id} value={amount ?? ""} aria-invalid={error ? true : undefined}
+        aria-describedby={error ? "library-game-strategy-feedback" : undefined}
+        onChange={event => {
+          const value = Number(event.currentTarget.value);
+          change(libraryGameAmounts.find(option => option === value) ?? null);
+        }}>
+        <option value="">{copy.choose}</option>
+        {libraryGameAmounts.map(value => <option key={value} value={value}>{value}</option>)}
+      </select>
+    </label>
+    {error && <p className="wb-field-error" aria-hidden="true">{error}</p>}
+  </div>;
 }
 
 function strategyMessage(result: LibraryGameResult | undefined, copy: LibraryGameCopy) {
@@ -50,8 +54,21 @@ export function LibraryGame({ draft, rule, locale, edit }: {
 }) {
   const copy = libraryGameWords(locale);
   const { line, result, canReset } = viewLibraryGame(rule, draft);
+  const invalidOpening = result?.kind === "missing-opening";
   const invalidReply = result?.kind === "illegal-reply" || result?.kind === "missing-reply" ? result.opponent : undefined;
   const checkedMoves = result && "moves" in result ? result.moves : undefined;
+  const message = strategyMessage(result, copy);
+  const planner = useRef<HTMLElement>(null);
+  const [checkRequest, setCheckRequest] = useState(0);
+  const handledCheck = useRef(0);
+
+  useLayoutEffect(() => {
+    if (handledCheck.current === checkRequest) return;
+    handledCheck.current = checkRequest;
+    const field = planner.current?.querySelector<HTMLSelectElement>('select[aria-invalid="true"]');
+    field?.focus({ preventScroll: true });
+    field?.closest(".library-game-plan-field")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [checkRequest]);
 
   return <section className="library-network" aria-labelledby="library-game-toggle">
     <h3>
@@ -94,20 +111,24 @@ export function LibraryGame({ draft, rule, locale, edit }: {
           </div>}
         </section>
 
-        <section className="library-network-part" aria-labelledby="library-game-strategy-title">
+        <section ref={planner} className="library-network-part" aria-labelledby="library-game-strategy-title">
           <h4 id="library-game-strategy-title">{copy.strategy}</h4>
           <p>{copy.strategyNote}</p>
           <GameAmountSelect id="library-game-opening" label={copy.opening}
-            amount={draft.plan.opening ?? undefined} copy={copy} invalid={result?.kind === "missing-opening"}
+            amount={draft.plan.opening ?? undefined} copy={copy} error={invalidOpening ? message : undefined}
             change={amount => edit({ kind: "opening", amount })} />
           <div className="library-game-replies">
             {libraryGameAmounts.map(opponent => <GameAmountSelect key={opponent} id={"library-game-reply-" + opponent}
-              amount={draft.plan.replies[opponent]} label={copy.reply(opponent)} copy={copy} invalid={invalidReply === opponent}
+              amount={draft.plan.replies[opponent]} label={copy.reply(opponent)} copy={copy}
+              error={invalidReply === opponent ? message : undefined}
               change={amount => edit({ kind: "reply", opponent, amount })} />)}
           </div>
-          <Button id="library-game-check" variant="secondary" onClick={() => edit({ kind: "check" })}>{copy.check}</Button>
-          <p id="library-game-strategy-feedback" className="library-network-feedback" role="status" aria-atomic="true"
-            data-result={result?.kind}>{strategyMessage(result, copy)}</p>
+          <Button id="library-game-check" variant="secondary" onClick={() => {
+            edit({ kind: "check" });
+            setCheckRequest(request => request + 1);
+          }}>{copy.check}</Button>
+          <p id="library-game-strategy-feedback" className={invalidOpening || invalidReply !== undefined ? "sr-only" : "library-network-feedback"}
+            role="status" aria-atomic="true" data-result={result?.kind}>{message}</p>
           {result?.kind === "guaranteed" && <p id="library-game-reflection">{copy.reflection}</p>}
           {checkedMoves && <div id="library-game-strategy-trace">
             <p>{copy.counterexample}</p>
