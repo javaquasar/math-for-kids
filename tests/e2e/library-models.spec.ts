@@ -349,13 +349,16 @@ test("W16 revised explanations make their reasoning visible without a hint in ea
       for (const step of steps) await expect(explanation).toContainText(step);
       if (reasons) await expect(explanation).toContainText(reasons[index]);
       await restartProblem(page, "direct");
+      await expect(question(page)).toBeFocused();
       if (id === "M100") {
         await button(page, copy.hint).press("Enter");
         await expect(page.locator("#library-hint")).toContainText(copy.rectangleHint);
         await button(page, copy.show).press("Enter");
         await restartProblem(page, "direct");
+        await expect(question(page)).toBeFocused();
       }
       await button(page, copy.back).press("Enter");
+      await expect(page.locator("#library-search")).toBeVisible();
     }
   }
 });

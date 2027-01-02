@@ -607,6 +607,10 @@ In **Practice → Problem library**, find **M013**, **M119** or **M022**. Open t
 
 **Test a plan.** A child who wins one game can ask what might happen if the other player changed a move. Choose an opening and decide how to respond when the other player takes one, two, three or four. Reuse those replies on every turn. Check the plan against all possible opposing moves. If it fails, trace the moves to find where the plan breaks down. Change one reply and try again. Choose **Start a new game** to try another play with the same plan. Ask why another opening might allow the opponent to take control.
 
+**Correct a move.** Each time the learner chooses **Check strategy**, including a repeat with no edits, [W63](library-development-plan.md#w63) uses the [strategy result](../src/math/library-game.ts) to decide where to focus. For a missing opening, return to **Your first move**. For a missing reply or one that takes more than the pile holds, focus the reply for the reported opponent move. Mark only that field invalid and associate it with the feedback. Keep the other choices and the game in progress.
+
+A concrete loss or impossible reply takes priority over an omitted reply on another branch. If the check reports a loss, keep keyboard focus on **Check strategy** and show the counterexample. A guaranteed win also leaves focus on the button. Editing the plan clears the previous result. Restoring a checked plan can show the feedback again without moving focus. See [QA62](quality-assurance.md#checking-focus-after-a-strategy-error).
+
 **M022 · Draw paths between markers.** Choose two different markers to join them. Watch both counts change. Before removing a path, predict which counts will change back. Give every marker at least one path and keep at least two markers with even counts. Can the child reduce the number of even counts while both conditions still hold?
 
 Could exactly two markers have even counts? Ask the child for a reason that applies to every drawing. They can write their reasoning in the work area or on paper and compare it with the solution when ready. The drawing check evaluates the paths. The learner judges the explanation.

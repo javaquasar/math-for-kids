@@ -1358,7 +1358,17 @@ Use the [W62 catalogue rules](problem-practice.md#finding-a-work-area) in all th
 
 ### Checking focus after a strategy error
 
-For [W63](library-development-plan.md#w63), activate **Check strategy** on a blank plan with the keyboard. In both games focus should reach the opening immediately. Omit a reply, then submit an illegal reply. Match the focused field, invalid state and associated message. Keep the line of play and the other choices. Compare a legal losing strategy with a winning one under [both last-move rules](#checking-games-and-graphs). Check the counterexample, edit, undo and reload without triggering an unsolicited focus change. Verify the spoken result separately on a device.
+For [W63](library-development-plan.md#w63), try the [strategy controls](problem-practice.md#testing-a-strategy-and-drawing-a-network) in M013 and M119. In the table, replies follow the opponent's takes of 1, 2, 3 and 4 in that order. Compare each trace with the [last-move rules](#checking-games-and-graphs).
+
+| Plan to check | Expected result and keyboard focus |
+| --- | --- |
+| Leave everything blank. Check twice without editing. | Each check returns directly to the opening. |
+| Choose only the opening. Leave all four replies blank. | The check asks about a take of 4. Focus that reply even though an earlier field is empty. |
+| Open with 2 in M013 or 3 in M119. Enter 4, 3, 2, 1 and omit one reply in turn. | Focus the omitted reply. Filling it and checking again gives a guaranteed win. Focus stays on the button. |
+| Open with 1 and enter 4, 3, 2, 1. | The trace 1, 1, 4, 1, 4, 1, 4, 1 leaves one object. Focus the reply to a take of 1. The planned 4 is illegal and stays out of the trace. |
+| Open with 3 in M013 or 2 in M119. Enter 4, 3, 2, 1. | The losing trace reaches zero. Keep focus on the button with no invalid field. In M013 repeat with only the reply to 1 filled. The loss still takes priority. |
+
+For a field error, check visible focus, one invalid selector and its accessible description against the localized status. Preserve the played moves, other choices, ordinary answer and hint. Editing the plan removes stale feedback. Reopen, reload, change language, play a move and undo without replaying the focus change. Verify the spoken result separately on a device.
 
 ### Checking the example notice
 

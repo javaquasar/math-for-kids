@@ -157,6 +157,20 @@ flowchart TD
 | [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/52185140472/job/161374917568) | Deployed at 23:11:41 UTC. The expanded check passed at 23:12:05 UTC in 23.1 seconds with the library required. |
 | Independent visit | The same revision was served before and after the visit. All 12 sampled routes returned 200. Desktop and compact navigation opened without browser or asset errors. |
 
+## W61 and W62 publication record
+
+[PR 82](https://github.com/javaquasar/math-for-kids/pull/82) published [answer correction and restart](problem-practice.md#correcting-an-answer-or-starting-over) and [Activity filter recovery](problem-practice.md#finding-a-work-area) together on 1 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53204875903/job/164760142906) and [main run](https://github.com/javaquasar/math-for-kids/actions/runs/53206797662) each passed 3,074 Vitest and 977 Chromium tests.
+
+| Evidence | Result |
+| --- | --- |
+| Main and served revision | `cb3d2c83d5a975a1555dbcc65f7e6f2a295c9375` |
+| [Verified main client](https://github.com/javaquasar/math-for-kids/actions/runs/53206797662/artifacts/18429146736) | 1,095 files. Client SHA-256 `4924b1feaf355bf4a7ec2d04d5e702d3a95c4565f51951975ef0d32c9856da68` |
+| [Pages job](https://github.com/javaquasar/math-for-kids/actions/runs/53206797662/job/164771987725) | Deployment completed at 22:22:10 UTC. The hosted browser check passed at 22:22:24 UTC. |
+| Served files | Eleven responses returned 200 and matched the corresponding files in the verified client byte for byte, including all three library editions. An unpublished route and a missing image each returned 404. |
+| Independent [library visit](https://javaquasar.github.io/math-for-kids/practice/library/) | All 37 checks passed between 22:23:08 and 22:24:06 UTC. The served revision matched before and after the visit. Each edition had 123 problems, 37 original drawings and eight temporary examples. |
+
+The independent browser checks covered Ukrainian, Russian and English with keyboard input at 1,440 CSS px and emulated touch at 320 CSS px with 200% text. In M022 and M118 editing or cancelling kept the separate work. Confirming a restart left a fresh draft after reload. Changing only Activity restored M013 and M118 with focus on the first result. The shortcut stayed hidden for genuine misses and protected wording in M078. The visit also covered navigation, both reference guides and the M068 examples.
+
 ## W59 publication record
 
 [PR 81](https://github.com/javaquasar/math-for-kids/pull/81) published the [two M068 examples](library-admission.md#w59-tile-draws) on 1 January 2027. The [PR check](https://github.com/javaquasar/math-for-kids/actions/runs/53159307821/job/164616002522) and [main check](https://github.com/javaquasar/math-for-kids/actions/runs/53160717775/job/164620432068) each passed 3,054 Vitest and 947 Chromium tests.
